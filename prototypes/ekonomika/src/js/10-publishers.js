@@ -9,7 +9,9 @@ function submit(msId,pi){const ms=S.mss.find(m=>m.id===msId);if(!ms||ms.subs.len
 function hint(ms,p){const w=GEN[ms.g].w,T=SK.reduce((a,k)=>a+ms.P[k],0)||1;let worst=SK[0],wv=9;SK.forEach(k=>{const v=(ms.P[k]/T)/w[k];if(v<wv){wv=v;worst=k}});
  const H={cre:'всё это мы уже где-то читали',plot:'сюжет буксует во втором акте',char:'герой картонный',dia:'диалоги деревянные',sty:'написано серо, глазу не за что зацепиться'};
  if(p.fav!==ms.g&&Math.random()<.4)return `${ms.g.toLowerCase()} не наш профиль`;if(ms.r<2&&Math.random()<.5)return 'рукопись сырая, правьте и приходите';return H[worst]}
-function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=S.fans[ms.g]*1.2+ad*(d/50)*trend*q;const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
+// v40 (PV): известность сильно поднимает продажи: ×(1+известность/40) — на 100 ×3,5; от старта считается и бэклист
+const fameSales=()=>1+S.fame/40;
+function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=(S.fans[ms.g]*1.2+ad*(d/50)*trend*q)*fameSales();const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
 function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*rnd(.85,1.15)/5)*5;return{pi:PUBS.indexOf(p),adv:Math.max(20,adv),roy:ROY[t],ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
 function signOffer(ms,o){ms.pub=o;ms.stat='signed';ms.subs=[];o.paid=0;
  const part=o.adv/3;S.money+=part;o.paid=1;incWrite(part);o.next=S.w+4;o.release=S.w+o.lead;
