@@ -431,6 +431,11 @@ function fixSched(){const fr=freeH();const rd=S.read?1:0;let act=Math.max(0,fr-r
  S.sch={read:S.read?3:0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0}}
 const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord);
 const searchChance=k=>{const P=PROF[k];const s=P.sk?skI(P.sk):1;return Math.round(cl(45+s*8+(k==='lib'?10:0)+(S.house===3?-15:0),10,90))};
+// Повышение по кнопке: опыт в профессии = недели работы (×1,5 если стараешься). Порог 60% нормы, шанс растёт с опытом сверх порога.
+const promoMin=()=>Math.round(jobNeed()*.6);
+const promoTop=()=>S.job.on&&S.job.p&&S.job.lvl<PROF[S.job.p].t.length-1&&!PROF[S.job.p].odd&&!PROF[S.job.p].taxi;
+const promoOk=()=>promoTop()&&S.job.prog>=promoMin()&&!(S.job.cd>S.w);
+const promoChance=()=>{const m=promoMin(),n=jobNeed();return Math.round(cl(15+70*(S.job.prog-m)/Math.max(1,n-m),15,95))};
 function jobNeed(){if(PROF[S.job.p].odd||PROF[S.job.p].taxi)return Infinity;return (S.job.p==='rep'?60:78)*(S.job.lvl+1)}
 function salary(){if(!S.job.on||!S.job.p)return 0;let s=PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]*em();if(S.job.part)s/=2;return s}
 // «Положение обязывает»: на каждой ступени выше первой +1,5 кр/нед (костюм, обеды, взносы) — карьера не копит денег
@@ -667,7 +672,7 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
  if(sick&&S.job.on&&S.job.p==='taxi')sal=0;if(sick&&S.job.on&&S.job.p==='office')sal=salary();
  S.money+=sal-weekCost();
  // работа
- if(S.job.on&&!sick){S.job.wk++;S.job.prog+=S.job.effort?1.5:1;const need=jobNeed();if(S.job.prog>=need&&S.job.lvl<PROF[S.job.p].t.length-1){S.job.prog=0;S.job.lvl++;log(`Повышение: ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю.`,1)}
+ if(S.job.on&&!sick){S.job.wk++;S.job.prog+=S.job.effort?1.5:1;if(promoOk()&&!S.job.told){S.job.told=1;mail({kind:'info',text:`Опыта хватает, чтобы попросить повышение (${PROF[S.job.p].n}, шанс ${promoChance()}%).`})}
   const pk=S.job.p==='odd'?null:PROF[S.job.p].sk;if(pk)addXP(pk,1);if(S.job.p==='radio'&&S.w%13===0)S.fame+=1}
  // часы
  fixSched();const sm=strMult();let wr=0,ordH=0;
@@ -877,9 +882,10 @@ ${eduPanel()}
  </div><div>
  <div class="panel"><h2>Работа</h2>
  ${S.job.on&&S.job.p!=='odd'?`<p><b>${esc(P.t[S.job.lvl])}</b> (${esc(P.n)}), уровень ${S.job.lvl+1}/${P.t.length} · ${kr(salary())}/нед · ${jobH()} ч</p>
- <p class="small">До повышения: ${S.job.lvl<P.t.length-1?Math.round(S.job.prog)+'/'+jobNeed()+' нед.':'потолок'}</p>
+ <p class="small">Опыт в профессии: <b>${Math.round(S.job.prog)}</b>${promoTop()?` · попросить повышение можно с ${promoMin()} (шанс 15%), к ${jobNeed()} шанс 85%`:' · выше расти некуда'}</p>
+ ${promoTop()?`<div class="row"><button class="mini pri" data-act="promo" ${promoOk()?'':'disabled'}>Запросить повышение${promoOk()?` (${promoChance()}%)`:''}</button>${S.job.cd>S.w?`<span class="small mute">после отказа можно снова с ${dateStr(S.job.cd)}</span>`:''}</div>`:''}
  <p class="small mute">Бонус профессии: ${esc(P.perk)}</p>
- <div class="row"><button class="mini ${S.job.effort?'on':''}" data-act="effort">Стараться (+5 ч, повышение в 1,5 раза быстрее)</button><button class="mini ${S.job.part?'on':''}" data-act="part">Полставки</button><button class="mini" data-act="quit">Уволиться</button></div>`
+ <div class="row"><button class="mini ${S.job.effort?'on':''}" data-act="effort">Стараться (+5 ч, опыт в 1,5 раза быстрее)</button><button class="mini ${S.job.part?'on':''}" data-act="part">Полставки</button><button class="mini" data-act="quit">Уволиться</button></div>`
  :`<p>Не работаешь${S.house===3?', живёшь в ночлежке':''}.</p>${S.search?`<p class="small">Ищешь работу: <b>${esc(PROF[S.search.p].n)}</b>, ответ через ${S.search.left} нед. (шанс ${searchChance(S.search.p)}%)</p>`:`<p class="small">Поиск работы 1–4 недели, шанс зависит от навыка профессии. Пока ищешь, можно перебиваться подёнщиной.</p>`}
  ${S.search?'':`${(()=>{const row=k=>{const P=PROF[k];return `<tr><td><b>${P.n}</b><br><span class="small mute">${P.t.join(' → ')}</span></td><td class="small">${P.h} ч · ${kr(P.sal[0]*em())}…${kr(P.sal[P.sal.length-1]*em())}${P.uni?' · <b>после университета</b>':''}<br><span class="mute">${esc(P.perk)}</span></td><td>${careerOpen(k)?`<button class="mini" data-act="seek" data-v="${k}">Искать (${searchChance(k)}%)</button>`:`<span class="small mute">${PROF[k].uni&&!eduDone('univ')?'нужен диплом':'с '+PROF[k].y+' г.'}</span>`}</td></tr>`};const a=CAREERS.filter(k=>!PROF[k].uni),b=CAREERS.filter(k=>PROF[k].uni);return `<div class="scroll"><table class="tbl">${a.map(row).join('')}</table></div>`+(eduDone('univ')?`<h3>После университета</h3><div class="scroll"><table class="tbl">${b.map(row).join('')}</table></div>`:`<details><summary class="small">После университета (нужен диплом): ${b.map(k=>PROF[k].n).join(', ')}</summary><div class="scroll"><table class="tbl">${b.map(row).join('')}</table></div></details>`)})()}`}`}
  ${!S.job.on||S.job.p==='odd'?`<div class="row" style="margin-top:6px">${S.job.p==='odd'&&S.job.on?`<span class="small">Сейчас: подёнщина, ${kr(salary())}/нед, ${jobH()} ч.</span><button class="mini" data-act="quit">Бросить подёнщину</button>`:`<button class="mini" data-act="hire" data-v="odd">Подёнщина: ${kr(PROF.odd.sal[0]*em())}/нед, ${PROF.odd.h} ч, −3 Силы, −2 Вдохн.</button>`}</div>`:''}
@@ -1033,6 +1039,7 @@ const A={
  effort(){S.job.effort=!S.job.effort;fixSched()},
  part(){S.job.part=!S.job.part;fixSched()},
  quit(){const odd=S.job.p==='odd';S.job.on=false;S.job.effort=false;S.job.part=false;if(!odd)S.job.p=null;log(odd?'Бросил подёнщину.':'Уволился. Теперь только письмо.',1)},
+ promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
  seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
  hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
  takeord(d){if(S.order||S.test)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0});S.focus='ord'},
