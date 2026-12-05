@@ -41,6 +41,21 @@ button.mini{padding:2px 8px;min-height:26px;font-size:13px}
 .tabs .badge{background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.subtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.subtabs button{font-size:14px;padding:4px 10px}
+.subtabs button.on{background:var(--ink);color:var(--bg)}
+#main>h1:not(.keep){display:none}
+.week{margin-top:4px;color:var(--mute);line-height:1.4}
+body:not(.help) .note{display:none}
+details>summary{cursor:pointer}
+details.syn{margin:2px 0 6px}
+details.bkc>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.strip{display:inline-flex;flex-wrap:wrap;gap:3px}
+.strip i{width:14px;height:14px;border:1.5px solid var(--c);border-radius:3px;background:linear-gradient(to top,var(--c) var(--p),transparent var(--p));opacity:.9}
+.strip i.c{outline:2px solid var(--red);outline-offset:1px}
+details.inf>summary{margin:4px 0 8px;color:var(--mute)}
+.panel h2 .badge{background:var(--red);color:#fff;border-radius:9px;padding:0 7px;font-size:13px;vertical-align:middle}
+.subtabs .badge{background:var(--red);color:#fff;border-radius:9px;padding:0 5px;font-size:11px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .card{border:1px solid var(--line);border-left:5px solid var(--c,#999);border-radius:5px;padding:5px 7px;font-size:13px;background:var(--bg);position:relative}
 .card.cur{outline:2px solid var(--red)}
@@ -72,6 +87,7 @@ input[type=text]{font:inherit;font-size:16px;padding:6px 8px;border:1px solid va
 
 <div class="top"><div class="wrap" style="padding-bottom:0">
   <div class="stats" id="stats"></div>
+  <div class="week small" id="week"></div>
   <div class="tabs" id="tabs"></div>
 </div></div>
 <div class="wrap"><div id="main"></div></div>
@@ -706,7 +722,9 @@ function setSpeed(n){if(!S)return;S.spd=n;renderStats()}
 setInterval(()=>{const now=performance.now();const dt=now-last;last=now;if(!S||S.ended||S.modal)return;if(S.spd>0){S.realMs+=dt;acc+=dt;const per=SPEED[S.spd];let n=0;while(acc>=per&&n<20){acc-=per;tick();n++;if(S.spd===0||S.modal)break}if(n&&now-lastR>(S.spd>=4?600:S.spd===3?300:0)){lastR=now;render()}else if(n)renderStats()}else acc=0},50);
 
 // ===================== РЕНДЕР =====================
-const TABS=[['desk','Стол'],['life','Распорядок и работа'],['ord','Заказы'],['pub','Издатели'],['mkt','Рынок'],['shelf','Полка'],['books','Лавка и библиотека'],['acards','Карточки автора'],['perks','Перки и голова'],['shop','Магазин'],['skills','Навыки и бонусы'],['log','Журнал']];
+const SECT=[['desk','Стол',[['desk','Стол']]],['life','Жизнь',[['life','Распорядок и работа'],['shop','Магазин']]],['career','Карьера',[['ord','Заказы'],['pub','Издатели'],['shelf','Моя полка'],['mkt','Рынок']]],['read','Чтение',[['books','Лавка и библиотека']]],['author','Автор',[['skills','Навыки'],['perks','Перки и голова'],['acards','Карточки автора'],['log','Журнал']]]];
+const sectOf=t=>SECT.find(x=>x[2].some(y=>y[0]===t))||SECT[0];
+function subTabs(){const sc=sectOf(S.tab);if(sc[2].length<2)return '';return `<div class="subtabs">${sc[2].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}${k==='perks'&&perkUsed()<perkSlots()&&S.perks.some(p=>!p.on&&p.t!=='S')?' <span class="badge">!</span>':''}</button>`).join('')}</div>`}
 function renderStats(){if(!S)return;const e=$('stats');
  const b=(v,low)=>`<span class="bar${v<low?' low':''}"><i style="width:${v}%"></i></span>`;
  e.innerHTML=`<span class="stat"><b>${dateStr()}</b> · ${Math.floor(age())} лет</span>
@@ -715,9 +733,19 @@ function renderStats(){if(!S)return;const e=$('stats');
  <span class="stat">Вдохн. ${b(S.insp,30)} <b>${Math.round(S.insp)}</b></span>
  <span class="stat">Известность <b>${S.fame.toFixed(0)}</b></span>
  <span class="stat mute">${STAGES[S.stage]}</span>
- <span class="speed">${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
+ <span class="speed"><button class="mini ${S.help?'on':''}" data-act="help" title="Показать или спрятать пояснения">?</button>${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
  const n=S.mail.filter(m=>m.act).length;
- $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('')}
+ const cur=sectOf(S.tab)[0];
+ $('tabs').innerHTML=SECT.map(([k,l,subs])=>`<button class="${cur===k?'on':''}" data-act="sect" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
+ $('week').innerHTML=weekLine()}
+function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.book;const P=[];
+ P.push(B?`пишу «${esc(B.title.length>34?B.title.slice(0,32)+'…':B.title)}» ${S.sch.write+habEff().wr} ч${B.paused?' <span class="red">(пауза)</span>':''}`:'<span class="red">книги нет</span>');
+ P.push(rb?`читаю «${esc(rb.t)}» ${Math.round(S.read.done)}/${rb.h} ч`:'<span class="red">ничего не читаю</span>');
+ P.push(S.test?'тестовое':S.order?`заказ ${Math.round(S.order.done)}/${S.order.h} ч`:'заказа нет');
+ if(S.edu&&S.edu.cur)P.push((S.edu.cur.paused?'<span class="red">учёба на паузе</span>':'учёба '+studyH()+' ч'));
+ P.push('отдых '+restH()+' ч');
+ if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
+ return P.join(' · ')}
 function cardHTML(c,i,opts={}){const p=Math.round(ptsSum(c));const B=S.book;const cur=opts.cur;
  let extra='';if(opts.rw){const o=rewriteOdds(c);extra=`<div class="small">${c.rw?{up:'<span class="okc">переписано: лучше</span>',down:'<span class="red">переписано: хуже</span>',same:'переписано: без изменений'}[c.rw]:(B&&B.rq.includes(i)?'в очереди на переписку':`<button class="mini" data-act="rw" data-v="${i}">Переписать 10 ч</button> <span class="mute">↑${o.up}% ↓${o.down}%</span>`)}</div>`}
  const up=opts.up?`<button class="mini" data-act="up" data-v="${i}" title="Сделать следующей">↑</button>`:'';
@@ -753,7 +781,7 @@ function bookPanel(){const B=S.book;if(!B)return `<div class="panel"><h2>Кни�
  const wh=B.paused?0:(S.sch.write+habEff().wr)*strMult()*inspMult();
  const ev=evalBook(B,true);
  let h=`<div class="panel"><h2>${esc(B.title)}${B.paused?' <span class="red small">· на паузе</span>':''}</h2><p class="small mute">${esc(B.g)} · идея ${rtag(B.rar)} · карточек ${B.cards.length} · готово ${done}/${B.cards.length}</p>
- <p class="small">${B.syn.map(esc).join(' ')}</p>`;
+ <details class="syn"><summary class="small">Синопсис</summary><p class="small">${B.syn.map(esc).join(' ')}</p></details>`;
  if(B.phase==='work'){h+=`<p class="small">Осталось примерно <b class="num">${Math.round(tot)} ч</b> · пишешь ${wh.toFixed(0)} ч/нед${strMult()<1?' <span class="red">(устал, ×0,6)</span>':''} <span class="${inspMult()<1?'red':'okc'}">(вдохновение: скорость ${fmtX(inspMult())}, очки ${fmtX(inspQ())})</span> · бумага и чернила ${kr(inkCost()*(S.sch.write+habEff().wr))}/нед${S.money<=0?' <span class="red">(денег нет, книга стоит)</span>':''} → <b>${wh>0?Math.ceil(tot/wh)+' нед.':'никогда (0 часов на письмо)'}</b></p>`}
  else h+=`<p class="small"><b>Все карточки заполнены.</b> Можно переписать каждую по разу (шанс виден на карточке) или закончить книгу. ${B.rq.length?`В очереди ${B.rq.length} (по 10 ч).`:''}</p>`;
  h+=`<p class="small mute">Если сдать сейчас: ${rtag(ev.r)} · критики ${ev.lit} · читатели ${ev.read} · попадание в жанр ${ev.match}%${ev.seam?` · <span class="red">шов −${ev.seam}</span>`:''}</p>`;
@@ -761,7 +789,8 @@ function bookPanel(){const B=S.book;if(!B)return `<div class="panel"><h2>Кни�
  <input type="range" id="dil" min="0" max="100" step="5" value="${d}" style="width:180px;accent-color:var(--red)"></div>
  <p class="note">Ползунок на всю книгу. Менять можно, но резкая смена посреди книги оставляет шов: критики заметят, что куски писались по-разному.</p>`}
  h+=acSlots(B);
- h+=`<h3>Карточки книги</h3><div class="cards">${B.cards.map((c,i)=>cardHTML(c,i,{cur:i===cur&&B.phase==='work',up:B.phase==='work'&&!c.done&&i!==cur,rw:B.phase==='rewrite'})).join('')}</div>
+ const op=S.cardsOpen||B.phase==='rewrite';
+ h+=`<details class="bkc" data-k="cardsOpen" ${op?'open':''}><summary><span class="small">Карточки книги ${done}/${B.cards.length}</span> <span class="strip">${B.cards.map((c,i)=>`<i class="r${c.tier}${c.done?' d':''}${i===cur&&B.phase==='work'?' c':''}" title="${esc(c.name)}: ${RAR[c.tier][0]}" style="--p:${Math.round(c.prog*100)}%"></i>`).join('')}</span></summary><div class="cards">${B.cards.map((c,i)=>cardHTML(c,i,{cur:i===cur&&B.phase==='work',up:B.phase==='work'&&!c.done&&i!==cur,rw:B.phase==='rewrite'})).join('')}</div></details>
  <div class="row" style="margin-top:8px">${B.phase==='rewrite'?`<button class="pri" data-act="finish">Закончить книгу</button>`:''}
  <button data-act="pauseb">${B.paused?'▶ Продолжить работу':'⏸ Приостановить'}</button><button data-act="raw">Сдать сырым</button><span class="small mute">недоделанные карточки −2 тира</span></div>
  <p class="note">Заполнение без риска: карточка набирает очки по навыкам автора (её навык ×6, остальные ×1) до потолка своего тира. Часы на карточку = 30 × множитель навыка (×2 на 1, ×1 на 5, ×0,5 на 10). На навыке 7+ при завершении шанс поднять тир (навык−6)×5%.</p></div>`;
@@ -770,22 +799,24 @@ function ideasPanel(){const cap=foldCap();const g=genresOpen();
  let h=`<div class="panel"><h2>Папка идей <span class="mute small">${S.ideas.length}/${cap} (от Креативности)</span></h2>
  <div class="row">${g.map(x=>`<button data-act="idea" data-v="${esc(x)}" ${S.insp<ideaCost(x)?'disabled':''}>Новая идея: ${esc(x)} (−${ideaCost(x)} вдохн.)</button>`).join('')}</div>`;
  if(S.lastIdeaG)h+=`<p class="small mute">Идея в том же жанре, что прошлая (${esc(S.lastIdeaG)}), стоит вдвое дороже.</p>`;
- for(const I of S.ideas){h+=`<div class="letter"><b>${esc(I.title)}</b> · ${esc(I.g)} · ${rtag(I.rar)} · ${I.cards.length} карт.<br><span class="small">${I.syn.map(esc).join(' ')}</span>
+ for(const I of S.ideas){h+=`<div class="letter"><b>${esc(I.title)}</b> · ${esc(I.g)} · ${rtag(I.rar)} · ${I.cards.length} карт.<details class="syn"><summary class="small">Синопсис</summary><span class="small">${I.syn.map(esc).join(' ')}</span></details>
   <div class="small mute">${SK.map(k=>SKS[k]+' '+I.cards.filter(c=>c.skill===k).length).join(' · ')} · придумана ${dateStr(I.created)}</div>
   <div class="row" style="margin-top:4px"><button class="mini pri" data-act="take" data-v="${I.id}" ${S.book?'disabled':''}>Взять в работу · бумага и чернила ≈ ${kr(I.cards.reduce((a,c)=>a+30*hMult(sk(c.skill)),0)*inkCost())}</button><button class="mini" data-act="tostory" data-v="${I.id}" ${S.order?'disabled':''}>Превратить в рассказ</button><button class="mini" data-act="toss" data-v="${I.id}">Выбросить</button></div></div>`}
  if(!S.ideas.length)h+='<p class="mute small">Пусто. Новая идея = битва (здесь заглушка: синопсис, редкость, 15–20 карточек).</p>';
  return h+'</div>'}
-function mailPanel(){let h='<div class="panel"><h2>Почтовый лоток</h2>';const L=S.mail.slice().reverse();
- if(!L.length)h+='<p class="mute small">Писем нет.</p>';
- for(const m of L){h+=`<div class="letter"><span class="small mute">${dateStr(m.w)}</span><br>${esc(m.text)}<div class="row" style="margin-top:4px">`;
+function letterHTML(m){let h=`<div class="letter"><span class="small mute">${dateStr(m.w)}</span><br>${esc(m.text)}<div class="row" style="margin-top:4px">`;
   if(m.kind==='offer'){h+=`<button class="mini pri" data-act="acc" data-v="${m.id}">Подписать</button>${m.o.haggled?'':`<button class="mini" data-act="hag" data-v="${m.id}">Поторговаться</button>`}<button class="mini" data-act="dec" data-v="${m.id}">Отказать</button>`}
   else if(m.kind==='perk'){h+=`<button class="mini pri" data-act="pacc" data-v="${m.id}">Принять</button><button class="mini" data-act="pdec" data-v="${m.id}">Отказаться</button>`}
   else if(m.kind==='column'){h+=`<button class="mini pri" data-act="col" data-v="${m.id}">Взять колонку</button><button class="mini" data-act="dec" data-v="${m.id}">Отказать</button>`}
   else h+=`<button class="mini" data-act="dec" data-v="${m.id}">Прочитано</button>`;
-  h+='</div></div>'}
+  return h+'</div></div>'}
+function mailPanel(){const L=S.mail.slice().reverse();const act=L.filter(m=>m.kind!=='info'),inf=L.filter(m=>m.kind==='info');
+ let h=`<div class="panel"><h2>Почта${act.length?` <span class="badge">${act.length}</span>`:''}</h2>`;
+ if(!L.length)h+='<p class="mute small">Писем нет.</p>';
+ h+=act.map(letterHTML).join('');
+ if(inf.length)h+=`<details class="inf" data-k="infOpen" ${S.infOpen?'open':''}><summary class="small">Уведомления: ${inf.length}</summary>${inf.map(letterHTML).join('')}<button class="mini" data-act="readall">Прочитать все</button></details>`;
  return h+'</div>'}
-function deskTab(){return `<h1>Стол редактора</h1><p class="mute small">${esc(S.name)} · ${PROF[S.job.p].n.toLowerCase()} · старт в жанре ${esc(S.startG)}</p>
- <div class="grid"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}${quickLife()}</div></div>`}
+function deskTab(){return `<div class="grid desk"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}</div></div>`}
 function quickLife(){const f=freeH();return `<div class="panel"><h2>Неделя</h2>
  <p class="small">Вдохновение ${S.dInsp!=null?(S.dInsp>=0?'+':'')+S.dInsp.toFixed(1)+'/нед':''} · письмо −0,4 за час, чтение +0,8 за час (выше 70 вдвое меньше)</p>
  <p class="small">Свободно <b>${f} ч</b>: письмо ${S.sch.write}${habEff().wr?'+'+habEff().wr:''} · заказы ${S.sch.ord} · чтение ${S.sch.read} · отдых ${restH()}</p>
@@ -899,7 +930,7 @@ function skillsTab(){const e=eqEff(),c=cabEff(),hb=habEff();
  <div class="panel"><h2>Игра</h2><label class="small"><input type="checkbox" data-act="ap" ${S.autoPause?'checked':''}> Пауза, когда приходит важное письмо</label><div class="row" style="margin-top:6px"><button class="mini" data-act="reset">Новая игра</button></div></div></div></div>`;return h}
 function logTab(){return `<h1>Журнал</h1><div class="panel log">${S.log.map(l=>`<div class="${l.imp?'':'mute'}"><span class="num small">${dateStr(l.w)}</span> ${l.t}</div>`).join('')}</div>`}
 function startScreen(){$('stats').innerHTML='';$('tabs').innerHTML='';
- $('main').innerHTML=`<h1>Чернила: экономика</h1><p class="mute">Текстовый прототип глобального уровня по дизайн-доку. Битва заменена заглушкой.</p>
+ $('main').innerHTML=`<h1 class="keep">Чернила: экономика</h1><p class="mute">Текстовый прототип глобального уровня по дизайн-доку. Битва заменена заглушкой.</p>
  <div class="panel" style="max-width:640px"><h2>Новый автор</h2><p><input type="text" id="nm" value="Аноним Перьев" maxlength="40"></p>
  <h3>Профессия</h3>${Object.keys(PROF).map((k,i)=>`<label class="ctl"><input type="radio" name="pf" value="${k}" ${i===0?'checked':''}> <span class="lab"><b>${PROF[k].n}</b> · ${PROF[k].h} ч · ${PROF[k].sal[0]} кр/нед<br><span class="small mute">${PROF[k].perk}</span></span></label>`).join('')}
  <h3>Коронный навык</h3><p class="small mute">Растёт в 2 раза быстрее остальных (опыт ×1,6, остальные ×0,8).</p>${SK.map((k,i)=>`<label class="ctl"><input type="radio" name="cr" value="${k}" ${i===0?'checked':''}> <span class="lab">${SKN[k]}</span></label>`).join('')}
@@ -918,11 +949,11 @@ function modalHTML(){const m=S.modal;if(!m)return '';
   ${best?`<p>Лучшая книга: «${esc(best.title)}» ${rtag(best.r)}.</p>`:''}<p class="small">Реального времени: ${(S.realMs/3600000).toFixed(1)} ч. Рассказов принято: ${S.stories}. Заработано письмом: ${kr(S.totalEarnedWrite)}.</p>
   <div class="row"><button class="pri" data-act="reset">Новая жизнь</button></div></div></div>`}
  return ''}
-function render(){if(!S){startScreen();return}renderStats();
+function render(){if(!S){startScreen();return}document.body.classList.toggle('help',!!S.help);renderStats();
  const ae=document.activeElement;if(ae&&ae.id==='dil'){$('modal').innerHTML=modalHTML();return}
  const T={desk:deskTab,life:lifeTab,ord:ordTab,pub:pubTab,mkt:mktTab,shelf:shelfTab,shop:shopTab,books:booksTab,acards:acTab,perks:perksTab,skills:skillsTab,log:logTab}[S.tab]||deskTab;
  const openD=[...document.querySelectorAll('#main details[open]')].length;
- if(!(openD&&S.tab==='shelf'&&S.spd>0))$('main').innerHTML=T();
+ if(!(openD&&S.tab==='shelf'&&S.spd>0))$('main').innerHTML=subTabs()+T();
  $('modal').innerHTML=modalHTML()}
 
 // ===================== ДЕЙСТВИЯ =====================
@@ -931,7 +962,10 @@ const A={
  cont(){S=load();S.spd=0;if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
  reset(){if(S&&!S.confirmReset&&!S.ended){S.confirmReset=1;log('<b>Нажми «Новая игра» ещё раз, чтобы стереть сохранение.</b>',1);render();setTimeout(()=>{if(S)S.confirmReset=0},5000);return}try{localStorage.removeItem('chernila-eco')}catch(e){}S=null;render()},
  spd(d){setSpeed(+d.v)},
- tab(d){S.tab=d.v},
+ tab(d){S.tab=d.v;S.lastSub=S.lastSub||{};S.lastSub[sectOf(d.v)[0]]=d.v},
+ sect(d){const sc=SECT.find(x=>x[0]===d.v);S.tab=(S.lastSub&&S.lastSub[d.v])||sc[2][0][0]},
+ help(){S.help=!S.help},
+ readall(){S.mail=S.mail.filter(m=>m.kind!=='info')},
  idea(d){const g=d.v;const c=ideaCost(g);if(S.insp<c)return;S.insp-=c;S.lastIdeaG=g;const I=genIdea(g);S.modal={kind:'battle',I,step:0};setSpeed(0)},
  bpick(d){const m=S.modal;const ch=m.I.choices[m.step];const c=ch.opts[+d.v];m.I.cards[ch.t-1]=c;m.step++;if(m.step>=m.I.choices.length){m.F=finalizeIdea(m.I)}},
  bkeep(){S.ideas.push(S.modal.F);log(`Новая идея в папке: «${esc(S.modal.F.title)}» (${RAR[S.modal.F.rar][0].toLowerCase()}, ${S.modal.F.cards.length} карт.).`,1);S.modal=null},
@@ -991,6 +1025,7 @@ const A={
 };
 const fire=el=>{const a=A[el.dataset.act];if(!a)return;a(el.dataset);if(S)save();render()};
 // кнопки срабатывают на нажатие: на большой скорости экран перерисовывается быстрее, чем успевает пройти обычный клик
+document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(k&&S)S[k]=ev.target.open},true);
 document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
 document.addEventListener('pointerdown',ev=>{if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();el.dataset.fired='1';fire(el)});
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;if(el.dataset.fired){delete el.dataset.fired;return}if(!document.body.contains(el))return;fire(el)});
