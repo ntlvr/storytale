@@ -211,18 +211,17 @@ const BASEG=['Фэнтези','Детектив','Драма'];
 const ROLE={1:'Завязка',5:'Поворот',10:'Всё пропало',15:'Финал'};
 const PROF={
  // без образования
- wait:{n:'Кафе',h:55,sal:[11,13,14,16,19],t:['Мойщик посуды','Кухонный рабочий','Помощник официанта','Официант','Старший официант'],sk:'dia',perk:'опыт Диалогов каждую неделю (подслушиваешь гостей); чаевые 1–3 кр только с официанта'},
- fact:{n:'Завод',h:55,sal:[15,16,18,21,24],t:['Грузчик','Подсобник у станка','Токарь','Бригадир','Мастер цеха'],sk:'char',perk:'платят чуть лучше, но тяжело: −2 Силы в неделю; опыт Персонажей (типажи из цеха)'},
- post:{n:'Почта',h:50,sal:[13,15,17,20],t:['Разносчик телеграмм','Почтальон','Сортировщик','Начальник смены'],sk:'cre',perk:'+1 Вдохновение в неделю (прогулки по маршруту)'},
- typo:{n:'Типография',h:55,sal:[13,15,18,22],t:['Ученик наборщика','Наборщик','Метранпаж','Мастер цеха'],sk:'sty',perk:'опыт Стиля каждую неделю; издатели отвечают на неделю быстрее и на 5% охотнее'},
- lib:{n:'Библиотека',h:45,sal:[11,13,15],t:['Подсобник книгохранилища','Библиотекарь абонемента','Старший библиотекарь'],sk:'sty',perk:'платят меньше всех, но читаешь на работе (+5 ч чтения в неделю) и библиотечные книги без срока'},
- shop:{n:'Книжная лавка',h:50,sal:[12,14,17],t:['Продавец','Старший продавец','Товаровед'],sk:'plot',perk:'скидка 30% на книги в лавке'},
+ wait:{n:'Ресторан',h:55,sal:[10,11,13,15,18],t:['Уборщик зала','Мойщик посуды','Помощник официанта','Официант','Метрдотель'],sk:'dia',perk:'опыт Диалогов каждую неделю (подслушиваешь гостей); с официанта чаевые 1–3 кр'},
+ fact:{n:'Завод',h:55,sal:[14,15,17,20,23],t:['Грузчик','Стажёр токаря','Токарь','Опытный токарь','Мастер участка'],sk:'char',perk:'платят чуть лучше, но тяжело: −2 Силы в неделю; опыт Персонажей (типажи из цеха)'},
+ taxi:{n:'Такси',h:55,sal:[16],t:['Таксист'],sk:'plot',taxi:1,perk:'без карьерного роста; доход случайный, 6–26 кр в неделю; болеешь — не зарабатываешь; иногда пассажир рассказывает историю (+вдохновение)'},
+ hotel:{n:'Отель',h:55,sal:[11,12,13,15,18],t:['Уборщик номеров','Беллбой','Ночной портье','Консьерж','Старший консьерж'],sk:'char',perk:'опыт Персонажей (видишь всех постояльцев); беллбой: чаевые за чемоданы 0–2 кр; ночной портье: тихие ночи, +3 ч чтения; консьерж: чаевые 2–4 кр и связи, издатели на 3% охотнее; старший консьерж — «золотые ключи», издатели на 5% охотнее'},
+ lib:{n:'Библиотека',h:45,sal:[10,12,14],t:['Подсобник книгохранилища','Библиотекарь абонемента','Хранитель редкого фонда'],sk:'sty',perk:'платят меньше всех, но читаешь на работе (+5 ч чтения в неделю) и библиотечные книги без срока'},
  // после университета
- rep:{n:'Газета',h:50,sal:[15,17,20,24],t:['Стажёр','Репортёр','Корреспондент','Обозреватель'],sk:'plot',uni:1,perk:'опыт Сюжета каждую неделю; на доске заказов на 1 больше; повышают быстрее'},
- pubh:{n:'Издательство',h:45,sal:[15,17,20,24],t:['Корректор','Старший корректор','Литредактор','Редактор отдела'],sk:'sty',uni:1,perk:'опыт Стиля каждую неделю; издатели на 8% охотнее принимают рукописи'},
+ rep:{n:'Газета',h:50,sal:[15,17,19,22,25],t:['Стажёр','Репортёр отдела происшествий','Корреспондент','Обозреватель','Редактор отдела'],sk:'plot',uni:1,perk:'опыт Сюжета каждую неделю; на доске заказов на 1 больше; повышают быстрее'},
  school:{n:'Школа',h:45,sal:[15,17,19,23],t:['Учитель словесности','Классный руководитель','Завуч','Директор школы'],sk:'char',uni:1,perk:'опыт Персонажей каждую неделю; летом 8 недель каникул (работы нет, зарплата идёт)'},
- radio:{n:'Радио',h:45,sal:[15,18,21,25],t:['Помощник редактора','Редактор передач','Ведущий','Главный редактор'],sk:'dia',uni:1,y:1940,perk:'опыт Диалогов каждую неделю; +1 известность в квартал'},
- arch:{n:'Архив',h:40,sal:[14,16,19],t:['Младший научный сотрудник','Научный сотрудник','Хранитель фонда'],sk:'cre',uni:1,perk:'опыт Креативности каждую неделю; идеи выходят чуть лучше'},
+ radio:{n:'Радио',h:58,sal:[16,19,22,26],t:['Помощник редактора','Редактор передач','Ведущий','Главный редактор'],sk:'dia',uni:1,perk:'съедает время и вдохновение: 58 ч и −3 Вдохновения в неделю; опыт Диалогов; +1 известность в квартал'},
+ office:{n:'Контора',h:40,sal:[16,17,18,19],t:['Младший делопроизводитель','Делопроизводитель','Старший делопроизводитель','Начальник канцелярии'],sk:null,uni:1,perk:'тупо стабильность: короткий день, больничные оплачиваются полностью; к письму ничего не даёт'},
+ adv:{n:'Рекламное агентство',h:50,sal:[18,21,25,30],t:['Младший копирайтер','Копирайтер','Старший копирайтер','Арт-директор'],sk:'cre',uni:1,perk:'платят лучше всех, но выжигает: −4 Вдохновения в неделю; опыт Креативности'},
  odd:{n:'Подёнщина',h:30,sal:[8],t:['Подёнщик'],sk:null,odd:1,perk:'грузчик, посудомойка, афиши: копейки, −3 Силы и −2 Вдохновения в неделю, повышений нет, искать работу можно параллельно'}
 };
 const careerOpen=k=>{const P=PROF[k];return (!P.uni||eduDone('univ'))&&(!P.y||1930+S.w/52>=P.y)};
@@ -432,7 +431,7 @@ function fixSched(){const fr=freeH();const rd=S.read?1:0;let act=Math.max(0,fr-r
  S.sch={read:S.read?3:0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0}}
 const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord);
 const searchChance=k=>{const P=PROF[k];const s=P.sk?skI(P.sk):1;return Math.round(cl(45+s*8+(k==='lib'?10:0)+(S.house===3?-15:0),10,90))};
-function jobNeed(){if(PROF[S.job.p].odd)return Infinity;return (S.job.p==='rep'?60:78)*(S.job.lvl+1)}
+function jobNeed(){if(PROF[S.job.p].odd||PROF[S.job.p].taxi)return Infinity;return (S.job.p==='rep'?60:78)*(S.job.lvl+1)}
 function salary(){if(!S.job.on||!S.job.p)return 0;let s=PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]*em();if(S.job.part)s/=2;return s}
 // «Положение обязывает»: на каждой ступени выше первой +1,5 кр/нед (костюм, обеды, взносы) — карьера не копит денег
 const rankCost=()=>S.job.on&&S.job.p&&!PROF[S.job.p].odd?S.job.lvl*1.5:0;
@@ -513,7 +512,7 @@ const dilDown=d=>Math.max(0,(35-d)*.75);               // халтура: шан
 const dilName=d=>d<15?'халтура':d<35?'на скорую руку':d<65?'ровно':d<85?'тщательно':'перфекционизм';
 function cardHours(card){const e=eqEff();let sp=1+e.sp/100+(e.sps[card.skill]||0)/100+perkSp(card.skill)/100+((e.gs[S.book&&S.book.g]||0)/100);return 30*hMult(sk(card.skill))/sp*dilT(dilV())/Math.max(.3,1+acMod(card).spd/100)}
 function strMult(){return S.str<30?.6:1}
-function netWeek(){const wh=S.book&&!S.book.paused?(S.sch.write+habEff().wr):0;return salary()+(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3?2*em():0)-weekCost()-wh*inkCost()}
+function netWeek(){const wh=S.book&&!S.book.paused?(S.sch.write+habEff().wr):0;return salary()+(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3?2*em():0)+(S.job.on&&S.job.p==='hotel'?[0,1,0,3,3][S.job.lvl]*em():0)-weekCost()-wh*inkCost()}
 // Вдохновение — нелинейный множитель (корень): быстро растёт со дна, у потолка почти не прибавляет
 function inspMult(){return .25+1.05*Math.sqrt(Math.max(0,S.insp)/100)}
 function inspQ(){return .8+.3*Math.sqrt(Math.max(0,S.insp)/100)}
@@ -572,7 +571,7 @@ function shipBook(title){const B=S.book,m=S.modal,ev=m.ev;
 function pubReq(p,ms){let req=[2,3,4][p.tier];if(p.tier===0&&p.fav===ms.g)req=1;let extra=true;
  if(p.tier===1)extra=S.fans[ms.g]>=200||S.fame>=20;if(p.tier===2)extra=ms.lit>=65||S.fame>=60;return{req,extra}}
 function acceptP(p,ms){const {req,extra}=pubReq(p,ms);const e=eqEff();if(ms.r<req||!extra)return .02;
- return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='pubh'?.08:0)+e.pub/100,.08,.95)}
+ return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100,.08,.95)}
 function submit(msId,pi){const ms=S.mss.find(m=>m.id===msId);if(!ms||ms.subs.length>=3||ms.subs.some(s=>s.pi===pi))return;
  const cost=1*em();if(S.money<cost)return;S.money-=cost;
  ms.subs.push({pi,due:S.w+ri(2,8)-(S.job.p==='typo'?1:0)});ms.stat='sent';log(`Рукопись «${esc(ms.title)}» ушла в ${PUBS[pi].n} (марки и перепечатка ${kr(cost)}).`)}
@@ -663,7 +662,9 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
  S.wIncCur=0;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
- let sal=salary();if(sick)sal/=2;if(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3&&!sick)sal+=rnd(1,3)*em();
+ let sal=salary();if(sick)sal/=2;if(S.job.on&&!sick){const jp=S.job.p,L=S.job.lvl;if(jp==='wait'&&L>=3)sal+=rnd(1,3)*em();if(jp==='hotel'&&L===1)sal+=rnd(0,2)*em();if(jp==='hotel'&&L>=3)sal+=rnd(2,4)*em();
+  if(jp==='taxi'){sal=rnd(6,26)*em();if(Math.random()<.06){S.insp=Math.min(100,S.insp+5);log(pick(['Пассажир всю дорогу рассказывал, как его бросила жена. Записал на салфетке.','Ночью подвёз странного человека с саквояжем. Он вышел у кладбища.','Пассажирка плакала до самого вокзала и оставила щедрые чаевые.'])+' +5 вдохновения.')}}}
+ if(sick&&S.job.on&&S.job.p==='taxi')sal=0;if(sick&&S.job.on&&S.job.p==='office')sal=salary();
  S.money+=sal-weekCost();
  // работа
  if(S.job.on&&!sick){S.job.wk++;S.job.prog+=S.job.effort?1.5:1;const need=jobNeed();if(S.job.prog>=need&&S.job.lvl<PROF[S.job.p].t.length-1){S.job.prog=0;S.job.lvl++;log(`Повышение: ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю.`,1)}
@@ -671,7 +672,7 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
  // часы
  fixSched();const sm=strMult();let wr=0,ordH=0;
  let broke=false;if(!sick){let wh=(S.sch.write+hb.wr)*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*sm)}
- if(!sick)readTick((S.sch.read+(S.job.on&&S.job.p==='lib'&&S.read?5:0))*sm);
+ if(!sick)readTick((S.sch.read+(S.job.on&&S.read?(S.job.p==='lib'?5:S.job.p==='hotel'&&S.job.lvl===2?3:0):0))*sm);
  eduTick(sick);fixSched();
  // силы и вдохновение
  const usedW=sick?0:wr/(sm*inspMult()||1),usedO=sick?0:ordH/sm;
@@ -681,7 +682,7 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
  let dS=6+FOOD[S.food].st+HOUSE[S.house].st+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='fact'?-2:0)+rh*.8-jobH()*.16-usedW*.22-usedO*.2+e.st+c.st+hb.st-(age()>=55?2:0);
  if(sick)dS=10;
  S.str=cl(S.str+dS,0,100);
- let dI=S.sch.read*.8+rh*.1+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(S.job.on&&S.job.p==='odd'?-2:0);if(dI>0&&S.insp>70)dI*=.5;dI-=usedW*.4+usedO*.2;S.dInsp=dI;
+ let dI=S.sch.read*.8+rh*.1+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(S.job.on&&S.job.p==='odd'?-2:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0);if(dI>0&&S.insp>70)dI*=.5;dI-=usedW*.4+usedO*.2;S.dInsp=dI;
  S.insp=cl(S.insp+dI,0,100);
  if(S.str<=0&&!sick){S.sick=ri(2,4);S.str=30;log('Свалился с температурой. Несколько недель выпадают.',1);mail({kind:'info',text:'Болезнь: следи за Силами (отдых, еда, кровать).',act:1})}
  // долг
@@ -880,7 +881,7 @@ ${eduPanel()}
  <p class="small mute">Бонус профессии: ${esc(P.perk)}</p>
  <div class="row"><button class="mini ${S.job.effort?'on':''}" data-act="effort">Стараться (+5 ч, повышение в 1,5 раза быстрее)</button><button class="mini ${S.job.part?'on':''}" data-act="part">Полставки</button><button class="mini" data-act="quit">Уволиться</button></div>`
  :`<p>Не работаешь${S.house===3?', живёшь в ночлежке':''}.</p>${S.search?`<p class="small">Ищешь работу: <b>${esc(PROF[S.search.p].n)}</b>, ответ через ${S.search.left} нед. (шанс ${searchChance(S.search.p)}%)</p>`:`<p class="small">Поиск работы 1–4 недели, шанс зависит от навыка профессии. Пока ищешь, можно перебиваться подёнщиной.</p>`}
- ${S.search?'':`<div class="scroll"><table class="tbl">${CAREERS.map(k=>{const P=PROF[k];return `<tr><td><b>${P.n}</b><br><span class="small mute">${P.t.join(' → ')}</span></td><td class="small">${P.h} ч · ${kr(P.sal[0]*em())}…${kr(P.sal[P.sal.length-1]*em())}${P.uni?' · <b>после университета</b>':''}<br><span class="mute">${esc(P.perk)}</span></td><td>${careerOpen(k)?`<button class="mini" data-act="seek" data-v="${k}">Искать (${searchChance(k)}%)</button>`:`<span class="small mute">${PROF[k].uni&&!eduDone('univ')?'нужен диплом':'с '+PROF[k].y+' г.'}</span>`}</td></tr>`}).join('')}</table></div>`}`}
+ ${S.search?'':`${(()=>{const row=k=>{const P=PROF[k];return `<tr><td><b>${P.n}</b><br><span class="small mute">${P.t.join(' → ')}</span></td><td class="small">${P.h} ч · ${kr(P.sal[0]*em())}…${kr(P.sal[P.sal.length-1]*em())}${P.uni?' · <b>после университета</b>':''}<br><span class="mute">${esc(P.perk)}</span></td><td>${careerOpen(k)?`<button class="mini" data-act="seek" data-v="${k}">Искать (${searchChance(k)}%)</button>`:`<span class="small mute">${PROF[k].uni&&!eduDone('univ')?'нужен диплом':'с '+PROF[k].y+' г.'}</span>`}</td></tr>`};const a=CAREERS.filter(k=>!PROF[k].uni),b=CAREERS.filter(k=>PROF[k].uni);return `<div class="scroll"><table class="tbl">${a.map(row).join('')}</table></div>`+(eduDone('univ')?`<h3>После университета</h3><div class="scroll"><table class="tbl">${b.map(row).join('')}</table></div>`:`<details><summary class="small">После университета (нужен диплом): ${b.map(k=>PROF[k].n).join(', ')}</summary><div class="scroll"><table class="tbl">${b.map(row).join('')}</table></div></details>`)})()}`}`}
  ${!S.job.on||S.job.p==='odd'?`<div class="row" style="margin-top:6px">${S.job.p==='odd'&&S.job.on?`<span class="small">Сейчас: подёнщина, ${kr(salary())}/нед, ${jobH()} ч.</span><button class="mini" data-act="quit">Бросить подёнщину</button>`:`<button class="mini" data-act="hire" data-v="odd">Подёнщина: ${kr(PROF.odd.sal[0]*em())}/нед, ${PROF.odd.h} ч, −3 Силы, −2 Вдохн.</button>`}</div>`:''}
  </div>
  <div class="panel"><h2>Карьера писателя</h2><table class="tbl">${[1,2,3,4,5].map(i=>`<tr><td>${i<=S.stage?'✓':''}</td><td><b>${STAGES[i]}</b></td><td class="small">${['','старт','3 принятых рассказа ('+S.stories+'/3)','первая изданная книга','письмо 26 недель подряд даёт больше зарплаты ('+kr(S.wInc.reduce((a,b)=>a+b,0))+' / '+kr((S.job.p?PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]:18)*em()*26)+')','премия или тираж 100 тыс.'][i]}</td></tr>`).join('')}</table></div>
@@ -995,7 +996,7 @@ function render(){if(!S){startScreen();return}fixSched();document.body.classList
 // ===================== ДЕЙСТВИЯ =====================
 const A={
  start(){const nm=$('nm').value.trim()||'Аноним';const pf=null;const g=document.querySelector('input[name=sg]:checked').value;const cr=document.querySelector('input[name=cr]:checked').value;newGame(nm,pf,g,cr)},
- cont(){S=load();S.spd=0;if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
+ cont(){S=load();S.spd=0;if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(S.job.p&&!PROF[S.job.p]){S.job={p:null,on:false,part:false,effort:false,lvl:0,wk:0,prog:0}}if(S.job.p&&S.job.lvl>=PROF[S.job.p].t.length)S.job.lvl=PROF[S.job.p].t.length-1;if(S.search===undefined)S.search=null;if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
  reset(){if(S&&!S.confirmReset&&!S.ended){S.confirmReset=1;log('<b>Нажми «Новая игра» ещё раз, чтобы стереть сохранение.</b>',1);render();setTimeout(()=>{if(S)S.confirmReset=0},5000);return}try{localStorage.removeItem('chernila-eco')}catch(e){}S=null;render()},
  spd(d){setSpeed(+d.v)},
  tab(d){S.tab=d.v;S.lastSub=S.lastSub||{};S.lastSub[sectOf(d.v)[0]]=d.v},
