@@ -1,5 +1,10 @@
 // ===================== ЗАКАЗЫ =====================
-function refreshBoard(){const pool=ORD.filter(o=>o.ok(S)&&cliOk(o.c));if(!pool.length){S.board=[];return}const n=3+(S.job.p==='rep'?1:0)+(S.fame>=30?1:0);S.board=[];
+// v33 (PV): фильтр «Лучшие предложения» — ожидаемый заработок в час; копеечные заказы прячутся и реже попадают на доску
+function ordExp(o){const r=rarIdx(o.sk.reduce((a,k)=>a+sk(k),0)/o.sk.length*8+12);const pay=(o.pay[0]+(o.pay[1]-o.pay[0])*Math.pow(r/8,1.5))*em();return {pay,ph:pay/o.h}}
+const ORD_CUT=.4; // «копеечный» = меньше 40% от лучшего доступного кр/ч
+function ordBestPh(L){return Math.max(0,...L.filter(o=>ordLv(o.sk)>=(o.req||1)).map(o=>ordExp(o).ph))}
+function refreshBoard(){let pool=ORD.filter(o=>o.ok(S)&&cliOk(o.c));if(!pool.length){S.board=[];return}const n=3+(S.job.p==='rep'?1:0)+(S.fame>=30?1:0);S.board=[];
+ if(S.ordBest){const best=ordBestPh(pool);const good=pool.filter(o=>ordExp(o).ph>=best*ORD_CUT);if(good.length)pool=good}
  const can=pool.filter(o=>ordLv(o.sk)>=o.req);
  for(let i=0;i<n;i++){const o=i===0&&can.length?pick(can):pick(pool);S.board.push({id:++S.uid,c:o.c,t:o.id,n:o.n,h:o.h,sk:o.sk,pay:o.pay,jr:o.jr,req:o.req,g:pick(genresOpen())})}}
 const ordLv=ks=>Math.floor(ks.reduce((a,k)=>a+sk(k),0)/ks.length+1e-9);
