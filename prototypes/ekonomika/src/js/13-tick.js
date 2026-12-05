@@ -9,7 +9,7 @@ function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=h
  const idle=sick?0:Math.max(0,(S.sch.write+hb.wr)*f-usedW)+Math.max(0,S.sch.ord*f-usedO);
  S.idleH=idle*7;
  const rh=restH()*f+idle;
-  let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(FOOD[S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
+  let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(FOOD[S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)-(sidePay()?SIDE_INS:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
  S.insp=cl(S.insp+dI,0,inspCap());
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
@@ -18,9 +18,9 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
  let sal=salary();if(sick)sal/=2;if(S.job.on&&!sick){const jp=S.job.p,L=S.job.lvl;if(jp==='wait'&&L>=3)sal+=rnd(1,3)*em();if(jp==='hotel'&&L===1)sal+=rnd(0,2)*em();if(jp==='hotel'&&L>=3)sal+=rnd(2,4)*em();
-  if(jp==='taxi'){sal=rnd(6,26)*em();if(Math.random()<.06){S.insp=Math.min(inspCap(),S.insp+5);log(pick(['Пассажир всю дорогу рассказывал, как его бросила жена. Записал на салфетке.','Ночью подвёз странного человека с саквояжем. Он вышел у кладбища.','Пассажирка плакала до самого вокзала и оставила щедрые чаевые.'])+' +5 вдохновения.')}}}
+  if(jp==='taxi'){sal=rnd(5,18)*em();if(Math.random()<.06){S.insp=Math.min(inspCap(),S.insp+5);log(pick(['Пассажир всю дорогу рассказывал, как его бросила жена. Записал на салфетке.','Ночью подвёз странного человека с саквояжем. Он вышел у кладбища.','Пассажирка плакала до самого вокзала и оставила щедрые чаевые.'])+' +5 вдохновения.')}}}
  if(sick&&S.job.on&&S.job.p==='taxi')sal=0;if(sick&&S.job.on&&S.job.p==='office')sal=salary();
- S.money+=sal-weekCost();if(S.loan>0){S.loan=Math.max(0,S.loan-loanPay());if(S.loan<.01){S.loan=0;log('Учебный кредит погашен.',1)}}
+ if(!sick)sal+=sidePay();S.money+=sal-weekCost();if(S.loan>0){S.loan=Math.max(0,S.loan-loanPay());if(S.loan<.01){S.loan=0;log('Учебный кредит погашен.',1)}}
  // работа
  if(S.job.on&&!sick){S.job.wk++;S.job.prog+=S.job.effort?1.5:1;if(promoOk()&&!S.job.told){S.job.told=1;mail({kind:'info',text:`Опыта хватает, чтобы попросить повышение (${PROF[S.job.p].n}, шанс ${promoChance()}%).`})}
   const pk=S.job.p==='odd'?null:PROF[S.job.p].sk;if(pk)addXP(pk,1);if(S.job.p==='radio'&&S.w%13===0)S.fame+=1}

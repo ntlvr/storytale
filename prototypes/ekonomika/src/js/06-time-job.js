@@ -1,6 +1,9 @@
 // ===================== ВРЕМЯ И ЧАСЫ =====================
 const holiday=()=>S.job.on&&S.job.p==='school'&&S.w%52>=26&&S.w%52<34;
-function jobH(){if(!S.job.on||holiday())return 0;let h=PROF[S.job.p].h;if(S.job.part)h=Math.round(h/2);if(S.job.effort)h+=5;return h}
+function jobH(){if(!S.job.on||holiday())return 0;let h=PROF[S.job.p].h;if(S.job.part)h=Math.round(h/2);if(S.job.effort)h+=5;if(S.job.side&&S.job.p!=='odd')h+=SIDE_H;return h}
+// v41 (PV): подработка вечерами при основной работе — времени почти не остаётся, зато копейка сверху
+const SIDE_H=20,SIDE_PAY=5,SIDE_INS=2;
+const sidePay=()=>S.job.on&&S.job.side&&S.job.p!=='odd'&&!holiday()?SIDE_PAY*em():0;
 function freeH(){return Math.max(0,168-56-35-jobH()+eqEff().hr+habEff().free-studyH())}
 // Распределения часов нет: одно текущее дело (книга или заказ), туда идут все свободные часы, кроме отдыха.
 // Отдых = половина свободного времени (минимум 10 ч). Чтение — перед сном, 3 ч из сна, основному делу −1 ч (засиживаешься).
