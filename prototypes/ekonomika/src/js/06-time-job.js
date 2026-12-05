@@ -20,7 +20,7 @@ const promoTop=()=>S.job.on&&S.job.p&&S.job.lvl<PROF[S.job.p].t.length-1&&!PROF[
 const promoOk=()=>promoTop()&&S.job.prog>=promoMin()&&!(S.job.cd>S.w);
 const promoChance=()=>{const m=promoMin(),n=jobNeed();return Math.round(cl(15+70*(S.job.prog-m)/Math.max(1,n-m),15,95))};
 function jobNeed(){if(PROF[S.job.p].odd||PROF[S.job.p].taxi)return Infinity;return (S.job.p==='rep'?60:78)*(S.job.lvl+1)}
-function salary(){if(!S.job.on||!S.job.p)return 0;let s=PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]*em();if(S.job.part)s/=2;return s}
+function salary(){if(!S.job.on||!S.job.p)return 0;let s=PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]*em();if(S.job.part)s/=2;if(S.job.effort&&!PROF[S.job.p].odd)s*=1.2;return s} // v42 (PV): «Стараться» ещё +20% к зарплате
 // «Положение обязывает»: на каждой ступени выше первой +1,5 кр/нед (костюм, обеды, взносы) — карьера не копит денег
 const rankCost=()=>S.job.on&&S.job.p&&!PROF[S.job.p].odd?S.job.lvl*1.5:0;
 function weekCost(){return (HOUSE[S.house].rent+FOOD[S.food].c+cabEff().food+1+rankCost())*em()+salary()*.15+loanPay()-stipend()}
