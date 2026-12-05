@@ -29,6 +29,7 @@ small,.small{font-size:13px}
 .bar{display:inline-block;width:70px;height:8px;background:var(--line);vertical-align:middle;border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sep)}
 .bar.low i{background:var(--red)}
+.pgs{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0}.pg{opacity:.55;white-space:nowrap}.pg.on{opacity:1}.pg .ic{margin-right:3px}.pg .bar{width:60px}.pg b{font-family:"PT Mono",monospace;font-weight:400}@media(max-width:600px){.pg{white-space:normal}}
 .speed{display:flex;gap:4px;margin-left:auto}
 button{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--sep);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px}
 button:hover{border-color:var(--ink)}
@@ -777,13 +778,18 @@ function renderStats(){if(!S)return;const e=$('stats');
  const cur=sectOf(S.tab)[0];
  $('tabs').innerHTML=SECT.map(([k,l,subs])=>`<button class="${cur===k?'on':''}" data-act="sect" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
  $('week').innerHTML=weekLine()}
-function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.book;const P=[];
- const ef=effFocus();P.push(ef==='book'?`пишу «${esc(B.title.length>34?B.title.slice(0,32)+'…':B.title)}» ${S.sch.write+habEff().wr} ч`:ef==='ord'?`${S.test?'тестовое':'заказ'} ${S.sch.ord} ч`:'<span class="red">дела нет, отдыхаю</span>');
- P.push(rb?`перед сном «${esc(rb.t)}» ${Math.round(S.read.done)}/${rb.h} ч`:'<span class="mute">ничего не читаю</span>');
- if(S.edu&&S.edu.cur)P.push((S.edu.cur.paused?'<span class="red">учёба на паузе</span>':'учёба '+studyH()+' ч'));
- P.push('отдых '+restH()+' ч');
- if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
- return P.join(' · ')}
+function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.book;const ef=effFocus();const G=[];
+ const cut=t=>esc(t.length>28?t.slice(0,26)+'…':t);
+ const pg=(ic,lab,p,on,tail)=>`<span class="pg${on?' on':''}"><span class="ic">${ic}</span>${lab} <span class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span> <b>${Math.round(p)}%</b>${tail?' <span class="mute">'+tail+'</span>':''}</span>`;
+ if(B){const n=B.cards.length,p=n?B.cards.reduce((a,c)=>a+(c.done?1:c.prog||0),0)/n*100:0;const d=B.cards.filter(c=>c.done).length;
+  G.push(pg('✎',`«${cut(B.title)}»`,p,ef==='book',B.phase==='rewrite'?(B.rq&&B.rq.length?'переписка, в очереди '+B.rq.length:'можно сдавать'):`${d}/${n} карт.`+(ef==='book'?' · '+(S.sch.write+habEff().wr)+' ч/нед':'')+(B.paused?' · <span class="red">пауза</span>':'')))}
+ if(S.test){const C=CLIENTS.find(c=>c.id===S.test.c);G.push(pg('✉','тестовое: '+cut(C.n),S.test.done/C.th*100,ef==='ord',Math.round(S.test.done)+'/'+C.th+' ч'))}
+ if(S.order){const O=S.order;G.push(pg('✉',cut(O.n),O.done/O.h*100,ef==='ord',Math.round(O.done)+'/'+O.h+' ч'))}
+ if(rb)G.push(pg('📖',`«${cut(rb.t)}»`,S.read.done/rb.h*100,true,Math.round(S.read.done)+'/'+rb.h+' ч'));
+ const C=S.edu&&S.edu.cur;if(C){const E=EDU.find(e=>e.id===C.id);G.push(pg('🎓',esc(E.n),C.wk/E.wk*100,!C.paused,C.paused?'<span class="red">пауза</span>':C.wk+'/'+E.wk+' нед'))}
+ const P=[];if(ef!=='book'&&ef!=='ord')P.push('<span class="red">дела нет, отдыхаю</span>');if(!rb)P.push('<span class="mute">ничего не читаю</span>');
+ P.push('отдых '+restH()+' ч');if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
+ return (G.length?`<div class="pgs">${G.join('')}</div>`:'')+`<div>${P.join(' · ')}</div>`}
 function cardHTML(c,i,opts={}){const p=Math.round(ptsSum(c));const B=S.book;const cur=opts.cur;
  let extra='';if(opts.rw){const o=rewriteOdds(c);extra=`<div class="small">${c.rw?{up:'<span class="okc">переписано: лучше</span>',down:'<span class="red">переписано: хуже</span>',same:'переписано: без изменений'}[c.rw]:(B&&B.rq.includes(i)?'в очереди на переписку':`<button class="mini" data-act="rw" data-v="${i}">Переписать 10 ч</button> <span class="mute">↑${o.up}% ↓${o.down}%</span>`)}</div>`}
  const up=opts.up?`<button class="mini" data-act="up" data-v="${i}" title="Сделать следующей">↑</button>`:'';
