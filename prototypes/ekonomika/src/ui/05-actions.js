@@ -44,6 +44,7 @@ const A={
  takeord(d){if(S.order||S.test)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0});S.focus='ord'},
  dropord(){S.order=null},
  ordbest(){S.ordBest=!S.ordBest},
+ collect(){makeCollection()},
  test(d){const C=CLIENTS.find(c=>c.id===d.v);if(S.test||S.order||ordLv(C.sk)<C.req)return;const st=S.cli[C.id];if(st&&(st.st==='ok'||(st.st==='fail'&&S.w<st.cd)))return;const fee=C.fee*em();if(S.money<fee)return;S.money-=fee;S.test={c:C.id,done:0};log(`Записался на тестовое: ${esc(C.n)}${fee?' (дорога и костюм '+kr(fee)+')':''}.`)},
  droptest(){S.test=null},
  dropcol(){S.column=null;log('Бросил колонку.')},

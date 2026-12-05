@@ -2,7 +2,7 @@
 function pubReq(p,ms){let req=[2,3,4][p.tier];if(p.tier===0&&p.fav===ms.g)req=1;let extra=true;
  if(p.tier===1)extra=S.fans[ms.g]>=200||S.fame>=20;if(p.tier===2)extra=ms.lit>=65||S.fame>=60;return{req,extra}}
 function acceptP(p,ms){const {req,extra}=pubReq(p,ms);const e=eqEff();if(ms.r<req||!extra)return .02;
- return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100,.08,.95)}
+ return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100+storyPub(),.08,.95)}
 function submit(msId,pi){const ms=S.mss.find(m=>m.id===msId);if(!ms||ms.subs.length>=3||ms.subs.some(s=>s.pi===pi))return;
  const cost=1*em();if(S.money<cost)return;S.money-=cost;
  ms.subs.push({pi,due:S.w+ri(2,8)-(S.job.p==='typo'?1:0)});ms.stat='sent';log(`Рукопись «${esc(ms.title)}» ушла в ${PUBS[pi].n} (марки и перепечатка ${kr(cost)}).`)}
@@ -24,7 +24,7 @@ function tailFloor(b){const q=b.read/100;if(q<.4&&b.r<5)return 0;return b.sale.s
 const tailKeep=b=>b.r>=6||b.read>=85?.9995:.996;
 function release(ms){const o=ms.pub;const g=ms.g;const d=demand(g);
  const trend=d>=70?1.5:d<30?.6:1;
- const pc=projCopies(ms,o.ad);const start=pc.start*rnd(.85,1.15);
+ const pc=projCopies(ms,o.ad);const start=pc.start*rnd(.85,1.15)*(ms.col?.7:1);
  let dec=pc.dec;if(ms.r>=6&&Math.random()<.5)dec=.97;
  ms.stat='sale';ms.sale={wk:0,start,dec,last:0,total:0,earned:0,paidRoy:0,price:.35*em(),relW:S.w};
  let pulled=0;for(const b of S.books){const s=b.sale;if(!s)continue;const add=start/4*.05*(b.g===g?1:.5)*(.4+b.read/100);s.bump=(s.bump||0)+add;pulled+=add;if(s.done&&add>=15){s.done=false;s.back=1;log(`«${esc(b.title)}» допечатали: новая книга напомнила о ней.`)}}
