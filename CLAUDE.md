@@ -24,7 +24,7 @@ python3 build.py --check <эталон>    # сравнить сборку с ф
 | `bitva/patches/` | поздние вставки в конец базы: paper-polish (v123, вид бумаги — **не терять**), arch-perks v124, char-cards v129 |
 | `engine2/` | движок e2 «Герой—Злодей—Автор»: `core.js`, `battle.js`, `synopsis.js`, пакеты жанров `*-pack.json`, `detective-inv.json`; `tools/conv.py` (+genre-dump) собирает пакет Детектива; `gen10.js` — прогон 10 синопсисов в node |
 | `e2ui/` | надстройка e2 над базой: `adapter.js` (мост к базе, правила синопсиса), `fight.js` (бой по тактам, фоны акта), `cards.js`, `handcards.js` (рука карт), `karta.js/.css` (колесо), `boylog.js`, `ui2.js/.css`, `mod.css`. `storyboard.js` выключен (v142) |
-| `prototypes/` | отдельные прототипы-артефакты: `redaktor/` (редактор шаблонов + rows.json), `shemy/` (развилки), `sinopsis/`, `karta-koleso/` (без картинок `a/`), `ekonomika/` (текстовый прототип экономики; JSON карточек вшит между `/*AC*/…/*/AC*/`, `author-cards.json` — исходник, `redaktor-kartochek.html` — редактор карточек) |
+| `prototypes/` | отдельные прототипы-артефакты: `redaktor/` (редактор шаблонов + rows.json), `shemy/` (развилки), `sinopsis/`, `karta-koleso/` (без картинок `a/`), `ekonomika/` (текстовый прототип экономики, куски в `src/`, сборка `build.py` — см. раздел ниже) |
 | `tools/sim/` | старые прогоны/QA симуляций (node), нарезка спрайтов (py) |
 | `art-manifest.txt` | пути арта, на которые ссылается сборка. **Сам арт в репо не храним** (`.gitignore`) |
 
@@ -116,3 +116,42 @@ python3 build.py --check <эталон>    # сравнить сборку с ф
 ## Как добавить новый кусок
 Создай файл в нужной папке `bitva/...` и впиши его строкой в `bitva/parts.txt` в нужное место
 (обычно перед `html/04-script-close.html`, если это JS старой базы). Новый код e2 — в `e2ui/` и в список `JS`/`CSS` в `build.py`.
+
+## Прототип экономики (`prototypes/ekonomika/`)
+Тоже живёт **кусками**, в артефакт уходит один HTML:
+
+```
+python3 prototypes/ekonomika/build.py               # -> dist/ekonomika.html
+python3 prototypes/ekonomika/build.py --check <эталон>
+node tools/sim/eko_bot.js dist/ekonomika.html 520    # бот: seed, случайные клики, хэш состояния, ошибки
+```
+
+Всё — один `<script>{ … }</script>` (блок): `const` видны только ниже по списку, **порядок в `src/parts.txt` важен**.
+Карточки автора правь в `author-cards.json`: сборка сама вшивает его вместо метки `@@AC@@` в `src/js/01-author-cards.js`.
+`redaktor-kartochek.html` — отдельный редактор карточек (к игре не подключён).
+
+| Файл `src/` | Что там |
+|---|---|
+| `html/00-head.html`, `css/style.css`, `html/01-body.html`, `html/02-end.html` | шапка, стили, разметка, закрытие скрипта |
+| `js/00-base.js` | навыки SK/SKN |
+| `js/01-author-cards.js` | карточки автора: реестр хуков HOOKS, комбо, слоты актов |
+| `js/02-perks.js` | перки D–S, «голова»-слоты, перки за стиль |
+| `data/00-skills-genres.js` | баланс: редкости RAR, уровни LV, жанры GEN, роли тактов |
+| `data/01-professions.js` | профессии PROF (ступени, зарплаты, часы) |
+| `data/02-clients-pubs-orders.js` | заказчики, издатели, газеты, соперники, заказы ORD |
+| `data/03-items.js` | экипировка, кабинет, привычки |
+| `data/04-books-house.js` | книги для чтения BOOKS, жильё, еда, скорости |
+| `js/03-utils.js` | утилиты, дата, редкость |
+| `js/04-skills-bonuses.js` | опыт навыков, бонусы слоёв |
+| `js/05-education.js` | образование (подготовка → универ → магистратура → аспирантура) |
+| `js/06-time-job.js` | часы, текущее дело, работа, повышение, расходы |
+| `js/07-market-log.js` | рынок (волны спроса), журнал, почта |
+| `js/08-new-game.js` | новая игра |
+| `js/09-idea-book.js` | идея (заглушка битвы), книга в работе, усердие, оценка |
+| `js/10-publishers.js` | издатели, сделки, самиздат, выпуск |
+| `js/11-orders-analysis.js` | заказы, тестовые, разбор книг |
+| `js/12-reading-stages.js` | чтение, ступени карьеры автора |
+| `js/13-tick.js` | день/неделя, рецензии, премии |
+| `js/14-save-speed.js` | сохранение, скорость, живая дата |
+| `ui/00-frame.js` … `ui/04-books-skills-modal.js` | рендер разделов (стол; жизнь/работа/заказы; издатели/рынок/полка/лавка; книги/навыки/модалки) |
+| `ui/05-actions.js` | действия кнопок `A`, обработчики, запуск |
