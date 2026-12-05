@@ -427,10 +427,10 @@ function freeH(){return Math.max(0,168-56-35-jobH()+eqEff().hr+habEff().free-stu
 // Отдых = половина свободного времени (минимум 10 ч). Чтение — перед сном, 3 ч из сна, основному делу −1 ч (засиживаешься).
 const restBase=()=>Math.min(freeH(),Math.max(10,Math.round(freeH()*.5)));
 const hasOrd=()=>!!(S.order||S.test);
-function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;if(f==='book'&&!bk)f=hasOrd()?'ord':'rest';if(f==='ord'&&!hasOrd())f=bk?'book':'rest';return f}
+function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':'rest';if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
 function fixSched(){const fr=freeH();const rd=S.read?1:0;let act=Math.max(0,fr-restBase()-rd);const col=S.column?Math.min(5,act):0;const ef=effFocus();
- S.sch={read:S.read?3:0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0}}
-const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord);
+ S.sch={read:S.read?3:0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0,an:ef==='an'?act-col:0}}
+const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-(S.sch.an||0));
 const searchChance=k=>{const P=PROF[k];const s=P.sk?skI(P.sk):1;return Math.round(cl(45+s*8+(k==='lib'?10:0)+(S.house===3?-15:0),10,90))};
 // Повышение по кнопке: опыт в профессии = недели работы (×1,5 если стараешься). Порог 60% нормы, шанс растёт с опытом сверх порога.
 const promoMin=()=>Math.round(jobNeed()*.6);
@@ -462,7 +462,7 @@ function newGame(name,prof,g,crown){
   board:[],order:null,column:null,colOffered:-999,
   stories:0,bestStory:0,gxp:{},fans:{},sat:{},lastG:{},lastIdeaG:null,
   eq:{'Оружие':'pen'},own:['pen'],cab:[],hab:[],courses:{},edu:{cur:null,done:{},exam:false,spec:null},
-  mail:[],log:[],sick:0,cli:{},test:null,read:null,readDone:{},acards:AC.cards.filter(c=>c.src.start).map(c=>c.id),acKnown:{},combos:{},hist:[],ordN:0,shelfB:[],libB:[],perks:[],buffs:{},debtW:0,wInc:[],realMs:0,prize:0,ended:false,tab:'desk',autoPause:true,spd:0,
+  mail:[],log:[],sick:0,cli:{},test:null,read:null,readDone:{},an:null,anDone:{},acards:AC.cards.filter(c=>c.src.start).map(c=>c.id),acKnown:{},combos:{},hist:[],ordN:0,shelfB:[],libB:[],perks:[],buffs:{},debtW:0,wInc:[],realMs:0,prize:0,ended:false,tab:'desk',autoPause:true,spd:0,
   totalEarnedWrite:0};
  S.sk[crown]=LV[2];S.crown=crown;checkSkillAC();S.log=[];S.mail=[];
  for(const x of GL){S.fans[x]=0;S.sat[x]=0;S.gxp[x]=0;S.lastG[x]=-999}
@@ -639,6 +639,13 @@ function workOrders(H){let used=0;
  if(S.order&&H>0){const O=S.order;const om=perkOn('hack')?1.25:1;const use=Math.min(H,(O.h-O.done)/om);O.done+=use*om;used+=use;for(const k of O.sk)addXP(k,use/O.sk.length*1.2);if(O.done>=O.h-0.001)finishOrder()}
  return used}
 
+// разбор купленной прочитанной книги: часы текущего дела, опыт обоим навыкам книги, один раз на книгу
+const anH=b=>Math.round(b.h*1.5);
+const anOk=b=>S.shelfB.includes(b.id)&&(S.readDone[b.id]||0)>0&&!S.anDone[b.id];
+function anTick(H){const A=S.an;if(!A||H<=0)return 0;const b=BOOKS.find(x=>x.id===A.id);const use=Math.min(H,anH(b)-A.done);A.done+=use;
+ if(A.done>=anH(b)-0.001){S.an=null;S.anDone[b.id]=1;const x=bkXP(b)*.6;addXP(b.k,x);addXP(b.k2,x);if(b.g)S.gxp[b.g]+=.5;
+  log(`Разобрал «${esc(b.t)}» по косточкам, с карандашом на полях: ${SKN[b.k]} +${Math.round(x*XPK)}, ${SKN[b.k2]} +${Math.round(x*XPK)}${b.g?', опыт жанра '+b.g+' +0,5':''}.`,1)}
+ return use}
 
 // ===================== ЧТЕНИЕ =====================
 function refreshLib(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id));S.libB=pool.sort(()=>Math.random()-.5).slice(0,5).map(b=>b.id)}
@@ -677,7 +684,7 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
   const pk=S.job.p==='odd'?null:PROF[S.job.p].sk;if(pk)addXP(pk,1);if(S.job.p==='radio'&&S.w%13===0)S.fame+=1}
  // часы
  fixSched();const sm=strMult();let wr=0,ordH=0;
- let broke=false;if(!sick){let wh=(S.sch.write+hb.wr)*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*sm)}
+ let broke=false;if(!sick){let wh=(S.sch.write+hb.wr)*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*sm)+anTick((S.sch.an||0)*sm)}
  if(!sick)readTick((S.sch.read+(S.job.on&&S.read?(S.job.p==='lib'?5:S.job.p==='hotel'&&S.job.lvl===2?3:0):0))*sm);
  eduTick(sick);fixSched();
  // силы и вдохновение
@@ -785,9 +792,10 @@ function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.b
   G.push(pg('✎',`«${cut(B.title)}»`,p,ef==='book',B.phase==='rewrite'?(B.rq&&B.rq.length?'переписка, в очереди '+B.rq.length:'можно сдавать'):`${d}/${n} карт.`+(ef==='book'?' · '+(S.sch.write+habEff().wr)+' ч/нед':'')+(B.paused?' · <span class="red">пауза</span>':'')))}
  if(S.test){const C=CLIENTS.find(c=>c.id===S.test.c);G.push(pg('✉','тестовое: '+cut(C.n),S.test.done/C.th*100,ef==='ord',Math.round(S.test.done)+'/'+C.th+' ч'))}
  if(S.order){const O=S.order;G.push(pg('✉',cut(O.n),O.done/O.h*100,ef==='ord',Math.round(O.done)+'/'+O.h+' ч'))}
+ if(S.an){const ab=BOOKS.find(x=>x.id===S.an.id);G.push(pg('🔍','разбор «'+cut(ab.t)+'»',S.an.done/anH(ab)*100,ef==='an',Math.round(S.an.done)+'/'+anH(ab)+' ч'))}
  if(rb)G.push(pg('📖',`«${cut(rb.t)}»`,S.read.done/rb.h*100,true,Math.round(S.read.done)+'/'+rb.h+' ч'));
  const C=S.edu&&S.edu.cur;if(C){const E=EDU.find(e=>e.id===C.id);G.push(pg('🎓',esc(E.n),C.wk/E.wk*100,!C.paused,C.paused?'<span class="red">пауза</span>':C.wk+'/'+E.wk+' нед'))}
- const P=[];if(ef!=='book'&&ef!=='ord')P.push('<span class="red">дела нет, отдыхаю</span>');if(!rb)P.push('<span class="mute">ничего не читаю</span>');
+ const P=[];if(ef==='rest')P.push('<span class="red">дела нет, отдыхаю</span>');if(!rb)P.push('<span class="mute">ничего не читаю</span>');
  P.push('отдых '+restH()+' ч');if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
  return (G.length?`<div class="pgs">${G.join('')}</div>`:'')+`<div>${P.join(' · ')}</div>`}
 function cardHTML(c,i,opts={}){const p=Math.round(ptsSum(c));const B=S.book;const cur=opts.cur;
@@ -845,7 +853,7 @@ function ideasPanel(){const cap=foldCap();const g=genresOpen();
  if(S.lastIdeaG)h+=`<p class="small mute">Идея в том же жанре, что прошлая (${esc(S.lastIdeaG)}), стоит вдвое дороже.</p>`;
  for(const I of S.ideas){h+=`<div class="letter"><b>${esc(I.title)}</b> · ${esc(I.g)} · ${rtag(I.rar)} · ${I.cards.length} карт.<details class="syn"><summary class="small">Синопсис</summary><span class="small">${I.syn.map(esc).join(' ')}</span></details>
   <div class="small mute">${SK.map(k=>SKS[k]+' '+I.cards.filter(c=>c.skill===k).length).join(' · ')} · придумана ${dateStr(I.created)}</div>
-  <div class="row" style="margin-top:4px"><button class="mini pri" data-act="take" data-v="${I.id}" ${S.book?'disabled':''}>Взять в работу · бумага и чернила ≈ ${kr(I.cards.reduce((a,c)=>a+30*hMult(sk(c.skill)),0)*inkCost())}</button><button class="mini" data-act="tostory" data-v="${I.id}" ${S.order?'disabled':''}>Превратить в рассказ</button><button class="mini" data-act="toss" data-v="${I.id}">Выбросить</button></div></div>`}
+  <div class="row" style="margin-top:4px"><button class="mini pri" data-act="take" data-v="${I.id}" ${S.book?'disabled':''}>Взять в работу · бумага и чернила ≈ ${kr(I.cards.reduce((a,c)=>a+30*hMult(sk(c.skill)),0)*inkCost())}</button><button class="mini" data-act="tostory" data-v="${I.id}" ${S.order||S.test?'disabled':''} title="${(()=>{const t=Math.max(...I.cards.map(c=>c.tier));return t>=4?'Лучшая карточка редкая: рассказ уйдёт в престижный журнал, 40–150 кр и +2 известности, если выйдет не хуже Редкой':'Рассказ уйдёт в «Пёстрый журнал», 5–20 кр, если выйдет не хуже Обычной'})()}. Пишется 20 ч как заказ. Принятый рассказ даёт фанатов жанра; 3 принятых рассказа открывают «Журнального автора».">Рассказ в журнал (20 ч)</button><button class="mini" data-act="toss" data-v="${I.id}">Выбросить</button></div></div>`}
  if(!S.ideas.length)h+='<p class="mute small">Пусто. Новая идея = битва (здесь заглушка: синопсис, редкость, 15–20 карточек).</p>';
  return h+'</div>'}
 function letterHTML(m){let h=`<div class="letter"><span class="small mute">${dateStr(m.w)}</span><br>${esc(m.text)}<div class="row" style="margin-top:4px">`;
@@ -861,7 +869,7 @@ function mailPanel(){const L=S.mail.slice().reverse();const act=L.filter(m=>m.ki
  if(inf.length)h+=`<details class="inf" data-k="infOpen" ${S.infOpen?'open':''}><summary class="small">Уведомления: ${inf.length}</summary>${inf.map(letterHTML).join('')}<button class="mini" data-act="readall">Прочитать все</button></details>`;
  return h+'</div>'}
 function focusRow(){const ef=effFocus();const b=(k,l,dis)=>`<button class="mini ${ef===k?'on':''}" data-act="focus" data-v="${k}" ${dis?'disabled':''}>${l}</button>`;
- return `<div class="row focus"><span class="small"><b>Сейчас:</b></span>${b('book','Книга',!S.book||S.book.paused)}${b('ord',S.test?'Тестовое':'Заказ',!hasOrd())}${b('rest','Отдых')}<span class="small mute">${ef==='rest'?'все свободные часы на отдых':(S.sch.write+S.sch.ord)+' ч в неделю'}</span></div>`}
+ return `<div class="row focus"><span class="small"><b>Сейчас:</b></span>${b('book','Книга',!S.book||S.book.paused)}${b('ord',S.test?'Тестовое':'Заказ',!hasOrd())}${b('an','Разбор книги',!S.an)}${b('rest','Отдых')}<span class="small mute">${ef==='rest'?'все свободные часы на отдых':(S.sch.write+S.sch.ord+(S.sch.an||0))+' ч в неделю'}</span></div>`}
 function deskTab(){return `${focusRow()}<div class="grid desk"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}</div></div>`}
 function quickLife(){const f=freeH();return `<div class="panel"><h2>Неделя</h2>
  <p class="small">Вдохновение ${S.dInsp!=null?(S.dInsp>=0?'+':'')+S.dInsp.toFixed(1)+'/нед':''} · письмо −0,4 за час, чтение +0,8 за час (выше 70 вдвое меньше)</p>
@@ -876,7 +884,7 @@ function lifeTab(){const P=PROF[S.job.p];const f=freeH();const e=eqEff(),hb=habE
  return `<h1>Распорядок и быт</h1><div class="grid"><div>
  <div class="panel"><h2>Часы недели</h2><p class="small mute">168 ч − сон 56 − быт 35 − работа ${jobH()}${studyH()?' − учёба '+studyH():''}${e.hr?' + кружка '+e.hr:''}${hb.free?' '+hb.free+' прогулка':''} = <b>${f} ч свободно</b></p>
  ${focusRow()}
- <p class="small">Дело: <b>${S.sch.write+S.sch.ord} ч</b>${S.column?' (из них колонка 5)':''} · отдых <b>${restH()} ч</b> (+0,8 Силы/ч) · чтение перед сном ${S.sch.read} ч</p>
+ <p class="small">Дело: <b>${S.sch.write+S.sch.ord+(S.sch.an||0)} ч</b>${S.column?' (из них колонка 5)':''} · отдых <b>${restH()} ч</b> (+0,8 Силы/ч) · чтение перед сном ${S.sch.read} ч</p>
  <p class="note">Часы больше не распределяются вручную: всё свободное время, кроме отдыха (половина, не меньше 10 ч), уходит на текущее дело. Книга из лавки читается перед сном (3 ч из сна) и отнимает у дела 1 ч. Если дела нет, часы уходят в отдых.</p>
  <p class="note">Силы ниже 30: работа над карточками ×0,6. Ноль: болезнь на 2–4 недели. Вдохновение тратится на идеи и тает за письмом (−0,4 за час), скорость письма = 0,25 + 1,05·√(вдохн./100): на нуле ×0,25, на 25 ×0,78, на 50 ×0,99, на 100 ×1,3. Очки карточек: от ×0,8 до ×1,1. Бумага и чернила: ${kr(inkCost())} за час письма.</p>
  <h3>Привычки</h3>${HAB.map(h=>`<label class="ctl"><input type="checkbox" data-act="hab" data-v="${h.id}" ${S.hab.includes(h.id)?'checked':''}> <span class="lab">${h.n} <span class="mute small">${h.d}</span></span></label>`).join('')}</div>
@@ -955,7 +963,7 @@ function shopTab(){const e=eqEff();const slots=[...new Set(ITEMS.map(i=>i.sl))];
 function bookRow(b,mode){const own=S.shelfB.includes(b.id),n=S.readDone[b.id]||0,reading=S.read&&S.read.id===b.id;const part=S.readDone[b.id+'_p'];
  let act='';if(reading)act='<b>читаю</b>';else if(mode==='shop')act=own?`<button class="mini" data-act="readb" data-v="${b.id}">Читать</button>`:`<button class="mini" data-act="buyb" data-v="${b.id}" ${S.money<bkPrice(b)?'disabled':''}>Купить ${kr(bkPrice(b))}</button>`;
  else if(mode==='lib')act=`<button class="mini" data-act="libb" data-v="${b.id}">Взять бесплатно</button>`;
- else act=`<button class="mini" data-act="readb" data-v="${b.id}">${n?'Перечитать':'Читать'}</button>`;
+ else act=`<button class="mini" data-act="readb" data-v="${b.id}">${n?'Перечитать':'Читать'}</button>`+(S.an&&S.an.id===b.id?' <b>разбираю</b>':S.anDone[b.id]?' <span class="small okc">разобрана</span>':` <button class="mini" data-act="anb" data-v="${b.id}" ${anOk(b)?'':'disabled'} title="${n?'':'сначала прочитай'}">Разобрать ${anH(b)} ч</button>`);
  return `<tr><td><b>${esc(b.t)}</b><br><span class="small mute">${esc(b.a)}, ${b.y}${b.g?' · '+esc(b.g):''}</span></td><td class="small">${SKS[b.k]} +${Math.round(bkXP(b)*XPK)}, ${SKS[b.k2]} +${Math.round(bkXP(b)*.4*XPK)}${b.h>=BIG?'<br>+20% опыта на полгода':''}</td><td class="num small">${b.h} ч${part?'<br>прочитано '+Math.round(part):''}</td><td class="small">${n?'прочитано'+(n>1?' ×'+n:''):'перк '+Math.round(perkChance(b))+'%'}</td><td>${act}</td></tr>`}
 function booksTab(){const R=S.read;const rb=R&&BOOKS.find(b=>b.id===R.id);
  const avail=BOOKS.filter(b=>b.y<=year());
@@ -964,7 +972,7 @@ function booksTab(){const R=S.read;const rb=R&&BOOKS.find(b=>b.id===R.id);
  <p class="note">Дочитанная книга даёт опыт главному навыку и половину второму, +10 вдохновения и опыт жанра. Толстые книги (40 ч и больше) ещё полгода ускоряют опыт своего навыка на 20%. С шансом выпадает перк книги: карточки её навыка пишутся быстрее (перки одного навыка складываются до +20%). Перечитывание даёт 40% опыта и без перка.</p></div>
  <div class="panel"><h2>Книжная лавка</h2><div class="scroll"><table class="tbl"><tr><th>Книга</th><th>Даёт</th><th>Часы</th><th></th><th></th></tr>${avail.filter(b=>!S.shelfB.includes(b.id)).map(b=>bookRow(b,'shop')).join('')}</table></div></div></div>
  <div><div class="panel"><h2>Библиотека</h2><p class="small mute">Бесплатно, но выбор на месяц и вернуть через 10 недель: не успел дочитать — прогресс пропал.</p><div class="scroll"><table class="tbl">${S.libB.map(id=>BOOKS.find(b=>b.id===id)).map(b=>bookRow(b,'lib')).join('')||'<tr><td class="mute">Всё уже прочитано</td></tr>'}</table></div></div>
- <div class="panel"><h2>Мой книжный шкаф</h2>${S.shelfB.length?`<div class="scroll"><table class="tbl">${S.shelfB.map(id=>bookRow(BOOKS.find(b=>b.id===id),'shelf')).join('')}</table></div>`:'<p class="mute small">Купленные книги стоят здесь, их можно перечитать.</p>'}</div>
+ <div class="panel"><h2>Мой книжный шкаф</h2>${S.shelfB.length?`<div class="scroll"><table class="tbl">${S.shelfB.map(id=>bookRow(BOOKS.find(b=>b.id===id),'shelf')).join('')}</table></div>`:'<p class="mute small">Купленные книги стоят здесь, их можно перечитать.</p>'}<p class="note">Разбор: прочитанную купленную книгу можно разобрать с карандашом. Идёт вместо текущего дела (часы как на книгу или заказ), один раз на книгу. Даёт по 60% опыта книги обоим её навыкам и опыт жанра. Библиотечную не разберёшь: на полях писать нельзя.</p></div>
  <div class="panel"><h2>Перки</h2><p class="small">Перки из книг теперь приходят в почту, а включаются на вкладке «Перки и голова» (слоты: ${perkUsed()}/${perkSlots()}).</p>
  ${Object.keys(S.buffs).filter(k=>S.buffs[k].until>S.w).map(k=>`<p class="small okc">${SKN[k]}: +20% опыта до ${dateStr(S.buffs[k].until)} («${esc(S.buffs[k].src)}»)</p>`).join('')}</div></div></div>`;return h}
 function effTxt(e){const a=[];if(e.sp)a.push(`+${e.sp}% скорость`);if(e.sps)a.push(`+${e.sps.v}% ${SKS[e.sps.k]}`);if(e.gs)a.push(`+${e.gs.v}% ${e.gs.g}`);if(e.ch)a.push(`+${e.ch}% шансы`);if(e.st)a.push(`${e.st>0?'+':''}${e.st} Силы/нед`);if(e.in)a.push(`+${e.in} вдохн./нед`);if(e.hr)a.push(`+${e.hr} ч/нед`);if(e.pub)a.push(`${e.pub}% к принятию`);if(e.fold)a.push(`+${e.fold} место в папке`);if(e.food)a.push(`ест ${e.food} кр/нед`);return a.join(', ')}
@@ -1012,7 +1020,7 @@ function render(){if(!S){startScreen();return}fixSched();document.body.classList
 // ===================== ДЕЙСТВИЯ =====================
 const A={
  start(){const nm=$('nm').value.trim()||'Аноним';const pf=null;const g=document.querySelector('input[name=sg]:checked').value;const cr=document.querySelector('input[name=cr]:checked').value;newGame(nm,pf,g,cr)},
- cont(){S=load();S.spd=0;if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(S.job.p&&!PROF[S.job.p]){S.job={p:null,on:false,part:false,effort:false,lvl:0,wk:0,prog:0}}if(S.job.p&&S.job.lvl>=PROF[S.job.p].t.length)S.job.lvl=PROF[S.job.p].t.length-1;if(S.search===undefined)S.search=null;if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
+ cont(){S=load();S.spd=0;if(!S.anDone){S.anDone={};S.an=null}if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(S.job.p&&!PROF[S.job.p]){S.job={p:null,on:false,part:false,effort:false,lvl:0,wk:0,prog:0}}if(S.job.p&&S.job.lvl>=PROF[S.job.p].t.length)S.job.lvl=PROF[S.job.p].t.length-1;if(S.search===undefined)S.search=null;if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
  reset(){if(S&&!S.confirmReset&&!S.ended){S.confirmReset=1;log('<b>Нажми «Новая игра» ещё раз, чтобы стереть сохранение.</b>',1);render();setTimeout(()=>{if(S)S.confirmReset=0},5000);return}try{localStorage.removeItem('chernila-eco')}catch(e){}S=null;render()},
  spd(d){setSpeed(+d.v)},
  tab(d){S.tab=d.v;S.lastSub=S.lastSub||{};S.lastSub[sectOf(d.v)[0]]=d.v},
@@ -1076,6 +1084,7 @@ const A={
  ap(){S.autoPause=!S.autoPause},
  buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id))return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
  readb(d){startRead(d.v,false)},
+ anb(d){const b=BOOKS.find(x=>x.id===d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=BOOKS.find(x=>x.id===S.an.id);log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
  libb(d){startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
 };
 const fire=el=>{const a=A[el.dataset.act];if(!a)return;a(el.dataset);if(S)save();render()};
