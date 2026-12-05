@@ -4,12 +4,23 @@ const SHOP_N=6;
 function refreshShop(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id));S.shopB=pool.sort(()=>Math.random()-.5).slice(0,SHOP_N).map(b=>b.id);S.shopW=S.w}
 const BK_SORT={pg:['страницы',b=>b.pg],price:['цена',b=>bkPrice(b)],k:['навык',b=>SK.indexOf(b.k)],g:['жанр',b=>b.g||'я'],y:['год',b=>b.y]};
 const bkSorted=L=>{const s=BK_SORT[S.bkSort||'k'];return L.slice().sort((a,b)=>{const x=s[1](a),y=s[1](b);return x<y?-1:x>y?1:0})};
-function refreshLib(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id));S.libB=pool.sort(()=>Math.random()-.5).slice(0,5).map(b=>b.id)}
-function startRead(id,lib){const b=BOOKS.find(x=>x.id===id);if(S.read){const cur=BOOKS.find(x=>x.id===S.read.id);log(`Отложил «${esc(cur.t)}» на ${Math.round(S.read.done)} ч из ${cur.h}.`);if(!S.read.lib)S.readDone[cur.id+'_p']=S.read.done}
+function refreshLib(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id)&&!(S.loans||[]).some(x=>x.id===b.id));S.libB=pool.sort(()=>Math.random()-.5).slice(0,5).map(b=>b.id)}
+// v47: книги из библиотеки — стопка S.loans (до LOAN_MAX вместе с текущей); прогресс библиотечной книги при смене не теряется до срока
+const LOAN_MAX=3;
+const loans=()=>S.loans||(S.loans=[]);
+const loanN=()=>loans().length+(S.read&&S.read.lib?1:0);
+function startRead(id,lib){const b=BOOKS.find(x=>x.id===id);const L=loans();const li=L.findIndex(x=>x.id===id);
+ if(lib&&li<0&&S.read){if(loanN()>=LOAN_MAX)return;L.push({id,due:S.w+10,done:0});log(`Взял в библиотеке «${esc(b.t)}» (вернуть до ${dateStr(S.w+10)}). Лежит в стопке, начну после текущей.`);return}
+ if(S.read){if(S.read.id===id)return;const cur=BOOKS.find(x=>x.id===S.read.id);log(`Отложил «${esc(cur.t)}» на ${Math.round(S.read.done)} ч из ${cur.h}.`);
+  if(S.read.lib)L.unshift({id:cur.id,due:S.read.due,done:S.read.done});else S.readDone[cur.id+'_p']=S.read.done}
+ if(li>=0){const ln=L.splice(L.findIndex(x=>x.id===id),1)[0];S.read={id,done:ln.done,lib:true,due:ln.due};log(`Начал читать: ${esc(b.a)}, «${esc(b.t)}» (из библиотеки, вернуть до ${dateStr(ln.due)}).`);return}
+ if(lib&&loanN()>=LOAN_MAX)return;
  const done=!lib&&S.readDone[id+'_p']||0;delete S.readDone[id+'_p'];
  S.read={id,done,lib:!!lib,due:lib?S.w+10:0};log(`Начал читать: ${esc(b.a)}, «${esc(b.t)}»${lib?' (из библиотеки, вернуть через 10 недель)':''}.`)}
-function readTick(H){const R=S.read;if(!R)return;const b=BOOKS.find(x=>x.id===R.id);
- if(R.lib&&S.w>R.due&&!(S.job.on&&S.job.p==='lib')){log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку недочитанной.`,1);S.read=null;return}
+function nextLoan(){const L=loans();if(S.read||!L.length)return;startRead(L[0].id,true)}
+function expireLoans(){if(S.job.on&&S.job.p==='lib')return;const L=loans();for(const x of L.filter(x=>S.w>x.due)){const b=BOOKS.find(y=>y.id===x.id);log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку, так и не дочитав.`,1)}S.loans=L.filter(x=>S.w<=x.due)}
+function readTick(H){expireLoans();if(!S.read)nextLoan();const R=S.read;if(!R)return;const b=BOOKS.find(x=>x.id===R.id);
+ if(R.lib&&S.w>R.due&&!(S.job.on&&S.job.p==='lib')){log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку недочитанной.`,1);S.read=null;nextLoan();return}
  R.done+=H;if(R.done<b.h)return;
  const again=(S.readDone[b.id]||0)>0;const k=again?.4:1;
  addXP(b.k,bkXP(b)*k);addXP(b.k2,bkXP(b)*.4*k);S.insp=Math.min(inspCap(),S.insp+(again?3:10));
@@ -17,7 +28,7 @@ function readTick(H){const R=S.read;if(!R)return;const b=BOOKS.find(x=>x.id===R.
  let ex=[`${SKN[b.k]} +${Math.round(bkXP(b)*k*XPK)}`,`${SKN[b.k2]} +${Math.round(bkXP(b)*.4*k*XPK)}`];
  if(b.pg>=BIG&&!again){S.buffs[b.k]={v:20,until:S.w+26,src:b.t};ex.push(`полгода +20% к опыту навыка ${SKN[b.k]}`)}
  if(b.g&&!again)ex.push(`опыт жанра ${b.g} +0,5`);
- S.readDone[b.id]=(S.readDone[b.id]||0)+1;S.read=null;if(!again){const bc=AC.cards.find(c=>c.src.book===b.id);if(bc)grantAC(bc.id,`прочитал «${b.t}»`)}
+ S.readDone[b.id]=(S.readDone[b.id]||0)+1;S.read=null;nextLoan();if(!again){const bc=AC.cards.find(c=>c.src.book===b.id);if(bc)grantAC(bc.id,`прочитал «${b.t}»`)}
  let perk='';if(!again&&b.p&&!perkGet('bk_'+b.id)&&Math.random()*100<perkChance(b)){const p=bookPerk(b);offerPerk(p,`«${b.t}»`);perk=` <b>Выпал перк ${p.t} «${esc(p.n)}». Он ждёт в почте: принять или отказаться.</b>`}
  if(!again&&perkOn('worm')){addXP(b.k,bkXP(b)*.25);addXP(b.k2,bkXP(b)*.1)}
  checkStyle();
