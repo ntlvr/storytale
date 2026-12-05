@@ -8,7 +8,7 @@ const A={
  sect(d){const sc=SECT.find(x=>x[0]===d.v);S.tab=(S.lastSub&&S.lastSub[d.v])||sc[2][0][0]},
  help(){S.help=!S.help},
  readall(){S.mail=S.mail.filter(m=>m.kind!=='info')},
- idea(d){const g=d.v;const c=ideaCost(g);if(S.insp<c)return;S.insp-=c;S.lastIdeaG=g;const I=genIdea(g);S.modal={kind:'battle',I,step:0};setSpeed(0)},
+ idea(d){const g=d.v;const c=ideaCost(g);if(S.insp<c)return;S.insp-=c;S.lastIdeaG=g;const I=genIdea(g);S.modal={kind:'battle',I,step:0};if(!I.choices.length)S.modal.F=finalizeIdea(I);setSpeed(0)},
  bpick(d){const m=S.modal;const ch=m.I.choices[m.step];const c=ch.opts[+d.v];m.I.cards[ch.t-1]=c;m.step++;if(m.step>=m.I.choices.length){m.F=finalizeIdea(m.I)}},
  bkeep(){S.ideas.push(S.modal.F);log(`Новая идея в папке: «${esc(S.modal.F.title)}» (${RAR[S.modal.F.rar][0].toLowerCase()}, ${S.modal.F.cards.length} карт.).`,1);S.modal=null},
  breplace(d){S.ideas=S.ideas.filter(x=>x.id!==+d.v);A.bkeep()},

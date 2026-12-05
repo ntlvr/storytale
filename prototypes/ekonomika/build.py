@@ -7,6 +7,8 @@
 
 Состав: src/parts.txt (куски по порядку). Карточки автора берутся из author-cards.json
 и вшиваются вместо метки @@AC@@ (между /*AC*/…/*/AC*/) компактным JSON.
+Движок e2 (engine2/: battle.js, core.js, synopsis.js + пакеты жанров) и e2-cast.json (каст жанров,
+выгружается tools/sim/e2_cast_dump.js из сборки битвы) вшиваются вместо метки @@E2@@.
 """
 import json, os, sys
 
@@ -14,6 +16,23 @@ D = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(D, 'src')
 OUT = os.path.join(D, '..', '..', 'dist', 'ekonomika.html')
 rd = lambda p: open(p, encoding='utf-8').read()
+
+E2 = os.path.join(D, '..', '..', 'engine2')
+cj = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+
+def e2bundle():
+    """Движок e2 как CommonJS-модули в одном выражении -> {run, FORMAT, syn, cast}."""
+    j = {f: json.loads(rd(os.path.join(E2, f))) for f in ('fantasy-pack.json', 'detective-pack.json', 'detective-inv.json')}
+    for f in ('fantasy-pack.json', 'detective-pack.json'):
+        for x in j[f]['hero']:
+            if x.get('w') == 1: x.pop('w', None)
+    mods = [f"(function(module,exports){{\n{rd(os.path.join(E2, n))}\n}})(__mk('./{n}'),__m['./{n}'].exports);" for n in ('battle.js', 'core.js', 'synopsis.js')]
+    m = ','.join(f"'./{f}':{{exports:{cj(o)}}}" for f, o in j.items())
+    return ("(function(){\nconst __m={" + m + ",'./fantasy-cast.json':{exports:{H:{},V:{},C:{},D:{}}}};\n"
+            "const __mk=n=>(__m[n]={exports:{}}); const require=n=>__m[n].exports; require.main=null;\n"
+            + "\n".join(mods)
+            + "\nconst c=__m['./core.js'].exports;return {run:c.run,FORMAT:c.FORMAT,syn:__m['./synopsis.js'].exports,cast:"
+            + cj(json.loads(rd(os.path.join(D, 'e2-cast.json')))) + "};\n})()").replace('</script', '<\\/script')
 
 def build():
     ac = json.dumps(json.loads(rd(os.path.join(D, 'author-cards.json'))), ensure_ascii=False, separators=(',', ':'))
@@ -23,7 +42,8 @@ def build():
         if line and not line.startswith('#'): out.append(rd(os.path.join(SRC, line)))
     html = ''.join(out)
     assert html.count('@@AC@@') == 1, 'метка @@AC@@ должна быть ровно одна'
-    return html.replace('@@AC@@', ac)
+    assert html.count('@@E2@@') == 1, 'метка @@E2@@ должна быть ровно одна'
+    return html.replace('@@AC@@', ac).replace('@@E2@@', e2bundle())
 
 if __name__ == '__main__':
     a = sys.argv[1:]

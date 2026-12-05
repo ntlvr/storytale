@@ -1,7 +1,7 @@
 function cardHTML(c,i,opts={}){const p=Math.round(ptsSum(c));const B=S.book;const cur=opts.cur;
  let extra='';if(opts.rw){const o=rewriteOdds(c);extra=`<div class="small">${c.rw?{up:'<span class="okc">переписано: лучше</span>',down:'<span class="red">переписано: хуже</span>',same:'переписано: без изменений'}[c.rw]:(B&&B.rq.includes(i)?'в очереди на переписку':`<button class="mini" data-act="rw" data-v="${i}">Переписать 10 ч</button> <span class="mute">↑${o.up}% ↓${o.down}%</span>`)}</div>`}
  const up=opts.up?`<button class="mini" data-act="up" data-v="${i}" title="Сделать следующей">↑</button>`:'';
- return `<div class="card r${c.tier}${cur?' cur':''}${c.done?' done':''}"><div class="nm">${esc(c.name)}</div>
+ return `<div class="card r${c.tier}${cur?' cur':''}${c.done?' done':''}"><div class="nm"${c.txt?` title="${esc(c.txt)}"`:''}>${esc(c.name)}</div>
  <div class="small"><span class="rt">${RAR[c.tier][0]}</span> · ${SKS[c.skill]} ${skI(c.skill)} ${up}</div>
  <div class="small mute">очки ${p}/${cap(c.tier)} · ${c.done?'готово':Math.round(c.prog*100)+'%'} · ${esc(c.src)}</div>
  <div class="pb"><i style="width:${Math.min(100,p/cap(c.tier)*100)}%"></i></div>${extra}</div>`}
