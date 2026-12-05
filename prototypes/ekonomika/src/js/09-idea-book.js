@@ -2,7 +2,7 @@
 function ideaCost(g){return S.lastIdeaG===g?60:30}
 function genIdea(g){
  const G=GEN[g];
- const score=avgSk()*6+20+(S.job.on&&S.job.p==='arch'?4:0)+Math.min(20,(S.insp-50)/6)+Math.min(8,S.gxp[g]*1.2)+rnd(-12,12);
+ const score=avgSk()*6+20+(S.job.on&&S.job.p==='arch'?4:0)+Math.min(8,(S.insp-50)/10)+Math.min(8,S.gxp[g]*1.2)+rnd(-12,12);
  const it=cl(Math.round((rarIdx(score)+rarIdx(score+8))/2),0,8);
  const hero=pick(G.hero),vil=pick(G.vil);
  const syn=G.syn.map(a=>pick(a).replace(/\{h\}/g,hero).replace(/\{v\}/g,vil));

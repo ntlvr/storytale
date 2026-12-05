@@ -50,9 +50,14 @@ function workOrders(H){let used=0;
 
 // разбор купленной прочитанной книги: часы текущего дела, опыт обоим навыкам книги, один раз на книгу
 const anH=b=>Math.round(b.h*1.5);
-const anOk=b=>S.shelfB.includes(b.id)&&(S.readDone[b.id]||0)>0&&!S.anDone[b.id];
-function anTick(H){const A=S.an;if(!A||H<=0)return 0;const b=BOOKS.find(x=>x.id===A.id);const use=Math.min(H,anH(b)-A.done);A.done+=use;
- if(A.done>=anH(b)-0.001){S.an=null;S.anDone[b.id]=1;const x=bkXP(b)*.6;addXP(b.k,x);addXP(b.k2,x);if(b.g)S.gxp[b.g]+=.5;
+const anOk=b=>b.own?!S.anDone[b.id]:S.shelfB.includes(b.id)&&(S.readDone[b.id]||0)>0&&!S.anDone[b.id];
+// v44 (PV): свои изданные книги стоят в шкафу, их можно разобрать — опыта в 1,5 раза больше
+const OWN_K=1.5;
+function ownBook(ms){const P=ms.P||{};const ks=SK.slice().sort((a,b)=>(P[b]||0)-(P[a]||0));return {id:'own_'+ms.id,own:1,t:ms.title,a:S.name,k:ks[0],k2:ks[1],h:20+3*ms.r,pg:0,y:year(),g:ms.g,r:ms.r}}
+const ownBooks=()=>S.books.map(ownBook);
+const anBook=id=>String(id).startsWith('own_')?ownBooks().find(b=>b.id===id):BOOKS.find(x=>x.id===id);
+function anTick(H){const A=S.an;if(!A||H<=0)return 0;const b=anBook(A.id);if(!b){S.an=null;return 0}const use=Math.min(H,anH(b)-A.done);A.done+=use;
+ if(A.done>=anH(b)-0.001){S.an=null;S.anDone[b.id]=1;const x=bkXP(b)*.6*(b.own?OWN_K:1);addXP(b.k,x);addXP(b.k2,x);if(b.g)S.gxp[b.g]+=.5;
   log(`Разобрал «${esc(b.t)}» по косточкам, с карандашом на полях: ${SKN[b.k]} +${Math.round(x*XPK)}, ${SKN[b.k2]} +${Math.round(x*XPK)}${b.g?', опыт жанра '+b.g+' +0,5':''}.`,1)}
  return use}
 
