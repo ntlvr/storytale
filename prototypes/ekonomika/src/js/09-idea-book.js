@@ -61,7 +61,7 @@ function inspQ(){return .8+.3*Math.sqrt(Math.max(0,S.insp)/100)}
 const fmtX=x=>'×'+x.toFixed(2).replace('.',',');
 const INK=.3; // кр за час письма: бумага, чернила, лента
 const inkCost=()=>INK*em();
-function tierChance(card){return Math.max(0,(sk(card.skill)-6))*5+inspTier()+eqEff().ch+dilUp(dilV())+acMod(card).tier}
+function tierChance(card){return Math.max(0,(sk(card.skill)-6))*5+inspTier()+eqEff().ch+dilUp(dilV())+acMod(card).tier+ashTier()}
 function rewriteOdds(card){const s=skI(card.skill),b=eqEff().ch;
  if(s<=3)return{down:[15,10,5][s-1],up:0};if(s<=6)return{down:0,up:0};return{down:0,up:Math.min(40,[5,10,15,20][s-7]+b)}}
 function workBook(H){const B=S.book;if(!B)return 0;let used=0;

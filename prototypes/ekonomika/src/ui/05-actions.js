@@ -54,6 +54,7 @@ const A={
  droptest(){S.test=null},
  dropcol(){S.column=null;log('Бросил колонку.')},
  sub(d){submit(+d.m,+d.v)},
+ burnAsk(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=1},burnNo(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=0},burn(d){burnMs(+d.v)},
  self(d){selfPub(S.mss.find(m=>m.id===+d.v))},
  acc(d){const m=S.mail.find(x=>x.id===+d.v);const ms=S.mss.find(x=>x.id===m.ms);S.mail=S.mail.filter(x=>x!==m);if(!ms||ms.pub)return;signOffer(ms,m.o);S.mail=S.mail.filter(x=>!(x.kind==='offer'&&x.ms===ms.id))},
  hag(d){const m=S.mail.find(x=>x.id===+d.v);const o=m.o;o.haggled=true;const x=Math.random();
