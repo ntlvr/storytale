@@ -1,4 +1,9 @@
 // ===================== ЧТЕНИЕ =====================
+// v43 (PV): лавка — витрина из 6 книг, обновляется раз в сезон (13 недель); книги заметно дороже
+const SHOP_N=6;
+function refreshShop(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id));S.shopB=pool.sort(()=>Math.random()-.5).slice(0,SHOP_N).map(b=>b.id);S.shopW=S.w}
+const BK_SORT={pg:['страницы',b=>b.pg],price:['цена',b=>bkPrice(b)],k:['навык',b=>SK.indexOf(b.k)],g:['жанр',b=>b.g||'я'],y:['год',b=>b.y]};
+const bkSorted=L=>{const s=BK_SORT[S.bkSort||'k'];return L.slice().sort((a,b)=>{const x=s[1](a),y=s[1](b);return x<y?-1:x>y?1:0})};
 function refreshLib(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id));S.libB=pool.sort(()=>Math.random()-.5).slice(0,5).map(b=>b.id)}
 function startRead(id,lib){const b=BOOKS.find(x=>x.id===id);if(S.read){const cur=BOOKS.find(x=>x.id===S.read.id);log(`Отложил «${esc(cur.t)}» на ${Math.round(S.read.done)} ч из ${cur.h}.`);if(!S.read.lib)S.readDone[cur.id+'_p']=S.read.done}
  const done=!lib&&S.readDone[id+'_p']||0;delete S.readDone[id+'_p'];

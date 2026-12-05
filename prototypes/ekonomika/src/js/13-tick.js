@@ -60,7 +60,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;
   if(S.column)S.column.acc=0}
  S.sickD=0;
  // доска
- if(S.w%4===0){refreshBoard();refreshLib()}
+ if(S.w%4===0){refreshBoard();refreshLib()}if(!S.shopB||S.w-(S.shopW||0)>=13)refreshShop();
  if(S.stage>=2&&cliOk('kurier')&&!S.column&&S.w-S.colOffered>=26&&!S.mail.some(m=>m.kind==='column')){S.colOffered=S.w;const pay=(4+(sk('dia')+sk('sty'))/2*.6)*em();mail({kind:'column',act:1,text:`«Вечерний курьер» предлагает колонку: около ${kr(pay)} в неделю, 5 часов из «Заказов». Три срыва подряд — колонку отнимут.`})}
  // премии
  if(S.w%52===50)prizes();
