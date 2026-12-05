@@ -1,0 +1,39 @@
+// ===================== ЗАКАЗЫ =====================
+function refreshBoard(){const pool=ORD.filter(o=>o.ok(S)&&cliOk(o.c));if(!pool.length){S.board=[];return}const n=3+(S.job.p==='rep'?1:0)+(S.fame>=30?1:0);S.board=[];
+ const can=pool.filter(o=>ordLv(o.sk)>=o.req);
+ for(let i=0;i<n;i++){const o=i===0&&can.length?pick(can):pick(pool);S.board.push({id:++S.uid,c:o.c,t:o.id,n:o.n,h:o.h,sk:o.sk,pay:o.pay,jr:o.jr,req:o.req,g:pick(genresOpen())})}}
+const ordLv=ks=>Math.floor(ks.reduce((a,k)=>a+sk(k),0)/ks.length+1e-9);
+function ordXPtxt(O){return ' · опыт '+O.sk.map(k=>SKS[k]+' +'+(O.h/O.sk.length*1.2*XPK*(S.crown?(k===S.crown?CROWN:OTHER):1)).toFixed(1)).join(', ')}
+function finishOrder(){const O=S.order;S.order=null;S.ordN=(S.ordN||0)+1;checkStyle();const def=ORD.find(x=>x.id===O.t)||{};
+ const sc=O.sk.reduce((a,k)=>a+sk(k),0)/O.sk.length*8+12+rnd(-10,12)+(O.bonus||0);const r=rarIdx(sc);
+ const jr=O.jr;
+ if(!jr&&r<1&&Math.random()<.6){log(`«${esc(O.n)}»: заказчик прочитал, поморщился и не заплатил${ordXPtxt(O)}.`);return}
+ if(jr&&r<jr&&Math.random()<.75){(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay:0,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title,rej:RAR[jr][0]});log(`«${esc(O.n)}» вернули: ${RAR[r][0].toLowerCase()}, журналу нужно хотя бы ${RAR[jr][0].toLowerCase()}${ordXPtxt(O)}.`);return}
+ const pay=(O.pay[0]+(O.pay[1]-O.pay[0])*Math.pow(r/8,1.5))*em();S.money+=pay;incWrite(pay);
+ let ex='';
+ if(jr){S.stories++;S.bestStory=Math.max(S.bestStory,r);(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title});const f=Math.round(20+r*15);S.fans[O.g]+=f;ex=` · +${f} фанатов жанра ${O.g.toLowerCase()}`;if(O.t==='prest'){S.fame+=2;ex+=' · +2 известности'}}
+ if(O.t==='review'){S.insp=Math.min(100,S.insp+5);ex=' · +5 вдохновения'}
+ if(O.t==='ghost'&&Math.random()<.06){S.fame=Math.max(0,S.fame-8);ex=' · ой, авторство всплыло: скандал, −8 известности'}
+ if(O.t==='script'){S.fame+=4;ex=' · +4 известности'}
+ log(`${esc(O.n)}: ${RAR[r][0].toLowerCase()}, заплатили ${kr(pay)}${ex}${ordXPtxt(O)}.`,1);
+ if(S.stage<2&&S.stories>=3){S.stage=2;stageMsg()}}
+
+function finishTest(){const T=S.test;S.test=null;const C=CLIENTS.find(c=>c.id===T.c);
+ const sc=testBase(C)+rnd(-10,12);const r=rarIdx(sc);
+ if(r>=C.pass){S.cli[C.id]={st:'ok'};log(`<b>${esc(C.n)} берёт тебя!</b> Тестовое вышло ${RAR[r][0].toLowerCase()}. Их заказы теперь будут на доске.`,1);mail({kind:'info',act:1,text:`${C.n}: тестовое принято, можно брать их заказы.`});
+  const extra=ORD.filter(o=>o.c===C.id&&o.ok(S));if(extra.length&&S.board.length<6){const o=pick(extra);S.board.push({id:++S.uid,c:o.c,t:o.id,n:o.n,h:o.h,sk:o.sk,pay:o.pay,jr:o.jr,req:o.req,g:pick(genresOpen())})}}
+ else{S.cli[C.id]={st:'fail',cd:S.w+13};log(`${esc(C.n)} отказал после тестового: ${RAR[r][0].toLowerCase()}, а ждали ${RAR[C.pass][0].toLowerCase()}+. Снова можно через 13 недель.`,1)}}
+function workOrders(H){let used=0;
+ if(S.column){const t=Math.min(H,5/7);H-=t;used+=t;S.column.acc=(S.column.acc||0)+t}
+ if(S.test&&H>0){const T=S.test;const C=CLIENTS.find(c=>c.id===T.c);const use=Math.min(H,C.th-T.done);T.done+=use;used+=use;H-=use;for(const k of C.sk)addXP(k,use/C.sk.length*1.2);if(T.done>=C.th-0.001)finishTest()}
+ if(S.order&&H>0){const O=S.order;const om=perkOn('hack')?1.25:1;const use=Math.min(H,(O.h-O.done)/om);O.done+=use*om;used+=use;for(const k of O.sk)addXP(k,use/O.sk.length*1.2);if(O.done>=O.h-0.001)finishOrder()}
+ return used}
+
+// разбор купленной прочитанной книги: часы текущего дела, опыт обоим навыкам книги, один раз на книгу
+const anH=b=>Math.round(b.h*1.5);
+const anOk=b=>S.shelfB.includes(b.id)&&(S.readDone[b.id]||0)>0&&!S.anDone[b.id];
+function anTick(H){const A=S.an;if(!A||H<=0)return 0;const b=BOOKS.find(x=>x.id===A.id);const use=Math.min(H,anH(b)-A.done);A.done+=use;
+ if(A.done>=anH(b)-0.001){S.an=null;S.anDone[b.id]=1;const x=bkXP(b)*.6;addXP(b.k,x);addXP(b.k2,x);if(b.g)S.gxp[b.g]+=.5;
+  log(`Разобрал «${esc(b.t)}» по косточкам, с карандашом на полях: ${SKN[b.k]} +${Math.round(x*XPK)}, ${SKN[b.k2]} +${Math.round(x*XPK)}${b.g?', опыт жанра '+b.g+' +0,5':''}.`,1)}
+ return use}
+
