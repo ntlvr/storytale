@@ -42,7 +42,7 @@ const BOOKS=[
 // цена, шанс перка и бонус «толстой книги» считаются от объёма (страниц).
 const PGH=35;BOOKS.forEach(b=>b.h=Math.max(2,Math.round(b.pg/PGH)));
 const BIG=400; // книга от 400 стр даёт ещё и бонус к прокачке на полгода
-const bkPrice=b=>(0.5+b.pg/370)*em()*(S&&S.job.on&&S.job.p==='shop'?.7:1);
+const bkPrice=b=>(2+b.pg/90)*em()*(S&&S.job.on&&S.job.p==='shop'?.7:1);
 const bkXP=b=>b.h*1.6;
 const perkChance=b=>Math.min(45,10+b.pg/37);
 const HOUSE=[{n:'Чердак',rent:5,ins:-1},{n:'Квартира',rent:15,ins:1},{n:'Свой дом',rent:4,ins:2,buy:3000},{n:'Ночлежка',rent:2,ins:-4}];

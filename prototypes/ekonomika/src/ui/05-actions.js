@@ -48,6 +48,7 @@ const A={
  dropord(){S.order=null},
  ordbest(){S.ordBest=!S.ordBest},
  collect(){makeCollection()},
+ bksort(d){S.bkSort=d.v},
  salesmin(){S.salesMin=!S.salesMin},
  test(d){const C=CLIENTS.find(c=>c.id===d.v);if(S.test||S.order||ordLv(C.sk)<C.req)return;const st=S.cli[C.id];if(st&&(st.st==='ok'||(st.st==='fail'&&S.w<st.cd)))return;const fee=C.fee*em();if(S.money<fee)return;S.money-=fee;S.test={c:C.id,done:0};log(`Записался на тестовое: ${esc(C.n)}${fee?' (дорога и костюм '+kr(fee)+')':''}.`)},
  droptest(){S.test=null},
@@ -69,7 +70,7 @@ const A={
  eduquit(){if(!S.edu.quit){S.edu.quit=1;return}const C=S.edu.cur;if(C){log(`Бросил: ${esc(EDU.find(e=>e.id===C.id).n)}.`,1);if(C.loan&&C.debt>0){const d=C.debt*LOAN_K;S.loan=(S.loan||0)+d;S.loanW=S.loan/LOAN_WK;log(`Кредит всё равно возвращать: ${kr(d)}, по ${kr(S.loanW)}/нед.`,1)}}S.edu.cur=null;S.edu.quit=0},
  eduexam(){if(S.w<S.edu.retry||S.money<20*em())return;S.money-=20*em();const ch=examChance();if(Math.random()*100<ch){S.edu.exam=true;S.edu.retry=0;log(`<b>Пересдал вступительный</b> (шанс ${ch}%). Университет открыт.`,1)}else{S.edu.retry=S.w+26;log(`Пересдача провалена (шанс ${ch}%). Следующая через полгода.`,1)}},
  ap(){S.autoPause=!S.autoPause},
- buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id))return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
+ buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id))return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);if(S.shopB)S.shopB=S.shopB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
  readb(d){startRead(d.v,false)},
  anb(d){const b=BOOKS.find(x=>x.id===d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=BOOKS.find(x=>x.id===S.an.id);log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
  libb(d){startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
