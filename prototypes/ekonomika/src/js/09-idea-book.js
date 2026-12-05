@@ -47,7 +47,12 @@ function cardHours(card){const e=eqEff();let sp=1+e.sp/100+(e.sps[card.skill]||0
 // v34 (PV): Сил больше нет — всё в Вдохновении. Предел вдохновения растёт с суммой уровней навыков;
 // выше 60 оно тает быстрее (−1,2% излишка в день), зато скорость и очки растут дальше, а выше 100 — ещё и шанс поднять тир.
 function strMult(){return 1}
-const inspCap=()=>Math.round(80+3*Math.max(0,SK.reduce((a,k)=>a+skI(k),0)-5));
+// v36 (PV): шкала до 99 999. Внутри S.insp — «уровень» 0..400; до 100 показываем как есть, дальше степенью:
+// 200 → 1 000, 300 → 10 000, 400 → 99 999. Притоки и траты считаются в уровнях, показ — в числах.
+const inspCap=()=>Math.round(80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1));
+const inspShow=(e=S.insp)=>Math.min(99999,Math.round(e<=100?e:100*Math.pow(10,(e-100)/100)));
+const inspFmt=e=>inspShow(e).toLocaleString('ru-RU');
+const inspCostShow=c=>Math.max(1,inspShow(S.insp)-inspShow(Math.max(0,S.insp-c)));
 const inspTier=()=>Math.max(0,(S.insp-100)/10);
 function netWeek(){const wh=S.book&&!S.book.paused?(S.sch.write+habEff().wr):0;return salary()+(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3?2*em():0)+(S.job.on&&S.job.p==='hotel'?[0,1,0,3,3][S.job.lvl]*em():0)-weekCost()-wh*inkCost()}
 // Вдохновение — нелинейный множитель (корень): быстро растёт со дна, у потолка почти не прибавляет

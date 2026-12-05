@@ -49,7 +49,7 @@ function bookPanel(){const B=S.book;if(!B)return `<div class="panel"><h2>Кни�
  return h}
 function ideasPanel(){const cap=foldCap();const g=genresOpen();
  let h=`<div class="panel"><h2>Папка идей <span class="mute small">${S.ideas.length}/${cap} (от Креативности)</span></h2>
- <div class="row">${g.map(x=>`<button data-act="idea" data-v="${esc(x)}" ${S.insp<ideaCost(x)?'disabled':''}>Новая идея: ${esc(x)} (−${ideaCost(x)} вдохн.)</button>`).join('')}</div>`;
+ <div class="row">${g.map(x=>`<button data-act="idea" data-v="${esc(x)}" ${S.insp<ideaCost(x)?'disabled':''}>Новая идея: ${esc(x)} (−${inspCostShow(ideaCost(x)).toLocaleString('ru-RU')} вдохн.)</button>`).join('')}</div>`;
  if(S.lastIdeaG)h+=`<p class="small mute">Идея в том же жанре, что прошлая (${esc(S.lastIdeaG)}), стоит вдвое дороже.</p>`;
  for(const I of S.ideas){h+=`<div class="letter"><b>${esc(I.title)}</b> · ${esc(I.g)} · ${rtag(I.rar)} · ${I.cards.length} карт.<details class="syn"><summary class="small">Синопсис</summary><span class="small">${I.syn.map(esc).join(' ')}</span></details>
   <div class="small mute">${SK.map(k=>SKS[k]+' '+I.cards.filter(c=>c.skill===k).length).join(' · ')} · придумана ${dateStr(I.created)}</div>
