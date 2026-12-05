@@ -20,6 +20,6 @@ function jobNeed(){if(PROF[S.job.p].odd||PROF[S.job.p].taxi)return Infinity;retu
 function salary(){if(!S.job.on||!S.job.p)return 0;let s=PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]*em();if(S.job.part)s/=2;return s}
 // «Положение обязывает»: на каждой ступени выше первой +1,5 кр/нед (костюм, обеды, взносы) — карьера не копит денег
 const rankCost=()=>S.job.on&&S.job.p&&!PROF[S.job.p].odd?S.job.lvl*1.5:0;
-function weekCost(){return (HOUSE[S.house].rent+FOOD[S.food].c+cabEff().food+1+rankCost())*em()+salary()*.15}
+function weekCost(){return (HOUSE[S.house].rent+FOOD[S.food].c+cabEff().food+1+rankCost())*em()+salary()*.15+loanPay()-stipend()}
 function genresOpen(){if(S.stage>=4)return GL.slice();if(S.stage>=3)return Array.from(new Set([S.startG,...BASEG]));return [S.startG]}
 
