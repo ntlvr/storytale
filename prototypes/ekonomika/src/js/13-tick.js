@@ -41,8 +41,8 @@ function weekTick(){if(S.ended)return;S.w++;
   const o=ms.pub;if(o&&ms.stat==='signed'){if(o.paid===1&&S.w>=o.next){S.money+=o.adv/3;incWrite(o.adv/3);o.paid=2}if(S.w>=o.release){if(o.paid===2){S.money+=o.adv/3;incWrite(o.adv/3);o.paid=3}release(ms)}}}
  // продажи
  let soldAll=0;
- for(const b of S.books){const s=b.sale;if(!s||s.done)continue;s.wk++;let cp=s.wk<=4?s.start/4:s.last*s.dec;s.last=cp;if(S.prize>S.w)cp*=1.3;cp=Math.round(cp);
-  if(s.wk>4&&cp<15){s.done=true;log(`«${esc(b.title)}» ушла из магазинов. Всего ${s.total.toLocaleString('ru-RU')} экз.`);continue}
+ for(const b of S.books){const s=b.sale;if(!s||s.done)continue;s.wk++;let cp=s.wk<=4?s.start/4:s.last*s.dec;s.last=cp;s.fl=(s.fl==null?tailFloor(b):s.fl*tailKeep(b));const back=s.wk>4&&s.fl>cp;if(back)cp=s.fl;const bp=s.bump||0;s.bump=bp*.8;if(s.bump<1)s.bump=0;cp+=bp;if(S.prize>S.w)cp*=1.3;cp=Math.round(cp);s.tail=back?1:0;
+  if(s.wk>4&&cp<15){s.done=true;s.back=0;log(`«${esc(b.title)}» ушла из магазинов. Всего ${s.total.toLocaleString('ru-RU')} экз.`);continue}
   s.total+=cp;soldAll+=cp;const rev=cp*s.price;s.earned+=rev*b.pub.roy;
   const owe=Math.max(0,s.earned-b.pub.adv)-s.paidRoy;if(owe>0){S.money+=owe;s.paidRoy+=owe;incWrite(owe)}
   S.fans[b.g]+=cp*(.03+.07*b.read/100)*(b.combos||[]).reduce((a,id)=>a*((CBM[id]&&CBM[id].e.fans)||1),1);
