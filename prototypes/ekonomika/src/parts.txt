@@ -22,6 +22,7 @@ js/11-orders-analysis.js
 js/12-reading-stages.js
 js/13-tick.js
 js/14-save-speed.js
+js/15-runlog.js
 ui/00-frame.js
 ui/01-desk.js
 ui/02-life-job-orders.js

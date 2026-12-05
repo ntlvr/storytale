@@ -31,6 +31,8 @@ const A={
  raw(){finishBook(true);setSpeed(0)},
  title(d){shipBook(S.modal.titles[+d.v])},
  mclose(){S.modal=null},
+ runlog(){S.modal={kind:'log'};setSpeed(0)},
+ copylog(){const t=runLogText();try{navigator.clipboard.writeText(t).then(()=>{S.logCopied=1;render()},()=>{S.logCopied=-1;render()})}catch(e){S.logCopied=-1}},
  focus(d){S.focus=d.v;fixSched()},
  hab(d){const i=S.hab.indexOf(d.v);if(i>=0)S.hab.splice(i,1);else S.hab.push(d.v);fixSched()},
  house(d){const i=+d.v;const H=HOUSE[i];if(H.buy&&S.house!==2){const c=H.buy*em();if(S.money<c)return;S.money-=c;log(`Купил свой дом за ${kr(c)}.`,1)}S.house=i},
@@ -70,7 +72,7 @@ const A={
  anb(d){const b=BOOKS.find(x=>x.id===d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=BOOKS.find(x=>x.id===S.an.id);log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
  libb(d){startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
 };
-const fire=el=>{const a=A[el.dataset.act];if(!a)return;a(el.dataset);if(S)save();render()};
+const fire=el=>{const a=A[el.dataset.act];if(!a)return;if(S)traceAct(el.dataset.act,el.dataset);a(el.dataset);if(S)save();render()};
 // кнопки срабатывают на нажатие: на большой скорости экран перерисовывается быстрее, чем успевает пройти обычный клик
 document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(k&&S)S[k]=ev.target.open},true);
 document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
