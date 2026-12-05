@@ -1,0 +1,36 @@
+</style>
+
+<div class="sheet" id="sheet">
+  <header class="top">
+    <div class="brand">Битва на странице<small>черновик №<span id="draftNo">1</span></small></div>
+    <div class="label">прототип · один бой · без экономики</div>
+  </header>
+
+  <details class="author" id="authorPanel">
+    <summary>Навыки автора <span class="sum" id="skillSum"></span></summary>
+    <div class="skills" id="skills"></div>
+    <div class="simrow">
+      <button class="btn small" id="simBtn" type="button">Прогнать 1000 боёв без вмешательства</button>
+      <div class="simout" id="simOut">Проверка баланса для текущих навыков, жанра, героя и злодея.</div>
+    </div>
+    <div class="simrow">
+      <label class="btn small" for="handFile">Загрузить таблицу шаблонов (.xlsx)</label><input type="file" id="handFile" accept=".xlsx" hidden>
+      <button class="btn small" id="handReset" type="button">Сбросить ручные варианты</button>
+      <div class="simout" id="handOut"></div>
+    </div>
+  </details>
+
+  <div class="world calm" id="world">
+    <canvas id="cv" width="960" height="540" aria-label="Мир книги"></canvas>
+    <div class="hud">
+      <div class="side h"><div class="nm" id="nm-hero"></div><div class="rl" id="rl-hero"></div><div class="pbar"><i id="hpg-hero"></i><b id="hp-hero"></b></div><div class="num" id="hpn-hero"></div><div class="tags" id="st-hero"></div></div>
+      <div class="center" id="wcenter"></div>
+      <div class="side v"><div class="nm" id="nm-villain"></div><div class="rl" id="rl-villain"></div><div class="pbar"><i id="hpg-villain"></i><b id="hp-villain"></b></div><div class="num" id="hpn-villain"></div><div class="tags" id="st-villain"></div></div>
+    </div>
+    <div class="evplate" id="evPlate"><div class="t" id="evTitle"></div><div class="x" id="evText"></div><div class="l" id="evLast"></div></div>
+    <button type="button" class="tgt h" id="f-hero" aria-label="Бросить карту на героя"><span>на героя</span></button>
+    <button type="button" class="tgt v" id="f-villain" aria-label="Бросить карту на злодея"><span>на злодея</span></button>
+  </div>
+  <main id="view"></main>
+</div>
+

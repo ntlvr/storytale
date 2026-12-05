@@ -1,0 +1,566 @@
+<title>Шаблоны книги</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a writer, long sessions
+   IDEA a galley proof in violet ink: original line, then four takes of it by quality
+   PICTURE the live list of cards itself, each with rendered previews under the takes
+   COLOUR white paper, violet ink dominant, red pencil for warnings, four tier hues
+   TYPE Literata for prose being written, Onest for interface, JetBrains Mono for keys
+   LAYOUT violet header band with progress; sticky filter column left, cards right; phone: filters fold above */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121120);--panel:light-dark(#f1f0fb,#1b1a31);--card:light-dark(#ffffff,#18172b);--line:light-dark(#dddbef,#2e2c4d);
+--ink:light-dark(#1c1a3d,#e9e8ff);--soft:light-dark(#5d5a86,#a9a6d4);--violet:light-dark(#3a33b8,#a49dff);--band:light-dark(#2a2490,#1f1b5e);--bandink:#f3f2ff;
+--red:light-dark(#c9341f,#ff7a63);--orig:light-dark(#f7f6fd,#201f38);--mark:light-dark(#e7e4ff,#34306a);
+--t-awful:light-dark(#c9341f,#ff7a63);--t-bad:light-dark(#c47a0c,#f0b04a);--t-mid:light-dark(#2f6bd6,#7fb0ff);--t-high:light-dark(#3a33b8,#b8b2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:var(--bandink);padding-block:22px 20px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;max-width:1480px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,44px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 0;opacity:.85;font-size:15px}
+.big{font:600 clamp(30px,4vw,44px)/1 Literata,serif;white-space:nowrap}
+.big small{font:400 15px Onest,sans-serif;opacity:.85;margin-left:6px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgb(255 255 255/.16);margin-top:10px;width:min(420px,100%)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px;opacity:.92}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.hb{background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.3);color:var(--bandink);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+.hb:hover{background:rgb(255 255 255/.22)}
+.sync{font-size:13px;opacity:.9;margin-left:4px}
+.sync.err{color:#ffb4a8;opacity:1}
+.msg{font-size:14px;margin-top:8px;min-height:0}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;max-width:1480px;margin:0 auto;padding-block:22px 60px}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border-radius:12px;padding:16px}
+aside summary{font-weight:700;cursor:pointer;list-style:none}
+aside summary::-webkit-details-marker{display:none}
+.f{margin-top:14px}
+.f>label,.lab{display:block;font-size:13px;color:var(--soft);margin-bottom:5px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:5px 10px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--bg)}
+select,input[type=search]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:15px}
+.groups{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:left;background:none;border:0;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:14px}
+.gr:hover,.gr[aria-current=true]{background:var(--mark)}
+.gr span:last-of-type{color:var(--soft);font-variant-numeric:tabular-nums;font-size:13px}
+.gr em{grid-column:1/-1;display:block;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.gr em i{display:block;height:100%;background:var(--violet)}
+details.help{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+details.help p{margin:8px 0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}
+.top h2{font:600 22px/1.2 Literata,serif;margin:0}
+.top span{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;margin-bottom:16px}
+.ch{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.pr{font-weight:700;font-size:12px;border-radius:5px;padding:1px 7px;background:var(--violet);color:var(--bg)}
+.pr.B{background:var(--soft)}.pr.C{background:var(--line);color:var(--ink)}
+.where{font-weight:500}
+.gen{font-size:13px;color:var(--soft)}
+.skb{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.skb.sk-style{color:#8b6fd6}.skb.sk-plot{color:#5b8fd6}.skb.sk-chars{color:#b9852f}.skb.sk-dialog{color:#4fa37a}
+.card.ck-style{border-left:5px solid #b9a6ec}.card.ck-plot{border-left:5px solid #7fa8e6}.card.ck-chars{border-left:5px solid #e2b85e}.card.ck-dialog{border-left:5px solid #74c79e}
+.key{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--soft);background:none;border:0;cursor:pointer;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere;text-align:right}
+.key:hover{background:var(--mark)}
+.dots{display:flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
+.orig{background:var(--orig);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;margin-top:10px;font:16px/1.5 Literata,serif}
+.orig ol{margin:0;padding-left:20px}
+.orig .rn{font:12px Onest,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.ph{font-family:"JetBrains Mono",monospace;font-size:.8em;background:var(--mark);border-radius:4px;padding:0 3px;color:var(--violet)}
+.chips{display:grid;gap:5px;margin-top:10px}
+.chips .lab{margin:0 4px 0 0;display:inline}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:5px;padding:2px 6px;cursor:pointer;color:var(--violet)}
+.chip:hover{border-color:var(--violet)}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:12px}
+.tier{border-top:3px solid var(--tc);padding-top:6px}
+.tl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13px}
+.tl b{color:var(--tc);font-size:14px}
+.tl span{color:var(--soft)}
+.var{position:relative;margin-top:6px}
+textarea{display:block;width:100%;resize:none;overflow:hidden;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 30px 8px 10px;background:var(--bg);font:16px/1.45 Literata,Georgia,serif}
+textarea:focus{outline:2px solid var(--tc);outline-offset:0;border-color:transparent}
+.del{position:absolute;right:4px;top:6px;border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px;line-height:1;width:24px;height:24px;border-radius:5px}
+.del:hover{background:var(--mark);color:var(--red)}
+.pv{font:14px/1.45 Literata,serif;color:var(--soft);margin:4px 2px 0}
+.pv mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}
+.pv.gen{font-style:italic;opacity:.8}
+.warn{font-size:13px;color:var(--red);margin:3px 2px 0}
+.soft{font-size:13px;color:var(--t-bad);margin:3px 2px 0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}
+.fix{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid currentColor;background:none;color:inherit;border-radius:5px;padding:1px 6px;cursor:pointer}
+.fix:hover{background:var(--mark)}
+.cg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cg .lab{min-width:64px}
+.chip.on{background:var(--mark);border-color:var(--violet)}
+.add{margin-top:6px;border:1px dashed var(--line);background:none;border-radius:7px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--soft)}
+.add:hover{color:var(--tc);border-color:var(--tc)}
+.note{margin-top:12px;display:flex;gap:8px;align-items:center}
+.note input{flex:1;border:0;border-bottom:1px dashed var(--line);background:none;padding:4px 2px;font-size:14px;color:var(--soft)}
+.note input:focus{outline:none;border-bottom-color:var(--violet);color:var(--ink)}
+.more{display:block;margin:8px auto 0;border:1px solid var(--violet);color:var(--violet);background:none;border-radius:9px;padding:10px 22px;cursor:pointer;font-size:15px}
+.empty{padding:40px 10px;text-align:center;color:var(--soft)}
+.prev{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:1100px){.tiers{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1101px) and (max-width:1300px){.wrap{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.hd{grid-template-columns:minmax(0,1fr)}.key{margin-left:0;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.card.flash{animation:fl 1s}@keyframes fl{from{box-shadow:0 0 0 3px var(--violet)}to{box-shadow:none}}}
+</style>
+
+<header class="gut">
+  <div class="hd">
+    <div>
+      <h1>Шаблоны книги</h1>
+      <p class="sub">Пиши свои варианты фраз под четыре уровня навыка. Обычно уровень выбирает Стиль; у строк с цветной меткой его выбирает Сюжет, Персонажи или Диалоги. Пустая ячейка значит, что игра сгенерирует сама.</p>
+      <div class="acts">
+        <button class="hb" id="bXlsx" type="button">Скачать .xlsx</button>
+        <button class="hb" id="bJson" type="button">Скачать JSON</button>
+        <label class="hb" for="fImp">Загрузить .xlsx / JSON</label><input type="file" id="fImp" accept=".xlsx,.json" hidden>
+        <span class="sync" id="sync">Подключаюсь…</span>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+    <div>
+      <div class="big" id="bigN">0<small>из 0 ячеек</small></div>
+      <div class="bar" id="bar"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap gut">
+  <aside>
+    <details id="fold" open>
+      <summary>Фильтры и прогресс</summary>
+      <div class="f"><span class="lab">Лист</span><div class="seg" id="fSheet"></div></div>
+      <div class="f"><span class="lab">Приоритет</span><div class="seg" id="fPrio"></div></div>
+      <div class="f"><label for="fGenre">Жанр</label><select id="fGenre"></select></div>
+      <div class="f"><label for="fGrp" id="lGrp">Этап</label><select id="fGrp"></select></div>
+      <div class="f"><label for="fStat">Что показать</label><select id="fStat">
+        <option value="">Все строки</option><option value="empty">Совсем пустые</option><option value="part">Начатые</option><option value="done">Готовые (все 4 уровня)</option>
+        <option value="no-awful">Без «Ужасного»</option><option value="no-bad">Без «Плохого»</option><option value="no-mid">Без «Среднего»</option><option value="no-high">Без «Высокого»</option>
+      </select></div>
+      <div class="f"><label for="fQ">Поиск по тексту и ключу</label><input type="search" id="fQ" placeholder="например, гонец"></div>
+      <div class="f"><span class="lab">Предпросмотр: герой</span><div class="seg" id="pH"></div></div>
+      <div class="f"><span class="lab">Злодей (возлюбленный, подозреваемый)</span><div class="seg" id="pV"></div></div>
+      <div class="groups" id="groups"></div>
+      <details class="help">
+        <summary>Подстановки и правила</summary>
+        <p><code>{h}</code> герой. Падежи <code>{h.g}</code> кого, <code>{h.d}</code> кому, <code>{h.a}</code> вин., <code>{h.i}</code> кем. Местоимения <code>{h.p}</code> он/она, <code>{h.pg}</code> его/её, <code>{h.pd}</code> ему/ей, <code>{h.pa}</code>, <code>{h.pi}</code>, <code>{h.pni}</code> (с) ним/ней, <code>{h.png}</code> (у) него/неё, <code>{h.po}</code> (о) нём/ней.</p>
+        <p><code>{p}</code> группа: герой один или «герой и попутчик» (тогда мн. ч.: <code>{p?идёт|идёт|идёт|идут}</code>). <code>{v}</code> злодей, <code>{c}</code> попутчик, <code>{m}</code> противник этапа, <code>{o}</code> мотив, <code>{t}</code> цель карты. Падежи те же.</p>
+        <p>Род: <code>{h?вошёл|вошла}</code>; у злодея можно четыре: м|ж|ср|мн.</p>
+        <p><code>#ключ#</code> вставляет фразу из другой строки. В «Событиях» работают только h, v, m, их падежи и род.</p>
+        <p>Если у уровня есть хоть один твой вариант, игра берёт его примерно в 7 случаях из 10. Несколько вариантов в одном уровне чередуются. Опечатки «голоса» твой текст не трогают.</p>
+        <p>Метка «Сюжет», «Персонажи» или «Диалоги» у строки значит, что её уровень в книге выбирает этот навык, а не Стиль. У новых строк (реплики, вставки персонажей, ружья) генерированного запаса нет: игра всегда берёт вариант из таблицы, а пустой уровень заменяет ближайшим заполненным. Пока «Ужасный» и «Плохой» пусты, в игре стоят черновики Claude (они показаны в «Оригинале»).</p>
+        <p><b>Листы «Детектив · синопсис» и «Драма · синопсис»</b> — тексты нового движка, ключ совпадает с кодом (<code>det.inv.*</code>, <code>det.pack.*</code>, <code>dr.*</code>). Подстановки там свои, как в оригинале: <code>{H}</code> герой, <code>{V}</code> злодей, <code>{C}</code> попутчик, падежи <code>{H.g}</code> и т. п., род <code>{h:он|она}</code>, <code>{v:|а}</code>. Предпросмотр их не раскрывает. Основной текст пиши в «Средний»; остальные уровни по желанию. Если в оригинале несколько вариантов, твои варианты в уровне их заменяют.</p>
+        <p>Ctrl+Enter в поле переводит к следующей строке.</p>
+      </details>
+    </details>
+  </aside>
+  <main>
+    <div class="top"><h2 id="tTitle">Все строки</h2><span id="tCount"></span></div>
+    <div id="list"><div class="empty">Загружаю таблицу…</div></div>
+    <button class="more" id="more" type="button" hidden>Показать ещё</button>
+  </main>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TIERS = [["awful","Ужасный","Стиль 1–2"],["bad","Плохой","Стиль 3–4"],["mid","Средний","Стиль 5–7"],["high","Высокий","Стиль 8–10"]];
+const TK = TIERS.map(t => t[0]);
+// Чей навык выбирает уровень строки в книге (поле sk в rows.json): Стиль, Сюжет, Персонажи или Диалоги
+const SKN = {style:"Стиль", plot:"Сюжет", chars:"Персонажи", dialog:"Диалоги"};
+const skOf = r => SKN[r.sk] ? r.sk : "style";
+const GENRES = ["Фэнтези","Детектив","Приключения","Любовный роман","Хоррор","Драма","все жанры"];
+const STAGES = ["Обычный мир","Зов","Отказ от зова","Наставник","Порог","Испытания и союзники","Приближение","Главное испытание","Награда","Дорога назад","Воскрешение","Возвращение с эликсиром","Встреча с редким попутчиком"];
+const PAGE = 20;
+const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } };
+
+/* ---------- образцы для предпросмотра ---------- */
+const F = ["n","g","d","a","i"];
+const PRON = {m:"он|его|ему|его|им|ним|него|нём", f:"она|её|ей|её|ей|ней|неё|ней", n:"оно|его|ему|его|им|ним|него|нём", p:"они|их|им|их|ими|ними|них|них"};
+const ent = (forms, gen) => { const o = {gen}; forms.split("|").forEach((x, i) => o[F[i]] = x); const p = PRON[gen].split("|"); ["p","pg","pd","pa","pi","pni","png","po"].forEach((k, i) => o[k] = p[i]); return o; };
+const HEROES = {m: ent("Эдгар|Эдгара|Эдгару|Эдгара|Эдгаром","m"), f: ent("Лина|Лины|Лине|Лину|Линой","f")};
+const VILLAINS = {m: ent("Морган|Моргана|Моргану|Моргана|Морганом","m"), f: ent("Ведьма|Ведьмы|Ведьме|Ведьму|Ведьмой","f"), n: ent("Чудовище|Чудовища|Чудовищу|Чудовище|Чудовищем","n"), p: ent("Близнецы|Близнецов|Близнецам|Близнецов|Близнецами","p")};
+const OTHER = {p: ent("Эдгар и бард|Эдгара и барда|Эдгару и барду|Эдгара и барда|Эдгаром и бардом","p"), c: ent("Бард|Барда|Барду|Барда|Бардом","m"), m: ent("Страж моста|Стража моста|Стражу моста|Стража моста|Стражем моста","m"), o: ent("медальон|медальона|медальону|медальон|медальоном","m"), t: ent("злодей|злодея|злодею|злодея|злодеем","m")};
+const GI = {m:0, f:1, n:2, p:3};
+const ui = Object.assign({sheet:"", prio:"", genre:"", grp:"", stat:"", q:"", h:"m", v:"m"}, LS("tpl-ui") || {});
+ui.q = "";
+
+let CAT = [], BYKEY = {}, SHEETS = {};
+let STATE = LS("tpl-cache") || {};           // key -> {awful:[],bad:[],mid:[],high:[],note}
+let OFFLINE_DIRTY = new Set(LS("tpl-dirty") || []);
+let db = null, coll = null, shown = PAGE, lastTA = null;
+
+const blank = () => ({awful:[], bad:[], mid:[], high:[], note:""});
+const st = k => STATE[k] || (STATE[k] = blank());
+const has = (k, t) => (STATE[k]?.[t] || []).some(x => x.trim());
+const filled = k => TK.filter(t => has(k, t)).length;
+
+function render(t, ents){ // подстановки как в генераторе книги
+  const mk = s => `<mark>${s}</mark>`;
+  return esc(t)
+    .replace(/#([\w.$]+)#/g, (_, name) => mk(esc(macro(name))))
+    .replace(/\{@\w+\}/g, "")
+    .replace(/\{(\w)\?([^}]*)\}/g, (_, e, opts) => { const o = opts.split("|"), en = ents[e]; if (!en) return "{" + e + "?…}"; return o[Math.min(GI[en.gen] || 0, o.length - 1)]; })
+    .replace(/\{(\w)(?:\.(\w+))?\}/g, (m, e, c) => { const en = ents[e]; return en ? mk(en[c || "n"] || en.n) : m; });
+}
+function macro(name){
+  const re = new RegExp("^" + name.replace(/\./g, "\\.").replace(/\$[RF]/g, "[^.]+") + "$");
+  const r = CAT.find(x => re.test(x.k)); if (!r) return "#" + name + "#";
+  return splitOrig(r.o)[0].replace(/\{[^}]*\}|#[^#]*#/g, "…");
+}
+const splitOrig = o => { const p = o.split(/\n?\s*\d+\)\s+/).map(s => s.trim()).filter(Boolean); return p.length ? p : [o]; };
+const phs = t => [...new Set((t.match(/\{[^}]+\}|#[\w.$]+#/g) || []))];
+const ents = () => Object.assign({h: HEROES[ui.h], v: VILLAINS[ui.v]}, OTHER);
+
+function check(text, row){
+  const w = [], ev = row.s === "e";
+  if ((text.match(/\{/g) || []).length !== (text.match(/\}/g) || []).length) w.push("непарные фигурные скобки");
+  if (row.raw){ // тексты движка: свои подстановки ({H}, {V.g}, {h:он|она}); сверяем только с оригиналом
+    const inO = new Set(phs(row.o)), bad = phs(text).filter(x => x[0] === "{" && !inO.has(x) && !/^\{\w+:/.test(x));
+    if (bad.length) w.push("нет в оригинале: " + bad.join(" ") + " (проверь, что движок такое знает)");
+    return w;
+  }
+  for (const m of text.matchAll(/\{(\w)(?:\.(\w+))?\}/g)){
+    if (!"hvcmotp".includes(m[1])) w.push(`{${m[1]}} нет такой подстановки`);
+    else if (ev && !"hvm".includes(m[1])) w.push(`{${m[1]}} в «Событиях» не работает`);
+    else if (m[2] && !(m[2] in HEROES.m)) w.push(`.${m[2]} нет такого падежа`);
+    else if (ev && m[2] && !"gdai".includes(m[2])) w.push(`{${m[1]}.${m[2]}} в «Событиях» не работает`);
+  }
+  for (const m of text.matchAll(/\{(\w)\?([^}]*)\}/g)){ if (m[2].split("|").length > 4) w.push("больше четырёх вариантов рода"); if (ev && !"hv".includes(m[1])) w.push(`{${m[1]}?…} в «Событиях» не работает`); }
+  for (const m of text.matchAll(/#([\w.$]+)#/g)) if (macro(m[1]) === "#" + m[1] + "#") w.push(`#${m[1]}# такого ключа нет`);
+  return [...new Set(w)];
+}
+
+/* ---------- фильтры ---------- */
+function rowsFiltered(){
+  const q = ui.q.trim().toLowerCase();
+  return CAT.filter(r => (!ui.sheet || r.s === ui.sheet) && (!ui.prio || r.p === ui.prio) && (!ui.genre || r.g === ui.genre) && (!ui.grp || r.grp === ui.grp)
+    && (!ui.stat || (ui.stat === "empty" ? filled(r.k) === 0 : ui.stat === "part" ? filled(r.k) > 0 && filled(r.k) < 4 : ui.stat === "done" ? filled(r.k) === 4 : !has(r.k, ui.stat.slice(3))))
+    && (!q || (r.k + " " + r.o + " " + r.w + " " + TK.map(t => st(r.k)[t].join(" ")).join(" ") + " " + st(r.k).note).toLowerCase().includes(q)));
+}
+function seg(el, items, cur, on){
+  el.innerHTML = items.map(([v, n]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(n)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b) on(b.dataset.v); };
+}
+function groupsOf(sheet){
+  const g = [...new Set(CAT.filter(r => !sheet || r.s === sheet).map(r => r.grp))];
+  return sheet === "b" ? g : g.sort((a, b) => (STAGES.indexOf(a) + 1 || 99) - (STAGES.indexOf(b) + 1 || 99));
+}
+function drawFilters(){
+  seg($("#fSheet"), [["", "Все"], ...Object.entries(SHEETS)], ui.sheet, v => { ui.sheet = v; ui.grp = ""; refresh(); });
+  seg($("#fPrio"), [["", "Все"], ["A","A"], ["B","B"], ["C","C"]], ui.prio, v => { ui.prio = v; refresh(); });
+  seg($("#pH"), [["m", "Эдгар (м)"], ["f", "Лина (ж)"]], ui.h, v => { ui.h = v; drawFilters(); drawList(false); saveUi(); });
+  seg($("#pV"), [["m","Морган"],["f","Ведьма"],["n","Чудовище"],["p","Близнецы"]], ui.v, v => { ui.v = v; drawFilters(); drawList(false); saveUi(); });
+  $("#fGenre").innerHTML = `<option value="">Все жанры</option>` + GENRES.filter(g => CAT.some(r => r.g === g)).map(g => `<option ${g === ui.genre ? "selected" : ""}>${esc(g)}</option>`).join("");
+  $("#lGrp").textContent = ui.sheet === "e" ? "Этап пути героя" : ui.sheet === "b" ? "Раздел книги" : "Этап или раздел";
+  $("#fGrp").innerHTML = `<option value="">Все</option>` + groupsOf(ui.sheet).map(g => `<option ${g === ui.grp ? "selected" : ""}>${esc(g)}</option>`).join("");
+  $("#fStat").value = ui.stat;
+}
+function drawGroups(){
+  const base = CAT.filter(r => (!ui.sheet || r.s === ui.sheet) && (!ui.genre || r.g === ui.genre) && (!ui.prio || r.p === ui.prio));
+  $("#groups").innerHTML = `<span class="lab">Заполнено по разделам</span>` + groupsOf(ui.sheet).map(g => {
+    const rs = base.filter(r => r.grp === g); if (!rs.length) return "";
+    const n = rs.reduce((a, r) => a + filled(r.k), 0), tot = rs.length * 4;
+    return `<button type="button" class="gr" data-g="${esc(g)}" aria-current="${g === ui.grp}"><span>${esc(g)}</span><span>${n}/${tot}</span><em><i style="width:${(n / tot * 100).toFixed(1)}%"></i></em></button>`;
+  }).join("");
+}
+$("#groups").onclick = e => { const b = e.target.closest(".gr"); if (!b) return; ui.grp = ui.grp === b.dataset.g ? "" : b.dataset.g; refresh(); };
+function drawTotals(){
+  const tot = CAT.length * 4, by = TK.map(t => CAT.filter(r => has(r.k, t)).length), n = by.reduce((a, b) => a + b, 0);
+  const done = CAT.filter(r => filled(r.k) === 4).length;
+  $("#bigN").innerHTML = `${n}<small>из ${tot} ячеек · ${done} строк готово</small>`;
+  const col = t => ({awful:"#ff7a63", bad:"#f0b04a", mid:"#7fb0ff", high:"#e2deff"})[t];
+  $("#bar").innerHTML = TK.map((t, i) => `<i style="width:${by[i] / tot * 100}%;background:${col(t)}"></i>`).join("");
+  $("#legend").innerHTML = TIERS.map(([t, n], i) => `<span><b style="background:${col(t)}"></b>${n} ${by[i]}/${CAT.length}</span>`).join("");
+}
+function saveUi(){ LS("tpl-ui", Object.assign({}, ui, {q:""})); }
+function refresh(){ shown = PAGE; drawFilters(); drawGroups(); drawList(true); saveUi(); }
+$("#fGenre").onchange = e => { ui.genre = e.target.value; refresh(); };
+$("#fGrp").onchange = e => { ui.grp = e.target.value; refresh(); };
+$("#fStat").onchange = e => { ui.stat = e.target.value; refresh(); };
+let qT; $("#fQ").oninput = e => { clearTimeout(qT); qT = setTimeout(() => { ui.q = e.target.value; shown = PAGE; drawList(true); }, 200); };
+if (matchMedia("(max-width:820px)").matches) $("#fold").open = false;
+
+/* ---------- карточки ---------- */
+const CHIP_GROUPS = {
+  e:[["Герой",["{h}","{h.g}","{h.d}","{h.a}","{h.i}","{h?|а}","{h?он|она}","{h?ему|ей}","{h?его|её}"]],
+     ["Злодей",["{v}","{v.g}","{v.d}","{v.a}","{v.i}","{v?|а|о|и}","{v?он|она|оно|они}"]],
+     ["Этап",["{m}"]]],
+  b:[["Герой",["{h}","{h.g}","{h.d}","{h.a}","{h.i}","{h?|а}","{h.p}","{h.pg}","{h.pd}","{h.pa}","{h.pi}","{h.pni}","{h.png}","{h.po}"]],
+     ["Злодей",["{v}","{v.g}","{v.d}","{v.a}","{v.i}","{v.po}","{v?|а|о|и}"]],
+     ["Другие",["{p}","{p.a}","{p?идёт|идёт|идёт|идут}","{m}","{c}","{c.g}","{c.a}","{c.i}","{o}","{o.a}","{o.i}","{t}","{t.a}","{t.g}","{t.d}"]]]};
+const CHIP_TIP = {h:"герой", v:"злодей", m:"противник этапа", c:"попутчик", o:"мотив, предмет героя", t:"цель карты", g:"кого/чего", d:"кому", a:"кого (вин.)", i:"кем", p:"он/она", pg:"его/её", pd:"ему/ей", pa:"его/её (вин.)", pi:"им/ей", pni:"(с) ним/ней", png:"(у) него/неё", po:"(о) нём/ней"};
+const chipTip = c => { const m = c.match(/^\{(\w)(?:\.(\w+))?\}$/); if (m) return CHIP_TIP[m[1]] + (m[2] ? ", " + CHIP_TIP[m[2]] : ""); const q = c.match(/^\{(\w)\?/); return q ? "род: " + CHIP_TIP[q[1]] + " (варианты через |: м|ж, у злодея м|ж|ср|мн)" : "из оригинала"; };
+/* ---------- мягкие подсказки: род и пропавшие имена ---------- */
+const ENT_NAME = {p:"группа", h:"герой", v:"злодей", m:"противник этапа", c:"попутчик", o:"мотив", t:"цель карты"};
+const NOT_VERB = new Set("стол угол пол зал вокзал канал металл генерал адмирал сигнал материал финал журнал портал бокал подвал идеал скандал капитал футбол котёл котел орёл орел осёл осел посол козёл козел дятел пепел узел ангел дьявол апостол престол глагол мол тыл пыл ил сокол кол вол шакал тролль бал пенал квартал коралл кристалл фестиваль перевал обвал привал запал провал завал накал оскал овал хвал".split(" "));
+const SHORT = new Set("был уверен готов должен рад один сам жив прав виноват счастлив нужен болен свободен женат спокоен силён силен смел горд зол".split(" "));
+const IRREG = {"сжёг":["сожгла","сожгло","сожгли"], "сжег":["сожгла","сожгло","сожгли"], "смог":["смогла","смогло","смогли"], "мог":["могла","могло","могли"], "помог":["помогла","помогло","помогли"], "лёг":["легла","легло","легли"], "лег":["легла","легло","легли"], "привык":["привыкла","привыкло","привыкли"], "достиг":["достигла","достигло","достигли"], "проник":["проникла","проникло","проникли"]};
+const PRON_F = {"он":["она","оно","они"], "ему":["ей","ему","им"], "его":["её","его","их"], "него":["неё","него","них"], "ним":["ней","ним","ними"], "нём":["ней","нём","них"]};
+function forms(w){ // м → [ж, ср, мн]
+  const l = w.toLowerCase();
+  if (PRON_F[l]) return PRON_F[l];
+  if (IRREG[l]) return IRREG[l];
+  if (l === "должен") return ["должна","должно","должны"];
+  if (l === "один") return ["одна","одно","одни"];
+  if (/шёл$/.test(l)){ const b = l.slice(0, -3); return [b + "шла", b + "шло", b + "шли"]; }
+  if (/ёл$/.test(l)){ const b = l.slice(0, -2); return [b + "ела", b + "ело", b + "ели"]; }
+  if (/лся$/.test(l)){ const b = l.slice(0, -2); return [b + "ась", b + "ось", b + "ись"]; }
+  if (/л$/.test(l)) return [l + "а", l + "о", l + "и"];
+  if (/ый$/.test(l)){ const b = l.slice(0, -2); return [b + "ая", b + "ое", b + "ые"]; }
+  if (/ой$/.test(l)){ const b = l.slice(0, -2); return [b + "ая", b + "ое", /[кгхжшчщ]$/.test(b) ? b + "ие" : b + "ые"]; }
+  if (/ий$/.test(l)){ const b = l.slice(0, -2), hard = /[кгхжшчщ]$/.test(b); return [b + (hard ? "ая" : "яя"), b + (hard ? "ое" : "ее"), b + "ие"]; }
+  const b = l.replace(/ё(?=н$)/, "е").replace(/е(?=н$)/, l === "силён" || l === "силен" ? "" : "е");
+  return [b + "а", b + "о", b + (/[кгхжшчщ]$/.test(b) ? "и" : "ы")];
+}
+const caseLike = (src, x) => src === src.toUpperCase() && src !== src.toLowerCase() ? x.toUpperCase() : /^[А-ЯЁ]/.test(src) ? x[0].toUpperCase() + x.slice(1) : x;
+function owner(before){ // чей это род: ближайшая подстановка в той же фразе
+  const sent = before.split(/[.!?…]\s/).pop(), m = [...sent.matchAll(/\{([hvmc])[.?}]/g)].pop();
+  return m ? m[1] : "h";
+}
+function genderFix(w, e){ const f = forms(w); const all = e === "h" ? [w, caseLike(w, f[0])] : [w, ...f.map(x => caseLike(w, x))]; return "{" + e + "?" + all.join("|") + "}"; }
+function soft(text, row){
+  const out = {miss:[], words:[]};
+  const want = new Set([...row.o.matchAll(/\{([hvmcot])[.?}]/g)].map(m => m[1])), have = new Set([...text.matchAll(/\{([hvmcot])[.?}]/g)].map(m => m[1]));
+  want.forEach(e => { if (!have.has(e)) out.miss.push(e); });
+  [...new Set(row.o.match(/\{@\w+\}/g) || [])].forEach(x => { if (!text.includes(x)) out.miss.push(x); });
+  const plain = text.replace(/\{[^}]*\}|#[^#]*#/g, m => " ".repeat(m.length)), seen = new Set();
+  const add = (w, idx) => { const k = w.toLowerCase(), e = owner(text.slice(0, idx)); if (seen.has(k) || (row.s === "e" && !"hv".includes(e))) return; seen.add(k); out.words.push({w, e}); };
+  for (const m of plain.matchAll(/[А-Яа-яЁё]+/g)){
+    const w = m[0], l = w.toLowerCase();
+    if (l.length < 2) continue;
+    if (PRON_F[l] || SHORT.has(l) || IRREG[l]) { add(w, m.index); continue; }
+    if (/(?:лся|[^л]л)$/.test(l) && l.length > 3 && !NOT_VERB.has(l)) { add(w, m.index); continue; }
+  }
+  for (const m of plain.matchAll(/(?:^|[^А-Яа-яЁё])(ты|он|сам|я|герой)\s+(?:(?:такой|очень|ваще|типа|прям|прямо|самый|не|был|стал)\s+)?([А-Яа-яЁё]{2,}(?:ый|ий|ой))(?![А-Яа-яЁё])/gi)){
+    if (!/^(такой|какой|другой|самый)$/i.test(m[2])) add(m[2], m.index + m[0].lastIndexOf(m[2]));
+  }
+  for (const m of text.matchAll(/([А-Яа-яЁё]{2,}(?:ый|ий|ой))\s+\{([hv])[}.]/g)){ // «Злой {v}»
+    const k = m[1].toLowerCase(); if (seen.has(k) || /^(такой|какой|другой|самый)$/.test(k)) continue; seen.add(k); out.words.push({w:m[1], e:m[2]});
+  }
+  return out;
+}
+function softHTML(text, row){
+  if (!text.trim() || row.raw) return "";
+  const s = soft(text, row); let h = "";
+  if (s.miss.length) h += `<p class="soft">В оригинале есть ${s.miss.map(e => e[0] === "{" ? esc(e) : `{${e}} (${ENT_NAME[e]})`).join(", ")}, а в варианте нет. Так и задумано?</p>`;
+  if (s.words.length) h += `<p class="soft">Проверь род, если это про ${s.words.some(x => x.e !== "h") ? "персонажа" : "героя"}: ${s.words.map(x => { const fx = genderFix(x.w, x.e); return ` <button type="button" class="fix" data-fix="${esc(x.w)}" data-to="${esc(fx)}" title="Заменить на ${esc(fx)}">${esc(x.w)} → ${esc(fx)}</button>`; }).join("")}</p>`;
+  return h;
+}
+function varHTML(r, t, i, text){
+  const w = text.trim() ? check(text, r) : [];
+  return `<div class="var"><textarea rows="1" data-k="${esc(r.k)}" data-t="${t}" data-i="${i}" aria-label="${t} вариант ${i + 1}" placeholder="${i ? "Ещё вариант" : "Твой вариант"}">${esc(text)}</textarea>`
+    + `<button type="button" class="del" data-del="${i}" data-t="${t}" title="Убрать вариант" aria-label="Убрать вариант">×</button>`
+    + `<p class="pv">${text.trim() ? render(text, ents()) : ""}</p>${w.map(x => `<p class="warn">${esc(x)}</p>`).join("")}${softHTML(text, r)}</div>`;
+}
+function tierHTML(r, [t, name, range]){
+  range = range.replace("Стиль", SKN[skOf(r)]);
+  const L = st(r.k)[t], list = L.length ? L : [""];
+  const gen = !L.some(x => x.trim()) ? `<p class="pv gen">${r.raw ? "Пусто, в игре стоит оригинал" : "Пусто, пойдёт генерированный: " + render(splitOrig(r.o)[0], ents())}</p>` : "";
+  return `<div class="tier" style="--tc:var(--t-${t})"><div class="tl"><b>${name}</b><span>${range}</span></div>`
+    + list.map((x, i) => varHTML(r, t, i, x)).join("") + gen
+    + `<button type="button" class="add" data-add="${t}">+ ещё вариант</button></div>`;
+}
+function cardHTML(r){
+  const o = splitOrig(r.o), S = st(r.k), inO = new Set(phs(r.o)), groups = r.raw ? [] : CHIP_GROUPS[r.s === "e" ? "e" : "b"], known = new Set(groups.flatMap(g => g[1])), extra = [...inO].filter(c => !known.has(c));
+  const chip = c => `<button type="button" class="chip${inO.has(c) ? " on" : ""}" data-ins="${esc(c)}" title="${esc(chipTip(c))}${inO.has(c) ? ", есть в оригинале" : ""}">${esc(c)}</button>`;
+  const hl = s => esc(s).replace(/\{[^}]*\}|#[\w.$]+#/g, m => `<span class="ph">${m}</span>`);
+  return `<article class="card ck-${skOf(r)}" data-card="${esc(r.k)}">
+    <div class="ch"><span class="pr ${esc(r.p)}" title="Приоритет">${esc(r.p)}</span><span class="where">${esc(r.s === "e" ? r.grp + (r.ev ? " · " + r.ev : "") : r.w)}</span>
+      <span class="gen">${esc(r.g)}</span><span class="skb sk-${skOf(r)}" title="Уровень этой строки в книге выбирает навык «${SKN[skOf(r)]}»">${SKN[skOf(r)]}</span><span class="dots" title="Заполнено уровней: ${filled(r.k)} из 4">${TK.map(t => `<i style="${has(r.k, t) ? `background:var(--t-${t});border-color:var(--t-${t})` : ""}"></i>`).join("")}</span>
+      <button type="button" class="key" data-copy="${esc(r.k)}" title="Скопировать ключ">${esc(r.k)}</button></div>
+    <div class="orig">${o.length > 1 ? `<span class="rn">Оригинал, ${o.length} варианта</span><ol>${o.map(x => `<li>${hl(x)}</li>`).join("")}</ol>` : `<span class="rn">Оригинал</span>${hl(o[0])}`}</div>
+    <div class="chips">${groups.map(([n, l]) => `<div class="cg"><span class="lab">${n}</span>${l.map(chip).join("")}</div>`).join("")}${extra.length ? `<div class="cg"><span class="lab">${r.raw ? "Подстановки" : "Из оригинала"}</span>${extra.map(chip).join("")}</div>` : ""}</div>
+    <div class="tiers">${TIERS.map(T => tierHTML(r, T)).join("")}</div>
+    <div class="note"><span class="lab" style="margin:0">Заметка</span><input type="text" data-note="${esc(r.k)}" value="${esc(S.note)}" placeholder="для себя, в игру не идёт" aria-label="Заметка"></div>
+  </article>`;
+}
+let CUR = [];
+function drawList(top){
+  CUR = rowsFiltered();
+  const parts = [ui.sheet ? SHEETS[ui.sheet] : "Все листы", ui.genre, ui.grp].filter(Boolean);
+  $("#tTitle").textContent = parts.join(" · ");
+  $("#tCount").textContent = `${CUR.length} строк, заполнено ${CUR.reduce((a, r) => a + filled(r.k), 0)} из ${CUR.length * 4} ячеек`;
+  $("#list").innerHTML = CUR.length ? CUR.slice(0, shown).map(cardHTML).join("") : `<div class="empty">Под эти фильтры строк нет.</div>`;
+  $("#more").hidden = CUR.length <= shown; $("#more").textContent = `Показать ещё ${Math.min(PAGE, CUR.length - shown)}`;
+  document.querySelectorAll("#list textarea").forEach(grow);
+  if (top) $("main").scrollIntoView({block:"start"});
+}
+$("#more").onclick = () => { const from = shown; shown += PAGE; const html = CUR.slice(from, shown).map(cardHTML).join(""); $("#list").insertAdjacentHTML("beforeend", html); document.querySelectorAll("#list textarea").forEach(grow); $("#more").hidden = CUR.length <= shown; $("#more").textContent = `Показать ещё ${Math.min(PAGE, CUR.length - shown)}`; };
+const grow = ta => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; };
+function redrawCard(k, focus){
+  const el = document.querySelector(`[data-card="${CSS.escape(k)}"]`); if (!el) return;
+  el.outerHTML = cardHTML(BYKEY[k]);
+  const nel = document.querySelector(`[data-card="${CSS.escape(k)}"]`);
+  nel.querySelectorAll("textarea").forEach(grow);
+  if (focus){ const ta = nel.querySelector(`textarea[data-t="${focus[0]}"][data-i="${focus[1]}"]`); if (ta){ ta.focus(); lastTA = ta; } }
+}
+function updateMeta(k){
+  const el = document.querySelector(`[data-card="${CSS.escape(k)}"] .dots`);
+  if (el) el.innerHTML = TK.map(t => `<i style="${has(k, t) ? `background:var(--t-${t});border-color:var(--t-${t})` : ""}"></i>`).join("");
+  drawTotals(); drawGroups();
+}
+
+const L = $("#list");
+L.addEventListener("input", e => {
+  const ta = e.target;
+  if (ta.dataset.note){ st(ta.dataset.note).note = ta.value; queue(ta.dataset.note, ["note"]); return; }
+  if (!ta.dataset.k) return;
+  const k = ta.dataset.k, t = ta.dataset.t, i = +ta.dataset.i, S = st(k);
+  while (S[t].length <= i) S[t].push(""); S[t][i] = ta.value; grow(ta);
+  const box = ta.parentElement, r = BYKEY[k];
+  box.querySelector(".pv").innerHTML = ta.value.trim() ? render(ta.value, ents()) : "";
+  box.querySelectorAll(".warn,.soft").forEach(x => x.remove());
+  (ta.value.trim() ? check(ta.value, r) : []).forEach(x => box.insertAdjacentHTML("beforeend", `<p class="warn">${esc(x)}</p>`));
+  box.insertAdjacentHTML("beforeend", softHTML(ta.value, r));
+  const g = box.parentElement.querySelector(".pv.gen"); if (g && S[t].some(x => x.trim())) g.remove();
+  queue(k, [t]); updateMeta(k);
+});
+L.addEventListener("focusin", e => { if (e.target.matches("textarea")) lastTA = e.target; });
+L.addEventListener("focusout", e => { const k = e.target.dataset?.k; if (k) setTimeout(() => { if (!document.activeElement?.closest?.(`[data-card="${CSS.escape(k)}"]`)) { const S = st(k); let ch = false; TK.forEach(t => { const c = S[t].filter(x => x.trim()); if (c.length !== S[t].length){ S[t] = c; ch = true; } }); if (ch || LATEST[k]) redrawCard(k); updateMeta(k); } }, 150); });
+L.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey) || !e.target.dataset.k) return; e.preventDefault();
+  const cards = [...document.querySelectorAll("#list .card")], i = cards.findIndex(c => c.dataset.card === e.target.dataset.k);
+  if (i + 1 >= cards.length && !$("#more").hidden) $("#more").click();
+  const next = document.querySelectorAll("#list .card")[i + 1]; if (!next) return;
+  const ta = [...next.querySelectorAll("textarea")].find(x => !x.value.trim()) || next.querySelector("textarea");
+  ta.focus(); next.scrollIntoView({block:"start", behavior:"smooth"});
+});
+L.addEventListener("mousedown", e => { if (e.target.closest(".chip,.fix")) e.preventDefault(); });
+L.addEventListener("click", e => {
+  const card = e.target.closest(".card"); if (!card) return; const k = card.dataset.card, S = st(k);
+  const add = e.target.closest("[data-add]"), del = e.target.closest("[data-del]"), ins = e.target.closest("[data-ins]"), cp = e.target.closest("[data-copy]");
+  if (add){ const t = add.dataset.add; if (!S[t].length) S[t].push(""); S[t].push(""); redrawCard(k, [t, S[t].length - 1]); }
+  if (del){ const t = del.dataset.t, i = +del.dataset.del; S[t].splice(i, 1); queue(k, [t]); redrawCard(k); updateMeta(k); }
+  if (ins){ let ta = lastTA && card.contains(lastTA) ? lastTA : card.querySelector("textarea"); const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a;
+    ta.setRangeText(ins.dataset.ins, a, b, "end"); ta.focus(); ta.dispatchEvent(new Event("input", {bubbles:true})); }
+  const fix = e.target.closest("[data-fix]");
+  if (fix){ const ta = fix.closest(".var").querySelector("textarea"), w = fix.dataset.fix, to = fix.dataset.to;
+    const v = ta.value, re = new RegExp("(^|[^А-Яа-яЁё{|?])" + w + "(?![А-Яа-яЁё|}])"); const m = v.match(re);
+    if (m){ const at = m.index + m[1].length; ta.setRangeText(to, at, at + w.length, "end"); ta.focus(); ta.dispatchEvent(new Event("input", {bubbles:true})); } }
+  if (cp){ navigator.clipboard?.writeText(cp.dataset.copy).then(() => say("Ключ скопирован: " + cp.dataset.copy), () => {}); }
+});
+
+/* ---------- сохранение ---------- */
+const DIRTY = new Map(), CHAIN = {};
+let syncState = "local";
+function setSync(t, err){ const s = $("#sync"); s.textContent = t; s.classList.toggle("err", !!err); }
+function say(t){ $("#msg").textContent = t; clearTimeout(say.t); say.t = setTimeout(() => $("#msg").textContent = "", 6000); }
+function cacheLocal(){ LS("tpl-cache", STATE); LS("tpl-dirty", [...OFFLINE_DIRTY]); LS("tpl-touch", Object.fromEntries([...TOUCH].map(([k, v]) => [k, [...v]]))); }
+function clean(k){ const S = st(k), o = {note: (S.note || "").trim()}; TK.forEach(t => o[t] = S[t].map(x => x.trim()).filter(Boolean)); return o; }
+const TOUCH = new Map(Object.entries(LS("tpl-touch") || {}).map(([k, v]) => [k, new Set(v)])), EXISTS = new Set(), LATEST = {};
+function touch(k, fields){ const s = TOUCH.get(k) || new Set(); fields.forEach(f => s.add(f)); TOUCH.set(k, s); }
+function queue(k, fields){
+  touch(k, fields || [...TK, "note"]);
+  clearTimeout(DIRTY.get(k)); DIRTY.set(k, setTimeout(() => flush(k), 700));
+  if (!coll){ OFFLINE_DIRTY.add(k); } setSync(coll ? "Сохраняю…" : "Сохранено только в этом браузере", !coll);
+  cacheLocal();
+}
+function flush(k){
+  DIRTY.delete(k); cacheLocal(); if (!coll) return Promise.resolve();
+  // пишем только поля, которые меняли здесь: чужие уровни (например, вписанные Claude) не затираются
+  const d = clean(k), r = BYKEY[k], fields = [...(TOUCH.get(k) || [])]; TOUCH.delete(k);
+  if (!fields.length) return Promise.resolve();
+  const part = {sh: r ? r.s : "x", t: Date.now()}; fields.forEach(f => part[f] = d[f]);
+  CHAIN[k] = (CHAIN[k] || Promise.resolve()).then(() => EXISTS.has(k) ? coll.doc(k).update(part) : coll.doc(k).set(Object.assign({}, LATEST[k] || {}, d, part)))
+    .then(() => { EXISTS.add(k); OFFLINE_DIRTY.delete(k); cacheLocal(); if (!DIRTY.size) setSync("Всё сохранено"); })
+    .catch(err => { touch(k, fields); OFFLINE_DIRTY.add(k); cacheLocal(); setSync(err?.code === "quota_exceeded" ? "База заполнена, правки пока в браузере" : "Не сохранилось, правки остаются в браузере", true); });
+  return CHAIN[k];
+}
+const busy = k => DIRTY.has(k) || document.activeElement?.closest?.(`[data-card="${CSS.escape(k)}"]`);
+function applyRemote(k, data){
+  if (data){ EXISTS.add(k); LATEST[k] = data; } else { EXISTS.delete(k); delete LATEST[k]; }
+  if (busy(k) || OFFLINE_DIRTY.has(k)){ // свои поля держим, чужие подтягиваем
+    const mine = TOUCH.get(k) || new Set(), S = st(k);
+    if (data) TK.forEach(t => { if (!mine.has(t) && Array.isArray(data[t])) S[t] = data[t].map(String); });
+    return;
+  }
+  const n = blank(); if (data){ TK.forEach(t => n[t] = Array.isArray(data[t]) ? data[t].map(String) : []); n.note = String(data.note || ""); }
+  const same = JSON.stringify(clean(k)) === JSON.stringify((() => { const o = {note:n.note.trim()}; TK.forEach(t => o[t] = n[t]); return o; })());
+  STATE[k] = n; if (!same) redrawCard(k);
+}
+async function connect(){
+  const timer = setTimeout(() => { if (syncState !== "db") setSync("База пока не отвечает, правки сохраняются в браузере", true); }, 10000);
+  try { db = await window.claude?.use?.("db"); } catch(e){ db = null; }
+  if (!db){ clearTimeout(timer); setSync("Нет связи с базой: сохраняется только в этом браузере", true); return; }
+  coll = db.collection("v");
+  let first = {};
+  Object.keys(SHEETS).concat("x").forEach(sh => {
+    coll.where("sh", "==", sh).limit(1000).onSnapshot(snap => {
+      clearTimeout(timer); syncState = "db";
+      if (!first[sh]){ first[sh] = 1; snap.docs.forEach(d => applyRemote(d.id, d.data())); for (const k of [...OFFLINE_DIRTY]) if ((BYKEY[k]?.s || "x") === sh) flush(k); }
+      else snap.docChanges().forEach(c => applyRemote(c.doc.id, c.type === "removed" ? null : c.doc.data()));
+      if (!DIRTY.size) setSync(snap.metadata?.fromCache ? "Показана копия, обновляю…" : "Всё сохранено");
+      cacheLocal(); drawTotals(); drawGroups();
+    }, err => setSync("Связь с базой потеряна, правки сохраняются в браузере", true));
+  });
+}
+
+/* ---------- экспорт и импорт ---------- */
+function exportObj(){ const o = {}; for (const k in STATE){ const d = clean(k); if (TK.some(t => d[t].length)){ o[k] = {}; TK.forEach(t => o[k][t] = d[t]); } } return o; }
+let dl = null;
+async function save(filename, data){
+  dl = dl || await Promise.resolve(window.claude?.use?.("downloads")).catch(() => null);
+  if (!dl){ say("Скачивание здесь недоступно. Открой страницу на claude.ai в браузере."); return; }
+  try { await dl.save({filename, data}); } catch(e){ if (e?.code !== "declined") say("Не получилось сохранить файл: " + (e?.message || e?.code)); }
+}
+const loadX = () => window.XLSX ? Promise.resolve() : new Promise((ok, bad) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = () => bad(new Error("не загрузилась библиотека xlsx")); document.head.appendChild(s); });
+$("#bJson").onclick = () => save("shablony-knigi.json", JSON.stringify(exportObj(), null, 1));
+$("#bXlsx").onclick = async () => {
+  try { await loadX(); } catch(e){ say(e.message); return; }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Таблица шаблонов «Битвы на странице»"],["Выгружено из редактора шаблонов. Лишние варианты одного уровня лежат в столбцах справа («Ужасный 2» и т. д.). Игра читает все столбцы, начинающиеся с названия уровня."]]), "Как заполнять");
+  for (const [s, name] of Object.entries(SHEETS)){
+    const rows = CAT.filter(r => r.s === s), extra = {}; TK.forEach(t => extra[t] = Math.max(1, ...rows.map(r => clean(r.k)[t].length)));
+    const head = ["Приоритет","Ключ","Жанр","Где звучит","Подстановки в оригинале","Оригинал (сейчас генерируется)", ...TIERS.map(([t, n, rg]) => `${n} (${rg})`), "Заметки"];
+    TIERS.forEach(([t, n]) => { for (let i = 2; i <= extra[t]; i++) head.push(`${n} ${i}`); });
+    const aoa = [head, ...rows.map(r => { const d = clean(r.k), line = [r.p, r.k, r.g, r.w, phs(r.o).join(" "), r.o, ...TK.map(t => d[t][0] || ""), d.note];
+      TK.forEach(t => { for (let i = 1; i < extra[t]; i++) line.push(d[t][i] || ""); }); return line; })];
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = head.map((h, i) => ({wch: i < 4 ? [6, 28, 14, 40][i] : 40}));
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  }
+  save("shablony-knigi.xlsx", new Blob([XLSX.write(wb, {type:"array", bookType:"xlsx"})]));
+};
+$("#fImp").onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  const T = {"Ужасный":"awful","Плохой":"bad","Средний":"mid","Высокий":"high"}; let data = {};
+  try {
+    if (/\.json$/i.test(file.name)){ const j = JSON.parse(await file.text()); data = j.rows && !Array.isArray(j.rows) ? j.rows : j; }
+    else { await loadX(); const wb = XLSX.read(await file.arrayBuffer(), {type:"array"});
+      for (const name of wb.SheetNames){ if (!Object.values(SHEETS).includes(name)) continue;
+        XLSX.utils.sheet_to_json(wb.Sheets[name], {defval:""}).forEach(r => { const key = String(r["Ключ"] || "").trim(); if (!key) return;
+          for (const col in r){ const v = String(r[col] || "").trim(); if (!v) continue; const m = col.match(/^(Ужасный|Плохой|Средний|Высокий)/);
+            const o = data[key] = data[key] || {awful:[], bad:[], mid:[], high:[]};
+            if (m) o[T[m[1]]].push(v); else if (col === "Заметки") o.note = v; } }); } }
+  } catch(x){ say("Не получилось прочитать файл: " + x.message); return; }
+  let added = 0, keys = 0, unknown = 0;
+  for (const k in data){ const src = data[k]; if (!src || typeof src !== "object") continue; if (!BYKEY[k]) unknown++;
+    const S = st(k), chf = [];
+    TK.forEach(t => (Array.isArray(src[t]) ? src[t] : []).map(x => String(x).trim()).filter(Boolean).forEach(v => { if (!S[t].some(x => x.trim() === v)){ S[t] = S[t].filter(x => x.trim()); S[t].push(v); added++; chf.push(t); } }));
+    if (src.note && !S.note){ S.note = String(src.note); chf.push("note"); }
+    if (chf.length){ keys++; queue(k, [...new Set(chf)]); }
+  }
+  say(`Загружено новых вариантов: ${added} в ${keys} строках.` + (unknown ? ` Ключей, которых нет в каталоге: ${unknown} (сохранены, попадут в JSON).` : "") + (added ? "" : " Всё это уже было."));
+  drawTotals(); drawGroups(); drawList(false);
+};
+
+/* ---------- старт ---------- */
+fetch("rows.json").then(r => r.json()).then(j => {
+  // Видны Фэнтези, общие строки и новые листы «Детектив · синопсис» / «Драма · синопсис» (тексты движка, raw).
+  // Старые строки Детектива и Драмы (под старый движок) скрыты; их данные в базе не тронуты. Показать все: ONLY = null.
+  const ONLY = ["Фэнтези", "все жанры"];
+  SHEETS = j.sheets; CAT = ONLY ? j.rows.filter(r => r.raw || ONLY.includes(r.g)) : j.rows; CAT.forEach(r => BYKEY[r.k] = r);
+  if (ui.sheet && !SHEETS[ui.sheet]) ui.sheet = ""; if (ui.genre && !CAT.some(r => r.g === ui.genre)) ui.genre = "";
+  drawFilters(); drawGroups(); drawTotals(); drawList(false); connect();
+}).catch(e => { $("#list").innerHTML = `<div class="empty">Не загрузился каталог строк: ${esc(e.message)}</div>`; });
+}
+</script>

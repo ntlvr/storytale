@@ -1,0 +1,38 @@
+/* Автор */
+details.author{border:1.5px solid var(--ink);border-radius:3px;padding:8px 12px;background:#fff6;margin:10px 0 14px}
+details.author summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+details.author summary::-webkit-details-marker{display:none}
+details.author summary .sum{font-family:var(--f-hand);font-size:19px;font-weight:500;color:var(--ink-soft)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-top:10px}
+.skill label{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.skill label span{font-family:var(--f-hand);font-size:22px;line-height:1;color:var(--hero)}
+.skill small{display:block;color:var(--ink-soft);font-size:12px}
+.skill input{width:100%;accent-color:var(--ink)}
+.simrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;border-top:1px dashed var(--ink-faint);padding-top:10px}
+.simout{font-size:13px;color:var(--ink-soft);min-width:0;flex:1 1 300px}
+.simout b{color:var(--ink)}
+
+/* Кнопки */
+.btn{border:1.5px solid var(--ink);background:transparent;padding:6px 14px;border-radius:3px;font-weight:600;transition:transform .1s, background .15s}
+.btn:hover{background:#0000000d}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:#2e3650}
+.btn.small{padding:3px 10px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Настройка */
+.setup{display:grid;gap:16px;padding-top:6px}
+.prompt{font-family:var(--f-display);font-size:clamp(24px,3.4vw,34px);font-weight:600;line-height:1.1;text-wrap:balance}
+.prompt em{font-style:italic;color:var(--hero)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--ink);background:#fff8;border-radius:999px;padding:5px 14px;font-size:15px;display:inline-flex;gap:6px;align-items:baseline}
+.chip small{font-size:11px;color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"] small{color:#c9cbd4}
+.chip.abstract{border-style:dashed}
+.hint{font-family:var(--f-hand);font-size:20px;color:var(--ink-soft);line-height:1.15}
+.hint.fit{color:var(--ok)}
+.startrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+

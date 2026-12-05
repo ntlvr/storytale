@@ -1,0 +1,13 @@
+# Арт не храним в репо: он лежит в общей папке проекта и у PV на диске
+art/
+**/art/
+prototypes/karta-koleso/a/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.psd
+# Сборка
+dist/
+__pycache__/
+node_modules/
