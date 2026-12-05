@@ -45,7 +45,7 @@ const BIG=400; // книга от 400 стр даёт ещё и бонус к п
 const bkPrice=b=>(0.5+b.pg/370)*em()*(S&&S.job.on&&S.job.p==='shop'?.7:1);
 const bkXP=b=>b.h*1.6;
 const perkChance=b=>Math.min(45,10+b.pg/37);
-const HOUSE=[{n:'Чердак',rent:5,st:-2},{n:'Квартира',rent:15,st:1},{n:'Свой дом',rent:4,st:4,buy:3000},{n:'Ночлежка',rent:2,st:-4,ins:-2}];
-const FOOD=[{n:'Бедно',c:3,st:-3},{n:'Нормально',c:8,st:0},{n:'Хорошо',c:12,st:3}];
+const HOUSE=[{n:'Чердак',rent:5,ins:-1},{n:'Квартира',rent:15,ins:1},{n:'Свой дом',rent:4,ins:2,buy:3000},{n:'Ночлежка',rent:2,ins:-4}];
+const FOOD=[{n:'Бедно',c:3,ins:-2},{n:'Нормально',c:8,ins:0},{n:'Хорошо',c:12,ins:2}];
 const SPEED=[0,3000,1200,400,100];
 

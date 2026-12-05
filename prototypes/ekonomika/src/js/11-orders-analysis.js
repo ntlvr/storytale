@@ -17,7 +17,7 @@ function finishOrder(){const O=S.order;S.order=null;S.ordN=(S.ordN||0)+1;checkSt
  const pay=(O.pay[0]+(O.pay[1]-O.pay[0])*Math.pow(r/8,1.5))*em();S.money+=pay;incWrite(pay);
  let ex='';
  if(jr){S.stories++;S.bestStory=Math.max(S.bestStory,r);(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title});const f=Math.round(20+r*15);S.fans[O.g]+=f;ex=` · +${f} фанатов жанра ${O.g.toLowerCase()}`;if(O.t==='prest'){S.fame+=2;ex+=' · +2 известности'}}
- if(O.t==='review'){S.insp=Math.min(100,S.insp+5);ex=' · +5 вдохновения'}
+ if(O.t==='review'){S.insp=Math.min(inspCap(),S.insp+5);ex=' · +5 вдохновения'}
  if(O.t==='ghost'&&Math.random()<.06){S.fame=Math.max(0,S.fame-8);ex=' · ой, авторство всплыло: скандал, −8 известности'}
  if(O.t==='script'){S.fame+=4;ex=' · +4 известности'}
  log(`${esc(O.n)}: ${RAR[r][0].toLowerCase()}, заплатили ${kr(pay)}${ex}${ordXPtxt(O)}.`,1);

@@ -2,7 +2,7 @@
 function ideaCost(g){return S.lastIdeaG===g?60:30}
 function genIdea(g){
  const G=GEN[g];
- const score=avgSk()*6+20+(S.job.on&&S.job.p==='arch'?4:0)+(S.insp-50)/6+Math.min(8,S.gxp[g]*1.2)+rnd(-12,12);
+ const score=avgSk()*6+20+(S.job.on&&S.job.p==='arch'?4:0)+Math.min(20,(S.insp-50)/6)+Math.min(8,S.gxp[g]*1.2)+rnd(-12,12);
  const it=cl(Math.round((rarIdx(score)+rarIdx(score+8))/2),0,8);
  const hero=pick(G.hero),vil=pick(G.vil);
  const syn=G.syn.map(a=>pick(a).replace(/\{h\}/g,hero).replace(/\{v\}/g,vil));
@@ -44,7 +44,11 @@ const dilCap=d=>.7+.65*d/100;                          // потолок очк�
 const dilDown=d=>Math.max(0,(35-d)*.75);               // халтура: шанс уронить тир до 15%
 const dilName=d=>d<15?'халтура':d<35?'на скорую руку':d<65?'ровно':d<85?'тщательно':'перфекционизм';
 function cardHours(card){const e=eqEff();let sp=1+e.sp/100+(e.sps[card.skill]||0)/100+perkSp(card.skill)/100+((e.gs[S.book&&S.book.g]||0)/100);return 30*hMult(sk(card.skill))/sp*dilT(dilV())/Math.max(.3,1+acMod(card).spd/100)}
-function strMult(){return S.str<30?.6:1}
+// v34 (PV): Сил больше нет — всё в Вдохновении. Предел вдохновения растёт с суммой уровней навыков;
+// выше 60 оно тает быстрее (−1,2% излишка в день), зато скорость и очки растут дальше, а выше 100 — ещё и шанс поднять тир.
+function strMult(){return 1}
+const inspCap=()=>Math.round(80+3*Math.max(0,SK.reduce((a,k)=>a+skI(k),0)-5));
+const inspTier=()=>Math.max(0,(S.insp-100)/10);
 function netWeek(){const wh=S.book&&!S.book.paused?(S.sch.write+habEff().wr):0;return salary()+(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3?2*em():0)+(S.job.on&&S.job.p==='hotel'?[0,1,0,3,3][S.job.lvl]*em():0)-weekCost()-wh*inkCost()}
 // Вдохновение — нелинейный множитель (корень): быстро растёт со дна, у потолка почти не прибавляет
 function inspMult(){return .25+1.05*Math.sqrt(Math.max(0,S.insp)/100)}
@@ -52,7 +56,7 @@ function inspQ(){return .8+.3*Math.sqrt(Math.max(0,S.insp)/100)}
 const fmtX=x=>'×'+x.toFixed(2).replace('.',',');
 const INK=.3; // кр за час письма: бумага, чернила, лента
 const inkCost=()=>INK*em();
-function tierChance(card){return Math.max(0,(sk(card.skill)-6))*5+eqEff().ch+dilUp(dilV())+acMod(card).tier}
+function tierChance(card){return Math.max(0,(sk(card.skill)-6))*5+inspTier()+eqEff().ch+dilUp(dilV())+acMod(card).tier}
 function rewriteOdds(card){const s=skI(card.skill),b=eqEff().ch;
  if(s<=3)return{down:[15,10,5][s-1],up:0};if(s<=6)return{down:0,up:0};return{down:0,up:Math.min(40,[5,10,15,20][s-7]+b)}}
 function workBook(H){const B=S.book;if(!B)return 0;let used=0;

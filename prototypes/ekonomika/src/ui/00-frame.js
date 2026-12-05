@@ -6,8 +6,7 @@ function renderStats(){if(!S)return;const e=$('stats');
  const b=(v,low)=>`<span class="bar${v<low?' low':''}"><i style="width:${v}%"></i></span>`;
  e.innerHTML=`<span class="stat"><b id="dnow" class="num">${fullDate()}</b> · ${Math.floor(age())} лет</span>
  <span class="stat">Деньги <b class="${S.money<0?'red':''}">${kr(S.money)}</b> ${(()=>{const d=netWeek();return `<span class="small ${d<0?'red':'mute'}">(${d>=0?'+':''}${kr(d)}/нед)</span>`})()}</span>
- <span class="stat">Силы ${b(S.str,30)} <b>${Math.round(S.str)}</b></span>
- <span class="stat">Вдохн. ${b(S.insp,30)} <b>${Math.round(S.insp)}</b></span>
+ <span class="stat" title="Предел растёт с навыками. Выше 60 тает быстрее, но пишешь быстрее и лучше; выше 100 растёт шанс поднять тир.">Вдохн. ${b(S.insp/inspCap()*100,30*100/inspCap())} <b>${Math.round(S.insp)}</b><span class="small mute">/${inspCap()}</span></span>
  <span class="stat">Известность <b>${S.fame.toFixed(0)}</b></span>
  <span class="stat mute">${STAGES[S.stage]}</span>
  <span class="speed"><button class="mini ${S.help?'on':''}" data-act="help" title="Показать или спрятать пояснения">?</button>${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
