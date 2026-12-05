@@ -72,7 +72,7 @@ const A={
  ap(){S.autoPause=!S.autoPause},
  buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id))return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);if(S.shopB)S.shopB=S.shopB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
  readb(d){startRead(d.v,false)},
- anb(d){const b=BOOKS.find(x=>x.id===d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=BOOKS.find(x=>x.id===S.an.id);log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
+ anb(d){const b=anBook(d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=anBook(S.an.id);if(c)log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
  libb(d){startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
 };
 const fire=el=>{const a=A[el.dataset.act];if(!a)return;if(S)traceAct(el.dataset.act,el.dataset);a(el.dataset);if(S)save();render()};

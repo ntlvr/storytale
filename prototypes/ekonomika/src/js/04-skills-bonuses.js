@@ -1,7 +1,15 @@
 // ===================== НАВЫКИ =====================
 function sk(k){const x=S.sk[k];let L=1;while(L<10&&x>=LV[L+1])L++;if(L>=10)return 10;return L+(x-LV[L])/(LV[L+1]-LV[L])}
 const skI=k=>Math.floor(sk(k));
-function addXP(k,v){const before=skI(k);const bf=S.buffs&&S.buffs[k]&&S.buffs[k].until>S.w?1+S.buffs[k].v/100:1;const cm=S.crown?(k===S.crown?CROWN:OTHER):1;S.sk[k]+=v*XPK*bf*cm*eduMul(k);const a=skI(k);if(a>before){log(`Навык <b>${SKN[k]}</b> вырос до ${a}.`,1);if(S.acards)checkSkillAC()}}
+// v44 (PV): долго без вдохновения — хандра, потом выгорание: опыт режется, растёт шанс слечь
+const burnSt=()=>(S.lowW||0)>=20?2:(S.lowW||0)>=6?1:0;
+const burnMul=()=>[1,.5,.25][burnSt()];
+function burnWeek(){const was=burnSt();if(S.insp<10)S.lowW=(S.lowW||0)+1;else S.lowW=Math.max(0,(S.lowW||0)-2);const st=burnSt();
+ if(st>was)log(st===1?'<b>Хандра.</b> Давно без вдохновения: всё валится из рук, опыт идёт вдвое медленнее, легко слечь. Отдохни, почитай, сходи в кино.':'<b>Выгорание.</b> Опыт вчетверо медленнее, подработку и старания бросил: сил нет. Шанс слечь высокий.',1);
+ if(st<was&&st===0)log('Хандра прошла: снова хочется писать.',1);
+ if(st===2){S.job.side=false;S.job.effort=false}
+ if(st&&!(S.sick>0)&&Math.random()<(st===2?.12:.06)){S.sick=st===2?ri(2,4):ri(1,2);log(`Слёг: ${st===2?'нервное истощение':'простуда на нервной почве'}, ${S.sick} нед. Зарплата вполовину, письма и чтения нет.`,1)}}
+function addXP(k,v){v*=burnMul();const before=skI(k);const bf=S.buffs&&S.buffs[k]&&S.buffs[k].until>S.w?1+S.buffs[k].v/100:1;const cm=S.crown?(k===S.crown?CROWN:OTHER):1;S.sk[k]+=v*XPK*bf*cm*eduMul(k);const a=skI(k);if(a>before){log(`Навык <b>${SKN[k]}</b> вырос до ${a}.`,1);if(S.acards)checkSkillAC()}}
 const hMult=s=>s<=5?2-(s-1)*.25:1-(s-5)*.1;
 const avgSk=()=>SK.reduce((a,k)=>a+sk(k),0)/5;
 

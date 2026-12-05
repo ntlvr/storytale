@@ -6,7 +6,7 @@ function renderStats(){if(!S)return;const e=$('stats');
  const b=(v,low)=>`<span class="bar${v<low?' low':''}"><i style="width:${v}%"></i></span>`;
  e.innerHTML=`<span class="stat"><b id="dnow" class="num">${fullDate()}</b> · ${Math.floor(age())} лет</span>
  <span class="stat">Деньги <b class="${S.money<0?'red':''}">${kr(S.money)}</b> ${(()=>{const d=netWeek();return `<span class="small ${d<0?'red':'mute'}">(${d>=0?'+':''}${kr(d)}/нед)</span>`})()}</span>
- <span class="stat" title="Предел растёт с навыками. Выше 60 тает быстрее, но пишешь быстрее и лучше; выше 100 растёт шанс поднять тир.">Вдохн. ${b(S.insp/inspCap()*100,30*100/inspCap())} <b>${inspFmt(S.insp)}</b><span class="small mute">/${inspFmt(inspCap())}</span></span>
+ <span class="stat" title="Предел растёт с навыками. Выше 60 тает быстрее, но пишешь быстрее и лучше; выше 100 растёт шанс поднять тир.">Вдохн. ${b(S.insp/inspCap()*100,30*100/inspCap())} <b>${inspFmt(S.insp)}</b><span class="small mute">/${inspFmt(inspCap())}</span>${burnSt()?` <span class="red small" title="Опыт ×${burnMul()}, шанс слечь. Подними вдохновение выше 10.">${burnSt()===2?'выгорание':'хандра'}</span>`:S.insp<10&&S.lowW?` <span class="red small">без вдохновения ${S.lowW} нед.</span>`:''}</span>
  <span class="stat">Известность <b>${S.fame.toFixed(0)}</b></span>
  <span class="stat mute">${STAGES[S.stage]}</span>
  <span class="speed"><button class="mini ${S.help?'on':''}" data-act="help" title="Показать или спрятать пояснения">?</button>${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
@@ -21,7 +21,7 @@ function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.b
   G.push(pg('✎',`«${cut(B.title)}»`,p,ef==='book',B.phase==='rewrite'?(B.rq&&B.rq.length?'переписка, в очереди '+B.rq.length:'можно сдавать'):`${d}/${n} карт.`+(ef==='book'?' · '+(S.sch.write+habEff().wr)+' ч/нед':'')+(B.paused?' · <span class="red">пауза</span>':'')))}
  if(S.test){const C=CLIENTS.find(c=>c.id===S.test.c);G.push(pg('✉','тестовое: '+cut(C.n),S.test.done/C.th*100,ef==='ord',Math.round(S.test.done)+'/'+C.th+' ч'))}
  if(S.order){const O=S.order;G.push(pg('✉',cut(O.n),O.done/O.h*100,ef==='ord',Math.round(O.done)+'/'+O.h+' ч'))}
- if(S.an){const ab=BOOKS.find(x=>x.id===S.an.id);G.push(pg('🔍','разбор «'+cut(ab.t)+'»',S.an.done/anH(ab)*100,ef==='an',Math.round(S.an.done)+'/'+anH(ab)+' ч'))}
+ if(S.an){const ab=anBook(S.an.id);G.push(pg('🔍','разбор «'+cut(ab.t)+'»',S.an.done/anH(ab)*100,ef==='an',Math.round(S.an.done)+'/'+anH(ab)+' ч'))}
  if(rb)G.push(pg('📖',`«${cut(rb.t)}»`,S.read.done/rb.h*100,true,Math.round(S.read.done)+'/'+rb.h+' ч'));
  const C=S.edu&&S.edu.cur;if(C){const E=EDU.find(e=>e.id===C.id);G.push(pg('🎓',esc(E.n),(C.wk+(C.paused?0:(S.d||0)/7))/E.wk*100,!C.paused,C.paused?'<span class="red">пауза</span>':C.wk+'/'+E.wk+' нед'))}
  const P=[];if(ef==='rest')P.push('<span class="red">дела нет, отдыхаю</span>');if(!rb)P.push('<span class="mute">ничего не читаю</span>');
