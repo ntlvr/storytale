@@ -20,7 +20,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;
  let sal=salary();if(sick)sal/=2;if(S.job.on&&!sick){const jp=S.job.p,L=S.job.lvl;if(jp==='wait'&&L>=3)sal+=rnd(1,3)*em();if(jp==='hotel'&&L===1)sal+=rnd(0,2)*em();if(jp==='hotel'&&L>=3)sal+=rnd(2,4)*em();
   if(jp==='taxi'){sal=rnd(6,26)*em();if(Math.random()<.06){S.insp=Math.min(inspCap(),S.insp+5);log(pick(['Пассажир всю дорогу рассказывал, как его бросила жена. Записал на салфетке.','Ночью подвёз странного человека с саквояжем. Он вышел у кладбища.','Пассажирка плакала до самого вокзала и оставила щедрые чаевые.'])+' +5 вдохновения.')}}}
  if(sick&&S.job.on&&S.job.p==='taxi')sal=0;if(sick&&S.job.on&&S.job.p==='office')sal=salary();
- S.money+=sal-weekCost();
+ S.money+=sal-weekCost();if(S.loan>0){S.loan=Math.max(0,S.loan-loanPay());if(S.loan<.01){S.loan=0;log('Учебный кредит погашен.',1)}}
  // работа
  if(S.job.on&&!sick){S.job.wk++;S.job.prog+=S.job.effort?1.5:1;if(promoOk()&&!S.job.told){S.job.told=1;mail({kind:'info',text:`Опыта хватает, чтобы попросить повышение (${PROF[S.job.p].n}, шанс ${promoChance()}%).`})}
   const pk=S.job.p==='odd'?null:PROF[S.job.p].sk;if(pk)addXP(pk,1);if(S.job.p==='radio'&&S.w%13===0)S.fame+=1}
