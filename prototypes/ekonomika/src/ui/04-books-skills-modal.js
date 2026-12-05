@@ -49,10 +49,16 @@ function modalHTML(){const m=S.modal;if(!m)return '';
   ${best?`<p>Лучшая книга: «${esc(best.title)}» ${rtag(best.r)}.</p>`:''}<p class="small">Реального времени: ${(S.realMs/3600000).toFixed(1)} ч. Рассказов принято: ${S.stories}. Заработано письмом: ${kr(S.totalEarnedWrite)}.</p>
   <div class="row"><button class="pri" data-act="reset">Новая жизнь</button></div></div></div>`}
  return ''}
+// v40 (PV): продажи поверх экрана, как отдельный слой — видно цифры недели без похода во вкладку
+function salesHTML(){const on=S.books.filter(b=>b.sale&&!b.sale.done);const soon=S.mss.filter(m=>m.stat==='signed'&&m.pub&&m.pub.release>S.w);
+ if(!on.length&&!soon.length)return '';const wk=on.reduce((a,b)=>a+(b.sale.wkCp||0),0),roy=on.reduce((a,b)=>a+(b.sale.wkRoy||0),0);
+ return `<div class="sh"><span><b>Продажи</b> <span class="small mute">за неделю ${wk.toLocaleString('ru-RU')} экз.${roy?' · +'+kr(roy):''} · известность ×${fameSales().toFixed(1).replace('.',',')}</span></span><button class="mini" data-act="salesmin">${S.salesMin?'▴':'▾'}</button></div>
+ <div class="sb">${on.map(b=>{const s=b.sale;const up=s.wk<=4;return `<div class="sr"><b title="${esc(b.title)}">${esc(b.title)}</b><span class="num small">${(s.wkCp||0).toLocaleString('ru-RU')}/нед${up?' ▲':s.tail?' <span class="okc">бэклист</span>':' ▼'}</span><span class="num small mute">всего ${s.total.toLocaleString('ru-RU')}</span><span class="small mute" style="grid-column:1/-1">${esc(b.g)} · ${s.wk} нед. в продаже · роялти ${kr(s.paidRoy)}${s.earned<b.pub.adv?' (аванс не отбит)':''}${s.wkRoy?' · <span class="okc">+'+kr(s.wkRoy)+' за неделю</span>':''}</span></div>`}).join('')}${soon.map(m=>`<div class="sr"><b>${esc(m.title)}</b><span class="small mute" style="grid-column:2/-1">выйдет через ${m.pub.release-S.w} нед.</span></div>`).join('')}</div>`}
 function render(){if(!S){startScreen();return}fixSched();document.body.classList.toggle('help',!!S.help);renderStats();
  const ae=document.activeElement;if(ae&&ae.id==='dil'){$('modal').innerHTML=modalHTML();return}
  const T={desk:deskTab,life:lifeTab,job:jobTab,ord:ordTab,pub:pubTab,mkt:mktTab,shelf:shelfTab,shop:shopTab,books:booksTab,acards:acTab,perks:perksTab,skills:skillsTab,log:logTab}[S.tab]||deskTab;
  const openD=[...document.querySelectorAll('#main details[open]')].length;
  if(!(openD&&S.tab==='shelf'&&S.spd>0))$('main').innerHTML=subTabs()+T();
+ const sh=salesHTML();const se=$('sales');se.innerHTML=sh;se.style.display=sh?'':'none';se.classList.toggle('min',!!S.salesMin);document.body.classList.toggle('hasSales',!!sh&&!S.salesMin);
  $('modal').innerHTML=modalHTML()}
 

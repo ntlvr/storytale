@@ -78,5 +78,12 @@ details.inf>summary{margin:4px 0 8px;color:var(--mute)}
 .ctl .lab{flex:1}
 .ctl .v{width:46px;text-align:center}
 input[type=text]{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--sep);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+#sales{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:6;width:min(380px,calc(100vw - 24px));background:var(--paper);border:1px solid var(--sep);border-radius:8px;box-shadow:0 6px 22px #0004;font-size:14px}
+#sales .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
+#sales .sb{max-height:40vh;overflow:auto;padding:4px 10px 8px}
+#sales .sr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding:4px 0;border-bottom:1px dotted var(--line);align-items:baseline}
+#sales .sr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sales.min .sb{display:none}
+body.hasSales #main{padding-bottom:min(46vh,340px)}
 @media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.speed{margin-left:0}}
 @media(max-width:600px){.top{position:static}.tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{white-space:nowrap;flex:none}.stats{font-size:13px;gap:4px 10px}}
