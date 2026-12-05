@@ -41,6 +41,7 @@ button.mini{padding:2px 8px;min-height:26px;font-size:13px}
 .tabs .badge{background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.focus{margin:4px 0 12px;align-items:center}
 .subtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
 .subtabs button{font-size:14px;padding:4px 10px}
 .subtabs button.on{background:var(--ink);color:var(--bg)}
@@ -409,8 +410,14 @@ const foldCap=()=>{const c=skI('cre');return (c<=2?1:c<=5?2:c<=8?3:4)+cabEff().f
 // ===================== ВРЕМЯ И ЧАСЫ =====================
 function jobH(){if(!S.job.on)return 0;let h=PROF[S.job.p].h;if(S.job.part)h=Math.round(h/2);if(S.job.effort)h+=5;return h}
 function freeH(){return Math.max(0,168-56-35-jobH()+eqEff().hr+habEff().free-studyH())}
-function fixSched(){const f=freeH();let s=S.sch;let tot=s.write+s.ord+s.read;if(tot>f){const k=f/tot;s.write=Math.floor(s.write*k);s.ord=Math.floor(s.ord*k);s.read=Math.floor(s.read*k)}}
-const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-S.sch.read);
+// Распределения часов нет: одно текущее дело (книга или заказ), туда идут все свободные часы, кроме отдыха.
+// Отдых = половина свободного времени (минимум 10 ч). Чтение — перед сном, 3 ч из сна, основному делу −1 ч (засиживаешься).
+const restBase=()=>Math.min(freeH(),Math.max(10,Math.round(freeH()*.5)));
+const hasOrd=()=>!!(S.order||S.test);
+function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;if(f==='book'&&!bk)f=hasOrd()?'ord':'rest';if(f==='ord'&&!hasOrd())f=bk?'book':'rest';return f}
+function fixSched(){const fr=freeH();const rd=S.read?1:0;let act=Math.max(0,fr-restBase()-rd);const col=S.column?Math.min(5,act):0;const ef=effFocus();
+ S.sch={read:S.read?3:0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0}}
+const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord);
 function jobNeed(){return (S.job.p==='rep'?60:78)*(S.job.lvl+1)}
 function salary(){if(!S.job.on)return 0;let s=PROF[S.job.p].sal[S.job.lvl]*em();if(S.job.part)s/=2;return s}
 function weekCost(){return (HOUSE[S.house].rent+FOOD[S.food].c+cabEff().food+1)*em()+salary()*.15}
@@ -646,7 +653,7 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
  if(S.job.on&&!sick){S.job.wk++;S.job.prog+=S.job.effort?1.5:1;const need=jobNeed();if(S.job.prog>=need&&S.job.lvl<4){S.job.prog=0;S.job.lvl++;log(`Повышение: ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю.`,1)}
   const pk={wait:'dia',typo:'sty',rep:'plot'}[S.job.p];if(pk)addXP(pk,1)}
  // часы
- const sm=strMult();let wr=0,ordH=0;
+ fixSched();const sm=strMult();let wr=0,ordH=0;
  let broke=false;if(!sick){let wh=(S.sch.write+hb.wr)*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*sm)}
  if(!sick)readTick(S.sch.read*sm);
  eduTick(sick);fixSched();
@@ -658,7 +665,7 @@ function tick(){if(S.ended)return;S.w++;const e=eqEff(),c=cabEff(),hb=habEff();
  let dS=6+FOOD[S.food].st+HOUSE[S.house].st+rh*.8-jobH()*.16-usedW*.22-usedO*.2+e.st+c.st+hb.st-(age()>=55?2:0);
  if(sick)dS=10;
  S.str=cl(S.str+dS,0,100);
- let dI=S.sch.read*.8+rh*.05+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0);if(dI>0&&S.insp>70)dI*=.5;dI-=usedW*.4+usedO*.2;S.dInsp=dI;
+ let dI=S.sch.read*.8+rh*.1+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0);if(dI>0&&S.insp>70)dI*=.5;dI-=usedW*.4+usedO*.2;S.dInsp=dI;
  S.insp=cl(S.insp+dI,0,100);
  if(S.str<=0&&!sick){S.sick=ri(2,4);S.str=30;log('Свалился с температурой. Несколько недель выпадают.',1);mail({kind:'info',text:'Болезнь: следи за Силами (отдых, еда, кровать).',act:1})}
  // долг
@@ -718,6 +725,11 @@ function load(){try{const s=localStorage.getItem('chernila-eco');if(s)return JSO
 
 // ===================== СКОРОСТЬ =====================
 let acc=0,last=performance.now(),lastR=0;
+// Живая дата: тик = неделя, а дни внутри недели идут по реальному времени до следующего тика
+const WD=['пн','вт','ср','чт','пт','сб','вс'];
+const dayNow=()=>S&&S.spd>0&&!S.modal?Math.min(6,Math.floor(acc/SPEED[S.spd]*7)):0;
+function fullDate(w=S.w,d=dayNow()){const y=1930+Math.floor(w/52);const dt=new Date(y,0,1+(w%52)*7+d);return `${WD[(dt.getDay()+6)%7]}, ${dt.getDate()} ${MON[dt.getMonth()]} ${y}`}
+setInterval(()=>{const e=document.getElementById('dnow');if(!e||!S)return;const t=fullDate();if(e.textContent!==t)e.textContent=t},60);
 function setSpeed(n){if(!S)return;S.spd=n;renderStats()}
 setInterval(()=>{const now=performance.now();const dt=now-last;last=now;if(!S||S.ended||S.modal)return;if(S.spd>0){S.realMs+=dt;acc+=dt;const per=SPEED[S.spd];let n=0;while(acc>=per&&n<20){acc-=per;tick();n++;if(S.spd===0||S.modal)break}if(n&&now-lastR>(S.spd>=4?600:S.spd===3?300:0)){lastR=now;render()}else if(n)renderStats()}else acc=0},50);
 
@@ -727,7 +739,7 @@ const sectOf=t=>SECT.find(x=>x[2].some(y=>y[0]===t))||SECT[0];
 function subTabs(){const sc=sectOf(S.tab);if(sc[2].length<2)return '';return `<div class="subtabs">${sc[2].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}${k==='perks'&&perkUsed()<perkSlots()&&S.perks.some(p=>!p.on&&p.t!=='S')?' <span class="badge">!</span>':''}</button>`).join('')}</div>`}
 function renderStats(){if(!S)return;const e=$('stats');
  const b=(v,low)=>`<span class="bar${v<low?' low':''}"><i style="width:${v}%"></i></span>`;
- e.innerHTML=`<span class="stat"><b>${dateStr()}</b> · ${Math.floor(age())} лет</span>
+ e.innerHTML=`<span class="stat"><b id="dnow" class="num">${fullDate()}</b> · ${Math.floor(age())} лет</span>
  <span class="stat">Деньги <b class="${S.money<0?'red':''}">${kr(S.money)}</b> ${(()=>{const d=netWeek();return `<span class="small ${d<0?'red':'mute'}">(${d>=0?'+':''}${kr(d)}/нед)</span>`})()}</span>
  <span class="stat">Силы ${b(S.str,30)} <b>${Math.round(S.str)}</b></span>
  <span class="stat">Вдохн. ${b(S.insp,30)} <b>${Math.round(S.insp)}</b></span>
@@ -739,9 +751,8 @@ function renderStats(){if(!S)return;const e=$('stats');
  $('tabs').innerHTML=SECT.map(([k,l,subs])=>`<button class="${cur===k?'on':''}" data-act="sect" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
  $('week').innerHTML=weekLine()}
 function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.book;const P=[];
- P.push(B?`пишу «${esc(B.title.length>34?B.title.slice(0,32)+'…':B.title)}» ${S.sch.write+habEff().wr} ч${B.paused?' <span class="red">(пауза)</span>':''}`:'<span class="red">книги нет</span>');
- P.push(rb?`читаю «${esc(rb.t)}» ${Math.round(S.read.done)}/${rb.h} ч`:'<span class="red">ничего не читаю</span>');
- P.push(S.test?'тестовое':S.order?`заказ ${Math.round(S.order.done)}/${S.order.h} ч`:'заказа нет');
+ const ef=effFocus();P.push(ef==='book'?`пишу «${esc(B.title.length>34?B.title.slice(0,32)+'…':B.title)}» ${S.sch.write+habEff().wr} ч`:ef==='ord'?`${S.test?'тестовое':'заказ'} ${S.sch.ord} ч`:'<span class="red">дела нет, отдыхаю</span>');
+ P.push(rb?`перед сном «${esc(rb.t)}» ${Math.round(S.read.done)}/${rb.h} ч`:'<span class="mute">ничего не читаю</span>');
  if(S.edu&&S.edu.cur)P.push((S.edu.cur.paused?'<span class="red">учёба на паузе</span>':'учёба '+studyH()+' ч'));
  P.push('отдых '+restH()+' ч');
  if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
@@ -816,7 +827,9 @@ function mailPanel(){const L=S.mail.slice().reverse();const act=L.filter(m=>m.ki
  h+=act.map(letterHTML).join('');
  if(inf.length)h+=`<details class="inf" data-k="infOpen" ${S.infOpen?'open':''}><summary class="small">Уведомления: ${inf.length}</summary>${inf.map(letterHTML).join('')}<button class="mini" data-act="readall">Прочитать все</button></details>`;
  return h+'</div>'}
-function deskTab(){return `<div class="grid desk"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}</div></div>`}
+function focusRow(){const ef=effFocus();const b=(k,l,dis)=>`<button class="mini ${ef===k?'on':''}" data-act="focus" data-v="${k}" ${dis?'disabled':''}>${l}</button>`;
+ return `<div class="row focus"><span class="small"><b>Сейчас:</b></span>${b('book','Книга',!S.book||S.book.paused)}${b('ord',S.test?'Тестовое':'Заказ',!hasOrd())}${b('rest','Отдых')}<span class="small mute">${ef==='rest'?'все свободные часы на отдых':(S.sch.write+S.sch.ord)+' ч в неделю'}</span></div>`}
+function deskTab(){return `${focusRow()}<div class="grid desk"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}</div></div>`}
 function quickLife(){const f=freeH();return `<div class="panel"><h2>Неделя</h2>
  <p class="small">Вдохновение ${S.dInsp!=null?(S.dInsp>=0?'+':'')+S.dInsp.toFixed(1)+'/нед':''} · письмо −0,4 за час, чтение +0,8 за час (выше 70 вдвое меньше)</p>
  <p class="small">Свободно <b>${f} ч</b>: письмо ${S.sch.write}${habEff().wr?'+'+habEff().wr:''} · заказы ${S.sch.ord} · чтение ${S.sch.read} · отдых ${restH()}</p>
@@ -829,8 +842,9 @@ function ctl(lab,key,max){return `<div class="ctl"><span class="lab">${lab}</spa
 function lifeTab(){const P=PROF[S.job.p];const f=freeH();const e=eqEff(),hb=habEff();
  return `<h1>Распорядок и работа</h1><div class="grid"><div>
  <div class="panel"><h2>Часы недели</h2><p class="small mute">168 ч − сон 56 − быт 35 − работа ${jobH()}${studyH()?' − учёба '+studyH():''}${e.hr?' + кружка '+e.hr:''}${hb.free?' '+hb.free+' прогулка':''} = <b>${f} ч свободно</b></p>
- ${ctl('Письмо (карточки книги)','write')}${ctl('Заказы и колонка','ord')}${ctl('Чтение (+0,8 вдохн./ч, идёт на книгу из лавки)','read')}
- <p class="small">Отдых (остаток): <b>${restH()} ч</b> · +0,8 Силы/ч</p>
+ ${focusRow()}
+ <p class="small">Дело: <b>${S.sch.write+S.sch.ord} ч</b>${S.column?' (из них колонка 5)':''} · отдых <b>${restH()} ч</b> (+0,8 Силы/ч) · чтение перед сном ${S.sch.read} ч</p>
+ <p class="note">Часы больше не распределяются вручную: всё свободное время, кроме отдыха (половина, не меньше 10 ч), уходит на текущее дело. Книга из лавки читается перед сном (3 ч из сна) и отнимает у дела 1 ч. Если дела нет, часы уходят в отдых.</p>
  <p class="note">Силы ниже 30: работа над карточками ×0,6. Ноль: болезнь на 2–4 недели. Вдохновение тратится на идеи и тает за письмом (−0,4 за час), скорость письма = 0,25 + 1,05·√(вдохн./100): на нуле ×0,25, на 25 ×0,78, на 50 ×0,99, на 100 ×1,3. Очки карточек: от ×0,8 до ×1,1. Бумага и чернила: ${kr(inkCost())} за час письма.</p>
  <h3>Привычки</h3>${HAB.map(h=>`<label class="ctl"><input type="checkbox" data-act="hab" data-v="${h.id}" ${S.hab.includes(h.id)?'checked':''}> <span class="lab">${h.n} <span class="mute small">${h.d}</span></span></label>`).join('')}</div>
 ${eduPanel()}
@@ -863,7 +877,7 @@ function ordTab(){let h=`<h1>Доска заказов</h1><p class="mute small"
  for(const o of S.board){const sc=o.sk.reduce((a,k)=>a+sk(k),0)/o.sk.length*8+12;h+=`<div class="letter"><b>${esc(o.n)}</b>${o.jr?' · '+esc(o.g):''}<br><span class="small">${o.h} ч · ${o.sk.map(k=>SKS[k]).join(', ')} · ${kr(o.pay[0]*em())}–${kr(o.pay[1]*em())}${o.jr?' · журналу нужно '+RAR[o.jr][0].toLowerCase()+'+':''}</span><br><span class="small mute">ожидаемо около ${RAR[rarIdx(sc)][0].toLowerCase()}</span>
   <div class="row">${ordLv(o.sk)>=(o.req||1)?`<button class="mini pri" data-act="takeord" data-v="${o.id}" ${S.order?'disabled':''}>Взять</button>`:`<span class="small red">Не возьмут: нужно ${o.sk.map(k=>SKS[k]).join('/')} ${o.req}+ (у тебя ${ordLv(o.sk)})</span>`}</div></div>`}
  h+=`</div></div><div><div class="panel"><h2>В работе</h2>${S.test?`<p>Тестовое для ${esc(CLIENTS.find(c=>c.id===S.test.c).n)}: ${Math.round(S.test.done)}/${CLIENTS.find(c=>c.id===S.test.c).th} ч</p><button class="mini" data-act="droptest">Бросить</button>`:''}${S.order?`<p><b>${esc(S.order.n)}</b> ${Math.round(S.order.done)}/${S.order.h} ч</p><p class="small">При ${S.sch.ord} ч/нед ≈ ${S.sch.ord?Math.ceil((S.order.h-S.order.done)/Math.max(1,S.sch.ord-(S.column?5:0))):'∞'} нед.</p><button class="mini" data-act="dropord">Бросить</button>`:(S.test?'':'<p class="mute">Нет заказа.</p>')}
- ${S.sch.ord===0?'<p class="note">На заказы 0 часов. Добавь в Распорядке.</p>':''}</div>
+ ${hasOrd()&&effFocus()!=='ord'?`<p class="small red">Сейчас занят другим делом: на заказ часы не идут. <button class="mini" data-act="focus" data-v="ord">Взяться за заказ</button></p>`:''}</div>
  <div class="panel"><h2>Колонка</h2>${S.column?`<p>Колонка в «Вечернем курьере»: 5 ч/нед, ${kr((4+(sk('dia')+sk('sty'))/2*.6)*em())}/нед. Срывов подряд: ${S.column.miss}/3.</p><button class="mini" data-act="dropcol">Бросить колонку</button>`:`<p class="mute small">${S.stage>=2&&cliOk('kurier')?'Предложение придёт письмом.':'Нужно 3 принятых рассказа и работа с «Вечерним курьером».'}</p>`}</div>
  <div class="panel small">Принятых рассказов: ${S.stories} · лучший: ${S.bestStory?RAR[S.bestStory][0]:'—'}</div></div></div>`;return h}
 function pubTab(){let h=`<h1>Издатели</h1><div class="grid"><div><div class="panel"><h2>Рукописи</h2>`;
@@ -949,7 +963,7 @@ function modalHTML(){const m=S.modal;if(!m)return '';
   ${best?`<p>Лучшая книга: «${esc(best.title)}» ${rtag(best.r)}.</p>`:''}<p class="small">Реального времени: ${(S.realMs/3600000).toFixed(1)} ч. Рассказов принято: ${S.stories}. Заработано письмом: ${kr(S.totalEarnedWrite)}.</p>
   <div class="row"><button class="pri" data-act="reset">Новая жизнь</button></div></div></div>`}
  return ''}
-function render(){if(!S){startScreen();return}document.body.classList.toggle('help',!!S.help);renderStats();
+function render(){if(!S){startScreen();return}fixSched();document.body.classList.toggle('help',!!S.help);renderStats();
  const ae=document.activeElement;if(ae&&ae.id==='dil'){$('modal').innerHTML=modalHTML();return}
  const T={desk:deskTab,life:lifeTab,ord:ordTab,pub:pubTab,mkt:mktTab,shelf:shelfTab,shop:shopTab,books:booksTab,acards:acTab,perks:perksTab,skills:skillsTab,log:logTab}[S.tab]||deskTab;
  const openD=[...document.querySelectorAll('#main details[open]')].length;
@@ -978,7 +992,7 @@ const A={
  acput(d){const B=S.book,m=S.modal;if(!B||!m)return;B.ac[m.slot]=d.v;S.modal=null;save()},
  acclear(d){if(!S.book||slotLocked(S.book,+d.v))return;S.book.ac[+d.v]=null},
  bdrop(){S.modal=null;log('Идея ушла в мусорную корзину.')},
- take(d){if(S.book)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);S.book=Object.assign(I,{phase:'work',rq:[],rqh:0,started:S.w,ac:[null,null,null]});runHook('onBookStart',{B:S.book});log(`Начата работа над «${esc(I.title)}».`,1)},
+ take(d){if(S.book)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);S.focus='book';S.book=Object.assign(I,{phase:'work',rq:[],rqh:0,started:S.w,ac:[null,null,null]});runHook('onBookStart',{B:S.book});log(`Начата работа над «${esc(I.title)}».`,1)},
  toss(d){S.ideas=S.ideas.filter(x=>x.id!==+d.v)},
  tostory(d){if(S.order||S.test)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);const best=I.cards.slice().sort((a,b)=>b.tier-a.tier).slice(0,3);
   S.order={n:`Рассказ из идеи «${I.title}»`,t:best[0].tier>=4?'prest':'pulp',h:20,done:0,sk:[...new Set(best.map(c=>c.skill))],pay:best[0].tier>=4?[40,150]:[5,20],jr:best[0].tier>=4?4:2,g:I.g,bonus:best.reduce((a,c)=>a+c.tier,0)/3*3};log(`Идея «${esc(I.title)}» пойдёт в рассказ.`)},
@@ -989,7 +1003,7 @@ const A={
  raw(){finishBook(true);setSpeed(0)},
  title(d){shipBook(S.modal.titles[+d.v])},
  mclose(){S.modal=null},
- sch(d){const k=d.k;const f=freeH();const other=S.sch.write+S.sch.ord+S.sch.read-S.sch[k];S.sch[k]=cl(S.sch[k]+ +d.v,0,f-other)},
+ focus(d){S.focus=d.v;fixSched()},
  hab(d){const i=S.hab.indexOf(d.v);if(i>=0)S.hab.splice(i,1);else S.hab.push(d.v);fixSched()},
  house(d){const i=+d.v;const H=HOUSE[i];if(H.buy&&S.house!==2){const c=H.buy*em();if(S.money<c)return;S.money-=c;log(`Купил свой дом за ${kr(c)}.`,1)}S.house=i},
  food(d){S.food=+d.v},
@@ -997,7 +1011,7 @@ const A={
  part(){S.job.part=!S.job.part;fixSched()},
  quit(){S.job.on=false;S.job.effort=false;S.job.part=false;log('Уволился. Теперь только письмо.',1)},
  hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
- takeord(d){if(S.order||S.test)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0})},
+ takeord(d){if(S.order||S.test)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0});S.focus='ord'},
  dropord(){S.order=null},
  test(d){const C=CLIENTS.find(c=>c.id===d.v);if(S.test||S.order||ordLv(C.sk)<C.req)return;const st=S.cli[C.id];if(st&&(st.st==='ok'||(st.st==='fail'&&S.w<st.cd)))return;const fee=C.fee*em();if(S.money<fee)return;S.money-=fee;S.test={c:C.id,done:0};log(`Записался на тестовое: ${esc(C.n)}${fee?' (дорога и костюм '+kr(fee)+')':''}.`)},
  droptest(){S.test=null},
@@ -1010,7 +1024,7 @@ const A={
   else if(x<.8)m.text+=' Редактор поморщился и оставил как было.';
   else{S.mail=S.mail.filter(y=>y!==m);const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(o.pi);if(!ms.subs.length)ms.stat='desk'}log(`${PUBS[o.pi].n} обиделся на торг и отозвал предложение.`,1)}},
  dec(d){const m=S.mail.find(x=>x.id===+d.v);if(m&&m.kind==='offer'){const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(m.o.pi);if(!ms.subs.length&&ms.stat!=='signed')ms.stat='desk'}}S.mail=S.mail.filter(x=>x.id!==+d.v)},
- col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(S.sch.ord<5)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
+ col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(false)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
  buy(d){const it=ITEMS.find(i=>i.id===d.v);const p=it.p*em();if(S.money<p)return;S.money-=p;S.own.push(it.id);S.eq[it.sl]=it.id;fixSched();log(`Куплено: ${esc(it.n)}.`)},
  wear(d){const it=ITEMS.find(i=>i.id===d.v);S.eq[it.sl]=it.id;fixSched()},
  cab(d){const c=CAB.find(x=>x.id===d.v);const p=c.p*em();if(S.money<p)return;S.money-=p;S.cab.push(c.id);log(`В кабинете появилось: ${esc(c.n)}.`)},
