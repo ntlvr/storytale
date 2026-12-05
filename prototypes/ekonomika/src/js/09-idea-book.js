@@ -54,7 +54,7 @@ const inspShow=(e=S.insp)=>Math.min(99999,Math.round(e<=100?e:100*Math.pow(10,(e
 const inspFmt=e=>inspShow(e).toLocaleString('ru-RU');
 const inspCostShow=c=>Math.max(1,inspShow(S.insp)-inspShow(Math.max(0,S.insp-c)));
 const inspTier=()=>Math.max(0,(S.insp-100)/10);
-function netWeek(){const wh=S.book&&!S.book.paused?(S.sch.write+habEff().wr):0;return salary()+(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3?2*em():0)+(S.job.on&&S.job.p==='hotel'?[0,1,0,3,3][S.job.lvl]*em():0)-weekCost()-wh*inkCost()}
+function netWeek(){const wh=S.book&&!S.book.paused?(S.sch.write+habEff().wr):0;return salary()+sidePay()+(S.job.on&&S.job.p==='wait'&&S.job.lvl>=3?2*em():0)+(S.job.on&&S.job.p==='hotel'?[0,1,0,3,3][S.job.lvl]*em():0)-weekCost()-wh*inkCost()}
 // Вдохновение — нелинейный множитель (корень): быстро растёт со дна, у потолка почти не прибавляет
 function inspMult(){return .25+1.05*Math.sqrt(Math.max(0,S.insp)/100)}
 function inspQ(){return .8+.3*Math.sqrt(Math.max(0,S.insp)/100)}
