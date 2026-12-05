@@ -53,6 +53,13 @@ const anH=b=>Math.round(b.h*1.5);
 const anOk=b=>b.own?!S.anDone[b.id]:S.shelfB.includes(b.id)&&(S.readDone[b.id]||0)>0&&!S.anDone[b.id];
 // v44 (PV): свои изданные книги стоят в шкафу, их можно разобрать — опыта в 1,5 раза больше
 const OWN_K=1.5;
+// Сжечь рукопись (моя механика по просьбе PV): половина опыта разбора сразу, катарсис вдохновения, «пепел» навсегда +1% шанса тира (до +10)
+const ASH_MAX=10,ashTier=()=>Math.min(ASH_MAX,S.ash||0);
+function burnMs(id){const ms=S.mss.find(m=>m.id===id);if(!ms||ms.stat==='signed'||ms.subs.length)return;
+ const b=ownBook(ms);const x=bkXP(b)*.6*OWN_K*.5,s0=S.sk[b.k],s1=S.sk[b.k2];addXP(b.k,x);addXP(b.k2,x);const g0=S.sk[b.k]-s0,g1=S.sk[b.k2]-s1;if(ms.g)S.gxp[ms.g]=(S.gxp[ms.g]||0)+.5;
+ const i0=S.insp;S.insp=Math.min(inspCap(),S.insp+25);S.ash=(S.ash||0)+1;S.burnt=(S.burnt||[]);S.burnt.push(ms.title);
+ S.mss=S.mss.filter(m=>m!==ms);S.mail=S.mail.filter(m=>m.ms!==ms.id);
+ log(`Сжёг рукопись «${esc(ms.title)}» в печке. ${SKN[b.k]} +${g0.toFixed(1)}, ${SKN[b.k2]} +${g1.toFixed(1)} опыта, вдохновение +${inspCostShow(S.insp-i0)}. Пепел: ${S.ash}${S.ash<=ASH_MAX?' (+1% к шансу поднять тир навсегда)':' (больше не прибавляет)'}.`,1)}
 function ownBook(ms){const P=ms.P||{};const ks=SK.slice().sort((a,b)=>(P[b]||0)-(P[a]||0));return {id:'own_'+ms.id,own:1,t:ms.title,a:S.name,k:ks[0],k2:ks[1],h:20+3*ms.r,pg:0,y:year(),g:ms.g,r:ms.r}}
 const ownBooks=()=>S.books.map(ownBook);
 const anBook=id=>String(id).startsWith('own_')?ownBooks().find(b=>b.id===id):BOOKS.find(x=>x.id===id);
