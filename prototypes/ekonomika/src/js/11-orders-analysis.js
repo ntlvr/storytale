@@ -7,6 +7,20 @@ function refreshBoard(){let pool=ORD.filter(o=>o.ok(S)&&cliOk(o.c));if(!pool.len
  if(S.ordBest){const best=ordBestPh(pool);const good=pool.filter(o=>ordExp(o).ph>=best*ORD_CUT);if(good.length)pool=good}
  const can=pool.filter(o=>ordLv(o.sk)>=o.req);
  for(let i=0;i<n;i++){const o=i===0&&can.length?pick(can):pick(pool);S.board.push({id:++S.uid,c:o.c,t:o.id,n:o.n,h:o.h,sk:o.sk,pay:o.pay,jr:o.jr,req:o.req,g:pick(genresOpen())})}}
+// v37 (PV): рассказы значимы — известность, фанаты жанра, +3% к принятию книги за принятый рассказ (до +15%),
+// и сборник: от 5 принятых несобранных рассказов можно собрать книгу и отнести издателям.
+const storyPub=()=>Math.min(.15,.03*(S.stories||0));
+const storyFree=()=>(S.pubSt||[]).filter(x=>!x.rej&&!x.col);
+const COL_MIN=5,COL_MAX=8;
+function makeCollection(){const L=storyFree().sort((a,b)=>b.r-a.r).slice(0,COL_MAX);if(L.length<COL_MIN)return;
+ const gc={};L.forEach(x=>gc[x.g]=(gc[x.g]||0)+1);const g=Object.keys(gc).sort((a,b)=>gc[b]-gc[a])[0];
+ const r=Math.min(8,Math.round(L.reduce((a,x)=>a+x.r,0)/L.length)+(L.length>=COL_MAX?1:0));const sc=Math.min(100,RAR[r][1]+5);
+ const P={};SK.forEach(k=>P[k]=GEN[g].w[k]*100);const best=L.find(x=>x.n);
+ const title=best?`«${best.n}» и другие рассказы`:`Рассказы (${L.length})`;
+ const ms={id:++S.uid,title:title.replace(/[«»]/g,''),g,seam:0,ac:[],combos:[],col:1,syn:[`Сборник из ${L.length} рассказов, напечатанных в журналах.`],lit:sc,read:sc,r,P,match:100,ideaR:r,
+  cards:L.map(x=>({name:'Рассказ: '+(x.n||'рассказ на заказ'),tier:x.r,pts:{}})),raw:false,done:S.w,stat:'desk',subs:[],rej:[],pub:null};
+ L.forEach(x=>x.col=1);S.mss.push(ms);
+ log(`<b>Собран сборник «${esc(ms.title)}»</b>: ${L.length} рассказов, ${RAR[r][0].toLowerCase()}. Неси издателям.`,1);S.tab='pub'}
 const ordLv=ks=>Math.floor(ks.reduce((a,k)=>a+sk(k),0)/ks.length+1e-9);
 function ordXPtxt(O){return ' · опыт '+O.sk.map(k=>SKS[k]+' +'+(O.h/O.sk.length*1.2*XPK*(S.crown?(k===S.crown?CROWN:OTHER):1)).toFixed(1)).join(', ')}
 function finishOrder(){const O=S.order;S.order=null;S.ordN=(S.ordN||0)+1;checkStyle();const def=ORD.find(x=>x.id===O.t)||{};
@@ -16,7 +30,7 @@ function finishOrder(){const O=S.order;S.order=null;S.ordN=(S.ordN||0)+1;checkSt
  if(jr&&r<jr&&Math.random()<.75){(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay:0,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title,rej:RAR[jr][0]});log(`«${esc(O.n)}» вернули: ${RAR[r][0].toLowerCase()}, журналу нужно хотя бы ${RAR[jr][0].toLowerCase()}${ordXPtxt(O)}.`);return}
  const pay=(O.pay[0]+(O.pay[1]-O.pay[0])*Math.pow(r/8,1.5))*em();S.money+=pay;incWrite(pay);
  let ex='';
- if(jr){S.stories++;S.bestStory=Math.max(S.bestStory,r);(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title});const f=Math.round(20+r*15);S.fans[O.g]+=f;ex=` · +${f} фанатов жанра ${O.g.toLowerCase()}`;if(O.t==='prest'){S.fame+=2;ex+=' · +2 известности'}}
+ if(jr){S.stories++;S.bestStory=Math.max(S.bestStory,r);(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title});const f=Math.round(20+r*15);S.fans[O.g]+=f;ex=` · +${f} фанатов жанра ${O.g.toLowerCase()}`;if(O.t==='prest'){S.fame+=2;ex+=' · +2 известности'}else{S.fame+=.5;ex+=' · +0,5 известности'}if(S.stories<=5)ex+=` · редакторы издательств тебя запомнили (+${Math.round(storyPub()*100)}% к принятию книги)`}
  if(O.t==='review'){S.insp=Math.min(inspCap(),S.insp+5);ex=' · +5 вдохновения'}
  if(O.t==='ghost'&&Math.random()<.06){S.fame=Math.max(0,S.fame-8);ex=' · ой, авторство всплыло: скандал, −8 известности'}
  if(O.t==='script'){S.fame+=4;ex=' · +4 известности'}
