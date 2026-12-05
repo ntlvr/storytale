@@ -127,6 +127,8 @@ node tools/sim/eko_bot.js dist/ekonomika.html 520    # бот: seed, случа�
 ```
 
 Всё — один `<script>{ … }</script>` (блок): `const` видны только ниже по списку, **порядок в `src/parts.txt` важен**.
+Движок e2 вшивается из `engine2/` целиком; каст жанров (имена, места, архетипы) — `e2-cast.json`, его пересобирает
+`node tools/sim/e2_cast_dump.js dist/bitva-na-stranice.html prototypes/ekonomika/e2-cast.json` (после `python3 build.py`), если менялись библии.
 Карточки автора правь в `author-cards.json`: сборка сама вшивает его вместо метки `@@AC@@` в `src/js/01-author-cards.js`.
 `redaktor-kartochek.html` — отдельный редактор карточек (к игре не подключён).
 
@@ -148,6 +150,7 @@ node tools/sim/eko_bot.js dist/ekonomika.html 520    # бот: seed, случа�
 | `js/07-market-log.js` | рынок (волны спроса), журнал, почта |
 | `js/08-new-game.js` | новая игра |
 | `js/09-idea-book.js` | идея (заглушка битвы), книга в работе, усердие, оценка |
+| `js/09b-idea-e2.js` | идея = моментальный прогон движка e2 (Фэнтези, Детектив): синопсис, карточки из событий, тиры от старой формулы + качество прогона. Движок и `../e2-cast.json` вшивает `build.py` вместо `@@E2@@` |
 | `js/10-publishers.js` | издатели, сделки, самиздат, выпуск |
 | `js/11-orders-analysis.js` | заказы, тестовые, разбор книг |
 | `js/12-reading-stages.js` | чтение (книги в `data/04-books-house.js`: `pg` страниц, часы = pg/35), ступени карьеры автора |

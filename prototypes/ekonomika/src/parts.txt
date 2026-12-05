@@ -17,6 +17,7 @@ js/06-time-job.js
 js/07-market-log.js
 js/08-new-game.js
 js/09-idea-book.js
+js/09b-idea-e2.js
 js/10-publishers.js
 js/11-orders-analysis.js
 js/12-reading-stages.js
