@@ -1,0 +1,50 @@
+/* Layout: тёмный стол, на нём лист рукописи в линейку; сцена боя сверху, рукопись-лог сбоку, рука карт снизу.
+   Единый «ночной стол» намеренно: бумага светлая в любой теме хоста. */
+:root{
+  color-scheme: dark;
+  --desk:#1f2226;
+  --desk-2:#2a2e33;
+  --paper:#ecebe5;
+  --paper-2:#e2e1d8;
+  --rule:#b9c6d6;
+  --margin:#d28b84;
+  --ink:#1c2233;
+  --ink-soft:#4c5468;
+  --ink-faint:#8f96a6;
+  --hero:#2a4d9e;
+  --red:#b3261e;
+  --gold:#9a6b12;
+  --ok:#2f6b3c;
+  --f-display:"Cormorant Garamond", "Georgia", serif;
+  --f-body:"Literata", "Georgia", serif;
+  --f-hand:"Caveat", "Comic Sans MS", cursive;
+  --f-pix:"Press Start 2P", "Courier New", monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--desk);color:var(--ink)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:20px 40px;
+  background:radial-gradient(ellipse at 50% 0%, var(--desk-2), var(--desk) 70%) fixed;}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
+
+.sheet{max-width:1080px;margin:0 auto;position:relative;background:var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 46px, var(--margin) 46px, var(--margin) 47.5px, transparent 47.5px),
+    repeating-linear-gradient(180deg, transparent 0 27px, var(--rule) 27px 28px);
+  background-position:0 0, 0 14px;
+  box-shadow:0 1px 0 #fff4 inset, 0 30px 60px -20px #000c, 0 2px 6px #0008;
+  border-radius:2px;padding:22px 22px 26px 64px;overflow:hidden;transition:background-color .6s}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--genre-tint, transparent);mix-blend-mode:multiply;transition:background .6s}
+.watermark{position:absolute;right:-20px;top:40px;width:min(560px,80%);opacity:.12;pointer-events:none;color:var(--ink);transition:opacity .6s}
+.watermark svg{width:100%;height:auto;display:block}
+.sheet > *{position:relative}
+.sheet > .watermark, .sheet > .overlay{position:absolute}
+@media (max-width:560px){.sheet{padding:16px 12px 20px 34px;background-image:linear-gradient(90deg, transparent 22px, var(--margin) 22px, var(--margin) 23.5px, transparent 23.5px),repeating-linear-gradient(180deg, transparent 0 27px, var(--rule) 27px 28px)}.stage{min-height:220px}.vs{font-size:22px}}
+
+header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:30px;letter-spacing:.01em;line-height:1}
+.brand small{font-family:var(--f-hand);font-weight:500;font-size:20px;color:var(--ink-soft);margin-left:8px}
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+

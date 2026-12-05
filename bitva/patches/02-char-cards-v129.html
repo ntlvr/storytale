@@ -1,0 +1,394 @@
+<style id="char-cards-v129">
+/* v129: карточки героя и злодея — шкалы характера, черты и перки, напряжение */
+.ed.cc{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;gap:20px;max-width:1080px;margin:0 auto;padding:30px 12px 14px;justify-items:stretch}
+.cc-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.cc-q{max-width:520px}
+.cc-q h3{margin:0 0 4px;font:700 22px/1.15 "TT2020","PT Mono",monospace;color:#2b2118}
+.cc-q p{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.1;color:#b3302a}
+.cc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media (max-width:820px){.cc-grid{grid-template-columns:1fr}}
+.cc h4{margin:0 0 10px;font:700 16px/1.1 Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2b2118;border-bottom:1.5px solid #2b211866;padding-bottom:4px}
+.cc h4 .cc-cnt{float:right;font:600 13px/1.4 "TT2020","PT Mono",monospace;letter-spacing:0;text-transform:none;color:#6b5a44}
+.cc-axes{display:grid;gap:14px;margin-bottom:14px}
+.cc-ax{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center;gap:10px}
+.cc-pl{font:700 13px/1.1 "TT2020","PT Mono",monospace;text-transform:uppercase;letter-spacing:.03em;color:#2b2118;cursor:help;border-bottom:1.5px dotted #2b211888;justify-self:start;padding-bottom:1px}
+.cc-pl.r{justify-self:end;text-align:right}
+.cc-ax input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
+.cc-ax input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#2b211888,#2b211833 45%,#2b2118 49% 51%,#2b211833 55%,#2b211888);border-radius:2px}
+.cc-ax input[type=range]::-moz-range-track{height:4px;background:linear-gradient(90deg,#2b211888,#2b211833 45%,#2b2118 49% 51%,#2b211833 55%,#2b211888);border-radius:2px}
+.cc-ax input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b3302a 55%,#5e120e);box-shadow:0 2px 3px #0008}
+.cc-ax input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b3302a 55%,#5e120e);box-shadow:0 2px 3px #0008}
+@media (max-width:480px){.cc-ax{grid-template-columns:70px minmax(0,1fr) 70px;gap:6px}.cc-pl{font-size:11px}}
+.cc-arch{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1.5px dashed #2b211855;padding-top:12px}
+.cc-ring{position:relative;flex:0 0 auto;display:grid;place-items:center;width:118px;height:118px;border-radius:50%;border:4px double #b3302a;box-shadow:inset 0 0 0 6px #b3302a22;transform:rotate(-8deg);cursor:help}
+.cc-ring img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;opacity:.3;filter:sepia(.4)}
+.cc-st{position:relative;font:700 17px/1.05 Oswald,sans-serif;color:#b3302a;text-align:center;max-width:100px;transform:rotate(-4deg)}
+.cc-st.slam{animation:slam .35s cubic-bezier(.3,1.6,.5,1) both}
+.cc-archx{display:grid;gap:6px;flex:1 1 160px;min-width:0}
+.cc-fit{justify-self:start;font:700 12px/1 "TT2020","PT Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:.3em .55em .25em;border:2px solid var(--fc);color:var(--fc);border-radius:3px;rotate:3deg;background:#f1e5c8aa}
+.cc-fit::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-right:.4em;vertical-align:.05em}
+.cc-fit.f-g{--fc:#2f7a3a}.cc-fit.f-y{--fc:#b07a0c}.cc-fit.f-r{--fc:#a8221b}
+.cc-note{font-family:var(--f-hand);font-size:19px;line-height:1.05;color:#b3302a}
+.cc-want{font:13px/1.35 "TT2020","PT Mono",monospace;color:#2b2118}
+.cc-slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1.5px dashed #2b211855}
+.cc-card{position:relative;display:grid;gap:2px;align-content:start;text-align:left;border:0;cursor:pointer;color:#2b2118;padding:8px 10px 8px 12px;
+  background:linear-gradient(175deg,#f7efdb,#e6d6b2);box-shadow:0 4px 8px #0008,inset 0 0 0 1px #8a6a3a44;border-radius:2px;transition:translate .15s,box-shadow .15s}
+.cc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cc,#6b5a44)}
+.cc-card.t-tr{--cc:#2a4d9e}.cc-card.t-neg{--cc:#8a6a3a}.cc-card.t-pk{--cc:#b3302a}
+.cc-card b{font:700 14px/1.1 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.cc-card small{font:11.5px/1.3 "TT2020","PT Mono",monospace;color:#5a4a36}
+.cc-card:hover:not([disabled]),.cc-card:focus-visible{translate:0 -3px;box-shadow:0 8px 12px #0009,0 0 0 2px var(--cc);outline:none}
+.cc-card[aria-pressed="true"]{box-shadow:0 0 0 2px var(--cc),0 4px 8px #0008;background:linear-gradient(175deg,#efe0bd,#dcc79c)}
+.cc-card[aria-pressed="true"]::after{content:"✓";position:absolute;right:8px;top:6px;font:700 15px/1 "TT2020",monospace;color:var(--cc)}
+.cc-card[disabled]{opacity:.5;cursor:not-allowed}
+.cc-card.lock{filter:grayscale(.7)}
+.cc-slots .cc-card{min-width:118px;min-height:54px}
+.cc-slots .cc-card.on{animation:ccIn .3s cubic-bezier(.3,1.5,.5,1)}
+.cc-slots .cc-card.empty{display:grid;place-items:center;cursor:default;background:none;box-shadow:none;border:1.5px dashed #2b211866;font-family:var(--f-hand);font-size:17px;color:#6b5a44aa}
+.cc-slots .cc-card.empty::before{display:none}
+@keyframes ccIn{from{transform:scale(.8) rotate(-4deg);opacity:0}}
+.cc-list{display:grid;gap:10px}
+.cc-grp{display:flex;flex-wrap:wrap;gap:8px}
+.cc-grp h5{flex:1 0 100%;margin:0;font:700 12px/1 "TT2020","PT Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#6b5a44}
+.cc-grp .cc-card{flex:1 1 150px;max-width:240px}
+.cc-lim{margin:10px 0 0;font-family:var(--f-hand);font-size:17px;color:#b3302a}
+.cc-foot{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between}
+.cc-ten{flex:1 1 360px;max-width:560px}
+.cc-ten h4{cursor:help;margin-bottom:8px}
+.cc-tbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:700 11px/1 "TT2020","PT Mono",monospace;text-transform:uppercase;color:#6b5a44}
+.cc-tbar i{position:relative;height:12px;border:1.5px solid #2b2118;background:linear-gradient(90deg,#2a4d9e55,#2e7d3266 40% 60%,#b3302a66);display:block}
+.cc-tbar i b{position:absolute;top:-6px;width:4px;height:20px;margin-left:-2px;background:#2b2118;box-shadow:0 0 0 2px #f3ead4;transition:left .35s cubic-bezier(.3,1.4,.5,1)}
+.cc-tv{margin:8px 0 0;font:13px/1.35 "TT2020","PT Mono",monospace;color:#2b2118}
+.cc-tv b{font-family:Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.cc-tv.c-g b{color:#2e7d32}.cc-tv.c-y b{color:#a8770c}.cc-tv.c-r b{color:#b3302a}.cc-tv.c-b b{color:#2a4d9e}
+.cc-btns{display:flex;gap:14px;align-items:center;margin-left:auto}
+.cc-btns .edi-next{font-size:22px;padding:12px 26px}
+.cc-exp{margin:0;font-family:var(--f-hand);font-size:17px;color:#e6d8b8cc;text-align:center}
+.cc-exp b{color:#f3ead4}.cc-exp small{font-size:14px;opacity:.75}
+.cc-exp .glink{font-size:18px;padding:0 6px}
+.cc-dos .cc-chips{display:flex;flex-wrap:wrap;gap:5px;padding:4px 0}
+.cc-chip{font:700 11.5px/1 Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 7px 3px;border:1.5px solid var(--cc,#6b5a44);color:var(--cc,#6b5a44);border-radius:2px;background:#f1e5c8aa;cursor:help}
+.cc-chip.t-tr{--cc:#2a4d9e}.cc-chip.t-neg{--cc:#8a6a3a}.cc-chip.t-pk{--cc:#b3302a}
+.cc-res .cc-rt{margin:2px 0 4px;font-size:13px}
+</style>
+<script id="char-cards-v129-js">
+/* v129: карточки героя и злодея — игрок сам настраивает персонажа (3 шкалы характера → архетип) и кладёт карточки черт и перков.
+   Движок истории не тронут: шкалы и черты меняют веса тегов архетипа на время прогона, перки — доп. критерий режиссёра,
+   сумма силы карточек чуть подкручивает статы бойцов (перекос = лёгкая победа = «Нет конфликта»). Пока только Фэнтези. */
+(function(){
+  if (typeof edIntro !== "function" || typeof simDirect !== "function" || typeof makeFight !== "function") return;
+  const ON = () => (ui.genre === "fantasy" || ui.genre === "detective") && SIM_ON(ui.genre); // v153: Детектив тоже на движке e2
+
+  /* ---------- шкалы и архетипы ---------- */
+  // ось a: −1 смелость … +1 прозорливость; b: −1 сила … +1 хитрость; c: −1 долг … +1 свобода
+  const ANCH = {warrior:[-1,-1,0], rebel:[-1,-1,1], innocent:[-1,0,-1], seeker:[-1,0,1], lover:[-1,1,0], jester:[-1,1,1],
+    regular:[0,0,0], caregiver:[0,-1,-1], ruler:[1,-1,-1], sage:[1,0,-1], creator:[1,0,1], magician:[1,1,0]};
+  const AX = {fantasy:[
+    {l:"Отвага", r:"Мудрость", lt:"Отвага: лезет вперёд, не дожидаясь разведки\nчаще прямые и рискованные ходы, легко жертвует собой", rt:"Мудрость: сначала думает, потом делает\nчаще разговор и расчёт, реже бросается в драку"},
+    {l:"Сила", r:"Хитрость", lt:"Сила: решает вопросы в лоб\nпоединки, штурм, напор", rt:"Хитрость: обходит, обманывает, ищет лазейку\nмаскировка, ловушки, чужие руками"},
+    {l:"Клятва", r:"Воля", lt:"Клятва: держится своих и данного слова\nчаще с попутчиками, легче идёт на жертву ради других", rt:"Воля: сам по себе и сам себе закон\nчаще в одиночку, правила ломает без сожаления"}],
+    detective:[
+    {l:"Напор", r:"Чутьё", lt:"Напор: давит, пока не треснет\nчаще прямые ходы и риск, ради дела ставит на кон себя", rt:"Чутьё: сначала смотрит и слушает\nчаще разговор и расчёт, в драку лезет последним"},
+    {l:"Кулак", r:"Блеф", lt:"Кулак: решает вопрос в подворотне\nдопрос с пристрастием, облава, вышибленная дверь", rt:"Блеф: врёт убедительнее подозреваемых\nслежка, подставные письма, чужие руки"},
+    {l:"Закон", r:"Свои правила", lt:"Закон: значок, ордер и напарник\nчаще со своими, по правилам и ради других", rt:"Свои правила: сам себе участок\nчаще в одиночку, закон гнёт без сожаления"}]};
+  const axes = () => AX[ui.genre] || AX.fantasy;
+  const nearest = p => { let bk = "regular", bd = 1e9; for (const k in ANCH){ const q = ANCH[k], d = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 + (q[2] - p[2]) ** 2; if (d < bd - 1e-9){ bd = d; bk = k; } } return bk; };
+
+  /* ---------- карточки ---------- */
+  const ev = (r, k) => (r.ev || []).includes(k);
+  const firstSi = (r, kinds) => { const b = (r.beats || []).find(x => kinds.includes(x.kind)); return b ? b.si : null; };
+  const CARDS = {fantasy:{
+    h:[
+      {k:"hot", t:"tr", n:"Вспыльчивый", d:"сначала бьёт, потом думает", w:{force:1.4, talk:.7}, p:1},
+      {k:"oath", t:"tr", n:"Верен слову", d:"не нарушит клятву, даже когда надо бы", w:{group:1.4, sacrifice:1.3, solo:.7}, p:1},
+      {k:"sly", t:"tr", n:"Себе на уме", d:"любит обходные пути и чужие руки", w:{cunning:1.4, force:.8}, p:1},
+      {k:"tongue", t:"tr", n:"Язык подвешен", d:"уговорит стражника, трактирщика и дракона", w:{talk:1.6}, p:1, dlg:5},
+      {k:"lone", t:"tr", n:"Одиночка", d:"не просит помощи и не ждёт её", w:{solo:1.5, group:.6}, p:1, exp:1},
+      {k:"selfless", t:"tr", n:"Готов на жертву", d:"отдаст последнее за своих", w:{sacrifice:1.6}, p:1, exp:2},
+      {k:"coward", t:"neg", n:"Трусоват", d:"перед боем дрожат руки. Герою труднее, зато злодею есть где развернуться", w:{force:.6, cunning:1.2}, p:-1},
+      {k:"naive", t:"neg", n:"Простодушный", d:"верит всем на слово. Злодею будет чем поживиться", w:{cunning:.6, talk:1.2}, p:-1, exp:1},
+      {k:"friends", t:"pk", n:"Верные друзья", d:"попутчики не раз встанут рядом", p:1.5, test:r => { const b = (r.beats || []).filter(x => x.comp); return b.length >= 2 ? b[1].si : null; }},
+      {k:"revenge", t:"pk", n:"Счёт к злодею", d:"у героя с врагом старые счёты, и он их сведёт", p:1.5, test:r => (ev(r, "revenge") || ev(r, "mentor")) ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"debt", t:"pk", n:"Старый долг", d:"давнее обещание напомнит о себе в нужный момент", p:1.5, exp:1, test:r => ev(r, "payoff") ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"arc", t:"pk", n:"Перерождение", d:"к концу истории герой станет другим", p:1.5, exp:2, test:r => ev(r, "arc") ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"memory", t:"pk", n:"Память о павших", d:"погибший друг не будет забыт", p:1.5, exp:3, test:r => ev(r, "compmem") ? (firstSi(r, ["finale"]) ?? 10) : null},
+    ],
+    v:[
+      {k:"cruel", t:"tr", n:"Жестокий", d:"ломает, а не уговаривает", w:{force:1.5, talk:.7}, p:1},
+      {k:"sly", t:"tr", n:"Коварный", d:"ни шагу без запасного плана", w:{cunning:1.5}, p:1},
+      {k:"tongue", t:"tr", n:"Красноречивый", d:"переманит кого угодно на свою сторону", w:{talk:1.6}, p:1, dlg:5},
+      {k:"retinue", t:"tr", n:"Окружён свитой", d:"сам руки не пачкает", w:{group:1.5, solo:.7}, p:1, exp:1},
+      {k:"fanatic", t:"tr", n:"Фанатик", d:"верит в свою правду и не остановится", w:{sacrifice:1.5}, p:1, exp:2},
+      {k:"arrogant", t:"neg", n:"Самонадеянный", d:"недооценивает героя. Злодей слабее, но тоже живой", w:{force:1.2, cunning:.7}, p:-1},
+      {k:"tired", t:"neg", n:"Устал от власти", d:"всё чаще сомневается. Злодей слабее, зато с трещиной", w:{talk:1.2, force:.8}, p:-1, exp:1},
+      {k:"ace", t:"pk", n:"Козырь в рукаве", d:"ударит раньше, чем герой успеет приготовиться", p:1.5, test:r => { const s = firstSi(r, ["strike"]); return s != null && s <= 6 ? s : null; }},
+      {k:"shadow", t:"pk", n:"Тень за спиной", d:"его следы будут видны задолго до встречи", p:1.5, test:r => firstSi(r, ["vtrace"])},
+      {k:"ghost", t:"pk", n:"Неуловимый", d:"герой так и не разгадает его ход до самого конца", p:1.5, exp:1, test:r => firstSi(r, ["twist"]) == null ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"survive", t:"pk", n:"Живучий", d:"даже проиграв, не умрёт", p:1.5, exp:2, test:r => r.meta && r.meta.fate && r.meta.fate !== "kill" ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"sore", t:"pk", n:"Знает слабость", d:"ударит туда, где герою больнее всего", p:1.5, exp:3, test:r => ev(r, "sore") ? firstSi(r, ["strike"]) : null},
+    ]},
+  detective:{
+    h:[
+      {k:"hot", t:"tr", n:"Горячая голова", d:"сначала бьёт, потом задаёт вопросы", w:{force:1.4, talk:.7}, p:1},
+      {k:"badge", t:"tr", n:"Честный жетон", d:"не возьмёт ни цента и не бросит своих", w:{group:1.4, sacrifice:1.3, solo:.7}, p:1},
+      {k:"sly", t:"tr", n:"Себе на уме", d:"любит обходные пути и чужие руки", w:{cunning:1.4, force:.8}, p:1},
+      {k:"tongue", t:"tr", n:"Язык подвешен", d:"разговорит бармена, вдову и прокурора", w:{talk:1.6}, p:1, dlg:5},
+      {k:"lone", t:"tr", n:"Волк-одиночка", d:"работает один и никому не верит", w:{solo:1.5, group:.6}, p:1, exp:1},
+      {k:"selfless", t:"tr", n:"Ставит на кон всё", d:"отдаст жалованье, жетон и шкуру ради дела", w:{sacrifice:1.6}, p:1, exp:2},
+      {k:"bottle", t:"neg", n:"Дружит с бутылкой", d:"по утрам дрожат руки. Герою труднее, зато злодею есть где развернуться", w:{force:.6, cunning:1.2}, p:-1},
+      {k:"naive", t:"neg", n:"Верит людям", d:"принимает любое алиби. Злодею будет чем поживиться", w:{cunning:.6, talk:1.2}, p:-1, exp:1},
+      {k:"friends", t:"pk", n:"Свои люди", d:"напарники не раз прикроют спину", p:1.5, test:r => { const b = (r.beats || []).filter(x => x.comp); return b.length >= 2 ? b[1].si : null; }},
+      {k:"revenge", t:"pk", n:"Личное дело", d:"у героя с убийцей старые счёты, и он их сведёт", p:1.5, test:r => (ev(r, "revenge") || ev(r, "mentor")) ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"debt", t:"pk", n:"Старый должок", d:"кто-то из прошлого вернёт долг в нужный момент", p:1.5, exp:1, test:r => ev(r, "payoff") ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"arc", t:"pk", n:"Последнее дело", d:"после этой истории герой станет другим", p:1.5, exp:2, test:r => ev(r, "arc") ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"memory", t:"pk", n:"Цветы на могилу", d:"погибший напарник не будет забыт", p:1.5, exp:3, test:r => ev(r, "compmem") ? (firstSi(r, ["finale"]) ?? 10) : null},
+    ],
+    v:[
+      {k:"cruel", t:"tr", n:"Безжалостный", d:"ломает, а не уговаривает", w:{force:1.5, talk:.7}, p:1},
+      {k:"sly", t:"tr", n:"Расчётливый", d:"у каждого хода есть запасной", w:{cunning:1.5}, p:1},
+      {k:"tongue", t:"tr", n:"Обаятельный", d:"очарует присяжных, прессу и полицию", w:{talk:1.6}, p:1, dlg:5},
+      {k:"retinue", t:"tr", n:"Свои люди в мэрии", d:"сам руки не пачкает", w:{group:1.5, solo:.7}, p:1, exp:1},
+      {k:"fanatic", t:"tr", n:"Одержимый", d:"верит, что имеет право, и не остановится", w:{sacrifice:1.5}, p:1, exp:2},
+      {k:"arrogant", t:"neg", n:"Самоуверенный", d:"считает полицию дураками. Злодей слабее, но живее", w:{force:1.2, cunning:.7}, p:-1},
+      {k:"tired", t:"neg", n:"Нервы на пределе", d:"всё чаще ошибается. Злодей слабее, зато с трещиной", w:{talk:1.2, force:.8}, p:-1, exp:1},
+      {k:"ace", t:"pk", n:"Козырь в рукаве", d:"ударит раньше, чем герой успеет приготовиться", p:1.5, test:r => { const s = firstSi(r, ["strike"]); return s != null && s <= 6 ? s : null; }},
+      {k:"shadow", t:"pk", n:"Следы в тумане", d:"его почерк будет виден задолго до встречи", p:1.5, test:r => firstSi(r, ["vtrace"])},
+      {k:"ghost", t:"pk", n:"Чистые руки", d:"герой так и не разгадает его ход до самого конца", p:1.5, exp:1, test:r => firstSi(r, ["twist"]) == null ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"survive", t:"pk", n:"Хороший адвокат", d:"даже проиграв, выйдет сухим", p:1.5, exp:2, test:r => r.meta && r.meta.fate && r.meta.fate !== "kill" ? (firstSi(r, ["finale"]) ?? 10) : null},
+      {k:"sore", t:"pk", n:"Знает слабость", d:"ударит туда, где герою больнее всего", p:1.5, exp:3, test:r => ev(r, "sore") ? firstSi(r, ["strike"]) : null},
+    ]}};
+  const TN = {tr:"черта", neg:"черта · минус", pk:"перк"};
+  const cardsOf = side => (CARDS[ui.genre] || CARDS.fantasy)[side];
+  const cardBy = (side, k) => cardsOf(side).find(c => c.k === k);
+  const limitOf = () => { const ch = (ui.skills && ui.skills.chars) || 5; return ch <= 3 ? 2 : ch <= 7 ? 4 : 6; };
+
+  /* опыт жанра: число дописанных книг, в браузере; ползунок для теста */
+  const EXP_KEY = "chernila-genre-exp";
+  const expAll = () => { try { return JSON.parse(localStorage.getItem(EXP_KEY) || "{}") || {}; } catch(e){ return ui.ccExp || {}; } };
+  const expOf = g => +(expAll()[g || ui.genre] || 0);
+  const expSet = (g, n) => { const o = expAll(); o[g] = Math.max(0, Math.min(9, n)); ui.ccExp = o; try { localStorage.setItem(EXP_KEY, JSON.stringify(o)); } catch(e){} };
+  const lockOf = c => { const dl = (ui.skills && ui.skills.dialog) || 5, ex = expOf();
+    if (c.exp && ex < c.exp) return `откроется после ${c.exp} ${c.exp === 1 ? "книги" : "книг"} в жанре`;
+    if (c.dlg && dl < c.dlg) return `нужны Диалоги ${c.dlg}`; return ""; };
+
+  /* состояние */
+  const ccKey = () => ui.genre + "/" + ui.protag + "/" + ui.antag;
+  function ccState(){
+    if (!ui.cc || ui.cc.key !== ccKey()){ const HD = SIMF_HEROES[ui.protag], VD = SIMF_VILLAINS[ui.antag];
+      const at = (D, fb) => (ANCH[(D && D.arch && D.arch[0]) || fb] || [0, 0, 0]).map(x => x * 0.7);
+      ui.cc = {key:ccKey(), h:{p:at(HD, "regular"), cards:[]}, v:{p:at(VD, "ruler"), cards:[]}}; }
+    return ui.cc;
+  }
+  const powerOf = side => { const S = ccState()[side]; return S.cards.reduce((a, k) => a + ((cardBy(side, k) || {}).p || 0), 0); };
+  const tension = () => { const d = powerOf("h") - powerOf("v");
+    return d > 3 ? {c:"r", t:"Злодей для мебели", s:"герой намного сильнее: победа будет лёгкой, конфликта не выйдет"}
+      : d > 1 ? {c:"y", t:"Герой сильнее", s:"злодею бы ещё пару козырей"}
+      : d < -3 ? {c:"b", t:"Злодей сильнее", s:"герою придётся туго. Трагедия тоже книга"}
+      : d < -1 ? {c:"b", t:"Злодей опаснее", s:"будет тяжело, но не безнадёжно"}
+      : {c:"g", t:"Схватка на равных", s:"силы близки, так и рождается конфликт"}; };
+
+  /* веса: база архетипа × шкалы × черты */
+  function weightsOf(side, base){
+    const S = ccState()[side], [a, b, c] = S.p, w = Object.assign({}, base);
+    const mul = (k, m) => { w[k] = Math.max(0.1, (w[k] || 1) * m); };
+    mul("force", 1 - 0.3 * a - 0.4 * b); mul("sacrifice", 1 - 0.2 * a - 0.2 * c); mul("talk", 1 + 0.3 * a); mul("cunning", 1 + 0.15 * a + 0.4 * b);
+    mul("group", 1 - 0.4 * c); mul("solo", 1 + 0.4 * c);
+    S.cards.forEach(k => { const cd = cardBy(side, k); if (cd && cd.w) for (const t in cd.w) mul(t, cd.w[t]); });
+    return w;
+  }
+  const applyArch = side => { const S = ccState()[side]; S.ak = nearest(S.p); return S.ak; };
+
+  /* ---------- экран настройки ---------- */
+  function builder(side, next){
+    fixCast(); const C = ccState(), S = C[side], hero = side === "h";
+    const D = hero ? SIMF_HEROES[ui.protag] : SIMF_VILLAINS[ui.antag], fem = D && D.f && D.f.gen === "f";
+    const sheet = $("#sheet"); sheet.classList.add("mode-ed"); [...sheet.classList].filter(c => c.indexOf("sg-") === 0).forEach(c => sheet.classList.remove(c));
+    const ap = $("#authorPanel"); if (ap) ap.open = false;
+    const who = hero ? (fem ? "героиню" : "героя") : (fem ? "злодейку" : "злодея");
+    $("#view").innerHTML = `<section class="ed cc cc-${side}">
+      <div class="cc-head"><div class="arh-photo">${edPhoto(side, hero ? ui.protag : ui.antag)}</div>
+        <div class="pp cc-q" style="--r:1deg"><span class="pin"></span><h3>Настрой ${who}</h3><p>${esc(D ? capS(D.full) : "")}: двигай шкалы характера и клади карточки</p></div></div>
+      <div class="cc-grid">
+        <div class="pp cc-sl" style="--r:-.6deg"><span class="pin"></span><h4>Характер</h4><div class="cc-axes"></div>
+          <div class="cc-arch"><span class="cc-ring"><img alt="" src=""><b class="cc-st"></b></span><div class="cc-archx"><span class="cc-fit"></span><span class="cc-note"></span><span class="cc-want"></span></div></div></div>
+        <div class="pp cc-cards" style="--r:.5deg"><span class="pin"></span><h4>Карточки <span class="cc-cnt"></span></h4><div class="cc-slots"></div><div class="cc-list"></div>
+          <p class="cc-lim"></p></div>
+      </div>
+      <div class="cc-foot"><div class="pp cc-ten" style="--r:-.4deg"></div>
+        <div class="cc-btns">${hero ? "" : `<button type="button" class="glink" id="ccBack">◂ к герою</button>`}<button type="button" class="ed-btn edi-next" id="ccGo">Далее ▸</button></div></div>
+      <p class="cc-exp">Опыт в жанре: <b></b> <button type="button" class="glink" data-x="-1" title="для теста">−</button><button type="button" class="glink" data-x="1" title="для теста">+</button> <small>(для теста; растёт сам с каждой дописанной книгой)</small></p>
+    </section>`;
+    const root = $("#view").querySelector(".cc");
+    const AXS = axes();
+    root.querySelector(".cc-axes").innerHTML = AXS.map((x, i) => `<div class="cc-ax"><span class="cc-pl l" data-etip="${esc(x.lt)}">${esc(x.l)}</span>
+      <input type="range" min="-100" max="100" step="5" value="${Math.round(S.p[i] * 100)}" data-i="${i}" aria-label="${esc(x.l + " или " + x.r)}"><span class="cc-pl r" data-etip="${esc(x.rt)}">${esc(x.r)}</span></div>`).join("");
+    const drawArch = () => {
+      const ak = applyArch(side), A = SIMF_ARCH[ak], fit = ediFitArch(side, ak);
+      root.querySelector(".cc-ring img").src = "art/st/" + ak + ".png";
+      const st = root.querySelector(".cc-st"); if (st.textContent !== A.name.toUpperCase()){ st.textContent = A.name.toUpperCase(); st.classList.remove("slam"); void st.offsetWidth; st.classList.add("slam"); }
+      root.querySelector(".cc-ring").dataset.etip = typeof ediArchTip === "function" ? ediArchTip(ak, side) : A.name;
+      const fe = root.querySelector(".cc-fit"); fe.className = "cc-fit f-" + fit; fe.textContent = EDI_FITW[fit];
+      root.querySelector(".cc-note").textContent = ediArchNote(side, ak, fem) || "";
+      root.querySelector(".cc-want").textContent = hero ? "Хочет: " + (ARCH_WANT[ak] || "") : "";
+    };
+    const drawCards = () => {
+      const lim = limitOf(), L = cardsOf(side);
+      S.cards = S.cards.filter(k => { const c = cardBy(side, k); return c && !lockOf(c); }).slice(0, lim);
+      root.querySelector(".cc-cnt").textContent = `${S.cards.length} из ${lim}`;
+      root.querySelector(".cc-slots").innerHTML = Array.from({length:lim}, (_, i) => { const c = cardBy(side, S.cards[i]);
+        return c ? `<button type="button" class="cc-card on t-${c.t}" data-k="${c.k}" data-etip="${esc(c.n + ": " + c.d + "\n" + TN[c.t] + " · нажми, чтобы убрать")}"><small>${TN[c.t]}</small><b>${esc(c.n)}</b></button>` : `<span class="cc-card empty">пусто</span>`; }).join("");
+      root.querySelector(".cc-list").innerHTML = ["tr", "neg", "pk"].map(t => `<div class="cc-grp"><h5>${t === "tr" ? "Черты" : t === "neg" ? "Черты-минусы" : "Перки"}</h5>${L.filter(c => c.t === t).map(c => {
+        const lk = lockOf(c), on = S.cards.includes(c.k), full = !on && S.cards.length >= lim;
+        const tip = c.n + ": " + c.d + "\n" + (lk ? "🔒 " + lk : c.t === "pk" ? "режиссёр постарается, чтобы это случилось" : c.t === "neg" ? "делает персонажа слабее, но живее" : "меняет то, как персонаж решает проблемы");
+        return `<button type="button" class="cc-card t-${c.t}${lk ? " lock" : ""}" data-k="${c.k}" aria-pressed="${on}"${lk || full ? " disabled" : ""} data-etip="${esc(tip)}"><b>${lk ? "🔒 " : ""}${esc(c.n)}</b><small>${esc(lk || c.d)}</small></button>`; }).join("")}</div>`).join("");
+      const ch = (ui.skills && ui.skills.chars) || 5;
+      root.querySelector(".cc-lim").textContent = `Персонажи ${ch}: до ${lim} карточек на персонажа${lim < 6 ? (lim === 2 ? " · 4 при Персонажах 4" : " · 6 при Персонажах 8") : ""}`;
+      root.querySelectorAll(".cc-slots .cc-card.on, .cc-list .cc-card:not([disabled])").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.k, i = S.cards.indexOf(k); if (i >= 0) S.cards.splice(i, 1); else if (S.cards.length < lim) S.cards.push(k); drawCards(); drawTen(); }));
+    };
+    const drawTen = () => {
+      const ph = powerOf("h"), pv = powerOf("v"), T = tension(), el = root.querySelector(".cc-ten");
+      const pos = Math.max(0, Math.min(100, 50 + (ph - pv) * 8));
+      el.innerHTML = `<span class="pin"></span><h4 data-etip="${esc("Напряжение: насколько равны герой и злодей\nперекос в сторону героя даёт лёгкую победу и книгу без конфликта")}">Напряжение</h4>
+        <div class="cc-tbar"><span>злодей</span><i><b style="left:${pos}%"></b></i><span>герой</span></div>
+        ${hero && !C.v.cards.length ? `<p class="cc-tv"><b>Сила героя: ${ph}</b> · злодея настроишь следом, тогда и сравним</p>` : `<p class="cc-tv c-${T.c}"><b>${T.t}</b> · ${esc(T.s)}</p>`}`;
+    };
+    root.querySelectorAll(".cc-ax input").forEach(inp => inp.addEventListener("input", () => { S.p[+inp.dataset.i] = +inp.value / 100; drawArch(); }));
+    root.querySelector(".cc-exp b").textContent = expOf() + " " + (expOf() === 1 ? "книга" : expOf() >= 2 && expOf() <= 4 ? "книги" : "книг");
+    root.querySelectorAll(".cc-exp [data-x]").forEach(b => b.addEventListener("click", () => { expSet(ui.genre, expOf() + +b.dataset.x); builder(side, next); }));
+    drawArch(); drawCards(); drawTen();
+    root.querySelector("#ccGo").addEventListener("click", next);
+    const bk = root.querySelector("#ccBack"); if (bk) bk.addEventListener("click", () => builder("h", () => { applyPre(); goIntro(0); }));
+    scrollTo({top:0});
+  }
+  function applyPre(){
+    if (!ui.pre || ui.pre.key !== simPreKey()) rollPre(true);
+    const C = ccState(); ui.pre.ha = applyArch("h"); ui.pre.va = applyArch("v");
+  }
+  function goIntro(step){ ui.keepPre = true; try { edIntro(step, true); } finally { ui.keepPre = false; } }
+
+  const _intro = edIntro;
+  edIntro = function(step, viaCC){
+    step = step || 0;
+    if (ON() && !viaCC){
+      if (step === 0){ ui.keepPre = false; rollPre(true); builder("h", () => { applyPre(); goIntro(0); }); return; }
+      if (step === 1){ builder("v", () => { applyPre(); goIntro(1); }); return; }
+    }
+    const r = _intro.call(this, step);
+    if (ON()) ccDos(step);
+    return r;
+  };
+  // на досье: карточки персонажа строкой
+  function ccDos(step){
+    const st = document.querySelector('.edi-folder [data-t="roll"]'); if (st) st.dataset.t = "stamp";
+    const side = step ? "v" : "h", S = ccState()[side], pg = document.querySelector(".edi-folder .edi-pg.r"); if (!pg || !S.cards.length) return;
+    const d = document.createElement("div"); d.className = "edi-row cc-dos";
+    d.innerHTML = `<span class="edi-lb">Карточки:</span><span class="cc-chips">${S.cards.map(k => { const c = cardBy(side, k); return c ? `<span class="cc-chip t-${c.t}" data-etip="${esc(c.n + ": " + c.d)}">${esc(c.n)}</span>` : ""; }).join("")}</span>`;
+    const dep = pg.querySelector(".edi-dep"); pg.insertBefore(d, dep || null);
+  }
+
+  /* ---------- прогон: веса и перки ---------- */
+  const TQ = {gun:r => ev(r, "gun") ? firstSi(r, ["twist"]) : null, twist:r => firstSi(r, ["twist"]), sore:r => ev(r, "sore") ? firstSi(r, ["strike"]) : null,
+    argue:r => ev(r, "argue") ? firstSi(r, ["argue"]) : null, fresh:r => { if (!ev(r, "fresh")) return null; const b = (r.beats || []).find(x => x.rare); return b ? b.si : firstSi(r, ["hstep"]); },
+    vmono:r => (ev(r, "vmono") || ev(r, "mono")) ? (firstSi(r, ["finale"]) ?? 11) : null};
+  const TNAME = {gun:"Чеховское ружьё", twist:"Неожиданный поворот", sore:"Удар в больное", argue:"Спор у костра", fresh:"Свежий ход", vmono:"Монолог злодея"};
+  const _dir = simDirect;
+  simDirect = function(inp){
+    if (!ON() || !inp || !ui.cc || ui.cc.key !== ccKey()) return _dir(inp);
+    const HD = SIMF_HEROES[inp.hero], VD = SIMF_VILLAINS[inp.villain], ha = inp.ha, va = inp.va;
+    const added = [], saved = [];
+    const addArch = (D, k) => { if (D && k && !D.arch.includes(k)){ D.arch.push(k); added.push([D, k]); } };
+    const setW = (k, side) => { if (!SIMF_ARCH[k]) return; saved.push([k, SIMF_ARCH[k].w]); SIMF_ARCH[k].w = weightsOf(side, SIMF_ARCH[k].w); };
+    // чужой архетип злодея: веса его целей берём у ближайшего «родного» архетипа, иначе цель всегда одна и та же
+    const goalFix = [];
+    if (VD && va && VD.goals && !VD.arch.includes(va)){ const q = ANCH[va] || [0, 0, 0];
+      const nat = VD.arch.slice().sort((x, y) => { const d = k => (ANCH[k] || [0, 0, 0]).reduce((a, v, j) => a + (v - q[j]) ** 2, 0); return d(x) - d(y); })[0];
+      for (const g in VD.goals){ const G = VD.goals[g]; if (G.arch && G.arch[va] == null){ G.arch[va] = G.arch[nat] || 0; goalFix.push(G); } } }
+    addArch(HD, ha); addArch(VD, va); setW(ha, "h"); if (va !== ha) setW(va, "v");
+    try {
+      const tech = (ui.perkSel || []).filter(k => TQ[k]);
+      const mine = [...ccState().h.cards.map(k => ["h", cardBy("h", k)]), ...ccState().v.cards.map(k => ["v", cardBy("v", k)])].filter(x => x[1] && x[1].test);
+      if (!mine.length || (inp.n || 300) < 2) return _dir(inp);
+      // свой отбор: те же N вариантов, тот же перцентиль; критерии = приёмы автора + перки персонажей
+      const N = inp.n || 300, sk = inp.skills || {}, plot = sk.plot || 5, cr = sk.creativity || 5, runs = [];
+      const tests = [...tech.map(k => TQ[k]), ...mine.map(x => x[1].test)];
+      for (let i = 0; i < N; i++){ const r = _dir(Object.assign({}, inp, {n:1, seed:((inp.seed >>> 0) ^ Math.imul(i, 2654435761)) >>> 0 || 1}));
+        if (r.meta && r.meta.pipe) r.meta.pipe[2] = String(r.meta.pipe[2]).replace(/\. Режиссёр истории: 1 вариантов.*$/, "");
+        r.i = i; r._hits = tests.map(t => { try { return t(r); } catch(e){ return null; } }); runs.push(r); }
+      runs.sort((a, b) => a.meta.score - b.meta.score || a.i - b.i);
+      let s = (inp.seed >>> 0) ^ 0x9E3779B9; const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      const g = Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.PI * rnd());
+      const target = Math.max(0.05, Math.min(0.97, 0.05 + (plot - 1) * 0.1)), pct = Math.max(0, Math.min(1, target + g * (0.03 + cr * 0.015)));
+      const i0 = Math.round(pct * (N - 1)), W = Math.round(N * (0.12 + plot * 0.015)), P = Math.min(0.9, 0.66 + plot * 0.025);
+      const nh = r => r._hits.filter(x => x != null).length;
+      let best = -1, bd = 1e9, bh = 0;
+      for (let j = Math.max(0, i0 - W); j <= Math.min(N - 1, i0 + W); j++){ const h = nh(runs[j]), d = Math.abs(j - i0); if (h > bh || (h === bh && h > 0 && d < bd)){ best = j; bd = d; bh = h; } }
+      const use = best >= 0 && bh > nh(runs[i0]) && rnd() < P, j = use ? best : i0, r = runs[j], sc = runs.map(x => x.meta.score);
+      const cnt = tests.map((t, q) => runs.filter(x => x._hits[q] != null).length);
+      r.meta.pipe[2] += `. Режиссёр истории: ${N} вариантов, связность от ${sc[0].toFixed(1)} до ${sc[N - 1].toFixed(1)}, цель ${Math.round(target * 100)}-й перцентиль, выбран ${Math.round(j / (N - 1) * 100)}-й`;
+      r.meta.pipe[2] += `. Карточки персонажей: ${mine.map((x, q) => `${x[1].n} есть в ${cnt[tech.length + q]} из ${N}`).join(", ")}${use ? `; режиссёр сдвинулся с ${Math.round(pct * 100)}-го ради них` : ""}`;
+      r.meta.pct = j / (N - 1); r.meta.range = [sc[0], sc[N - 1]];
+      r.meta.tech = tech.map((k, q) => ({k, name:TNAME[k], si:r._hits[q], hit:r._hits[q] != null, n:cnt[q]}));
+      r.meta.cperk = mine.map((x, q) => ({side:x[0], k:x[1].k, name:x[1].n, si:r._hits[tech.length + q], hit:r._hits[tech.length + q] != null, n:cnt[tech.length + q]}));
+      ui.lastTech = r.meta.tech; ui.lastCPerk = r.meta.cperk;
+      return r;
+    } finally {
+      saved.reverse().forEach(([k, w]) => { SIMF_ARCH[k].w = w; });
+      added.forEach(([D, k]) => { const i = D.arch.lastIndexOf(k); if (i >= 0) D.arch.splice(i, 1); });
+      goalFix.forEach(G => { delete G.arch[va]; });
+    }
+  };
+
+  /* ---------- бой: сила карточек подкручивает бойцов ---------- */
+  const _mf = makeFight;
+  makeFight = function(setupO){
+    const f = _mf.apply(this, arguments);
+    if (ON() && ui.cc && ui.cc.key === ccKey() && setupO && (setupO.genre === "fantasy" || setupO.genre === "detective")){
+      const ph = powerOf("h"), pv = powerOf("v");
+      const kh = 1 + 0.06 * ph, kv = 1 + 0.06 * pv;
+      f.hero.maxHp = Math.round(f.hero.maxHp * (1 + 0.05 * ph)); f.hero.hp = f.hero.maxHp; f.hero.atk *= kh;
+      f.villain.maxHp = Math.round(f.villain.maxHp * (1 + 0.05 * pv)); f.villain.hp = f.villain.maxHp; f.villain.atk *= kv;
+      f.cc = {ph, pv, d:ph - pv};
+    }
+    return f;
+  };
+  const _score = score;
+  score = function(f){
+    const r = _score.apply(this, arguments);
+    if (f && f.cc){ const d = f.cc.d, won = f.end === "win";
+      if (d > 3 && won){ r.lit = clamp(r.lit - 8, 0, 100); r.read = clamp(r.read - 6, 0, 100); r.notes.push(["Нет конфликта: злодей слабее героя, победа далась даром", "−8 / −6"]); }
+      else if (Math.abs(d) <= 1 && (f.cc.ph + f.cc.pv) > 0){ r.lit = clamp(r.lit + 3, 0, 100); r.read = clamp(r.read + 2, 0, 100); r.notes.push(["Схватка на равных: силы героя и злодея близки", "+3 / +2"]); } }
+    return r;
+  };
+  const _fin = finish;
+  finish = function(){ const g = ui.f && ui.f.setup && ui.f.setup.genre; const r = _fin.apply(this, arguments); if (g && !ui.f.ccCounted){ ui.f.ccCounted = true; expSet(g, expOf(g) + 1); } return r; };
+
+  /* в бою: перк выстрелил */
+  const _sf = startFight;
+  startFight = function(){ ui.lastCPerk = null; ui.cpShown = new Set(); const r = _sf.apply(this, arguments); return r; };
+  const _stage = stageUI;
+  stageUI = function(e){ _stage(e);
+    const cp = ui.lastCPerk; if (!e || e.t !== "stage" || !cp || ui.finished) return;
+    const sp = Math.sqrt(ui.speed || 1);
+    cp.forEach((x, i) => { if (!x.hit || x.si !== e.si || ui.cpShown.has(i)) return; ui.cpShown.add(i);
+      setTimeout(() => { if (!ui.f || ui.finished) return; const w = $("#world"); if (!w) return;
+        let box = w.querySelector(".bcards"); if (!box){ box = document.createElement("div"); box.className = "bcards"; w.appendChild(box); }
+        const el = document.createElement("div"); el.className = "bcard pk-fire"; el.style.setProperty("--bc", x.side === "h" ? "#2e7d32" : "#b3302a");
+        el.innerHTML = `<small>перк ${x.side === "h" ? "героя" : "злодея"}</small><b>${esc(x.name)}</b><i>сработал!</i>`;
+        box.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
+        setTimeout(() => { el.classList.add("off"); setTimeout(() => el.remove(), 600); }, 3200 / sp); }, 2000 / sp); });
+  };
+
+  /* итог: что сработало */
+  if (typeof simLayout === "function"){ const _lay = simLayout;
+    simLayout = function(f){ const r = _lay.apply(this, arguments);
+      const cp = ui.simR && ui.simR.meta && ui.simR.meta.cperk, note = document.querySelector(".edr .edr-note");
+      if (ON() && note && !note.querySelector(".cc-res") && (cp && cp.length || (f && f.cc))){ const d = document.createElement("div"); d.className = "pk-res cc-res";
+        const T = f && f.cc ? (f.cc.d > 3 ? "Злодей для мебели" : f.cc.d > 1 ? "Герой сильнее" : f.cc.d < -1 ? "Злодей сильнее" : "Схватка на равных") : "";
+        d.innerHTML = `<h5>Карточки персонажей</h5>${T ? `<p class="cc-rt">Напряжение: <b>${T}</b></p>` : ""}${cp && cp.length ? `<ul>${cp.map(x => x.hit ? `<li class="ok">✓ <b>${esc(x.name)}</b> <i>${x.side === "h" ? "герой" : "злодей"}, этап ${x.si + 1}</i></li>`
+          : `<li class="no">✗ ${esc(x.name)} <i>${x.n ? "не в этот раз" : "в этой истории не к месту"}</i></li>`).join("")}</ul>` : ""}`;
+        note.appendChild(d); }
+      return r; }; }
+})();
+</script>
+

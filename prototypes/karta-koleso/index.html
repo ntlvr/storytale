@@ -1,0 +1,341 @@
+<title>Карта-колесо</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="a/tt2020.css">
+<style>
+/* VOICE occasion, a game screen
+   IDEA a tiny round world on an editor's cork board: the hero walks, the page-world turns under him
+   PICTURE the 12-sector wheel of places, hero on top, encounters riding in from the right
+   COLOUR night ink blue sky, sepia paper, tobacco cork, one red for danger and the pencil
+   TYPE TT2020 typewriter everywhere
+   LAYOUT fixed 16:9 stage scaled to fit; HUD papers pinned in corners, buttons bottom right */
+html,body{height:100%;margin:0;background:#07080d;overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;font-family:TT2020,"Courier New",monospace;color:#2a1d12;user-select:none}
+#cv{position:absolute;inset:0;width:1600px;height:900px;cursor:pointer}
+#frame{position:absolute;inset:0;pointer-events:none;border:26px solid #5a3b1f;border-image:url(a/cork-tile.jpg) 90 round;box-shadow:inset 0 0 0 3px #2a1808,inset 0 0 60px #000c}
+.paper{position:absolute;background:#e9dcbd url(a/paper-tile.jpg);background-size:330px;box-shadow:3px 4px 0 #0007,0 0 0 1px #6b5233;color:#2a1d12}
+.pin{position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6a,#b3171b 60%,#5a0708);box-shadow:1px 2px 2px #0008}
+#ribbon{left:50%;top:38px;transform:translateX(-50%) rotate(-.6deg);padding:12px 44px 10px;font-size:34px;font-weight:400;white-space:nowrap;letter-spacing:-.01em}
+#ribbon small{display:block;font-size:17px;text-align:center;color:#6b4f30;margin-top:2px}
+#steps{right:58px;top:46px;padding:12px 22px;font-size:40px;transform:rotate(2deg);text-align:center;line-height:1}
+#steps small{display:block;font-size:15px;color:#6b4f30;margin-top:4px}
+#party{left:58px;top:46px;width:300px;padding:16px 18px 14px;font-size:18px;transform:rotate(-1.5deg)}
+#party b{font-weight:400;font-size:22px}
+.hp{height:14px;border:2px solid #2a1d12;margin:6px 0 10px;background:#cdbb95}
+.hp i{display:block;height:100%;background:#a3201c;transition:width .4s}
+#party .row{display:flex;justify-content:space-between;gap:8px}
+#log{left:58px;top:262px;width:300px;padding:16px 18px;font-size:16px;line-height:1.35;transform:rotate(.8deg)}
+#log h3{margin:0 0 6px;font-weight:400;font-size:18px;color:#6b4f30}
+#log p{margin:0 0 6px}
+#log p:last-child{color:#000}
+#ctl{position:absolute;right:58px;bottom:46px;display:flex;gap:14px;align-items:flex-end}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:#e9dcbd url(a/paper-tile.jpg);background-size:330px;color:#2a1d12;font-size:28px;padding:14px 28px;box-shadow:3px 4px 0 #000a,0 0 0 2px #2a1d12;transition:transform .1s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn:active{transform:translateY(2px)}
+.btn.red{background:#a3201c;color:#f5ead0;box-shadow:3px 4px 0 #000a,0 0 0 2px #3a0606}
+.btn.sm{font-size:20px;padding:10px 18px}
+.btn.on{background:#2a1d12;color:#e9dcbd}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+[hidden]{display:none!important}
+#veil{position:absolute;inset:0;background:#05060cb0;display:grid;place-items:start center;padding-top:120px}
+#card{position:relative;width:560px;padding:26px 30px 24px;font-size:20px;line-height:1.4;transform:rotate(-.7deg)}
+#card h2{margin:0 0 4px;font-weight:400;font-size:34px;line-height:1.05}
+#card .tag{display:inline-block;font-size:15px;padding:2px 8px;border:2px solid currentColor;margin-bottom:12px}
+#card .who{width:200px;height:120px;margin:4px 0 10px;background-repeat:no-repeat;background-size:800px 120px;background-position:-0px 0}
+#card .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#card .roads{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.road{background:#f3ead4;border:2px solid #2a1d12;padding:0 0 10px;text-align:left;font-size:17px;line-height:1.3;color:#2a1d12}
+.road:hover{outline:3px solid #a3201c}
+.road img{display:block;width:100%;height:120px;object-fit:cover;margin-bottom:8px;filter:sepia(.25)}
+.road b{display:block;font-weight:400;font-size:21px;padding:0 10px}
+.road span{display:block;padding:0 10px}
+#card ol{margin:6px 0 0;padding-left:24px;font-size:17px;max-height:300px;overflow:auto}
+.note{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;color:#c9b88f;white-space:nowrap;text-shadow:0 1px 2px #000}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<div id="stage">
+  <canvas id="cv" width="1600" height="900"></canvas>
+  <div id="frame"></div>
+  <div id="ribbon" class="paper"><span class="pin"></span><span id="rbT">Глава I</span><small id="rbS"></small></div>
+  <div id="steps" class="paper"><span class="pin"></span><span id="stN">1 / 12</span><small>шагов пути</small></div>
+  <div id="party" class="paper"><span class="pin"></span><b>Сэр Эдвин</b>
+    <div class="hp"><i id="hpBar" style="width:100%"></i></div>
+    <div class="row"><span>Здоровье</span><span id="hpT">100/100</span></div>
+    <div class="row"><span>Чернила</span><span id="inkT">0</span></div>
+    <div class="row"><span>Отряд</span><span id="partyT">один</span></div>
+  </div>
+  <div id="log" class="paper"><span class="pin"></span><h3>Рукопись</h3><div id="logL"></div></div>
+  <div id="ctl">
+    <button id="bAuto" class="btn sm">Авто</button>
+    <button id="bStep" class="btn red">Шаг ▸</button>
+  </div>
+  <div class="note">Прототип карты. Бой здесь упрощённый, в игре его заменит настоящий автобой.</div>
+  <div id="veil" hidden><div id="card" class="paper"><span class="pin"></span><div id="cardIn"></div></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const st=$('stage'),cv=$('cv'),g=cv.getContext('2d');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- данные ---------- */
+const PLACE={village:'1-village',forest:'1-forest',tavern:'2-tavern',library:'x-library',bridge:'2-bridge',pass:'x-pass',swamp:'x-swamp',crypt:'x-crypt',market:'x-market',forge:'x-forge',yard:'2-yard',camp:'x-camp',burned:'x-burned',ravine:'2-ravine',tower:'2-lair-tower',fortress:'2-lair-fortress',orccamp:'2-lair-camp'};
+const PNAME={village:'родная деревня',forest:'лесная дорога',tavern:'трактир «Сломанное колесо»',library:'старая библиотека',bridge:'каменный мост',pass:'горный перевал',swamp:'Гнилое болото',crypt:'забытый склеп',market:'ярмарка',forge:'кузница',yard:'двор крепости',camp:'привал',burned:'сожжённая деревня',ravine:'ущелье',tower:'башня Морвен',fortress:'крепость Ульриха',orccamp:'лагерь Гроннака'};
+const SPR={knight:{fw:320,img:'knight'},wizard:{img:'wizard'},darkknight:{img:'darkknight'},orc:{img:'orc'}};
+'elf mentor dragon bard dwarf raven'.split(' ').forEach(k=>SPR['c-'+k]={img:'comp-'+k});
+'guard mob lt warg drowned skel xbow golem'.split(' ').forEach(k=>SPR['m-'+k]={img:'min-'+k});
+for(const k in SPR){SPR[k].fw=SPR[k].fw||400}
+const COMP={elf:'эльфийка',mentor:'старый мастер',dragon:'дракончик',bard:'бард',dwarf:'гном-кузнец',raven:'ворон'};
+const COMPA={elf:'эльфийку',mentor:'старого мастера',dragon:'дракончика',bard:'барда',dwarf:'гнома-кузнеца',raven:'ворона'};
+const FOE={warg:['варг',34,8],xbow:['арбалетчик',30,9],drowned:['утопленник',40,9],skel:['скелет-страж',55,11],golem:['каменный голем',62,12],mob:['мародёры',38,9],lt:['лейтенант злодея',50,11],guard:['стражник',36,9]};
+const BOSS={wizard:['Морвен','tower',90,12],darkknight:['Чёрный Ульрих','fortress',95,12],orc:['Гроннак','orccamp',100,12]};
+const STAGE=['Мир героя','Зов','Отказ','Наставник','Порог','Испытания','Приближение','Главное испытание','Награда','Дорога назад','Воскрешение','Эликсир'];
+const ACT=[1,1,1,1,1,2,2,2,2,3,3,3];
+const ACTN={1:'Акт I · Отправление',2:'Акт II · Испытания',3:'Акт III · Возвращение'};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- ассеты ---------- */
+const IMG={};
+const files=[...new Set(Object.values(PLACE))].map(p=>['bg-'+p,'a/bg-fantasy-'+p+'.jpg']).concat(Object.values(SPR).map(s=>[s.img,'a/'+s.img+'.webp']));
+const load=([k,src])=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{IMG[k]=i;r()};i.src=src});
+
+/* ---------- состояние ---------- */
+let S;
+function newRun(){
+  const boss=rnd(Object.keys(BOSS)),pool=Object.keys(COMP).sort(()=>Math.random()-.5);
+  const sec=[
+    {place:'village',ev:'home'},
+    {place:'forest',ev:'foe',foe:'warg'},
+    {place:'tavern',ev:'rest'},
+    {place:'library',ev:'comp',comp:pool[0]},
+    {place:'bridge',ev:'foe',foe:rnd(['xbow','guard'])},
+    {place:'pass',ev:'fork'},
+    {place:'ravine',ev:'unknown'},
+    {place:'yard',ev:'unknown'},
+    {place:'camp',ev:'mystery'},
+    {place:'burned',ev:'foe',foe:rnd(['mob','lt'])},
+    {place:BOSS[boss][1],ev:'boss',foe:boss},
+    {place:'village',ev:'end'}];
+  S={sec,cur:0,rot:0,rot0:0,rot1:0,t0:0,moving:false,hp:100,max:100,ink:0,party:[],pool:pool.slice(1),log:[],fight:null,fx:[],auto:false,done:{},travel:0,boss};
+  S.sec.forEach(s=>s.chg=-1e9);
+  addLog('Сэр Эдвин стоит у ворот родной деревни. Дорога ждёт.');
+  S.done[0]=true;hud();
+}
+const A=Math.PI*2/12,R=900,CX=800,CY=380+R;
+
+function addLog(t){S.log.push(t);$('logL').innerHTML=S.log.slice(-4).map(x=>'<p></p>').join('');[...$('logL').children].forEach((p,i)=>p.textContent=S.log.slice(-4)[i])}
+function hud(){
+  $('hpBar').style.width=Math.max(0,S.hp/S.max*100)+'%';$('hpT').textContent=Math.max(0,S.hp)+'/'+S.max;
+  $('inkT').textContent=S.ink;$('partyT').textContent=S.party.length?S.party.map(k=>COMP[k]).join(', '):'один';
+  $('stN').textContent=(S.cur+1)+' / 12';$('rbT').textContent=ACTN[ACT[S.cur]];$('rbS').textContent=S.fight?(S.fight.boss?'Финальный бой · ':'Бой · ')+S.fight.name:STAGE[S.cur]+' · '+PNAME[S.sec[S.cur].place];$('rbS').style.color=S.fight?'#a3201c':'';
+  $('bStep').disabled=S.moving||!!S.fight||!$('veil').hidden||S.cur>=11;
+}
+
+/* ---------- шаг ---------- */
+function step(){
+  if(S.moving||S.fight||!$('veil').hidden||S.cur>=11)return;
+  S.moving=true;S.t0=performance.now();S.rot0=S.rot;S.rot1=-(S.cur+1)*A;hud();
+}
+function arrive(){
+  S.moving=false;S.cur++;const s=S.sec[S.cur],n=STAGE[S.cur];hud();
+  const pn=PNAME[s.place];
+  if(s.ev==='foe'||s.ev==='boss'){addLog(s.ev==='boss'?`${pn[0].toUpperCase()+pn.slice(1)}. ${BOSS[s.foe][0]} ждёт героя.`:`${pn[0].toUpperCase()+pn.slice(1)}: путь преграждает ${FOE[s.foe][0]}.`);startFight(s)}
+  else if(s.ev==='comp')compCard(s);
+  else if(s.ev==='rest'){const h=Math.min(50,S.max-S.hp);S.hp+=h;addLog(`${pn[0].toUpperCase()+pn.slice(1)}. Эдвин сомневается до утра, но отдыхает (+${h}).`);resolve()}
+  else if(s.ev==='fork')forkCard();
+  else if(s.ev==='mystery')mystery(s);
+  else if(s.ev==='end')endCard();
+  else resolve();
+}
+function resolve(){S.done[S.cur]=true;hud();if(S.auto)setTimeout(()=>S.auto&&step(),700)}
+
+/* ---------- карточки ---------- */
+function card(html,bind){$('cardIn').innerHTML=html;$('veil').hidden=false;bind&&bind();hud()}
+function close(){$('veil').hidden=true;hud()}
+function compCard(s){
+  const k=s.comp,full=S.party.length>=2;
+  card(`<span class="tag" style="color:#2f6b3a">Попутчик</span><h2>${COMP[k][0].toUpperCase()+COMP[k].slice(1)}</h2>
+  <div class="who" style="background-image:url(a/comp-${k}.webp)"></div>
+  <div>${STAGE[S.cur]}. ${PNAME[s.place][0].toUpperCase()+PNAME[s.place].slice(1)}: ${COMP[k]} просится в дорогу.${full?' Но отряд уже полон.':''}</div>
+  <div class="acts">${full?S.party.map((p,i)=>`<button class="btn sm" data-sw="${i}">Вместо: ${COMP[p]}</button>`).join(''):'<button class="btn sm red" data-take>Взять</button>'}<button class="btn sm" data-skip>Мимо</button></div>`,()=>{
+    $('cardIn').querySelectorAll('[data-take],[data-sw]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.sw!==undefined){const o=S.party[+b.dataset.sw];S.party[+b.dataset.sw]=k;addLog(`Эдвин прощается: ${COMP[o]} уходит, к отряду пристаёт ${COMP[k]}.`)}
+      else{S.party.push(k);addLog(`Эдвин берёт с собой ${COMPA[k]}.`)}
+      s.taken=true;close();resolve()});
+    $('cardIn').querySelector('[data-skip]').onclick=()=>{addLog(`Эдвин не берёт ${COMPA[k]} с собой.`);close();resolve()};
+  });
+}
+function forkCard(){
+  card(`<span class="tag" style="color:#a3201c">Развилка</span><h2>Две дороги с перевала</h2>
+  <div>${STAGE[S.cur]}. Тропа раздваивается. Выбор перепишет два следующих шага.</div>
+  <div class="roads">
+    <button class="road" data-r="a"><img src="a/bg-fantasy-x-swamp.jpg" alt=""><b>Короткая, через болото</b><span>Утопленник, потом склеп со стражем. Быстро и опасно.</span></button>
+    <button class="road" data-r="b"><img src="a/bg-fantasy-x-market.jpg" alt=""><b>Длинная, через ярмарку</b><span>Можно найти попутчика. В конце кузница и голем.</span></button>
+  </div>`,()=>{
+    $('cardIn').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+      const now=performance.now(),a=b.dataset.r==='a';
+      S.sec[6]=a?{place:'swamp',ev:'foe',foe:'drowned'}:{place:'market',ev:'comp',comp:S.pool.shift()||'raven'};
+      S.sec[7]=a?{place:'crypt',ev:'foe',foe:'skel'}:{place:'forge',ev:'foe',foe:'golem'};
+      S.sec[6].chg=S.sec[7].chg=now;
+      addLog(a?'Эдвин сворачивает к болоту: так короче.':'Эдвин выбирает долгую дорогу через ярмарку.');
+      close();resolve()});
+  });
+}
+function mystery(s){
+  const r=Math.random();
+  if(r<.5){const h=Math.min(20,S.max-S.hp);S.hp+=h;S.ink+=2;s.ev='chest';addLog(`На привале под камнем тайник: фляга (+${h}) и две капли чернил.`);
+    card(`<span class="tag" style="color:#8a5a12">Тайник</span><h2>Под камнем у костра</h2><div>Старая фляга и записка прежнего путника. Здоровье +${h}, Чернила +2.</div><div class="acts"><button class="btn sm red" data-ok>Дальше</button></div>`,()=>$('cardIn').querySelector('[data-ok]').onclick=()=>{close();resolve()})}
+  else if(r<.8&&S.pool.length){s.ev='comp';s.comp=S.pool.shift();compCard(s)}
+  else{s.ev='foe';s.foe=rnd(['warg','mob']);addLog(`Привал оказался засадой: из темноты выходит ${FOE[s.foe][0]}.`);startFight(s)}
+}
+function endCard(){
+  const won=S.log.length;
+  card(`<span class="tag" style="color:#2f6b3a">Круг замкнут</span><h2>Эдвин дома</h2><div>${STAGE[11]}. Черновик главы готов. В игре отсюда уходим в итог и синопсис.</div>
+  <ol>${S.log.map(()=>'<li></li>').join('')}</ol><div class="acts"><button class="btn sm red" data-again>Новый круг</button></div>`,()=>{
+    $('cardIn').querySelectorAll('li').forEach((li,i)=>li.textContent=S.log[i]);
+    $('cardIn').querySelector('[data-again]').onclick=()=>{close();newRun()}});
+  S.auto=false;$('bAuto').classList.remove('on');
+}
+
+/* ---------- бой-заглушка ---------- */
+function startFight(s){
+  const boss=s.ev==='boss',f=boss?BOSS[s.foe]:FOE[s.foe];
+  const hp=boss?f[2]:f[1];
+  S.fight={s,boss,name:f[0],key:boss?s.foe:'m-'+s.foe,hp,max:hp,atk:boss?f[3]:f[2],turn:0,next:performance.now()+700,heroF:0,foeF:0,anim:0,over:0};
+  hud();
+}
+function fightTick(now){
+  const F=S.fight;if(!F||now<F.next)return;
+  if(F.over){finishFight();return}
+  F.turn++;
+  if(F.turn%2){
+    let d=9+Math.floor(Math.random()*7);const extra=S.party.map(()=>3+Math.floor(Math.random()*4)).reduce((a,b)=>a+b,0);
+    d+=extra;F.hp-=d;F.heroF=now;F.foeHit=now;fx('-'+d,1000,300,'#f5ead0');
+    if(F.hp<=0){F.over=1;F.dead=now;F.next=now+1300;return}
+  }else{
+    const d=Math.max(2,F.atk+Math.floor(Math.random()*5)-2-S.party.length);S.hp-=d;F.foeF=now;F.heroHit=now;fx('-'+d,800,260,'#ff8070');hud();
+    if(S.hp<=0){F.over=2;F.dead=now;F.next=now+1500;return}
+  }
+  F.next=now+620;
+}
+function finishFight(){
+  const F=S.fight;S.fight=null;
+  if(F.over===2){addLog(`${F.name} сильнее. Эдвин падает. Черновик обрывается на полуслове.`);
+    card(`<span class="tag" style="color:#a3201c">Поражение</span><h2>Рукопись оборвалась</h2><div>${F.name} побеждает на шаге «${STAGE[S.cur]}». В игре это был бы мрачный финал черновика.</div><div class="acts"><button class="btn sm red" data-again>Заново</button></div>`,()=>$('cardIn').querySelector('[data-again]').onclick=()=>{close();newRun()});
+    S.auto=false;$('bAuto').classList.remove('on');return}
+  F.s.beaten=true;S.ink+=F.boss?3:1;if(!F.boss)S.hp=Math.min(S.max,S.hp+15);
+  addLog(F.boss?`Эдвин одолевает: ${F.name} повержен${F.s.foe==='wizard'?'а':''}.`:`${F.name[0].toUpperCase()+F.name.slice(1)} повержен. Эдвин переводит дух.`);
+  resolve();
+}
+function fx(t,x,y,c){S.fx.push({t,x,y,c,b:performance.now()})}
+
+/* ---------- рисование ---------- */
+let seed=7;const sr=()=>(seed=seed*16807%2147483647)/2147483647;
+const STARS=Array.from({length:150},()=>[sr()*1600,sr()*520,sr()*1.6+.4,sr()*6]);
+const MT=[0,1].map(l=>Array.from({length:40},()=>sr()));
+const CL=Array.from({length:6},()=>[sr()*1800,80+sr()*260,120+sr()*160]);
+
+function sky(now){
+  const gr=g.createLinearGradient(0,0,0,620);gr.addColorStop(0,'#0b1028');gr.addColorStop(1,'#2b3356');g.fillStyle=gr;g.fillRect(0,0,1600,900);
+  for(const[x,y,r,p]of STARS){g.globalAlpha=.45+.45*Math.sin(now/700+p);g.fillStyle='#e8e4d0';g.fillRect(x,y,r*2,r*2)}
+  g.globalAlpha=1;
+  const mx=1190,my=170,rg=g.createRadialGradient(mx,my,40,mx,my,200);rg.addColorStop(0,'#f2ead055');rg.addColorStop(1,'#f2ead000');g.fillStyle=rg;g.fillRect(mx-200,my-200,400,400);
+  g.fillStyle='#ece3c4';g.beginPath();g.arc(mx,my,56,0,7);g.fill();g.fillStyle='#cfc4a0';[[-18,-10,12],[16,8,9],[-4,22,7],[20,-22,6]].forEach(([a,b,r])=>{g.beginPath();g.arc(mx+a,my+b,r,0,7);g.fill()});
+  for(const c of CL){let x=((c[0]-now*.006-S.travel*.15)%1900+1900)%1900-200;g.fillStyle='#3a4268';g.globalAlpha=.55;
+    for(let k=0;k<5;k++){g.beginPath();g.ellipse(x+k*c[2]*.22,c[1]+Math.sin(k*1.7)*10,c[2]*.28,24+k%2*10,0,0,7);g.fill()}}
+  g.globalAlpha=1;
+  [['#1d2443',.25,300,140],['#161b33',.5,360,110]].forEach(([col,sp,base,amp],l)=>{
+    const off=S.travel*sp,seg=80,m=MT[l];g.fillStyle=col;g.beginPath();g.moveTo(0,620);
+    for(let x=-seg;x<=1600+seg;x+=seg/2){const i=Math.floor((x+off)/seg),f=(x+off)/seg-i,h1=m[((i%40)+40)%40],h2=m[(((i+1)%40)+40)%40];
+      const h=h1+(h2-h1)*f;g.lineTo(x,base+(1-h)*amp+(l?60:0))}
+    g.lineTo(1600,620);g.closePath();g.fill()});
+}
+function drawSpr(key,frame,x,y,sc,flip,ang){
+  const s=SPR[key],im=IMG[s.img];if(!im)return;
+  g.save();g.translate(x,y);g.rotate(ang||0);g.scale(flip?-sc:sc,sc);
+  g.drawImage(im,frame*s.fw,0,s.fw,240,-s.fw/2,-236,s.fw,240);g.restore();
+}
+function onRim(angOff,lift){const a=angOff;return[CX+Math.sin(a)*(R+lift),CY-Math.cos(a)*(R+lift),a]}
+function icon(ev,res){
+  const col=ev==='foe'||ev==='boss'?'#a3201c':ev==='comp'?'#2f6b3a':'#6b4f30';
+  g.fillStyle='#e9dcbd';g.strokeStyle='#2a1d12';g.lineWidth=3;g.fillRect(-34,-34,68,68);g.strokeRect(-34,-34,68,68);
+  g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.arc(0,0,25,0,7);g.stroke();g.fillStyle=col;g.strokeStyle=col;
+  if(ev==='foe'||ev==='boss'){g.beginPath();g.arc(0,-4,13,0,7);g.fill();g.fillRect(-8,6,16,9);g.fillStyle='#e9dcbd';g.fillRect(-7,-6,5,5);g.fillRect(2,-6,5,5);
+    if(ev==='boss'){g.fillStyle=col;g.beginPath();g.moveTo(-14,-16);g.lineTo(-14,-26);g.lineTo(-7,-20);g.lineTo(0,-28);g.lineTo(7,-20);g.lineTo(14,-26);g.lineTo(14,-16);g.fill()}}
+  else if(ev==='comp'){g.beginPath();g.arc(0,-10,7,0,7);g.fill();g.fillRect(-8,-1,16,18)}
+  else if(ev==='rest'){g.beginPath();g.moveTo(-12,12);g.lineTo(0,-14);g.lineTo(12,12);g.fill();g.fillStyle='#e9dcbd';g.beginPath();g.moveTo(-5,12);g.lineTo(0,0);g.lineTo(5,12);g.fill()}
+  else if(ev==='fork'){g.lineWidth=5;g.beginPath();g.moveTo(0,16);g.lineTo(0,0);g.lineTo(-12,-14);g.moveTo(0,0);g.lineTo(12,-14);g.stroke()}
+  else if(ev==='chest'){g.fillRect(-14,-6,28,18);g.fillRect(-14,-14,28,6)}
+  else if(ev==='home'||ev==='end'){g.beginPath();g.moveTo(-14,0);g.lineTo(0,-14);g.lineTo(14,0);g.fill();g.fillRect(-10,0,20,14)}
+  else{g.font='34px TT2020,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('?',0,2)}
+  if(res){g.strokeStyle='#a3201c';g.lineWidth=5;g.beginPath();g.moveTo(-22,2);g.lineTo(-6,18);g.lineTo(26,-22);g.stroke()}
+}
+function wheel(now){
+  for(let i=0;i<12;i++){
+    let a=S.rot+i*A;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>1.6)continue;
+    const s=S.sec[i];g.save();g.translate(CX,CY);g.rotate(a);
+    g.beginPath();g.moveTo(0,0);g.arc(0,0,R,-Math.PI/2-A/2,-Math.PI/2+A/2);g.closePath();g.save();g.clip();
+    const im=IMG['bg-'+PLACE[s.place]];if(im)g.drawImage(im,-500,-R-12,1000,563);
+    const fade=Math.max(0,1-(now-s.chg)/900);if(fade>0){g.fillStyle=`rgba(233,220,189,${fade})`;g.fill()}
+    const dim=i===S.cur&&!S.moving?0:Math.min(.6,.22+Math.abs(a)*.3);g.fillStyle=`rgba(8,10,24,${dim})`;g.fillRect(-600,-R-20,1200,700);
+    g.restore();
+    g.strokeStyle='#120c08';g.lineWidth=ACT[i]!==ACT[(i+11)%12]?9:4;g.beginPath();g.moveTo(Math.sin(-A/2)*(R-600),-Math.cos(A/2)*(R-600));g.lineTo(Math.sin(-A/2)*R,-Math.cos(A/2)*R);g.stroke();
+    if(ACT[i]!==ACT[(i+11)%12]){g.save();g.rotate(-A/2);g.translate(0,-R+120);g.fillStyle='#a3201c';g.fillRect(-46,-16,92,30);g.fillStyle='#f5ead0';g.font='20px TT2020,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('АКТ '+['I','II','III'][ACT[i]-1],0,0);g.restore()}
+    g.save();g.translate(0,-R+210);const res=S.done[i]&&i!==S.cur;icon(s.ev==='unknown'?'unknown':s.ev==='mystery'?'unknown':s.ev,S.done[i]&&i<S.cur);g.restore();
+    g.save();g.translate(0,-R+76);g.font='22px TT2020,monospace';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(STAGE[i]).width+24;
+    g.fillStyle='#e9dcbdee';g.fillRect(-w/2,-17,w,32);g.fillStyle='#2a1d12';g.fillText(STAGE[i],0,0);g.restore();
+    g.restore();
+  }
+  g.save();g.translate(CX,CY);
+  g.lineWidth=30;g.strokeStyle='#4a3a22';g.beginPath();g.arc(0,0,R-14,0,7);g.stroke();
+  g.lineWidth=10;g.strokeStyle='#5f6b35';g.beginPath();g.arc(0,0,R-4,0,7);g.stroke();
+  g.lineWidth=6;g.strokeStyle='#120c08';g.beginPath();g.arc(0,0,R+1,0,7);g.stroke();
+  g.restore();
+  // встречи на ободе
+  for(let i=0;i<12;i++){
+    const s=S.sec[i];if(!((s.ev==='foe'||s.ev==='boss')&&!s.beaten)&&!(s.ev==='comp'&&!s.taken&&!S.done[i]))continue;
+    let a=S.rot+i*A+.16;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>1.5)continue;
+    if(S.fight&&S.fight.s===s)continue;
+    const[x,y]=onRim(a,-6),foe=s.ev!=='comp';
+    drawSpr(foe?(s.ev==='boss'?s.foe:'m-'+s.foe):'c-'+s.comp,0,x,y+Math.sin(now/400+i)*1.5,s.ev==='boss'?.8:.62,foe,a);
+  }
+  // стрелка-карандаш над текущим шагом
+  g.save();g.translate(CX,CY-R-6);g.fillStyle='#a3201c';g.beginPath();g.moveTo(-9,-10);g.lineTo(9,-10);g.lineTo(0,6);g.fill();g.restore();
+}
+function heroAndParty(now){
+  const walk=S.moving,bob=walk?Math.abs(Math.sin(now/110))*9:Math.sin(now/600)*1.5,tilt=walk?Math.sin(now/110)*.03:0;
+  S.party.forEach((k,j)=>{const[x,y,a]=onRim(-.1-j*.085,-6);drawSpr('c-'+k,0,x,y-(walk?Math.abs(Math.sin(now/110+j+1))*8:0),.6,false,a)});
+  const F=S.fight;let hf=0,hx=CX,hy=CY-R-6;
+  if(F){if(F.over===2)hf=4;else if(now-F.heroF<260)hf=2;else if(now-(F.heroHit||0)<260)hf=3;if(hf===2)hx+=26}
+  drawSpr('knight',hf,hx,hy-(F?0:bob),.82,false,F?0:tilt);
+  if(F){
+    const[x,y,a]=onRim(.16,-6);let ff=0,fxx=x;
+    if(F.over===1)ff=3;else if(now-F.foeF<260){ff=1;fxx-=26}else if(now-(F.foeHit||0)<260)ff=2;
+    g.save();if(F.over===1)g.globalAlpha=Math.max(0,1-(now-F.dead)/1200);drawSpr(F.key,ff,fxx,y,F.boss?.8:.62,true,a);g.restore();
+    bar(x-70,y-200,140,F.hp/F.max,F.name);bar(hx-70,hy-215,140,S.hp/S.max,'Эдвин');
+  }
+}
+function bar(x,y,w,p,label){g.fillStyle='#120c08';g.fillRect(x-2,y-2,w+4,14);g.fillStyle='#cdbb95';g.fillRect(x,y,w,10);g.fillStyle='#a3201c';g.fillRect(x,y,w*Math.max(0,p),10);
+  g.font='17px TT2020,monospace';g.textAlign='center';g.textBaseline='bottom';g.fillStyle='#f5ead0';g.fillText(label,x+w/2,y-4)}
+function drawFx(now){S.fx=S.fx.filter(f=>now-f.b<900);for(const f of S.fx){const t=(now-f.b)/900;g.globalAlpha=1-t;g.fillStyle=f.c;g.font='34px TT2020,monospace';g.textAlign='center';g.fillText(f.t,f.x,f.y-t*50)}g.globalAlpha=1}
+
+function frame(now){
+  if(S.moving){const t=Math.min(1,(now-S.t0)/1700),e=t<.5?2*t*t:1-(-2*t+2)**2/2;const prev=S.rot;S.rot=S.rot0+(S.rot1-S.rot0)*e;S.travel+=(prev-S.rot)*R;if(t>=1)arrive()}
+  fightTick(now);
+  sky(now);
+  const hz=g.createLinearGradient(0,330,0,520);hz.addColorStop(0,'#2b335600');hz.addColorStop(1,'#2b3356');
+  wheel(now);heroAndParty(now);drawFx(now);
+  requestAnimationFrame(frame);
+}
+
+$('bStep').onclick=step;cv.onclick=step;
+$('bAuto').onclick=()=>{S.auto=!S.auto;$('bAuto').classList.toggle('on',S.auto);if(S.auto)step()};
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();step()}});
+
+Promise.all([...files.map(load),document.fonts.load('22px TT2020').catch(()=>{})]).then(()=>{newRun();requestAnimationFrame(frame)});
+}
+</script>

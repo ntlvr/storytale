@@ -1,0 +1,117 @@
+<title>Редактор карточек автора</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for one game designer
+   IDEA the editor's desk: index slips in a card file, red pencil corrections
+   PICTURE the slips themselves, edited ones marked in red pencil
+   COLOUR paper ground, ink, red pencil, sepia rule
+   TYPE Special Elite labels + PT Serif text
+   LAYOUT toolbar on top, a grid of slips; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f1e7d2,#1b1712);--slip:light-dark(#fbf5e7,#26201a);--ink:light-dark(#2a2118,#ece2cf);--mute:light-dark(#7a6a55,#a8987f);--line:light-dark(#d8c8a8,#4a3f33);--red:light-dark(#b3261e,#ff7a6e);--ok:light-dark(#3c6e3a,#8fcf8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'PT Serif',Georgia,serif;margin:0;overflow-x:clip}
+.band{padding-block:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.tabs button,.bar button{font:15px 'Special Elite',monospace;background:var(--slip);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:9px 14px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:hover{border-color:var(--red)}
+input,textarea{font:16px/1.4 'PT Serif',Georgia,serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 8px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+#q{max-width:280px}
+.st{font:14px 'Special Elite',monospace;color:var(--mute)}
+.st.err{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.slip{background:var(--slip);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background-image:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 27px 28px)}
+.slip.ed{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.meta{font:13px 'Special Elite',monospace;color:var(--mute);overflow-wrap:anywhere}
+.nm{font-weight:700;font-size:17px}
+textarea{min-height:64px;resize:vertical}
+.was{font-size:13px;color:var(--red)}
+.was s{color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mini{font:13px 'Special Elite',monospace;background:none;border:1px solid var(--line);color:var(--red);border-radius:4px;padding:4px 8px;cursor:pointer;min-height:32px}
+.saved{font:13px 'Special Elite',monospace;color:var(--ok)}
+#out{width:100%;min-height:180px;font:13px/1.4 monospace;margin-top:10px}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+
+<div class="band">
+<h1>Редактор карточек автора</h1>
+<p class="sub">Меняй названия и описания карточек, комбо и тегов. Правки сохраняются сами, красным отмечено изменённое. В прототип они попадут, когда скажешь «перенеси правки из редактора».</p>
+<div class="bar">
+ <div class="tabs bar" style="margin:0" id="tabs"></div>
+ <input id="q" type="search" placeholder="Поиск" aria-label="Поиск">
+ <button id="onlyEd" aria-pressed="false">Только изменённые</button>
+ <button id="exp">JSON с правками</button>
+ <span class="st" id="st">Загружаю…</span>
+</div>
+<div class="grid" id="list"></div>
+<div id="expBox" hidden><textarea id="out" readonly aria-label="JSON с правками"></textarea><button class="mini" id="copy">Скопировать</button> <span class="saved" id="copied"></span></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SKN={cre:'Креативность',plot:'Сюжет',char:'Персонажи',dia:'Диалоги',sty:'Стиль'};
+const effTxt=e=>{const o=[];if(e.pts)for(const k in e.pts)o.push(`${SKN[k]} +${e.pts[k]}% очков`);if(e.spd)o.push(`скорость +${e.spd}%`);if(e.tier)o.push(`шанс тира +${e.tier}%`);if(e.lit)o.push(`критики +${e.lit}`);if(e.read)o.push(`читатели +${e.read}`);if(e.fans)o.push(`фанаты ×${e.fans}`);if(e.sales)o.push(`продажи ×${e.sales}`);if(e.fame)o.push(`известность +${e.fame}`);return o.join(', ')};
+const srcTxt=s=>s.start?'стартовая':s.skill?`${SKN[s.skill]} ур. ${s.lv}`:s.book?`книга: ${s.book}`:s.event?`случай: ${s.event}`:'';
+let D=null,ED={},db=null,tab='cards',q='',only=false;
+const TABS=[['cards','Карточки'],['combos','Комбо'],['tags','Теги']];
+const tagId=i=>'tag_'+i;
+function items(){if(!D)return[];
+ if(tab==='cards')return D.cards.map(c=>({id:c.id,n:c.n,d:c.d,meta:`${c.tags.join(' · ')}<br>акт ${c.act||'любой'} · ${c.genres.join(', ')||'все жанры'}<br>${effTxt(c.e)} · ${srcTxt(c.src)}`}));
+ if(tab==='combos')return D.combos.map(c=>({id:c.id,n:c.n,d:c.d,meta:`${c.g||'Универсальное'} · ${c.tags.join(' + ')}<br>${effTxt(c.e)}`}));
+ return D.tags.map((t,i)=>({id:tagId(i),n:t,d:null,meta:`карточек с тегом: ${D.cards.filter(c=>c.tags.includes(t)).length} · комбо: ${D.combos.filter(c=>c.tags.includes(t)).length}`}))}
+function cur(it,f){const e=ED[it.id];return e&&e[f]!=null?e[f]:it[f]}
+function render(){
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${l}</button>`).join('');
+ const L=items().filter(it=>(!only||ED[it.id])&&(!q||(cur(it,'n')+' '+(cur(it,'d')||'')+' '+it.meta).toLowerCase().includes(q)));
+ $('list').innerHTML=L.length?L.map(it=>{const e=ED[it.id];const ch=f=>e&&e[f]!=null&&e[f]!==it[f];
+  return `<div class="slip${e?' ed':''}" data-id="${esc(it.id)}">
+  <div class="row"><span class="meta">${esc(it.id)}</span>${e?`<button class="mini" data-reset="${esc(it.id)}">Вернуть исходное</button>`:''}</div>
+  <input class="nm" data-f="n" value="${esc(cur(it,'n'))}" aria-label="Название">
+  ${ch('n')?`<div class="was">было: <s>${esc(it.n)}</s></div>`:''}
+  ${it.d!=null?`<textarea data-f="d" aria-label="Описание">${esc(cur(it,'d'))}</textarea>${ch('d')?`<div class="was">было: <s>${esc(it.d)}</s></div>`:''}`:''}
+  <div class="meta">${it.meta.split('<br>').map(esc).join('<br>')}</div><span class="saved" data-saved></span></div>`}).join(''):`<p class="empty">${only?'Изменённых пока нет.':'Ничего не найдено.'}</p>`;
+ const n=Object.keys(ED).length;$('onlyEd').textContent=`Только изменённые (${n})`;$('onlyEd').setAttribute('aria-pressed',only)}
+function setSt(t,err){$('st').textContent=t;$('st').className='st'+(err?' err':'')}
+async function save(id,f,v,slip){
+ const base=items().find(x=>x.id===id);if(!base)return;
+ const e=Object.assign({},ED[id]||{});e[f]=v;
+ if((e.n==null||e.n===base.n)&&(e.d==null||e.d===base.d)){return reset(id)}
+ const prev=ED[id];ED[id]=e;
+ if(!db){setSt('Без сохранения: хранилище недоступно',1);render();return}
+ try{await db.doc('edits/'+id).set({n:e.n??null,d:e.d??null,at:Date.now()});const s=slip&&slip.querySelector('[data-saved]');if(s)s.textContent='сохранено'}
+ catch(err){ED[id]=prev;setSt('Не сохранилось: '+(err.message||err.code||'ошибка'),1);render()}}
+async function reset(id){delete ED[id];render();if(db){try{await db.doc('edits/'+id).delete()}catch(err){setSt('Не удалось вернуть: '+(err.message||'ошибка'),1)}}}
+function exportJSON(){const out=JSON.parse(JSON.stringify(D));const tmap={};
+ D.tags.forEach((t,i)=>{const e=ED[tagId(i)];if(e&&e.n)tmap[t]=e.n});
+ out.tags=D.tags.map(t=>tmap[t]||t);
+ for(const k of ['cards','combos'])out[k].forEach(c=>{const e=ED[c.id];if(e){if(e.n!=null)c.n=e.n;if(e.d!=null)c.d=e.d}c.tags=c.tags.map(t=>tmap[t]||t)});
+ return JSON.stringify(out,null,1)}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;render()}
+ else if(t.dataset.reset)reset(t.dataset.reset);
+ else if(t.id==='onlyEd'){only=!only;render()}
+ else if(t.id==='exp'){$('expBox').hidden=!$('expBox').hidden;$('out').value=exportJSON()}
+ else if(t.id==='copy'){navigator.clipboard.writeText($('out').value).then(()=>$('copied').textContent='скопировано',()=>{$('out').select();$('copied').textContent='выдели и скопируй вручную'})}});
+document.addEventListener('change',ev=>{const el=ev.target;const slip=el.closest('.slip');if(!slip||!el.dataset.f)return;save(slip.dataset.id,el.dataset.f,el.value.trim(),slip)});
+$('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();render()});
+async function start(){
+ try{const r=await fetch('cards.json');D=await r.json()}catch(e){setSt('Не удалось загрузить cards.json',1);return}
+ render();setSt('Подключаю хранилище…');
+ const timer=setTimeout(()=>setSt('Хранилище не отвечает, правки не сохранятся',1),10000);
+ db=window.claude?.use?await window.claude.use('db'):null;
+ if(!db){clearTimeout(timer);setSt('Хранилище недоступно: правки не сохранятся',1);return}
+ db.collection('edits').onSnapshot(snap=>{clearTimeout(timer);const next={};snap.docs.forEach(d=>{const v=d.data();next[d.id]={n:v.n??null,d:v.d??null}});
+  const a=document.activeElement;const busy=a&&a.closest&&a.closest('.slip');ED=next;if(!busy)render();setSt(`Сохраняется автоматически · правок ${Object.keys(ED).length}`)},
+  err=>{clearTimeout(timer);setSt('Ошибка хранилища: '+(err.message||err.code),1)})}
+start();
+}
+</script>

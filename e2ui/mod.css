@@ -1,0 +1,101 @@
+/* v131: переключатели формата книги и движка на настройке героя */
+.e2-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;flex:1 1 100%;align-items:center}
+.e2-seg{display:inline-flex;align-items:center;gap:0;border:1.5px solid #2b2118;border-radius:3px;overflow:hidden;background:#f1e5c8aa}
+.e2-seg .e2-l{font:700 11px/1 "TT2020","PT Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#6b5a44;padding:8px 10px;border-right:1.5px solid #2b2118;cursor:help}
+.e2-seg button{font:700 13px/1 Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#2b2118;background:none;border:0;padding:8px 12px;cursor:pointer;min-height:34px}
+.e2-seg button+button{border-left:1px solid #2b211844}
+.e2-seg button[aria-pressed="true"]{background:#2b2118;color:#f3ead4}
+.e2-seg button:focus-visible{outline:2px solid #b3302a;outline-offset:-2px}
+/* v136: собираемые карточки битов */
+#world .bcards{pointer-events:none}
+#world .bcard.wait{pointer-events:auto;cursor:pointer;transition:transform .28s cubic-bezier(.2,.9,.3,1.2),opacity .3s,box-shadow .28s}
+#world .bcard .bc-txt{display:none;margin:5px 2px 0;font:400 12px/1.3 "TT2020","PT Mono",monospace;color:#2b2118}
+#world .bcard .bc-hint{display:block;margin:4px 2px 0;font:700 10px/1 var(--f-hand,"PT Mono");text-decoration:none;color:#a8221b;opacity:.8;animation:bcHint 1.4s ease-in-out infinite alternate}
+#world .bcard.wait.on.peek{transform:translateY(8px) scale(1.4) rotate(0deg)!important;z-index:9;box-shadow:0 0 0 3px var(--bc),0 0 24px var(--bc),0 18px 30px #000c}
+#world .bcard.peek .bc-txt{display:block}
+#world .bcard.peek em{display:block}
+#world .bcard.got{transform:translate(var(--fx,0),var(--fy,0)) scale(.18) rotate(-12deg)!important;opacity:0!important;transition:transform .5s ease-in,opacity .5s ease-in!important;pointer-events:none}
+@keyframes bcHint{from{opacity:.45}to{opacity:1}}
+#world .bc-deck{position:absolute;right:12px;bottom:46px;z-index:7;width:54px;height:70px;border-radius:3px;background:#efe3c6 url(art/kit/paper-tile.webp) 0 0/260px auto;box-shadow:0 0 0 2px #2b2118,3px 3px 0 #d8c9a6,6px 6px 0 #c7b68f,0 8px 14px #000a;display:grid;place-content:center;text-align:center;color:#2b2118;pointer-events:none}
+#world .bc-deck .bc-dk-n{font:700 22px/1 "TT2020","PT Mono",monospace}
+#world .bc-deck small{font:700 8px/1 "TT2020","PT Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+#world .bc-deck.bump{animation:bcBump .35s}
+@keyframes bcBump{50%{transform:scale(1.18)}}
+@media (max-width:640px){#world .bc-deck{width:40px;height:52px;bottom:40px}#world .bc-deck .bc-dk-n{font-size:16px}}
+#world .bcard.wait.off{opacity:1;transform:translateY(0) scale(1) rotate(-1.5deg)}
+.bc-modal{position:fixed;inset:0;z-index:1000;background:#000a;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .2s}
+.bc-modal.on{opacity:1}
+.bc-modal .bcard.big{position:relative;width:340px!important;transform:none!important;opacity:1!important;padding:8px 8px 10px!important;animation:none!important}
+.bc-modal .bcard.big .bc-txt{display:block;font-size:14px}
+.bc-modal .bcard.big b{font-size:17px!important}
+.bc-modal .bcard.big small,.bc-modal .bcard.big i{font-size:11px!important}
+.bc-modal .bcard.big em{display:block!important}
+.bc-modal .bcard.big .bc-hint{display:block;margin:4px 2px 0;font:700 12px/1 var(--f-hand,"PT Mono");text-decoration:none;color:#a8221b}
+.bc-modal .bcard.big .bc-txt{margin:6px 2px 0;font:400 14px/1.35 "TT2020","PT Mono",monospace;color:#2b2118}
+.bc-modal .bcard.big .bc-ph{display:block;aspect-ratio:4/3;background:#1d1a17 center/cover no-repeat}
+/* v139: смена места — затемнение и подпись */
+#world .loc-fade{position:absolute;inset:0;z-index:8;background:#0b0907;opacity:0;transition:opacity .38s ease;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#world .loc-fade.on{opacity:.88}
+#world .loc-fade.off{opacity:0;transition:opacity .7s ease}
+#world .loc-fade span{margin-bottom:22%;font-family:'TT2020 Base','TT2020',monospace;color:#efe3c8;font-size:clamp(15px,2.4vw,24px);letter-spacing:.14em;text-transform:uppercase;border-top:1px solid #efe3c855;border-bottom:1px solid #efe3c855;padding:.35em 1.2em;text-shadow:0 1px 0 #000}
+/* v140: раскладка карточек в конце акта */
+#world .bcards.spread{top:24%;flex-wrap:wrap;align-items:flex-start;gap:8px 6px;width:94%;align-content:flex-start}
+#world .bcards.spread .bcard{width:calc(min(170px, (94% - 6px * 5) / 6))!important;flex:0 0 auto}
+#world .bcards.spread .bcard.wait.on{transform:translateY(0) scale(1) rotate(calc((var(--i,0) - 2) * 1deg))}
+#world .bcards.spread .bcard.wait.on.peek{transform:translateY(6px) scale(1.55) rotate(0deg)!important;z-index:12}
+#world .bc-actend{position:absolute;left:50%;top:5%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:14px;padding:6px 14px;background:#efe3c6 url(art/kit/paper-tile.webp) 0 0/260px auto;color:#2b2118;box-shadow:0 6px 14px #000a;font-family:"TT2020","PT Mono",monospace;white-space:nowrap}
+#world .bc-actend b{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#a8221b}
+#world .bc-actend span{font-size:11px;opacity:.8}
+#world .bc-actend button{font:700 11px "TT2020","PT Mono",monospace;background:#2b2118;color:#efe3c6;border:0;padding:5px 10px;cursor:pointer;letter-spacing:.08em}
+#world .bc-actend button:hover{background:#a8221b}
+@media (max-width:700px){#world .bc-actend span{display:none}#world .bcards.spread .bcard{width:calc((94% - 6px * 3) / 4)!important}}
+/* v141: раскадровка (Фэнтези e2) */
+#world.sb #cv{visibility:hidden}
+#world.sb .loc-fade{display:none}
+#world .sb-page{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding:10px 14px 12px;background:#e9dcbd url(art/kit/paper-tile.webp) 0 0/300px auto;box-shadow:inset 0 0 60px #6b4a2288;font-family:"TT2020","PT Mono",monospace;color:#2b2118}
+#world .sb-page.flip-in{animation:sbIn .6s ease-out}
+#world .sb-page.flip-out{z-index:5;animation:sbOut .6s ease-in forwards;transform-origin:left center}
+@keyframes sbIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes sbOut{to{opacity:0;transform:perspective(1400px) rotateY(-75deg)}}
+#world .sb-head{display:flex;align-items:baseline;gap:12px;margin:0 2px 8px;border-bottom:1px solid #2b211833;padding-bottom:4px}
+#world .sb-head b{font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:#a8221b}
+#world .sb-head span{font-size:11px;opacity:.6}
+#world .sb-grid{flex:1;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);gap:14px 22px;min-height:0}
+#world .sb-pan{position:relative;display:flex;flex-direction:column;min-height:0;background:#1b1714;border:3px solid #2b2118;box-shadow:2px 3px 0 #2b211855}
+#world .sb-pan.empty{background:transparent;border:2px dashed #2b211855;box-shadow:none}
+#world .sb-pan.empty .sb-pic{background:repeating-linear-gradient(-35deg,transparent 0 9px,#2b211812 9px 10px)}
+#world .sb-pan.live{border-color:#a8221b;box-shadow:0 0 0 2px #a8221b55,3px 4px 0 #2b211866}
+#world .sb-pic{position:relative;flex:1;min-height:0;overflow:hidden}
+#world .sb-pic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#world .sb-pic canvas.sb-still,#world .sb-img{animation:sbKen 14s ease-in-out infinite alternate}
+#world .sb-img{position:absolute;inset:0;background:center/cover no-repeat}
+@keyframes sbKen{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+#world .sb-cap{margin:0;padding:4px 7px 5px;background:#f3e8cf;border-top:2px solid #2b2118;font-size:10.5px;line-height:1.25;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#world .sb-pan.empty .sb-cap{background:transparent;border-top:1px dashed #2b211833}
+#world .sb-n{position:absolute;left:-2px;top:-2px;z-index:2;background:#2b2118;color:#f3e8cf;font:700 11px "TT2020",monospace;font-style:normal;padding:1px 6px}
+#world .sb-pan.live .sb-n{background:#a8221b}
+#world .sb-pan.arr::after{content:"";position:absolute;right:-20px;top:42%;width:16px;height:2px;background:#a8221b;opacity:.8}
+#world .sb-pan.arr::before{content:"";position:absolute;right:-21px;top:calc(42% - 4px);border:5px solid transparent;border-left:7px solid #a8221b;opacity:.8}
+#world .sb-pan.empty.arr::after,#world .sb-pan.empty.arr::before{opacity:.25}
+/* v144: карточки персонажа — рука карт */
+.cc .cc-hand{position:relative;margin:18px 0 6px;padding:8px 0 0}
+.cc .cc-hand-h{display:flex;gap:12px;align-items:baseline;justify-content:center;color:#e9dcbd;font:12px "TT2020","PT Mono",monospace}
+.cc .cc-hand-h b{font:700 15px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3e8cf}
+.cc .cc-hand-h span{opacity:.6}
+.cc .cc-fan{display:flex;justify-content:center;padding:26px 10px 8px;min-height:170px}
+.cc .cc-fan .cc-list{display:flex;justify-content:center;align-items:flex-end;gap:0}
+.cc .cc-fan .cc-grp{display:contents}
+.cc .cc-fan .cc-grp h5{display:none}
+.cc .cc-fan .cc-card.lock,.cc .cc-fan .cc-card[aria-pressed="true"]{display:none}
+.cc .cc-fan .cc-card{position:relative;flex:0 0 132px;max-width:none;width:132px;height:150px;margin:0 -7px;padding:24px 10px 10px;display:flex;flex-direction:column;gap:4px;justify-content:flex-start;text-align:left;background:#f3e8cf url(art/kit/paper-tile.webp) 0 0/220px auto;border:0;border-top:8px solid var(--cc);border-radius:4px;box-shadow:0 6px 14px #000a;transform:translate(var(--mx,0),calc(var(--dy,0px) + var(--my,0px))) rotate(var(--rot,0));transform-origin:50% 120%;z-index:var(--z,10);transition:transform .22s cubic-bezier(.2,.9,.3,1.2),box-shadow .2s;cursor:grab;touch-action:none;text-decoration:none}
+.cc .cc-fan .cc-card b{font-size:12.5px;color:#2b2118;overflow-wrap:anywhere;hyphens:auto}
+.cc .cc-fan .cc-card small{display:block;font-size:10.5px;line-height:1.25;color:#5a4a36;max-height:0;overflow:hidden;opacity:0;transition:opacity .2s}
+.cc .cc-fan .cc-card .cc-ty{position:absolute;left:8px;top:5px;font:700 9px "TT2020",monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
+.cc .cc-fan .cc-card:hover:not(.drag),.cc .cc-fan .cc-card:focus-visible{transform:translateY(-46px) rotate(0) scale(1.22);z-index:60;box-shadow:0 18px 30px #000c}
+.cc .cc-fan .cc-card:hover small,.cc .cc-fan .cc-card:focus-visible small{max-height:9em;opacity:1}
+.cc .cc-fan .cc-card.drag{z-index:80;cursor:grabbing;transition:none;transform:translate(var(--mx,0),var(--my,0)) rotate(-3deg) scale(1.08);box-shadow:0 22px 34px #000d}
+.cc .cc-fan .cc-card[disabled]{opacity:.55;cursor:not-allowed}
+.cc .cc-more{margin:22px 0 0;text-align:center;color:#e9dcbd;opacity:.6;font:11px "TT2020","PT Mono",monospace}
+.cc .cc-slots.drop{outline:2px dashed #a8221b;outline-offset:4px;background:#a8221b14}
+.cc .cc-slots .cc-card.empty{min-height:64px}
+@media (max-width:700px){.cc .cc-fan .cc-card{flex-basis:104px;width:104px;height:132px;margin:0 -18px}.cc .cc-fan{overflow-x:auto;justify-content:flex-start}}

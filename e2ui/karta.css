@@ -1,0 +1,74 @@
+/* v145: глобальная карта-колесо поверх сцены боя (karta.js) */
+#world .karta{position:absolute;inset:0;z-index:4;transition:opacity .45s;pointer-events:none}
+#world .karta.off{opacity:0}
+#world .karta canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#world .karta .k-log{position:absolute;left:2.6%;top:21%;width:25%;padding:.8em .9em .7em;background:#e9dcbd;box-shadow:2px 3px 0 #0007,0 0 0 1px #6b5233;color:#2a1d12;font:clamp(10px,1.25vw,14px)/1.35 TT2020,"Courier New",monospace;transform:rotate(.8deg);overflow:visible}
+#world .karta .k-log::before{content:"";position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6a,#b3171b 60%,#5a0708);box-shadow:1px 2px 2px #0008}
+#world .karta .k-log b{display:block;font-weight:400;color:#6b4f30;margin-bottom:.3em}
+#world .karta .k-log p{margin:0 0 .45em;color:#5a4630}
+#world .karta .k-log p:last-child{color:#000;margin:0}
+
+#world .hud,#world .evplate{z-index:5}
+@media (max-width:600px){#world .karta .k-log{width:34%;top:24%;font-size:9px}}
+#world .karta .k-fork{position:absolute;left:50%;top:9%;transform:translateX(-50%) rotate(-.6deg);width:min(62%,560px);padding:1em 1.2em 1.1em;background:#e9dcbd;box-shadow:3px 4px 0 #0008,0 0 0 1px #6b5233;color:#2a1d12;font:clamp(10px,1.3vw,15px)/1.3 TT2020,"Courier New",monospace;pointer-events:auto;z-index:2}
+#world .karta .k-fh{display:inline-block;color:#a3201c;border:2px solid currentColor;padding:1px 7px;font-size:.85em;margin-bottom:.4em}
+#world .karta .k-fq{font-size:1.45em;line-height:1.1;margin-bottom:.6em}
+#world .karta .k-roads{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+#world .karta .k-road{display:block;text-align:left;font:inherit;color:inherit;background:#f3ead4;border:2px solid #2a1d12;padding:0 0 .6em;cursor:pointer}
+#world .karta .k-road:hover,#world .karta .k-road:focus-visible{outline:3px solid #a3201c}
+#world .karta .k-ri{display:block;height:5.5em;background:#6b5233 center/cover;filter:sepia(.25)}
+#world .karta .k-road b{display:block;font-weight:400;font-size:1.1em;padding:.4em .6em .2em}
+#world .karta .k-road ol{margin:0;padding:0 .6em 0 1.9em;font-size:.9em}
+#world .karta .k-road li.foe{color:#a3201c}
+#world .karta .k-log{pointer-events:auto}
+#world .karta .k-log a{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
+#world .karta .k-log a:hover{background:#a3201c22}
+#world .karta .k-w.k-h{color:#21407a}
+#world .karta .k-w.k-v{color:#8f1a16}
+#world .karta .k-w.k-c{color:#2f5e33}
+#world .karta .k-st{display:inline-block;color:#6b4f30;font-size:.82em;border:1px solid #6b4f3088;padding:0 .3em;margin-right:.2em;text-decoration:none!important;line-height:1.3}
+#world .karta .k-pop{position:absolute;z-index:3;max-width:min(46%,320px);padding:.6em .75em .65em;background:#f4ead2;box-shadow:3px 4px 0 #0008,0 0 0 1px #6b5233;color:#2a1d12;font:clamp(10px,1.2vw,13px)/1.35 TT2020,"Courier New",monospace;pointer-events:auto}
+#world .karta .k-pop b{display:block;font-weight:700;margin-bottom:.25em}
+#world .karta .k-pop i{display:block;font-style:normal;color:#6b4f30;margin-top:.35em}
+#world .karta .k-ctl{position:absolute;right:11%;bottom:3.5%;display:flex;gap:.6em;align-items:flex-end;pointer-events:auto;font:clamp(11px,1.5vw,18px)/1 TT2020,"Courier New",monospace}
+#world .karta .k-ctl button{font:inherit;cursor:pointer;border:0;background:#e9dcbd;color:#2a1d12;padding:.45em .8em;box-shadow:2px 3px 0 #000a,0 0 0 2px #2a1d12}
+#world .karta .k-ctl .k-auto.on{background:#2a1d12;color:#e9dcbd}
+#world .karta .k-ctl .k-step{font-size:1.35em;background:#a3201c;color:#f5ead0;box-shadow:2px 3px 0 #000a,0 0 0 2px #3a0606}
+#world .karta .k-ctl .k-step:disabled{opacity:.45;cursor:default}
+#world .karta .k-ctl .k-step.ready{animation:kpulse 1.2s ease-in-out infinite}
+@keyframes kpulse{50%{transform:translateY(-2px);box-shadow:2px 6px 0 #000a,0 0 0 2px #3a0606,0 0 14px #ff6a4a88}}
+@media (prefers-reduced-motion:reduce){#world .karta .k-ctl .k-step.ready{animation:none}}
+#world .karta.off .k-ctl,#world .karta.off .k-log{pointer-events:none}
+#world .karta .k-past{margin:0 0 .5em;line-height:1.6;opacity:.75}
+#world .karta .k-past .k-st{font-size:.75em}
+#world .karta .k-st.cur{color:#a3201c;border-color:#a3201c88}
+#world .karta .k-l{max-height:min(24em,52vh);overflow:auto;scrollbar-width:thin}
+/* v152: журнал боя */
+#world .bl-btn{position:absolute;left:1%;bottom:1.5%;z-index:7;font:11px/1 TT2020,"Courier New",monospace;background:#e9dcbdcc;color:#2a1d12;border:1px solid #6b5233;padding:3px 6px;cursor:pointer;opacity:.6}
+#world .bl-btn:hover{opacity:1}
+#world .boylog{position:absolute;inset:0;z-index:9;background:#0009;display:flex;align-items:center;justify-content:center}
+#world .boylog .bl-in{width:min(90%,640px);background:#e9dcbd;color:#2a1d12;padding:1em;box-shadow:3px 4px 0 #000a;font:13px/1.35 TT2020,"Courier New",monospace}
+#world .boylog p{margin:.3em 0 .6em}
+#world .boylog textarea{width:100%;height:16em;font:11px/1.3 monospace;box-sizing:border-box}
+#world .boylog .bl-b{display:flex;gap:.6em;margin-top:.6em}
+#world .boylog button{font:inherit;cursor:pointer;background:#f3ead4;border:2px solid #2a1d12;padding:.3em .7em}
+#world .karta .k-wait{color:#6b4f30;font-style:italic}
+#world .karta .k-prev{color:#5a4630}
+#world .bl-btn.hot{opacity:1;background:#a3201c;color:#f5ead0;font-size:13px;padding:5px 9px}
+/* v155 (PV): всплывашка ленты этапов в стиле карточек событий: бумага, цветная кромка, плавное появление */
+.edb-tip{--bc:#8a6a3c;position:fixed;z-index:50;width:280px;padding:9px 12px 10px 15px;background:#efe3c6 url(art/kit/paper-tile.webp) 0 0/260px auto;color:#2b2118;border-left:6px solid var(--bc);box-shadow:0 0 0 2px var(--bc),0 0 14px color-mix(in srgb,var(--bc) 60%,transparent),0 8px 16px #000b;font:13px/1.35 TT2020,"Courier New",monospace;pointer-events:none;opacity:0;transform:translateY(14px) scale(.9) rotate(3deg);transform-origin:var(--ax,50%) 100%;transition:transform .32s cubic-bezier(.2,1.4,.4,1),opacity .22s}
+.edb-tip.on{opacity:1;transform:translateY(0) scale(1) rotate(-1deg)}
+.edb-tip.off{opacity:0;transform:translateY(6px) scale(.97) rotate(-1deg);transition:transform .22s,opacity .2s}
+.edb-tip.s-cur{--bc:#c0392b}.edb-tip.s-done{--bc:#4f7a46}.edb-tip.s-next{--bc:#7d6a52}.edb-tip.fight.s-next,.edb-tip.fight.s-cur{--bc:#a3201c}
+.edb-tip .et-im{height:96px;margin:-3px -6px 7px -3px;background:#6b5233 center/cover;filter:sepia(.35) contrast(1.05);box-shadow:inset 0 0 0 1px #2b211866}
+.edb-tip small{display:block;font:700 10px/1.1 TT2020,"PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--bc)}
+.edb-tip b{display:block;font:700 16px/1.15 TT2020,"PT Mono",monospace;margin:3px 0 4px}
+.edb-tip em{display:block;font:700 13px/1.2 var(--f-hand,cursive);font-style:normal;color:#a8221b;margin-bottom:6px}
+.edb-tip p{margin:0;padding-top:6px;border-top:1px dashed #2b211844}
+.edb-tip i{display:block;font-style:normal;color:#6b4f30;margin-top:6px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.edb-tip p:empty,.edb-tip i:empty{display:none}
+@media (prefers-reduced-motion:reduce){.edb-tip,.edb-tip.on,.edb-tip.off{transition:opacity .15s;transform:none}}
+.edb-strip li{cursor:help}
+.edb-strip li.edb-st:hover{transform:translateY(-4px) rotate(calc((var(--i,0) - .5) * 1deg));filter:brightness(1.08);box-shadow:0 0 0 2px #c8a05a,0 8px 12px #0009}
+.dbg-go{position:fixed;right:12px;top:12px;z-index:60;font:13px/1 TT2020,"Courier New",monospace;background:#2a1d12;color:#ffd27a;border:2px dashed #ffd27a;padding:7px 11px;cursor:pointer}
+.dbg-go:disabled{opacity:.6;cursor:wait}
