@@ -1,5 +1,5 @@
 // ===================== ТИК =====================
-// ДЕНЬ: часы, Силы и Вдохновение идут по 1/7 недели; деньги, события и письма — в weekTick
+// ДЕНЬ: часы и Вдохновение идут по 1/7 недели; деньги, события и письма — в weekTick
 function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=habEff();const sick=S.sick>0;if(sick)S.sickD=(S.sickD||0)+1;
  fixSched();const sm=strMult();let wr=0,ordH=0;
  let broke=false;if(!sick){let wh=(S.sch.write+hb.wr)*f*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*f*sm)+anTick((S.sch.an||0)*f*sm)}
@@ -9,12 +9,8 @@ function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=h
  const idle=sick?0:Math.max(0,(S.sch.write+hb.wr)*f-usedW)+Math.max(0,S.sch.ord*f-usedO);
  S.idleH=idle*7;
  const rh=restH()*f+idle;
- let dS=(6+FOOD[S.food].st+HOUSE[S.house].st+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='fact'?-2:0)-jobH()*.16+e.st+c.st+hb.st-(age()>=55?2:0))*f+rh*.8-usedW*.22-usedO*.2;
- if(sick)dS=10*f;
- S.str=cl(S.str+dS,0,100);
- let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(S.job.on&&S.job.p==='odd'?-2:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;if(dI>0&&S.insp>70)dI*=.5;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
- S.insp=cl(S.insp+dI,0,100);
- if(S.str<=0&&!sick){S.sick=ri(2,4);S.str=30;log('Свалился с температурой. Несколько недель выпадают.',1);mail({kind:'info',text:'Болезнь: следи за Силами (отдых, еда, кровать).',act:1})}
+  let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(FOOD[S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
+ S.insp=cl(S.insp+dI,0,inspCap());
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
 function weekTick(){if(S.ended)return;S.w++;
@@ -22,7 +18,7 @@ function weekTick(){if(S.ended)return;S.w++;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
  let sal=salary();if(sick)sal/=2;if(S.job.on&&!sick){const jp=S.job.p,L=S.job.lvl;if(jp==='wait'&&L>=3)sal+=rnd(1,3)*em();if(jp==='hotel'&&L===1)sal+=rnd(0,2)*em();if(jp==='hotel'&&L>=3)sal+=rnd(2,4)*em();
-  if(jp==='taxi'){sal=rnd(6,26)*em();if(Math.random()<.06){S.insp=Math.min(100,S.insp+5);log(pick(['Пассажир всю дорогу рассказывал, как его бросила жена. Записал на салфетке.','Ночью подвёз странного человека с саквояжем. Он вышел у кладбища.','Пассажирка плакала до самого вокзала и оставила щедрые чаевые.'])+' +5 вдохновения.')}}}
+  if(jp==='taxi'){sal=rnd(6,26)*em();if(Math.random()<.06){S.insp=Math.min(inspCap(),S.insp+5);log(pick(['Пассажир всю дорогу рассказывал, как его бросила жена. Записал на салфетке.','Ночью подвёз странного человека с саквояжем. Он вышел у кладбища.','Пассажирка плакала до самого вокзала и оставила щедрые чаевые.'])+' +5 вдохновения.')}}}
  if(sick&&S.job.on&&S.job.p==='taxi')sal=0;if(sick&&S.job.on&&S.job.p==='office')sal=salary();
  S.money+=sal-weekCost();
  // работа
@@ -30,8 +26,8 @@ function weekTick(){if(S.ended)return;S.w++;
   const pk=S.job.p==='odd'?null:PROF[S.job.p].sk;if(pk)addXP(pk,1);if(S.job.p==='radio'&&S.w%13===0)S.fame+=1}
  eduTick(sick);fixSched();
  // долг
- if(S.money<0&&S.house===3){S.money=0;S.str=Math.max(0,S.str-3);if(!S.flopLog||S.w-S.flopLog>12){S.flopLog=S.w;log('Нечем платить даже за ночлежку: ночуешь на вокзале, ешь бесплатную похлёбку. −3 Силы.',1)}}
- if(S.money<0){S.debtW++;if(S.debtW===4)log('Долг за жильё растёт. Хозяйка смотрит косо.',1);if(S.debtW>=8&&S.house!==3){S.house=3;S.food=0;S.str=Math.max(0,S.str-10);S.money=0;S.debtW=0;log('<b>Выселили за долги.</b> Теперь ночлежка: дёшево, тесно, шумно. Силы и вдохновение тают быстрее.',1);mail({kind:'info',act:1,text:'Выселили за долги, долг списан. Живёшь в ночлежке. Найди работу или подёнщину и съезжай.'})}}else S.debtW=0;
+ if(S.money<0&&S.house===3){S.money=0;S.insp=Math.max(0,S.insp-3);if(!S.flopLog||S.w-S.flopLog>12){S.flopLog=S.w;log('Нечем платить даже за ночлежку: ночуешь на вокзале, ешь бесплатную похлёбку. −3 Силы.',1)}}
+ if(S.money<0){S.debtW++;if(S.debtW===4)log('Долг за жильё растёт. Хозяйка смотрит косо.',1);if(S.debtW>=8&&S.house!==3){S.house=3;S.food=0;S.insp=Math.max(0,S.insp-10);S.money=0;S.debtW=0;log('<b>Выселили за долги.</b> Теперь ночлежка: дёшево, тесно, шумно. вдохновение тает быстрее.',1);mail({kind:'info',act:1,text:'Выселили за долги, долг списан. Живёшь в ночлежке. Найди работу или подёнщину и съезжай.'})}}else S.debtW=0;
  if(S.money<40*em()&&Math.random()<.012){const g=Math.round(ri(10,25)*em());S.money+=g;log(`Письмо от родни: «Держись там». В конверте ${kr(g)}.`,1);mail({kind:'info',text:`Письмо от родни, внутри ${kr(g)}.`})}
  if(S.search&&!sick){S.search.left--;if(S.search.left<=0){const k=S.search.p;const ch=searchChance(k);S.search=null;
   if(Math.random()*100<ch){S.job={p:k,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`<b>Взяли на работу:</b> ${PROF[k].t[0].toLowerCase()} (${PROF[k].n.toLowerCase()}).`,1);mail({kind:'info',act:1,text:`Взяли: ${PROF[k].t[0]}. ${kr(PROF[k].sal[0]*em())} в неделю.`})}

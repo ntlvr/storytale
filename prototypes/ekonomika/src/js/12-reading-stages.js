@@ -7,7 +7,7 @@ function readTick(H){const R=S.read;if(!R)return;const b=BOOKS.find(x=>x.id===R.
  if(R.lib&&S.w>R.due&&!(S.job.on&&S.job.p==='lib')){log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку недочитанной.`,1);S.read=null;return}
  R.done+=H;if(R.done<b.h)return;
  const again=(S.readDone[b.id]||0)>0;const k=again?.4:1;
- addXP(b.k,bkXP(b)*k);addXP(b.k2,bkXP(b)*.4*k);S.insp=Math.min(100,S.insp+(again?3:10));
+ addXP(b.k,bkXP(b)*k);addXP(b.k2,bkXP(b)*.4*k);S.insp=Math.min(inspCap(),S.insp+(again?3:10));
  if(b.g)S.gxp[b.g]+=again?0:.5;
  let ex=[`${SKN[b.k]} +${Math.round(bkXP(b)*k*XPK)}`,`${SKN[b.k2]} +${Math.round(bkXP(b)*.4*k*XPK)}`];
  if(b.pg>=BIG&&!again){S.buffs[b.k]={v:20,until:S.w+26,src:b.t};ex.push(`полгода +20% к опыту навыка ${SKN[b.k]}`)}
