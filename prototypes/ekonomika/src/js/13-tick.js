@@ -13,7 +13,7 @@ function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=h
  S.insp=cl(S.insp+dI,0,inspCap());
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
-function weekTick(){if(S.ended)return;S.w++;
+function weekTick(){if(S.ended)return;traceWeek();S.w++;
  S.wIncCur=0;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
