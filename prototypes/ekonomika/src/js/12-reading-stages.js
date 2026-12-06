@@ -28,7 +28,7 @@ function readTick(H){expireLoans();if(!S.read)nextLoan();const R=S.read;if(!R)re
  let ex=[`${SKN[b.k]} +${Math.round(bkXP(b)*k*XPK)}`,`${SKN[b.k2]} +${Math.round(bkXP(b)*.4*k*XPK)}`];
  if(b.pg>=BIG&&!again){S.buffs[b.k]={v:20,until:S.w+26,src:b.t};ex.push(`полгода +20% к опыту навыка ${SKN[b.k]}`)}
  if(b.g&&!again)ex.push(`опыт жанра ${b.g} +0,5`);
- S.readDone[b.id]=(S.readDone[b.id]||0)+1;S.read=null;nextLoan();if(!again){const bc=AC.cards.find(c=>c.src.book===b.id);if(bc)grantAC(bc.id,`прочитал «${b.t}»`)}
+ S.readDone[b.id]=(S.readDone[b.id]||0)+1;S.read=null;nextLoan();if(!again){const bc=AC.cards.find(c=>c.src.book===b.id);if(bc)grantAC(bc.id,`прочитал «${b.t}»`);if(perkOn('klepto')){const L=AC.cards.filter(c=>!S.acards.includes(c.id));if(L.length)grantAC(pick(L).id,'стащил приём из «'+b.t+'»')}}
  let perk='';if((!again||ns)&&b.p&&!perkGet('bk_'+b.id)&&Math.random()*100<perkChance(b)){const p=bookPerk(b);offerPerk(p,`«${b.t}»`);perk=` <b>Выпал перк ${p.t} «${esc(p.n)}». Он ждёт в почте: принять или отказаться.</b>`}
  if(!again&&perkOn('worm')){addXP(b.k,bkXP(b)*.25);addXP(b.k2,bkXP(b)*.1)}
  checkStyle();

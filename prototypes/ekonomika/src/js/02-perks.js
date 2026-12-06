@@ -75,6 +75,41 @@ const PERKS={
   cond:()=>(PC().handOut||0)>=2,wk:()=>{if(S.insp<10&&S.w-(PC().secW||-999)>=52){PC().secW=S.w;S.insp=inspCap();log('<b>Второе дыхание:</b> вдохновение до предела.',1)}}},
  protege:{t:'A',n:'Протеже критика',b:'перфекционист',d:'Критики +15. Книга ниже 60 у критиков: перк уходит и −25 известности.',ev:'Он поставил на тебя. Не подведи.',why:'3 книги подряд с критиками 70+',
   cond:()=>{const L=lastN(3);return L.length===3&&L.every(h=>h.lit>=70)},on:{onBookEval:x=>{x.lit+=15},onRelease:x=>{if(x.ms.lit<60){S.perks=S.perks.filter(p=>p.id!=='protege');S.fame=Math.max(0,S.fame-25);log('Критик, который ставил на тебя, отвернулся: перк «Протеже критика» ушёл, −25 известности.',1)}}}},
+ // ---------- v50: перки из событий и «охоты» (условие = поступки + событие, без чистого рандома) ----------
+ tongue:{t:'B',n:'Злой язык',b:'богема',d:'Карточки Диалогов набирают вдвое больше очков. Издатели −30%, каждая третья рецензия разгромная.',ev:'Твои реплики цитируют. Тебя самого не любят.',why:'поругался в баре с критиком после разгромной рецензии',
+  cond:()=>!!PC().barFight,fx:{acc:-30},on:{onCardMod:x=>{if(x.card.skill==='dia')x.pm+=100}}},
+ public:{t:'B',n:'Публичная персона',b:'светский лев',d:'Известность растёт вдвое быстрее. Критики −12 к каждой книге.',ev:'Твоё лицо в газете чаще, чем твои книги в магазине.',why:'газета взяла интервью (известность 30 и 2 книги)',
+  cond:()=>S.fame>=30&&S.books.length>=2,fx:{fameK:100},on:{onBookEval:x=>{x.lit-=12}}},
+ hangover:{t:'B',n:'Похмельный гений',b:'богема',d:'Неделя после похмелья: скорость ×2,5 и шанс тира +15%. Похмелье: 10% слечь на неделю.',ev:'Голова раскалывается, но фразы идут ровно.',why:'3 похмелья',
+  cond:()=>(PC().hang||0)>=3,on:{onCardMod:x=>{if(S.w-(PC().hangW??-99)<=1){x.spd+=150;x.tier+=15}}}},
+ klepto:{t:'B',n:'Клептоман сюжетов',b:'графоман',d:'Каждая впервые прочитанная книга даёт случайную карточку автора. 15% за выход книги — скандал: −30 известности.',ev:'Хорошие писатели заимствуют. Ты — тащишь.',why:'тебя обвинили в заимствовании, и ты понял, что это работает',
+  cond:()=>!!PC().plag,on:{onRelease:x=>{if(Math.random()<.15){S.fame=Math.max(0,S.fame-30);log(`Скандал: в «${esc(x.ms.title)}» нашли чужие страницы. −30 известности.`,1)}}}},
+ voice:{t:'A',n:'Голос поколения',b:'конъюнктурщик',d:'Пока тебе меньше 35: читатели +20, известность растёт в 1,5 раза быстрее. В 35 перк уходит, −20 известности.',ev:'Ты пишешь про них, и они это знают.',why:'в 20–30 лет студенты читают твою книгу вслух в кафе (книга с читателями 60+)',
+  cond:()=>age()<30&&S.books.some(b=>b.read>=60),fx:{fameK:()=>age()<35?50:0},on:{onBookEval:x=>{if(age()<35)x.read+=20}},wk:()=>{if(age()>=35){S.perks=S.perks.filter(p=>p.id!=='voice');S.fame=Math.max(0,S.fame-20);log('Тебе 35. «Голос поколения» перешёл к кому-то помоложе: −20 известности.',1)}}},
+ agent:{t:'A',n:'Литагент',b:'конъюнктурщик',d:'Аванс ×1,6, роялти +5%. Агент забирает 15% всех доходов от книг.',ev:'Мистер Грин курит сигары и ни разу не читал твоих книг.',why:'после 2 книг с критиками 60+ позвонил агент',
+  cond:()=>S.books.filter(b=>b.lit>=60).length>=2,fx:{adv:60,roy:5}},
+ pseudo:{t:'A',n:'Псевдоним',b:'конъюнктурщик',d:'Слабые книги (критики ниже 50) выходят под псевдонимом: провал не трогает твою известность, но и её бонус к продажам не работает.',ev:'Под чужим именем пишется смелее.',why:'издатель предложил «не портить имя» после трёх отказов по одной рукописи',
+  cond:()=>S.mss.some(m=>m.rej.length>=3)},
+ pulse:{t:'A',n:'Рука на пульсе',b:'конъюнктурщик',d:'Волна спроса видна на полгода вперёд (вкладка «Рынок»).',ev:'Ты знаешь, что будут читать весной, раньше издателей.',why:'год в газете или рекламе и 3 книги в волне спроса',
+  cond:()=>(PC().pressW||0)>=52&&(PC().waveN||0)>=3},
+ translator:{t:'A',n:'Переводчик',b:'светский лев',d:'Каждая книга с критиками 60+ выходит и за границей: старт продаж +60%.',ev:'Твою фразу перевели так, что она стала лучше.',why:'иностранец купил твою книгу в лавке (книга с критиками 70+)',
+  cond:()=>S.books.some(b=>b.lit>=70),on:{onRelease:x=>{if(x.ms.lit>=60)x.ms.sale.start*=1.6}}},
+ archive:{t:'A',n:'Пропуск в архив',b:'жанровик',d:'Детектив и Драма: все карточки акта II +1 тир.',ev:'Пыльные папки, и в каждой чужая тайна.',why:'2 года работы в библиотеке (Архива в игре пока нет)',
+  cond:()=>(PC().libJobW||0)>=104,on:{onCardDone:x=>{const B=S.book;if(B&&(B.g==='Детектив'||B.g==='Драма')&&curAct(x.card)===2)x.d++}}},
+ underground:{t:'A',n:'Подпольный человек',b:'богема',d:'Драма и Хоррор: шанс тира +40%. Читатели −10, вдохновение не растёт выше 50.',ev:'Ты болен, зол и пишешь лучше всех.',why:'3 книги Достоевского, чердак и 4 недели с вдохновением ниже 20',
+  cond:()=>['prestup','idiot','karamaz'].every(id=>(S.readDone||{})[id]>0)&&S.house===0&&(PC().low20||0)>=4,on:{onCardMod:x=>{if(S.book&&(S.book.g==='Драма'||S.book.g==='Хоррор'))x.tier+=40},onBookEval:x=>{x.read-=10}}},
+ gogol:{t:'A',n:'Наследство Гоголя',b:'перфекционист',d:'Сожжение рукописи: полный опыт разбора, +15 известности, пепел ×2.',ev:'Второй том никто не видел. Все уверены, что он был великим.',why:'прочитал все 3 книги Гоголя и сжёг рукопись',
+  cond:()=>['revizor','dushi','shinel'].every(id=>(S.readDone||{})[id]>0)&&(S.ash||0)>=1},
+ mentor:{t:'A',n:'Ученик мастера',b:'база',d:'Опыт коронного навыка ×2.',ev:'Он говорит мало, но каждое слово — правка.',why:'трижды угостил старого писателя в баре',
+  cond:()=>(PC().mentor||0)>=3,fx:{xp_crown:100}},
+ muse:{t:'A',n:'Роман с музой',b:'богема',d:'Год: предел вдохновения ×3, скорость +50%. Потом вдохновение рухнет, 8 недель хандры, а следующая Драма получит +2 тира.',ev:'Она приходила в четыре утра и уходила с рукописью.',why:'вдохновение 300+ в своём доме',
+  cond:()=>inspShow()>=300&&S.house===2,fx:{inspCap:200},on:{onCardMod:x=>{x.spd+=50}},
+  wk:()=>{const c=PC();if(c.museW==null)c.museW=S.w;if(S.w-c.museW>=52){S.perks=S.perks.filter(p=>p.id!=='muse');S.insp=Math.max(0,S.insp-150);S.lowW=6;c.museDrama=1;log('<b>Муза ушла.</b> Вдохновение рухнуло, хандра. Зато следующая драма будет особенной.',1)}}},
+ lion:{t:'S',n:'Светский лев',b:'светский лев',d:'Известность растёт вдвое быстрее, издатели +30%. −20 ч письма в неделю.',why:'10 приёмов и салонов',
+  cond:()=>(PC().salon||0)>=10,fx:{fameK:100,acc:30,wrH:-20}},
+ nanny:{t:'S',n:'Нянька',b:'нянька',d:'Книга с героем серии: читатели +5 за каждую книгу серии (до +30). Книга без него: −20.',why:'один герой в 4 книгах',
+  cond:()=>{const c={};for(const h of H())if(h.hero)c[h.hero]=(c[h.hero]||0)+1;return Object.values(c).some(n=>n>=4)},extra:()=>{const c={};for(const h of H())if(h.hero)c[h.hero]=(c[h.hero]||0)+1;const hero=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return {hero,src:'герой серии: '+hero}},
+  on:{onBookEval:x=>{const p=perkGet('nanny');const hn=heroName(x.B);if(hn===p.hero){const n=H().filter(h=>h.hero===p.hero).length;x.read+=Math.min(30,5*n)}else x.read-=20}}},
  // ---------- S: неотказываемые, за устойчивый стиль ----------
  perf:{t:'S',n:'Перфекционист',b:'перфекционист',d:'Шанс поднять тир +40%, карточек ниже Обычной не бывает. Скорость −50%.',why:'три книги подряд с усердием 80+',
   cond:()=>{const L=lastN(3);return L.length===3&&L.every(h=>h.dil>=80)},on:{onCardMod:x=>{x.tier+=40;x.spd-=50}}},
@@ -96,7 +131,7 @@ const PERKS={
  trendy:{t:'S',n:'Конъюнктурщик',b:'конъюнктурщик',d:'Книги в волне спроса продаются ×2. Критики −20, премии закрыты.',why:'5 книг подряд вышли на пике рынка',
   cond:()=>(PC().waveRun||0)>=5,on:{onBookEval:x=>{x.lit-=20},onRelease:x=>{if(inWave(x.ms.g))x.ms.sale.start*=2}}},
  boheme:{t:'S',n:'Богема',b:'богема',d:'Предел вдохновения ×2. Траты +15 кр в неделю, 5% в неделю запой (неделя пропала).',why:'20 недель с вдохновением выше 150',
-  cond:()=>(PC().hiW||0)>=20,fx:{inspCap:100,cost:15},wk:()=>{if(!(S.sick>0)&&Math.random()<.05){S.sick=1;log('Запой. Неделя пропала.',1)}}},
+  cond:()=>(PC().hiW||0)>=20,fx:{inspCap:100,cost:15},wk:()=>{if(!(S.sick>0)&&Math.random()<.05){S.sick=1;hangover();log('Запой. Неделя пропала.',1)}}},
  proud:{t:'S',n:'Бедный, но гордый',b:'богема',d:'Пока денег меньше 100 кр: шанс тира +30%. Издатели −30%, заказы недоступны.',why:'3 года на чердаке или в ночлежке без подработок',
   cond:()=>(PC().poorW||0)>=156,fx:{acc:-30},on:{onCardMod:x=>{if(S.money<100*em())x.tier+=30}}},
  multi:{t:'S',n:'Многостаночник',b:'конъюнктурщик',d:'Смена жанра без штрафов, «Певец одного жанра» не прилипнет никогда.',why:'книги во всех 6 жанрах',
@@ -155,13 +190,16 @@ const bkOn=id=>perkOn('bk_'+id);
 for(const id in BKP)for(const hn in BKP[id].on||{})hook(hn,x=>{if(bkOn(id))BKP[id].on[hn](x)});
 const perkDef=id=>PERKS[id]||(id&&id.startsWith('bk_')?BKP[id.slice(3)]:null);
 // число перков из прочитанных книг по навыку
+const heroName=B=>(B&&B.hero||'').split(',')[0];
+function hangover(){const c=PC();c.hang=(c.hang||0)+1;c.hangW=S.w+1;if(perkOn('hangover')&&!(S.sick>1)&&Math.random()<.1){S.sick=(S.sick||0)+1;log('Похмелье оказалось тяжелее обычного.',1)}}
+const fameK=()=>1+pfx('fameK')/100;
 const readByK=k=>BOOKS.filter(b=>(S.readDone||{})[b.id]>0&&b.k===k).length;
 // жанр прошлой книги (для оценки текущей: hist уже без неё)
 const prevG=B=>lastG();
 // сумма эффекта по ключу у активных перков
 function pfx(key,arg){let v=0;for(const p of S.perks||[]){if(!p.on)continue;const P=perkDef(p.id);if(!P||!P.fx||P.fx[key]==null)continue;const f=P.fx[key];v+=typeof f==='function'?f(arg):f}return v}
 // доход от книг: «Вечный студент» −40%, «Должник» забирает 40% аванса
-const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1);
+const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1)*(perkOn('agent')?.85:1);
 hook('onBookEval',x=>{x.lit+=eduLit()});
 const perkGet=id=>(S.perks||[]).find(p=>p.id===id);
 const perkOn=id=>{const p=perkGet(id);return !!(p&&p.on)};
@@ -195,9 +233,15 @@ function perkWeek(){const c=PC();
  if(S.edu&&S.edu.cur&&!S.edu.cur.paused)c.studyW=(c.studyW||0)+1;
  if(S.eq&&S.eq.mug==='mug3')c.coffeeW=(c.coffeeW||0)+1;else c.coffeeW=0;
  if(S.book&&S.job.on&&jobH()>=45)S.book.tramW=(S.book.tramW||0)+1;
+ if(S.job.on&&(S.job.p==='rep'||S.job.p==='adv'))c.pressW=(c.pressW||0)+1;
+ if(S.job.on&&S.job.p==='lib')c.libJobW=(c.libJobW||0)+1;
+ if(S.insp<20)c.low20=(c.low20||0)+1;else c.low20=0;
+ if(age()>=30&&S.shelfB.length&&(c.mentor||0)<3&&!S.mail.some(m=>m.kind==='mentor')&&Math.random()<.01)mail({kind:'mentor',act:1,text:'В лавке старый писатель листал твою книгу и проворчал: «Неплохо. Но вот тут...» Предложить ему выпить в баре?'});
  if(S.house!==PC().house){PC().house=S.house;PC().houseW=S.w}
  for(const p of S.perks){const P=p.on&&perkDef(p.id);if(P&&P.wk)P.wk()}
  checkStyle();perkMail()}
+hook('onBookStart',x=>{if(PC().museDrama&&x.B.g==='Драма'){x.B.museD=1;PC().museDrama=0}});
+hook('onCardDone',x=>{if(S.book&&S.book.museD)x.d+=2});
 // тир карточки после завершения: сдвиги от перков, пол «Перфекциониста»
 hook('onCardDone',x=>{const c=x.card;const c0=c.tier;c.tier=cl(c.tier+(x.d||0),perkOn('perf')?Math.max(2,0):0,8);if(perkOn('perf'))c.tier=Math.max(2,c.tier);
  if(c.tier<c0){const k=cap(c.tier)/Math.max(1,ptsSum(c));if(k<1)for(const s of SK)c.pts[s]*=k}

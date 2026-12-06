@@ -48,7 +48,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();
   S.fans[b.g]+=cp*(.03+.07*b.read/100)*(b.combos||[]).reduce((a,id)=>a*((CBM[id]&&CBM[id].e.fans)||1),1);
   if(s.total>=100000&&!b.big){b.big=1;S.fame+=10;log(`«${esc(b.title)}» перевалила за 100 000 экз.!`,1);if(S.stage<5){S.stage=5;stageMsg()}}
   if(b.revDue&&S.w>=b.revDue){b.revDue=0;reviews(b)}}
- S.fame=cl(S.fame+soldAll/40000,0,100);
+ S.fame=cl(S.fame+soldAll/40000*fameK(),0,100);
  // рынок
  for(const g of GL){S.sat[g]*=.9;if(S.w-S.lastG[g]>156)S.fans[g]*=.995}
 
@@ -73,8 +73,8 @@ function reviews(b){const n=3+(b.pub.tier===2?2:b.pub.tier===1?1:0);let fame=0;
  for(let i=0;i<n;i++){const sc=Math.round(cl(b.lit+rnd(-12,12),0,100));const c=pick(b.cards).name.replace(/^[^:]+: /,'');
   let q=sc>=80?`«Сцена „${c}“ — лучшее, что я читал в этом году.»`:sc>=60?`«Крепко сделано. „${c}“ запоминается.»`:sc>=40?`«Читается, но „${c}“ хочется переписать.»`:`«Автору стоит вернуться на почту. „${c}“ — это пытка.»`;
   if(i===0&&b.seam>=3)q=pick(['«Начало и конец будто писали разные люди.»','«Первую половину автор вылизывал, вторую, похоже, диктовал в трамвае.»','«Книга распадается на куски, как плохо сшитый переплёт.»']);
-  b.revs.push({p:pick(PAPERS),sc,q});fame+=Math.max(0,sc-60)/25*(b.pub.tier===2?1.5:1);if(sc<40&&b.pub.tier===2)fame-=1;if(sc<40){pcInc('badRev');if(bkOn('gorod'))S.fame+=5;if(perkOn('spite')){PC().spite=1;S.insp=Math.min(inspCap(),S.insp+40)}}}
- S.fame=cl(S.fame+fame,0,100);log(`Рецензии на «${esc(b.title)}»: ${b.revs.map(r=>r.sc).join(', ')}. Известность ${fame>=0?'+':''}${fame.toFixed(1)}.`,1)}
+  b.revs.push({p:pick(PAPERS),sc,q});fame+=Math.max(0,sc-60)/25*(b.pub.tier===2?1.5:1);if(sc<40&&b.pub.tier===2)fame-=1;if(sc<30&&!PC().barFight){PC().barFight=1;log('Встретил того критика в баре и высказал ему всё. Весь город пересказывает.',1);checkStyle()}if(sc<40){pcInc('badRev');if(bkOn('gorod'))S.fame+=5;if(perkOn('spite')){PC().spite=1;S.insp=Math.min(inspCap(),S.insp+40)}}}
+ if(b.ps)fame=0;else fame*=fame>0?fameK():1;S.fame=cl(S.fame+fame,0,100);log(`Рецензии на «${esc(b.title)}»: ${b.revs.map(r=>r.sc).join(', ')}. Известность ${fame>=0?'+':''}${fame.toFixed(1)}.`,1)}
 function prizes(){if(perkOn('trendy'))return;const y=year();const mine=S.books.filter(b=>b.sale&&1930+Math.floor(b.sale.relW/52)===y);
  const lit=mine.filter(b=>b.lit>=75).sort((a,b)=>b.lit-a.lit)[0];
  const pop=mine.filter(b=>b.sale.total>=50000)[0];
