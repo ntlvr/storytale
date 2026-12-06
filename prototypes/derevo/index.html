@@ -25,11 +25,17 @@ button,select,input,textarea{font:inherit;color:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .st{font-size:13px;color:var(--mute)}.st.err{color:var(--red)}
 .board{display:flex;gap:18px;overflow-x:auto;padding:10px max(4vw,14px) 40px;scroll-snap-type:x proximity;scroll-padding-inline:max(4vw,14px)}
-.col{flex:0 0 250px;scroll-snap-align:start;position:relative}
-.col::before{content:"";position:absolute;left:50%;top:70px;bottom:20px;border-left:2px dashed var(--thread);opacity:.6}
+.col{flex:0 0 auto;scroll-snap-align:start;position:relative}
+.row{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:nowrap;justify-content:center;align-items:flex-start}
+.row .node{flex:0 0 180px;width:180px}
+.or{align-self:center;font:400 13px "Special Elite",monospace;color:var(--red)}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.links path{fill:none;stroke:var(--thread);stroke-width:2}.links path.fk{stroke:var(--red);stroke-dasharray:5 4}
+.node.fk{border-style:dashed;border-color:var(--red)}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
 .head{position:relative;background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 12px;margin-bottom:14px}
 .head b{font:400 20px/1.1 "Special Elite",monospace;display:block}.head span{font-size:13px;opacity:.8}
-.tier{position:relative;margin:0 0 18px}
+.tier{position:relative;margin:0 0 26px}
 .tl{position:relative;display:inline-block;font:400 13px "Special Elite",monospace;color:var(--mute);background:var(--bg);padding:0 6px;white-space:nowrap;margin:0 0 6px 50%;transform:translateX(-50%)}
 .node{position:relative;display:block;width:100%;text-align:left;background:var(--slip);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px;margin:0 0 8px;cursor:pointer;box-shadow:0 2px 0 var(--line);transition:transform .12s}
 .node:hover{transform:translateY(-2px)}
@@ -40,7 +46,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .node.del{opacity:.45;text-decoration:line-through}
 .tag{display:inline-block;margin-top:6px;font:400 12px "Special Elite",monospace;color:var(--red)}
 .tag.lv{color:var(--mute);margin-right:8px}
-.add{width:100%;min-height:40px;border:1px dashed var(--thread);background:none;border-radius:4px;color:var(--mute);cursor:pointer}
+.add{display:block;width:180px;margin:6px auto 0;min-height:36px;position:relative;z-index:1;border:1px dashed var(--thread);background:none;border-radius:4px;color:var(--mute);cursor:pointer}
 .side{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--slip);border-left:2px solid var(--ink);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .18s;z-index:5;box-shadow:-8px 0 24px #0003}
 .side.open{transform:none}
 .side h2{font:400 22px/1.1 "Special Elite",monospace;margin:0 30px 14px 0}
@@ -54,7 +60,7 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 @media(max-width:600px){.side{top:auto;height:82vh;width:100%;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%)}.col{flex-basis:78vw}}
 @media(prefers-reduced-motion:reduce){.node,.side{transition:none}}
 </style></head><body>
-<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок для обсуждения, к игре не подключён. Нажми на карточку, чтобы поправить название, описание, цену, ярус или ветку, или оставить заметку. Правки сохраняются и видны Claude.</p></div>
+<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок для обсуждения, к игре не подключён. Нажми на карточку, чтобы поправить название, описание, цену, ярус, ветку, связь «требует» и развилку, или оставить заметку. Правки сохраняются и видны Claude.</p></div>
 <div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span class="st" id="st">загрузка…</span></div></div>
 <div class="board" id="board"></div>
 <aside class="side" id="side" aria-hidden="true"></aside>
@@ -66,7 +72,7 @@ let ED={},db=null,view='gen',cur=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=id=>D.nodes.find(x=>x.id===id);
-const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({},b||{},{});for(const k of['n','d','c','t','b','note'])if(e[k]!=null&&e[k]!=='')o[k]=e[k];o.id=id;o.del=!!e.del;o.neu=!!e.neu;o.ed=!!e.neu||['n','d','c','t','b'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]));return o};
+const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({},b||{},{});for(const k of['n','d','c','t','b','note','r','f'])if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(e.r==='-')delete o.r;if(e.f==='-')delete o.f;o.id=id;o.del=!!e.del;o.neu=!!e.neu;o.ed=!!e.neu||['n','d','c','t','b','r','f'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??(k==='r'||k==='f'?'-':'')));return o};
 const allIds=()=>[...D.nodes.map(x=>x.id),...Object.keys(ED).filter(k=>ED[k].neu&&!base(k))];
 const cols=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s,T:3})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1 / 3 / 5 / 7 / 10',T:5}));
 const lvOf=t=>[1,3,5,7,10][t-1];
@@ -78,10 +84,18 @@ function render(){
   const maxT=Math.max(c.T,...N.filter(x=>x.b===c.id).map(x=>+x.t||1));
   for(let t=1;t<=maxT;t++){const L=N.filter(x=>x.b===c.id&&+x.t===t);
    h+=`<div class="tier"><span class="tl">${view==='gen'?'ярус '+t+(t===2?' · 2 очка в ветке':t===3?' · 5 очков в ветке':''):'жанр ур. '+(lvOf(t)||t)}</span>`+
-   L.map(x=>`<button class="node${x.ed?' ed':''}${x.del?' del':''}" data-id="${esc(x.id)}"><span class="cost" title="цена в очках">${esc(x.c)}</span><b>${esc(x.n)}</b><p>${esc(x.d)}</p>${x.note?'<span class="tag">заметка</span>':''}${x.neu?'<span class="tag">новое</span>':''}${x.del?'<span class="tag">убрать</span>':''}</button>`).join('')+
+   (()=>{L.sort((a,b)=>String(a.f||'~').localeCompare(String(b.f||'~')));let out='';L.forEach((x,i)=>{if(i&&x.f&&L[i-1].f===x.f)out+='<span class="or">или</span>';out+=nodeHTML(x)});return '<div class="row">'+out+'</div>'})()+
+   ``+[].map(x=>`<button class="node${x.ed?' ed':''}${x.del?' del':''}" data-id="${esc(x.id)}"><span class="cost" title="цена в очках">${esc(x.c)}</span><b>${esc(x.n)}</b><p>${esc(x.d)}</p>${x.note?'<span class="tag">заметка</span>':''}${x.neu?'<span class="tag">новое</span>':''}${x.del?'<span class="tag">убрать</span>':''}</button>`).join('')+
    `<button class="add" data-b="${esc(c.id)}" data-t="${t}">+ умение</button></div>`}
-  return h+'</section>'}).join('');
+  return h+'<svg class="links" aria-hidden="true"></svg></section>'}).join('');
+ requestAnimationFrame(drawLinks);
  const n=Object.keys(ED).length;setSt((db?'сохраняется в общую базу':'база недоступна: правки не сохранятся')+(n?` · правок: ${n}`:''),!db)}
+function nodeHTML(x){return `<button class="node${x.ed?' ed':''}${x.del?' del':''}${x.f?' fk':''}" data-id="${esc(x.id)}"><span class="cost" title="цена в очках">${esc(x.c)}</span><b>${esc(x.n)}</b><p>${esc(x.d)}</p>${x.f?`<span class="tag">развилка ${esc(x.f)}</span> `:''}${x.note?'<span class="tag">заметка</span>':''}${x.neu?'<span class="tag">новое</span>':''}${x.del?'<span class="tag">убрать</span>':''}</button>`}
+function drawLinks(){document.querySelectorAll('.col').forEach(col=>{const svg=col.querySelector('.links');if(!svg)return;const R=col.getBoundingClientRect();let d='',dk='';
+ col.querySelectorAll('.node').forEach(el=>{const x=node(el.dataset.id);if(!x||!x.r)return;const pe=col.querySelector(`.node[data-id="${CSS.escape(x.r)}"]`);if(!pe)return;const a=pe.getBoundingClientRect(),b=el.getBoundingClientRect();
+  const x1=a.left+a.width/2-R.left,y1=a.bottom-R.top,x2=b.left+b.width/2-R.left,y2=b.top-R.top,m=(y1+y2)/2;const path=`M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`;if(x.f)dk+=`<path class="fk" d="${path}"/>`;else d+=`<path d="${path}"/>`});
+ svg.innerHTML=d+dk})}
+const ro=new ResizeObserver(()=>drawLinks());ro.observe(document.body);
 function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);const brs=[...D.branches,...D.genres];
  const s=$('side');s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(x.n)}</h2>
  <label for="fn">Название</label><input id="fn" value="${esc(x.n)}">
@@ -89,6 +103,9 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);const br
  <div class="row2"><div><label for="fc">Цена</label><input id="fc" type="number" min="0" max="9" value="${esc(x.c)}"></div>
  <div><label for="ft">Ярус</label><select id="ft">${[1,2,3,4,5].map(t=>`<option ${+x.t===t?'selected':''}>${t}</option>`).join('')}</select></div>
  <div><label for="fb">Ветка</label><select id="fb">${brs.map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
+ <div class="row2" style="grid-template-columns:2fr 1fr"><div><label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— ни от чего</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&+o.t<+x.t).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.t)}: ${esc(o.n)}</option>`).join('')}</select></div>
+ <div><label for="ff">Развилка</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ <p class="hint">Умения с одной буквой развилки в одном ярусе ветки — выбор: берёшь одно, остальные закрываются. «Требует» рисует линию от родителя.</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
  <div class="acts"><button class="btn pri" id="sv">Сохранить</button>${ED[id]?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
@@ -96,8 +113,8 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);const br
 function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null}
 async function save(id,e){ED[id]=e;render();if(!db)return;try{await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
 async function reset(id){delete ED[id];render();close();if(db){try{await db.doc('edits/'+id).delete()}catch(err){setSt('Не удалось вернуть: '+(err.message||'ошибка'),1)}}}
-function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,b:$('fb').value,note:$('fo').value.trim()};const e={};
- for(const k of['n','d','c','t','b'])if(!b||String(v[k])!==String(b[k]))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
+function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,b:$('fb').value,r:$('fr').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
+ for(const k of['n','d','c','t','b','r','f'])if(!b||String(v[k])!==String(b[k]??(k==='r'||k==='f'?'-':'')))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
  if(t.classList.contains('tab')){view=t.dataset.v;close();render();return}
  if(t.classList.contains('node'))return open(t.dataset.id);
