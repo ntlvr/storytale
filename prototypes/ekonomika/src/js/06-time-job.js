@@ -9,10 +9,12 @@ function freeH(){return Math.max(0,168-56-35-jobH()+eqEff().hr+habEff().free+(S.
 // Отдых = половина свободного времени (минимум 10 ч). Чтение — перед сном, 3 ч из сна, основному делу −1 ч (засиживаешься).
 const restBase=()=>Math.min(freeH(),Math.max(10,Math.round(freeH()*.5)));
 const hasOrd=()=>!!(S.order||S.test);
-function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':'rest';if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
+// v58 (PV): чтение — тоже дело на свободные часы (кроме отдыха); без других дел и с книгой в руках читаешь сам
+const canRd=()=>!!(S.read||(S.loans&&S.loans.length));
+function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':canRd()?'rd':'rest';if(f==='rd'&&!canRd())f=alt();if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
 function fixSched(){const fr=freeH();const nl=perkOn('nightlib');const rd=S.read&&!nl?1:0;let act=Math.max(0,fr-restBase()-rd);const col=S.column?Math.min(5,act):0;const ef=effFocus();
- S.sch={read:S.read?(nl?6:3):0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0,an:ef==='an'?act-col:0}}
-const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-(S.sch.an||0));
+ S.sch={read:S.read?(nl?6:3):0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0,an:ef==='an'?act-col:0,rh:ef==='rd'?act-col:0}}
+const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-(S.sch.an||0)-(S.sch.rh||0));
 const searchChance=k=>{const P=PROF[k];const s=P.sk?skI(P.sk):1;return Math.round(cl(45+s*8+(k==='lib'?10:0)+(S.house===3?-15:0),10,90))};
 // Повышение по кнопке: опыт в профессии = недели работы (×1,5 если стараешься). Порог 60% нормы, шанс растёт с опытом сверх порога.
 const promoMin=()=>Math.round(jobNeed()*.6);

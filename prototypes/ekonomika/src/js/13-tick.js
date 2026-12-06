@@ -3,13 +3,13 @@
 function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=habEff();const sick=S.sick>0;if(sick)S.sickD=(S.sickD||0)+1;
  fixSched();const sm=strMult();let wr=0,ordH=0;
  let broke=false;if(!sick){let wh=(S.sch.write+hb.wr+(S.book?pfx('wrH'):0))*f*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*f*sm)+anTick((S.sch.an||0)*f*sm)}
- if(!sick)readTick((S.sch.read+(S.job.on&&S.read?(S.job.p==='lib'?5:S.job.p==='hotel'&&S.job.lvl===2?3:0):0))*f*sm);
+ if(!sick)readTick((S.sch.read+(S.sch.rh||0)+(S.job.on&&S.read?(S.job.p==='lib'?5:S.job.p==='hotel'&&S.job.lvl===2?3:0):0))*f*sm);
  fixSched();
  const usedW=sick?0:wr/(sm*inspMult()||1),usedO=sick?0:ordH/sm;
  const idle=sick?0:Math.max(0,(S.sch.write+hb.wr)*f-usedW)+Math.max(0,S.sch.ord*f-usedO);
  S.idleH=idle*7;
  const rh=(restH()*f+idle)*(1+pfx('restIns')/100);
-  let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(FOOD[staffOn('n_cook')?2:S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)-(sidePay()?SIDE_INS:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012*(1+pfx('inspDecay')/100);dI+=pfx('inspW')/7;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
+  let dI=(S.sch.read*.8+(S.sch.rh||0)*.4+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(FOOD[staffOn('n_cook')?2:S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)-(sidePay()?SIDE_INS:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012*(1+pfx('inspDecay')/100);dI+=pfx('inspW')/7;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
  S.insp=cl(S.insp+dI,0,inspCap());
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
