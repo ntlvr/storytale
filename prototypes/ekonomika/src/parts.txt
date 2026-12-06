@@ -22,6 +22,7 @@ js/08-new-game.js
 js/09-idea-book.js
 js/09b-idea-e2.js
 js/10-publishers.js
+js/10b-pubrel.js
 js/11-orders-analysis.js
 js/12-reading-stages.js
 js/13-tick.js

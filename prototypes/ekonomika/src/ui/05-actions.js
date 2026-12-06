@@ -58,15 +58,15 @@ const A={
  self(d){selfPub(S.mss.find(m=>m.id===+d.v))},
  acc(d){const m=S.mail.find(x=>x.id===+d.v);const ms=S.mss.find(x=>x.id===m.ms);S.mail=S.mail.filter(x=>x!==m);if(!ms||ms.pub)return;signOffer(ms,m.o);S.mail=S.mail.filter(x=>!(x.kind==='offer'&&x.ms===ms.id))},
  hag(d){const m=S.mail.find(x=>x.id===+d.v);const o=m.o;if(o.haggled)o.hag2=true;o.haggled=true;const x=Math.random();
-  if(x<.55){o.adv=Math.round(o.adv*1.2/5)*5;o.roy+=.01;m.text=`${PUBS[o.pi].n} уступил: аванс ${kr(o.adv)}, роялти ${Math.round(o.roy*100)}%.`}
+  if(x<.55){o.adv=Math.round(o.adv*1.2/5)*5;o.roy+=.01;relAdd(o.pi,-2);m.text=`${PUBS[o.pi].n} уступил: аванс ${kr(o.adv)}, роялти ${Math.round(o.roy*100)}%.`}
   else if(x<.8||cabOn('r_phone'))m.text+=' Редактор поморщился и оставил как было.';
   else if(perkOn('insider')||bkOn('hamlet'))m.text+=' Свой человек шепнул: дальше не дави. Предложение в силе.';
-  else{S.mail=S.mail.filter(y=>y!==m);const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(o.pi);if(!ms.subs.length)ms.stat='desk'}log(`${PUBS[o.pi].n} обиделся на торг и отозвал предложение.`,1)}},
- dec(d){const m=S.mail.find(x=>x.id===+d.v);if(m&&m.kind==='offer'){const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(m.o.pi);if(!ms.subs.length&&ms.stat!=='signed')ms.stat='desk'}}S.mail=S.mail.filter(x=>x.id!==+d.v)},
+  else{S.mail=S.mail.filter(y=>y!==m);const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(o.pi);if(!ms.subs.length)ms.stat='desk'}relAdd(o.pi,-10);log(`${PUBS[o.pi].n} обиделся на торг и отозвал предложение.`,1)}},
+ dec(d){const m=S.mail.find(x=>x.id===+d.v);if(m&&m.kind==='offer'){relAdd(m.o.pi,-5,'ты отказал в предложении');const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(m.o.pi);if(!ms.subs.length&&ms.stat!=='signed')ms.stat='desk'}}S.mail=S.mail.filter(x=>x.id!==+d.v)},
  col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(false)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
  buy(d){const it=ITEMS.find(i=>i.id===d.v);const p=it.p*em();if(S.money<p||it.ev||it.lot||it.p<0||(it.req&&S.stage<it.req)||S.own.includes(it.id))return;S.money-=p;S.own.push(it.id);wearItem(it.id,d.s);log(`Куплено: ${esc(it.n)}.`)},
  wear(d){wearItem(d.v,d.s)},
- hirest(d){hire(d.v)},lotbuy(d){lotBuy(d.v)},latebuy(d){lateBuy(d.v)},latequit(d){lateQuit(d.v)},phoneapply(){if(S.phoneW==null&&!hasThing('r_phone'))S.phoneW=S.w},ownpub(d){ownPub(+d.v)},fire(d){fireStaff(d.v)},buyveh(d){buyVeh(d.v)},sellveh(){S.veh=null},
+ hirest(d){hire(d.v)},lotbuy(d){lotBuy(d.v)},pordacc(d){pordAccept(+d.v)},pordno(d){pordDecline(+d.v)},pordgive(d){pordDeliver(+d.v)},latebuy(d){lateBuy(d.v)},latequit(d){lateQuit(d.v)},phoneapply(){if(S.phoneW==null&&!hasThing('r_phone'))S.phoneW=S.w},ownpub(d){ownPub(+d.v)},fire(d){fireStaff(d.v)},buyveh(d){buyVeh(d.v)},sellveh(){S.veh=null},
  cab(d){cabBuy(d.v)},cplace(d){cabPlace(d.v)},cstore(d){cabStore(d.v)},
  edu(d){const E=EDU.find(e=>e.id===d.v);if(!E||S.edu.cur||!eduOpen(E))return;const free=eduFree(E),loan=!free&&!!d.loan&&!!E.yr;const fee=(E.fee+E.yr)*em();if(!free&&!loan&&S.money<fee)return;if(!free&&!loan)S.money-=fee;S.edu.cur={id:E.id,wk:0,paidY:1,loan,debt:loan?fee:0};if(E.spec)S.edu.spec=d.k;S.edu.quit=0;fixSched();log(`Поступил: ${esc(E.n)}${E.spec?` (специализация ${SKN[d.k]})`:''}. ${free?'Бюджетное место, стипендия.':loan?'В учебный кредит: '+kr(fee)+' в долг.':'Заплачено '+kr(fee)+'.'}`,1)},
  eduresume(){const C=S.edu.cur;if(!C)return;const E=EDU.find(e=>e.id===C.id);const fee=E.yr*em();if(S.money<fee)return;S.money-=fee;C.paidY++;C.paused=false;fixSched();log(`Вернулся к учёбе: ${esc(E.n)}.`,1)},
