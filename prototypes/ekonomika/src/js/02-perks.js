@@ -130,7 +130,7 @@ const PERKS={
   cond:()=>(S.ash||0)>=5},
  trendy:{t:'S',n:'Конъюнктурщик',b:'конъюнктурщик',d:'Книги в волне спроса продаются ×2. Критики −20, премии закрыты.',why:'5 книг подряд вышли на пике рынка',
   cond:()=>(PC().waveRun||0)>=5,on:{onBookEval:x=>{x.lit-=20},onRelease:x=>{if(inWave(x.ms.g))x.ms.sale.start*=2}}},
- boheme:{t:'S',n:'Богема',b:'богема',d:'Предел вдохновения ×2. Траты +15 кр в неделю, 5% в неделю запой (неделя пропала). Отлипнет после 20 недель подряд с вдохновением не выше 150.',why:'20 недель подряд с вдохновением выше 150',
+ boheme:{t:'S',n:'Богема',b:'богема',d:'Предел вдохновения ×2. Траты +15 кр в неделю, 5% в неделю запой (неделя пропала). Отлипнет после 20 недель подряд с вдохновением ниже 10 000.',why:'20 недель подряд с вдохновением от 10 000',
   cond:()=>(PC().hiW||0)>=20&&!(S.w-(PC().bohOff??-999)<104),off:()=>(PC().bohLo||0)>=20,offTxt:'20 недель без высокого вдохновения: богемная жизнь кончилась',fx:{inspCap:100,cost:15},wk:()=>{if(!(S.sick>0)&&Math.random()<.05){S.sick=1;hangover();log('Запой. Неделя пропала.',1)}}},
  proud:{t:'S',n:'Бедный, но гордый',b:'богема',d:'Пока денег меньше 100 кр: шанс тира +30%, заказы не берёшь. Издатели −30%. Отлипнет, если съедешь с чердака или возьмёшь подработку.',why:'3 года на чердаке или в ночлежке без подработок',
   cond:()=>(PC().poorW||0)>=156,off:()=>!(PC().poorW>0),offTxt:'съехал с чердака или взял подработку: гордость поутихла',fx:{acc:-30},on:{onCardMod:x=>{if(S.money<100*em())x.tier+=30}}},
@@ -228,11 +228,12 @@ function checkStyle(){if(!S.perks)return;
  for(const id in PERKS){const P=PERKS[id];if(!P.cond||perkGet(id))continue;let ok=false;try{ok=P.cond()}catch(e){ok=false}if(!ok)continue;
   if(P.t==='S')bindS(id,P.extra?P.extra():null);else offerPerk({id,n:P.n,t:P.t},P.why)}}
 // недельные счётчики и эффекты перков
+const BOH_TH=10000; // v63 (PV): «Богема» — лейтгейм, шкала вдохновения до 99 999
 function perkWeek(){const c=PC();
  if(S.job.on){c.jobW=(c.jobW||0)+1;c.noJobW=0}else c.noJobW=(c.noJobW||0)+1;
  if((S.house===0||S.house===3)&&!S.job.side)c.poorW=(c.poorW||0)+1;else c.poorW=0;
  if(S.money<0)c.debtT=(c.debtT||0)+1;
- if(inspShow()>150){c.hiW=(c.hiW||0)+1;c.bohLo=0}else{c.hiW=0;c.bohLo=(c.bohLo||0)+1}
+ if(inspShow()>=BOH_TH){c.hiW=(c.hiW||0)+1;c.bohLo=0}else{c.hiW=0;c.bohLo=(c.bohLo||0)+1}
  if(S.edu&&S.edu.cur&&!S.edu.cur.paused)c.studyW=(c.studyW||0)+1;
  if(S.eq&&S.eq['Кружка']==='mug3')c.coffeeW=(c.coffeeW||0)+1;else c.coffeeW=0;
  if(S.book&&S.job.on&&jobH()>=45)S.book.tramW=(S.book.tramW||0)+1;
