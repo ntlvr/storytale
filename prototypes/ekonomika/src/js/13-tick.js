@@ -45,7 +45,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();ho
   if(s.wk>4&&cp<15){s.done=true;s.back=0;if(b.pub&&b.pub.pi>=0){if(s.earned>=b.pub.adv)relAdd(b.pub.pi,10,`«${b.title}» отбила аванс`);else relAdd(b.pub.pi,-6,`«${b.title}» не отбила аванс`)}log(`«${esc(b.title)}» ушла из магазинов. Всего ${s.total.toLocaleString('ru-RU')} экз.`);continue}
   s.total+=cp;soldAll+=cp;const rev=cp*s.price;s.earned+=rev*b.pub.roy;
   const owe=Math.max(0,s.earned-b.pub.adv)-s.paidRoy;if(owe>0){const got=bookInc(owe);S.money+=got;s.paidRoy+=owe;incWrite(got);s.wkRoy=got}
-  S.fans[b.g]+=cp*(.03+.07*b.read/100)*(b.combos||[]).reduce((a,id)=>a*((CBM[id]&&CBM[id].e.fans)||1),1);
+  S.fans[b.g]+=fanRoom(b.g)*cp*(.03+.07*b.read/100)*(b.combos||[]).reduce((a,id)=>a*((CBM[id]&&CBM[id].e.fans)||1),1);
   if(s.total>=100000&&!b.big){b.big=1;S.fame+=10;log(`«${esc(b.title)}» перевалила за 100 000 экз.!`,1);if(S.stage<5){S.stage=5;stageMsg()}}
   if(b.revDue&&S.w>=b.revDue){b.revDue=0;reviews(b)}}
  S.fame=cl(S.fame+soldAll/40000*fameK(),0,100);

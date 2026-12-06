@@ -84,6 +84,6 @@ document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dat
 document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=S.house===10?Math.max(80,+ev.target.value):+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
 document.addEventListener('pointerdown',ev=>{if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();el.dataset.fired='1';fire(el)});
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;if(el.dataset.fired){delete el.dataset.fired;return}if(!document.body.contains(el))return;fire(el)});
-window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot)window.__A=A; // для тестов
+window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot){window.__A=A;window.__X={PUBS,ITEMS,CAB,HOUSE,STAFF,VEH,LATE,FOOD}} // для тестов
 const boot=d=>{if(d&&d.w!=null){S=d;S.spd=0}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
