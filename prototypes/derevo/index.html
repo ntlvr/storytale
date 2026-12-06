@@ -32,6 +32,7 @@ svg#svg.drag{cursor:grabbing}
 .wedge{opacity:.07}
 .ring{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 6;opacity:.6}
 .edge{stroke-width:3;stroke-linecap:round;opacity:.55}
+.edge.fk{stroke:var(--red)!important;stroke-dasharray:8 7;opacity:.9}.or{stroke:var(--red);stroke-width:2;stroke-dasharray:3 5}.ort{fill:var(--red);font:400 15px 'Special Elite',monospace;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px;pointer-events:none}.pip{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
 .edge.hi{stroke:var(--gold)!important;opacity:1;stroke-width:5}
 .dim{opacity:.18}
 .nd{cursor:pointer}
@@ -77,7 +78,7 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 <div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Тяни карту мышью, колесо — зум. Нажми на узел, чтобы поправить его или оставить заметку; на название ветки — чтобы добавить умение. Правки сохраняются и видны Claude.</p></div>
 <div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
 <div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div>
-<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div>Взять узел можно, только если взят тот, от которого к нему идёт линия.</div></div>
+<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div>Взять узел можно, только если взят тот, от которого к нему идёт линия.</div></div>
 <div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
 <aside class="side" id="side" aria-hidden="true"></aside>
 <script type="application/json" id="data">{
@@ -135,6 +136,27 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
   }
  ],
  "nodes": [
+  {
+   "id": "fast",
+   "b": "craft",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Быстрые руки",
+   "d": "+10% к скорости письма за уровень."
+  },
+  {
+   "id": "eye",
+   "b": "craft",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Острый глаз",
+   "d": "+3% к шансу поднять тир карточки за уровень.",
+   "r": "steady"
+  },
   {
    "id": "hand",
    "b": "craft",
@@ -263,6 +285,27 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "tg": "perf"
   },
   {
+   "id": "speedread",
+   "b": "read",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Скорочтение",
+   "d": "+10% к скорости чтения за уровень."
+  },
+  {
+   "id": "memory",
+   "b": "read",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Цепкая память",
+   "d": "+5% опыта от прочитанных книг за уровень.",
+   "r": "nightlib"
+  },
+  {
    "id": "nightlib",
    "b": "read",
    "t": 1,
@@ -342,6 +385,27 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "d": "Раз в 4 недели в папке сама появляется идея из прочитанного, без вдохновения (на тир ниже обычной).",
    "r": "nostalgia",
    "tg": "conv"
+  },
+  {
+   "id": "haggle",
+   "b": "market",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Торговаться",
+   "d": "+5% к авансу за уровень."
+  },
+  {
+   "id": "ties",
+   "b": "market",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Связи",
+   "d": "+3% к шансу, что издатель примет рукопись, за уровень.",
+   "r": "storyteller"
   },
   {
    "id": "storyteller",
@@ -436,6 +500,27 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "tg": "conv"
   },
   {
+   "id": "charm",
+   "b": "fame",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Обаяние",
+   "d": "+5% к росту известности за уровень."
+  },
+  {
+   "id": "pitch",
+   "b": "fame",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Подача",
+   "d": "+2 к оценке читателей за уровень.",
+   "r": "public"
+  },
+  {
    "id": "public",
    "b": "fame",
    "t": 1,
@@ -516,6 +601,27 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "d": "Эпическая книга может получить оценки выше 100 (критики до 110, читатели до 150), но пишется втрое дольше.",
    "r": "taste",
    "tg": "perf"
+  },
+  {
+   "id": "sleep",
+   "b": "life",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Крепкий сон",
+   "d": "+5% к восстановлению вдохновения за уровень."
+  },
+  {
+   "id": "thrift",
+   "b": "life",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "mx": 3,
+   "n": "Экономность",
+   "d": "−4% к расходам на жизнь за уровень.",
+   "r": "waiter"
   },
   {
    "id": "waiter",
@@ -622,10 +728,11 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "b": "g0",
    "t": 1,
    "n": "Знаток жанра",
-   "d": "+10% очков карточек в этом жанре.",
+   "d": "+10% очков карточек в этом жанре за уровень.",
    "c": 1,
    "lv": 1,
-   "k": 0
+   "k": 0,
+   "mx": 3
   },
   {
    "id": "g0_1",
@@ -676,10 +783,11 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "b": "g1",
    "t": 1,
    "n": "Знаток жанра",
-   "d": "+10% очков карточек в этом жанре.",
+   "d": "+10% очков карточек в этом жанре за уровень.",
    "c": 1,
    "lv": 1,
-   "k": 0
+   "k": 0,
+   "mx": 3
   },
   {
    "id": "g1_1",
@@ -730,10 +838,11 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "b": "g2",
    "t": 1,
    "n": "Знаток жанра",
-   "d": "+10% очков карточек в этом жанре.",
+   "d": "+10% очков карточек в этом жанре за уровень.",
    "c": 1,
    "lv": 1,
-   "k": 0
+   "k": 0,
+   "mx": 3
   },
   {
    "id": "g2_1",
@@ -784,10 +893,11 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "b": "g3",
    "t": 1,
    "n": "Знаток жанра",
-   "d": "+10% очков карточек в этом жанре.",
+   "d": "+10% очков карточек в этом жанре за уровень.",
    "c": 1,
    "lv": 1,
-   "k": 0
+   "k": 0,
+   "mx": 3
   },
   {
    "id": "g3_1",
@@ -838,10 +948,11 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "b": "g4",
    "t": 1,
    "n": "Знаток жанра",
-   "d": "+10% очков карточек в этом жанре.",
+   "d": "+10% очков карточек в этом жанре за уровень.",
    "c": 1,
    "lv": 1,
-   "k": 0
+   "k": 0,
+   "mx": 3
   },
   {
    "id": "g4_1",
@@ -892,10 +1003,11 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "b": "g5",
    "t": 1,
    "n": "Знаток жанра",
-   "d": "+10% очков карточек в этом жанре.",
+   "d": "+10% очков карточек в этом жанре за уровень.",
    "c": 1,
    "lv": 1,
-   "k": 0
+   "k": 0,
+   "mx": 3
   },
   {
    "id": "g5_1",
@@ -964,16 +1076,16 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KN=['обычное','заметное','ключевое'];
 const base=id=>D.nodes.find(x=>x.id===id);
-const FIELDS=['n','d','c','t','b','r','k','tg','note'];
-const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({k:0},b||{});for(const k of FIELDS)if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(o.r==='-')delete o.r;if(o.tg==='-')delete o.tg;o.k=+o.k||0;o.t=+o.t||1;o.id=id;o.del=!!e.del;o.neu=!!e.neu;
- o.ed=!!e.neu||['n','d','c','t','b','r','k','tg'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??(k==='r'||k==='tg'?'-':k==='k'?0:'')));return o};
+const FIELDS=['n','d','c','t','b','r','k','tg','f','mx','note'];const DEF=k=>k==='r'||k==='tg'||k==='f'?'-':k==='k'?0:k==='mx'?1:'';
+const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({k:0},b||{});for(const k of FIELDS)if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(o.r==='-')delete o.r;if(o.tg==='-')delete o.tg;if(o.f==='-')delete o.f;o.mx=+o.mx||1;o.k=+o.k||0;o.t=+o.t||1;o.id=id;o.del=!!e.del;o.neu=!!e.neu;
+ o.ed=!!e.neu||['n','d','c','t','b','r','k','tg','f','mx'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??DEF(k)));return o};
 const allIds=()=>[...D.nodes.map(x=>x.id),...Object.keys(ED).filter(k=>ED[k].neu&&!base(k))];
 const clusters=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1/3/5/7/10'}));
 const BLD=D.builds||[];
 function setSt(t,err){const s=$('st');s.textContent=t;s.className='st'+(err?' err':'')}
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function wrap(t,n){const w=String(t).split(' '),L=[];let s='';for(const x of w){if(s&&(s+' '+x).length>n){L.push(s);s=x}else s=s?s+' '+x:x}if(s)L.push(s);return L.slice(0,3)}
-const R0=150,RS=150,HUB=130;
+const R0=150,RS=150,HUB=200;
 function layout(N,C){P={};const span=2*Math.PI/C.length;
  C.forEach((c,i)=>{const a0=-Math.PI/2+i*span-span*.45,a1=-Math.PI/2+i*span+span*.45;const M=N.filter(x=>x.b===c.id);const ids=new Set(M.map(x=>x.id));
   const kids=id=>M.filter(x=>(x.r&&ids.has(x.r)?x.r:'')===id);
@@ -995,7 +1107,9 @@ function render(){
  const EG=el('g',{},G),NG=el('g',{},G);
  C.forEach((c,i)=>{const h=P['hub:'+c.id];el('line',{class:'edge'+(bld?' dim':''),x1:0,y1:0,x2:h.x,y2:h.y,stroke:col(i)},EG)});
  N.forEach(x=>{const ci=C.findIndex(c=>c.id===x.b);if(ci<0||!P[x.id])return;const from=(x.r&&P[x.r]&&N.find(z=>z.id===x.r&&z.b===x.b))?P[x.r]:P['hub:'+x.b];
-  el('line',{class:'edge'+(hiEdge.has(x.id)?' hi':bld?' dim':''),x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(ci)},EG)});
+  el('line',{class:'edge'+(x.f?' fk':'')+(hiEdge.has(x.id)?' hi':bld?' dim':''),x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(ci)},EG)});
+ const grp={};N.forEach(x=>{if(x.f&&P[x.id]){const k=x.b+'|'+(x.r||'')+'|'+x.f;(grp[k]=grp[k]||[]).push(x)}});
+ Object.values(grp).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>P[a.id].a-P[b.id].a);for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или'}});
  const ce=el('g',{class:'center'},NG);el('circle',{cx:0,cy:0,r:44},ce);const ct=el('text',{x:0,y:6},ce);ct.textContent='Автор';
  C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub',transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
   const wd=Math.max(110,c.n.length*11+24);el('rect',{x:-wd/2,y:-20,width:wd,height:40,rx:8,stroke:col(i)},g);const t=el('text',{x:0,y:6},g);t.textContent=c.n});
@@ -1005,7 +1119,8 @@ function render(){
   if(x.k===2)el('circle',{class:'k2o',r:r+7,stroke:col(ci)},g);
   el('circle',{class:'body',r,fill:col(ci)},g);
   const cs=el('text',{class:'cost',y:4},g);cs.textContent=x.c;
-  const L=wrap(x.n,14),down=Math.sin(p.a)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
+  if(x.mx>1){const rr=r+(x.k===2?7:0)+6,sp=.38;for(let j=0;j<x.mx;j++){const an=p.a+Math.PI+(j-(x.mx-1)/2)*sp;el('circle',{class:'pip',r:4,cx:Math.cos(an)*rr,cy:Math.sin(an)*rr},g)}}
+  const L=wrap(x.n+(x.mx>1?' ×'+x.mx:''),14),down=Math.sin(p.a)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
   L.forEach((s,j)=>{const t=el('text',{class:'lbl',y:y0+j*18},g);t.textContent=s})});
  if(!vb)fit();else applyVB();
  const nb=$('bnote');const B=BLD.find(b=>b.id===bld);if(B&&view==='gen'){const L=N.filter(x=>x.tg===bld&&!x.del);nb.style.display='block';nb.innerHTML=`<b>${esc(B.n)}</b>: ${esc(B.s)}. Части билда лежат в разных ветках (${[...new Set(L.map(x=>(D.branches.find(b=>b.id===x.b)||{}).n))].join(', ')}), игрок собирает их сам вместе со статами, предметами и перками.`}else nb.style.display='none';
@@ -1018,7 +1133,7 @@ svgEl.addEventListener('wheel',e=>{e.preventDefault();const r=$('map').getBoundi
 svgEl.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...vb},mv:false}});
 window.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){drag.mv=true;svgEl.classList.add('drag')}if(drag.mv){const r=$('map').getBoundingClientRect();vb.x=drag.vb.x-dx*vb.w/r.width;vb.y=drag.vb.y-dy*vb.h/r.height;applyVB()}}
  const g=e.target.closest&&e.target.closest('.nd');const tip=$('tip');if(g&&!drag?.mv){const x=node(g.dataset.id);const B=BLD.find(b=>b.id===x.tg);const r=$('map').getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${esc(x.c)} оч. · ярус ${esc(x.t)}${B?` · <span class="g">${esc(B.n)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
+  tip.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'} · ярус ${esc(x.t)}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}${B?` · <span class="g">${esc(B.n)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
   tip.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tip.offsetHeight>r.height)ly=r.height-tip.offsetHeight-8;tip.style.left=lx+'px';tip.style.top=ly+'px'}else tip.style.display='none'});
 window.addEventListener('pointerup',e=>{const was=drag&&drag.mv;drag=null;svgEl.classList.remove('drag');if(was)return;const g=e.target.closest&&e.target.closest('.nd,.hub');if(!g||!svgEl.contains(g))return;if(g.dataset.id)open(g.dataset.id);else openHub(g.dataset.hub)});
 svgEl.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.nd,.hub');if(!g)return;e.preventDefault();if(g.dataset.id)open(g.dataset.id);else openHub(g.dataset.hub)});
@@ -1030,12 +1145,16 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);
  const s=$('side');s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(x.n)}</h2>
  <label for="fn">Название</label><input id="fn" value="${esc(x.n)}">
  <label for="fd">Что делает</label><textarea id="fd">${esc(x.d)}</textarea>
- <div class="row2"><div><label for="fc">Цена</label><input id="fc" type="number" min="0" max="9" value="${esc(x.c)}"></div>
+ <div class="row2" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><label for="fc">Цена/ур.</label><input id="fc" type="number" min="0" max="9" value="${esc(x.c)}"></div>
  <div><label for="ft">Ярус</label><select id="ft">${[1,2,3,4,5,6].map(t=>`<option ${x.t===t?'selected':''}>${t}</option>`).join('')}</select></div>
- <div><label for="fk">Размер</label><select id="fk">${KN.map((n,i)=>`<option value="${i}" ${x.k===i?'selected':''}>${n}</option>`).join('')}</select></div></div>
+ <div><label for="fk">Размер</label><select id="fk">${KN.map((n,i)=>`<option value="${i}" ${x.k===i?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div><label for="fm">Уровней</label><select id="fm">${[1,2,3,4,5].map(t=>`<option ${x.mx===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <p class="hint">Уровни: узел качается несколько раз, каждый уровень стоит «цену/ур.». В описании пиши эффект за уровень, например «+10% к скорости письма за уровень».</p>
  <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="fb">Ветка</label><select id="fb">${brAll().map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div>
  <div><label for="fg">Часть билда</label><select id="fg"><option value="-">нет</option>${BLD.map(r=>`<option value="${esc(r.id)}" ${r.id===x.tg?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
- <label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— от начала ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&o.t<x.t).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.t)}: ${esc(o.n)}</option>`).join('')}</select>
+ <div class="row2" style="grid-template-columns:2fr 1fr"><div><label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— от начала ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&o.t<x.t).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.t)}: ${esc(o.n)}</option>`).join('')}</select></div>
+ <div><label for="ff">Развилка «или»</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ <p class="hint">Развилка: узлы с одним родителем и одной буквой — выбор, берёшь один, остальные закрываются. Линии к ним красные пунктирные, между ними «или».</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
  <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
@@ -1043,8 +1162,8 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);
 function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null}
 async function save(id,e){ED[id]=e;render();if(!db)return;try{await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
 async function reset(id){delete ED[id];render();close();if(db){try{await db.doc('edits/'+id).delete()}catch(err){setSt('Не удалось вернуть: '+(err.message||'ошибка'),1)}}}
-function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,b:$('fb').value,r:$('fr').value,tg:$('fg').value,note:$('fo').value.trim()};const e={};
- for(const k of['n','d','c','t','b','r','k','tg'])if(!b||String(v[k])!==String(b[k]??(k==='r'||k==='tg'?'-':k==='k'?0:'')))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
+function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,b:$('fb').value,r:$('fr').value,tg:$('fg').value,f:$('ff').value,mx:+$('fm').value,note:$('fo').value.trim()};const e={};
+ for(const k of['n','d','c','t','b','r','k','tg','f','mx'])if(!b||String(v[k])!==String(b[k]??DEF(k)))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
 function addNew(b,t,r){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;render();open(id)}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
  if(t.dataset.v){view=t.dataset.v;bld='';vb=null;close();render();return}
