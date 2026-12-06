@@ -29,10 +29,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .map{position:relative;overflow:hidden;touch-action:none}
 svg#svg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
 svg#svg.drag{cursor:grabbing}
-.wedge{opacity:.07}
+#map{background-image:radial-gradient(circle,#ffffff12 1px,transparent 1.5px);background-size:28px 28px}
 .ring{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 6;opacity:.6}
 .edge{stroke-width:3;stroke-linecap:round;opacity:.55}
 .edge.fk{stroke:var(--red)!important;stroke-dasharray:8 7;opacity:.9}.or{stroke:var(--red);stroke-width:2;stroke-dasharray:3 5}.ort{fill:var(--red);font:400 15px 'Special Elite',monospace;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px;pointer-events:none}.pip{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
+.ehit{stroke:transparent;stroke-width:16;cursor:pointer}.edge.sel{stroke:var(--red)!important;opacity:1;stroke-width:5}
+.ghost{stroke:var(--gold);stroke-width:3;stroke-dasharray:6 6}
+.cut{cursor:pointer}.cut circle{fill:var(--red);stroke:var(--bg);stroke-width:3}.cut text{fill:var(--bg);font:700 15px sans-serif;text-anchor:middle;pointer-events:none}
+.handle{opacity:0;cursor:crosshair;transition:opacity .12s}.handle circle{fill:var(--gold);stroke:var(--bg);stroke-width:2}.handle text{fill:var(--bg)!important;stroke:none!important;font:700 14px sans-serif!important;text-anchor:middle}
+.nd:hover .handle,.nd.cur .handle{opacity:1}
+.nd.drop circle.body,.hub.drop rect{stroke:var(--gold)!important;stroke-width:5}
+.nd.cur circle.body{stroke:var(--gold);stroke-width:4}
+.nd{cursor:grab}.hub{cursor:grab}
 .edge.hi{stroke:var(--gold)!important;opacity:1;stroke-width:5}
 .dim{opacity:.18}
 .nd{cursor:pointer}
@@ -75,8 +83,8 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 @media(max-width:600px){.side{top:auto;height:82vh;width:100%;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%)}.leg{display:none}}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style></head><body>
-<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Тяни карту мышью, колесо — зум. Нажми на узел, чтобы поправить его или оставить заметку; на название ветки — чтобы добавить умение. Правки сохраняются и видны Claude.</p></div>
-<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
+<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Узлы и ветки таскай мышкой. Связь: тяни от кружка «+» у узла к новому родителю (или включи «Связывать»). Клик по линии — удалить связь. Двойной клик по пустому месту — новое умение. Колесо — зум, пустое место — двигать карту. Правки сохраняются и видны Claude.</p></div>
+<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
 <div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div>
 <div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div>Взять узел можно, только если взят тот, от которого к нему идёт линия.</div></div>
 <div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
@@ -1071,77 +1079,125 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 {
 const D=JSON.parse(document.getElementById('data').textContent);
 const NS='http://www.w3.org/2000/svg';
-let ED={},db=null,view='gen',cur=null,bld='',vb=null,P={};
+let ED={},db=null,view='gen',cur=null,bld='',vb=null,P={},mode='move',selEdge=null,act=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KN=['обычное','заметное','ключевое'];
 const base=id=>D.nodes.find(x=>x.id===id);
-const FIELDS=['n','d','c','t','b','r','k','tg','f','mx','note'];const DEF=k=>k==='r'||k==='tg'||k==='f'?'-':k==='k'?0:k==='mx'?1:'';
+const FIELDS=['n','d','c','t','b','r','k','tg','f','mx','note'];const CMP=['n','d','c','t','b','r','k','tg','f','mx'];
+const DEF=k=>k==='r'||k==='tg'||k==='f'?'-':k==='k'?0:k==='mx'?1:'';
 const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({k:0},b||{});for(const k of FIELDS)if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(o.r==='-')delete o.r;if(o.tg==='-')delete o.tg;if(o.f==='-')delete o.f;o.mx=+o.mx||1;o.k=+o.k||0;o.t=+o.t||1;o.id=id;o.del=!!e.del;o.neu=!!e.neu;
- o.ed=!!e.neu||['n','d','c','t','b','r','k','tg','f','mx'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??DEF(k)));return o};
+ if(e.x!=null){o.px=+e.x;o.py=+e.y}
+ o.ed=!!e.neu||CMP.some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??DEF(k)));return o};
 const allIds=()=>[...D.nodes.map(x=>x.id),...Object.keys(ED).filter(k=>ED[k].neu&&!base(k))];
 const clusters=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1/3/5/7/10'}));
 const BLD=D.builds||[];
+const brAll=()=>[...D.branches,...D.genres];
 function setSt(t,err){const s=$('st');s.textContent=t;s.className='st'+(err?' err':'')}
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function wrap(t,n){const w=String(t).split(' '),L=[];let s='';for(const x of w){if(s&&(s+' '+x).length>n){L.push(s);s=x}else s=s?s+' '+x:x}if(s)L.push(s);return L.slice(0,3)}
 const R0=150,RS=150,HUB=200;
+/* авто-раскладка — только стартовые места; сдвинутые мышкой узлы помнят свои x,y */
 function layout(N,C){P={};const span=2*Math.PI/C.length;
  C.forEach((c,i)=>{const a0=-Math.PI/2+i*span-span*.45,a1=-Math.PI/2+i*span+span*.45;const M=N.filter(x=>x.b===c.id);const ids=new Set(M.map(x=>x.id));
   const kids=id=>M.filter(x=>(x.r&&ids.has(x.r)?x.r:'')===id);
-  const W={};const w=id=>W[id]??=Math.max(1,kids(id).reduce((s,x)=>s+w(x.id),0));
-  const place=(id,lo,hi)=>{let a=lo;const ks=kids(id);const tot=ks.reduce((s,x)=>s+w(x.id),0)||1;ks.forEach(x=>{const b=a+(hi-lo)*w(x.id)/tot;const m=(a+b)/2,r=R0+(x.t-1)*RS+HUB;P[x.id]={x:Math.cos(m)*r,y:Math.sin(m)*r,a:m};place(x.id,a,b);a=b})};
-  place('',a0,a1);const am=-Math.PI/2+i*span;P['hub:'+c.id]={x:Math.cos(am)*(R0-10),y:Math.sin(am)*(R0-10),a:am,a0,a1}})}
+  const W={};const w=(id,g=0)=>W[id]??=(g>30?1:Math.max(1,kids(id).reduce((s,x)=>s+w(x.id,g+1),0)));
+  const seen=new Set();
+  const place=(id,lo,hi,g=0)=>{if(g>30)return;let a=lo;const ks=kids(id);const tot=ks.reduce((s,x)=>s+w(x.id),0)||1;ks.forEach(x=>{if(seen.has(x.id))return;seen.add(x.id);const b=a+(hi-lo)*w(x.id)/tot;const m=(a+b)/2,r=R0+(x.t-1)*RS+HUB;P[x.id]={x:Math.cos(m)*r,y:Math.sin(m)*r};place(x.id,a,b,g+1);a=b})};
+  place('',a0,a1);
+  M.forEach(x=>{if(!P[x.id]){const m=(a0+a1)/2,r=R0+(x.t-1)*RS+HUB;P[x.id]={x:Math.cos(m)*r,y:Math.sin(m)*r}}});
+  const am=-Math.PI/2+i*span;const hp={x:Math.cos(am)*(R0-10),y:Math.sin(am)*(R0-10)};const he=ED['hub_'+c.id];if(he&&he.x!=null){hp.x=+he.x;hp.y=+he.y}P['hub:'+c.id]=hp});
+ N.forEach(x=>{if(x.px!=null&&P[x.id]){P[x.id].x=x.px;P[x.id].y=x.py}})}
+let N=[],C=[];
 function render(){
- document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ document.querySelectorAll('.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  $('blds').innerHTML=view==='gen'?['',...BLD.map(b=>b.id)].map(id=>`<button class="tab bld${bld===id?' on':''}" data-bld="${id}">${id?esc(BLD.find(b=>b.id===id).n):'нет'}</button>`).join(' '):'';
- const N=allIds().map(node).filter(Boolean),C=clusters();layout(N,C);
- const svg=$('svg');svg.innerHTML='';const G=el('g',{},svg);
- const maxT=Math.max(4,...N.map(x=>x.t));const RM=R0+HUB+(maxT-1)*RS+90;
- const col=i=>`var(--c${i%6})`;
- C.forEach((c,i)=>{const h=P['hub:'+c.id];const r1=70,r2=RM;const p=(r,a)=>`${Math.cos(a)*r},${Math.sin(a)*r}`;
-  el('path',{class:'wedge',fill:col(i),d:`M${p(r1,h.a0)} L${p(r2,h.a0)} A${r2},${r2} 0 0 1 ${p(r2,h.a1)} L${p(r1,h.a1)} A${r1},${r1} 0 0 0 ${p(r1,h.a0)}Z`},G)});
- for(let t=1;t<=maxT;t++)el('circle',{class:'ring',cx:0,cy:0,r:R0+HUB+(t-1)*RS},G);
+ N=allIds().map(node).filter(Boolean);C=clusters();layout(N,C);
+ const svg=$('svg');svg.querySelector('#G')?.remove();const G=el('g',{id:'G'},svg);
+ const col=i=>`var(--c${i%6})`;const ci=b=>C.findIndex(c=>c.id===b);
  const hiSet=new Set(),hiEdge=new Set();
- if(bld){N.filter(x=>x.tg===bld&&!x.del).forEach(x=>{hiSet.add(x.id);let y=x,g=0;while(y&&y.r&&g++<20){hiEdge.add(y.id);y=N.find(z=>z.id===y.r&&z.b===y.b)}if(y)hiEdge.add(y.id)})}
+ if(bld){N.filter(x=>x.tg===bld&&!x.del).forEach(x=>{hiSet.add(x.id);let y=x,g=0;while(y&&y.r&&g++<20){hiEdge.add(y.id);y=N.find(z=>z.id===y.r)}if(y)hiEdge.add(y.id)})}
  const EG=el('g',{},G),NG=el('g',{},G);
  C.forEach((c,i)=>{const h=P['hub:'+c.id];el('line',{class:'edge'+(bld?' dim':''),x1:0,y1:0,x2:h.x,y2:h.y,stroke:col(i)},EG)});
- N.forEach(x=>{const ci=C.findIndex(c=>c.id===x.b);if(ci<0||!P[x.id])return;const from=(x.r&&P[x.r]&&N.find(z=>z.id===x.r&&z.b===x.b))?P[x.r]:P['hub:'+x.b];
-  el('line',{class:'edge'+(x.f?' fk':'')+(hiEdge.has(x.id)?' hi':bld?' dim':''),x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(ci)},EG)});
+ N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id])return;const par=x.r&&P[x.r]&&N.find(z=>z.id===x.r);const from=par?P[x.r]:P['hub:'+x.b];
+  const cls='edge'+(x.f?' fk':'')+(hiEdge.has(x.id)?' hi':bld?' dim':'')+(selEdge===x.id?' sel':'');
+  el('line',{class:cls,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(i)},EG);
+  el('line',{class:'ehit','data-edge':x.id,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y},EG)});
  const grp={};N.forEach(x=>{if(x.f&&P[x.id]){const k=x.b+'|'+(x.r||'')+'|'+x.f;(grp[k]=grp[k]||[]).push(x)}});
- Object.values(grp).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>P[a.id].a-P[b.id].a);for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или'}});
+ Object.values(grp).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>Math.atan2(P[a.id].y,P[a.id].x)-Math.atan2(P[b.id].y,P[b.id].x));for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или'}});
  const ce=el('g',{class:'center'},NG);el('circle',{cx:0,cy:0,r:44},ce);const ct=el('text',{x:0,y:6},ce);ct.textContent='Автор';
- C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub',transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
+ C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub'+(act&&act.drop==='hub:'+c.id?' drop':''),transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
   const wd=Math.max(110,c.n.length*11+24);el('rect',{x:-wd/2,y:-20,width:wd,height:40,rx:8,stroke:col(i)},g);const t=el('text',{x:0,y:6},g);t.textContent=c.n});
- N.forEach(x=>{const ci=C.findIndex(c=>c.id===x.b);if(ci<0||!P[x.id])return;const p=P[x.id],r=[14,20,22][x.k];
-  const g=el('g',{class:'nd k'+x.k+(x.ed?' ed':'')+(x.del?' del':'')+(hiSet.has(x.id)?' hi':bld&&!hiSet.has(x.id)?' dim':''),transform:`translate(${p.x},${p.y})`,tabindex:0,role:'button','data-id':x.id,'aria-label':x.n},NG);
+ N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id])return;const p=P[x.id],r=[14,20,22][x.k];
+  const g=el('g',{class:'nd k'+x.k+(x.ed?' ed':'')+(x.del?' del':'')+(cur===x.id?' cur':'')+(act&&act.drop===x.id?' drop':'')+(hiSet.has(x.id)?' hi':bld&&!hiSet.has(x.id)?' dim':''),transform:`translate(${p.x},${p.y})`,tabindex:0,role:'button','data-id':x.id,'aria-label':x.n},NG);
   el('circle',{class:'glow',r:r+(x.k===2?14:8)},g);
-  if(x.k===2)el('circle',{class:'k2o',r:r+7,stroke:col(ci)},g);
-  el('circle',{class:'body',r,fill:col(ci)},g);
+  if(x.k===2)el('circle',{class:'k2o',r:r+7,stroke:col(i)},g);
+  el('circle',{class:'body',r,fill:col(i)},g);
   const cs=el('text',{class:'cost',y:4},g);cs.textContent=x.c;
-  if(x.mx>1){const rr=r+(x.k===2?7:0)+6,sp=.38;for(let j=0;j<x.mx;j++){const an=p.a+Math.PI+(j-(x.mx-1)/2)*sp;el('circle',{class:'pip',r:4,cx:Math.cos(an)*rr,cy:Math.sin(an)*rr},g)}}
-  const L=wrap(x.n+(x.mx>1?' ×'+x.mx:''),14),down=Math.sin(p.a)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
+  const out=Math.atan2(p.y,p.x);
+  if(x.mx>1){const rr=r+(x.k===2?7:0)+6,sp=.38;for(let j=0;j<x.mx;j++){const an=out+Math.PI+(j-(x.mx-1)/2)*sp;el('circle',{class:'pip',r:4,cx:Math.cos(an)*rr,cy:Math.sin(an)*rr},g)}}
+  const hr=r+(x.k===2?7:0)+12;const hx=Math.cos(out)*hr,hy=Math.sin(out)*hr;
+  const hd=el('g',{class:'handle','data-handle':x.id,transform:`translate(${hx},${hy})`},g);el('circle',{r:9},hd);const ht=el('text',{y:4},hd);ht.textContent='+';
+  const L=wrap(x.n+(x.mx>1?' ×'+x.mx:''),14),down=Math.sin(out)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
   L.forEach((s,j)=>{const t=el('text',{class:'lbl',y:y0+j*18},g);t.textContent=s})});
+ if(act&&act.kind==='link'){el('line',{class:'ghost',x1:act.sx,y1:act.sy,x2:act.mx,y2:act.my},G)}
+ if(selEdge){const x=N.find(z=>z.id===selEdge);if(x){const par=x.r&&P[x.r]?P[x.r]:P['hub:'+x.b];const mx=(par.x+P[x.id].x)/2,my=(par.y+P[x.id].y)/2;const g=el('g',{class:'cut','data-cut':x.id,transform:`translate(${mx},${my})`},G);el('circle',{r:15},g);const t=el('text',{y:5},g);t.textContent='✕'}}
  if(!vb)fit();else applyVB();
  const nb=$('bnote');const B=BLD.find(b=>b.id===bld);if(B&&view==='gen'){const L=N.filter(x=>x.tg===bld&&!x.del);nb.style.display='block';nb.innerHTML=`<b>${esc(B.n)}</b>: ${esc(B.s)}. Части билда лежат в разных ветках (${[...new Set(L.map(x=>(D.branches.find(b=>b.id===x.b)||{}).n))].join(', ')}), игрок собирает их сам вместе со статами, предметами и перками.`}else nb.style.display='none';
  const n=Object.keys(ED).length;setSt((db?'сохраняется в общую базу':'база недоступна: правки не сохранятся')+(n?` · правок: ${n}`:''),!db)}
-function fit(){const g=$('svg').querySelector('g g:last-child');const bb=g&&g.getBBox?g.getBBox():{x:-800,y:-800,width:1600,height:1600};const pad=30;const r=$('map').getBoundingClientRect();const asp=r.width/Math.max(1,r.height);let w=bb.width+pad*2,h=bb.height+pad*2,cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;if(w/h<asp)w=h*asp;else h=w/asp;vb={x:cx-w/2,y:cy-h/2,w,h};applyVB()}
+function fit(){const g=$('svg').querySelector('#G');const bb=g&&g.getBBox?g.getBBox():{x:-800,y:-800,width:1600,height:1600};const pad=40;const r=$('map').getBoundingClientRect();const asp=r.width/Math.max(1,r.height);let w=bb.width+pad*2,h=bb.height+pad*2,cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;if(w/h<asp)w=h*asp;else h=w/asp;vb={x:cx-w/2,y:cy-h/2,w,h};applyVB()}
 function applyVB(){$('svg').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
-function zoom(f,cx,cy){const r=$('map').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const px=vb.x+vb.w*cx/r.width,py=vb.y+vb.h*cy/r.height;const nw=Math.min(6000,Math.max(300,vb.w*f));const k=nw/vb.w;vb={x:px-(px-vb.x)*k,y:py-(py-vb.y)*k,w:vb.w*k,h:vb.h*k};applyVB()}
-const svgEl=$('svg');let drag=null;
-svgEl.addEventListener('wheel',e=>{e.preventDefault();const r=$('map').getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-svgEl.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...vb},mv:false}});
-window.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){drag.mv=true;svgEl.classList.add('drag')}if(drag.mv){const r=$('map').getBoundingClientRect();vb.x=drag.vb.x-dx*vb.w/r.width;vb.y=drag.vb.y-dy*vb.h/r.height;applyVB()}}
- const g=e.target.closest&&e.target.closest('.nd');const tip=$('tip');if(g&&!drag?.mv){const x=node(g.dataset.id);const B=BLD.find(b=>b.id===x.tg);const r=$('map').getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'} · ярус ${esc(x.t)}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}${B?` · <span class="g">${esc(B.n)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
-  tip.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tip.offsetHeight>r.height)ly=r.height-tip.offsetHeight-8;tip.style.left=lx+'px';tip.style.top=ly+'px'}else tip.style.display='none'});
-window.addEventListener('pointerup',e=>{const was=drag&&drag.mv;drag=null;svgEl.classList.remove('drag');if(was)return;const g=e.target.closest&&e.target.closest('.nd,.hub');if(!g||!svgEl.contains(g))return;if(g.dataset.id)open(g.dataset.id);else openHub(g.dataset.hub)});
-svgEl.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.nd,.hub');if(!g)return;e.preventDefault();if(g.dataset.id)open(g.dataset.id);else openHub(g.dataset.hub)});
-function brAll(){return [...D.branches,...D.genres]}
+function zoomAt(f,cx,cy){const r=$('map').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const px=vb.x+vb.w*cx/r.width,py=vb.y+vb.h*cy/r.height;const nw=Math.min(8000,Math.max(200,vb.w*f));const k=nw/vb.w;vb={x:px-(px-vb.x)*k,y:py-(py-vb.y)*k,w:vb.w*k,h:vb.h*k};applyVB()}
+let zt=null;function smoothZoom(f){const r=$('map').getBoundingClientRect();let n=0;clearInterval(zt);zt=setInterval(()=>{zoomAt(Math.pow(f,1/8));if(++n>=8)clearInterval(zt)},16)}
+function toWorld(e){const r=$('map').getBoundingClientRect();return{x:vb.x+vb.w*(e.clientX-r.left)/r.width,y:vb.y+vb.h*(e.clientY-r.top)/r.height}}
+function hitNode(e,skip){const els=document.elementsFromPoint(e.clientX,e.clientY);for(const q of els){const g=q.closest&&q.closest('.nd,.hub');if(g&&g.dataset.id!==skip){return g.dataset.id||('hub:'+g.dataset.hub)}}return null}
+const svgEl=$('svg');
+svgEl.addEventListener('wheel',e=>{e.preventDefault();const r=$('map').getBoundingClientRect();const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomAt(Math.exp(dy*0.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let pinch=null;
+svgEl.addEventListener('pointerdown',e=>{svgEl.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};act=null;return}
+ const w=toWorld(e);const h=e.target.closest('.handle'),nd=e.target.closest('.nd'),hub=e.target.closest('.hub'),cut=e.target.closest('.cut'),eh=e.target.closest('.ehit');
+ if(cut){act={kind:'cut',id:cut.dataset.cut};return}
+ if(h||(nd&&mode==='link')){const id=(h||nd).dataset.handle||nd.dataset.id;act={kind:'link',id,sx:P[id].x,sy:P[id].y,mx:w.x,my:w.y,mv:false,x0:e.clientX,y0:e.clientY};return}
+ if(nd){const id=nd.dataset.id;act={kind:'node',id,ox:w.x-P[id].x,oy:w.y-P[id].y,mv:false,x0:e.clientX,y0:e.clientY};return}
+ if(hub){const id=hub.dataset.hub;act={kind:'hub',id,w0:w,start:{...P['hub:'+id]},kids:N.filter(x=>x.b===id).map(x=>({id:x.id,x:P[x.id].x,y:P[x.id].y})),mv:false,x0:e.clientX,y0:e.clientY};return}
+ if(eh){act={kind:'edge',id:eh.dataset.edge,mv:false,x0:e.clientX,y0:e.clientY};return}
+ act={kind:'pan',vb:{...vb},x0:e.clientX,y0:e.clientY,mv:false}});
+svgEl.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=$('map').getBoundingClientRect();zoomAt(pinch.d/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;return}
+ if(!act){tip(e);return}$('tip').style.display='none';
+ const moved=Math.abs(e.clientX-act.x0)+Math.abs(e.clientY-act.y0)>4;if(moved)act.mv=true;if(!act.mv)return;
+ const w=toWorld(e);
+ if(act.kind==='pan'){const r=$('map').getBoundingClientRect();vb.x=act.vb.x-(e.clientX-act.x0)*vb.w/r.width;vb.y=act.vb.y-(e.clientY-act.y0)*vb.h/r.height;applyVB();svgEl.classList.add('drag');return}
+ if(act.kind==='node'){const x=w.x-act.ox,y=w.y-act.oy;ED[act.id]=Object.assign({},ED[act.id],{x:Math.round(x),y:Math.round(y)});render();return}
+ if(act.kind==='hub'){const dx=w.x-act.w0.x,dy=w.y-act.w0.y;ED['hub_'+act.id]=Object.assign({},ED['hub_'+act.id],{x:Math.round(act.start.x+dx),y:Math.round(act.start.y+dy)});act.kids.forEach(k=>{ED[k.id]=Object.assign({},ED[k.id],{x:Math.round(k.x+dx),y:Math.round(k.y+dy)})});render();return}
+ if(act.kind==='link'){act.mx=w.x;act.my=w.y;act.drop=hitNode(e,act.id);render();return}});
+svgEl.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pinch){if(pts.size<2)pinch=null;return}
+ const a=act;act=null;svgEl.classList.remove('drag');if(!a)return;
+ if(a.kind==='cut'){unlink(a.id);return}
+ if(a.kind==='edge'){selEdge=selEdge===a.id?null:a.id;render();return}
+ if(a.kind==='pan'){if(!a.mv&&selEdge){selEdge=null;render()}return}
+ if(a.kind==='node'){if(a.mv)persist(a.id);else open(a.id);return}
+ if(a.kind==='hub'){if(a.mv){persist('hub_'+a.id);a.kids.forEach(k=>persist(k.id))}else openHub(a.id);return}
+ if(a.kind==='link'){const t=hitNode(e,a.id);if(a.mv&&t)link(a.id,t);else if(!a.mv)open(a.id);else render()}});
+svgEl.addEventListener('dblclick',e=>{if(e.target.closest('.nd,.hub'))return;const w=toWorld(e);let best=null,bd=1e18;C.forEach(c=>{const h=P['hub:'+c.id];const d=(h.x-w.x)**2+(h.y-w.y)**2;if(d<bd){bd=d;best=c.id}});N.filter(x=>P[x.id]).forEach(x=>{const d=(P[x.id].x-w.x)**2+(P[x.id].y-w.y)**2;if(d<bd){bd=d;best=x.b}});if(best)addNew(best,1,null,Math.round(w.x),Math.round(w.y))});
+function tip(e){const g=e.target.closest&&e.target.closest('.nd');const tp=$('tip');if(!g){tp.style.display='none';return}const x=node(g.dataset.id);if(!x)return;const B=BLD.find(b=>b.id===x.tg);const r=$('map').getBoundingClientRect();
+ tp.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'}${B?` · <span class="g">${esc(B.n)}</span>`:''}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
+ tp.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tp.offsetHeight>r.height)ly=r.height-tp.offsetHeight-8;tp.style.left=lx+'px';tp.style.top=ly+'px'}
+svgEl.addEventListener('pointerleave',()=>$('tip').style.display='none');
+function anc(id,target){let y=node(target),g=0;while(y&&g++<50){if(y.id===id)return true;y=y.r?node(y.r):null}return false}
+function link(child,target){const x=node(child);if(!x)return;const e=Object.assign({},ED[child]);
+ if(target.startsWith('hub:')){const b=target.slice(4);e.r='-';e.b=b;e.t=1}
+ else{if(anc(child,target)){setSt('Нельзя: получится петля',1);render();return}const p=node(target);e.r=target;e.b=p.b;if(x.t<=p.t)e.t=Math.min(6,p.t+1)}
+ const b=base(child);for(const k of['r','b','t'])if(b&&String(e[k])===String(b[k]??DEF(k)))delete e[k];
+ ED[child]=e;persist(child);render()}
+function unlink(child){const e=Object.assign({},ED[child]);e.r='-';const b=base(child);if(b&&!b.r)delete e.r;ED[child]=e;selEdge=null;persist(child);render()}
+async function persist(id){render();if(!db)return;const e=ED[id];try{if(!e||!Object.keys(e).length)await db.doc('edits/'+id).delete();else await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
 function openHub(bid){cur=null;const c=brAll().find(b=>b.id===bid);const s=$('side');
- s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(c.n)}</h2><p class="hint">${esc(c.s||'')}</p><div class="acts"><button class="btn pri" data-addb="${esc(bid)}">+ умение в начало ветки</button></div>`;
+ s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(c.n)}</h2><p class="hint">${esc(c.s||'')}</p><p class="hint">Тяни название ветки — переедет вся ветка.</p><div class="acts"><button class="btn pri" data-addb="${esc(bid)}">+ умение в начало ветки</button>${ED['hub_'+bid]?`<button class="btn" data-hubreset="${esc(bid)}">Вернуть ветку на место</button>`:''}</div>`;
  s.classList.add('open');s.setAttribute('aria-hidden','false')}
-function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);
+function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);render();
  const s=$('side');s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(x.n)}</h2>
  <label for="fn">Название</label><input id="fn" value="${esc(x.n)}">
  <label for="fd">Что делает</label><textarea id="fd">${esc(x.d)}</textarea>
@@ -1149,38 +1205,39 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);
  <div><label for="ft">Ярус</label><select id="ft">${[1,2,3,4,5,6].map(t=>`<option ${x.t===t?'selected':''}>${t}</option>`).join('')}</select></div>
  <div><label for="fk">Размер</label><select id="fk">${KN.map((n,i)=>`<option value="${i}" ${x.k===i?'selected':''}>${n}</option>`).join('')}</select></div>
  <div><label for="fm">Уровней</label><select id="fm">${[1,2,3,4,5].map(t=>`<option ${x.mx===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
- <p class="hint">Уровни: узел качается несколько раз, каждый уровень стоит «цену/ур.». В описании пиши эффект за уровень, например «+10% к скорости письма за уровень».</p>
  <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="fb">Ветка</label><select id="fb">${brAll().map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div>
  <div><label for="fg">Часть билда</label><select id="fg"><option value="-">нет</option>${BLD.map(r=>`<option value="${esc(r.id)}" ${r.id===x.tg?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
- <div class="row2" style="grid-template-columns:2fr 1fr"><div><label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— от начала ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&o.t<x.t).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.t)}: ${esc(o.n)}</option>`).join('')}</select></div>
+ <div class="row2" style="grid-template-columns:2fr 1fr"><div><label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— от начала ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&!anc(id,o.id)).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.n)}</option>`).join('')}</select></div>
  <div><label for="ff">Развилка «или»</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
- <p class="hint">Развилка: узлы с одним родителем и одной буквой — выбор, берёшь один, остальные закрываются. Линии к ним красные пунктирные, между ними «или».</p>
+ <p class="hint">Связь проще тянуть мышкой: от кружка «+» у узла к новому родителю. Развилка: узлы с одним родителем и одной буквой — выбор одного.</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
- <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
- s.classList.add('open');s.setAttribute('aria-hidden','false');$('fn').focus()}
-function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null}
-async function save(id,e){ED[id]=e;render();if(!db)return;try{await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
-async function reset(id){delete ED[id];render();close();if(db){try{await db.doc('edits/'+id).delete()}catch(err){setSt('Не удалось вернуть: '+(err.message||'ошибка'),1)}}}
-function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,b:$('fb').value,r:$('fr').value,tg:$('fg').value,f:$('ff').value,mx:+$('fm').value,note:$('fo').value.trim()};const e={};
- for(const k of['n','d','c','t','b','r','k','tg','f','mx'])if(!b||String(v[k])!==String(b[k]??DEF(k)))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
-function addNew(b,t,r){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;render();open(id)}
+ <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]&&ED[id].x!=null?`<button class="btn" id="rp">Вернуть на место</button>`:''}${ED[id]&&CMP.concat(['note','del','neu']).some(k=>ED[id][k]!=null)?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
+ s.classList.add('open');s.setAttribute('aria-hidden','false')}
+function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null;render()}
+function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,mx:+$('fm').value,b:$('fb').value,r:$('fr').value,tg:$('fg').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
+ for(const k of CMP)if(!b||String(v[k])!==String(b[k]??DEF(k)))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;if(old.x!=null){e.x=old.x;e.y=old.y}return e}
+function addNew(b,t,r,x,y){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;if(x!=null){ED[id].x=x;ED[id].y=y}persist(id);open(id)}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
- if(t.dataset.v){view=t.dataset.v;bld='';vb=null;close();render();return}
+ if(t.dataset.v){view=t.dataset.v;bld='';vb=null;selEdge=null;$('side').classList.remove('open');cur=null;render();return}
+ if(t.dataset.mode){mode=t.dataset.mode;render();return}
  if(t.dataset.bld!=null){bld=t.dataset.bld;render();return}
  if(t.dataset.addb)return addNew(t.dataset.addb,1,null);
- if(t.dataset.addafter){const x=node(t.dataset.addafter);return addNew(x.b,Math.min(6,x.t+1),x.id)}
- if(t.id==='zi')return zoom(1/1.3);if(t.id==='zo')return zoom(1.3);if(t.id==='zf')return fit();
+ if(t.dataset.addafter){const x=node(t.dataset.addafter);const p=P[x.id];return addNew(x.b,Math.min(6,x.t+1),x.id,p?Math.round(p.x*1.12):null,p?Math.round(p.y*1.12):null)}
+ if(t.dataset.hubreset){const bid=t.dataset.hubreset;delete ED['hub_'+bid];persist('hub_'+bid);N.filter(x=>x.b===bid).forEach(x=>{if(ED[x.id]&&ED[x.id].x!=null){delete ED[x.id].x;delete ED[x.id].y;persist(x.id)}});close();return}
+ if(t.id==='zi')return smoothZoom(1/1.4);if(t.id==='zo')return smoothZoom(1.4);if(t.id==='zf')return fit();
  if(t.id==='x')return close();
- if(t.id==='sv'&&cur){const e=collect(cur);if(!Object.keys(e).length)reset(cur);else{save(cur,e);open(cur)}return}
- if(t.id==='rs'&&cur)return reset(cur);
- if(t.id==='dl'&&cur){const e=collect(cur);if(ED[cur]&&ED[cur].del)delete e.del;else e.del=true;save(cur,e);open(cur)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-new ResizeObserver(()=>{if(vb)fit()}).observe($('map'));
+ if(t.id==='sv'&&cur){ED[cur]=collect(cur);persist(cur);open(cur);return}
+ if(t.id==='rp'&&cur){delete ED[cur].x;delete ED[cur].y;persist(cur);open(cur);return}
+ if(t.id==='rs'&&cur){const e=ED[cur]||{};const keep=e.x!=null&&!e.neu?{x:e.x,y:e.y}:{};ED[cur]=keep;if(!Object.keys(keep).length)delete ED[cur];persist(cur);close();return}
+ if(t.id==='dl'&&cur){const e=collect(cur);if(ED[cur]&&ED[cur].del)delete e.del;else e.del=true;ED[cur]=e;persist(cur);open(cur)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){selEdge=null;close()}
+ if((e.key==='Delete'||e.key==='Backspace')&&selEdge&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();unlink(selEdge)}
+ if((e.key==='Enter'||e.key===' ')&&document.activeElement.closest&&document.activeElement.closest('#svg')){const g=document.activeElement;e.preventDefault();if(g.dataset.id)open(g.dataset.id);else if(g.dataset.hub)openHub(g.dataset.hub)}});
 render();
 (async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){render();return}
  const timer=setTimeout(()=>setSt('База отвечает долго…',1),10000);
- db.collection('edits').onSnapshot(snap=>{clearTimeout(timer);const next={};snap.docs.forEach(d=>{const v=d.data();delete v.at;next[d.id]=v});ED=next;render()},err=>{clearTimeout(timer);setSt('База недоступна: '+(err.message||'ошибка'),1)});})();
+ db.collection('edits').onSnapshot(snap=>{clearTimeout(timer);if(act)return;const next={};snap.docs.forEach(d=>{const v=d.data();delete v.at;next[d.id]=v});ED=next;render()},err=>{clearTimeout(timer);setSt('База недоступна: '+(err.message||'ошибка'),1)});})();
 }
 </script></body></html>
