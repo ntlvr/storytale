@@ -42,6 +42,7 @@ svg#svg.drag{cursor:grabbing}
 .nd.drop circle.body,.hub.drop rect{stroke:var(--gold)!important;stroke-width:5}
 .nd.cur circle.body{stroke:var(--gold);stroke-width:4}
 .nd{cursor:grab}.hub{cursor:grab}
+.arr{opacity:.85}.arr.fk{fill:var(--red)!important}.arr.hi{fill:var(--gold)!important;opacity:1}
 .edge.hi{stroke:var(--gold)!important;opacity:1;stroke-width:5}
 .dim{opacity:.18}
 .nd{cursor:pointer}
@@ -1122,14 +1123,15 @@ function render(){
  const hiSet=new Set(),hiEdge=new Set();
  if(bld){N.filter(x=>x.tg===bld&&!x.del).forEach(x=>{hiSet.add(x.id);let y=x,g=0;while(y&&g++<20){const p=PAR(y)[0];hiEdge.add(y.id+'|'+(p&&N.find(z=>z.id===p)?p:''));y=p?N.find(z=>z.id===p):null}})}
  const EG=el('g',{},G),NG=el('g',{},G);
+ const FG={};N.forEach(x=>{if(!x.f||x.del)return;(PAR(x).length?PAR(x):['']).forEach(p=>{const k=x.b+'|'+p+'|'+x.f;(FG[k]=FG[k]||[]).push(x)})});const isFk=(x,p)=>x.f&&(FG[x.b+'|'+p+'|'+x.f]||[]).length>1;
  C.forEach((c,i)=>{const h=P['hub:'+c.id];el('line',{class:'edge'+(bld?' dim':''),x1:0,y1:0,x2:h.x,y2:h.y,stroke:col(i)},EG)});
  N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id]||x.r==='~')return;let ps=PAR(x).filter(p=>P[p]&&N.find(z=>z.id===p));if(!ps.length)ps=[''];
   ps.forEach(p=>{const from=p?P[p]:P['hub:'+x.b];const key=x.id+'|'+p;
-  const cls='edge'+(x.f?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':'')+(selEdge===key?' sel':'');
+  const cls='edge'+(isFk(x,p)?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':'')+(selEdge===key?' sel':'');
   el('line',{class:cls,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(p?ci(N.find(z=>z.id===p).b):i)},EG);
+  {const dx=P[x.id].x-from.x,dy=P[x.id].y-from.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,mx=from.x+dx*.55,my=from.y+dy*.55;el('path',{class:'arr'+(isFk(x,p)?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':''),d:`M${mx+ux*9},${my+uy*9} L${mx-ux*7-uy*8},${my-uy*7+ux*8} L${mx-ux*7+uy*8},${my-uy*7-ux*8}Z`,fill:col(p?ci(N.find(z=>z.id===p).b):i)},EG)}
   el('line',{class:'ehit','data-edge':key,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y},EG)})});
- const grp={};N.forEach(x=>{if(x.f&&P[x.id]){const k=x.b+'|'+(PAR(x)[0]||'')+'|'+x.f;(grp[k]=grp[k]||[]).push(x)}});
- Object.values(grp).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>Math.atan2(P[a.id].y,P[a.id].x)-Math.atan2(P[b.id].y,P[b.id].x));for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или'}});
+ Object.entries(FG).forEach(([k,L])=>{if(L.length<2)return;L=L.filter(x=>P[x.id]);L.sort((a,b)=>Math.atan2(P[a.id].y,P[a.id].x)-Math.atan2(P[b.id].y,P[b.id].x));for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или '+L[0].f}});
  const ce=el('g',{class:'center'},NG);el('circle',{cx:0,cy:0,r:44},ce);const ct=el('text',{x:0,y:6},ce);ct.textContent='Автор';
  C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub'+(act&&act.drop==='hub:'+c.id?' drop':''),transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
   const wd=Math.max(110,c.n.length*11+24);el('rect',{x:-wd/2,y:-20,width:wd,height:40,rx:8,stroke:col(i)},g);const t=el('text',{x:0,y:6},g);t.textContent=c.n});
@@ -1213,7 +1215,7 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);render()
  <div><label for="fg">Часть билда</label><select id="fg"><option value="-">нет</option>${BLD.map(r=>`<option value="${esc(r.id)}" ${r.id===x.tg?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
  <div class="row2" style="grid-template-columns:2fr 1fr"><div><label>Родители (хватит любого)</label><div id="pars"></div><select id="fr" aria-label="Добавить родителя"><option value="">+ добавить родителя…</option><option value="-">к началу ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&!anc(id,o.id)&&!PAR(x).includes(o.id)).map(o=>`<option value="${esc(o.id)}">${esc((brAll().find(b=>b.id===o.b)||{}).n||'')}: ${esc(o.n)}</option>`).join('')}</select></div>
  <div><label for="ff">Развилка «или»</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
- <p class="hint">Родителей может быть несколько: узел открывается, если взят любой из них. Добавить — тянуть «+» от узла на родителя, убрать — клик по линии и ✕. Развилка: узлы с одним родителем и одной буквой — выбор одного.</p>
+ <p class="hint">Родителей может быть несколько: узел открывается, если взят любой из них. Добавить — тянуть «+» от узла на родителя, убрать — клик по линии и ✕. Стрелка на линии показывает от родителя к потомку. Развилка: два и больше узлов с общим родителем и одной буквой — выбор одного; если узел с буквой один, выбора нет и линия обычная.</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
  <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]&&ED[id].x!=null?`<button class="btn" id="rp">Вернуть на место</button>`:''}${ED[id]&&CMP.concat(['note','del','neu']).some(k=>ED[id][k]!=null)?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
