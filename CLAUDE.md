@@ -24,7 +24,7 @@ python3 build.py --check <эталон>    # сравнить сборку с ф
 | `bitva/patches/` | поздние вставки в конец базы: paper-polish (v123, вид бумаги — **не терять**), arch-perks v124, char-cards v129 |
 | `engine2/` | движок e2 «Герой—Злодей—Автор»: `core.js`, `battle.js`, `synopsis.js`, пакеты жанров `*-pack.json`, `detective-inv.json`; `tools/conv.py` (+genre-dump) собирает пакет Детектива; `gen10.js` — прогон 10 синопсисов в node |
 | `e2ui/` | надстройка e2 над базой: `adapter.js` (мост к базе, правила синопсиса), `fight.js` (бой по тактам, фоны акта), `cards.js`, `handcards.js` (рука карт), `karta.js/.css` (колесо), `boylog.js`, `ui2.js/.css`, `mod.css`. `storyboard.js` выключен (v142) |
-| `prototypes/` | отдельные прототипы-артефакты: `redaktor/` (редактор шаблонов + rows.json), `shemy/` (развилки), `sinopsis/`, `karta-koleso/` (без картинок `a/`), `ekonomika/` (текстовый прототип экономики, куски в `src/`, сборка `build.py` — см. раздел ниже) |
+| `prototypes/` | отдельные прототипы-артефакты: `derevo/` (редактор дерева умений: index.html + tree.json, правки PV в db `edits`), `redaktor/` (редактор шаблонов + rows.json), `shemy/` (развилки), `sinopsis/`, `karta-koleso/` (без картинок `a/`), `ekonomika/` (текстовый прототип экономики, куски в `src/`, сборка `build.py` — см. раздел ниже) |
 | `tools/sim/` | старые прогоны/QA симуляций (node), нарезка спрайтов (py) |
 | `art-manifest.txt` | пути арта, на которые ссылается сборка. **Сам арт в репо не храним** (`.gitignore`) |
 
