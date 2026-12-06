@@ -33,5 +33,6 @@ ui/01-desk.js
 ui/02-life-job-orders.js
 ui/03-pub-market-shelf-shop.js
 ui/04-books-skills-modal.js
+ui/04b-author.js
 ui/05-actions.js
 html/02-end.html

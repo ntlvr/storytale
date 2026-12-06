@@ -7,6 +7,7 @@ const A={
  tab(d){S.tab=d.v;S.lastSub=S.lastSub||{};S.lastSub[sectOf(d.v)[0]]=d.v},
  sect(d){const sc=SECT.find(x=>x[0]===d.v);S.tab=(S.lastSub&&S.lastSub[d.v])||sc[2][0][0]},
  help(){S.help=!S.help},
+ author(){S.modal={kind:'author'}},
  readall(){S.mail=S.mail.filter(m=>m.kind!=='info')},
  idea(d){const g=d.v;const c=ideaCost(g);if(S.insp<c)return;S.insp-=c;S.lastIdeaG=g;const I=genIdea(g);S.modal={kind:'battle',I,step:0};if(!I.choices.length)S.modal.F=finalizeIdea(I);setSpeed(0)},
  bpick(d){const m=S.modal;const ch=m.I.choices[m.step];const c=ch.opts[+d.v];m.I.cards[ch.t-1]=c;m.step++;if(m.step>=m.I.choices.length){m.F=finalizeIdea(m.I)}},
