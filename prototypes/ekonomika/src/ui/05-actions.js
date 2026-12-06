@@ -23,7 +23,7 @@ const A={
  take(d){if(S.book)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);S.focus='book';S.book=Object.assign(I,{phase:'work',rq:[],rqh:0,started:S.w,ac:[null,null,null]});runHook('onBookStart',{B:S.book});log(`Начата работа над «${esc(I.title)}».`,1)},
  toss(d){S.ideas=S.ideas.filter(x=>x.id!==+d.v)},
  tostory(d){if(S.order||S.test)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);const best=I.cards.slice().sort((a,b)=>b.tier-a.tier).slice(0,3);
-  S.order={n:`Рассказ из идеи «${I.title}»`,title:I.title,t:best[0].tier>=4?'prest':'pulp',h:20,done:0,sk:[...new Set(best.map(c=>c.skill))],pay:best[0].tier>=4?[40,150]:[5,20],jr:best[0].tier>=4?4:2,g:I.g,bonus:best.reduce((a,c)=>a+c.tier,0)/3*3};log(`Идея «${esc(I.title)}» пойдёт в рассказ.`)},
+  S.order={n:`Рассказ из идеи «${I.title}»`,title:I.title,t:best[0].tier>=4?'prest':'pulp',h:bkOn('chekhov')?8:20,done:0,sk:[...new Set(best.map(c=>c.skill))],pay:best[0].tier>=4?[40,150]:[5,20],jr:best[0].tier>=4?4:2,g:I.g,bonus:best.reduce((a,c)=>a+c.tier,0)/3*3};log(`Идея «${esc(I.title)}» пойдёт в рассказ.`)},
  up(d){const B=S.book;const i=+d.v;const cur=B.cards.findIndex(c=>!c.done);if(cur<0||i<=cur)return;const [c]=B.cards.splice(i,1);B.cards.splice(cur,0,c)},
  rw(d){const B=S.book;const i=+d.v;if(B.cards[i].rw||B.rq.includes(i))return;B.rq.push(i)},
  finish(){finishBook(false);setSpeed(0)},
@@ -37,12 +37,12 @@ const A={
  hab(d){const i=S.hab.indexOf(d.v);if(i>=0)S.hab.splice(i,1);else S.hab.push(d.v);fixSched()},
  house(d){const i=+d.v;const H=HOUSE[i];if(H.buy&&S.house!==2){const c=H.buy*em();if(S.money<c)return;S.money-=c;log(`Купил свой дом за ${kr(c)}.`,1)}S.house=i},
  food(d){S.food=+d.v},
- effort(){S.job.effort=!S.job.effort;fixSched()},
+ effort(){if(bkOn('oblomov')&&!S.job.effort)return;S.job.effort=!S.job.effort;fixSched()},
  part(){S.job.part=!S.job.part;fixSched()},
  side(){S.job.side=!S.job.side;fixSched();log(S.job.side?'Взял подработку по вечерам: разгружаю вагоны и клею афиши.':'Бросил вечернюю подработку.')},
  quit(){const odd=S.job.p==='odd';S.job.on=false;S.job.effort=false;S.job.part=false;S.job.side=false;if(!odd)S.job.p=null;log(odd?'Бросил подёнщину.':'Уволился. Теперь только письмо.',1)},
  promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
- seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
+ seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)*(bkOn('oblomov')?2:1)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
  hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
  takeord(d){if(S.order||S.test||perkOn('proud'))return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
  dropord(){S.order=null},
@@ -54,13 +54,13 @@ const A={
  droptest(){S.test=null},
  dropcol(){S.column=null;log('Бросил колонку.')},
  sub(d){submit(+d.m,+d.v)},
- burnAsk(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=1},burnNo(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=0},burn(d){burnMs(+d.v)},
+ unburn(){unburn()},burnAsk(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=1},burnNo(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=0},burn(d){burnMs(+d.v)},
  self(d){selfPub(S.mss.find(m=>m.id===+d.v))},
  acc(d){const m=S.mail.find(x=>x.id===+d.v);const ms=S.mss.find(x=>x.id===m.ms);S.mail=S.mail.filter(x=>x!==m);if(!ms||ms.pub)return;signOffer(ms,m.o);S.mail=S.mail.filter(x=>!(x.kind==='offer'&&x.ms===ms.id))},
  hag(d){const m=S.mail.find(x=>x.id===+d.v);const o=m.o;o.haggled=true;const x=Math.random();
   if(x<.55){o.adv=Math.round(o.adv*1.2/5)*5;o.roy+=.01;m.text=`${PUBS[o.pi].n} уступил: аванс ${kr(o.adv)}, роялти ${Math.round(o.roy*100)}%.`}
   else if(x<.8)m.text+=' Редактор поморщился и оставил как было.';
-  else if(perkOn('insider'))m.text+=' Свой человек шепнул: дальше не дави. Предложение в силе.';
+  else if(perkOn('insider')||bkOn('hamlet'))m.text+=' Свой человек шепнул: дальше не дави. Предложение в силе.';
   else{S.mail=S.mail.filter(y=>y!==m);const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(o.pi);if(!ms.subs.length)ms.stat='desk'}log(`${PUBS[o.pi].n} обиделся на торг и отозвал предложение.`,1)}},
  dec(d){const m=S.mail.find(x=>x.id===+d.v);if(m&&m.kind==='offer'){const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(m.o.pi);if(!ms.subs.length&&ms.stat!=='signed')ms.stat='desk'}}S.mail=S.mail.filter(x=>x.id!==+d.v)},
  col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(false)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
