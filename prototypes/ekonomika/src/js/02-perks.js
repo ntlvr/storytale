@@ -199,9 +199,10 @@ const prevG=B=>lastG();
 // сумма эффекта по ключу у активных перков
 function pfx(key,arg){let v=0;const add=P=>{if(!P||!P.fx||P.fx[key]==null)return;const f=P.fx[key];v+=typeof f==='function'?f(arg):f};
  for(const p of S.perks||[])if(p.on)add(perkDef(p.id));
- add(HOUSE[S.house]);for(const id of S.cab||[])add(CAB.find(c=>c.id===id));return v}
+ add(HOUSE[S.house]);for(const id of S.cab||[])add(CAB.find(c=>c.id===id));
+ for(const sl in S.eq||{})add(ITEMS.find(i=>i.id===S.eq[sl]));for(const id of S.staff||[])add(STAFF.find(x=>x.id===id));if(S.veh)add(VEH.find(x=>x.id===S.veh));return v}
 // доход от книг: «Вечный студент» −40%, «Должник» забирает 40% аванса
-const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1)*(perkOn('agent')?.85:1);
+const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1)*(perkOn('agent')?.85:1)*((S.staff||[]).includes('n_agent')?.85:1);
 hook('onBookEval',x=>{x.lit+=eduLit()});
 const perkGet=id=>(S.perks||[]).find(p=>p.id===id);
 const perkOn=id=>{const p=perkGet(id);return !!(p&&p.on)};

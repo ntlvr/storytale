@@ -23,6 +23,6 @@ function jobNeed(){if(PROF[S.job.p].odd||PROF[S.job.p].taxi)return Infinity;retu
 function salary(){if(!S.job.on||!S.job.p)return 0;let s=PROF[S.job.p].sal[Math.min(S.job.lvl,PROF[S.job.p].sal.length-1)]*em();if(S.job.part)s/=2;if(S.job.effort&&!PROF[S.job.p].odd)s*=1.2;return s*(1+pfx('sal')/100)} // v42 (PV): «Стараться» ещё +20% к зарплате
 // «Положение обязывает»: на каждой ступени выше первой +1,5 кр/нед (костюм, обеды, взносы) — карьера не копит денег
 const rankCost=()=>S.job.on&&S.job.p&&!PROF[S.job.p].odd?S.job.lvl*1.5:0;
-function weekCost(){return (HOUSE[S.house].rent+(S.house===4?Math.max(0,FOOD[S.food].c-FOOD[1].c):FOOD[S.food].c)+cabEff().food+cabUp()+1+rankCost())*em()+salary()*.15+loanPay()-stipend()+pfx('cost')*em()}
+function weekCost(){return (HOUSE[S.house].rent+(staffOn('n_cook')?0:S.house===4?Math.max(0,FOOD[S.food].c-FOOD[1].c):FOOD[S.food].c)+cabEff().food+cabUp()+gearUp()+1+rankCost())*em()+salary()*.15+loanPay()-stipend()+pfx('cost')*em()}
 function genresOpen(){if(S.stage>=4)return GL.slice();if(S.stage>=3)return Array.from(new Set([S.startG,...BASEG]));return [S.startG]}
 

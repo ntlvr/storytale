@@ -49,7 +49,8 @@ function cardHours(card){const e=eqEff();let sp=1+e.sp/100+(e.sps[card.skill]||0
 function strMult(){return 1}
 // v36 (PV): шкала до 99 999. Внутри S.insp — «уровень» 0..400; до 100 показываем как есть, дальше степенью:
 // 200 → 1 000, 300 → 10 000, 400 → 99 999. Притоки и траты считаются в уровнях, показ — в числах.
-const inspCap=()=>perkOn('underground')?50:Math.round((80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1))*Math.max(.3,1+pfx('inspCap')/100));
+const inspCap=()=>perkOn('underground')?50:staffOn('l_shrink')?Math.min(130,inspCap0()):inspCap0();
+const inspCap0=()=>Math.round((80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1))*Math.max(.3,1+pfx('inspCap')/100));
 const inspShow=(e=S.insp)=>Math.min(99999,Math.round(e<=100?e:100*Math.pow(10,(e-100)/100)));
 const inspFmt=e=>inspShow(e).toLocaleString('ru-RU');
 const inspCostShow=c=>Math.max(1,inspShow(S.insp)-inspShow(Math.max(0,S.insp-c)));
@@ -63,21 +64,21 @@ const INK=.3; // кр за час письма: бумага, чернила, л
 const inkCost=()=>INK*em();
 function tierChance(card){return Math.max(0,(sk(card.skill)-6))*5+inspTier()+eqEff().ch+dilUp(dilV())+acMod(card).tier+ashTier()}
 function rewriteOdds(card){const s=skI(card.skill),b=eqEff().ch;
- if(s<=3)return{down:[15,10,5][s-1],up:0};if(s<=6)return{down:0,up:0};return{down:0,up:Math.min(40,[5,10,15,20][s-7]+b)}}
+ if(s<=3)return{down:[15,10,5][s-1],up:0};if(s<=6)return{down:0,up:0};return{down:0,up:Math.min(50,[5,10,15,20][s-7]+b)+(eqOn('c_half')?10:0)}}
 function workBook(H){const B=S.book;if(!B)return 0;let used=0;
  while(H>0.001){
   if(B.phase==='work'){
    let c=B.cards.find(c=>!c.done);if(!c){B.phase='rewrite';log(`Все карточки книги «${esc(B.title)}» заполнены. Можно переписать слабые или закончить книгу.`,1);mail({kind:'info',text:`Книга «${B.title}» дописана: переписывай карточки (по разу) или жми «Закончить книгу».`,act:1});break}
    const need=cardHours(c);const use=Math.min(H,(1-c.prog)*need);const frac=use/need;c.prog+=frac;fill(c,frac);
-   addXP(c.skill,use);
+   addXP(c.skill,use*(staffOn('n_typist')?.7:1));
    H-=use;used+=use;
    if(c.prog>=.9999){c.prog=1;c.done=true;c.dil=dilV();const dn=perkOn('drafts')?0:dilDown(c.dil);if(dn>0&&c.tier>0&&Math.random()*100<dn){c.tier--;c.dropped=1;const k=cap(c.tier)/Math.max(1,ptsSum(c));if(k<1)for(const s2 of SK)c.pts[s2]*=k;log(`Карточку «${esc(c.name)}» написал наспех: упала до ${RAR[c.tier][0].toLowerCase()}.`)}runHook('onCardDone',{card:c,d:0});const ch=tierChance(c);if(ch>0&&Math.random()*100<ch&&c.tier<8){c.tier++;log(`Карточка «${esc(c.name)}» сама поднялась до ${RAR[c.tier][0].toLowerCase()} (шанс был ${ch.toFixed(0)}%).`)}}
   }else if(B.phase==='rewrite'){
-   if(!B.rq.length)break;const c=B.cards[B.rq[0]];const need=10;const use=Math.min(H,need-(B.rqh||0));B.rqh=(B.rqh||0)+use;H-=use;used+=use;addXP(c.skill,use*1.5);
+   if(!B.rq.length)break;const c=B.cards[B.rq[0]];const need=eqOn('c_half')?20:10;const use=Math.min(H,need-(B.rqh||0));B.rqh=(B.rqh||0)+use;H-=use;used+=use;addXP(c.skill,use*1.5);
    if(B.rqh>=need-0.001){B.rqh=0;B.rq.shift();doRewrite(c)}
   }else break}
  return used}
-function doRewrite(c){const o=rewriteOdds(c);const x=Math.random()*100;
+function doRewrite(c){c.rwN=(c.rwN||0)+1;const o=rewriteOdds(c);const x=Math.random()*100;
  if(x<o.down&&c.tier>0){c.tier--;const k=cap(c.tier)/Math.max(1,ptsSum(c));if(k<1)for(const s of SK)c.pts[s]*=k;c.rw='down';log(`Переписал «${esc(c.name)}» и испортил: теперь ${RAR[c.tier][0].toLowerCase()}.`,1)}
  else if(x<o.down+o.up&&c.tier<8){c.tier++;fill(c,1);c.rw='up';log(`Переписал «${esc(c.name)}» удачно: теперь ${RAR[c.tier][0].toLowerCase()}.`,1)}
  else{c.rw='same';log(`Переписал «${esc(c.name)}»: ни лучше, ни хуже. Зато опыт.`)}}
