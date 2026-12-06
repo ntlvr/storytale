@@ -14,6 +14,7 @@ js/03-utils.js
 js/04-skills-bonuses.js
 js/04b-house.js
 js/04c-gear.js
+js/04d-lots.js
 js/05-education.js
 js/06-time-job.js
 js/07-market-log.js

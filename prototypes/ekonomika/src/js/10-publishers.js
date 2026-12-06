@@ -2,10 +2,10 @@
 function pubReq(p,ms){let req=[2,3,4][p.tier];if(p.tier===0&&p.fav===ms.g)req=1;let extra=true;
  if(p.tier===1)extra=S.fans[ms.g]>=200||S.fame>=20;if(p.tier===2)extra=ms.lit>=65||S.fame>=60;return{req,extra}}
 function acceptP(p,ms){if(bkOn('monte')&&(PC().monte||{})[PUBS.indexOf(p)])return .97;const {req,extra}=pubReq(p,ms);const e=eqEff();if(ms.r<req||!extra)return .02;
- return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100+storyPub()+pfx('acc',ms)/100,.08,.95)}
+ return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100+storyPub()+pfx('acc',ms)/100+(cabOn('r_pulp')&&p.tier>=1?-.2:0)+(cabOn('r_pcat')&&S.pcatP===PUBS.indexOf(p)?.3:0)+((PC().pubHate||{})[PUBS.indexOf(p)]?-.3:0),.08,.95)}
 function submit(msId,pi){const ms=S.mss.find(m=>m.id===msId);if(!ms||ms.subs.length>=3||ms.subs.some(s=>s.pi===pi))return;
  const cost=1*em();if(S.money<cost)return;S.money-=cost;
- ms.subs.push({pi,due:S.w+ri(2,8)-(S.job.p==='typo'?1:0)+(S.house===8?2:0)});ms.stat='sent';log(`Рукопись «${esc(ms.title)}» ушла в ${PUBS[pi].n} (марки и перепечатка ${kr(cost)}).`)}
+ ms.subs.push({pi,due:cabOn('r_phone')?S.w+1:S.w+ri(2,8)-(S.job.p==='typo'?1:0)+(S.house===8?2:0)});ms.stat='sent';log(`Рукопись «${esc(ms.title)}» ушла в ${PUBS[pi].n} (марки и перепечатка ${kr(cost)}).`)}
 function hint(ms,p){const w=GEN[ms.g].w,T=SK.reduce((a,k)=>a+ms.P[k],0)||1;let worst=SK[0],wv=9;SK.forEach(k=>{const v=(ms.P[k]/T)/w[k];if(v<wv){wv=v;worst=k}});
  const H={cre:'всё это мы уже где-то читали',plot:'сюжет буксует во втором акте',char:'герой картонный',dia:'диалоги деревянные',sty:'написано серо, глазу не за что зацепиться'};
  if(p.fav!==ms.g&&Math.random()<.4)return `${ms.g.toLowerCase()} не наш профиль`;if(ms.r<2&&Math.random()<.5)return 'рукопись сырая, правьте и приходите';return H[worst]}
@@ -23,7 +23,7 @@ function selfPub(ms){const c=SELFC();if(S.money<c)return;S.money-=c;ms.pub={pi:-
 // v35 (PV): хвост продаж. Бэклист: у хорошей книги продажи не падают ниже «пола» (доля стартовой недели),
 // у классики (эпическая+ или читатели 85+) пол почти не тает. Новый релиз подтягивает старые книги: фанаты докупают.
 function tailFloor(b){const q=b.read/100;if(q<.4&&b.r<5)return 0;return b.sale.start/4*(.01+.06*Math.pow(cl((q-.4)/.6,0,1),1.5)+(b.r>=6?.03:0))}
-const tailKeep=b=>{const k=b.r>=6||b.read>=85||(bkOn('idiot')&&b.lit>=70)?.9995:.996;return perkOn('metro')?1-(1-k)/2:k};
+const tailKeep=b=>{if(lateOn('l_shop'))return 1;const k=b.r>=6||b.read>=85||(bkOn('idiot')&&b.lit>=70)?.9995:.996;return perkOn('metro')?1-(1-k)/2:k};
 function release(ms){const o=ms.pub;const g=ms.g;const d=demand(g);if(perkOn('pseudo')&&ms.lit<50){ms.ps=1;log(`«${esc(ms.title)}» выходит под псевдонимом: твоё имя тут ни при чём.`)}
  if(!PC().plag&&readN()>=10&&ms.lit<50&&Math.random()<.3){PC().plag=1;S.fame=Math.max(0,S.fame-3);log(`Критик написал, что «${esc(ms.title)}» подозрительно похожа на одну классическую книгу. −3 известности. А ведь сработало...`,1)}
  const trend=d>=70?1.5:d<30?.6:1;
