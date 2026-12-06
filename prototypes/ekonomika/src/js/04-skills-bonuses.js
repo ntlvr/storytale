@@ -2,7 +2,7 @@
 function sk(k){const x=S.sk[k];let L=1;while(L<10&&x>=LV[L+1])L++;if(L>=10)return 10;return L+(x-LV[L])/(LV[L+1]-LV[L])}
 const skI=k=>Math.floor(sk(k));
 // v44 (PV): долго без вдохновения — хандра, потом выгорание: опыт режется, растёт шанс слечь
-const burnSt=()=>{const L=S.lowW||0,b=perkOn('burnt');return L>=(b?34:20)?2:L>=(b?20:6)?1:0};
+const burnSt=()=>{if(staffOn('l_shrink')||(eqOn('t_letter')&&S.insp<20))return 0;const L=S.lowW||0,b=perkOn('burnt');return L>=(b?34:20)?2:L>=(b?20:6)?1:0};
 const burnMul=()=>[1,.5,.25][burnSt()];
 function burnWeek(){const was=burnSt();if(S.insp<10)S.lowW=(S.lowW||0)+1;else S.lowW=Math.max(0,(S.lowW||0)-2);const st=burnSt();
  if(st>was)log(st===1?'<b>Хандра.</b> Давно без вдохновения: всё валится из рук, опыт идёт вдвое медленнее, легко слечь. Отдохни, почитай, сходи в кино.':'<b>Выгорание.</b> Опыт вчетверо медленнее, подработку и старания бросил: сил нет. Шанс слечь высокий.',1);
@@ -18,7 +18,7 @@ function eqEff(){const o={sp:0,ch:0,st:0,in:0,hr:0,pub:0,sps:{},gs:{}};
  for(const sl in S.eq){const it=ITEMS.find(i=>i.id===S.eq[sl]);if(!it)continue;const e=it.e;
   for(const k of['sp','ch','st','in','hr','pub'])if(e[k])o[k]+=e[k];
   if(e.sps)o.sps[e.sps.k]=(o.sps[e.sps.k]||0)+e.sps.v;if(e.gs)o.gs[e.gs.g]=(o.gs[e.gs.g]||0)+e.gs.v}
- o.spRaw=o.sp;o.sp=Math.min(30,o.sp);o.ch=Math.min(10,o.ch);return o}
+ o.spRaw=o.sp;return o}
 function cabEff(){const o={st:0,in:0,fold:0,food:0};for(const id of S.cab){const c=CAB.find(x=>x.id===id);for(const k in c.e)o[k]+=c.e[k]}return o}
 function habEff(){const o={wr:0,st:0,in:0,free:0};for(const id of S.hab){const h=HAB.find(x=>x.id===id);for(const k in h.e)o[k]+=h.e[k]}return o}
 
