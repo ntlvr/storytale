@@ -46,7 +46,7 @@ const A={
  promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
  seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)*(bkOn('oblomov')?2:1)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
  hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
- takeord(d){if(S.order||S.test||perkOn('proud')||S.house===8)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
+ takeord(d){if(ordBlock())return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
  dropord(){S.order=null},
  ordbest(){S.ordBest=!S.ordBest},
  collect(){makeCollection()},
