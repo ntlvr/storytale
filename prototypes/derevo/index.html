@@ -34,10 +34,11 @@ svg#svg.drag{cursor:grabbing}
 .edge{stroke-width:3;stroke-linecap:round;opacity:.55}
 .edge.fk{stroke:var(--red)!important;stroke-dasharray:8 7;opacity:.9}.or{stroke:var(--red);stroke-width:2;stroke-dasharray:3 5}.ort{fill:var(--red);font:400 15px 'Special Elite',monospace;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px;pointer-events:none}.pip{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
 .ehit{stroke:transparent;stroke-width:16;cursor:pointer}.edge.sel{stroke:var(--red)!important;opacity:1;stroke-width:5}
+.chip{min-height:32px;margin:0 6px 6px 0;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:16px;cursor:pointer;font-size:14px}.chip:hover{border-color:var(--red);color:var(--red)}
 .ghost{stroke:var(--gold);stroke-width:3;stroke-dasharray:6 6}
 .cut{cursor:pointer}.cut circle{fill:var(--red);stroke:var(--bg);stroke-width:3}.cut text{fill:var(--bg);font:700 15px sans-serif;text-anchor:middle;pointer-events:none}
 .handle{opacity:0;cursor:crosshair;transition:opacity .12s}.handle circle{fill:var(--gold);stroke:var(--bg);stroke-width:2}.handle text{fill:var(--bg)!important;stroke:none!important;font:700 14px sans-serif!important;text-anchor:middle}
-.nd:hover .handle,.nd.cur .handle{opacity:1}
+.handle{pointer-events:none}.nd:hover .handle,.nd.cur .handle{opacity:1;pointer-events:auto}
 .nd.drop circle.body,.hub.drop rect{stroke:var(--gold)!important;stroke-width:5}
 .nd.cur circle.body{stroke:var(--gold);stroke-width:4}
 .nd{cursor:grab}.hub{cursor:grab}
@@ -86,7 +87,7 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 <div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Узлы и ветки таскай мышкой. Связь: тяни от кружка «+» у узла к новому родителю (или включи «Связывать»). Клик по любой линии (и от названия ветки тоже) — отцепить узел, он повиснет отдельно. Двойной клик по пустому месту — новое умение. Колесо — зум, пустое место — двигать карту. Правки сохраняются и видны Claude.</p></div>
 <div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
 <div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div>
-<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div>Взять узел можно, только если взят тот, от которого к нему идёт линия.</div></div>
+<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div>Взять узел можно, если взят любой из узлов, от которых к нему идёт линия.</div></div>
 <div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
 <aside class="side" id="side" aria-hidden="true"></aside>
 <script type="application/json" id="data">{
@@ -1089,6 +1090,7 @@ const DEF=k=>k==='r'||k==='tg'||k==='f'?'-':k==='k'?0:k==='mx'?1:'';
 const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({k:0},b||{});for(const k of FIELDS)if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(o.r==='-')delete o.r;if(o.tg==='-')delete o.tg;if(o.f==='-')delete o.f;o.mx=+o.mx||1;o.k=+o.k||0;o.t=+o.t||1;o.id=id;o.del=!!e.del;o.neu=!!e.neu;
  if(e.x!=null){o.px=+e.x;o.py=+e.y}
  o.ed=!!e.neu||CMP.some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??DEF(k)));return o};
+const PAR=x=>x&&x.r&&x.r!=='~'?String(x.r).split(',').filter(p=>p&&p!=='-'&&p!=='~'):[];
 const allIds=()=>[...D.nodes.map(x=>x.id),...Object.keys(ED).filter(k=>ED[k].neu&&!base(k))];
 const clusters=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1/3/5/7/10'}));
 const BLD=D.builds||[];
@@ -1099,15 +1101,16 @@ function wrap(t,n){const w=String(t).split(' '),L=[];let s='';for(const x of w){
 const R0=150,RS=150,HUB=200;
 /* авто-раскладка — только стартовые места; сдвинутые мышкой узлы помнят свои x,y */
 function layout(N,C){P={};const span=2*Math.PI/C.length;
- C.forEach((c,i)=>{const a0=-Math.PI/2+i*span-span*.45,a1=-Math.PI/2+i*span+span*.45;const M=N.filter(x=>x.b===c.id);const ids=new Set(M.map(x=>x.id));
-  const kids=id=>M.filter(x=>(x.r&&ids.has(x.r)?x.r:'')===id);
+ C.forEach((c,i)=>{const a0=-Math.PI/2+i*span-span*.45,a1=-Math.PI/2+i*span+span*.45;const M=D.nodes.filter(x=>x.b===c.id);/* места считаются по исходному дереву, чтобы правки не сдвигали соседей */const ids=new Set(M.map(x=>x.id));
+  const kids=id=>M.filter(x=>{const p=PAR(x).find(q=>ids.has(q));return (p||'')===id});
   const W={};const w=(id,g=0)=>W[id]??=(g>30?1:Math.max(1,kids(id).reduce((s,x)=>s+w(x.id,g+1),0)));
   const seen=new Set();
   const place=(id,lo,hi,g=0)=>{if(g>30)return;let a=lo;const ks=kids(id);const tot=ks.reduce((s,x)=>s+w(x.id),0)||1;ks.forEach(x=>{if(seen.has(x.id))return;seen.add(x.id);const b=a+(hi-lo)*w(x.id)/tot;const m=(a+b)/2,r=R0+(x.t-1)*RS+HUB;P[x.id]={x:Math.cos(m)*r,y:Math.sin(m)*r};place(x.id,a,b,g+1);a=b})};
   place('',a0,a1);
   M.forEach(x=>{if(!P[x.id]){const m=(a0+a1)/2,r=R0+(x.t-1)*RS+HUB;P[x.id]={x:Math.cos(m)*r,y:Math.sin(m)*r}}});
   const am=-Math.PI/2+i*span;const hp={x:Math.cos(am)*(R0-10),y:Math.sin(am)*(R0-10)};const he=ED['hub_'+c.id];if(he&&he.x!=null){hp.x=+he.x;hp.y=+he.y}P['hub:'+c.id]=hp});
- N.forEach(x=>{if(x.px!=null&&P[x.id]){P[x.id].x=x.px;P[x.id].y=x.py}})}
+ N.forEach(x=>{if(x.px!=null){P[x.id]={x:x.px,y:x.py}}});
+ for(let k=0;k<3;k++)N.forEach(x=>{if(P[x.id])return;const p=PAR(x).find(q=>P[q]);const h=P['hub:'+x.b];const o=p?P[p]:h;if(!o)return;const d=Math.hypot(o.x,o.y)||1;P[x.id]={x:o.x+o.x/d*140,y:o.y+o.y/d*140}})}
 let N=[],C=[];
 function render(){
  document.querySelectorAll('.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
@@ -1117,14 +1120,15 @@ function render(){
  const svg=$('svg');svg.querySelector('#G')?.remove();const G=el('g',{id:'G'},svg);
  const col=i=>`var(--c${i%6})`;const ci=b=>C.findIndex(c=>c.id===b);
  const hiSet=new Set(),hiEdge=new Set();
- if(bld){N.filter(x=>x.tg===bld&&!x.del).forEach(x=>{hiSet.add(x.id);let y=x,g=0;while(y&&y.r&&g++<20){hiEdge.add(y.id);y=N.find(z=>z.id===y.r)}if(y)hiEdge.add(y.id)})}
+ if(bld){N.filter(x=>x.tg===bld&&!x.del).forEach(x=>{hiSet.add(x.id);let y=x,g=0;while(y&&g++<20){const p=PAR(y)[0];hiEdge.add(y.id+'|'+(p&&N.find(z=>z.id===p)?p:''));y=p?N.find(z=>z.id===p):null}})}
  const EG=el('g',{},G),NG=el('g',{},G);
  C.forEach((c,i)=>{const h=P['hub:'+c.id];el('line',{class:'edge'+(bld?' dim':''),x1:0,y1:0,x2:h.x,y2:h.y,stroke:col(i)},EG)});
- N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id]||x.r==='~')return;const par=x.r&&P[x.r]&&N.find(z=>z.id===x.r);const from=par?P[x.r]:P['hub:'+x.b];
-  const cls='edge'+(x.f?' fk':'')+(hiEdge.has(x.id)?' hi':bld?' dim':'')+(selEdge===x.id?' sel':'');
-  el('line',{class:cls,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(i)},EG);
-  el('line',{class:'ehit','data-edge':x.id,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y},EG)});
- const grp={};N.forEach(x=>{if(x.f&&P[x.id]){const k=x.b+'|'+(x.r||'')+'|'+x.f;(grp[k]=grp[k]||[]).push(x)}});
+ N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id]||x.r==='~')return;let ps=PAR(x).filter(p=>P[p]&&N.find(z=>z.id===p));if(!ps.length)ps=[''];
+  ps.forEach(p=>{const from=p?P[p]:P['hub:'+x.b];const key=x.id+'|'+p;
+  const cls='edge'+(x.f?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':'')+(selEdge===key?' sel':'');
+  el('line',{class:cls,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(p?ci(N.find(z=>z.id===p).b):i)},EG);
+  el('line',{class:'ehit','data-edge':key,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y},EG)})});
+ const grp={};N.forEach(x=>{if(x.f&&P[x.id]){const k=x.b+'|'+(PAR(x)[0]||'')+'|'+x.f;(grp[k]=grp[k]||[]).push(x)}});
  Object.values(grp).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>Math.atan2(P[a.id].y,P[a.id].x)-Math.atan2(P[b.id].y,P[b.id].x));for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или'}});
  const ce=el('g',{class:'center'},NG);el('circle',{cx:0,cy:0,r:44},ce);const ct=el('text',{x:0,y:6},ce);ct.textContent='Автор';
  C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub'+(act&&act.drop==='hub:'+c.id?' drop':''),transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
@@ -1142,7 +1146,7 @@ function render(){
   const L=wrap(x.n+(x.mx>1?' ×'+x.mx:''),14),down=Math.sin(out)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
   L.forEach((s,j)=>{const t=el('text',{class:'lbl',y:y0+j*18},g);t.textContent=s})});
  if(act&&act.kind==='link'){el('line',{class:'ghost',x1:act.sx,y1:act.sy,x2:act.mx,y2:act.my},G)}
- if(selEdge){const x=N.find(z=>z.id===selEdge);if(x){const par=x.r&&P[x.r]?P[x.r]:P['hub:'+x.b];const mx=(par.x+P[x.id].x)/2,my=(par.y+P[x.id].y)/2;const g=el('g',{class:'cut','data-cut':x.id,transform:`translate(${mx},${my})`},G);el('circle',{r:15},g);const t=el('text',{y:5},g);t.textContent='✕'}}
+ if(selEdge){const [sc,sp]=selEdge.split('|');const x=N.find(z=>z.id===sc);if(x&&P[x.id]){const par=sp&&P[sp]?P[sp]:P['hub:'+x.b];const mx=(par.x+P[x.id].x)/2,my=(par.y+P[x.id].y)/2;const g=el('g',{class:'cut','data-cut':selEdge,transform:`translate(${mx},${my})`},G);el('circle',{r:15},g);const t=el('text',{y:5},g);t.textContent='✕'}}
  if(!vb)fit();else applyVB();
  const nb=$('bnote');const B=BLD.find(b=>b.id===bld);if(B&&view==='gen'){const L=N.filter(x=>x.tg===bld&&!x.del);nb.style.display='block';nb.innerHTML=`<b>${esc(B.n)}</b>: ${esc(B.s)}. Части билда лежат в разных ветках (${[...new Set(L.map(x=>(D.branches.find(b=>b.id===x.b)||{}).n))].join(', ')}), игрок собирает их сам вместе со статами, предметами и перками.`}else nb.style.display='none';
  const n=Object.keys(ED).length;setSt((db?'сохраняется в общую базу':'база недоступна: правки не сохранятся')+(n?` · правок: ${n}`:''),!db)}
@@ -1186,13 +1190,13 @@ function tip(e){const g=e.target.closest&&e.target.closest('.nd');const tp=$('ti
  tp.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'}${B?` · <span class="g">${esc(B.n)}</span>`:''}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
  tp.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tp.offsetHeight>r.height)ly=r.height-tp.offsetHeight-8;tp.style.left=lx+'px';tp.style.top=ly+'px'}
 svgEl.addEventListener('pointerleave',()=>$('tip').style.display='none');
-function anc(id,target){let y=node(target),g=0;while(y&&g++<50){if(y.id===id)return true;y=y.r?node(y.r):null}return false}
-function link(child,target){const x=node(child);if(!x)return;const e=Object.assign({},ED[child]);
+function anc(id,target){const st=[target],seen=new Set();while(st.length){const t=st.pop();if(t===id)return true;if(seen.has(t)||seen.size>300)continue;seen.add(t);PAR(node(t)).forEach(p=>st.push(p))}return false}
+function link(child,target){const x=node(child);if(!x)return;const e=Object.assign({},ED[child]);if(e.x==null&&P[child]){e.x=Math.round(P[child].x);e.y=Math.round(P[child].y)}
  if(target.startsWith('hub:')){const b=target.slice(4);e.r='-';e.b=b;e.t=1}
- else{if(anc(child,target)){setSt('Нельзя: получится петля',1);render();return}const p=node(target);e.r=target;e.b=p.b;if(x.t<=p.t)e.t=Math.min(6,p.t+1)}
+ else{if(anc(child,target)){setSt('Нельзя: получится петля',1);render();return}const p=node(target);const cur=PAR(x);if(cur.includes(target)){render();return}if(!cur.length)e.b=p.b;e.r=[...cur,target].join(',');if(x.t<=p.t)e.t=Math.min(6,p.t+1)}
  const b=base(child);for(const k of['r','b','t'])if(b&&String(e[k])===String(b[k]??DEF(k)))delete e[k];
  ED[child]=e;persist(child);render()}
-function unlink(child){const e=Object.assign({},ED[child]);e.r='~';ED[child]=e;selEdge=null;persist(child);render()}
+function unlink(key){const [child,par]=String(key).split('|');const x=node(child);if(!x)return;const e=Object.assign({},ED[child]);const rest=par?PAR(x).filter(p=>p!==par):[];e.r=rest.length?rest.join(','):'~';ED[child]=e;selEdge=null;persist(child);render()}
 async function persist(id){render();if(!db)return;const e=ED[id];try{if(!e||!Object.keys(e).length)await db.doc('edits/'+id).delete();else await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
 function openHub(bid){cur=null;const c=brAll().find(b=>b.id===bid);const s=$('side');
  s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(c.n)}</h2><p class="hint">${esc(c.s||'')}</p><p class="hint">Тяни название ветки — переедет вся ветка.</p><div class="acts"><button class="btn pri" data-addb="${esc(bid)}">+ умение в начало ветки</button>${ED['hub_'+bid]?`<button class="btn" data-hubreset="${esc(bid)}">Вернуть ветку на место</button>`:''}</div>`;
@@ -1207,19 +1211,21 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);render()
  <div><label for="fm">Уровней</label><select id="fm">${[1,2,3,4,5].map(t=>`<option ${x.mx===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
  <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="fb">Ветка</label><select id="fb">${brAll().map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div>
  <div><label for="fg">Часть билда</label><select id="fg"><option value="-">нет</option>${BLD.map(r=>`<option value="${esc(r.id)}" ${r.id===x.tg?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
- <div class="row2" style="grid-template-columns:2fr 1fr"><div><label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— от начала ветки</option><option value="~" ${x.r==='~'?'selected':''}>— отцеплен, ни к чему</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&!anc(id,o.id)).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.n)}</option>`).join('')}</select></div>
+ <div class="row2" style="grid-template-columns:2fr 1fr"><div><label>Родители (хватит любого)</label><div id="pars"></div><select id="fr" aria-label="Добавить родителя"><option value="">+ добавить родителя…</option><option value="-">к началу ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&!anc(id,o.id)&&!PAR(x).includes(o.id)).map(o=>`<option value="${esc(o.id)}">${esc((brAll().find(b=>b.id===o.b)||{}).n||'')}: ${esc(o.n)}</option>`).join('')}</select></div>
  <div><label for="ff">Развилка «или»</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
- <p class="hint">Связь проще тянуть мышкой: от кружка «+» у узла к новому родителю. Развилка: узлы с одним родителем и одной буквой — выбор одного.</p>
+ <p class="hint">Родителей может быть несколько: узел открывается, если взят любой из них. Добавить — тянуть «+» от узла на родителя, убрать — клик по линии и ✕. Развилка: узлы с одним родителем и одной буквой — выбор одного.</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
  <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]&&ED[id].x!=null?`<button class="btn" id="rp">Вернуть на место</button>`:''}${ED[id]&&CMP.concat(['note','del','neu']).some(k=>ED[id][k]!=null)?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
- s.classList.add('open');s.setAttribute('aria-hidden','false')}
+ FR=x.r==='~'?'~':PAR(x).join(',');drawPars();s.classList.add('open');s.setAttribute('aria-hidden','false')}
+let FR='';function drawPars(){const L=FR&&FR!=='~'?FR.split(','):[];$('pars').innerHTML=(L.length?L.map(p=>{const o=node(p);return `<button class="chip" data-rmpar="${esc(p)}">${esc(o?o.n:p)} ✕</button>`}).join(''):`<span class="hint">${FR==='~'?'отцеплен, ни к чему':'начало ветки'}</span>`)}
 function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null;render()}
-function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,mx:+$('fm').value,b:$('fb').value,r:$('fr').value,tg:$('fg').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
+function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,mx:+$('fm').value,b:$('fb').value,r:FR===''?'-':FR,tg:$('fg').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
  for(const k of CMP)if(!b||String(v[k])!==String(b[k]??DEF(k)))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;if(old.x!=null){e.x=old.x;e.y=old.y}return e}
 function addNew(b,t,r,x,y){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;if(x!=null){ED[id].x=x;ED[id].y=y}persist(id);open(id)}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
  if(t.dataset.v){view=t.dataset.v;bld='';vb=null;selEdge=null;$('side').classList.remove('open');cur=null;render();return}
+ if(t.dataset.rmpar!=null){const L=FR.split(',').filter(p=>p&&p!==t.dataset.rmpar);FR=L.length?L.join(','):'~';drawPars();return}
  if(t.dataset.mode){mode=t.dataset.mode;render();return}
  if(t.dataset.bld!=null){bld=t.dataset.bld;render();return}
  if(t.dataset.addb)return addNew(t.dataset.addb,1,null);
@@ -1231,6 +1237,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
  if(t.id==='rp'&&cur){delete ED[cur].x;delete ED[cur].y;persist(cur);open(cur);return}
  if(t.id==='rs'&&cur){const e=ED[cur]||{};const keep=e.x!=null&&!e.neu?{x:e.x,y:e.y}:{};ED[cur]=keep;if(!Object.keys(keep).length)delete ED[cur];persist(cur);close();return}
  if(t.id==='dl'&&cur){const e=collect(cur);if(ED[cur]&&ED[cur].del)delete e.del;else e.del=true;ED[cur]=e;persist(cur);open(cur)}});
+document.addEventListener('change',ev=>{if(ev.target.id!=='fr'||!ev.target.value)return;const v=ev.target.value;if(v==='-')FR='';else{const L=FR&&FR!=='~'?FR.split(','):[];if(!L.includes(v))L.push(v);FR=L.join(',')}ev.target.value='';drawPars()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){selEdge=null;close()}
  if((e.key==='Delete'||e.key==='Backspace')&&selEdge&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();unlink(selEdge)}
  if((e.key==='Enter'||e.key===' ')&&document.activeElement.closest&&document.activeElement.closest('#svg')){const g=document.activeElement;e.preventDefault();if(g.dataset.id)open(g.dataset.id);else if(g.dataset.hub)openHub(g.dataset.hub)}});
