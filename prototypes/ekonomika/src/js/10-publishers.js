@@ -10,8 +10,9 @@ function hint(ms,p){const w=GEN[ms.g].w,T=SK.reduce((a,k)=>a+ms.P[k],0)||1;let w
  const H={cre:'всё это мы уже где-то читали',plot:'сюжет буксует во втором акте',char:'герой картонный',dia:'диалоги деревянные',sty:'написано серо, глазу не за что зацепиться'};
  if(!pFav(p,ms.g)&&Math.random()<.4)return `${ms.g.toLowerCase()} не наш профиль`;if(ms.r<2&&Math.random()<.5)return 'рукопись сырая, правьте и приходите';return H[worst]}
 // v40 (PV): известность сильно поднимает продажи: ×(1+известность/40) — на 100 ×3,5; от старта считается и бэклист
-// v55: читателей жанра не бесконечно много — фанаты упираются в ёмкость рынка (растёт с годами), иначе фанаты→продажи→фанаты разгонялись в десятки миллионов
-const FAN0=8000,FAN_Y=900;const fanCap=()=>FAN0+FAN_Y*Math.max(0,year()-1930);const fanRoom=g=>Math.max(0,1-(S.fans[g]||0)/fanCap());
+// v56 (PV: без жёсткого потолка): чем больше у автора фанатов в жанре, тем труднее каждый новый — прирост ×(K/(K+F))², K растёт с годами.
+// Иначе фанаты→продажи(×известность)→фанаты разгонялись экспонентой в десятки миллионов.
+const FAN0=10000,FAN_Y=1000;const fanCap=()=>FAN0+FAN_Y*Math.max(0,year()-1930);const fanRoom=g=>{const k=fanCap();return Math.pow(k/(k+(S.fans[g]||0)),2)};
 const fameSales=ms=>ms&&ms.ps?1:1+S.fame/40;
 function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=(S.fans[ms.g]*1.2+ad*(d/50)*trend*q)*fameSales(ms);const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
 function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*(1+pfx('adv')/100)*relAdv(PUBS.indexOf(p))*((PC().monte||{})[PUBS.indexOf(p)]&&bkOn('monte')?1.5:1)*rnd(.85,1.15)/5)*5;if(PC().monte)delete PC().monte[PUBS.indexOf(p)];const par=(S.cab||[]).includes('p_parrot')&&Math.random()<.05;if(par)log(`Попугай ляпнул при редакторе ${p.n} такое, что аванс урезали на 10%.`,1);return{pi:PUBS.indexOf(p),adv:Math.max(20,Math.round(adv*(par?.9:1))),roy:ROY[t]+pfx('roy')/100,ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
