@@ -4,50 +4,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-/* VOICE рабочий инструмент одного геймдизайнера, спокойный
-   IDEA пробковая доска: ветки — колонки карточек на нитке, правки красным карандашом
-   PICTURE само дерево: ярусы сверху вниз, нитка через узлы ветки
-   COLOUR бумага и чернила, сепия-нитка, красный карандаш для правок
+/* VOICE рабочий инструмент геймдизайнера, спокойный
+   IDEA звёздная карта умений: из центра «Автор» расходятся ветки-созвездия, ключевые узлы крупнее
+   PICTURE радиальное дерево на тёмном столе: секторы веток, линии связей, круги-узлы
+   COLOUR тёмная чернильная доска, у каждой ветки свой приглушённый цвет, золото для подсветки билда, красный для правок
    TYPE Special Elite для ярлыков, PT Serif для текста
-   LAYOUT панель сверху, доска колонками с горизонтальной прокруткой, правка в боковой карточке; на телефоне снизу */
-:root{color-scheme:light dark;--bg:light-dark(#efe4cc,#1b1712);--slip:light-dark(#fbf5e7,#27211a);--ink:light-dark(#2a2118,#ece2cf);--mute:light-dark(#7a6a55,#a8987f);--line:light-dark(#d6c4a0,#4a3f33);--thread:light-dark(#9b7b52,#8a6d48);--red:light-dark(#b3261e,#ff7a6e);--ok:light-dark(#3c6e3a,#8fcf8a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT шапка сверху, карта на весь экран с панорамой и зумом, легенда слева внизу, правка в боковой карточке */
+:root{color-scheme:dark;--bg:#16130f;--bg2:#1f1a14;--slip:#27211a;--ink:#ece2cf;--mute:#a8987f;--line:#4a3f33;--red:#ff7a6e;--gold:#f2c14e;
+--c0:#d08a4e;--c1:#6fa3c8;--c2:#7fb46a;--c3:#c873a0;--c4:#b8a24f;--c5:#8d86d6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PT Serif",Georgia,serif;overflow-x:clip}
-h1{font:400 clamp(26px,4vw,38px)/1.05 "Special Elite",monospace;margin:0;text-wrap:balance}
-.top{padding:20px max(4vw,14px) 10px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
-.top p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:70ch}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PT Serif",Georgia,serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+h1{font:400 clamp(22px,3vw,32px)/1.05 "Special Elite",monospace;margin:0}
+.top{padding:12px max(3vw,12px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg2)}
+.top p{margin:4px 0 0;color:var(--mute);font-size:13px;max-width:80ch}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 button,select,input,textarea{font:inherit;color:inherit}
-.tab,.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--slip);border-radius:6px;cursor:pointer}
+.tab,.btn{min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--slip);border-radius:6px;cursor:pointer}
 .tab.on{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
 .btn.red{border-color:var(--red);color:var(--red)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.st{font-size:13px;color:var(--mute)}.st.err{color:var(--red)}
-.board{display:flex;gap:18px;overflow-x:auto;padding:10px max(4vw,14px) 40px;scroll-snap-type:x proximity;scroll-padding-inline:max(4vw,14px)}
-.col{flex:0 0 auto;scroll-snap-align:start;position:relative}
-.row{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:nowrap;justify-content:center;align-items:flex-start}
-.row .node{flex:0 0 180px;width:180px}
-.or{align-self:center;font:400 13px "Special Elite",monospace;color:var(--red)}
-.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
-.links path{fill:none;stroke:var(--thread);stroke-width:2}.links path.fk{stroke:var(--red);stroke-dasharray:5 4}
-.node.fk{border-style:dashed;border-color:var(--red)}.node.ult{background:var(--ink);color:var(--bg);border-color:var(--ink)}.node.ult p{color:inherit;opacity:.8;-webkit-line-clamp:6}.node.ult .cost{border-color:var(--bg)}
-.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
-.head{position:relative;background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 12px;margin-bottom:14px}
-.head b{font:400 20px/1.1 "Special Elite",monospace;display:block}.head span{font-size:13px;opacity:.8}
-.tier{position:relative;margin:0 0 26px}
-.tl{position:relative;display:inline-block;font:400 13px "Special Elite",monospace;color:var(--mute);background:var(--bg);padding:0 6px;white-space:nowrap;margin:0 0 6px 50%;transform:translateX(-50%)}
-.node{position:relative;display:block;width:100%;text-align:left;background:var(--slip);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px;margin:0 0 8px;cursor:pointer;box-shadow:0 2px 0 var(--line);transition:transform .12s}
-.node:hover{transform:translateY(-2px)}
-.node b{display:block;font-size:15px;line-height:1.25;padding-right:34px}
-.node p{margin:4px 0 0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cost{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 13px "PT Serif"}
-.node.ed{border-color:var(--red);box-shadow:0 2px 0 var(--red)}.node.ed b{color:var(--red)}
-.node.del{opacity:.45;text-decoration:line-through}
-.tag{display:inline-block;margin-top:6px;font:400 12px "Special Elite",monospace;color:var(--red)}
-.tag.lv{color:var(--mute);margin-right:8px}
-.add{display:block;width:180px;margin:6px auto 0;min-height:36px;position:relative;z-index:1;border:1px dashed var(--thread);background:none;border-radius:4px;color:var(--mute);cursor:pointer}
-.side{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--slip);border-left:2px solid var(--ink);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .18s;z-index:5;box-shadow:-8px 0 24px #0003}
+.bld.on{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.st{font-size:12px;color:var(--mute)}.st.err{color:var(--red)}
+.map{position:relative;overflow:hidden;touch-action:none}
+svg#svg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+svg#svg.drag{cursor:grabbing}
+.wedge{opacity:.07}
+.ring{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 6;opacity:.6}
+.edge{stroke-width:3;stroke-linecap:round;opacity:.55}
+.edge.hi{stroke:var(--gold)!important;opacity:1;stroke-width:5}
+.dim{opacity:.18}
+.nd{cursor:pointer}
+.nd circle.body{stroke:var(--bg);stroke-width:3}
+.nd .k2o{fill:none;stroke-width:3}
+
+.nd text{fill:var(--ink);font:16px "PT Serif";text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.nd text.cost{font:700 12px "PT Serif";fill:var(--bg);stroke:none}
+.nd.k2 text.lbl{font-weight:700;font-size:18px}.nd.k1 text.lbl{font-weight:700}
+.nd:hover circle.body,.nd:focus circle.body{stroke:var(--ink)}
+.nd.ed circle.body{stroke:var(--red);stroke-width:3}
+.nd.del{opacity:.4}
+.nd .glow{fill:none;stroke:var(--gold);stroke-width:3;opacity:0}
+.nd.hi .glow{opacity:1}
+.hub rect{stroke-width:2;fill:var(--bg2)}
+.hub text{font:400 17px "Special Elite",monospace;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.hub text.s{font:12px "PT Serif";fill:var(--mute)}
+.hub{cursor:pointer}
+.center circle{fill:var(--ink)}.center text{font:400 16px "Special Elite",monospace;fill:var(--bg);text-anchor:middle}
+.tip{position:absolute;pointer-events:none;max-width:300px;background:var(--slip);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;box-shadow:0 8px 24px #0008;display:none;z-index:3}
+.tip b{display:block;font-size:15px}.tip .m{font:400 12px "Special Elite",monospace;color:var(--mute)}.tip .g{color:var(--gold)}
+.leg{position:absolute;left:12px;bottom:12px;font-size:12px!important;background:#1f1a14e6;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mute);z-index:2;max-width:min(360px,calc(100% - 24px))}
+.leg .r{display:flex;align-items:center;gap:8px;margin:3px 0}
+.leg svg{flex:0 0 auto}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom .btn{width:44px;padding:0;font-size:20px}
+.bnote{position:absolute;left:12px;top:12px;z-index:2;max-width:min(420px,calc(100% - 24px));background:#1f1a14e6;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;display:none}
+.bnote b{color:var(--gold)}
+.side{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--slip);border-left:2px solid var(--ink);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .18s;z-index:5;box-shadow:-8px 0 24px #0008}
 .side.open{transform:none}
 .side h2{font:400 22px/1.1 "Special Elite",monospace;margin:0 30px 14px 0}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--mute)}
@@ -55,75 +68,996 @@ label{display:block;font:400 13px "Special Elite",monospace;color:var(--mute);ma
 input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
 textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(--red)}
 .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
 .orig{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding:4px 10px;margin:14px 0 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-@media(max-width:600px){.side{top:auto;height:82vh;width:100%;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%)}.col{flex-basis:78vw}}
-@media(prefers-reduced-motion:reduce){.node,.side{transition:none}}
+@media(max-width:600px){.side{top:auto;height:82vh;width:100%;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%)}.leg{display:none}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style></head><body>
-<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок для обсуждения, к игре не подключён. Нажми на карточку, чтобы поправить название, описание, цену, ярус, ветку, связь «требует» и развилку, или оставить заметку. Правки сохраняются и видны Claude.</p></div>
-<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span class="st" id="st">загрузка…</span></div></div>
-<div class="board" id="board"></div>
+<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Тяни карту мышью, колесо — зум. Нажми на узел, чтобы поправить его или оставить заметку; на название ветки — чтобы добавить умение. Правки сохраняются и видны Claude.</p></div>
+<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
+<div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div>
+<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div>Взять узел можно, только если взят тот, от которого к нему идёт линия.</div></div>
+<div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
 <aside class="side" id="side" aria-hidden="true"></aside>
-<script type="application/json" id="data">{"branches": [{"id": "craft", "n": "Ремесло", "s": "два пути: Конвейер или Перфекционист"}, {"id": "read", "n": "Начитанность", "s": "чтение и учёба"}, {"id": "market", "n": "Рынок", "s": "деньги и издатели"}, {"id": "fame", "n": "Слава", "s": "публика и пресса"}, {"id": "life", "n": "Жизнь", "s": "быт и работа"}], "genres": [{"id": "g0", "n": "Фэнтези"}, {"id": "g1", "n": "Детектив"}, {"id": "g2", "n": "Драма"}, {"id": "g3", "n": "Хоррор"}, {"id": "g4", "n": "Любовный"}, {"id": "g5", "n": "Фантастика"}], "nodes": [{"id": "night", "b": "craft", "t": 1, "n": "Ночная смена", "d": "Вдохновение ниже 40: карточки пишутся вдвое быстрее. Выше 80: на 30% медленнее (сытый не пишет).", "c": 1, "path": ""}, {"id": "spite", "b": "craft", "t": 1, "n": "Злость на рецензента", "d": "Рецензия ниже 40: вдохновение +40 и следующая книга с шансом тира +15%.", "c": 1, "path": ""}, {"id": "flow", "b": "craft", "t": 2, "n": "Поток", "d": "Вход в путь Конвейера. Карточки ×1,5 скорость, потолок карточек −10%.", "c": 1, "path": "1", "f": "А"}, {"id": "polish", "b": "craft", "t": 2, "n": "Шлифовка", "d": "Вход в путь Перфекциониста. Шанс поднять тир +15%, скорость −20%.", "c": 1, "path": "2", "f": "А"}, {"id": "deadline", "b": "craft", "t": 3, "n": "Горящий срок", "d": "Усердие 35 и ниже: карточки ×2,5 скорость, но каждая выходит на тир ниже.", "c": 1, "path": "1", "r": "flow"}, {"id": "drafts", "b": "craft", "t": 3, "n": "Мастер черновиков", "d": "Усердие 35 и ниже не роняет тир и не даёт шва. Потолок карточек −25%.", "c": 1, "path": "1", "r": "flow"}, {"id": "strong1", "b": "craft", "t": 3, "n": "Сильное начало", "d": "Акт I: очки ×2 и +1 тир. Акт III: очки −40%.", "c": 1, "path": "2", "r": "polish", "f": "Б"}, {"id": "finale", "b": "craft", "t": 3, "n": "Ударный финал", "d": "Акт III: каждая карточка гарантированно +1 тир. Акт I: очки −40%.", "c": 1, "path": "2", "r": "polish", "f": "Б"}, {"id": "cliff", "b": "craft", "t": 3, "n": "Мастер клиффхэнгера", "d": "Акт II: каждая карточка с шансом 35% +1 тир. Финальная карточка −2 тира.", "c": 1, "path": "2", "r": "polish"}, {"id": "conveyor", "b": "craft", "t": 4, "n": "Конвейер", "d": "Новая книга начинается с 2 готовыми карточками (Банальные). Критики −5.", "c": 1, "path": "1", "r": "deadline"}, {"id": "insomnia", "b": "craft", "t": 4, "n": "Бессонница", "d": "+25 ч письма в неделю. Вдохновение тает втрое быстрее, 3% в неделю слечь.", "c": 1, "path": "1", "r": "drafts"}, {"id": "iron", "b": "craft", "t": 4, "n": "Железное перо", "d": "Усердие 85+: скорость ×2 (перфекционист больше не ползёт). Ниже 85: −25%.", "c": 1, "path": "2", "r": "strong1"}, {"id": "epicsoul", "b": "craft", "t": 4, "n": "Эпическая душа", "d": "Эпическая книга: потолок +60% и одна карточка гарантированно Шедевральная. Обычная: скорость −40%.", "c": 1, "path": "2", "r": "cliff"}, {"id": "robagent", "b": "craft", "t": 5, "n": "Литагент-автомат", "d": "Готовая рукопись сама уходит лучшему издателю, торг идёт без тебя. Агент берёт 15%.", "c": 1, "path": "1", "r": "conveyor"}, {"id": "ideafab", "b": "craft", "t": 5, "n": "Фабрика идей", "d": "Раз в 4 недели в папке сама появляется идея, без вдохновения (на тир ниже обычной).", "c": 1, "path": "1", "r": "insomnia"}, {"id": "endless", "b": "craft", "t": 5, "n": "Неиссякаемое вдохновение", "d": "Предел вдохновения до 999 999, восстановление ×3, тает вдвое медленнее.", "c": 1, "path": "2", "r": "iron"}, {"id": "combo", "b": "craft", "t": 5, "n": "Идеальное комбо", "d": "Комбо видны во всех жанрах, до 3 на книгу, каждое +15 критикам и читателям.", "c": 1, "path": "2", "r": "epicsoul"}, {"id": "ult_auto", "b": "craft", "t": 6, "n": "УЛЬТ: Автоматизированное писательство", "d": "Цикл идея → книга → издатель крутится сам, скорость ×5, ты смотришь на доход. Цена: критики −20, премии закрыты, карточки не выше Редкой.", "c": 2, "path": "1", "r": "robagent"}, {"id": "ult_opus", "b": "craft", "t": 6, "n": "УЛЬТ: Магнум опус", "d": "Раз в 10 лет «книга жизни»: усердие 100, пишется ×6 дольше (год–полтора). Потолок оценок снят: критики и читатели до 150, редкость «Уникальная» (выше Шедевральной), продажи ×5, известность +50.", "c": 2, "path": "2", "r": "endless"}, {"id": "nightlib", "b": "read", "t": 1, "n": "Ночная библиотека", "d": "Чтение перед сном 6 ч вместо 3 и без минуса к делу. Вдохновение −1 в день.", "c": 1, "path": ""}, {"id": "erud", "b": "read", "t": 1, "n": "Начитанность", "d": "Критики +1 за каждые 5 прочитанных книг, без потолка. Читатели −5 («заумно»).", "c": 1, "path": ""}, {"id": "nostalgia", "b": "read", "t": 2, "n": "Ностальгия", "d": "Перечитывание даёт 150% опыта и снова шанс на перк книги. Новые книги: опыт −30%.", "c": 1, "path": ""}, {"id": "klepto", "b": "read", "t": 2, "n": "Клептоман сюжетов", "d": "Каждая впервые прочитанная книга даёт случайную карточку автора. 15% за выход книги — скандал: −30 известности.", "c": 1, "path": ""}, {"id": "gogol", "b": "read", "t": 2, "n": "Наследство Гоголя", "d": "Сожжение рукописи: полный опыт разбора, +15 известности, пепел ×2.", "c": 1, "path": ""}, {"id": "mentor", "b": "read", "t": 3, "n": "Ученик мастера", "d": "Опыт ×1,5 (было: опыт коронного навыка ×2).", "c": 1, "path": ""}, {"id": "storyteller", "b": "market", "t": 1, "n": "Рассказчик", "d": "Рассказы в журнал принимают на 40% чаще и платят ×2.", "c": 1, "path": ""}, {"id": "metro", "b": "market", "t": 1, "n": "Читатель в метро", "d": "Хвост продаж тает вдвое медленнее.", "c": 1, "path": ""}, {"id": "hop", "b": "market", "t": 1, "n": "Смена декораций", "d": "Книга в другом жанре, чем прошлая: читатели +20. В том же: −15.", "c": 1, "path": ""}, {"id": "insider", "b": "market", "t": 2, "n": "Свой человек в редакции", "d": "Аванс +20%, торг без риска, что издатель обидится.", "c": 1, "path": ""}, {"id": "pulse", "b": "market", "t": 2, "n": "Рука на пульсе", "d": "Волна спроса видна на полгода вперёд (вкладка «Рынок»).", "c": 1, "path": ""}, {"id": "pseudo", "b": "market", "t": 2, "n": "Псевдоним", "d": "Слабые книги (критики ниже 50) выходят под псевдонимом: провал не трогает твою известность, но и её бонус к продажам не работает.", "c": 1, "path": ""}, {"id": "multi", "b": "market", "t": 2, "n": "Многостаночник", "d": "Смена жанра без штрафов.", "c": 1, "path": ""}, {"id": "translator", "b": "market", "t": 3, "n": "Переводчик", "d": "Каждая книга с критиками 60+ выходит и за границей: старт продаж +60%.", "c": 1, "path": ""}, {"id": "public", "b": "fame", "t": 1, "n": "Публичная персона", "d": "Известность растёт вдвое быстрее. Критики −12 к каждой книге.", "c": 1, "path": ""}, {"id": "tongue", "b": "fame", "t": 1, "n": "Злой язык", "d": "Карточки Диалогов набирают вдвое больше очков. Издатели −30%, каждая третья рецензия разгромная.", "c": 1, "path": ""}, {"id": "press", "b": "fame", "t": 2, "n": "Любимец прессы", "d": "Книга с критиками 60+: известность +10. Ниже 40: −10.", "c": 1, "path": ""}, {"id": "protege", "b": "fame", "t": 2, "n": "Протеже критика", "d": "Критики +15. Книга ниже 60 у критиков: перк уходит и −25 известности.", "c": 1, "path": ""}, {"id": "voice", "b": "fame", "t": 3, "n": "Голос поколения", "d": "Пока тебе меньше 35: читатели +20, известность растёт в 1,5 раза быстрее. В 35 перк уходит, −20 известности.", "c": 1, "path": ""}, {"id": "waiter", "b": "life", "t": 1, "n": "Глаз официанта", "d": "На любой работе опыт Персонажей +60%, Диалогов +30%. Зарплата −10% (болтаешь с клиентами).", "c": 1, "path": ""}, {"id": "tram", "b": "life", "t": 1, "n": "Трамвайный блокнот", "d": "Неделя с работой 45+ ч: карточки набирают ×1,5 очков.", "c": 1, "path": ""}, {"id": "winter", "b": "life", "t": 1, "n": "Сезонный писатель", "d": "Зимой карточки ×1,6 скорость, летом −30%.", "c": 1, "path": ""}, {"id": "hangover", "b": "life", "t": 2, "n": "Похмельный гений", "d": "Неделя после похмелья: скорость ×2,5 и шанс тира +15%. Похмелье: 10% слечь на неделю.", "c": 1, "path": ""}, {"id": "memoir", "b": "life", "t": 2, "n": "Мемуарист", "d": "Опыт Персонажей +15% за каждые 5 лет работы (до +100%).", "c": 1, "path": ""}, {"id": "second", "b": "life", "t": 3, "n": "Второе дыхание", "d": "Раз в год при вдохновении ниже 10: сразу до предела.", "c": 1, "path": ""}, {"id": "muse", "b": "life", "t": 3, "n": "Роман с музой", "d": "Год: предел вдохновения ×3, скорость +50%. Потом вдохновение рухнет, 8 недель хандры, а следующая Драма получит +2 тира.", "c": 1, "path": ""}, {"id": "g0_0", "b": "g0", "t": 1, "n": "Знаток жанра", "d": "+10% очков карточек в этом жанре.", "c": 1, "lv": 1}, {"id": "g0_1", "b": "g0", "t": 2, "n": "Чутьё на сочетания", "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.", "c": 1, "lv": 3}, {"id": "g0_2", "b": "g0", "t": 3, "n": "Картограф", "d": "Акт I: очки ×1,5 (мир строится в начале). Новое, от Claude.", "c": 1, "lv": 5}, {"id": "g0_3", "b": "g0", "t": 4, "n": "Свои издатели", "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.", "c": 1, "lv": 7}, {"id": "g0_4", "b": "g0", "t": 5, "n": "Певец жанра", "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.", "c": 1, "lv": 10}, {"id": "g1_0", "b": "g1", "t": 1, "n": "Знаток жанра", "d": "+10% очков карточек в этом жанре.", "c": 1, "lv": 1}, {"id": "g1_1", "b": "g1", "t": 2, "n": "Чутьё на сочетания", "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.", "c": 1, "lv": 3}, {"id": "g1_2", "b": "g1", "t": 3, "n": "Пропуск в архив", "d": "Все карточки акта II +1 тир.", "c": 1, "lv": 5}, {"id": "g1_3", "b": "g1", "t": 4, "n": "Свои издатели", "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.", "c": 1, "lv": 7}, {"id": "g1_4", "b": "g1", "t": 5, "n": "Певец жанра", "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.", "c": 1, "lv": 10}, {"id": "g2_0", "b": "g2", "t": 1, "n": "Знаток жанра", "d": "+10% очков карточек в этом жанре.", "c": 1, "lv": 1}, {"id": "g2_1", "b": "g2", "t": 2, "n": "Чутьё на сочетания", "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.", "c": 1, "lv": 3}, {"id": "g2_2", "b": "g2", "t": 3, "n": "Свой огород", "d": "Книга в том же жанре, что и прошлая: критики +15.", "c": 1, "lv": 5}, {"id": "g2_3", "b": "g2", "t": 4, "n": "Свои издатели", "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.", "c": 1, "lv": 7}, {"id": "g2_4", "b": "g2", "t": 5, "n": "Певец жанра", "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.", "c": 1, "lv": 10}, {"id": "g3_0", "b": "g3", "t": 1, "n": "Знаток жанра", "d": "+10% очков карточек в этом жанре.", "c": 1, "lv": 1}, {"id": "g3_1", "b": "g3", "t": 2, "n": "Чутьё на сочетания", "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.", "c": 1, "lv": 3}, {"id": "g3_2", "b": "g3", "t": 3, "n": "Подпольный человек", "d": "Шанс тира +40%, читатели −10.", "c": 1, "lv": 5}, {"id": "g3_3", "b": "g3", "t": 4, "n": "Свои издатели", "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.", "c": 1, "lv": 7}, {"id": "g3_4", "b": "g3", "t": 5, "n": "Певец жанра", "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.", "c": 1, "lv": 10}, {"id": "g4_0", "b": "g4", "t": 1, "n": "Знаток жанра", "d": "+10% очков карточек в этом жанре.", "c": 1, "lv": 1}, {"id": "g4_1", "b": "g4", "t": 2, "n": "Чутьё на сочетания", "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.", "c": 1, "lv": 3}, {"id": "g4_2", "b": "g4", "t": 3, "n": "Читательские письма", "d": "После выхода книги +1 карточка автора. Новое, от Claude.", "c": 1, "lv": 5}, {"id": "g4_3", "b": "g4", "t": 4, "n": "Свои издатели", "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.", "c": 1, "lv": 7}, {"id": "g4_4", "b": "g4", "t": 5, "n": "Певец жанра", "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.", "c": 1, "lv": 10}, {"id": "g5_0", "b": "g5", "t": 1, "n": "Знаток жанра", "d": "+10% очков карточек в этом жанре.", "c": 1, "lv": 1}, {"id": "g5_1", "b": "g5", "t": 2, "n": "Чутьё на сочетания", "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.", "c": 1, "lv": 3}, {"id": "g5_2", "b": "g5", "t": 3, "n": "Тёмная лошадка", "d": "Первая книга в жанре: потолок +80%.", "c": 1, "lv": 5}, {"id": "g5_3", "b": "g5", "t": 4, "n": "Свои издатели", "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.", "c": 1, "lv": 7}, {"id": "g5_4", "b": "g5", "t": 5, "n": "Певец жанра", "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.", "c": 1, "lv": 10}]}</script>
+<script type="application/json" id="data">{
+ "branches": [
+  {
+   "id": "craft",
+   "n": "Ремесло",
+   "s": "скорость и тир карточек"
+  },
+  {
+   "id": "read",
+   "n": "Начитанность",
+   "s": "чтение и учёба"
+  },
+  {
+   "id": "market",
+   "n": "Рынок",
+   "s": "деньги и издатели"
+  },
+  {
+   "id": "fame",
+   "n": "Слава",
+   "s": "публика и пресса"
+  },
+  {
+   "id": "life",
+   "n": "Жизнь",
+   "s": "быт и работа"
+  }
+ ],
+ "genres": [
+  {
+   "id": "g0",
+   "n": "Фэнтези"
+  },
+  {
+   "id": "g1",
+   "n": "Детектив"
+  },
+  {
+   "id": "g2",
+   "n": "Драма"
+  },
+  {
+   "id": "g3",
+   "n": "Хоррор"
+  },
+  {
+   "id": "g4",
+   "n": "Любовный"
+  },
+  {
+   "id": "g5",
+   "n": "Фантастика"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hand",
+   "b": "craft",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Набитая рука",
+   "d": "Карточки пишутся на 10% быстрее.",
+   "tg": "conv"
+  },
+  {
+   "id": "deadline",
+   "b": "craft",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Горящий срок",
+   "d": "Усердие 35 и ниже: карточки ×2,5 скорость, но каждая выходит на тир ниже.",
+   "r": "hand",
+   "tg": "conv"
+  },
+  {
+   "id": "night",
+   "b": "craft",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Ночная смена",
+   "d": "Вдохновение ниже 40: карточки пишутся вдвое быстрее. Выше 80: на 30% медленнее (сытый не пишет).",
+   "r": "hand"
+  },
+  {
+   "id": "drafts",
+   "b": "craft",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Мастер черновиков",
+   "d": "Усердие 35 и ниже не роняет тир и не даёт шва. Потолок карточек −25%.",
+   "r": "deadline",
+   "tg": "conv"
+  },
+  {
+   "id": "conveyor",
+   "b": "craft",
+   "t": 4,
+   "k": 2,
+   "c": 3,
+   "n": "Поточный метод",
+   "d": "Новая книга начинается с 2 готовыми карточками (Банальные), усердие выше 50 недоступно. Критики −5.",
+   "r": "drafts",
+   "tg": "conv"
+  },
+  {
+   "id": "steady",
+   "b": "craft",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Твёрдая рука",
+   "d": "Шанс поднять тир карточки +5%.",
+   "tg": "perf"
+  },
+  {
+   "id": "strong1",
+   "b": "craft",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Сильное начало",
+   "d": "Акт I: очки ×2 и +1 тир. Акт III: очки −40%.",
+   "r": "steady"
+  },
+  {
+   "id": "finale",
+   "b": "craft",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Ударный финал",
+   "d": "Акт III: каждая карточка гарантированно +1 тир. Акт I: очки −40%.",
+   "r": "steady",
+   "tg": "perf"
+  },
+  {
+   "id": "spite",
+   "b": "craft",
+   "t": 3,
+   "k": 0,
+   "c": 1,
+   "n": "Злость на рецензента",
+   "d": "Рецензия ниже 40: вдохновение +40 и следующая книга с шансом тира +15%.",
+   "r": "strong1"
+  },
+  {
+   "id": "cliff",
+   "b": "craft",
+   "t": 3,
+   "k": 0,
+   "c": 1,
+   "n": "Мастер клиффхэнгера",
+   "d": "Акт II: каждая карточка с шансом 35% +1 тир. Финальная карточка −2 тира.",
+   "r": "finale",
+   "tg": "perf"
+  },
+  {
+   "id": "iron",
+   "b": "craft",
+   "t": 4,
+   "k": 2,
+   "c": 3,
+   "n": "Железное перо",
+   "d": "Усердие 85+: скорость ×2 (перфекционист больше не ползёт). Ниже 85: −25%.",
+   "r": "strong1",
+   "tg": "perf"
+  },
+  {
+   "id": "epicsoul",
+   "b": "craft",
+   "t": 4,
+   "k": 1,
+   "c": 2,
+   "n": "Эпическая душа",
+   "d": "Эпическая книга: потолок +60% и одна карточка гарантированно Шедевральная. Обычная: скорость −40%.",
+   "r": "cliff",
+   "tg": "perf"
+  },
+  {
+   "id": "nightlib",
+   "b": "read",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Ночная библиотека",
+   "d": "Чтение перед сном 6 ч вместо 3 и без минуса к делу. Вдохновение −1 в день."
+  },
+  {
+   "id": "erud",
+   "b": "read",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Начитанность",
+   "d": "Критики +1 за каждые 5 прочитанных книг, без потолка. Читатели −5 («заумно»).",
+   "r": "nightlib",
+   "tg": "perf"
+  },
+  {
+   "id": "mentor",
+   "b": "read",
+   "t": 3,
+   "k": 0,
+   "c": 1,
+   "n": "Ученик мастера",
+   "d": "Опыт ×1,5 (было: опыт коронного навыка ×2).",
+   "r": "erud"
+  },
+  {
+   "id": "combo",
+   "b": "read",
+   "t": 4,
+   "k": 2,
+   "c": 3,
+   "n": "Идеальное комбо",
+   "d": "Комбо видны во всех жанрах, до 3 на книгу, каждое +15 критикам и читателям. Книга без комбо: −10.",
+   "r": "mentor",
+   "tg": "perf"
+  },
+  {
+   "id": "klepto",
+   "b": "read",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Клептоман сюжетов",
+   "d": "Каждая впервые прочитанная книга даёт случайную карточку автора. 15% за выход книги — скандал: −30 известности."
+  },
+  {
+   "id": "nostalgia",
+   "b": "read",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Ностальгия",
+   "d": "Перечитывание даёт 150% опыта и снова шанс на перк книги. Новые книги: опыт −30%.",
+   "r": "klepto"
+  },
+  {
+   "id": "gogol",
+   "b": "read",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Наследство Гоголя",
+   "d": "Сожжение рукописи: полный опыт разбора, +15 известности, пепел ×2.",
+   "r": "klepto"
+  },
+  {
+   "id": "ideafab",
+   "b": "read",
+   "t": 3,
+   "k": 2,
+   "c": 3,
+   "n": "Картотека сюжетов",
+   "d": "Раз в 4 недели в папке сама появляется идея из прочитанного, без вдохновения (на тир ниже обычной).",
+   "r": "nostalgia",
+   "tg": "conv"
+  },
+  {
+   "id": "storyteller",
+   "b": "market",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Рассказчик",
+   "d": "Рассказы в журнал принимают на 40% чаще и платят ×2."
+  },
+  {
+   "id": "metro",
+   "b": "market",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Читатель в метро",
+   "d": "Хвост продаж тает вдвое медленнее.",
+   "r": "storyteller"
+  },
+  {
+   "id": "translator",
+   "b": "market",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Переводчик",
+   "d": "Каждая книга с критиками 60+ выходит и за границей: старт продаж +60%.",
+   "r": "metro"
+  },
+  {
+   "id": "hop",
+   "b": "market",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Смена декораций",
+   "d": "Книга в другом жанре, чем прошлая: читатели +20. В том же: −15."
+  },
+  {
+   "id": "multi",
+   "b": "market",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Многостаночник",
+   "d": "Смена жанра без штрафов.",
+   "r": "hop",
+   "tg": "conv"
+  },
+  {
+   "id": "pseudo",
+   "b": "market",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Псевдоним",
+   "d": "Слабые книги (критики ниже 50) выходят под псевдонимом: провал не трогает твою известность, но и её бонус к продажам не работает.",
+   "r": "multi",
+   "tg": "conv"
+  },
+  {
+   "id": "insider",
+   "b": "market",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Свой человек в редакции",
+   "d": "Аванс +20%, торг без риска, что издатель обидится.",
+   "r": "hop",
+   "tg": "conv"
+  },
+  {
+   "id": "pulse",
+   "b": "market",
+   "t": 3,
+   "k": 0,
+   "c": 1,
+   "n": "Рука на пульсе",
+   "d": "Волна спроса видна на полгода вперёд (вкладка «Рынок»).",
+   "r": "insider"
+  },
+  {
+   "id": "robagent",
+   "b": "market",
+   "t": 4,
+   "k": 2,
+   "c": 3,
+   "n": "Литагент-автомат",
+   "d": "Готовая рукопись сама уходит лучшему издателю, торг идёт без тебя. Агент берёт 15%.",
+   "r": "insider",
+   "tg": "conv"
+  },
+  {
+   "id": "public",
+   "b": "fame",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Публичная персона",
+   "d": "Известность растёт вдвое быстрее. Критики −12 к каждой книге."
+  },
+  {
+   "id": "press",
+   "b": "fame",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Любимец прессы",
+   "d": "Книга с критиками 60+: известность +10. Ниже 40: −10.",
+   "r": "public"
+  },
+  {
+   "id": "voice",
+   "b": "fame",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Голос поколения",
+   "d": "Пока тебе меньше 35: читатели +20, известность растёт в 1,5 раза быстрее. В 35 перк уходит, −20 известности.",
+   "r": "press"
+  },
+  {
+   "id": "brand",
+   "b": "fame",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Узнаваемое имя",
+   "d": "Старт продаж держится на известности: слабая книга продаётся не хуже 60% от прошлой.",
+   "r": "public",
+   "tg": "conv"
+  },
+  {
+   "id": "tongue",
+   "b": "fame",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Злой язык",
+   "d": "Карточки Диалогов набирают вдвое больше очков. Издатели −30%, каждая третья рецензия разгромная."
+  },
+  {
+   "id": "protege",
+   "b": "fame",
+   "t": 2,
+   "k": 1,
+   "c": 2,
+   "n": "Протеже критика",
+   "d": "Критики +15. Книга ниже 60 у критиков: перк уходит и −25 известности.",
+   "r": "tongue",
+   "tg": "perf"
+  },
+  {
+   "id": "taste",
+   "b": "fame",
+   "t": 3,
+   "k": 0,
+   "c": 1,
+   "n": "Строгий вкус",
+   "d": "Эпическая и выше книга: критики +10.",
+   "r": "protege",
+   "tg": "perf"
+  },
+  {
+   "id": "classic",
+   "b": "fame",
+   "t": 4,
+   "k": 2,
+   "c": 3,
+   "n": "Живой классик",
+   "d": "Эпическая книга может получить оценки выше 100 (критики до 110, читатели до 150), но пишется втрое дольше.",
+   "r": "taste",
+   "tg": "perf"
+  },
+  {
+   "id": "waiter",
+   "b": "life",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Глаз официанта",
+   "d": "На любой работе опыт Персонажей +60%, Диалогов +30%. Зарплата −10% (болтаешь с клиентами)."
+  },
+  {
+   "id": "memoir",
+   "b": "life",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Мемуарист",
+   "d": "Опыт Персонажей +15% за каждые 5 лет работы (до +100%).",
+   "r": "waiter"
+  },
+  {
+   "id": "tram",
+   "b": "life",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Трамвайный блокнот",
+   "d": "Неделя с работой 45+ ч: карточки набирают ×1,5 очков.",
+   "r": "waiter"
+  },
+  {
+   "id": "winter",
+   "b": "life",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Сезонный писатель",
+   "d": "Зимой карточки ×1,6 скорость, летом −30%."
+  },
+  {
+   "id": "hangover",
+   "b": "life",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Похмельный гений",
+   "d": "Неделя после похмелья: скорость ×2,5 и шанс тира +15%. Похмелье: 10% слечь на неделю.",
+   "r": "winter"
+  },
+  {
+   "id": "insomnia",
+   "b": "life",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Бессонница",
+   "d": "+25 ч письма в неделю. Вдохновение тает втрое быстрее, 3% в неделю слечь.",
+   "r": "hangover",
+   "tg": "conv"
+  },
+  {
+   "id": "quiet",
+   "b": "life",
+   "t": 1,
+   "k": 0,
+   "c": 1,
+   "n": "Тихий уголок",
+   "d": "Вдохновение на отдыхе восстанавливается на 20% быстрее.",
+   "tg": "perf"
+  },
+  {
+   "id": "second",
+   "b": "life",
+   "t": 2,
+   "k": 0,
+   "c": 1,
+   "n": "Второе дыхание",
+   "d": "Раз в год при вдохновении ниже 10: сразу до предела.",
+   "r": "quiet"
+  },
+  {
+   "id": "muse",
+   "b": "life",
+   "t": 3,
+   "k": 1,
+   "c": 2,
+   "n": "Роман с музой",
+   "d": "Год: предел вдохновения ×3, скорость +50%. Потом вдохновение рухнет, 8 недель хандры, а следующая Драма получит +2 тира.",
+   "r": "second"
+  },
+  {
+   "id": "endless",
+   "b": "life",
+   "t": 4,
+   "k": 2,
+   "c": 3,
+   "n": "Неиссякаемое вдохновение",
+   "d": "Предел вдохновения до 999 999, восстановление ×3, тает вдвое медленнее.",
+   "r": "muse",
+   "tg": "perf"
+  },
+  {
+   "id": "g0_0",
+   "b": "g0",
+   "t": 1,
+   "n": "Знаток жанра",
+   "d": "+10% очков карточек в этом жанре.",
+   "c": 1,
+   "lv": 1,
+   "k": 0
+  },
+  {
+   "id": "g0_1",
+   "b": "g0",
+   "t": 2,
+   "n": "Чутьё на сочетания",
+   "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.",
+   "c": 1,
+   "lv": 3,
+   "k": 0,
+   "r": "g0_0"
+  },
+  {
+   "id": "g0_2",
+   "b": "g0",
+   "t": 3,
+   "n": "Картограф",
+   "d": "Акт I: очки ×1,5 (мир строится в начале). Новое, от Claude.",
+   "c": 1,
+   "lv": 5,
+   "k": 1,
+   "r": "g0_1"
+  },
+  {
+   "id": "g0_3",
+   "b": "g0",
+   "t": 4,
+   "n": "Свои издатели",
+   "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.",
+   "c": 1,
+   "lv": 7,
+   "k": 0,
+   "r": "g0_2"
+  },
+  {
+   "id": "g0_4",
+   "b": "g0",
+   "t": 5,
+   "n": "Певец жанра",
+   "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.",
+   "c": 1,
+   "lv": 10,
+   "k": 2,
+   "r": "g0_3"
+  },
+  {
+   "id": "g1_0",
+   "b": "g1",
+   "t": 1,
+   "n": "Знаток жанра",
+   "d": "+10% очков карточек в этом жанре.",
+   "c": 1,
+   "lv": 1,
+   "k": 0
+  },
+  {
+   "id": "g1_1",
+   "b": "g1",
+   "t": 2,
+   "n": "Чутьё на сочетания",
+   "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.",
+   "c": 1,
+   "lv": 3,
+   "k": 0,
+   "r": "g1_0"
+  },
+  {
+   "id": "g1_2",
+   "b": "g1",
+   "t": 3,
+   "n": "Пропуск в архив",
+   "d": "Все карточки акта II +1 тир.",
+   "c": 1,
+   "lv": 5,
+   "k": 1,
+   "r": "g1_1"
+  },
+  {
+   "id": "g1_3",
+   "b": "g1",
+   "t": 4,
+   "n": "Свои издатели",
+   "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.",
+   "c": 1,
+   "lv": 7,
+   "k": 0,
+   "r": "g1_2"
+  },
+  {
+   "id": "g1_4",
+   "b": "g1",
+   "t": 5,
+   "n": "Певец жанра",
+   "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.",
+   "c": 1,
+   "lv": 10,
+   "k": 2,
+   "r": "g1_3"
+  },
+  {
+   "id": "g2_0",
+   "b": "g2",
+   "t": 1,
+   "n": "Знаток жанра",
+   "d": "+10% очков карточек в этом жанре.",
+   "c": 1,
+   "lv": 1,
+   "k": 0
+  },
+  {
+   "id": "g2_1",
+   "b": "g2",
+   "t": 2,
+   "n": "Чутьё на сочетания",
+   "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.",
+   "c": 1,
+   "lv": 3,
+   "k": 0,
+   "r": "g2_0"
+  },
+  {
+   "id": "g2_2",
+   "b": "g2",
+   "t": 3,
+   "n": "Свой огород",
+   "d": "Книга в том же жанре, что и прошлая: критики +15.",
+   "c": 1,
+   "lv": 5,
+   "k": 1,
+   "r": "g2_1"
+  },
+  {
+   "id": "g2_3",
+   "b": "g2",
+   "t": 4,
+   "n": "Свои издатели",
+   "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.",
+   "c": 1,
+   "lv": 7,
+   "k": 0,
+   "r": "g2_2"
+  },
+  {
+   "id": "g2_4",
+   "b": "g2",
+   "t": 5,
+   "n": "Певец жанра",
+   "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.",
+   "c": 1,
+   "lv": 10,
+   "k": 2,
+   "r": "g2_3"
+  },
+  {
+   "id": "g3_0",
+   "b": "g3",
+   "t": 1,
+   "n": "Знаток жанра",
+   "d": "+10% очков карточек в этом жанре.",
+   "c": 1,
+   "lv": 1,
+   "k": 0
+  },
+  {
+   "id": "g3_1",
+   "b": "g3",
+   "t": 2,
+   "n": "Чутьё на сочетания",
+   "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.",
+   "c": 1,
+   "lv": 3,
+   "k": 0,
+   "r": "g3_0"
+  },
+  {
+   "id": "g3_2",
+   "b": "g3",
+   "t": 3,
+   "n": "Подпольный человек",
+   "d": "Шанс тира +40%, читатели −10.",
+   "c": 1,
+   "lv": 5,
+   "k": 1,
+   "r": "g3_1"
+  },
+  {
+   "id": "g3_3",
+   "b": "g3",
+   "t": 4,
+   "n": "Свои издатели",
+   "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.",
+   "c": 1,
+   "lv": 7,
+   "k": 0,
+   "r": "g3_2"
+  },
+  {
+   "id": "g3_4",
+   "b": "g3",
+   "t": 5,
+   "n": "Певец жанра",
+   "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.",
+   "c": 1,
+   "lv": 10,
+   "k": 2,
+   "r": "g3_3"
+  },
+  {
+   "id": "g4_0",
+   "b": "g4",
+   "t": 1,
+   "n": "Знаток жанра",
+   "d": "+10% очков карточек в этом жанре.",
+   "c": 1,
+   "lv": 1,
+   "k": 0
+  },
+  {
+   "id": "g4_1",
+   "b": "g4",
+   "t": 2,
+   "n": "Чутьё на сочетания",
+   "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.",
+   "c": 1,
+   "lv": 3,
+   "k": 0,
+   "r": "g4_0"
+  },
+  {
+   "id": "g4_2",
+   "b": "g4",
+   "t": 3,
+   "n": "Читательские письма",
+   "d": "После выхода книги +1 карточка автора. Новое, от Claude.",
+   "c": 1,
+   "lv": 5,
+   "k": 1,
+   "r": "g4_1"
+  },
+  {
+   "id": "g4_3",
+   "b": "g4",
+   "t": 4,
+   "n": "Свои издатели",
+   "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.",
+   "c": 1,
+   "lv": 7,
+   "k": 0,
+   "r": "g4_2"
+  },
+  {
+   "id": "g4_4",
+   "b": "g4",
+   "t": 5,
+   "n": "Певец жанра",
+   "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.",
+   "c": 1,
+   "lv": 10,
+   "k": 2,
+   "r": "g4_3"
+  },
+  {
+   "id": "g5_0",
+   "b": "g5",
+   "t": 1,
+   "n": "Знаток жанра",
+   "d": "+10% очков карточек в этом жанре.",
+   "c": 1,
+   "lv": 1,
+   "k": 0
+  },
+  {
+   "id": "g5_1",
+   "b": "g5",
+   "t": 2,
+   "n": "Чутьё на сочетания",
+   "d": "Комбо этого жанра видны заранее, до 3 комбо на книгу.",
+   "c": 1,
+   "lv": 3,
+   "k": 0,
+   "r": "g5_0"
+  },
+  {
+   "id": "g5_2",
+   "b": "g5",
+   "t": 3,
+   "n": "Тёмная лошадка",
+   "d": "Первая книга в жанре: потолок +80%.",
+   "c": 1,
+   "lv": 5,
+   "k": 1,
+   "r": "g5_1"
+  },
+  {
+   "id": "g5_3",
+   "b": "g5",
+   "t": 4,
+   "n": "Свои издатели",
+   "d": "Издатели с этим жанром в любимых: +15% к принятию, +10% к авансу.",
+   "c": 1,
+   "lv": 7,
+   "k": 0,
+   "r": "g5_2"
+  },
+  {
+   "id": "g5_4",
+   "b": "g5",
+   "t": 5,
+   "n": "Певец жанра",
+   "d": "В этом жанре финальная карточка +1 тир, читатели +15; в остальных критики −10.",
+   "c": 1,
+   "lv": 10,
+   "k": 2,
+   "r": "g5_3"
+  }
+ ],
+ "builds": [
+  {
+   "id": "conv",
+   "n": "Конвейер",
+   "s": "много книг, мало участия: скорость, автоматика, торг без тебя"
+  },
+  {
+   "id": "perf",
+   "n": "Перфекционист",
+   "s": "одна книга годами: вдохновение, тир, комбо, оценки выше 100"
+  }
+ ]
+}</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent);
-let ED={},db=null,view='gen',cur=null;
+const NS='http://www.w3.org/2000/svg';
+let ED={},db=null,view='gen',cur=null,bld='',vb=null,P={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KN=['обычное','заметное','ключевое'];
 const base=id=>D.nodes.find(x=>x.id===id);
-const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({},b||{},{});for(const k of['n','d','c','t','b','note','r','f'])if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(e.r==='-')delete o.r;if(e.f==='-')delete o.f;o.id=id;o.del=!!e.del;o.neu=!!e.neu;o.ed=!!e.neu||['n','d','c','t','b','r','f'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??(k==='r'||k==='f'?'-':'')));return o};
+const FIELDS=['n','d','c','t','b','r','k','tg','note'];
+const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({k:0},b||{});for(const k of FIELDS)if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(o.r==='-')delete o.r;if(o.tg==='-')delete o.tg;o.k=+o.k||0;o.t=+o.t||1;o.id=id;o.del=!!e.del;o.neu=!!e.neu;
+ o.ed=!!e.neu||['n','d','c','t','b','r','k','tg'].some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??(k==='r'||k==='tg'?'-':k==='k'?0:'')));return o};
 const allIds=()=>[...D.nodes.map(x=>x.id),...Object.keys(ED).filter(k=>ED[k].neu&&!base(k))];
-const cols=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s,T:3})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1 / 3 / 5 / 7 / 10',T:5}));
-const lvOf=t=>[1,3,5,7,10][t-1];
+const clusters=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1/3/5/7/10'}));
+const BLD=D.builds||[];
 function setSt(t,err){const s=$('st');s.textContent=t;s.className='st'+(err?' err':'')}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function wrap(t,n){const w=String(t).split(' '),L=[];let s='';for(const x of w){if(s&&(s+' '+x).length>n){L.push(s);s=x}else s=s?s+' '+x:x}if(s)L.push(s);return L.slice(0,3)}
+const R0=150,RS=150,HUB=130;
+function layout(N,C){P={};const span=2*Math.PI/C.length;
+ C.forEach((c,i)=>{const a0=-Math.PI/2+i*span-span*.45,a1=-Math.PI/2+i*span+span*.45;const M=N.filter(x=>x.b===c.id);const ids=new Set(M.map(x=>x.id));
+  const kids=id=>M.filter(x=>(x.r&&ids.has(x.r)?x.r:'')===id);
+  const W={};const w=id=>W[id]??=Math.max(1,kids(id).reduce((s,x)=>s+w(x.id),0));
+  const place=(id,lo,hi)=>{let a=lo;const ks=kids(id);const tot=ks.reduce((s,x)=>s+w(x.id),0)||1;ks.forEach(x=>{const b=a+(hi-lo)*w(x.id)/tot;const m=(a+b)/2,r=R0+(x.t-1)*RS+HUB;P[x.id]={x:Math.cos(m)*r,y:Math.sin(m)*r,a:m};place(x.id,a,b);a=b})};
+  place('',a0,a1);const am=-Math.PI/2+i*span;P['hub:'+c.id]={x:Math.cos(am)*(R0-10),y:Math.sin(am)*(R0-10),a:am,a0,a1}})}
 function render(){
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
- const N=allIds().map(node).filter(Boolean);
- $('board').innerHTML=cols().map(c=>{let h=`<section class="col"><div class="head"><b>${esc(c.n)}</b><span>${esc(c.s)}</span></div>`;
-  const maxT=Math.max(c.T,...N.filter(x=>x.b===c.id).map(x=>+x.t||1));
-  for(let t=1;t<=maxT;t++){const L=N.filter(x=>x.b===c.id&&+x.t===t);
-   h+=`<div class="tier"><span class="tl">${view==='gen'?'ярус '+t+(t>1?' · '+[0,2,5,8,11,14][t-1]+' очков в ветке':''):'жанр ур. '+(lvOf(t)||t)}</span>`+
-   (()=>{L.sort((a,b)=>(String(a.path||'0')+(a.f||'~')).localeCompare(String(b.path||'0')+(b.f||'~')));let out='';L.forEach((x,i)=>{if(i&&x.f&&L[i-1].f===x.f)out+='<span class="or">или</span>';out+=nodeHTML(x)});return '<div class="row">'+out+'</div>'})()+
-   ``+[].map(x=>`<button class="node${x.ed?' ed':''}${x.del?' del':''}" data-id="${esc(x.id)}"><span class="cost" title="цена в очках">${esc(x.c)}</span><b>${esc(x.n)}</b><p>${esc(x.d)}</p>${x.note?'<span class="tag">заметка</span>':''}${x.neu?'<span class="tag">новое</span>':''}${x.del?'<span class="tag">убрать</span>':''}</button>`).join('')+
-   `<button class="add" data-b="${esc(c.id)}" data-t="${t}">+ умение</button></div>`}
-  return h+'<svg class="links" aria-hidden="true"></svg></section>'}).join('');
- requestAnimationFrame(drawLinks);
+ $('blds').innerHTML=view==='gen'?['',...BLD.map(b=>b.id)].map(id=>`<button class="tab bld${bld===id?' on':''}" data-bld="${id}">${id?esc(BLD.find(b=>b.id===id).n):'нет'}</button>`).join(' '):'';
+ const N=allIds().map(node).filter(Boolean),C=clusters();layout(N,C);
+ const svg=$('svg');svg.innerHTML='';const G=el('g',{},svg);
+ const maxT=Math.max(4,...N.map(x=>x.t));const RM=R0+HUB+(maxT-1)*RS+90;
+ const col=i=>`var(--c${i%6})`;
+ C.forEach((c,i)=>{const h=P['hub:'+c.id];const r1=70,r2=RM;const p=(r,a)=>`${Math.cos(a)*r},${Math.sin(a)*r}`;
+  el('path',{class:'wedge',fill:col(i),d:`M${p(r1,h.a0)} L${p(r2,h.a0)} A${r2},${r2} 0 0 1 ${p(r2,h.a1)} L${p(r1,h.a1)} A${r1},${r1} 0 0 0 ${p(r1,h.a0)}Z`},G)});
+ for(let t=1;t<=maxT;t++)el('circle',{class:'ring',cx:0,cy:0,r:R0+HUB+(t-1)*RS},G);
+ const hiSet=new Set(),hiEdge=new Set();
+ if(bld){N.filter(x=>x.tg===bld&&!x.del).forEach(x=>{hiSet.add(x.id);let y=x,g=0;while(y&&y.r&&g++<20){hiEdge.add(y.id);y=N.find(z=>z.id===y.r&&z.b===y.b)}if(y)hiEdge.add(y.id)})}
+ const EG=el('g',{},G),NG=el('g',{},G);
+ C.forEach((c,i)=>{const h=P['hub:'+c.id];el('line',{class:'edge'+(bld?' dim':''),x1:0,y1:0,x2:h.x,y2:h.y,stroke:col(i)},EG)});
+ N.forEach(x=>{const ci=C.findIndex(c=>c.id===x.b);if(ci<0||!P[x.id])return;const from=(x.r&&P[x.r]&&N.find(z=>z.id===x.r&&z.b===x.b))?P[x.r]:P['hub:'+x.b];
+  el('line',{class:'edge'+(hiEdge.has(x.id)?' hi':bld?' dim':''),x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(ci)},EG)});
+ const ce=el('g',{class:'center'},NG);el('circle',{cx:0,cy:0,r:44},ce);const ct=el('text',{x:0,y:6},ce);ct.textContent='Автор';
+ C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub',transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
+  const wd=Math.max(110,c.n.length*11+24);el('rect',{x:-wd/2,y:-20,width:wd,height:40,rx:8,stroke:col(i)},g);const t=el('text',{x:0,y:6},g);t.textContent=c.n});
+ N.forEach(x=>{const ci=C.findIndex(c=>c.id===x.b);if(ci<0||!P[x.id])return;const p=P[x.id],r=[14,20,22][x.k];
+  const g=el('g',{class:'nd k'+x.k+(x.ed?' ed':'')+(x.del?' del':'')+(hiSet.has(x.id)?' hi':bld&&!hiSet.has(x.id)?' dim':''),transform:`translate(${p.x},${p.y})`,tabindex:0,role:'button','data-id':x.id,'aria-label':x.n},NG);
+  el('circle',{class:'glow',r:r+(x.k===2?14:8)},g);
+  if(x.k===2)el('circle',{class:'k2o',r:r+7,stroke:col(ci)},g);
+  el('circle',{class:'body',r,fill:col(ci)},g);
+  const cs=el('text',{class:'cost',y:4},g);cs.textContent=x.c;
+  const L=wrap(x.n,14),down=Math.sin(p.a)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
+  L.forEach((s,j)=>{const t=el('text',{class:'lbl',y:y0+j*18},g);t.textContent=s})});
+ if(!vb)fit();else applyVB();
+ const nb=$('bnote');const B=BLD.find(b=>b.id===bld);if(B&&view==='gen'){const L=N.filter(x=>x.tg===bld&&!x.del);nb.style.display='block';nb.innerHTML=`<b>${esc(B.n)}</b>: ${esc(B.s)}. Части билда лежат в разных ветках (${[...new Set(L.map(x=>(D.branches.find(b=>b.id===x.b)||{}).n))].join(', ')}), игрок собирает их сам вместе со статами, предметами и перками.`}else nb.style.display='none';
  const n=Object.keys(ED).length;setSt((db?'сохраняется в общую базу':'база недоступна: правки не сохранятся')+(n?` · правок: ${n}`:''),!db)}
-function nodeHTML(x){return `<button class="node${x.ed?' ed':''}${x.del?' del':''}${x.f?' fk':''}${String(x.id).startsWith('ult')?' ult':''}" data-id="${esc(x.id)}"><span class="cost" title="цена в очках">${esc(x.c)}</span><b>${esc(x.n)}</b><p>${esc(x.d)}</p>${x.f?`<span class="tag">развилка ${esc(x.f)}</span> `:''}${x.note?'<span class="tag">заметка</span>':''}${x.neu?'<span class="tag">новое</span>':''}${x.del?'<span class="tag">убрать</span>':''}</button>`}
-function drawLinks(){document.querySelectorAll('.col').forEach(col=>{const svg=col.querySelector('.links');if(!svg)return;const R=col.getBoundingClientRect();let d='',dk='';
- col.querySelectorAll('.node').forEach(el=>{const x=node(el.dataset.id);if(!x||!x.r)return;const pe=col.querySelector(`.node[data-id="${CSS.escape(x.r)}"]`);if(!pe)return;const a=pe.getBoundingClientRect(),b=el.getBoundingClientRect();
-  const x1=a.left+a.width/2-R.left,y1=a.bottom-R.top,x2=b.left+b.width/2-R.left,y2=b.top-R.top,m=(y1+y2)/2;const path=`M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`;if(x.f)dk+=`<path class="fk" d="${path}"/>`;else d+=`<path d="${path}"/>`});
- svg.innerHTML=d+dk})}
-const ro=new ResizeObserver(()=>drawLinks());ro.observe(document.body);
-function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);const brs=[...D.branches,...D.genres];
+function fit(){const g=$('svg').querySelector('g g:last-child');const bb=g&&g.getBBox?g.getBBox():{x:-800,y:-800,width:1600,height:1600};const pad=30;const r=$('map').getBoundingClientRect();const asp=r.width/Math.max(1,r.height);let w=bb.width+pad*2,h=bb.height+pad*2,cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;if(w/h<asp)w=h*asp;else h=w/asp;vb={x:cx-w/2,y:cy-h/2,w,h};applyVB()}
+function applyVB(){$('svg').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function zoom(f,cx,cy){const r=$('map').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const px=vb.x+vb.w*cx/r.width,py=vb.y+vb.h*cy/r.height;const nw=Math.min(6000,Math.max(300,vb.w*f));const k=nw/vb.w;vb={x:px-(px-vb.x)*k,y:py-(py-vb.y)*k,w:vb.w*k,h:vb.h*k};applyVB()}
+const svgEl=$('svg');let drag=null;
+svgEl.addEventListener('wheel',e=>{e.preventDefault();const r=$('map').getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+svgEl.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...vb},mv:false}});
+window.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){drag.mv=true;svgEl.classList.add('drag')}if(drag.mv){const r=$('map').getBoundingClientRect();vb.x=drag.vb.x-dx*vb.w/r.width;vb.y=drag.vb.y-dy*vb.h/r.height;applyVB()}}
+ const g=e.target.closest&&e.target.closest('.nd');const tip=$('tip');if(g&&!drag?.mv){const x=node(g.dataset.id);const B=BLD.find(b=>b.id===x.tg);const r=$('map').getBoundingClientRect();
+  tip.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${esc(x.c)} оч. · ярус ${esc(x.t)}${B?` · <span class="g">${esc(B.n)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
+  tip.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tip.offsetHeight>r.height)ly=r.height-tip.offsetHeight-8;tip.style.left=lx+'px';tip.style.top=ly+'px'}else tip.style.display='none'});
+window.addEventListener('pointerup',e=>{const was=drag&&drag.mv;drag=null;svgEl.classList.remove('drag');if(was)return;const g=e.target.closest&&e.target.closest('.nd,.hub');if(!g||!svgEl.contains(g))return;if(g.dataset.id)open(g.dataset.id);else openHub(g.dataset.hub)});
+svgEl.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.nd,.hub');if(!g)return;e.preventDefault();if(g.dataset.id)open(g.dataset.id);else openHub(g.dataset.hub)});
+function brAll(){return [...D.branches,...D.genres]}
+function openHub(bid){cur=null;const c=brAll().find(b=>b.id===bid);const s=$('side');
+ s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(c.n)}</h2><p class="hint">${esc(c.s||'')}</p><div class="acts"><button class="btn pri" data-addb="${esc(bid)}">+ умение в начало ветки</button></div>`;
+ s.classList.add('open');s.setAttribute('aria-hidden','false')}
+function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);
  const s=$('side');s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(x.n)}</h2>
  <label for="fn">Название</label><input id="fn" value="${esc(x.n)}">
  <label for="fd">Что делает</label><textarea id="fd">${esc(x.d)}</textarea>
  <div class="row2"><div><label for="fc">Цена</label><input id="fc" type="number" min="0" max="9" value="${esc(x.c)}"></div>
- <div><label for="ft">Ярус</label><select id="ft">${[1,2,3,4,5,6].map(t=>`<option ${+x.t===t?'selected':''}>${t}</option>`).join('')}</select></div>
- <div><label for="fb">Ветка</label><select id="fb">${brs.map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
- <div class="row2" style="grid-template-columns:2fr 1fr"><div><label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— ни от чего</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&+o.t<+x.t).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.t)}: ${esc(o.n)}</option>`).join('')}</select></div>
- <div><label for="ff">Развилка</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
- <p class="hint">Умения с одной буквой развилки в одном ярусе ветки — выбор: берёшь одно, остальные закрываются. «Требует» рисует линию от родителя.</p>
+ <div><label for="ft">Ярус</label><select id="ft">${[1,2,3,4,5,6].map(t=>`<option ${x.t===t?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div><label for="fk">Размер</label><select id="fk">${KN.map((n,i)=>`<option value="${i}" ${x.k===i?'selected':''}>${n}</option>`).join('')}</select></div></div>
+ <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="fb">Ветка</label><select id="fb">${brAll().map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div>
+ <div><label for="fg">Часть билда</label><select id="fg"><option value="-">нет</option>${BLD.map(r=>`<option value="${esc(r.id)}" ${r.id===x.tg?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
+ <label for="fr">Требует (откуда идёт линия)</label><select id="fr"><option value="-">— от начала ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&o.b===x.b&&o.t<x.t).map(o=>`<option value="${esc(o.id)}" ${o.id===x.r?'selected':''}>${esc(o.t)}: ${esc(o.n)}</option>`).join('')}</select>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
- <div class="acts"><button class="btn pri" id="sv">Сохранить</button>${ED[id]?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
+ <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
  s.classList.add('open');s.setAttribute('aria-hidden','false');$('fn').focus()}
 function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null}
 async function save(id,e){ED[id]=e;render();if(!db)return;try{await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
 async function reset(id){delete ED[id];render();close();if(db){try{await db.doc('edits/'+id).delete()}catch(err){setSt('Не удалось вернуть: '+(err.message||'ошибка'),1)}}}
-function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,b:$('fb').value,r:$('fr').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
- for(const k of['n','d','c','t','b','r','f'])if(!b||String(v[k])!==String(b[k]??(k==='r'||k==='f'?'-':'')))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
+function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,b:$('fb').value,r:$('fr').value,tg:$('fg').value,note:$('fo').value.trim()};const e={};
+ for(const k of['n','d','c','t','b','r','k','tg'])if(!b||String(v[k])!==String(b[k]??(k==='r'||k==='tg'?'-':k==='k'?0:'')))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;return e}
+function addNew(b,t,r){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;render();open(id)}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
- if(t.classList.contains('tab')){view=t.dataset.v;close();render();return}
- if(t.classList.contains('node'))return open(t.dataset.id);
- if(t.classList.contains('add')){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,t:+t.dataset.t,b:t.dataset.b};render();open(id);return}
+ if(t.dataset.v){view=t.dataset.v;bld='';vb=null;close();render();return}
+ if(t.dataset.bld!=null){bld=t.dataset.bld;render();return}
+ if(t.dataset.addb)return addNew(t.dataset.addb,1,null);
+ if(t.dataset.addafter){const x=node(t.dataset.addafter);return addNew(x.b,Math.min(6,x.t+1),x.id)}
+ if(t.id==='zi')return zoom(1/1.3);if(t.id==='zo')return zoom(1.3);if(t.id==='zf')return fit();
  if(t.id==='x')return close();
  if(t.id==='sv'&&cur){const e=collect(cur);if(!Object.keys(e).length)reset(cur);else{save(cur,e);open(cur)}return}
  if(t.id==='rs'&&cur)return reset(cur);
  if(t.id==='dl'&&cur){const e=collect(cur);if(ED[cur]&&ED[cur].del)delete e.del;else e.del=true;save(cur,e);open(cur)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+new ResizeObserver(()=>{if(vb)fit()}).observe($('map'));
 render();
 (async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){render();return}
