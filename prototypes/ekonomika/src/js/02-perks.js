@@ -130,10 +130,10 @@ const PERKS={
   cond:()=>(S.ash||0)>=5},
  trendy:{t:'S',n:'Конъюнктурщик',b:'конъюнктурщик',d:'Книги в волне спроса продаются ×2. Критики −20, премии закрыты.',why:'5 книг подряд вышли на пике рынка',
   cond:()=>(PC().waveRun||0)>=5,on:{onBookEval:x=>{x.lit-=20},onRelease:x=>{if(inWave(x.ms.g))x.ms.sale.start*=2}}},
- boheme:{t:'S',n:'Богема',b:'богема',d:'Предел вдохновения ×2. Траты +15 кр в неделю, 5% в неделю запой (неделя пропала).',why:'20 недель с вдохновением выше 150',
-  cond:()=>(PC().hiW||0)>=20,fx:{inspCap:100,cost:15},wk:()=>{if(!(S.sick>0)&&Math.random()<.05){S.sick=1;hangover();log('Запой. Неделя пропала.',1)}}},
- proud:{t:'S',n:'Бедный, но гордый',b:'богема',d:'Пока денег меньше 100 кр: шанс тира +30%. Издатели −30%, заказы недоступны.',why:'3 года на чердаке или в ночлежке без подработок',
-  cond:()=>(PC().poorW||0)>=156,fx:{acc:-30},on:{onCardMod:x=>{if(S.money<100*em())x.tier+=30}}},
+ boheme:{t:'S',n:'Богема',b:'богема',d:'Предел вдохновения ×2. Траты +15 кр в неделю, 5% в неделю запой (неделя пропала). Отлипнет после 20 недель подряд с вдохновением не выше 150.',why:'20 недель с вдохновением выше 150',
+  cond:()=>(PC().hiW||0)>=20,off:()=>(PC().bohLo||0)>=20,offTxt:'20 недель без высокого вдохновения: богемная жизнь кончилась',fx:{inspCap:100,cost:15},wk:()=>{if(!(S.sick>0)&&Math.random()<.05){S.sick=1;hangover();log('Запой. Неделя пропала.',1)}}},
+ proud:{t:'S',n:'Бедный, но гордый',b:'богема',d:'Пока денег меньше 100 кр: шанс тира +30%, заказы не берёшь. Издатели −30%. Отлипнет, если съедешь с чердака или возьмёшь подработку.',why:'3 года на чердаке или в ночлежке без подработок',
+  cond:()=>(PC().poorW||0)>=156,off:()=>!(PC().poorW>0),offTxt:'съехал с чердака или взял подработку: гордость поутихла',fx:{acc:-30},on:{onCardMod:x=>{if(S.money<100*em())x.tier+=30}}},
  multi:{t:'S',n:'Многостаночник',b:'конъюнктурщик',d:'Смена жанра без штрафов, «Певец одного жанра» не прилипнет никогда.',why:'книги во всех 6 жанрах',
   cond:()=>new Set(H().map(h=>h.g)).size>=6},
  debtor:{t:'S',n:'Должник',b:'подёнщик',d:'В долгу скорость ×1,8. 40% каждого аванса забирает кредитор, навсегда.',why:'26 недель в долгу',
@@ -232,7 +232,7 @@ function perkWeek(){const c=PC();
  if(S.job.on){c.jobW=(c.jobW||0)+1;c.noJobW=0}else c.noJobW=(c.noJobW||0)+1;
  if((S.house===0||S.house===3)&&!S.job.side)c.poorW=(c.poorW||0)+1;else c.poorW=0;
  if(S.money<0)c.debtT=(c.debtT||0)+1;
- if(inspShow()>150)c.hiW=(c.hiW||0)+1;
+ if(inspShow()>150){c.hiW=(c.hiW||0)+1;c.bohLo=0}else c.bohLo=(c.bohLo||0)+1;
  if(S.edu&&S.edu.cur&&!S.edu.cur.paused)c.studyW=(c.studyW||0)+1;
  if(S.eq&&S.eq['Кружка']==='mug3')c.coffeeW=(c.coffeeW||0)+1;else c.coffeeW=0;
  if(S.book&&S.job.on&&jobH()>=45)S.book.tramW=(S.book.tramW||0)+1;
@@ -242,6 +242,8 @@ function perkWeek(){const c=PC();
  if(age()>=30&&S.shelfB.length&&(c.mentor||0)<3&&!S.mail.some(m=>m.kind==='mentor')&&Math.random()<.01)mail({kind:'mentor',act:1,text:'В лавке старый писатель листал твою книгу и проворчал: «Неплохо. Но вот тут...» Предложить ему выпить в баре?'});
  if(S.house!==PC().house){PC().house=S.house;PC().houseW=S.w}
  for(const p of S.perks){const P=p.on&&perkDef(p.id);if(P&&P.wk)P.wk()}
+ // v61: S-перки с условием off отлипают, когда стиль игры сменился
+ for(const p of S.perks.slice()){const P=perkDef(p.id);if(p.t!=='S'||!P||!P.off)continue;let o=false;try{o=P.off()}catch(e){}if(!o)continue;S.perks=S.perks.filter(x=>x!==p);if(p.id==='boheme')c.hiW=0;log(`<b>Отлип перк S «${esc(P.n)}»</b>: ${P.offTxt}.`,1);mail({kind:'info',text:`Перк S «${P.n}» отлип: ${P.offTxt}.`})}
  checkStyle();perkMail()}
 hook('onBookStart',x=>{if(PC().museDrama&&x.B.g==='Драма'){x.B.museD=1;PC().museDrama=0}});
 hook('onCardDone',x=>{if(S.book&&S.book.museD)x.d+=2});

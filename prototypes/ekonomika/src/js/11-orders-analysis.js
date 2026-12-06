@@ -69,3 +69,6 @@ function anTick(H){const A=S.an;if(!A||H<=0)return 0;const b=anBook(A.id);if(!b)
   log(`Разобрал «${esc(b.t)}» по косточкам, с карандашом на полях: ${SKN[b.k]} +${Math.round(x*XPK)}, ${SKN[b.k2]} +${Math.round(x*XPK)}${b.g?', опыт жанра '+b.g+' +0,5':''}.`,1)}
  return use}
 
+
+// v61: почему нельзя взять заказ (пусто — можно)
+function ordBlock(){if(S.order)return 'уже есть заказ в работе';if(S.test)return 'сначала закончи тестовое';if(perkOn('proud')&&S.money<100*em())return '«Бедный, но гордый»: пока денег меньше '+kr(100*em())+', заказы не берёшь';if(S.house===8)return HOUSE[8].n+': заказы сюда не доходят';return ''}
