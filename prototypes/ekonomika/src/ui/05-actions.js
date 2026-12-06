@@ -54,7 +54,7 @@ const A={
  droptest(){S.test=null},
  dropcol(){S.column=null;log('Бросил колонку.')},
  sub(d){submit(+d.m,+d.v)},
- unburn(){unburn()},burnAsk(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=1},burnNo(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=0},burn(d){burnMs(+d.v)},
+ unburn(){unburn()},mentor(d){const c=5*em();if(S.money<c)return;S.money-=c;S.mail=S.mail.filter(x=>x.id!==+d.v);const n=pcInc('mentor');log(n<3?`Угостил старого писателя. Он разобрал твою главу по косточкам (${n}/3).`:'Третий вечер в баре. Старик сказал: «Ладно. Приходи по четвергам».',1);checkStyle()},salon(){const c=6*em();if(S.money<c||PC().salonW===S.w)return;S.money-=c;PC().salonW=S.w;const n=pcInc('salon');S.fame+=.2;S.insp=Math.min(inspCap(),S.insp+3);log(`Сходил на литературный приём (${n}-й). Знакомства, сплетни, бокал игристого.`);if(Math.random()<.2){hangover();log('Наутро похмелье.')}checkStyle()},burnAsk(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=1},burnNo(d){const ms=S.mss.find(m=>m.id===+d.v);if(ms)ms.burnAsk=0},burn(d){burnMs(+d.v)},
  self(d){selfPub(S.mss.find(m=>m.id===+d.v))},
  acc(d){const m=S.mail.find(x=>x.id===+d.v);const ms=S.mss.find(x=>x.id===m.ms);S.mail=S.mail.filter(x=>x!==m);if(!ms||ms.pub)return;signOffer(ms,m.o);S.mail=S.mail.filter(x=>!(x.kind==='offer'&&x.ms===ms.id))},
  hag(d){const m=S.mail.find(x=>x.id===+d.v);const o=m.o;o.haggled=true;const x=Math.random();

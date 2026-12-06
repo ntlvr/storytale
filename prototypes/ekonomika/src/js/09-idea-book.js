@@ -49,7 +49,7 @@ function cardHours(card){const e=eqEff();let sp=1+e.sp/100+(e.sps[card.skill]||0
 function strMult(){return 1}
 // v36 (PV): шкала до 99 999. Внутри S.insp — «уровень» 0..400; до 100 показываем как есть, дальше степенью:
 // 200 → 1 000, 300 → 10 000, 400 → 99 999. Притоки и траты считаются в уровнях, показ — в числах.
-const inspCap=()=>Math.round((80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1))*Math.max(.3,1+pfx('inspCap')/100));
+const inspCap=()=>perkOn('underground')?50:Math.round((80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1))*Math.max(.3,1+pfx('inspCap')/100));
 const inspShow=(e=S.insp)=>Math.min(99999,Math.round(e<=100?e:100*Math.pow(10,(e-100)/100)));
 const inspFmt=e=>inspShow(e).toLocaleString('ru-RU');
 const inspCostShow=c=>Math.max(1,inspShow(S.insp)-inspShow(Math.max(0,S.insp-c)));
@@ -104,7 +104,7 @@ function shipBook(title){const B=S.book,m=S.modal,ev=m.ev;
   done:S.w,real0:B.real,stat:'desk',subs:[],rej:[],pub:null,dh:B.dh};
  bookAC(B).forEach(a=>{if(!a)return;const k=S.acKnown[a.c.id]=S.acKnown[a.c.id]||{g:{}};k.act=1;k.g[B.g]=!a.c.genres.length||a.c.genres.includes(B.g)?1:0});
  for(const id of ev.combos)if(!S.combos[id]){S.combos[id]=S.w;log(`<b>Открыто комбо «${esc(CBM[id].n)}»!</b> ${esc(CBM[id].d)}`,1)}
- const dl=B.cards.filter(c=>c.dil!=null).map(c=>c.dil);const ct=ev.cards.map(c=>c.tier),nC=ct.length,a1=ct.slice(0,Math.round(nC/3));(S.hist=S.hist||[]).push({g:B.g,dil:dl.length?dl.reduce((a,x)=>a+x,0)/dl.length:50,lit:ev.lit,read:ev.read,r:ev.r,ideaR:B.rar,w:S.w,winter:isWinter(),tramW:B.tramW||0,finT:ct[nC-1],a1up:a1.length&&Math.min(...a1)>Math.max(...ct.slice(a1.length))});
+ const dl=B.cards.filter(c=>c.dil!=null).map(c=>c.dil);const ct=ev.cards.map(c=>c.tier),nC=ct.length,a1=ct.slice(0,Math.round(nC/3));(S.hist=S.hist||[]).push({hero:heroName(B),g:B.g,dil:dl.length?dl.reduce((a,x)=>a+x,0)/dl.length:50,lit:ev.lit,read:ev.read,r:ev.r,ideaR:B.rar,w:S.w,winter:isWinter(),tramW:B.tramW||0,finT:ct[nC-1],a1up:a1.length&&Math.min(...a1)>Math.max(...ct.slice(a1.length))});
  S.mss.push(ms);S.gxp[B.g]++;S.book=null;S.modal=null;checkStyle();if(perkOn('burner')&&Math.random()<.15){log(`Сжигатель: в порыве бросил «${esc(title)}» в огонь.`,1);burnMs(ms.id)}
  log(`Рукопись «${esc(title)}» готова: ${RAR[ev.r][0].toLowerCase()} ${ms.raw?'(сдана сырой) ':''}· критики ${ev.lit} · читатели ${ev.read}. Опыт жанра ${B.g}: ${S.gxp[B.g]}.`,1);
  S.tab='pub';render()}

@@ -9,7 +9,7 @@ function burnWeek(){const was=burnSt();if(S.insp<10)S.lowW=(S.lowW||0)+1;else S.
  if(st>was&&st===2)pcInc('burnouts');if(st===2)PC().wasBurn=1;if(st<was&&st===0){log('Хандра прошла: снова хочется писать.',1);if(!PC().wasBurn)pcInc('handOut');PC().wasBurn=0}
  if(st===2){S.job.side=false;S.job.effort=false}
  if(st&&!(S.sick>0)&&Math.random()<(st===2?.12:.06)*(pfx('luck')?.5:1)){S.sick=st===2?ri(2,4):ri(1,2);log(`Слёг: ${st===2?'нервное истощение':'простуда на нервной почве'}, ${S.sick} нед. Зарплата вполовину, письма и чтения нет.`,1)}}
-function addXP(k,v){v*=burnMul()*Math.max(0,1+(pfx('xp')+pfx('xp_'+k))/100);const before=skI(k);const bf=S.buffs&&S.buffs[k]&&S.buffs[k].until>S.w?1+S.buffs[k].v/100:1;const cm=S.crown?(k===S.crown?CROWN:OTHER):1;S.sk[k]+=v*XPK*bf*cm*eduMul(k);const a=skI(k);if(a>before){log(`Навык <b>${SKN[k]}</b> вырос до ${a}.`,1);if(S.acards)checkSkillAC()}}
+function addXP(k,v){v*=burnMul()*Math.max(0,1+(pfx('xp')+pfx('xp_'+k)+(k===S.crown?pfx('xp_crown'):0))/100);const before=skI(k);const bf=S.buffs&&S.buffs[k]&&S.buffs[k].until>S.w?1+S.buffs[k].v/100:1;const cm=S.crown?(k===S.crown?CROWN:OTHER):1;S.sk[k]+=v*XPK*bf*cm*eduMul(k);const a=skI(k);if(a>before){log(`Навык <b>${SKN[k]}</b> вырос до ${a}.`,1);if(S.acards)checkSkillAC()}}
 const hMult=s=>s<=5?2-(s-1)*.25:1-(s-5)*.1;
 const avgSk=()=>SK.reduce((a,k)=>a+sk(k),0)/5;
 

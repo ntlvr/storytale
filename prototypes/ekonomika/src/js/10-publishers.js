@@ -10,9 +10,9 @@ function hint(ms,p){const w=GEN[ms.g].w,T=SK.reduce((a,k)=>a+ms.P[k],0)||1;let w
  const H={cre:'всё это мы уже где-то читали',plot:'сюжет буксует во втором акте',char:'герой картонный',dia:'диалоги деревянные',sty:'написано серо, глазу не за что зацепиться'};
  if(p.fav!==ms.g&&Math.random()<.4)return `${ms.g.toLowerCase()} не наш профиль`;if(ms.r<2&&Math.random()<.5)return 'рукопись сырая, правьте и приходите';return H[worst]}
 // v40 (PV): известность сильно поднимает продажи: ×(1+известность/40) — на 100 ×3,5; от старта считается и бэклист
-const fameSales=()=>1+S.fame/40;
-function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=(S.fans[ms.g]*1.2+ad*(d/50)*trend*q)*fameSales();const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
-function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*(1+pfx('adv')/100)*((PC().monte||{})[PUBS.indexOf(p)]&&bkOn('monte')?1.5:1)*rnd(.85,1.15)/5)*5;if(PC().monte)delete PC().monte[PUBS.indexOf(p)];return{pi:PUBS.indexOf(p),adv:Math.max(20,adv),roy:ROY[t],ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
+const fameSales=ms=>ms&&ms.ps?1:1+S.fame/40;
+function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=(S.fans[ms.g]*1.2+ad*(d/50)*trend*q)*fameSales(ms);const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
+function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*(1+pfx('adv')/100)*((PC().monte||{})[PUBS.indexOf(p)]&&bkOn('monte')?1.5:1)*rnd(.85,1.15)/5)*5;if(PC().monte)delete PC().monte[PUBS.indexOf(p)];return{pi:PUBS.indexOf(p),adv:Math.max(20,adv),roy:ROY[t]+pfx('roy')/100,ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
 function signOffer(ms,o){ms.pub=o;ms.stat='signed';ms.subs=[];o.paid=0;
  const part=bookInc(o.adv/3,1);S.money+=part;(PC().pubN=PC().pubN||{})[o.pi]=(PC().pubN[o.pi]||0)+1;if(bkOn('stulya')&&Math.random()<.1){S.money-=part;log(`${PUBS[o.pi].n} «передумал» и потребовал первую часть аванса назад.`,1)}o.paid=1;incWrite(part);o.next=S.w+4;o.release=S.w+o.lead;
  log(`Подписан контракт с ${PUBS[o.pi].n}: аванс ${kr(o.adv)} тремя частями, роялти ${Math.round(o.roy*100)}%. Выход через ${o.lead} нед.`,1);
@@ -24,13 +24,14 @@ function selfPub(ms){const c=SELFC();if(S.money<c)return;S.money-=c;ms.pub={pi:-
 // у классики (эпическая+ или читатели 85+) пол почти не тает. Новый релиз подтягивает старые книги: фанаты докупают.
 function tailFloor(b){const q=b.read/100;if(q<.4&&b.r<5)return 0;return b.sale.start/4*(.01+.06*Math.pow(cl((q-.4)/.6,0,1),1.5)+(b.r>=6?.03:0))}
 const tailKeep=b=>{const k=b.r>=6||b.read>=85||(bkOn('idiot')&&b.lit>=70)?.9995:.996;return perkOn('metro')?1-(1-k)/2:k};
-function release(ms){const o=ms.pub;const g=ms.g;const d=demand(g);
+function release(ms){const o=ms.pub;const g=ms.g;const d=demand(g);if(perkOn('pseudo')&&ms.lit<50){ms.ps=1;log(`«${esc(ms.title)}» выходит под псевдонимом: твоё имя тут ни при чём.`)}
+ if(!PC().plag&&readN()>=10&&ms.lit<50&&Math.random()<.3){PC().plag=1;S.fame=Math.max(0,S.fame-3);log(`Критик написал, что «${esc(ms.title)}» подозрительно похожа на одну классическую книгу. −3 известности. А ведь сработало...`,1)}
  const trend=d>=70?1.5:d<30?.6:1;
  const pc=projCopies(ms,o.ad);const start=pc.start*rnd(.85,1.15)*(ms.col?(bkOn('zhivago')?1.2:.7):1);
  let dec=pc.dec;if(ms.r>=6&&Math.random()<.5)dec=.97;
  ms.stat='sale';ms.sale={wk:0,start,dec,last:0,total:0,earned:0,paidRoy:0,price:.35*em(),relW:S.w};
  let pulled=0;for(const b of S.books){const s=b.sale;if(!s)continue;const add=start/4*.05*(b.g===g?1:.5)*(.4+b.read/100);s.bump=(s.bump||0)+add;pulled+=add;if(s.done&&add>=15){s.done=false;s.back=1;log(`«${esc(b.title)}» допечатали: новая книга напомнила о ней.`)}}
- S.sat[g]+=3+rnd(0,5);S.lastG[g]=S.w;if(inWave(g))pcInc('waveRun');else PC().waveRun=0;
+ S.sat[g]+=3+rnd(0,5);S.lastG[g]=S.w;if(inWave(g)){pcInc('waveRun');pcInc('waveN')}else PC().waveRun=0;
  S.books.push(ms);S.mss=S.mss.filter(m=>m!==ms);
  ms.relReal=S.realMs;
  ms.revs=[];ms.revDue=S.w+ri(2,3);
