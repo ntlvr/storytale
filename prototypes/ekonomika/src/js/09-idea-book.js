@@ -32,8 +32,8 @@ function titleFor(I,r){const gw={'Фэнтези':'приключение','Де
 const cap=t=>12+11*t;
 function potential(card){const s=sk(card.skill);let tot=6*s;const sh={};sh[card.skill]=6*s;for(const k of SK)if(k!==card.skill){sh[k]=sk(k);tot+=sh[k]}return{tot,sh}}
 const ptsSum=c=>SK.reduce((a,k)=>a+c.pts[k],0);
-function fill(card,frac){const {tot,sh}=potential(card);const am=acMod(card);const pb=am.pts[card.skill]||0;const room=cap(card.tier)*dilCap(dilV())*(1+pb/200)-ptsSum(card);if(room<=0)return;
- const w={};let wt=0;for(const k of SK){w[k]=sh[k]*(1+(am.pts[k]||0)/100);wt+=w[k]}const add=Math.min(room,wt*frac*inspQ()*dilQ(dilV()));for(const k of SK)card.pts[k]+=add*w[k]/wt}
+function fill(card,frac){const {tot,sh}=potential(card);const am=acMod(card);const pb=am.pts[card.skill]||0;const room=cap(card.tier)*dilCap(dilV())*(1+pb/200)*Math.max(.2,1+am.cap/100)-ptsSum(card);if(room<=0)return;
+ const w={};let wt=0;for(const k of SK){w[k]=sh[k]*(1+(am.pts[k]||0)/100);wt+=w[k]}const add=Math.min(room,wt*frac*inspQ()*dilQ(dilV())*Math.max(.1,1+am.pm/100));for(const k of SK)card.pts[k]+=add*w[k]/wt}
 function perkSp(k){return Math.min(20,(S.perks||[]).filter(p=>p.on&&p.k===k).reduce((a,p)=>a+p.v,0))}
 // Усердие (ползунок перфекциониста), 0..100 на всю книгу
 const dilV=()=>S.book&&S.book.dil!=null?S.book.dil:50;
@@ -49,7 +49,7 @@ function cardHours(card){const e=eqEff();let sp=1+e.sp/100+(e.sps[card.skill]||0
 function strMult(){return 1}
 // v36 (PV): шкала до 99 999. Внутри S.insp — «уровень» 0..400; до 100 показываем как есть, дальше степенью:
 // 200 → 1 000, 300 → 10 000, 400 → 99 999. Притоки и траты считаются в уровнях, показ — в числах.
-const inspCap=()=>Math.round(80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1));
+const inspCap=()=>Math.round((80+320*cl((SK.reduce((a,k)=>a+skI(k),0)-5)/45,0,1))*Math.max(.3,1+pfx('inspCap')/100));
 const inspShow=(e=S.insp)=>Math.min(99999,Math.round(e<=100?e:100*Math.pow(10,(e-100)/100)));
 const inspFmt=e=>inspShow(e).toLocaleString('ru-RU');
 const inspCostShow=c=>Math.max(1,inspShow(S.insp)-inspShow(Math.max(0,S.insp-c)));
@@ -71,7 +71,7 @@ function workBook(H){const B=S.book;if(!B)return 0;let used=0;
    const need=cardHours(c);const use=Math.min(H,(1-c.prog)*need);const frac=use/need;c.prog+=frac;fill(c,frac);
    addXP(c.skill,use);
    H-=use;used+=use;
-   if(c.prog>=.9999){c.prog=1;c.done=true;c.dil=dilV();const dn=dilDown(c.dil);if(dn>0&&c.tier>0&&Math.random()*100<dn){c.tier--;const k=cap(c.tier)/Math.max(1,ptsSum(c));if(k<1)for(const s2 of SK)c.pts[s2]*=k;log(`Карточку «${esc(c.name)}» написал наспех: упала до ${RAR[c.tier][0].toLowerCase()}.`)}runHook('onCardDone',{card:c});const ch=tierChance(c);if(ch>0&&Math.random()*100<ch&&c.tier<8){c.tier++;log(`Карточка «${esc(c.name)}» сама поднялась до ${RAR[c.tier][0].toLowerCase()} (шанс был ${ch.toFixed(0)}%).`)}}
+   if(c.prog>=.9999){c.prog=1;c.done=true;c.dil=dilV();const dn=perkOn('drafts')?0:dilDown(c.dil);if(dn>0&&c.tier>0&&Math.random()*100<dn){c.tier--;c.dropped=1;const k=cap(c.tier)/Math.max(1,ptsSum(c));if(k<1)for(const s2 of SK)c.pts[s2]*=k;log(`Карточку «${esc(c.name)}» написал наспех: упала до ${RAR[c.tier][0].toLowerCase()}.`)}runHook('onCardDone',{card:c,d:0});const ch=tierChance(c);if(ch>0&&Math.random()*100<ch&&c.tier<8){c.tier++;log(`Карточка «${esc(c.name)}» сама поднялась до ${RAR[c.tier][0].toLowerCase()} (шанс был ${ch.toFixed(0)}%).`)}}
   }else if(B.phase==='rewrite'){
    if(!B.rq.length)break;const c=B.cards[B.rq[0]];const need=10;const use=Math.min(H,need-(B.rqh||0));B.rqh=(B.rqh||0)+use;H-=use;used+=use;addXP(c.skill,use*1.5);
    if(B.rqh>=need-0.001){B.rqh=0;B.rq.shift();doRewrite(c)}
@@ -89,11 +89,11 @@ function evalBook(B,raw){
  let mis=0;SK.forEach(k=>mis+=Math.abs(P[k]/T-w[k]));const match=1-mis/2;
  const dl=cards.filter(c=>c.dil!=null).map(c=>c.dil);let jump=0;for(let i=1;i<dl.length;i++)jump=Math.max(jump,Math.abs(dl[i]-dl[i-1]));
  let dsum=0;for(let i=1;i<dl.length;i++)dsum+=Math.abs(dl[i]-dl[i-1]);
- const seam=Math.round(Math.max(0,jump-25)*.06+Math.max(0,dsum-60)*.02);
+ const seam=perkOn('drafts')?0:Math.round(Math.max(0,jump-25)*.06+Math.max(0,dsum-60)*.02);
  const base=(8+.75*avgP+2.5*avgT)*(.88+.12*match)-seam;
  const litS=(P.cre+P.char+P.sty)/T,readS=(P.plot+P.dia)/T;
- const hx=runHook('onBookEval',{B,lit:0,read:0});const combos=bookCombos(B).map(c=>c.id);
- const lit=Math.round(cl(base+40*(litS-.6)+hx.lit+rnd(-3,3),0,100)),read=Math.round(cl(base+40*(readS-.4)+hx.read+rnd(-3,3),0,100));
+ const hx=runHook('onBookEval',{B,lit:0,read:0,mul:1});const combos=bookCombos(B).map(c=>c.id);
+ const lit=Math.round(cl((base+40*(litS-.6)+hx.lit+rnd(-3,3))*hx.mul,0,100)),read=Math.round(cl((base+40*(readS-.4)+hx.read+rnd(-3,3))*hx.mul,0,100));
  const r=rarIdx((lit+read)/2,lit,read);
  return {lit,read,r,P,match:Math.round(match*100),avgT,cards,seam,combos,acLit:Math.round(hx.lit),acRead:Math.round(hx.read)}}
 function finishBook(raw){const B=S.book;const ev=evalBook(B,raw);
@@ -101,11 +101,11 @@ function finishBook(raw){const B=S.book;const ev=evalBook(B,raw);
  S.modal={kind:'title',titles,ev,raw}}
 function shipBook(title){const B=S.book,m=S.modal,ev=m.ev;
  const ms={id:++S.uid,title,g:B.g,seam:ev.seam,ac:(B.ac||[]).slice(),combos:ev.combos,syn:B.syn,lit:ev.lit,read:ev.read,r:ev.r,P:ev.P,match:ev.match,ideaR:B.rar,cards:ev.cards,raw:m.raw,
-  done:S.w,real0:B.real,stat:'desk',subs:[],rej:[],pub:null};
+  done:S.w,real0:B.real,stat:'desk',subs:[],rej:[],pub:null,dh:B.dh};
  bookAC(B).forEach(a=>{if(!a)return;const k=S.acKnown[a.c.id]=S.acKnown[a.c.id]||{g:{}};k.act=1;k.g[B.g]=!a.c.genres.length||a.c.genres.includes(B.g)?1:0});
  for(const id of ev.combos)if(!S.combos[id]){S.combos[id]=S.w;log(`<b>Открыто комбо «${esc(CBM[id].n)}»!</b> ${esc(CBM[id].d)}`,1)}
- const dl=B.cards.filter(c=>c.dil!=null).map(c=>c.dil);(S.hist=S.hist||[]).push({g:B.g,dil:dl.length?dl.reduce((a,x)=>a+x,0)/dl.length:50});
- S.mss.push(ms);S.gxp[B.g]++;S.book=null;S.modal=null;checkStyle();
+ const dl=B.cards.filter(c=>c.dil!=null).map(c=>c.dil);const ct=ev.cards.map(c=>c.tier),nC=ct.length,a1=ct.slice(0,Math.round(nC/3));(S.hist=S.hist||[]).push({g:B.g,dil:dl.length?dl.reduce((a,x)=>a+x,0)/dl.length:50,lit:ev.lit,read:ev.read,r:ev.r,ideaR:B.rar,w:S.w,winter:isWinter(),tramW:B.tramW||0,finT:ct[nC-1],a1up:a1.length&&Math.min(...a1)>Math.max(...ct.slice(a1.length))});
+ S.mss.push(ms);S.gxp[B.g]++;S.book=null;S.modal=null;checkStyle();if(perkOn('burner')&&Math.random()<.15){log(`Сжигатель: в порыве бросил «${esc(title)}» в огонь.`,1);burnMs(ms.id)}
  log(`Рукопись «${esc(title)}» готова: ${RAR[ev.r][0].toLowerCase()} ${ms.raw?'(сдана сырой) ':''}· критики ${ev.lit} · читатели ${ev.read}. Опыт жанра ${B.g}: ${S.gxp[B.g]}.`,1);
  S.tab='pub';render()}
 

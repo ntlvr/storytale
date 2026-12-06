@@ -137,7 +137,7 @@ node tools/sim/eko_bot.js dist/ekonomika.html 520    # бот: seed, случа�
 | `html/00-head.html`, `css/style.css`, `html/01-body.html`, `html/02-end.html` | шапка, стили, разметка, закрытие скрипта |
 | `js/00-base.js` | навыки SK/SKN |
 | `js/01-author-cards.js` | карточки автора: реестр хуков HOOKS, комбо, слоты актов |
-| `js/02-perks.js` | перки D–S, «голова»-слоты, перки за стиль |
+| `js/02-perks.js` | перки D–S из таблицы PV: условия `cond` (за поступки), эффекты на хуках и `fx` (читает `pfx(key)`), очередь предложений `S.pq` (в почте по одному), отказ = 104 нед. (`S.pdecl`), счётчики `S.pc`, «голова»-слоты |
 | `data/00-skills-genres.js` | баланс: редкости RAR, уровни LV, жанры GEN, роли тактов |
 | `data/01-professions.js` | профессии PROF (ступени, зарплаты, часы) |
 | `data/02-clients-pubs-orders.js` | заказчики, издатели, газеты, соперники, заказы ORD |

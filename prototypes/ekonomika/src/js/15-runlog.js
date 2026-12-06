@@ -1,7 +1,7 @@
 // ===================== ЛОГ ЗАБЕГА (v38, для отчётов PV) =====================
 // Каждую неделю — короткая строка состояния (S.trace), каждое нажатие — решение (S.acts).
 // Кнопка в «Журнале» собирает всё в текст: шапка, книги, помесячно за весь забег, последние 26 недель, решения, журнал.
-const VER='v47';
+const VER='v48';
 const TR_MAX=3000,ACT_MAX=1500,ACT_SKIP=/^(tab|sect|spd|help|mclose|runlog|copylog)$/;
 const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
 const sumLv=()=>SK.reduce((a,k)=>a+skI(k),0);

@@ -12,8 +12,8 @@ const A={
  bpick(d){const m=S.modal;const ch=m.I.choices[m.step];const c=ch.opts[+d.v];m.I.cards[ch.t-1]=c;m.step++;if(m.step>=m.I.choices.length){m.F=finalizeIdea(m.I)}},
  bkeep(){S.ideas.push(S.modal.F);log(`Новая идея в папке: «${esc(S.modal.F.title)}» (${RAR[S.modal.F.rar][0].toLowerCase()}, ${S.modal.F.cards.length} карт.).`,1);S.modal=null},
  breplace(d){S.ideas=S.ideas.filter(x=>x.id!==+d.v);A.bkeep()},
- pacc(d){const m=S.mail.find(x=>x.id===+d.v);if(!m)return;S.mail=S.mail.filter(x=>x!==m);const p=Object.assign({},m.p,{on:perkUsed()<perkSlots()});S.perks.push(p);log(`Перк ${p.t} «${esc(p.n)}» принят${p.on?' и включён':', но слотов нет: включи на вкладке «Перки и голова»'}.`,1)},
- pdec(d){const m=S.mail.find(x=>x.id===+d.v);if(!m)return;S.mail=S.mail.filter(x=>x!==m);log(`Отказался от перка «${esc(m.p.n)}».`)},
+ pacc(d){const m=S.mail.find(x=>x.id===+d.v);if(!m)return;S.mail=S.mail.filter(x=>x!==m);const p=Object.assign({},m.p,{on:perkUsed()<perkSlots()});S.perks.push(p);log(`Перк ${p.t} «${esc(p.n)}» принят${p.on?' и включён':', но слотов нет: включи на вкладке «Перки и голова»'}.`,1);perkMail()},
+ pdec(d){const m=S.mail.find(x=>x.id===+d.v);if(!m)return;S.mail=S.mail.filter(x=>x!==m);(S.pdecl=S.pdecl||{})[m.p.id]=S.w;log(`Отказался от перка «${esc(m.p.n)}». Снова его предложат не раньше чем через 2 года.`);perkMail()},
  ptog(d){const p=perkGet(d.v);if(!p||p.lock)return;if(!p.on&&perkUsed()>=perkSlots())return;p.on=!p.on},
  pdrop(d){const p=perkGet(d.v);if(!p||p.lock)return;S.perks=S.perks.filter(x=>x!==p);log(`Выбросил из головы перк «${esc(p.n)}».`)},
  acslot(d){if(!S.book||slotLocked(S.book,+d.v))return;S.modal={kind:'acpick',slot:+d.v}},
@@ -44,7 +44,7 @@ const A={
  promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
  seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
  hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
- takeord(d){if(S.order||S.test)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0});S.focus='ord'},
+ takeord(d){if(S.order||S.test||perkOn('proud'))return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
  dropord(){S.order=null},
  ordbest(){S.ordBest=!S.ordBest},
  collect(){makeCollection()},
@@ -60,6 +60,7 @@ const A={
  hag(d){const m=S.mail.find(x=>x.id===+d.v);const o=m.o;o.haggled=true;const x=Math.random();
   if(x<.55){o.adv=Math.round(o.adv*1.2/5)*5;o.roy+=.01;m.text=`${PUBS[o.pi].n} уступил: аванс ${kr(o.adv)}, роялти ${Math.round(o.roy*100)}%.`}
   else if(x<.8)m.text+=' Редактор поморщился и оставил как было.';
+  else if(perkOn('insider'))m.text+=' Свой человек шепнул: дальше не дави. Предложение в силе.';
   else{S.mail=S.mail.filter(y=>y!==m);const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(o.pi);if(!ms.subs.length)ms.stat='desk'}log(`${PUBS[o.pi].n} обиделся на торг и отозвал предложение.`,1)}},
  dec(d){const m=S.mail.find(x=>x.id===+d.v);if(m&&m.kind==='offer'){const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(m.o.pi);if(!ms.subs.length&&ms.stat!=='signed')ms.stat='desk'}}S.mail=S.mail.filter(x=>x.id!==+d.v)},
  col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(false)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
@@ -74,7 +75,7 @@ const A={
  buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id))return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);if(S.shopB)S.shopB=S.shopB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
  readb(d){startRead(d.v,loans().some(x=>x.id===d.v))},
  anb(d){const b=anBook(d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=anBook(S.an.id);if(c)log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
- libb(d){if(loanN()>=LOAN_MAX)return;startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
+ libb(d){if(loanN()>=LOAN_MAX)return;pcInc('libN');startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
 };
 const fire=el=>{const a=A[el.dataset.act];if(!a)return;if(S)traceAct(el.dataset.act,el.dataset);a(el.dataset);if(S)save();render()};
 // кнопки срабатывают на нажатие: на большой скорости экран перерисовывается быстрее, чем успевает пройти обычный клик
@@ -82,6 +83,6 @@ document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dat
 document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
 document.addEventListener('pointerdown',ev=>{if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();el.dataset.fired='1';fire(el)});
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;if(el.dataset.fired){delete el.dataset.fired;return}if(!document.body.contains(el))return;fire(el)});
-window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot)window.__A=A; // для тестов
 const boot=d=>{if(d&&d.w!=null){S=d;S.spd=0}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
