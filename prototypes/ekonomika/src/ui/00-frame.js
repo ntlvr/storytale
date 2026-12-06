@@ -25,5 +25,5 @@ function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.b
  if(rb)G.push(pg('📖',`«${cut(rb.t)}»`,S.read.done/rb.h*100,true,Math.round(S.read.done)+'/'+rb.h+' ч'));
  const C=S.edu&&S.edu.cur;if(C){const E=EDU.find(e=>e.id===C.id);G.push(pg('🎓',esc(E.n),(C.wk+(C.paused?0:(S.d||0)/7))/E.wk*100,!C.paused,C.paused?'<span class="red">пауза</span>':C.wk+'/'+E.wk+' нед'))}
  const P=[];if(ef==='rest')P.push('<span class="red">дела нет, отдыхаю</span>');if(!rb)P.push('<span class="mute">ничего не читаю</span>');
- P.push('отдых '+restH()+' ч');if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
+ P.push(`<span title="Неделя 168 ч: сон 56, быт 35, работа ${jobH()}${studyH()?', учёба '+studyH():''}${freeH()-(168-56-35-jobH()-studyH())?', вещи/привычки '+(freeH()-(168-56-35-jobH()-studyH())):''}. Остаток ${freeH()} ч свободного: дело ${S.sch.write+S.sch.ord+(S.sch.an||0)}, отдых ${restH()}. Чтение перед сном идёт из сна, отдых не трогает.">отдых ${restH()} ч/нед</span>`);if(S.idleH>0.5)P.push(`<span class="red">простой ${Math.round(S.idleH)} ч</span>`);
  return (G.length?`<div class="pgs">${G.join('')}</div>`:'')+`<div>${P.join(' · ')}</div>`}
