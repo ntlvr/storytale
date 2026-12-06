@@ -22,7 +22,7 @@ function expireLoans(){if(S.job.on&&S.job.p==='lib')return;const L=loans();for(c
 function readTick(H){expireLoans();if(!S.read)nextLoan();const R=S.read;if(!R)return;const b=BOOKS.find(x=>x.id===R.id);
  if(R.lib&&S.w>R.due&&!(S.job.on&&S.job.p==='lib')){log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку недочитанной.`,1);S.read=null;nextLoan();return}
  R.done+=H*(1+pfx('readSpd')/100);if(R.done<b.h)return;
- const again=(S.readDone[b.id]||0)>0;if(again)pcInc('reread');const ns=perkOn('nostalgia');const k=(again?(ns?1.5:.4):(ns?.7:1))*(1+pfx('readXP')/100);
+ const again=(S.readDone[b.id]||0)>0;if(again)pcInc('reread');const ns=perkOn('nostalgia');const k=(again?(ns?1.5:(S.cab||[]).includes('s_rack')?.75:.4):(ns?.7:1))*(1+pfx('readXP')/100);
  addXP(b.k,bkXP(b)*k);addXP(b.k2,bkXP(b)*.4*k);S.insp=Math.min(inspCap(),S.insp+(again?3:10));
  if(b.g)S.gxp[b.g]+=again?0:.5;
  let ex=[`${SKN[b.k]} +${Math.round(bkXP(b)*k*XPK)}`,`${SKN[b.k2]} +${Math.round(bkXP(b)*.4*k*XPK)}`];

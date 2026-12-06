@@ -9,12 +9,21 @@ function lifeTab(){const P=PROF[S.job.p];const f=freeH();const e=eqEff(),hb=habE
  <h3>Привычки</h3>${HAB.map(h=>`<label class="ctl"><input type="checkbox" data-act="hab" data-v="${h.id}" ${S.hab.includes(h.id)?'checked':''}> <span class="lab">${h.n} <span class="mute small">${h.d}</span></span></label>`).join('')}</div>
  <div class="panel"><h2>Быт</h2>
  <p class="small"><button class="mini" data-act="salon" ${S.money<6*em()||PC().salonW===S.w?'disabled':''} title="Раз в неделю: известность +0,2, вдохновение +3, иногда похмелье">Сходить на литературный приём ${kr(6*em())}</button> <span class="mute">был ${PC().salon||0} раз</span></p>
- <p class="small">Жильё: ${HOUSE.map((x,i)=>`<button class="mini ${S.house===i?'on':''}" data-act="house" data-v="${i}" ${i===2&&S.stage<4&&S.house!==2?'disabled':''}>${x.n} ${x.buy?kr(x.buy*em())+' + ':''}${kr(x.rent*em())}/нед${x.ins?` (вдохн. ${x.ins>0?'+':''}${x.ins})`:''}</button>`).join(' ')}</p>
+ <p class="small">Сейчас: <b>${esc(HO().n)}</b> · ${kr(HO().rent*em())}/нед · мест под мебель ${slotsUsed()}/${slotsMax()}${HO().d?`<br><span class="mute">${esc(HO().d)}</span>`:''}</p>
+ <details data-k="houseOpen" ${S.houseOpen?'open':''}><summary class="small"><b>Переехать</b></summary><table class="tbl small">${HOUSE.map((x,i)=>[x,i]).sort((a,b)=>a[0].r-b[0].r||a[0].rent-b[0].rent).map(([x,i])=>{const rq=houseReqTxt(x);const own=houseOwned(i);const cost=x.buy&&!own?x.buy*em():0;return `<tr><td><b>${esc(x.n)}</b>${own?' <span class="okc">твой</span>':''}<br><span class="mute">${esc(x.d||'')}</span></td><td class="num">${x.buy&&!own?kr(cost)+' + ':''}${kr(x.rent*em())}/нед<br>мест ${x.sl}${x.ins?` · вдохн. ${x.ins>0?'+':''}${x.ins}`:''}</td><td>${S.house===i?'<b>живу</b>':rq?`<span class="mute">${rq}</span>`:`<button class="mini" data-act="house" data-v="${i}" ${S.money<cost?'disabled':''}>${x.buy&&!own?'Купить':'Переехать'}</button>`}</td></tr>`}).join('')}</table></details>
  <p class="small">Еда: ${FOOD.map((x,i)=>`<button class="mini ${S.food===i?'on':''}" data-act="food" data-v="${i}">${x.n} ${kr(x.c*em())}${x.ins?` (вдохн. ${x.ins>0?'+':''}${x.ins})`:''}</button>`).join(' ')}</p>
- <p class="small mute">Жильё и еда меняют приток вдохновения в неделю. Свой дом открывается на ступени «Профессионал».</p></div>
+ <p class="small mute">Жильё и еда меняют приток вдохновения в неделю. Купленное жильё остаётся твоим: можно вернуться без оплаты.${S.house===4?' В пансионе нормальная еда уже включена.':''}</p></div>
+ ${cabPanel()}
  </div><div>
 ${eduPanel()}
  </div></div>`}
+function cabPanel(){const row=(c,mode)=>{const rq=cabReqTxt(c);return `<tr><td><b>${esc(c.n)}</b>${c.sz>1?` <span class="mute">(${c.sz} места)</span>`:''}<br><span class="mute">${esc(c.d)}${c.up?` Содержание ${kr(c.up*em())}/нед.`:''}</span></td><td>${mode==='on'?`<button class="mini" data-act="cstore" data-v="${c.id}">На склад</button>`:mode==='store'?`<button class="mini" data-act="cplace" data-v="${c.id}" ${cabFits(c)?'':'disabled'} title="${rq||(slotsUsed()+c.sz>slotsMax()?'нет мест':'')}">Поставить</button>`:rq?`<span class="mute">${rq}</span>`:`<button class="mini" data-act="cab" data-v="${c.id}" ${S.money<c.p*em()||!cabFits(c)?'disabled':''} title="${slotsUsed()+c.sz>slotsMax()?'нет мест':''}">${c.p?kr(c.p*em()):'даром'}</button>`}</td></tr>`};
+ const shop=CAB.filter(c=>!S.cab.includes(c.id)&&!(S.store||[]).includes(c.id)&&(!c.y||year()>=c.y));
+ return `<div class="panel"><h2>Мебель, полки, питомцы <span class="small mute">мест ${slotsUsed()}/${slotsMax()} · полки на ${shelfCap()} книг (занято ${S.shelfB.length})</span></h2>
+ ${S.cab.length?`<table class="tbl small">${S.cab.map(id=>row(cabDef(id),'on')).join('')}</table>`:'<p class="small mute">Пусто.</p>'}
+ ${(S.store||[]).length?`<p class="small"><b>На складе</b></p><table class="tbl small">${S.store.map(id=>row(cabDef(id),'store')).join('')}</table>`:''}
+ <details data-k="cabShop" ${S.cabShop?'open':''}><summary class="small"><b>Купить</b></summary><table class="tbl small">${shop.map(c=>row(c,'buy')).join('')}</table></details>
+ <p class="small mute">Мебель занимает места, их даёт жильё. Без полок книги лежат стопкой на полу (10 штук).</p></div>`}
 function jobTab(){const P=PROF[S.job.p];
  return `<h1>Работа</h1><div class="grid"><div>
  <div class="panel"><h2>Работа</h2>

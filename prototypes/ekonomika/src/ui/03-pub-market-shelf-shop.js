@@ -32,6 +32,6 @@ function shopTab(){const e=eqEff();const slots=[...new Set(ITEMS.map(i=>i.sl))];
  let h=`<h1>Магазин и барахолка</h1><p class="small mute">Шмот крутит существующие числа. Потолки: скорость +30% (сейчас ${e.spRaw}%${e.spRaw>30?', упёрся':''}), шансы +10% (сейчас ${e.ch}%).</p><div class="grid"><div><div class="panel"><h2>Экипировка</h2><table class="tbl">`;
  for(const sl of slots){h+=`<tr><td><b>${sl}</b></td><td>`+ITEMS.filter(i=>i.sl===sl&&(!i.y||year()>=i.y)&&(i.p>=0||S.own.includes(i.id))).map(i=>{const own=S.own.includes(i.id),on=S.eq[sl]===i.id;const ef=effTxt(i.e);
   return `<div class="small" style="margin:2px 0">${rtag(i.r,i.n)} <span class="mute">${ef}</span> ${on?'<b>надето</b>':own?`<button class="mini" data-act="wear" data-v="${i.id}">Надеть</button>`:`<button class="mini" data-act="buy" data-v="${i.id}" ${S.money<i.p*em()?'disabled':''}>${kr(i.p*em())}</button>`}</div>`}).join('')+'</td></tr>'}
- h+=`</table></div></div><div><div class="panel"><h2>Кабинет и дом</h2>${CAB.map(c=>`<div class="small" style="margin:3px 0"><b>${c.n}</b> <span class="mute">${effTxt(c.e)}</span> ${S.cab.includes(c.id)?'✓ есть':`<button class="mini" data-act="cab" data-v="${c.id}" ${S.money<c.p*em()?'disabled':''}>${kr(c.p*em())}</button>`}</div>`).join('')}</div>
+ h+=`</table></div></div><div><div class="panel"><h2>Мебель и жильё</h2><p class="small">Мебель, полки и питомцы теперь в разделе «Жизнь → Быт»: у каждого жилья свои места.</p></div>
 </div></div>`;return h}
 

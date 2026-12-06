@@ -5,14 +5,14 @@ function acceptP(p,ms){if(bkOn('monte')&&(PC().monte||{})[PUBS.indexOf(p)])retur
  return cl(.55+.15*(ms.r-req)+S.fame/300+(p.fav===ms.g?.1:0)+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100+storyPub()+pfx('acc',ms)/100,.08,.95)}
 function submit(msId,pi){const ms=S.mss.find(m=>m.id===msId);if(!ms||ms.subs.length>=3||ms.subs.some(s=>s.pi===pi))return;
  const cost=1*em();if(S.money<cost)return;S.money-=cost;
- ms.subs.push({pi,due:S.w+ri(2,8)-(S.job.p==='typo'?1:0)});ms.stat='sent';log(`Рукопись «${esc(ms.title)}» ушла в ${PUBS[pi].n} (марки и перепечатка ${kr(cost)}).`)}
+ ms.subs.push({pi,due:S.w+ri(2,8)-(S.job.p==='typo'?1:0)+(S.house===8?2:0)});ms.stat='sent';log(`Рукопись «${esc(ms.title)}» ушла в ${PUBS[pi].n} (марки и перепечатка ${kr(cost)}).`)}
 function hint(ms,p){const w=GEN[ms.g].w,T=SK.reduce((a,k)=>a+ms.P[k],0)||1;let worst=SK[0],wv=9;SK.forEach(k=>{const v=(ms.P[k]/T)/w[k];if(v<wv){wv=v;worst=k}});
  const H={cre:'всё это мы уже где-то читали',plot:'сюжет буксует во втором акте',char:'герой картонный',dia:'диалоги деревянные',sty:'написано серо, глазу не за что зацепиться'};
  if(p.fav!==ms.g&&Math.random()<.4)return `${ms.g.toLowerCase()} не наш профиль`;if(ms.r<2&&Math.random()<.5)return 'рукопись сырая, правьте и приходите';return H[worst]}
 // v40 (PV): известность сильно поднимает продажи: ×(1+известность/40) — на 100 ×3,5; от старта считается и бэклист
 const fameSales=ms=>ms&&ms.ps?1:1+S.fame/40;
 function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=(S.fans[ms.g]*1.2+ad*(d/50)*trend*q)*fameSales(ms);const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
-function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*(1+pfx('adv')/100)*((PC().monte||{})[PUBS.indexOf(p)]&&bkOn('monte')?1.5:1)*rnd(.85,1.15)/5)*5;if(PC().monte)delete PC().monte[PUBS.indexOf(p)];return{pi:PUBS.indexOf(p),adv:Math.max(20,adv),roy:ROY[t]+pfx('roy')/100,ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
+function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*(1+pfx('adv')/100)*((PC().monte||{})[PUBS.indexOf(p)]&&bkOn('monte')?1.5:1)*rnd(.85,1.15)/5)*5;if(PC().monte)delete PC().monte[PUBS.indexOf(p)];const par=(S.cab||[]).includes('p_parrot')&&Math.random()<.05;if(par)log(`Попугай ляпнул при редакторе ${p.n} такое, что аванс урезали на 10%.`,1);return{pi:PUBS.indexOf(p),adv:Math.max(20,Math.round(adv*(par?.9:1))),roy:ROY[t]+pfx('roy')/100,ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
 function signOffer(ms,o){ms.pub=o;ms.stat='signed';ms.subs=[];o.paid=0;
  const part=bookInc(o.adv/3,1);S.money+=part;(PC().pubN=PC().pubN||{})[o.pi]=(PC().pubN[o.pi]||0)+1;if(bkOn('stulya')&&Math.random()<.1){S.money-=part;log(`${PUBS[o.pi].n} «передумал» и потребовал первую часть аванса назад.`,1)}o.paid=1;incWrite(part);o.next=S.w+4;o.release=S.w+o.lead;
  log(`Подписан контракт с ${PUBS[o.pi].n}: аванс ${kr(o.adv)} тремя частями, роялти ${Math.round(o.roy*100)}%. Выход через ${o.lead} нед.`,1);

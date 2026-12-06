@@ -1,7 +1,7 @@
 // ===================== ДЕЙСТВИЯ =====================
 const A={
  start(){const nm=$('nm').value.trim()||'Аноним';const pf=null;const g=document.querySelector('input[name=sg]:checked').value;const cr=document.querySelector('input[name=cr]:checked').value;newGame(nm,pf,g,cr)},
- cont(){S=load();S.spd=0;if(!S.anDone){S.anDone={};S.an=null}if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(S.job.p&&!PROF[S.job.p]){S.job={p:null,on:false,part:false,effort:false,lvl:0,wk:0,prog:0}}if(S.job.p&&S.job.lvl>=PROF[S.job.p].t.length)S.job.lvl=PROF[S.job.p].t.length-1;if(S.search===undefined)S.search=null;if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
+ cont(){S=load();S.spd=0;if(!S.store){S.store=[];S.hown=S.house===2?[2]:[];S.cab=(S.cab||[]).filter(id=>CAB.some(c=>c.id===id))}if(!S.anDone){S.anDone={};S.an=null}if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(S.job.p&&!PROF[S.job.p]){S.job={p:null,on:false,part:false,effort:false,lvl:0,wk:0,prog:0}}if(S.job.p&&S.job.lvl>=PROF[S.job.p].t.length)S.job.lvl=PROF[S.job.p].t.length-1;if(S.search===undefined)S.search=null;if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
  reset(){if(S&&!S.confirmReset&&!S.ended){S.confirmReset=1;log('<b>Нажми «Новая игра» ещё раз, чтобы стереть сохранение.</b>',1);render();setTimeout(()=>{if(S)S.confirmReset=0},5000);return}try{localStorage.removeItem('chernila-eco')}catch(e){}S=null;render()},
  spd(d){setSpeed(+d.v)},
  tab(d){S.tab=d.v;S.lastSub=S.lastSub||{};S.lastSub[sectOf(d.v)[0]]=d.v},
@@ -35,7 +35,7 @@ const A={
  copylog(){const t=runLogText();try{navigator.clipboard.writeText(t).then(()=>{S.logCopied=1;render()},()=>{S.logCopied=-1;render()})}catch(e){S.logCopied=-1}},
  focus(d){S.focus=d.v;fixSched()},
  hab(d){const i=S.hab.indexOf(d.v);if(i>=0)S.hab.splice(i,1);else S.hab.push(d.v);fixSched()},
- house(d){const i=+d.v;const H=HOUSE[i];if(H.buy&&S.house!==2){const c=H.buy*em();if(S.money<c)return;S.money-=c;log(`Купил свой дом за ${kr(c)}.`,1)}S.house=i},
+ house(d){moveHouse(+d.v);fixSched()},
  food(d){S.food=+d.v},
  effort(){if(bkOn('oblomov')&&!S.job.effort)return;S.job.effort=!S.job.effort;fixSched()},
  part(){S.job.part=!S.job.part;fixSched()},
@@ -44,7 +44,7 @@ const A={
  promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
  seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)*(bkOn('oblomov')?2:1)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
  hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
- takeord(d){if(S.order||S.test||perkOn('proud'))return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
+ takeord(d){if(S.order||S.test||perkOn('proud')||S.house===8)return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
  dropord(){S.order=null},
  ordbest(){S.ordBest=!S.ordBest},
  collect(){makeCollection()},
@@ -66,13 +66,13 @@ const A={
  col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(false)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
  buy(d){const it=ITEMS.find(i=>i.id===d.v);const p=it.p*em();if(S.money<p)return;S.money-=p;S.own.push(it.id);S.eq[it.sl]=it.id;fixSched();log(`Куплено: ${esc(it.n)}.`)},
  wear(d){const it=ITEMS.find(i=>i.id===d.v);S.eq[it.sl]=it.id;fixSched()},
- cab(d){const c=CAB.find(x=>x.id===d.v);const p=c.p*em();if(S.money<p)return;S.money-=p;S.cab.push(c.id);log(`В кабинете появилось: ${esc(c.n)}.`)},
+ cab(d){cabBuy(d.v)},cplace(d){cabPlace(d.v)},cstore(d){cabStore(d.v)},
  edu(d){const E=EDU.find(e=>e.id===d.v);if(!E||S.edu.cur||!eduOpen(E))return;const free=eduFree(E),loan=!free&&!!d.loan&&!!E.yr;const fee=(E.fee+E.yr)*em();if(!free&&!loan&&S.money<fee)return;if(!free&&!loan)S.money-=fee;S.edu.cur={id:E.id,wk:0,paidY:1,loan,debt:loan?fee:0};if(E.spec)S.edu.spec=d.k;S.edu.quit=0;fixSched();log(`Поступил: ${esc(E.n)}${E.spec?` (специализация ${SKN[d.k]})`:''}. ${free?'Бюджетное место, стипендия.':loan?'В учебный кредит: '+kr(fee)+' в долг.':'Заплачено '+kr(fee)+'.'}`,1)},
  eduresume(){const C=S.edu.cur;if(!C)return;const E=EDU.find(e=>e.id===C.id);const fee=E.yr*em();if(S.money<fee)return;S.money-=fee;C.paidY++;C.paused=false;fixSched();log(`Вернулся к учёбе: ${esc(E.n)}.`,1)},
  eduquit(){if(!S.edu.quit){S.edu.quit=1;return}const C=S.edu.cur;if(C){log(`Бросил: ${esc(EDU.find(e=>e.id===C.id).n)}.`,1);if(C.loan&&C.debt>0){const d=C.debt*LOAN_K;S.loan=(S.loan||0)+d;S.loanW=S.loan/LOAN_WK;log(`Кредит всё равно возвращать: ${kr(d)}, по ${kr(S.loanW)}/нед.`,1)}}S.edu.cur=null;S.edu.quit=0},
  eduexam(){if(S.w<S.edu.retry||S.money<20*em())return;S.money-=20*em();const ch=examChance();if(Math.random()*100<ch){S.edu.exam=true;S.edu.retry=0;log(`<b>Пересдал вступительный</b> (шанс ${ch}%). Университет открыт.`,1)}else{S.edu.retry=S.w+26;log(`Пересдача провалена (шанс ${ch}%). Следующая через полгода.`,1)}},
  ap(){S.autoPause=!S.autoPause},
- buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id))return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);if(S.shopB)S.shopB=S.shopB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
+ buyb(d){const b=BOOKS.find(x=>x.id===d.v);const p=bkPrice(b);if(S.money<p||S.shelfB.includes(b.id)||S.shelfB.length>=shelfCap())return;S.money-=p;S.shelfB.push(b.id);S.libB=S.libB.filter(x=>x!==b.id);if(S.shopB)S.shopB=S.shopB.filter(x=>x!==b.id);log(`Купил книгу «${esc(b.t)}» за ${kr(p)}.`);if(!S.read)startRead(b.id,false)},
  readb(d){startRead(d.v,loans().some(x=>x.id===d.v))},
  anb(d){const b=anBook(d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=anBook(S.an.id);if(c)log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
  libb(d){if(loanN()>=LOAN_MAX)return;pcInc('libN');startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
@@ -80,7 +80,7 @@ const A={
 const fire=el=>{const a=A[el.dataset.act];if(!a)return;if(S)traceAct(el.dataset.act,el.dataset);a(el.dataset);if(S)save();render()};
 // кнопки срабатывают на нажатие: на большой скорости экран перерисовывается быстрее, чем успевает пройти обычный клик
 document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(k&&S)S[k]=ev.target.open},true);
-document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
+document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=S.house===10?Math.max(80,+ev.target.value):+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
 document.addEventListener('pointerdown',ev=>{if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();el.dataset.fired='1';fire(el)});
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;if(el.dataset.fired){delete el.dataset.fired;return}if(!document.body.contains(el))return;fire(el)});
 window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot)window.__A=A; // для тестов
