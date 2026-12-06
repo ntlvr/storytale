@@ -21,15 +21,15 @@ function nextLoan(){const L=loans();if(S.read||!L.length)return;startRead(L[0].i
 function expireLoans(){if(S.job.on&&S.job.p==='lib')return;const L=loans();for(const x of L.filter(x=>S.w>x.due)){const b=BOOKS.find(y=>y.id===x.id);log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку, так и не дочитав.`,1)}S.loans=L.filter(x=>S.w<=x.due)}
 function readTick(H){expireLoans();if(!S.read)nextLoan();const R=S.read;if(!R)return;const b=BOOKS.find(x=>x.id===R.id);
  if(R.lib&&S.w>R.due&&!(S.job.on&&S.job.p==='lib')){log(`Срок вышел: «${esc(b.t)}» вернул в библиотеку недочитанной.`,1);S.read=null;nextLoan();return}
- R.done+=H;if(R.done<b.h)return;
- const again=(S.readDone[b.id]||0)>0;const k=again?.4:1;
+ R.done+=H*(1+pfx('readSpd')/100);if(R.done<b.h)return;
+ const again=(S.readDone[b.id]||0)>0;if(again)pcInc('reread');const ns=perkOn('nostalgia');const k=(again?(ns?1.5:.4):(ns?.7:1))*(1+pfx('readXP')/100);
  addXP(b.k,bkXP(b)*k);addXP(b.k2,bkXP(b)*.4*k);S.insp=Math.min(inspCap(),S.insp+(again?3:10));
  if(b.g)S.gxp[b.g]+=again?0:.5;
  let ex=[`${SKN[b.k]} +${Math.round(bkXP(b)*k*XPK)}`,`${SKN[b.k2]} +${Math.round(bkXP(b)*.4*k*XPK)}`];
  if(b.pg>=BIG&&!again){S.buffs[b.k]={v:20,until:S.w+26,src:b.t};ex.push(`полгода +20% к опыту навыка ${SKN[b.k]}`)}
  if(b.g&&!again)ex.push(`опыт жанра ${b.g} +0,5`);
  S.readDone[b.id]=(S.readDone[b.id]||0)+1;S.read=null;nextLoan();if(!again){const bc=AC.cards.find(c=>c.src.book===b.id);if(bc)grantAC(bc.id,`прочитал «${b.t}»`)}
- let perk='';if(!again&&b.p&&!perkGet('bk_'+b.id)&&Math.random()*100<perkChance(b)){const p=bookPerk(b);offerPerk(p,`«${b.t}»`);perk=` <b>Выпал перк ${p.t} «${esc(p.n)}». Он ждёт в почте: принять или отказаться.</b>`}
+ let perk='';if((!again||ns)&&b.p&&!perkGet('bk_'+b.id)&&Math.random()*100<perkChance(b)){const p=bookPerk(b);offerPerk(p,`«${b.t}»`);perk=` <b>Выпал перк ${p.t} «${esc(p.n)}». Он ждёт в почте: принять или отказаться.</b>`}
  if(!again&&perkOn('worm')){addXP(b.k,bkXP(b)*.25);addXP(b.k2,bkXP(b)*.1)}
  checkStyle();
  log(`Дочитал «${esc(b.t)}» (${esc(b.a)})${again?', перечитывал':''}: ${ex.join(', ')}.${perk}`,1)}

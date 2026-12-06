@@ -23,12 +23,12 @@ function makeCollection(){const L=storyFree().sort((a,b)=>b.r-a.r).slice(0,COL_M
  log(`<b>Собран сборник «${esc(ms.title)}»</b>: ${L.length} рассказов, ${RAR[r][0].toLowerCase()}. Неси издателям.`,1);S.tab='pub'}
 const ordLv=ks=>Math.floor(ks.reduce((a,k)=>a+sk(k),0)/ks.length+1e-9);
 function ordXPtxt(O){return ' · опыт '+O.sk.map(k=>SKS[k]+' +'+(O.h/O.sk.length*1.2*XPK*(S.crown?(k===S.crown?CROWN:OTHER):1)).toFixed(1)).join(', ')}
-function finishOrder(){const O=S.order;S.order=null;S.ordN=(S.ordN||0)+1;checkStyle();const def=ORD.find(x=>x.id===O.t)||{};
+function finishOrder(){const O=S.order;S.order=null;S.ordN=(S.ordN||0)+1;if(O.tw!=null&&S.w-O.tw<=1)pcInc('fastOrd');checkStyle();const def=ORD.find(x=>x.id===O.t)||{};
  const sc=O.sk.reduce((a,k)=>a+sk(k),0)/O.sk.length*8+12+rnd(-10,12)+(O.bonus||0);const r=rarIdx(sc);
  const jr=O.jr;
  if(!jr&&r<1&&Math.random()<.6){log(`«${esc(O.n)}»: заказчик прочитал, поморщился и не заплатил${ordXPtxt(O)}.`);return}
- if(jr&&r<jr&&Math.random()<.75){(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay:0,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title,rej:RAR[jr][0]});log(`«${esc(O.n)}» вернули: ${RAR[r][0].toLowerCase()}, журналу нужно хотя бы ${RAR[jr][0].toLowerCase()}${ordXPtxt(O)}.`);return}
- const pay=(O.pay[0]+(O.pay[1]-O.pay[0])*Math.pow(r/8,1.5))*em();S.money+=pay;incWrite(pay);
+ if(jr&&r<jr&&Math.random()<.75&&!(Math.random()*100<pfx('storyAcc'))){pcInc('stRej');checkStyle();(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay:0,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title,rej:RAR[jr][0]});log(`«${esc(O.n)}» вернули: ${RAR[r][0].toLowerCase()}, журналу нужно хотя бы ${RAR[jr][0].toLowerCase()}${ordXPtxt(O)}.`);return}
+ if(jr)PC().stRej=0;const pay=(O.pay[0]+(O.pay[1]-O.pay[0])*Math.pow(r/8,1.5))*em()*(1+pfx('ordPay')/100)*(jr?1+pfx('storyPay')/100:1);S.money+=pay;incWrite(pay);
  let ex='';
  if(jr){S.stories++;S.bestStory=Math.max(S.bestStory,r);(S.pubSt=S.pubSt||[]).push({n:O.title||null,g:O.g,r,pay,w:S.w,mag:O.t==='prest'?'«Литературный вестник»':'«Пёстрый журнал»',idea:!!O.title});const f=Math.round(20+r*15);S.fans[O.g]+=f;ex=` · +${f} фанатов жанра ${O.g.toLowerCase()}`;if(O.t==='prest'){S.fame+=2;ex+=' · +2 известности'}else{S.fame+=.5;ex+=' · +0,5 известности'}if(S.stories<=5)ex+=` · редакторы издательств тебя запомнили (+${Math.round(storyPub()*100)}% к принятию книги)`}
  if(O.t==='review'){S.insp=Math.min(inspCap(),S.insp+5);ex=' · +5 вдохновения'}
@@ -45,7 +45,7 @@ function finishTest(){const T=S.test;S.test=null;const C=CLIENTS.find(c=>c.id===
 function workOrders(H){let used=0;
  if(S.column){const t=Math.min(H,5/7);H-=t;used+=t;S.column.acc=(S.column.acc||0)+t}
  if(S.test&&H>0){const T=S.test;const C=CLIENTS.find(c=>c.id===T.c);const use=Math.min(H,C.th-T.done);T.done+=use;used+=use;H-=use;for(const k of C.sk)addXP(k,use/C.sk.length*1.2);if(T.done>=C.th-0.001)finishTest()}
- if(S.order&&H>0){const O=S.order;const om=perkOn('hack')?1.25:1;const use=Math.min(H,(O.h-O.done)/om);O.done+=use*om;used+=use;for(const k of O.sk)addXP(k,use/O.sk.length*1.2);if(O.done>=O.h-0.001)finishOrder()}
+ if(S.order&&H>0){const O=S.order;const om=1+pfx('ordSpd')/100;const use=Math.min(H,(O.h-O.done)/om);O.done+=use*om;used+=use;for(const k of O.sk)addXP(k,use/O.sk.length*1.2);if(O.done>=O.h-0.001)finishOrder()}
  return used}
 
 // разбор купленной прочитанной книги: часы текущего дела, опыт обоим навыкам книги, один раз на книгу
@@ -54,7 +54,7 @@ const anOk=b=>b.own?!S.anDone[b.id]:S.shelfB.includes(b.id)&&(S.readDone[b.id]||
 // v44 (PV): свои изданные книги стоят в шкафу, их можно разобрать — опыта в 1,5 раза больше
 const OWN_K=1.5;
 // Сжечь рукопись (моя механика по просьбе PV): половина опыта разбора сразу, катарсис вдохновения, «пепел» навсегда +1% шанса тира (до +10)
-const ASH_MAX=10,ashTier=()=>Math.min(ASH_MAX,S.ash||0);
+const ASH_MAX=10,ashTier=()=>perkOn('burner')?Math.min(50,5*(S.ash||0)):Math.min(ASH_MAX,S.ash||0);
 function burnMs(id){const ms=S.mss.find(m=>m.id===id);if(!ms||ms.stat==='signed'||ms.subs.length)return;
  const b=ownBook(ms);const x=bkXP(b)*.6*OWN_K*.5,s0=S.sk[b.k],s1=S.sk[b.k2];addXP(b.k,x);addXP(b.k2,x);const g0=S.sk[b.k]-s0,g1=S.sk[b.k2]-s1;if(ms.g)S.gxp[ms.g]=(S.gxp[ms.g]||0)+.5;
  const i0=S.insp;S.insp=Math.min(inspCap(),S.insp+25);S.ash=(S.ash||0)+1;S.burnt=(S.burnt||[]);S.burnt.push(ms.title);

@@ -20,4 +20,4 @@ hook('onCardMod',x=>{const B=S.book;if(!B)return;const i=B.cards.indexOf(x.card)
 hook('onBookEval',x=>{for(const a of bookAC(x.B))if(a){x.lit+=(a.c.e.lit||0)*a.m;x.read+=(a.c.e.read||0)*a.m}
  for(const c of bookCombos(x.B)){x.lit+=c.e.lit||0;x.read+=c.e.read||0}});
 hook('onRelease',x=>{for(const id of x.ms.combos||[]){const c=CBM[id];if(!c)continue;if(c.e.sales)x.ms.sale.start*=c.e.sales;if(c.e.fame){S.fame+=c.e.fame}}});
-function acMod(card){return runHook('onCardMod',{card,spd:0,tier:0,pts:{}})}
+function acMod(card){return runHook('onCardMod',{card,spd:0,tier:0,pts:{},cap:0,pm:0})}
