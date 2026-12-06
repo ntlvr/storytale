@@ -9,7 +9,7 @@ function renderStats(){if(!S)return;const e=$('stats');
  <span class="stat" title="Предел растёт с навыками. Выше 60 тает быстрее, но пишешь быстрее и лучше; выше 100 растёт шанс поднять тир.">Вдохн. ${b(S.insp/inspCap()*100,30*100/inspCap())} <b>${inspFmt(S.insp)}</b><span class="small mute">/${inspFmt(inspCap())}</span>${burnSt()?` <span class="red small" title="Опыт ×${burnMul()}, шанс слечь. Подними вдохновение выше 10.">${burnSt()===2?'выгорание':'хандра'}</span>`:S.insp<10&&S.lowW?` <span class="red small">без вдохновения ${S.lowW} нед.</span>`:''}</span>
  <span class="stat">Известность <b>${S.fame.toFixed(0)}</b></span>
  <span class="stat mute">${STAGES[S.stage]}</span>
- <span class="speed"><button class="mini ${S.help?'on':''}" data-act="help" title="Показать или спрятать пояснения">?</button>${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
+ <span class="speed"><button class="mini" data-act="author" title="Все текущие модификаторы автора">Автор</button><button class="mini ${S.help?'on':''}" data-act="help" title="Показать или спрятать пояснения">?</button>${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
  const n=S.mail.filter(m=>m.act).length;
  const cur=sectOf(S.tab)[0];
  $('tabs').innerHTML=SECT.map(([k,l,subs])=>`<button class="${cur===k?'on':''}" data-act="sect" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
