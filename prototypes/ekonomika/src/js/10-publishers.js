@@ -1,6 +1,6 @@
 // ===================== ИЗДАТЕЛИ =====================
 function pubReq(p,ms){let req=[2,3,4][p.tier];if(p.tier===0&&pFav(p,ms.g))req=1;let extra=true;
- if(p.tier===1)extra=S.fans[ms.g]>=200||S.fame>=20;if(p.tier===2)extra=ms.lit>=65||S.fame>=60;return{req,extra}}
+ if(p.tier===1)extra=(S.fan||0)>=200||S.fame>=20;if(p.tier===2)extra=ms.lit>=65||S.fame>=60;return{req,extra}}
 function acceptP(p,ms){if(bkOn('monte')&&(PC().monte||{})[PUBS.indexOf(p)])return .97;const {req,extra}=pubReq(p,ms);const e=eqEff();if(ms.r<req||!extra)return .02;
  return cl(.55+.15*(ms.r-req)+S.fame/300+(pFav(p,ms.g)?.1:0)+relAcc(PUBS.indexOf(p))+(S.job.p==='typo'?.05:0)+(S.job.on&&S.job.p==='hotel'?[0,0,0,.03,.05][S.job.lvl]:0)+e.pub/100+storyPub()+pfx('acc',ms)/100+(cabOn('r_pulp')&&p.tier>=1?-.2:0)+(cabOn('r_pcat')&&S.pcatP===PUBS.indexOf(p)?.3:0)+((PC().pubHate||{})[PUBS.indexOf(p)]?-.3:0),.08,.95)}
 function submit(msId,pi){const ms=S.mss.find(m=>m.id===msId);if(!ms||ms.subs.length>=3||ms.subs.some(s=>s.pi===pi))return;
@@ -10,11 +10,11 @@ function hint(ms,p){const w=GEN[ms.g].w,T=SK.reduce((a,k)=>a+ms.P[k],0)||1;let w
  const H={cre:'всё это мы уже где-то читали',plot:'сюжет буксует во втором акте',char:'герой картонный',dia:'диалоги деревянные',sty:'написано серо, глазу не за что зацепиться'};
  if(!pFav(p,ms.g)&&Math.random()<.4)return `${ms.g.toLowerCase()} не наш профиль`;if(ms.r<2&&Math.random()<.5)return 'рукопись сырая, правьте и приходите';return H[worst]}
 // v40 (PV): известность сильно поднимает продажи: ×(1+известность/40) — на 100 ×3,5; от старта считается и бэклист
-// v56 (PV: без жёсткого потолка): чем больше у автора фанатов в жанре, тем труднее каждый новый — прирост ×(K/(K+F))², K растёт с годами.
-// Иначе фанаты→продажи(×известность)→фанаты разгонялись экспонентой в десятки миллионов.
-const FAN0=10000,FAN_Y=1000;const fanCap=()=>FAN0+FAN_Y*Math.max(0,year()-1930);const fanRoom=g=>{const k=fanCap();return Math.pow(k/(k+(S.fans[g]||0)),2)};
+// v57 (PV): фанаты — один общий пул автора (S.fan), без жанров. Читающая публика страны READERS растёт с годами (3 млн в 1930 → 12 млн в 1980).
+// Прирост фанатов ×(1−F/READERS)²: чем больше уже твоих, тем труднее новые. На старте продаж новую книгу берёт FAN_BUY доля фанатов; старт не больше LAUNCH_MAX всей публики (плавно, через 1−e^(−x)).
+const READ0=3e6,READ_Y=1.8e5,LAUNCH_MAX=.25,FAN_BUY=.6;const readers=()=>READ0+READ_Y*Math.max(0,year()-1930);const fanRoom=()=>Math.pow(Math.max(0,1-(S.fan||0)/readers()),2);
 const fameSales=ms=>ms&&ms.ps?1:1+S.fame/40;
-function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const start=(S.fans[ms.g]*1.2+ad*(d/50)*trend*q)*fameSales(ms);const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
+function projCopies(ms,ad){const d=demand(ms.g);const trend=d>=70?1.5:d<30?.6:1;const q=.4+1.2*Math.pow(ms.read/100,1.5);const P=((S.fan||0)*FAN_BUY+ad*(d/50)*trend*q)*fameSales(ms);const R=readers()*LAUNCH_MAX;const start=R*(1-Math.exp(-P/R));const dec=Math.min(.93,.5+.42*ms.read/100);return {start,dec,total:start+start/4*dec/(1-dec)}}
 function offerFor(p,ms){const t=p.tier;const pc=projCopies(ms,AD[t]).total;const adv=Math.round(ADVK[t]*pc*.35*em()*ROY[t]*(1+S.fame/200)*(1+pfx('adv')/100)*relAdv(PUBS.indexOf(p))*((PC().monte||{})[PUBS.indexOf(p)]&&bkOn('monte')?1.5:1)*rnd(.85,1.15)/5)*5;if(PC().monte)delete PC().monte[PUBS.indexOf(p)];const par=(S.cab||[]).includes('p_parrot')&&Math.random()<.05;if(par)log(`Попугай ляпнул при редакторе ${p.n} такое, что аванс урезали на 10%.`,1);return{pi:PUBS.indexOf(p),adv:Math.max(20,Math.round(adv*(par?.9:1))),roy:ROY[t]+pfx('roy')/100,ad:AD[t],lead:LEAD[t],tier:t,haggled:false}}
 function signOffer(ms,o){ms.pub=o;ms.stat='signed';ms.subs=[];o.paid=0;relAdd(o.pi,8,'подписан контракт');
  const part=bookInc(o.adv/3,1);S.money+=part;(PC().pubN=PC().pubN||{})[o.pi]=(PC().pubN[o.pi]||0)+1;if(bkOn('stulya')&&Math.random()<.1){S.money-=part;log(`${PUBS[o.pi].n} «передумал» и потребовал первую часть аванса назад.`,1)}o.paid=1;incWrite(part);o.next=S.w+4;o.release=S.w+o.lead;

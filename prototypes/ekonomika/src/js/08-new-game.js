@@ -6,7 +6,7 @@ function newGame(name,prof,g,crown){
   sch:{write:10,ord:5,read:3},house:0,food:1,
   ideas:[],book:null,mss:[],books:[],
   board:[],order:null,column:null,colOffered:-999,
-  stories:0,bestStory:0,gxp:{},fans:{},sat:{},lastG:{},lastIdeaG:null,
+  stories:0,bestStory:0,gxp:{},fans:{},fan:0,sat:{},lastG:{},lastIdeaG:null,
   eq:{'Оружие':'pen'},own:['pen'],cab:['f_crate'],store:[],hown:[],hab:[],courses:{},edu:{cur:null,done:{},exam:false,spec:null},
   mail:[],log:[],sick:0,cli:{},test:null,read:null,readDone:{},an:null,anDone:{},acards:AC.cards.filter(c=>c.src.start).map(c=>c.id),acKnown:{},combos:{},hist:[],ordN:0,shelfB:[],libB:[],perks:[],staff:[],veh:null,late:[],rare:[],rel:{},pord:null,buffs:{},debtW:0,wInc:[],realMs:0,prize:0,ended:false,tab:'desk',autoPause:true,spd:0,
   totalEarnedWrite:0};
