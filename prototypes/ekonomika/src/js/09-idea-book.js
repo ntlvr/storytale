@@ -34,7 +34,7 @@ function potential(card){const s=sk(card.skill);let tot=6*s;const sh={};sh[card.
 const ptsSum=c=>SK.reduce((a,k)=>a+c.pts[k],0);
 function fill(card,frac){const {tot,sh}=potential(card);const am=acMod(card);const pb=am.pts[card.skill]||0;const room=cap(card.tier)*dilCap(dilV())*(1+pb/200)*Math.max(.2,1+am.cap/100)-ptsSum(card);if(room<=0)return;
  const w={};let wt=0;for(const k of SK){w[k]=sh[k]*(1+(am.pts[k]||0)/100);wt+=w[k]}const add=Math.min(room,wt*frac*inspQ()*dilQ(dilV())*Math.max(.1,1+am.pm/100));for(const k of SK)card.pts[k]+=add*w[k]/wt}
-function perkSp(k){return Math.min(20,(S.perks||[]).filter(p=>p.on&&p.k===k).reduce((a,p)=>a+p.v,0))}
+function perkSp(k){return (S.perks||[]).filter(p=>p.on&&p.k===k).reduce((a,p)=>a+p.v,0)}
 // Усердие (ползунок перфекциониста), 0..100 на всю книгу
 const dilV=()=>S.book&&S.book.dil!=null?S.book.dil:50;
 const dilT=d=>d<=50?.3+.7*Math.pow(d/50,1.3):1+3*Math.pow((d-50)/50,2); // время: 0→×0,3, 50→×1, 75→×1,75, 100→×4
@@ -89,7 +89,7 @@ function evalBook(B,raw){
  let mis=0;SK.forEach(k=>mis+=Math.abs(P[k]/T-w[k]));const match=1-mis/2;
  const dl=cards.filter(c=>c.dil!=null).map(c=>c.dil);let jump=0;for(let i=1;i<dl.length;i++)jump=Math.max(jump,Math.abs(dl[i]-dl[i-1]));
  let dsum=0;for(let i=1;i<dl.length;i++)dsum+=Math.abs(dl[i]-dl[i-1]);
- const seam=perkOn('drafts')?0:Math.round(Math.max(0,jump-25)*.06+Math.max(0,dsum-60)*.02);
+ const seam=perkOn('drafts')||(bkOn('voina')&&n>=12)?0:Math.round(Math.max(0,jump-25)*.06+Math.max(0,dsum-60)*.02);
  const base=(8+.75*avgP+2.5*avgT)*(.88+.12*match)-seam;
  const litS=(P.cre+P.char+P.sty)/T,readS=(P.plot+P.dia)/T;
  const hx=runHook('onBookEval',{B,lit:0,read:0,mul:1});const combos=bookCombos(B).map(c=>c.id);
