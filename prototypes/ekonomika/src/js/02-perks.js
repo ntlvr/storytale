@@ -197,7 +197,9 @@ const readByK=k=>BOOKS.filter(b=>(S.readDone||{})[b.id]>0&&b.k===k).length;
 // жанр прошлой книги (для оценки текущей: hist уже без неё)
 const prevG=B=>lastG();
 // сумма эффекта по ключу у активных перков
-function pfx(key,arg){let v=0;for(const p of S.perks||[]){if(!p.on)continue;const P=perkDef(p.id);if(!P||!P.fx||P.fx[key]==null)continue;const f=P.fx[key];v+=typeof f==='function'?f(arg):f}return v}
+function pfx(key,arg){let v=0;const add=P=>{if(!P||!P.fx||P.fx[key]==null)return;const f=P.fx[key];v+=typeof f==='function'?f(arg):f};
+ for(const p of S.perks||[])if(p.on)add(perkDef(p.id));
+ add(HOUSE[S.house]);for(const id of S.cab||[])add(CAB.find(c=>c.id===id));return v}
 // доход от книг: «Вечный студент» −40%, «Должник» забирает 40% аванса
 const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1)*(perkOn('agent')?.85:1);
 hook('onBookEval',x=>{x.lit+=eduLit()});
@@ -208,7 +210,7 @@ const readN=()=>Object.keys(S.readDone||{}).filter(k=>!k.endsWith('_p')&&S.readD
 // «Большая голова»: слоты активных перков растут с числом прочитанных книг (S слотов не занимают)
 const HEAD=[[0,'обычная голова',1],[3,'лоб мыслителя',2],[8,'голова заметно раздалась',3],[15,'голова-тыква',4],[30,'шляпу шьют на заказ',5],[60,'голова не пролезает в дверь',6]];
 const headSt=()=>{let h=HEAD[0];for(const x of HEAD)if(readN()>=x[0])h=x;return h};
-const perkSlots=()=>headSt()[2];
+const perkSlots=()=>headSt()[2]+(S.house===11?1:0);
 const perkUsed=()=>(S.perks||[]).filter(p=>p.on&&p.t!=='S').length;
 const perkTxt=p=>p.k?`Карточки ${SKN[p.k]} пишутся на ${p.v}% быстрее.${BKP[p.id.slice(3)]?' '+BKP[p.id.slice(3)].d:''}`:PERKS[p.id]?PERKS[p.id].d:'';
 const PDECL=104;
@@ -231,7 +233,7 @@ function perkWeek(){const c=PC();
  if(S.money<0)c.debtT=(c.debtT||0)+1;
  if(inspShow()>150)c.hiW=(c.hiW||0)+1;
  if(S.edu&&S.edu.cur&&!S.edu.cur.paused)c.studyW=(c.studyW||0)+1;
- if(S.eq&&S.eq.mug==='mug3')c.coffeeW=(c.coffeeW||0)+1;else c.coffeeW=0;
+ if(S.eq&&S.eq['Кружка']==='mug3')c.coffeeW=(c.coffeeW||0)+1;else c.coffeeW=0;
  if(S.book&&S.job.on&&jobH()>=45)S.book.tramW=(S.book.tramW||0)+1;
  if(S.job.on&&(S.job.p==='rep'||S.job.p==='adv'))c.pressW=(c.pressW||0)+1;
  if(S.job.on&&S.job.p==='lib')c.libJobW=(c.libJobW||0)+1;

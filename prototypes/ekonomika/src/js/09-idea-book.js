@@ -36,7 +36,7 @@ function fill(card,frac){const {tot,sh}=potential(card);const am=acMod(card);con
  const w={};let wt=0;for(const k of SK){w[k]=sh[k]*(1+(am.pts[k]||0)/100);wt+=w[k]}const add=Math.min(room,wt*frac*inspQ()*dilQ(dilV())*Math.max(.1,1+am.pm/100));for(const k of SK)card.pts[k]+=add*w[k]/wt}
 function perkSp(k){return (S.perks||[]).filter(p=>p.on&&p.k===k).reduce((a,p)=>a+p.v,0)}
 // Усердие (ползунок перфекциониста), 0..100 на всю книгу
-const dilV=()=>S.book&&S.book.dil!=null?S.book.dil:50;
+const dilV=()=>{const v=S.book&&S.book.dil!=null?S.book.dil:50;return S.house===10?Math.max(80,v):v};
 const dilT=d=>d<=50?.3+.7*Math.pow(d/50,1.3):1+3*Math.pow((d-50)/50,2); // время: 0→×0,3, 50→×1, 75→×1,75, 100→×4
 const dilQ=d=>.5+1*d/100;                            // плотность очков: 0→×0,7, 100→×1,3
 const dilUp=d=>Math.max(0,(d-50)*.4);                // +% к шансу поднять тир: до +12%

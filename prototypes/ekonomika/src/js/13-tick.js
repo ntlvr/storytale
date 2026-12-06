@@ -13,7 +13,7 @@ function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=h
  S.insp=cl(S.insp+dI,0,inspCap());
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
-function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();
+function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();houseWeek();
  S.wIncCur=0;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
@@ -61,7 +61,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();
  S.sickD=0;
  // доска
  if(S.w%4===0){refreshBoard();refreshLib()}if(!S.shopB||S.w-(S.shopW||0)>=13)refreshShop();
- if(S.stage>=2&&cliOk('kurier')&&!S.column&&S.w-S.colOffered>=26&&!S.mail.some(m=>m.kind==='column')){S.colOffered=S.w;const pay=(4+(sk('dia')+sk('sty'))/2*.6)*em();mail({kind:'column',act:1,text:`«Вечерний курьер» предлагает колонку: около ${kr(pay)} в неделю, 5 часов из «Заказов». Три срыва подряд — колонку отнимут.`})}
+ if(S.stage>=2&&S.house!==8&&cliOk('kurier')&&!S.column&&S.w-S.colOffered>=26&&!S.mail.some(m=>m.kind==='column')){S.colOffered=S.w;const pay=(4+(sk('dia')+sk('sty'))/2*.6)*em();mail({kind:'column',act:1,text:`«Вечерний курьер» предлагает колонку: около ${kr(pay)} в неделю, 5 часов из «Заказов». Три срыва подряд — колонку отнимут.`})}
  // премии
  if(S.w%52===50)prizes();
  // доход от письма
