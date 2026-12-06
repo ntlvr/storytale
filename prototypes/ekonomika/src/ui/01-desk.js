@@ -71,8 +71,11 @@ function mailPanel(){const L=S.mail.slice().reverse();const act=L.filter(m=>m.ki
  if(inf.length)h+=`<details class="inf" data-k="infOpen" ${S.infOpen?'open':''}><summary class="small">Уведомления: ${inf.length}</summary>${inf.map(letterHTML).join('')}<button class="mini" data-act="readall">Прочитать все</button></details>`;
  return h+'</div>'}
 function focusRow(){const ef=effFocus();const b=(k,l,dis)=>`<button class="mini ${ef===k?'on':''}" data-act="focus" data-v="${k}" ${dis?'disabled':''}>${l}</button>`;
- return `<div class="row focus"><span class="small"><b>Сейчас:</b></span>${b('book','Книга',!S.book||S.book.paused)}${b('ord',S.test?'Тестовое':'Заказ',!hasOrd())}${b('an','Разбор книги',!S.an)}${b('rd','Чтение',!canRd())}${b('rest','Отдых')}<span class="small mute">${ef==='rest'?'все свободные часы на отдых':(S.sch.write+S.sch.ord+(S.sch.an||0)+(S.sch.rh||0))+' ч в неделю'}</span></div>`}
-function deskTab(){return `${focusRow()}<div class="grid desk"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}</div></div>`}
+ return `<div class="row focus"><span class="small"><b>Сейчас:</b></span>${b('book','Книга',!S.book||S.book.paused)}${b('ord',S.test?'Тестовое':'Заказ',!hasOrd())}${b('an','Разбор книги',!S.an)}${b('rest','Отдых')}<span class="small mute">${ef==='rest'?'все свободные часы на отдых':(S.sch.write+S.sch.ord+(S.sch.an||0))+' ч в неделю'}</span></div>`}
+function leisRow(){const k=leis();const b=x=>`<button class="mini ${k===x?'on':''}" data-act="leis" data-v="${x}" title="${LEIS[x].d}">${LEIS[x].n}</button>`;
+ const ex=k==='read'?` · книги ${Math.round(S.lrd||0)}/${LEIS_RD} ч${canRd()?'':' (книги нет — читаешь газеты)'}`:k==='watch'?` · записная книжка +${noteBonus().toFixed(1)} к идее`:'';
+ return `<div class="row focus"><span class="small"><b>Свободное время ${restH()} ч/нед:</b></span>${Object.keys(LEIS).map(b).join('')}<span class="small mute">${LEIS[k].d}${ex}</span></div>`}
+function deskTab(){return `${focusRow()}${leisRow()}<div class="grid desk"><div>${bookPanel()}${ideasPanel()}</div><div>${mailPanel()}</div></div>`}
 function quickLife(){const f=freeH();return `<div class="panel"><h2>Неделя</h2>
  <p class="small">Вдохновение ${S.dInsp!=null?(S.dInsp>=0?'+':'')+S.dInsp.toFixed(1)+'/нед':''} · письмо −0,4 за час, чтение +0,8 за час (выше 70 вдвое меньше)</p>
  <p class="small">Свободно <b>${f} ч</b>: письмо ${S.sch.write}${habEff().wr?'+'+habEff().wr:''} · заказы ${S.sch.ord} · чтение ${S.sch.read} · отдых ${restH()}</p>

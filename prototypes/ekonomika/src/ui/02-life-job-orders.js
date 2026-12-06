@@ -2,8 +2,8 @@ function ctl(lab,key,max){return `<div class="ctl"><span class="lab">${lab}</spa
 function lifeTab(){const P=PROF[S.job.p];const f=freeH();const e=eqEff(),hb=habEff();
  return `<h1>Распорядок и быт</h1><div class="grid"><div>
  <div class="panel"><h2>Часы недели</h2><p class="small mute">168 ч − сон 56 − быт 35 − работа ${jobH()}${studyH()?' − учёба '+studyH():''}${e.hr?' + кружка '+e.hr:''}${hb.free?' '+hb.free+' прогулка':''} = <b>${f} ч свободно</b></p>
- ${focusRow()}
- <p class="small">Дело: <b>${S.sch.write+S.sch.ord+(S.sch.an||0)+(S.sch.rh||0)} ч</b>${S.column?' (из них колонка 5)':''} · отдых <b>${restH()} ч</b> · чтение перед сном ${S.sch.read} ч</p>
+ ${focusRow()}${leisRow()}
+ <p class="small">Дело: <b>${S.sch.write+S.sch.ord+(S.sch.an||0)} ч</b>${S.column?' (из них колонка 5)':''} · свободное время <b>${restH()} ч</b> (${LEIS[leis()].n.toLowerCase()}) · чтение перед сном ${S.sch.read} ч</p>
  <p class="note">Часы больше не распределяются вручную: всё свободное время, кроме отдыха (половина, не меньше 10 ч), уходит на текущее дело. Книга из лавки читается перед сном (3 ч из сна) и отнимает у дела 1 ч. Если дела нет, часы уходят в отдых.</p>
  <p class="note">Вдохновение тратится на идеи и тает за письмом. Предел сейчас ${inspFmt(inspCap())}, с навыками растёт до 99 999; чем выше, тем быстрее тает. Сейчас: скорость письма ${fmtX(inspMult())}, очки карточек ${fmtX(inspQ())}, шанс поднять тир +${inspTier().toFixed(0)}%. Ориентиры: 50 → ×0,99, 100 → ×1,3, 1 000 → ×1,73, 10 000 → ×2,07, 99 999 → ×2,35 и +30% к тиру. Бумага и чернила: ${kr(inkCost())} за час письма.</p>
  <h3>Привычки</h3>${HAB.map(h=>`<label class="ctl"><input type="checkbox" data-act="hab" data-v="${h.id}" ${S.hab.includes(h.id)?'checked':''}> <span class="lab">${h.n} <span class="mute small">${h.d}</span></span></label>`).join('')}</div>
