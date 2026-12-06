@@ -37,8 +37,12 @@ function shopTab(){const slots=[...new Set(ITEMS.map(i=>i.sl))];const rows=[];
  for(const x of STAFF){const on=staffOn(x.id),rq=staffReq(x);h+=`<tr><td><b>${esc(x.n)}</b><div class="small mute">${esc(x.d)}</div></td><td class="num">${x.up?kr(x.up*em())+'/нед':'15% дохода'}</td><td>${on?`<button class="mini" data-act="fire" data-v="${x.id}">Рассчитать</button>`:rq?`<span class="small mute">${rq}</span>`:`<button class="mini" data-act="hirest" data-v="${x.id}" ${(S.staff||[]).length>=staffMax()?'disabled':''}>Нанять</button>`}</td></tr>`}
  h+=`</table></div><div class="panel"><h2>Транспорт</h2><table class="tbl">`;
  for(const v of VEH){const on=S.veh===v.id,rq=staffReq(v);h+=`<tr><td><b>${esc(v.n)}</b><div class="small mute">${esc(v.d)}${v.up?' Содержание '+kr(v.up*em())+'/нед.':''}</div></td><td>${on?`<b>твой</b> <button class="mini" data-act="sellveh">Продать</button>`:rq?`<span class="small mute">${rq}</span>`:`<button class="mini" data-act="buyveh" data-v="${v.id}" ${S.money<v.p*em()?'disabled':''}>${kr(v.p*em())}</button>`}</td></tr>`}
- h+=`</table><p class="small mute">Мебель, полки и питомцы в разделе «Жизнь → Быт».</p></div></div></div>`;
- h+=`<div class="grid"><div>${lotsPanel()}</div><div>${latePanel()}</div></div>`;return h}
+ h+=`</table></div></div></div>`;
+ h+=`<div class="grid"><div>${lotsPanel()}</div><div>${latePanel()}</div></div>`;h+=`<div class="grid"><div>${cabPanel()}</div><div>${collPanel()}</div></div>`;return h}
+// v64 (PV: «в магазине купить нечего»): всё, что не продаётся с полки, видно здесь — где и как достать
+function collPanel(){const how=x=>x.lot==='auc'?'аукцион (со ступени «'+STAGES[4]+'»)':x.lot==='buk'?'букинист (со ступени «'+STAGES[3]+'»)':x.lot==='rare'?'редкая находка: попадается сама':x.ev?'событие: приходит само':x.y&&year()<x.y?'в продаже с '+x.y+' г.':'';
+ const L=[...ITEMS.map(i=>[i,i.sl]),...CAB.map(c=>[c,'в дом'])].filter(([x])=>how(x)&&!hasThing(x.id));
+ return `<div class="panel"><h2>Коллекция: что ещё бывает (${L.length})</h2><p class="small mute">Этих вещей нет на полке магазина: их приносят аукцион, букинист, случай или события.</p><table class="tbl">${L.map(([x,w])=>`<tr><td>${rtag(x.r||5,x.n)} <span class="small mute">(${esc(w)})</span><div class="small mute">${esc(x.d||'')}</div></td><td class="small">${how(x)}</td></tr>`).join('')}</table></div>`}
 function lotRow(id,p,extra){const it=lotDef(id);const c=lotPrice(id,p);const lock=it.req&&S.stage<it.req;const where=ITEMS.includes(it)?it.sl:'в дом, '+it.sz+' м.';
  return `<tr><td>${rtag(it.r||5,it.n)} <span class="small mute">(${where})</span><div class="small mute">${esc(it.d)}</div>${extra||''}</td><td>${lock?`<span class="small mute">нужна ступень «${STAGES[it.req]}»</span>`:`<button class="mini" data-act="lotbuy" data-v="${id}" ${S.money<c?'disabled':''}>${c?kr(c):'забрать'}</button>`}</td></tr>`}
 function lotsPanel(){let h='';const end=w=>`<span class="small mute">до ${dateStr(w)}</span>`;
