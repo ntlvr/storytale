@@ -34,6 +34,7 @@ const A={
  runlog(){S.modal={kind:'log'};setSpeed(0)},
  copylog(){const t=runLogText();try{navigator.clipboard.writeText(t).then(()=>{S.logCopied=1;render()},()=>{S.logCopied=-1;render()})}catch(e){S.logCopied=-1}},
  focus(d){S.focus=d.v;fixSched()},
+ leis(d){if(LEIS[d.v])S.leis=d.v},
  hab(d){const i=S.hab.indexOf(d.v);if(i>=0)S.hab.splice(i,1);else S.hab.push(d.v);fixSched()},
  house(d){moveHouse(+d.v);fixSched()},
  food(d){S.food=+d.v},

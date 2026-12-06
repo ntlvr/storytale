@@ -9,12 +9,28 @@ function freeH(){return Math.max(0,168-56-35-jobH()+eqEff().hr+habEff().free+(S.
 // Отдых = половина свободного времени (минимум 10 ч). Чтение — перед сном, 3 ч из сна, основному делу −1 ч (засиживаешься).
 const restBase=()=>Math.min(freeH(),Math.max(10,Math.round(freeH()*.5)));
 const hasOrd=()=>!!(S.order||S.test);
-// v58 (PV): чтение — тоже дело на свободные часы (кроме отдыха); без других дел и с книгой в руках читаешь сам
 const canRd=()=>!!(S.read||(S.loans&&S.loans.length));
-function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':canRd()?'rd':'rest';if(f==='rd'&&!canRd())f=alt();if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
+function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':'rest';if(f==='rd')f=alt();if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
 function fixSched(){const fr=freeH();const nl=perkOn('nightlib');const rd=S.read&&!nl?1:0;let act=Math.max(0,fr-restBase()-rd);const col=S.column?Math.min(5,act):0;const ef=effFocus();
- S.sch={read:S.read?(nl?6:3):0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0,an:ef==='an'?act-col:0,rh:ef==='rd'?act-col:0}}
-const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-(S.sch.an||0)-(S.sch.rh||0));
+ S.sch={read:S.read?(nl?6:3):0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0,an:ef==='an'?act-col:0}}
+const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-(S.sch.an||0));
+// v59 (PV): СВОБОДНОЕ ВРЕМЯ — часы отдыха (половина свободного, без дела — все) тратятся на выбранное занятие.
+// ins — вдохновение за час; cost — кр за час (×эпоха). Чтение книг до LEIS_RD ч/нед, дальше и без книги — газеты и бульварщина.
+const LEIS={rest:{n:'Отдых',ins:.1,cost:0,d:'ничего не делаешь: бесплатно, немного вдохновения'},
+ read:{n:'Чтение',ins:.1,cost:0,d:'книги до 15 ч в неделю, остальное — газеты и бульварщина (немного опыта, 0,02 кр/ч)'},
+ walk:{n:'Прогулки и кафе',ins:.3,cost:.03,d:'втрое больше вдохновения, чем отдых; 0,03 кр/ч'},
+ watch:{n:'Наблюдать за людьми',ins:.05,cost:0,d:'записная книжка: следующая идея выходит лучше (до +8 к очкам), вдохновения почти нет'},
+ club:{n:'Литкружок',ins:.1,cost:.05,d:'знакомства: отношения с издателями и капля известности; 0,05 кр/ч'}};
+const LEIS_RD=15,PULP_COST=.02,PULP_XP=.4,NOTE_MAX=8;
+const leis=()=>LEIS[S.leis]?S.leis:'rest';
+const noteBonus=()=>Math.min(NOTE_MAX,(S.note||0)/8);
+// день: H — часы свободного времени за день; возвращает вдохновение
+function leisDay(H){const k=leis(),L=LEIS[k];if(H<=0)return 0;let cost=L.cost*H;
+ if(k==='read'){const bh=canRd()?Math.min(H,Math.max(0,LEIS_RD-(S.lrd||0))):0;if(bh>0){readTick(bh);S.lrd=(S.lrd||0)+bh}
+  const ph=H-bh;if(ph>0){addXP(pick(SK),ph*PULP_XP);cost+=ph*PULP_COST;S.pulpW=(S.pulpW||0)+ph}}
+ if(k==='watch')S.note=Math.min(NOTE_MAX*8,(S.note||0)+H);
+ if(k==='club'){S.clubH=(S.clubH||0)+H;if(S.clubH>=25){S.clubH-=25;const P=PUBS.map((p,i)=>i).filter(i=>!PUBS[i].own);if(P.length)relAdd(pick(P),1);S.fame+=.1}}
+ if(cost>0)S.money-=cost*em();return H*L.ins}
 const searchChance=k=>{const P=PROF[k];const s=P.sk?skI(P.sk):1;return Math.round(cl(45+s*8+(k==='lib'?10:0)+(S.house===3?-15:0),10,90))};
 // Повышение по кнопке: опыт в профессии = недели работы (×1,5 если стараешься). Порог 60% нормы, шанс растёт с опытом сверх порога.
 const promoMin=()=>Math.round(jobNeed()*.6);
