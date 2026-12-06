@@ -13,7 +13,7 @@ function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=h
  S.insp=cl(S.insp+dI,0,inspCap());
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
-function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();houseWeek();gearWeek();
+function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();houseWeek();gearWeek();lotsWeek();
  S.wIncCur=0;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
@@ -41,7 +41,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();ho
   const o=ms.pub;if(o&&ms.stat==='signed'){if(o.paid===1&&S.w>=o.next){const a=bookInc(o.adv/3,1);S.money+=a;incWrite(a);o.paid=2}if(S.w>=o.release){if(o.paid===2){const a=bookInc(o.adv/3,1);S.money+=a;incWrite(a);o.paid=3}release(ms)}}}
  // продажи
  let soldAll=0;
- for(const b of S.books){const s=b.sale;if(!s||s.done)continue;s.wk++;let cp=s.wk<=4?s.start/4:s.last*s.dec;s.last=cp;s.fl=(s.fl==null?tailFloor(b):s.fl*tailKeep(b));const back=s.wk>4&&s.fl>cp;if(back)cp=s.fl;const bp=s.bump||0;s.bump=bp*.8;if(s.bump<1)s.bump=0;cp+=bp;if(S.prize>S.w)cp*=1.3;cp=Math.round(cp);s.tail=back?1:0;s.wkCp=s.done?0:cp;s.wkRoy=0;
+ for(const b of S.books){const s=b.sale;if(!s||s.done)continue;s.wk++;let cp=s.wk<=4?s.start/4:s.last*s.dec;s.last=cp;s.fl=(s.fl==null?tailFloor(b):s.fl*tailKeep(b));const back=s.wk>4&&s.fl>cp;if(back)cp=s.fl;const bp=s.bump||0;s.bump=bp*.8;if(s.bump<1)s.bump=0;cp+=bp;if(S.prize>S.w)cp*=1.3;if(lateOn('l_radio'))cp*=1.15;if(lateOn('l_school'))cp*=.9;cp=Math.round(cp);s.tail=back?1:0;s.wkCp=s.done?0:cp;s.wkRoy=0;
   if(s.wk>4&&cp<15){s.done=true;s.back=0;log(`«${esc(b.title)}» ушла из магазинов. Всего ${s.total.toLocaleString('ru-RU')} экз.`);continue}
   s.total+=cp;soldAll+=cp;const rev=cp*s.price;s.earned+=rev*b.pub.roy;
   const owe=Math.max(0,s.earned-b.pub.adv)-s.paidRoy;if(owe>0){const got=bookInc(owe);S.money+=got;s.paidRoy+=owe;incWrite(got);s.wkRoy=got}
@@ -60,7 +60,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;burnWeek();perkWeek();ho
   if(S.column)S.column.acc=0}
  S.sickD=0;
  // доска
- if(S.w%4===0){refreshBoard();refreshLib()}if(!S.shopB||S.w-(S.shopW||0)>=13)refreshShop();
+ if(S.w%4===0){refreshBoard();refreshLib()}if(!S.shopB||S.w-(S.shopW||0)>=(lateOn('l_shop')?1:13))refreshShop();
  if(S.stage>=2&&S.house!==8&&cliOk('kurier')&&!S.column&&S.w-S.colOffered>=26&&!S.mail.some(m=>m.kind==='column')){S.colOffered=S.w;const pay=(4+(sk('dia')+sk('sty'))/2*.6)*em();mail({kind:'column',act:1,text:`«Вечерний курьер» предлагает колонку: около ${kr(pay)} в неделю, 5 часов из «Заказов». Три срыва подряд — колонку отнимут.`})}
  // премии
  if(S.w%52===50)prizes();

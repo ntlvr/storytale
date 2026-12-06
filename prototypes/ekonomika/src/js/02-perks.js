@@ -202,7 +202,7 @@ function pfx(key,arg){let v=0;const add=P=>{if(!P||!P.fx||P.fx[key]==null)return
  add(HOUSE[S.house]);for(const id of S.cab||[])add(CAB.find(c=>c.id===id));
  for(const sl in S.eq||{})add(ITEMS.find(i=>i.id===S.eq[sl]));for(const id of S.staff||[])add(STAFF.find(x=>x.id===id));if(S.veh)add(VEH.find(x=>x.id===S.veh));return v}
 // доход от книг: «Вечный студент» −40%, «Должник» забирает 40% аванса
-const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1)*(perkOn('agent')?.85:1)*((S.staff||[]).includes('n_agent')?.85:1);
+const bookInc=(x,adv)=>x*(perkOn('student')?.6:1)*(adv&&perkOn('debtor')?.6:1)*(perkOn('agent')?.85:1)*((S.staff||[]).includes('n_agent')?.85:1)*(lateOn('l_film')?1.5:1);
 hook('onBookEval',x=>{x.lit+=eduLit()});
 const perkGet=id=>(S.perks||[]).find(p=>p.id===id);
 const perkOn=id=>{const p=perkGet(id);return !!(p&&p.on)};
@@ -211,7 +211,7 @@ const readN=()=>Object.keys(S.readDone||{}).filter(k=>!k.endsWith('_p')&&S.readD
 // «Большая голова»: слоты активных перков растут с числом прочитанных книг (S слотов не занимают)
 const HEAD=[[0,'обычная голова',1],[3,'лоб мыслителя',2],[8,'голова заметно раздалась',3],[15,'голова-тыква',4],[30,'шляпу шьют на заказ',5],[60,'голова не пролезает в дверь',6]];
 const headSt=()=>{let h=HEAD[0];for(const x of HEAD)if(readN()>=x[0])h=x;return h};
-const perkSlots=()=>headSt()[2]+(S.house===11?1:0);
+const perkSlots=()=>headSt()[2]+(S.house===11?1:0)+(eqOn('a_ms')?1:0);
 const perkUsed=()=>(S.perks||[]).filter(p=>p.on&&p.t!=='S').length;
 const perkTxt=p=>p.k?`Карточки ${SKN[p.k]} пишутся на ${p.v}% быстрее.${BKP[p.id.slice(3)]?' '+BKP[p.id.slice(3)].d:''}`:PERKS[p.id]?PERKS[p.id].d:'';
 const PDECL=104;
@@ -246,9 +246,10 @@ function perkWeek(){const c=PC();
 hook('onBookStart',x=>{if(PC().museDrama&&x.B.g==='Драма'){x.B.museD=1;PC().museDrama=0}});
 hook('onCardDone',x=>{if(S.book&&S.book.museD)x.d+=2});
 // тир карточки после завершения: сдвиги от перков, пол «Перфекциониста»
-hook('onCardDone',x=>{const c=x.card;const c0=c.tier;c.tier=cl(c.tier+(x.d||0),perkOn('perf')?Math.max(2,0):0,8);if(perkOn('perf'))c.tier=Math.max(2,c.tier);
+// v53: итог сдвигов тира — после всех хуков onCardDone (иначе хуки предметов, зарегистрированные позже, терялись); x.min — пол тира
+function cardDoneFinal(x){const c=x.card;const c0=c.tier;c.tier=cl(c.tier+(x.d||0),0,8);if(perkOn('perf'))c.tier=Math.max(2,c.tier);if(x.min)c.tier=Math.max(c.tier,Math.min(8,x.min));
  if(c.tier<c0){const k=cap(c.tier)/Math.max(1,ptsSum(c));if(k<1)for(const s of SK)c.pts[s]*=k}
  if(c.tier!==c0)log(`Перки: карточка «${esc(c.name)}» ${c.tier>c0?'поднялась':'опустилась'} до ${RAR[c.tier][0].toLowerCase()}.`);
  const C=PC();if(S.insp<40)C.lowCards=(C.lowCards||0)+1;else C.lowCards=0;
  if(c.dil<=35){if(!c.dropped)C.draftOk=(C.draftOk||0)+1;else C.draftOk=0}else C.draftOk=0;
- checkStyle()});
+ checkStyle()}

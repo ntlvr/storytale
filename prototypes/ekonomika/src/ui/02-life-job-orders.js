@@ -18,7 +18,7 @@ function lifeTab(){const P=PROF[S.job.p];const f=freeH();const e=eqEff(),hb=habE
 ${eduPanel()}
  </div></div>`}
 function cabPanel(){const row=(c,mode)=>{const rq=cabReqTxt(c);return `<tr><td><b>${esc(c.n)}</b>${c.sz>1?` <span class="mute">(${c.sz} места)</span>`:''}<br><span class="mute">${esc(c.d)}${c.up?` Содержание ${kr(c.up*em())}/нед.`:''}</span></td><td>${mode==='on'?`<button class="mini" data-act="cstore" data-v="${c.id}">На склад</button>`:mode==='store'?`<button class="mini" data-act="cplace" data-v="${c.id}" ${cabFits(c)?'':'disabled'} title="${rq||(slotsUsed()+c.sz>slotsMax()?'нет мест':'')}">Поставить</button>`:rq?`<span class="mute">${rq}</span>`:`<button class="mini" data-act="cab" data-v="${c.id}" ${S.money<c.p*em()||!cabFits(c)?'disabled':''} title="${slotsUsed()+c.sz>slotsMax()?'нет мест':''}">${c.p?kr(c.p*em()):'даром'}</button>`}</td></tr>`};
- const shop=CAB.filter(c=>!S.cab.includes(c.id)&&!(S.store||[]).includes(c.id)&&(!c.y||year()>=c.y));
+ const shop=CAB.filter(c=>!c.lot&&!S.cab.includes(c.id)&&!(S.store||[]).includes(c.id)&&(!c.y||year()>=c.y));
  return `<div class="panel"><h2>Мебель, полки, питомцы <span class="small mute">мест ${slotsUsed()}/${slotsMax()} · полки на ${shelfCap()} книг (занято ${S.shelfB.length})</span></h2>
  ${S.cab.length?`<table class="tbl small">${S.cab.map(id=>row(cabDef(id),'on')).join('')}</table>`:'<p class="small mute">Пусто.</p>'}
  ${(S.store||[]).length?`<p class="small"><b>На складе</b></p><table class="tbl small">${S.store.map(id=>row(cabDef(id),'store')).join('')}</table>`:''}

@@ -4,17 +4,17 @@ const SHOP_N=6;
 function refreshShop(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id));S.shopB=pool.sort(()=>Math.random()-.5).slice(0,SHOP_N).map(b=>b.id);S.shopW=S.w}
 const BK_SORT={pg:['страницы',b=>b.pg],price:['цена',b=>bkPrice(b)],k:['навык',b=>SK.indexOf(b.k)],g:['жанр',b=>b.g||'я'],y:['год',b=>b.y]};
 const bkSorted=L=>{const s=BK_SORT[S.bkSort||'k'];return L.slice().sort((a,b)=>{const x=s[1](a),y=s[1](b);return x<y?-1:x>y?1:0})};
-function refreshLib(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id)&&!(S.loans||[]).some(x=>x.id===b.id));S.libB=pool.sort(()=>Math.random()-.5).slice(0,5).map(b=>b.id)}
+function refreshLib(){const pool=BOOKS.filter(b=>b.y<=year()&&!S.shelfB.includes(b.id)&&!(S.read&&S.read.id===b.id)&&!(S.loans||[]).some(x=>x.id===b.id));S.libB=pool.sort(()=>Math.random()-.5).slice(0,eqOn('r_read')?999:5).map(b=>b.id)}
 // v47: книги из библиотеки — стопка S.loans (до LOAN_MAX вместе с текущей); прогресс библиотечной книги при смене не теряется до срока
 const LOAN_MAX=3;
 const loans=()=>S.loans||(S.loans=[]);
 const loanN=()=>loans().length+(S.read&&S.read.lib?1:0);
 function startRead(id,lib){const b=BOOKS.find(x=>x.id===id);const L=loans();const li=L.findIndex(x=>x.id===id);
- if(lib&&li<0&&S.read){if(loanN()>=LOAN_MAX)return;L.push({id,due:S.w+10,done:0});log(`Взял в библиотеке «${esc(b.t)}» (вернуть до ${dateStr(S.w+10)}). Лежит в стопке, начну после текущей.`);return}
+ if(lib&&li<0&&S.read){if(loanN()>=LOAN_MAX&&!eqOn('r_read'))return;L.push({id,due:S.w+10,done:0});log(`Взял в библиотеке «${esc(b.t)}» (вернуть до ${dateStr(S.w+10)}). Лежит в стопке, начну после текущей.`);return}
  if(S.read){if(S.read.id===id)return;const cur=BOOKS.find(x=>x.id===S.read.id);log(`Отложил «${esc(cur.t)}» на ${Math.round(S.read.done)} ч из ${cur.h}.`);
   if(S.read.lib)L.unshift({id:cur.id,due:S.read.due,done:S.read.done});else S.readDone[cur.id+'_p']=S.read.done}
  if(li>=0){const ln=L.splice(L.findIndex(x=>x.id===id),1)[0];S.read={id,done:ln.done,lib:true,due:ln.due};log(`Начал читать: ${esc(b.a)}, «${esc(b.t)}» (из библиотеки, вернуть до ${dateStr(ln.due)}).`);return}
- if(lib&&loanN()>=LOAN_MAX)return;
+ if(lib&&loanN()>=LOAN_MAX&&!eqOn('r_read'))return;
  const done=!lib&&S.readDone[id+'_p']||0;delete S.readDone[id+'_p'];
  S.read={id,done,lib:!!lib,due:lib?S.w+10:0};log(`Начал читать: ${esc(b.a)}, «${esc(b.t)}»${lib?' (из библиотеки, вернуть через 10 недель)':''}.`)}
 function nextLoan(){const L=loans();if(S.read||!L.length)return;startRead(L[0].id,true)}

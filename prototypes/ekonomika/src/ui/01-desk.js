@@ -57,7 +57,7 @@ function ideasPanel(){const cap=foldCap();const g=genresOpen();
  if(!S.ideas.length)h+='<p class="mute small">Пусто. Новая идея = битва (здесь заглушка: синопсис, редкость, 15–20 карточек).</p>';
  return h+'</div>'}
 function letterHTML(m){let h=`<div class="letter"><span class="small mute">${dateStr(m.w)}</span><br>${esc(m.text)}<div class="row" style="margin-top:4px">`;
-  if(m.kind==='offer'){h+=`<button class="mini pri" data-act="acc" data-v="${m.id}">Подписать</button>${m.o.haggled?'':`<button class="mini" data-act="hag" data-v="${m.id}">Поторговаться</button>`}<button class="mini" data-act="dec" data-v="${m.id}">Отказать</button>`}
+  if(m.kind==='offer'){h+=`<button class="mini pri" data-act="acc" data-v="${m.id}">Подписать</button>${m.o.haggled&&!(cabOn('r_phone')&&!m.o.hag2)?'':`<button class="mini" data-act="hag" data-v="${m.id}">Поторговаться</button>`}<button class="mini" data-act="dec" data-v="${m.id}">Отказать</button>`}
   else if(m.kind==='perk'){h+=`<button class="mini pri" data-act="pacc" data-v="${m.id}">Принять</button><button class="mini" data-act="pdec" data-v="${m.id}">Отказаться</button>`}
   else if(m.kind==='mentor'){h+=`<button class="mini pri" data-act="mentor" data-v="${m.id}" ${S.money<5*em()?'disabled':''}>Угостить (${kr(5*em())})</button><button class="mini" data-act="dec" data-v="${m.id}">Не сегодня</button>`}
   else if(m.kind==='column'){h+=`<button class="mini pri" data-act="col" data-v="${m.id}">Взять колонку</button><button class="mini" data-act="dec" data-v="${m.id}">Отказать</button>`}

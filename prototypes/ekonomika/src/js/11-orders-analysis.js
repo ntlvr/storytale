@@ -3,7 +3,7 @@
 function ordExp(o){const r=rarIdx(o.sk.reduce((a,k)=>a+sk(k),0)/o.sk.length*8+12);const pay=(o.pay[0]+(o.pay[1]-o.pay[0])*Math.pow(r/8,1.5))*em();return {pay,ph:pay/o.h}}
 const ORD_CUT=.4; // «копеечный» = меньше 40% от лучшего доступного кр/ч
 function ordBestPh(L){return Math.max(0,...L.filter(o=>ordLv(o.sk)>=(o.req||1)).map(o=>ordExp(o).ph))}
-function refreshBoard(){let pool=ORD.filter(o=>o.ok(S)&&cliOk(o.c));if(!pool.length){S.board=[];return}const n=3+(S.job.p==='rep'?1:0)+(S.fame>=30?1:0);S.board=[];
+function refreshBoard(){let pool=ORD.filter(o=>o.ok(S)&&cliOk(o.c));if(!pool.length){S.board=[];return}const n=3+(S.job.p==='rep'?1:0)+(S.fame>=30?1:0)+(eqOn('r_typew')?2:0);S.board=[];
  if(S.ordBest){const best=ordBestPh(pool);const good=pool.filter(o=>ordExp(o).ph>=best*ORD_CUT);if(good.length)pool=good}
  const can=pool.filter(o=>ordLv(o.sk)>=o.req);
  for(let i=0;i<n;i++){const o=i===0&&can.length?pick(can):pick(pool);S.board.push({id:++S.uid,c:o.c,t:o.id,n:o.n,h:o.h,sk:o.sk,pay:o.pay,jr:o.jr,req:o.req,g:pick(genresOpen())})}}
@@ -58,7 +58,7 @@ function unburn(){if(!bkOn('master')||S.w-(PC().unburnW||-999)<260||!(S.burntMs|
 const ASH_MAX=10,ashTier=()=>perkOn('burner')?Math.min(50,5*(S.ash||0)):Math.min(ASH_MAX,S.ash||0);
 function burnMs(id){const ms=S.mss.find(m=>m.id===id);if(!ms||ms.stat==='signed'||ms.subs.length)return;
  const b=ownBook(ms);const gg=perkOn('gogol');const x=bkXP(b)*.6*OWN_K*(gg?1:.5),s0=S.sk[b.k],s1=S.sk[b.k2];addXP(b.k,x);addXP(b.k2,x);const g0=S.sk[b.k]-s0,g1=S.sk[b.k2]-s1;if(ms.g)S.gxp[ms.g]=(S.gxp[ms.g]||0)+.5;
- const br=bkOn('bradbury');const i0=S.insp;S.insp=Math.min(inspCap(),S.insp+25*(br?3:1));S.ash=(S.ash||0)+(br?2:1)*(gg?2:1)*((S.cab||[]).includes('f_fire')?2:1);if(gg){S.fame+=15;log('Наследство Гоголя: о сожжённой рукописи ходят легенды. +15 известности.',1)}checkStyle();S.burnt=(S.burnt||[]);S.burnt.push(ms.title);(S.burntMs=S.burntMs||[]).push(JSON.parse(JSON.stringify(ms)));
+ const br=bkOn('bradbury');const i0=S.insp;S.insp=Math.min(inspCap(),S.insp+25*(br?3:1));S.ash=(S.ash||0)+(br?2:1)*(gg?2:1)*((S.cab||[]).includes('f_fire')?2:1);if(gg){S.fame+=15;log('Наследство Гоголя: о сожжённой рукописи ходят легенды. +15 известности.',1)}checkStyle();S.burnt=(S.burnt||[]);S.burnt.push(ms.title);(S.burntMs=S.burntMs||[]).push(Object.assign(JSON.parse(JSON.stringify(ms)),{burnW:S.w}));if(eqOn('a_poker')&&ms.r>=4){const G=PC().pokerG=PC().pokerG||{};G[ms.g]=(G[ms.g]||0)+5;log(`Кочерга: потолок карточек в жанре ${ms.g} +5% навсегда.`,1)}
  S.mss=S.mss.filter(m=>m!==ms);S.mail=S.mail.filter(m=>m.ms!==ms.id);
  log(`Сжёг рукопись «${esc(ms.title)}» в печке. ${SKN[b.k]} +${g0.toFixed(1)}, ${SKN[b.k2]} +${g1.toFixed(1)} опыта, вдохновение +${inspCostShow(S.insp-i0)}. Пепел: ${S.ash}${S.ash<=ASH_MAX?' (+1% к шансу поднять тир навсегда)':' (больше не прибавляет)'}.`,1)}
 function ownBook(ms){const P=ms.P||{};const ks=SK.slice().sort((a,b)=>(P[b]||0)-(P[a]||0));return {id:'own_'+ms.id,own:1,t:ms.title,a:S.name,k:ks[0],k2:ks[1],h:20+3*ms.r,pg:0,y:year(),g:ms.g,r:ms.r}}
