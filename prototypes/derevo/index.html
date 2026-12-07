@@ -43,6 +43,8 @@ svg#svg.drag{cursor:grabbing}
 .nd.cur circle.body{stroke:var(--gold);stroke-width:4}
 .nd{cursor:grab}.hub{cursor:grab}
 .arr{opacity:.85}.arr.fk{fill:var(--red)!important}.arr.hi{fill:var(--gold)!important;opacity:1}
+.edge.all{stroke-width:8;opacity:.9}.nd text.allb{font:400 12px 'Special Elite',monospace;fill:var(--ink)}
+.allin{stroke:var(--bg);stroke-width:3;pointer-events:none}
 .edge.hi{stroke:var(--gold)!important;opacity:1;stroke-width:5}
 .dim{opacity:.18}
 .nd{cursor:pointer}
@@ -88,7 +90,7 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 <div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Узлы и ветки таскай мышкой. Связь: тяни от кружка «+» у узла к новому родителю (или включи «Связывать»). Клик по любой линии (и от названия ветки тоже) — отцепить узел, он повиснет отдельно. Двойной клик по пустому месту — новое умение. Колесо — зум, пустое место — двигать карту. Правки сохраняются и видны Claude.</p></div>
 <div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
 <div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div>
-<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div>Взять узел можно, если взят любой из узлов, от которых к нему идёт линия.</div></div>
+<div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--mute)" stroke-width="8"/><line x1="2" y1="13" x2="24" y2="13" stroke="var(--bg)" stroke-width="3"/></svg>двойная линия: нужны все родители</div><div>Обычно хватит любого из узлов, от которых к нему идёт линия.</div></div>
 <div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
 <aside class="side" id="side" aria-hidden="true"></aside>
 <script type="application/json" id="data">{
@@ -1106,8 +1108,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KN=['обычное','заметное','ключевое'];
 const base=id=>D.nodes.find(x=>x.id===id);
-const FIELDS=['n','d','c','t','b','r','k','tg','f','mx','note'];const CMP=['n','d','c','t','b','r','k','tg','f','mx'];
-const DEF=k=>k==='r'||k==='tg'||k==='f'?'-':k==='k'?0:k==='mx'?1:'';
+const FIELDS=['n','d','c','t','b','r','k','tg','f','mx','rq','note'];const CMP=['n','d','c','t','b','r','k','tg','f','mx','rq'];
+const DEF=k=>k==='r'||k==='tg'||k==='f'?'-':k==='k'?0:k==='mx'?1:k==='rq'?'any':'';
 const node=id=>{const b=base(id),e=ED[id]||{};if(!b&&!e.neu)return null;const o=Object.assign({k:0},b||{});for(const k of FIELDS)if(e[k]!=null&&e[k]!=='')o[k]=e[k];if(o.r==='-')delete o.r;if(o.tg==='-')delete o.tg;if(o.f==='-')delete o.f;o.mx=+o.mx||1;o.k=+o.k||0;o.t=+o.t||1;o.id=id;o.del=!!e.del;o.neu=!!e.neu;
  if(e.x!=null){o.px=+e.x;o.py=+e.y}
  o.ed=!!e.neu||CMP.some(k=>e[k]!=null&&b&&String(e[k])!==String(b[k]??DEF(k)));return o};
@@ -1147,9 +1149,10 @@ function render(){
  C.forEach((c,i)=>{const h=P['hub:'+c.id];el('line',{class:'edge'+(bld?' dim':''),x1:0,y1:0,x2:h.x,y2:h.y,stroke:col(i)},EG)});
  N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id]||x.r==='~')return;let ps=PAR(x).filter(p=>P[p]&&N.find(z=>z.id===p));if(!ps.length)ps=[''];
   ps.forEach(p=>{const from=p?P[p]:P['hub:'+x.b];const key=x.id+'|'+p;
-  const cls='edge'+(isFk(x,p)?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':'')+(selEdge===key?' sel':'');
+  const all=x.rq==='all'&&PAR(x).length>1;const cls='edge'+(all?' all':'')+(isFk(x,p)?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':'')+(selEdge===key?' sel':'');
   el('line',{class:cls,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y,stroke:col(p?ci(N.find(z=>z.id===p).b):i)},EG);
   {const dx=P[x.id].x-from.x,dy=P[x.id].y-from.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,mx=from.x+dx*.55,my=from.y+dy*.55;el('path',{class:'arr'+(isFk(x,p)?' fk':'')+(hiEdge.has(key)?' hi':bld?' dim':''),d:`M${mx+ux*9},${my+uy*9} L${mx-ux*7-uy*8},${my-uy*7+ux*8} L${mx-ux*7+uy*8},${my-uy*7-ux*8}Z`,fill:col(p?ci(N.find(z=>z.id===p).b):i)},EG)}
+  if(all)el('line',{class:'allin',x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y},EG);
   el('line',{class:'ehit','data-edge':key,x1:from.x,y1:from.y,x2:P[x.id].x,y2:P[x.id].y},EG)})});
  Object.entries(FG).forEach(([k,L])=>{if(L.length<2)return;L=L.filter(x=>P[x.id]);L.sort((a,b)=>Math.atan2(P[a.id].y,P[a.id].x)-Math.atan2(P[b.id].y,P[b.id].x));for(let i=1;i<L.length;i++){const a=P[L[i-1].id],b=P[L[i].id];el('line',{class:'or'+(bld?' dim':''),x1:a.x,y1:a.y,x2:b.x,y2:b.y},EG);const t=el('text',{class:'ort'+(bld?' dim':''),x:(a.x+b.x)/2,y:(a.y+b.y)/2+5},NG);t.textContent='или'}});
  const ce=el('g',{class:'center'},NG);el('circle',{cx:0,cy:0,r:44},ce);const ct=el('text',{x:0,y:6},ce);ct.textContent='Автор';
@@ -1161,6 +1164,7 @@ function render(){
   if(x.k===2)el('circle',{class:'k2o',r:r+7,stroke:col(i)},g);
   el('circle',{class:'body',r,fill:col(i)},g);
   const cs=el('text',{class:'cost',y:4},g);cs.textContent=x.c;
+  if(x.rq==='all'&&PAR(x).length>1){const bt=el('text',{class:'allb',y:-(r+(x.k===2?14:8))},g);bt.textContent='нужны все'}
   const out=Math.atan2(p.y,p.x);
   if(x.mx>1){const rr=r+(x.k===2?7:0)+6,sp=.38;for(let j=0;j<x.mx;j++){const an=out+Math.PI+(j-(x.mx-1)/2)*sp;el('circle',{class:'pip',r:4,cx:Math.cos(an)*rr,cy:Math.sin(an)*rr},g)}}
   const hr=r+(x.k===2?7:0)+12;const hx=Math.cos(out)*hr,hy=Math.sin(out)*hr;
@@ -1209,7 +1213,7 @@ svgEl.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pinch){if(pts.
  if(a.kind==='link'){const t=hitNode(e,a.id);if(a.mv&&t)link(a.id,t);else if(!a.mv)open(a.id);else render()}});
 svgEl.addEventListener('dblclick',e=>{if(e.target.closest('.nd,.hub'))return;const w=toWorld(e);let best=null,bd=1e18;C.forEach(c=>{const h=P['hub:'+c.id];const d=(h.x-w.x)**2+(h.y-w.y)**2;if(d<bd){bd=d;best=c.id}});N.filter(x=>P[x.id]).forEach(x=>{const d=(P[x.id].x-w.x)**2+(P[x.id].y-w.y)**2;if(d<bd){bd=d;best=x.b}});if(best)addNew(best,1,null,Math.round(w.x),Math.round(w.y))});
 function tip(e){const g=e.target.closest&&e.target.closest('.nd');const tp=$('tip');if(!g){tp.style.display='none';return}const x=node(g.dataset.id);if(!x)return;const B=BLD.find(b=>b.id===x.tg);const r=$('map').getBoundingClientRect();
- tp.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'}${B?` · <span class="g">${esc(B.n)}</span>`:''}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
+ tp.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'}${B?` · <span class="g">${esc(B.n)}</span>`:''}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}${x.rq==='all'&&PAR(x).length>1?' · нужны все родители':''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
  tp.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tp.offsetHeight>r.height)ly=r.height-tp.offsetHeight-8;tp.style.left=lx+'px';tp.style.top=ly+'px'}
 svgEl.addEventListener('pointerleave',()=>$('tip').style.display='none');
 function anc(id,target){const st=[target],seen=new Set();while(st.length){const t=st.pop();if(t===id)return true;if(seen.has(t)||seen.size>300)continue;seen.add(t);PAR(node(t)).forEach(p=>st.push(p))}return false}
@@ -1233,7 +1237,7 @@ function open(id){flushSave();cur=id;const x=node(id);if(!x)return;const b=base(
  <div><label for="fm">Уровней</label><select id="fm">${[1,2,3,4,5].map(t=>`<option ${x.mx===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
  <div class="row2" style="grid-template-columns:1fr 1fr"><div><label for="fb">Ветка</label><select id="fb">${brAll().map(r=>`<option value="${esc(r.id)}" ${r.id===x.b?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div>
  <div><label for="fg">Часть билда</label><select id="fg"><option value="-">нет</option>${BLD.map(r=>`<option value="${esc(r.id)}" ${r.id===x.tg?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div></div>
- <div class="row2" style="grid-template-columns:2fr 1fr"><div><label>Родители (хватит любого)</label><div id="pars"></div><select id="fr" aria-label="Добавить родителя"><option value="">+ добавить родителя…</option><option value="-">к началу ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&!anc(id,o.id)&&!PAR(x).includes(o.id)).map(o=>`<option value="${esc(o.id)}">${esc((brAll().find(b=>b.id===o.b)||{}).n||'')}: ${esc(o.n)}</option>`).join('')}</select></div>
+ <div class="row2" style="grid-template-columns:2fr 1fr"><div><label>Родители</label><div id="pars"></div><select id="fq" aria-label="Сколько родителей нужно" style="margin-bottom:6px"><option value="any" ${x.rq!=='all'?'selected':''}>хватит любого родителя</option><option value="all" ${x.rq==='all'?'selected':''}>нужны все родители</option></select><select id="fr" aria-label="Добавить родителя"><option value="">+ добавить родителя…</option><option value="-">к началу ветки</option>${allIds().map(node).filter(o=>o&&o.id!==id&&!anc(id,o.id)&&!PAR(x).includes(o.id)).map(o=>`<option value="${esc(o.id)}">${esc((brAll().find(b=>b.id===o.b)||{}).n||'')}: ${esc(o.n)}</option>`).join('')}</select></div>
  <div><label for="ff">Развилка «или»</label><select id="ff"><option value="-">нет</option>${['А','Б','В','Г'].map(l=>`<option ${x.f===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
  <p class="hint">Родителей может быть несколько: узел открывается, если взят любой из них. Добавить — тянуть «+» от узла на родителя, убрать — клик по линии и ✕. Стрелка на линии показывает от родителя к потомку. Развилка: все потомки одного родителя, у которых стоит буква (любая), — выбор одного из них. Если такой потомок один, выбора нет и линия обычная.</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
@@ -1245,7 +1249,7 @@ let svT=null,svId=null;function flushSave(){if(svT){clearTimeout(svT);svT=null;i
 document.addEventListener('input',ev=>{if(!cur||!ev.target.closest('#side')||ev.target.id==='fr')return;svId=cur;clearTimeout(svT);svT=setTimeout(()=>{svT=null;if(cur===svId&&$('fn')){ED[svId]=collect(svId);persist(svId);setSt('сохранено')}},700)});
 document.addEventListener('change',ev=>{if(!cur||!ev.target.closest('#side')||ev.target.id==='fr')return;svId=cur;clearTimeout(svT);svT=setTimeout(()=>{svT=null;if(cur===svId&&$('fn')){ED[svId]=collect(svId);persist(svId)}},50)});
 function close(){flushSave();$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null;render()}
-function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,mx:+$('fm').value,b:$('fb').value,r:FR===''?'-':FR,tg:$('fg').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
+function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,mx:+$('fm').value,b:$('fb').value,r:FR===''?'-':FR,rq:$('fq').value,tg:$('fg').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
  for(const k of CMP)if(!b||String(v[k])!==String(b[k]??DEF(k)))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;if(old.x!=null){e.x=old.x;e.y=old.y}return e}
 function addNew(b,t,r,x,y){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;if(x!=null){ED[id].x=x;ED[id].y=y}persist(id);open(id)}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
