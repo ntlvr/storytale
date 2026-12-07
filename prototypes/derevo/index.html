@@ -1220,10 +1220,10 @@ function link(child,target){const x=node(child);if(!x)return;const e=Object.assi
  ED[child]=e;persist(child);render()}
 function unlink(key){const [child,par]=String(key).split('|');const x=node(child);if(!x)return;const e=Object.assign({},ED[child]);const rest=par?PAR(x).filter(p=>p!==par):[];e.r=rest.length?rest.join(','):'~';ED[child]=e;selEdge=null;persist(child);render()}
 async function persist(id){render();if(!db)return;const e=ED[id];try{if(!e||!Object.keys(e).length)await db.doc('edits/'+id).delete();else await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
-function openHub(bid){cur=null;const c=brAll().find(b=>b.id===bid);const s=$('side');
+function openHub(bid){flushSave();cur=null;const c=brAll().find(b=>b.id===bid);const s=$('side');
  s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(c.n)}</h2><p class="hint">${esc(c.s||'')}</p><p class="hint">Тяни название ветки — переедет вся ветка.</p><div class="acts"><button class="btn pri" data-addb="${esc(bid)}">+ умение в начало ветки</button>${ED['hub_'+bid]?`<button class="btn" data-hubreset="${esc(bid)}">Вернуть ветку на место</button>`:''}</div>`;
  s.classList.add('open');s.setAttribute('aria-hidden','false')}
-function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);render();
+function open(id){flushSave();cur=id;const x=node(id);if(!x)return;const b=base(id);render();
  const s=$('side');s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(x.n)}</h2>
  <label for="fn">Название</label><input id="fn" value="${esc(x.n)}">
  <label for="fd">Что делает</label><textarea id="fd">${esc(x.d)}</textarea>
@@ -1238,10 +1238,13 @@ function open(id){cur=id;const x=node(id);if(!x)return;const b=base(id);render()
  <p class="hint">Родителей может быть несколько: узел открывается, если взят любой из них. Добавить — тянуть «+» от узла на родителя, убрать — клик по линии и ✕. Стрелка на линии показывает от родителя к потомку. Развилка: все потомки одного родителя, у которых стоит буква (любая), — выбор одного из них. Если такой потомок один, выбора нет и линия обычная.</p>
  <label for="fo">Заметка для Claude</label><textarea id="fo" class="note" placeholder="Что поменять, сомнения, идеи">${esc(x.note||'')}</textarea>
  ${b&&x.ed?`<p class="orig">Было: <b>${esc(b.n)}</b> · ${esc(b.d)} · цена ${esc(b.c)} · ярус ${esc(b.t)}</p>`:''}
- <div class="acts"><button class="btn pri" id="sv">Сохранить</button><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]&&ED[id].x!=null?`<button class="btn" id="rp">Вернуть на место</button>`:''}${ED[id]&&CMP.concat(['note','del','neu']).some(k=>ED[id][k]!=null)?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
+ <div class="acts"><button class="btn pri" id="sv">Сохранить</button><span class="hint" style="align-self:center">правки сохраняются сами</span><button class="btn" data-addafter="${esc(id)}">+ умение после этого</button>${ED[id]&&ED[id].x!=null?`<button class="btn" id="rp">Вернуть на место</button>`:''}${ED[id]&&CMP.concat(['note','del','neu']).some(k=>ED[id][k]!=null)?`<button class="btn" id="rs">${x.neu?'Удалить новое':'Вернуть как было'}</button>`:''}${!x.neu?`<button class="btn red" id="dl">${x.del?'Не убирать':'Предложить убрать'}</button>`:''}</div>`;
  FR=x.r==='~'?'~':PAR(x).join(',');drawPars();s.classList.add('open');s.setAttribute('aria-hidden','false')}
 let FR='';function drawPars(){const L=FR&&FR!=='~'?FR.split(','):[];$('pars').innerHTML=(L.length?L.map(p=>{const o=node(p);return `<button class="chip" data-rmpar="${esc(p)}">${esc(o?o.n:p)} ✕</button>`}).join(''):`<span class="hint">${FR==='~'?'отцеплен, ни к чему':'начало ветки'}</span>`)}
-function close(){$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null;render()}
+let svT=null,svId=null;function flushSave(){if(svT){clearTimeout(svT);svT=null;if(svId&&$('fn')){const e=collect(svId);ED[svId]=e;persist(svId)}}}
+document.addEventListener('input',ev=>{if(!cur||!ev.target.closest('#side')||ev.target.id==='fr')return;svId=cur;clearTimeout(svT);svT=setTimeout(()=>{svT=null;if(cur===svId&&$('fn')){ED[svId]=collect(svId);persist(svId);setSt('сохранено')}},700)});
+document.addEventListener('change',ev=>{if(!cur||!ev.target.closest('#side')||ev.target.id==='fr')return;svId=cur;clearTimeout(svT);svT=setTimeout(()=>{svT=null;if(cur===svId&&$('fn')){ED[svId]=collect(svId);persist(svId)}},50)});
+function close(){flushSave();$('side').classList.remove('open');$('side').setAttribute('aria-hidden','true');cur=null;render()}
 function collect(id){const b=base(id),old=ED[id]||{};const v={n:$('fn').value.trim(),d:$('fd').value.trim(),c:+$('fc').value,t:+$('ft').value,k:+$('fk').value,mx:+$('fm').value,b:$('fb').value,r:FR===''?'-':FR,tg:$('fg').value,f:$('ff').value,note:$('fo').value.trim()};const e={};
  for(const k of CMP)if(!b||String(v[k])!==String(b[k]??DEF(k)))e[k]=v[k];if(v.note)e.note=v.note;if(old.del)e.del=true;if(old.neu||!b)e.neu=true;if(old.x!=null){e.x=old.x;e.y=old.y}return e}
 function addNew(b,t,r,x,y){const id='new_'+Date.now().toString(36);ED[id]={neu:true,n:'Новое умение',d:'',c:1,k:0,t,b};if(r)ED[id].r=r;if(x!=null){ED[id].x=x;ED[id].y=y}persist(id);open(id)}
