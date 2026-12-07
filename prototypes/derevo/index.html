@@ -26,6 +26,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .bld.on{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .st{font-size:12px;color:var(--mute)}.st.err{color:var(--red)}
+#st{display:inline-block;width:27ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .map{position:relative;overflow:hidden;touch-action:none}
 svg#svg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
 svg#svg.drag{cursor:grabbing}
@@ -37,7 +38,7 @@ svg#svg.drag{cursor:grabbing}
 .chip{min-height:32px;margin:0 6px 6px 0;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:16px;cursor:pointer;font-size:14px}.chip:hover{border-color:var(--red);color:var(--red)}
 .ghost{stroke:var(--gold);stroke-width:3;stroke-dasharray:6 6}
 .cut{cursor:pointer}.cut circle{fill:var(--red);stroke:var(--bg);stroke-width:3}.cut text{fill:var(--bg);font:700 15px sans-serif;text-anchor:middle;pointer-events:none}
-.handle{opacity:0;cursor:crosshair;transition:opacity .12s}.handle circle{fill:var(--gold);stroke:var(--bg);stroke-width:2}.handle text{fill:var(--bg)!important;stroke:none!important;font:700 14px sans-serif!important;text-anchor:middle}
+.handle{opacity:0;cursor:crosshair}.handle circle{fill:var(--gold);stroke:var(--bg);stroke-width:2}.handle text{fill:var(--bg)!important;stroke:none!important;font:700 14px sans-serif!important;text-anchor:middle}
 .handle{pointer-events:none}.nd:hover .handle,.nd.cur .handle{opacity:1;pointer-events:auto}
 .nd.drop circle.body,.hub.drop rect{stroke:var(--gold)!important;stroke-width:5}
 .nd.cur circle.body{stroke:var(--gold);stroke-width:4}
@@ -1118,7 +1119,9 @@ const allIds=()=>[...D.nodes.map(x=>x.id),...Object.keys(ED).filter(k=>ED[k].neu
 const clusters=()=>view==='gen'?D.branches.map(b=>({id:b.id,n:b.n,s:b.s,a:b.a})):D.genres.map(g=>({id:g.id,n:g.n,s:'уровень жанра 1/3/5/7/10'}));
 const BLD=D.builds||[];
 const brAll=()=>[...D.branches,...D.genres];
-function setSt(t,err){const s=$('st');s.textContent=t;s.className='st'+(err?' err':'')}
+function setSt(t,err){const s=$('st');if(s.textContent!==t)s.textContent=t;s.title=t;s.className='st'+(err?' err':'')}
+/* перерисовка не чаще раза за кадр */
+let rq=0;function req(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function wrap(t,n){const w=String(t).split(' '),L=[];let s='';for(const x of w){if(s&&(s+' '+x).length>n){L.push(s);s=x}else s=s?s+' '+x:x}if(s)L.push(s);return L.slice(0,3)}
 const R0=150,RS=150,HUB=200;
@@ -1135,7 +1138,7 @@ function layout(N,C){P={};const span=2*Math.PI/C.length;
  N.forEach(x=>{if(x.px!=null){P[x.id]={x:x.px,y:x.py}}});
  for(let k=0;k<3;k++)N.forEach(x=>{if(P[x.id])return;const p=PAR(x).find(q=>P[q]);const h=P['hub:'+x.b];const o=p?P[p]:h;if(!o)return;const d=Math.hypot(o.x,o.y)||1;P[x.id]={x:o.x+o.x/d*140,y:o.y+o.y/d*140}})}
 let N=[],C=[];
-function render(){
+function render(){if(rq){cancelAnimationFrame(rq);rq=0}
  document.querySelectorAll('.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  $('blds').innerHTML=view==='gen'?['',...BLD.map(b=>b.id)].map(id=>`<button class="tab bld${bld===id?' on':''}" data-bld="${id}">${id?esc(BLD.find(b=>b.id===id).n):'нет'}</button>`).join(' '):'';
@@ -1183,6 +1186,8 @@ let zt=null;function smoothZoom(f){const r=$('map').getBoundingClientRect();let 
 function toWorld(e){const r=$('map').getBoundingClientRect();return{x:vb.x+vb.w*(e.clientX-r.left)/r.width,y:vb.y+vb.h*(e.clientY-r.top)/r.height}}
 function hitNode(e,skip){const els=document.elementsFromPoint(e.clientX,e.clientY);for(const q of els){const g=q.closest&&q.closest('.nd,.hub');if(g&&g.dataset.id!==skip){return g.dataset.id||('hub:'+g.dataset.hub)}}return null}
 const svgEl=$('svg');
+/* окно поменяло размер: держим тот же масштаб и центр, без рывка */
+let lastSz=null;new ResizeObserver(()=>{const r=$('map').getBoundingClientRect();if(!r.width||!r.height)return;if(vb&&lastSz){const k=vb.w/lastSz.w,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2,w=r.width*k,h=r.height*k;vb={x:cx-w/2,y:cy-h/2,w,h};applyVB()}lastSz={w:r.width,h:r.height}}).observe($('map'));
 svgEl.addEventListener('wheel',e=>{e.preventDefault();const r=$('map').getBoundingClientRect();const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomAt(Math.exp(dy*0.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 const pts=new Map();let pinch=null;
 svgEl.addEventListener('pointerdown',e=>{svgEl.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1200,11 +1205,11 @@ svgEl.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.point
  const moved=Math.abs(e.clientX-act.x0)+Math.abs(e.clientY-act.y0)>4;if(moved)act.mv=true;if(!act.mv)return;
  const w=toWorld(e);
  if(act.kind==='pan'){const r=$('map').getBoundingClientRect();vb.x=act.vb.x-(e.clientX-act.x0)*vb.w/r.width;vb.y=act.vb.y-(e.clientY-act.y0)*vb.h/r.height;applyVB();svgEl.classList.add('drag');return}
- if(act.kind==='node'){const x=w.x-act.ox,y=w.y-act.oy;ED[act.id]=Object.assign({},ED[act.id],{x:Math.round(x),y:Math.round(y)});render();return}
- if(act.kind==='hub'){const dx=w.x-act.w0.x,dy=w.y-act.w0.y;ED['hub_'+act.id]=Object.assign({},ED['hub_'+act.id],{x:Math.round(act.start.x+dx),y:Math.round(act.start.y+dy)});act.kids.forEach(k=>{ED[k.id]=Object.assign({},ED[k.id],{x:Math.round(k.x+dx),y:Math.round(k.y+dy)})});render();return}
- if(act.kind==='link'){act.mx=w.x;act.my=w.y;act.drop=hitNode(e,act.id);render();return}});
+ if(act.kind==='node'){const x=w.x-act.ox,y=w.y-act.oy;ED[act.id]=Object.assign({},ED[act.id],{x:Math.round(x),y:Math.round(y)});req();return}
+ if(act.kind==='hub'){const dx=w.x-act.w0.x,dy=w.y-act.w0.y;ED['hub_'+act.id]=Object.assign({},ED['hub_'+act.id],{x:Math.round(act.start.x+dx),y:Math.round(act.start.y+dy)});act.kids.forEach(k=>{ED[k.id]=Object.assign({},ED[k.id],{x:Math.round(k.x+dx),y:Math.round(k.y+dy)})});req();return}
+ if(act.kind==='link'){act.mx=w.x;act.my=w.y;act.drop=hitNode(e,act.id);req();return}});
 svgEl.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pinch){if(pts.size<2)pinch=null;return}
- const a=act;act=null;svgEl.classList.remove('drag');if(!a)return;
+ const a=act;act=null;if(SNAP)queueMicrotask(applySnap);svgEl.classList.remove('drag');if(!a)return;
  if(a.kind==='cut'){unlink(a.id);return}
  if(a.kind==='edge'){selEdge=selEdge===a.id?null:a.id;render();return}
  if(a.kind==='pan'){if(!a.mv&&selEdge){selEdge=null;render()}return}
@@ -1223,7 +1228,13 @@ function link(child,target){const x=node(child);if(!x)return;const e=Object.assi
  const b=base(child);for(const k of['r','b','t'])if(b&&String(e[k])===String(b[k]??DEF(k)))delete e[k];
  ED[child]=e;persist(child);render()}
 function unlink(key){const [child,par]=String(key).split('|');const x=node(child);if(!x)return;const e=Object.assign({},ED[child]);const rest=par?PAR(x).filter(p=>p!==par):[];e.r=rest.length?rest.join(','):'~';ED[child]=e;selEdge=null;persist(child);render()}
-async function persist(id){render();if(!db)return;const e=ED[id];try{if(!e||!Object.keys(e).length)await db.doc('edits/'+id).delete();else await db.doc('edits/'+id).set(Object.assign({},e,{at:Date.now()}));setSt('сохранено')}catch(err){setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
+/* свои ещё не подтверждённые записи: устаревший снимок базы их не откатывает */
+const PEND=new Map();let SNAP=null;
+async function persist(id){req();if(!db)return;const e=ED[id];const at=Date.now(),del=!e||!Object.keys(e).length;PEND.set(id,{at,del});try{if(del)await db.doc('edits/'+id).delete();else await db.doc('edits/'+id).set(Object.assign({},e,{at}));setSt('сохранено')}catch(err){PEND.delete(id);setSt('Не сохранилось: '+(err.message||'ошибка'),1)}}
+function applySnap(){const snap=SNAP;if(!snap||act)return;SNAP=null;const next={},seen=new Set(),now=Date.now();
+ snap.docs.forEach(d=>{const v=d.data();seen.add(d.id);const p=PEND.get(d.id);if(p&&!p.del&&+v.at>=p.at)PEND.delete(d.id);delete v.at;next[d.id]=v});
+ PEND.forEach((p,id)=>{if(p.del&&!seen.has(id)||now-p.at>15000){PEND.delete(id);return}if(p.del)delete next[id];else if(ED[id])next[id]=ED[id]});
+ ED=next;req()}
 function openHub(bid){flushSave();cur=null;const c=brAll().find(b=>b.id===bid);const s=$('side');
  s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(c.n)}</h2><p class="hint">${esc(c.s||'')}</p><p class="hint">Тяни название ветки — переедет вся ветка.</p><div class="acts"><button class="btn pri" data-addb="${esc(bid)}">+ умение в начало ветки</button>${ED['hub_'+bid]?`<button class="btn" data-hubreset="${esc(bid)}">Вернуть ветку на место</button>`:''}</div>`;
  s.classList.add('open');s.setAttribute('aria-hidden','false')}
@@ -1274,6 +1285,6 @@ render();
 (async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){render();return}
  const timer=setTimeout(()=>setSt('База отвечает долго…',1),10000);
- db.collection('edits').onSnapshot(snap=>{clearTimeout(timer);if(act)return;const next={};snap.docs.forEach(d=>{const v=d.data();delete v.at;next[d.id]=v});ED=next;render()},err=>{clearTimeout(timer);setSt('База недоступна: '+(err.message||'ошибка'),1)});})();
+ db.collection('edits').onSnapshot(snap=>{clearTimeout(timer);SNAP=snap;applySnap()},err=>{clearTimeout(timer);setSt('База недоступна: '+(err.message||'ошибка'),1)});})();
 }
 </script></body></html>
