@@ -42,6 +42,11 @@ svg#svg.drag{cursor:grabbing}
 .handle{pointer-events:none}.nd:hover .handle,.nd.cur .handle{opacity:1;pointer-events:auto}
 .nd.drop circle.body,.hub.drop rect{stroke:var(--gold)!important;stroke-width:5}
 .nd.cur circle.body{stroke:var(--gold);stroke-width:4}
+.nd.sel circle.body{stroke:#7fd3ff;stroke-width:5}.nd.sel .glow{opacity:.5;fill:#7fd3ff}
+.selbox{fill:#7fd3ff22;stroke:#7fd3ff;stroke-width:2;stroke-dasharray:8 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.selbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:none;gap:8px;align-items:center;background:#1f1a14f0;border:1px solid #7fd3ff;border-radius:10px;padding:8px 12px;font-size:14px;white-space:nowrap}
+.selbar.on{display:flex}.selbar b{color:#7fd3ff}
+.map.sel svg{cursor:crosshair}
 .nd{cursor:grab}.hub{cursor:grab}
 .arr{opacity:.85}.arr.fk{fill:var(--red)!important}.arr.hi{fill:var(--gold)!important;opacity:1}
 .edge.all{stroke-width:8;opacity:.9}.nd text.allb{font:400 12px 'Special Elite',monospace;fill:var(--ink)}
@@ -88,9 +93,9 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 @media(max-width:600px){.side{top:auto;height:82vh;width:100%;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%)}.leg{display:none}}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style></head><body>
-<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Узлы и ветки таскай мышкой. Связь: тяни от кружка «+» у узла к новому родителю (или включи «Связывать»). Клик по любой линии (и от названия ветки тоже) — отцепить узел, он повиснет отдельно. Двойной клик по пустому месту — новое умение. Колесо — зум, пустое место — двигать карту. Правки сохраняются и видны Claude.</p></div>
-<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
-<div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div>
+<div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Узлы и ветки таскай мышкой. Связь: тяни от кружка «+» у узла к новому родителю (или включи «Связывать»). Клик по любой линии (и от названия ветки тоже) — отцепить узел, он повиснет отдельно. Двойной клик по пустому месту — новое умение. Колесо — зум, пустое место — двигать карту. Несколько узлов: режим «Выделять» или Shift — рамка по пустому месту, Ctrl/Shift-клик добавляет узел; тяни любой выделенный — едут все; Delete — удалить. Правки сохраняются и видны Claude.</p></div>
+<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><button class="tab" data-mode="select" title="Тяни рамку по пустому месту. Shift+рамка работает в любом режиме">Выделять</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
+<div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div><div class="selbar" id="selbar" role="toolbar" aria-label="Выделенные умения"></div>
 <div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--mute)" stroke-width="8"/><line x1="2" y1="13" x2="24" y2="13" stroke="var(--bg)" stroke-width="3"/></svg>двойная линия: нужны все родители</div><div>Обычно хватит любого из узлов, от которых к нему идёт линия.</div></div>
 <div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
 <aside class="side" id="side" aria-hidden="true"></aside>
@@ -967,6 +972,7 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 const D=JSON.parse(document.getElementById('data').textContent);
 const NS='http://www.w3.org/2000/svg';
 let ED={},db=null,view='gen',cur=null,bld='',vb=null,P={},mode='move',selEdge=null,act=null;
+const SEL=new Set();let UNDO=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KN=['обычное','заметное','ключевое'];
@@ -1024,7 +1030,7 @@ function render(){if(rq){cancelAnimationFrame(rq);rq=0}
  C.forEach((c,i)=>{const h=P['hub:'+c.id];const g=el('g',{class:'hub'+(act&&act.drop==='hub:'+c.id?' drop':''),transform:`translate(${h.x},${h.y})`,tabindex:0,'data-hub':c.id,role:'button','aria-label':'Ветка '+c.n},NG);
   const wd=Math.max(110,c.n.length*11+24);el('rect',{x:-wd/2,y:-20,width:wd,height:40,rx:8,stroke:col(i)},g);const t=el('text',{x:0,y:6},g);t.textContent=c.n});
  N.forEach(x=>{const i=ci(x.b);if(i<0||!P[x.id])return;const p=P[x.id],r=[14,20,22][x.k];
-  const g=el('g',{class:'nd k'+x.k+(x.ed?' ed':'')+(x.del?' del':'')+(cur===x.id?' cur':'')+(act&&act.drop===x.id?' drop':'')+(hiSet.has(x.id)?' hi':bld&&!hiSet.has(x.id)?' dim':''),transform:`translate(${p.x},${p.y})`,tabindex:0,role:'button','data-id':x.id,'aria-label':x.n},NG);
+  const g=el('g',{class:'nd k'+x.k+(x.ed?' ed':'')+(x.del?' del':'')+(cur===x.id?' cur':'')+(SEL.has(x.id)?' sel':'')+(act&&act.drop===x.id?' drop':'')+(hiSet.has(x.id)?' hi':bld&&!hiSet.has(x.id)?' dim':''),transform:`translate(${p.x},${p.y})`,tabindex:0,role:'button','data-id':x.id,'aria-label':x.n},NG);
   el('circle',{class:'glow',r:r+(x.k===2?14:8)},g);
   if(x.k===2)el('circle',{class:'k2o',r:r+7,stroke:col(i)},g);
   el('circle',{class:'body',r,fill:col(i)},g);
@@ -1037,6 +1043,8 @@ function render(){if(rq){cancelAnimationFrame(rq);rq=0}
   const L=wrap(x.n+(x.mx>1?' ×'+x.mx:''),14),down=Math.sin(out)>-0.3;const y0=down?r+(x.k===2?28:20):-(r+(x.k===2?14:10))-(L.length-1)*18;
   L.forEach((s,j)=>{const t=el('text',{class:'lbl',y:y0+j*18},g);t.textContent=s})});
  if(act&&act.kind==='link'){el('line',{class:'ghost',x1:act.sx,y1:act.sy,x2:act.mx,y2:act.my},G)}
+ if(act&&act.kind==='box'&&act.mv){const b=boxOf(act);el('rect',{class:'selbox',x:b.x1,y:b.y1,width:b.x2-b.x1,height:b.y2-b.y1},G)}
+ drawSelBar();
  if(selEdge){const [sc,sp]=selEdge.split('|');const x=N.find(z=>z.id===sc);if(x&&P[x.id]){const par=sp&&P[sp]?P[sp]:P['hub:'+x.b];const mx=(par.x+P[x.id].x)/2,my=(par.y+P[x.id].y)/2;const g=el('g',{class:'cut','data-cut':selEdge,transform:`translate(${mx},${my})`},G);el('circle',{r:15},g);const t=el('text',{y:5},g);t.textContent='✕'}}
  if(!vb)fit();else applyVB();
  const nb=$('bnote');const B=BLD.find(b=>b.id===bld);if(B&&view==='gen'){const L=N.filter(x=>x.tg===bld&&!x.del);nb.style.display='block';nb.innerHTML=`<b>${esc(B.n)}</b>: ${esc(B.s)}. Части билда лежат в разных ветках (${[...new Set(L.map(x=>(D.branches.find(b=>b.id===x.b)||{}).n))].join(', ')}), игрок собирает их сам вместе со статами, предметами и перками.`}else nb.style.display='none';
@@ -1057,9 +1065,13 @@ svgEl.addEventListener('pointerdown',e=>{svgEl.setPointerCapture(e.pointerId);pt
  const w=toWorld(e);const h=e.target.closest('.handle'),nd=e.target.closest('.nd'),hub=e.target.closest('.hub'),cut=e.target.closest('.cut'),eh=e.target.closest('.ehit');
  if(cut){act={kind:'cut',id:cut.dataset.cut};return}
  if(h||(nd&&mode==='link')){const id=(h||nd).dataset.handle||nd.dataset.id;act={kind:'link',id,sx:P[id].x,sy:P[id].y,mx:w.x,my:w.y,mv:false,x0:e.clientX,y0:e.clientY};return}
- if(nd){const id=nd.dataset.id;act={kind:'node',id,ox:w.x-P[id].x,oy:w.y-P[id].y,mv:false,x0:e.clientX,y0:e.clientY};return}
+ const mod=e.shiftKey||e.ctrlKey||e.metaKey;
+ if(nd){const id=nd.dataset.id;if(mod||mode==='select'&&!SEL.has(id)){act={kind:'tog',id,mv:false,x0:e.clientX,y0:e.clientY};return}
+  if(SEL.has(id)&&SEL.size>1){act={kind:'group',id,w0:w,start:[...SEL].filter(k=>P[k]).map(k=>({id:k,x:P[k].x,y:P[k].y})),mv:false,x0:e.clientX,y0:e.clientY};return}
+  act={kind:'node',id,ox:w.x-P[id].x,oy:w.y-P[id].y,mv:false,x0:e.clientX,y0:e.clientY};return}
  if(hub){const id=hub.dataset.hub;act={kind:'hub',id,w0:w,start:{...P['hub:'+id]},kids:N.filter(x=>x.b===id).map(x=>({id:x.id,x:P[x.id].x,y:P[x.id].y})),mv:false,x0:e.clientX,y0:e.clientY};return}
  if(eh){act={kind:'edge',id:eh.dataset.edge,mv:false,x0:e.clientX,y0:e.clientY};return}
+ if(mode==='select'||mod){act={kind:'box',w0:w,w1:w,add:mod,mv:false,x0:e.clientX,y0:e.clientY};return}
  act={kind:'pan',vb:{...vb},x0:e.clientX,y0:e.clientY,mv:false}});
 svgEl.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=$('map').getBoundingClientRect();zoomAt(pinch.d/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;return}
@@ -1069,16 +1081,32 @@ svgEl.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.point
  if(act.kind==='pan'){const r=$('map').getBoundingClientRect();vb.x=act.vb.x-(e.clientX-act.x0)*vb.w/r.width;vb.y=act.vb.y-(e.clientY-act.y0)*vb.h/r.height;applyVB();svgEl.classList.add('drag');return}
  if(act.kind==='node'){const x=w.x-act.ox,y=w.y-act.oy;ED[act.id]=Object.assign({},ED[act.id],{x:Math.round(x),y:Math.round(y)});req();return}
  if(act.kind==='hub'){const dx=w.x-act.w0.x,dy=w.y-act.w0.y;ED['hub_'+act.id]=Object.assign({},ED['hub_'+act.id],{x:Math.round(act.start.x+dx),y:Math.round(act.start.y+dy)});act.kids.forEach(k=>{ED[k.id]=Object.assign({},ED[k.id],{x:Math.round(k.x+dx),y:Math.round(k.y+dy)})});req();return}
- if(act.kind==='link'){act.mx=w.x;act.my=w.y;act.drop=hitNode(e,act.id);req();return}});
+ if(act.kind==='link'){act.mx=w.x;act.my=w.y;act.drop=hitNode(e,act.id);req();return}
+ if(act.kind==='box'){act.w1=w;req();return}
+ if(act.kind==='group'){const dx=w.x-act.w0.x,dy=w.y-act.w0.y;act.start.forEach(k=>{ED[k.id]=Object.assign({},ED[k.id],{x:Math.round(k.x+dx),y:Math.round(k.y+dy)})});req();return}});
 svgEl.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pinch){if(pts.size<2)pinch=null;return}
  const a=act;act=null;if(SNAP)queueMicrotask(applySnap);svgEl.classList.remove('drag');if(!a)return;
  if(a.kind==='cut'){unlink(a.id);return}
  if(a.kind==='edge'){selEdge=selEdge===a.id?null:a.id;render();return}
- if(a.kind==='pan'){if(!a.mv&&selEdge){selEdge=null;render()}return}
+ if(a.kind==='pan'){if(!a.mv&&(selEdge||SEL.size)){selEdge=null;SEL.clear();render()}return}
+ if(a.kind==='tog'){if(!a.mv){SEL.has(a.id)?SEL.delete(a.id):SEL.add(a.id);render()}return}
+ if(a.kind==='group'){if(a.mv)a.start.forEach(k=>persist(k.id));else open(a.id);return}
+ if(a.kind==='box'){if(!a.add)SEL.clear();if(a.mv){const b=boxOf(a);N.forEach(x=>{const p=P[x.id];if(p&&C.some(c=>c.id===x.b)&&p.x>=b.x1&&p.x<=b.x2&&p.y>=b.y1&&p.y<=b.y2)SEL.add(x.id)})}render();return}
  if(a.kind==='node'){if(a.mv)persist(a.id);else open(a.id);return}
  if(a.kind==='hub'){if(a.mv){persist('hub_'+a.id);a.kids.forEach(k=>persist(k.id))}else openHub(a.id);return}
  if(a.kind==='link'){const t=hitNode(e,a.id);if(a.mv&&t)link(a.id,t);else if(!a.mv)open(a.id);else render()}});
 svgEl.addEventListener('dblclick',e=>{if(e.target.closest('.nd,.hub'))return;const w=toWorld(e);let best=null,bd=1e18;C.forEach(c=>{const h=P['hub:'+c.id];const d=(h.x-w.x)**2+(h.y-w.y)**2;if(d<bd){bd=d;best=c.id}});N.filter(x=>P[x.id]).forEach(x=>{const d=(P[x.id].x-w.x)**2+(P[x.id].y-w.y)**2;if(d<bd){bd=d;best=x.b}});if(best)addNew(best,1,null,Math.round(w.x),Math.round(w.y))});
+function boxOf(a){return{x1:Math.min(a.w0.x,a.w1.x),y1:Math.min(a.w0.y,a.w1.y),x2:Math.max(a.w0.x,a.w1.x),y2:Math.max(a.w0.y,a.w1.y)}}
+function drawSelBar(){const s=$('selbar');for(const id of [...SEL])if(!node(id))SEL.delete(id);
+ if(!SEL.size&&!UNDO){s.classList.remove('on');s.innerHTML='';return}s.classList.add('on');
+ s.innerHTML=(SEL.size?`Выделено: <b>${SEL.size}</b> <span class="hint">тяни любой из них, чтобы сдвинуть всех</span><button class="btn" id="seldel">Удалить</button><button class="btn" id="selnone">Снять</button>`:'')+(UNDO?`<button class="btn" id="selundo">Вернуть удалённые (${UNDO.n})</button>`:'')}
+/* удалить выделенные: новые умения стираются из базы, исходные (из tree.json) помечаются удалёнными; у детей отцепляется связь */
+function delSel(){const ids=[...SEL].filter(id=>node(id));if(!ids.length)return;const gone=new Set(ids),prev={};
+ const keep=id=>{if(!(id in prev))prev[id]=ED[id]?JSON.parse(JSON.stringify(ED[id])):null};
+ N.forEach(x=>{if(gone.has(x.id))return;const ps=PAR(x);if(!ps.some(p=>gone.has(p)))return;keep(x.id);const e=Object.assign({},ED[x.id]);const rest=ps.filter(p=>!gone.has(p));e.r=rest.length?rest.join(','):'~';if(e.rq==='all'&&rest.length<2)e.rq='any';if(!base(x.id))e.neu=true;ED[x.id]=e});
+ ids.forEach(id=>{keep(id);if(base(id))ED[id]=Object.assign({},ED[id],{del:true});else delete ED[id]});
+ UNDO={prev,n:ids.length};SEL.clear();if(gone.has(cur))close();Object.keys(prev).forEach(persist);render()}
+function undoDel(){if(!UNDO)return;const {prev}=UNDO;UNDO=null;Object.entries(prev).forEach(([id,v])=>{if(v)ED[id]=v;else delete ED[id];persist(id)});render()}
 function tip(e){const g=e.target.closest&&e.target.closest('.nd');const tp=$('tip');if(!g){tp.style.display='none';return}const x=node(g.dataset.id);if(!x)return;const B=BLD.find(b=>b.id===x.tg);const r=$('map').getBoundingClientRect();
  tp.innerHTML=`<b>${esc(x.n)}</b><div class="m">${KN[x.k]} · ${x.mx>1?`${x.mx} ур. по ${esc(x.c)} оч.`:esc(x.c)+' оч.'}${B?` · <span class="g">${esc(B.n)}</span>`:''}${x.f?` · <span style="color:var(--red)">развилка ${esc(x.f)}</span>`:''}${x.rq==='all'&&PAR(x).length>1?' · нужны все родители':''}</div>${esc(x.d)}${x.note?`<div class="m" style="color:var(--red)">заметка: ${esc(x.note)}</div>`:''}`;
  tp.style.display='block';let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+310>r.width)lx=e.clientX-r.left-316;if(ly+tp.offsetHeight>r.height)ly=r.height-tp.offsetHeight-8;tp.style.left=lx+'px';tp.style.top=ly+'px'}
@@ -1128,11 +1156,12 @@ function addNew(b,t,r,x,y){const id='new_'+Date.now().toString(36);ED[id]={neu:t
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
  if(t.dataset.v){view=t.dataset.v;bld='';vb=null;selEdge=null;$('side').classList.remove('open');cur=null;render();return}
  if(t.dataset.rmpar!=null){const L=FR.split(',').filter(p=>p&&p!==t.dataset.rmpar);FR=L.length?L.join(','):'~';drawPars();return}
- if(t.dataset.mode){mode=t.dataset.mode;render();return}
+ if(t.dataset.mode){mode=t.dataset.mode;$('map').classList.toggle('sel',mode==='select');render();return}
  if(t.dataset.bld!=null){bld=t.dataset.bld;render();return}
  if(t.dataset.addb)return addNew(t.dataset.addb,1,null);
  if(t.dataset.addafter){const x=node(t.dataset.addafter);const p=P[x.id];return addNew(x.b,Math.min(6,x.t+1),x.id,p?Math.round(p.x*1.12):null,p?Math.round(p.y*1.12):null)}
  if(t.dataset.hubreset){const bid=t.dataset.hubreset;delete ED['hub_'+bid];persist('hub_'+bid);N.filter(x=>x.b===bid).forEach(x=>{if(ED[x.id]&&ED[x.id].x!=null){delete ED[x.id].x;delete ED[x.id].y;persist(x.id)}});close();return}
+ if(t.id==='seldel')return delSel();if(t.id==='selnone'){SEL.clear();return render()}if(t.id==='selundo')return undoDel();
  if(t.id==='zi')return smoothZoom(1/1.4);if(t.id==='zo')return smoothZoom(1.4);if(t.id==='zf')return fit();
  if(t.id==='x')return close();
  if(t.id==='sv'&&cur){ED[cur]=collect(cur);persist(cur);open(cur);return}
@@ -1140,7 +1169,8 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
  if(t.id==='rs'&&cur){const e=ED[cur]||{};const keep=e.x!=null&&!e.neu?{x:e.x,y:e.y}:{};ED[cur]=keep;if(!Object.keys(keep).length)delete ED[cur];persist(cur);close();return}
  if(t.id==='dl'&&cur){const e=collect(cur);if(ED[cur]&&ED[cur].del)delete e.del;else e.del=true;ED[cur]=e;persist(cur);open(cur)}});
 document.addEventListener('change',ev=>{if(ev.target.id!=='fr'||!ev.target.value)return;const v=ev.target.value;if(v==='-')FR='';else{const L=FR&&FR!=='~'?FR.split(','):[];if(!L.includes(v))L.push(v);FR=L.join(',')}ev.target.value='';drawPars()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){selEdge=null;close()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){selEdge=null;if(SEL.size){SEL.clear();render()}close()}
+ if((e.key==='Delete'||e.key==='Backspace')&&SEL.size&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();delSel();return}
  if((e.key==='Delete'||e.key==='Backspace')&&selEdge&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();unlink(selEdge)}
  if((e.key==='Enter'||e.key===' ')&&document.activeElement.closest&&document.activeElement.closest('#svg')){const g=document.activeElement;e.preventDefault();if(g.dataset.id)open(g.dataset.id);else if(g.dataset.hub)openHub(g.dataset.hub)}});
 render();
