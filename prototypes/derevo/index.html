@@ -94,7 +94,7 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style></head><body>
 <div class="top"><div><h1>Дерево умений автора</h1><p>Набросок, к игре не подключён. Узлы и ветки таскай мышкой. Связь: тяни от кружка «+» у узла к новому родителю (или включи «Связывать»). Клик по любой линии (и от названия ветки тоже) — отцепить узел, он повиснет отдельно. Двойной клик по пустому месту — новое умение. Колесо — зум, пустое место — двигать карту. Несколько узлов: режим «Выделять» или Shift — рамка по пустому месту, Ctrl/Shift-клик добавляет узел; тяни любой выделенный — едут все; Delete — удалить. Правки сохраняются и видны Claude.</p></div>
-<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><button class="tab" data-mode="select" title="Тяни рамку по пустому месту. Shift+рамка работает в любом режиме">Выделять</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
+<div class="bar"><button class="tab on" data-v="gen">Общие ветки</button><button class="tab" data-v="genre">Жанровые ветки</button><span style="width:10px"></span><button class="tab" data-mode="move">Двигать</button><button class="tab" data-mode="link">Связывать</button><button class="tab" data-mode="select" title="Тяни рамку по пустому месту. Shift+рамка работает в любом режиме">Выделять</button><button class="tab" id="trash" title="Удалённые умения скрыты. Нажми, чтобы показать их полупрозрачными и вернуть кнопкой в карточке">Корзина</button><span style="width:10px"></span><span class="st">Билд:</span><span id="blds"></span><span class="st" id="st">загрузка…</span></div></div>
 <div class="map" id="map"><svg id="svg" role="img" aria-label="Дерево умений"></svg><div class="tip" id="tip"></div><div class="bnote" id="bnote"></div><div class="selbar" id="selbar" role="toolbar" aria-label="Выделенные умения"></div>
 <div class="leg"><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>обычное умение, 1 очко</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="var(--mute)"/></svg>заметное, 2 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="13" cy="13" r="8" fill="var(--mute)"/></svg>ключевое, меняет правила, 3 очка</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="var(--mute)" stroke="var(--red)" stroke-width="3"/></svg>правлено тобой</div><div class="r"><svg width="26" height="26"><circle cx="13" cy="15" r="7" fill="var(--mute)"/><circle cx="6" cy="5" r="2.5" fill="var(--ink)"/><circle cx="13" cy="3" r="2.5" fill="var(--ink)"/><circle cx="20" cy="5" r="2.5" fill="var(--ink)"/></svg>точки = уровни (×3: качается 3 раза)</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/></svg>развилка «или»: берёшь один из узлов</div><div class="r"><svg width="26" height="26"><line x1="2" y1="13" x2="24" y2="13" stroke="var(--mute)" stroke-width="8"/><line x1="2" y1="13" x2="24" y2="13" stroke="var(--bg)" stroke-width="3"/></svg>двойная линия: нужны все родители</div><div>Обычно хватит любого из узлов, от которых к нему идёт линия.</div></div>
 <div class="zoom"><button class="btn" id="zi" aria-label="Приблизить">+</button><button class="btn" id="zo" aria-label="Отдалить">−</button><button class="btn" id="zf" aria-label="Показать всё" style="font-size:14px">все</button></div></div>
@@ -174,108 +174,6 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "mx": 3,
    "n": "Быстрые руки",
    "d": "+10% к скорости письма за уровень."
-  },
-  {
-   "id": "speedread",
-   "b": "read",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "mx": 3,
-   "n": "Скорочтение",
-   "d": "+10% к скорости чтения за уровень."
-  },
-  {
-   "id": "memory",
-   "b": "read",
-   "t": 2,
-   "k": 0,
-   "c": 1,
-   "mx": 3,
-   "n": "Цепкая память",
-   "d": "+5% опыта от прочитанных книг за уровень.",
-   "r": "nightlib"
-  },
-  {
-   "id": "nightlib",
-   "b": "read",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "n": "Ночная библиотека",
-   "d": "Чтение перед сном 6 ч вместо 3 и без минуса к делу. Вдохновение −1 в день."
-  },
-  {
-   "id": "erud",
-   "b": "read",
-   "t": 2,
-   "k": 1,
-   "c": 2,
-   "n": "Начитанность",
-   "d": "Критики +1 за каждые 5 прочитанных книг, без потолка. Читатели −5 («заумно»).",
-   "r": "nightlib",
-   "tg": "perf"
-  },
-  {
-   "id": "mentor",
-   "b": "read",
-   "t": 3,
-   "k": 0,
-   "c": 1,
-   "n": "Ученик мастера",
-   "d": "Опыт ×1,5 (было: опыт коронного навыка ×2).",
-   "r": "erud"
-  },
-  {
-   "id": "combo",
-   "b": "read",
-   "t": 4,
-   "k": 2,
-   "c": 3,
-   "n": "Идеальное комбо",
-   "d": "Комбо видны во всех жанрах, до 3 на книгу, каждое +15 критикам и читателям. Книга без комбо: −10.",
-   "r": "mentor",
-   "tg": "perf"
-  },
-  {
-   "id": "klepto",
-   "b": "read",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "n": "Клептоман сюжетов",
-   "d": "Каждая впервые прочитанная книга даёт случайную карточку автора. 15% за выход книги — скандал: −30 известности."
-  },
-  {
-   "id": "nostalgia",
-   "b": "read",
-   "t": 2,
-   "k": 0,
-   "c": 1,
-   "n": "Ностальгия",
-   "d": "Перечитывание даёт 150% опыта и снова шанс на перк книги. Новые книги: опыт −30%.",
-   "r": "klepto"
-  },
-  {
-   "id": "gogol",
-   "b": "read",
-   "t": 2,
-   "k": 1,
-   "c": 2,
-   "n": "Наследство Гоголя",
-   "d": "Сожжение рукописи: полный опыт разбора, +15 известности, пепел ×2.",
-   "r": "klepto"
-  },
-  {
-   "id": "ideafab",
-   "b": "read",
-   "t": 3,
-   "k": 2,
-   "c": 3,
-   "n": "Картотека сюжетов",
-   "d": "Раз в 4 недели в папке сама появляется идея из прочитанного, без вдохновения (на тир ниже обычной).",
-   "r": "nostalgia",
-   "tg": "conv"
   },
   {
    "id": "haggle",
@@ -502,126 +400,6 @@ textarea{min-height:90px;resize:vertical}.note{min-height:70px;border-color:var(
    "mx": 3,
    "n": "Крепкий сон",
    "d": "+5% к восстановлению вдохновения за уровень."
-  },
-  {
-   "id": "thrift",
-   "b": "home",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "mx": 3,
-   "n": "Экономность",
-   "d": "−4% к расходам на жизнь за уровень."
-  },
-  {
-   "id": "waiter",
-   "b": "life",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "n": "Глаз официанта",
-   "d": "На любой работе опыт Персонажей +60%, Диалогов +30%. Зарплата −10% (болтаешь с клиентами)."
-  },
-  {
-   "id": "memoir",
-   "b": "life",
-   "t": 2,
-   "k": 0,
-   "c": 1,
-   "n": "Мемуарист",
-   "d": "Опыт Персонажей +15% за каждые 5 лет работы (до +100%).",
-   "r": "waiter"
-  },
-  {
-   "id": "tram",
-   "b": "life",
-   "t": 2,
-   "k": 0,
-   "c": 1,
-   "n": "Трамвайный блокнот",
-   "d": "Неделя с работой 45+ ч: карточки набирают ×1,5 очков.",
-   "r": "waiter"
-  },
-  {
-   "id": "winter",
-   "b": "home",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "n": "Сезонный писатель",
-   "d": "Зимой карточки ×1,6 скорость, летом −30%."
-  },
-  {
-   "id": "hangover",
-   "b": "home",
-   "t": 2,
-   "k": 0,
-   "c": 1,
-   "n": "Похмельный гений",
-   "d": "Неделя после похмелья: скорость ×2,5 и шанс тира +15%. Похмелье: 10% слечь на неделю.",
-   "r": "winter"
-  },
-  {
-   "id": "insomnia",
-   "b": "home",
-   "t": 3,
-   "k": 1,
-   "c": 2,
-   "n": "Бессонница",
-   "d": "+25 ч письма в неделю. Вдохновение тает втрое быстрее, 3% в неделю слечь.",
-   "r": "hangover",
-   "tg": "conv"
-  },
-  {
-   "id": "sleep2",
-   "b": "home",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "mx": 3,
-   "n": "Крепкий сон",
-   "d": "+5% к восстановлению вдохновения за уровень."
-  },
-  {
-   "id": "quiet",
-   "b": "home",
-   "t": 1,
-   "k": 0,
-   "c": 1,
-   "n": "Тихий уголок",
-   "d": "Вдохновение на отдыхе восстанавливается на 20% быстрее.",
-   "tg": "perf"
-  },
-  {
-   "id": "second",
-   "b": "home",
-   "t": 2,
-   "k": 0,
-   "c": 1,
-   "n": "Второе дыхание",
-   "d": "Раз в год при вдохновении ниже 10: сразу до предела.",
-   "r": "quiet"
-  },
-  {
-   "id": "muse",
-   "b": "home",
-   "t": 3,
-   "k": 1,
-   "c": 2,
-   "n": "Роман с музой",
-   "d": "Год: предел вдохновения ×3, скорость +50%. Потом вдохновение рухнет, 8 недель хандры, а следующая Драма получит +2 тира.",
-   "r": "second"
-  },
-  {
-   "id": "endless",
-   "b": "home",
-   "t": 4,
-   "k": 2,
-   "c": 3,
-   "n": "Неиссякаемое вдохновение",
-   "d": "Предел вдохновения до 999 999, восстановление ×3, тает вдвое медленнее.",
-   "r": "muse",
-   "tg": "perf"
   },
   {
    "id": "g0_0",
@@ -1005,12 +783,12 @@ function layout(N,C){P={};const span=2*Math.PI/C.length;
   const am=ac;const hp={x:Math.cos(am)*(R0-10),y:Math.sin(am)*(R0-10)};const he=ED['hub_'+c.id];if(he&&he.x!=null){hp.x=+he.x;hp.y=+he.y}P['hub:'+c.id]=hp});
  N.forEach(x=>{if(x.px!=null){P[x.id]={x:x.px,y:x.py}}});
  for(let k=0;k<3;k++)N.forEach(x=>{if(P[x.id])return;const p=PAR(x).find(q=>P[q]);const h=P['hub:'+x.b];const o=p?P[p]:h;if(!o)return;const d=Math.hypot(o.x,o.y)||1;P[x.id]={x:o.x+o.x/d*140,y:o.y+o.y/d*140}})}
-let N=[],C=[];
+let N=[],C=[],showDel=false;document.getElementById('trash').onclick=()=>{showDel=!showDel;render()};
 function render(){if(rq){cancelAnimationFrame(rq);rq=0}
  document.querySelectorAll('.tab[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  $('blds').innerHTML=view==='gen'?['',...BLD.map(b=>b.id)].map(id=>`<button class="tab bld${bld===id?' on':''}" data-bld="${id}">${id?esc(BLD.find(b=>b.id===id).n):'нет'}</button>`).join(' '):'';
- N=allIds().map(node).filter(Boolean);C=clusters();layout(N,C);
+ N=allIds().map(node).filter(Boolean);{const nd=N.filter(x=>x.del).length;const tb=$('trash');tb.textContent='Корзина'+(nd?' ('+nd+')':'');tb.classList.toggle('on',showDel)}if(!showDel)N=N.filter(x=>!x.del);C=clusters();layout(N,C);
  const svg=$('svg');svg.querySelector('#G')?.remove();const G=el('g',{id:'G'},svg);
  const col=i=>`var(--c${i%6})`;const ci=b=>C.findIndex(c=>c.id===b);
  const hiSet=new Set(),hiEdge=new Set();
