@@ -129,3 +129,13 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .tinfo{padding:10px 12px;font-size:14px;--c:var(--red)}
 .tn.lock,.tn.bl,.tn.av{opacity:1;color:var(--mute)}.tn.lock{border-color:var(--line)}.tn.lock .tm,.tn.bl .tm{opacity:.6}
 .tn.bl{background:repeating-linear-gradient(135deg,var(--paper) 0 6px,var(--bg) 6px 8px)}
+/* v66: своя раскладка дерева — ярусы, связи «оргсхемой» */
+.tin path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.tin path.av{stroke:var(--sep);stroke-dasharray:none}
+.tin path.on{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:none}
+.tin path.all{stroke:var(--red);stroke-width:1.5;stroke-dasharray:2 3}.tin path.all.on{stroke-dasharray:none;stroke-width:2}
+.tin path.sec{stroke-width:1.3;opacity:.75}
+.thub{width:160px;height:60px;border-radius:30px;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--line);font-size:16px}
+.tn{width:124px}
+.tcv{background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:20px 20px;background-position:0 0}
+.tcv>div{margin:0 auto}
