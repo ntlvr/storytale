@@ -26,15 +26,15 @@ function selfPub(ms){const c=SELFC();if(S.money<c)return;S.money-=c;ms.pub={pi:-
 // v35 (PV): хвост продаж. Бэклист: у хорошей книги продажи не падают ниже «пола» (доля стартовой недели),
 // у классики (эпическая+ или читатели 85+) пол почти не тает. Новый релиз подтягивает старые книги: фанаты докупают.
 function tailFloor(b){const q=b.read/100;if(q<.4&&b.r<5)return 0;return b.sale.start/4*(.01+.06*Math.pow(cl((q-.4)/.6,0,1),1.5)+(b.r>=6?.03:0))}
-const tailKeep=b=>{if(lateOn('l_shop'))return 1;const k=b.r>=6||b.read>=85||(bkOn('idiot')&&b.lit>=70)?.9995:.996;return perkOn('metro')?1-(1-k)/2:k};
+const tailKeep=b=>{if(lateOn('l_shop'))return 1;const k=b.r>=6||b.read>=85||(bkOn('idiot')&&b.lit>=70)?.9995:.996;return metroKeep(perkOn('metro')?1-(1-k)/2:k)};
 function release(ms){const o=ms.pub;const g=ms.g;const d=demand(g);if(perkOn('pseudo')&&ms.lit<50){ms.ps=1;log(`«${esc(ms.title)}» выходит под псевдонимом: твоё имя тут ни при чём.`)}
  if(!PC().plag&&readN()>=10&&ms.lit<50&&Math.random()<.3){PC().plag=1;S.fame=Math.max(0,S.fame-3);log(`Критик написал, что «${esc(ms.title)}» подозрительно похожа на одну классическую книгу. −3 известности. А ведь сработало...`,1)}
  const trend=d>=70?1.5:d<30?.6:1;
- const pc=projCopies(ms,o.ad);const start=pc.start*rnd(.85,1.15)*(ms.col?(bkOn('zhivago')?1.2:.7):1);
+ const pc=projCopies(ms,o.ad);const start=pc.start*rnd(.85,1.15)*(ms.col?(bkOn('zhivago')?1.2:.7):1)*relStartK(ms,d);
  let dec=pc.dec;if(ms.r>=6&&Math.random()<.5)dec=.97;
  ms.stat='sale';ms.sale={wk:0,start,dec,last:0,total:0,earned:0,paidRoy:0,price:.35*em(),relW:S.w};
  let pulled=0;for(const b of S.books){const s=b.sale;if(!s)continue;const add=start/4*.05*(b.g===g?1:.5)*(.4+b.read/100);s.bump=(s.bump||0)+add;pulled+=add;if(s.done&&add>=15){s.done=false;s.back=1;log(`«${esc(b.title)}» допечатали: новая книга напомнила о ней.`)}}
- S.sat[g]+=3+rnd(0,5);S.lastG[g]=S.w;if(inWave(g)){pcInc('waveRun');pcInc('waveN')}else PC().waveRun=0;
+ S.sat[g]+=(3+rnd(0,5))*(tOn(TN.niche)?.5:1);S.lastG[g]=S.w;if(inWave(g)){pcInc('waveRun');pcInc('waveN')}else PC().waveRun=0;
  S.books.push(ms);S.mss=S.mss.filter(m=>m!==ms);
  ms.relReal=S.realMs;
  ms.revs=[];ms.revDue=S.w+ri(2,3);

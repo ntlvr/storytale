@@ -7,7 +7,7 @@ const REL0=25,REL_ORD=55,ORD_K=1.3,ORD_UP=[60,150,400];
 const pFav=(p,g)=>(p.favs||[]).includes(g);
 const favTxt=p=>(p.favs||[]).join(', ').toLowerCase();
 const relGet=pi=>{const r=S.rel||{};return r[pi]==null?REL0:r[pi]};
-function relAdd(pi,d,why){if(pi==null||pi<0||!PUBS[pi]||PUBS[pi].own)return;const r=S.rel=S.rel||{};const a=relGet(pi);r[pi]=cl(a+d,0,100);
+function relAdd(pi,d,why){if(pi==null||pi<0||!PUBS[pi]||PUBS[pi].own)return;const r=S.rel=S.rel||{};const a=relGet(pi);if(d>0&&tOn(TN.pet))d*=2;r[pi]=cl(a+d,0,100);
  if(why&&Math.round(r[pi])!==Math.round(a))log(`${PUBS[pi].n}: ${why} (отношения ${d>0?'+':''}${Math.round(r[pi]-a)}, теперь ${Math.round(r[pi])}).`)}
 const relAcc=pi=>PUBS[pi]&&PUBS[pi].own?0:(relGet(pi)-REL0)/250;
 const relAdv=pi=>PUBS[pi]&&PUBS[pi].own?1:1+(relGet(pi)-REL0)/250;
@@ -25,5 +25,5 @@ function pordDeliver(msId){const ms=S.mss.find(m=>m.id===msId);if(!ms||!pordFits
  const o=offerFor(p,ms);o.adv=Math.max(0,Math.round((o.adv*ORD_K-O.up)/5)*5);S.pord=null;signOffer(ms,o);relAdd(O.pi,15,'заказ сдан');pcInc('pordN')}
 function pubRelWeek(){
  if(S.pord&&S.w>=S.pord.due){const O=S.pord;S.pord=null;S.money-=O.up;relAdd(O.pi,-25,'сорван заказ');log(`Заказ ${PUBS[O.pi].n} сорван: вернул ${kr(O.up)}.`,1)}
- if(S.w%13===0)for(const k in S.rel||{}){const v=S.rel[k];if(v>REL0)S.rel[k]=v-1;else if(v<REL0)S.rel[k]=v+1}
+ if(S.w%13===0)for(const k in S.rel||{}){const v=S.rel[k];if(v>REL0&&!tOn(TN.pet))S.rel[k]=v-1;else if(v<REL0)S.rel[k]=v+1}
  if(!S.pord&&!S.mail.some(m=>m.kind==='pord'))PUBS.forEach((p,pi)=>{const v=relGet(pi);if(p.own||v<REL_ORD||S.mail.some(m=>m.kind==='pord'))return;if(Math.random()<.015*(1+(v-REL_ORD)/45))pordOffer(pi)})}

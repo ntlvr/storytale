@@ -2,18 +2,18 @@
 // ДЕНЬ: часы и Вдохновение идут по 1/7 недели; деньги, события и письма — в weekTick
 function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=habEff();const sick=S.sick>0;if(sick)S.sickD=(S.sickD||0)+1;
  fixSched();const sm=strMult();let wr=0,ordH=0;
- let broke=false;if(!sick){let wh=(S.sch.write+hb.wr+(S.book?pfx('wrH'):0))*f*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*f*sm)+anTick((S.sch.an||0)*f*sm)}
+ let broke=false;if(!sick){let wh=(S.sch.write+hb.wr+(S.book?pfx('wrH'):0)+(S.book&&tOn(TN.auto)?jobH()+S.sch.read:0))*f*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*f*sm)+anTick((S.sch.an||0)*f*sm)}
  if(!sick)readTick((S.sch.read+(S.job.on&&S.read?(S.job.p==='lib'?5:S.job.p==='hotel'&&S.job.lvl===2?3:0):0))*f*sm);
  fixSched();
  const usedW=sick?0:wr/(sm*inspMult()||1),usedO=sick?0:ordH/sm;
  const idle=sick?0:Math.max(0,(S.sch.write+hb.wr)*f-usedW)+Math.max(0,S.sch.ord*f-usedO);
  S.idleH=idle*7;
  const rh=((sick?restH()*f:leisDay(restH()*f)*10)+idle)*(1+pfx('restIns')/100);
-  let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+(HOUSE[S.house].ins||0)+(FOOD[staffOn('n_cook')?2:S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)-(sidePay()?SIDE_INS:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012*(1+pfx('inspDecay')/100);dI+=pfx('inspW')/7;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
- S.insp=cl(S.insp+dI,0,inspCap());
+  let dI=(S.sch.read*.8+e.in+c.in+hb.in+(S.job.on&&S.job.p==='post'?1:0)+poorK(HOUSE[S.house].ins||0)+poorK(FOOD[staffOn('n_cook')?2:S.food].ins||0)+(S.job.on&&S.job.p==='fact'?-1:0)-(sidePay()?SIDE_INS:0)+(S.job.on&&S.job.p==='odd'?-3:0)+(S.job.on&&S.job.p==='radio'?-3:0)+(S.job.on&&S.job.p==='adv'?-4:0))*f+rh*.1;dI-=Math.max(0,S.insp-60)*.012*(1+pfx('inspDecay')/100);dI+=pfx('inspW')/7;dI+=inspCap()*pfx('inspReg')/100/7;dI-=usedW*.4+usedO*.2;S.dInsp=dI*7;
+ S.insp=cl(S.insp+dI,0,inspCap());if(tOn(TN.neural))S.insp=.25*inspCap();
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
-function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWeek();perkWeek();houseWeek();gearWeek();lotsWeek();pubRelWeek();
+function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWeek();perkWeek();houseWeek();gearWeek();lotsWeek();pubRelWeek();treeWeek();
  S.wIncCur=0;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
@@ -22,7 +22,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWe
  if(sick&&S.job.on&&S.job.p==='taxi')sal=0;if(sick&&S.job.on&&S.job.p==='office')sal=salary();
  if(!sick)sal+=sidePay();S.money+=sal-weekCost();if(S.loan>0){S.loan=Math.max(0,S.loan-loanPay());if(S.loan<.01){S.loan=0;log('Учебный кредит погашен.',1)}}
  // работа
- if(S.job.on&&!sick){S.job.wk++;S.job.prog+=(S.job.effort?1.5:1)*(eqOn('c_sleeve')?1.25:1);if(promoOk()&&!S.job.told){S.job.told=1;mail({kind:'info',text:`Опыта хватает, чтобы попросить повышение (${PROF[S.job.p].n}, шанс ${promoChance()}%).`})}
+ if(S.job.on&&!sick){S.job.wk++;S.job.prog+=(S.job.effort?1.5:1)*(eqOn('c_sleeve')?1.25:1)*(1+pfx('promo')/100);if(promoOk()&&!S.job.told){S.job.told=1;mail({kind:'info',text:`Опыта хватает, чтобы попросить повышение (${PROF[S.job.p].n}, шанс ${promoChance()}%).`})}
   const pk=S.job.p==='odd'?null:PROF[S.job.p].sk;if(pk)addXP(pk,1);if(S.job.p==='radio'&&S.w%13===0)S.fame+=1}
  eduTick(sick);fixSched();
  // долг
@@ -30,7 +30,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWe
  if(S.money<0){S.debtW++;if(S.debtW===4)log('Долг за жильё растёт. Хозяйка смотрит косо.',1);if(S.debtW>=8&&S.house!==3){S.house=3;S.food=0;S.insp=Math.max(0,S.insp-10);S.money=0;S.debtW=0;log('<b>Выселили за долги.</b> Теперь ночлежка: дёшево, тесно, шумно. вдохновение тает быстрее.',1);mail({kind:'info',act:1,text:'Выселили за долги, долг списан. Живёшь в ночлежке. Найди работу или подёнщину и съезжай.'})}}else S.debtW=0;
  if(S.money<40*em()&&Math.random()<.012*(pfx('luck')?2:1)){const g=Math.round(ri(10,25)*em());S.money+=g;log(`Письмо от родни: «Держись там». В конверте ${kr(g)}.`,1);mail({kind:'info',text:`Письмо от родни, внутри ${kr(g)}.`})}
  if(S.search&&!sick){S.search.left--;if(S.search.left<=0){const k=S.search.p;const ch=searchChance(k);S.search=null;
-  if(Math.random()*100<ch){S.job={p:k,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`<b>Взяли на работу:</b> ${PROF[k].t[0].toLowerCase()} (${PROF[k].n.toLowerCase()}).`,1);mail({kind:'info',act:1,text:`Взяли: ${PROF[k].t[0]}. ${kr(PROF[k].sal[0]*em())} в неделю.`})}
+  if(Math.random()*100<ch){S.job={p:k,on:true,part:false,effort:false,lvl:resumeLvl(k),wk:0,prog:0,posW:S.w};fixSched();log(`<b>Взяли на работу:</b> ${PROF[k].t[0].toLowerCase()} (${PROF[k].n.toLowerCase()}).`,1);mail({kind:'info',act:1,text:`Взяли: ${PROF[k].t[0]}. ${kr(PROF[k].sal[0]*em())} в неделю.`})}
   else{log(`Отказ: ${PROF[k].n.toLowerCase()} (шанс был ${ch}%). Можно искать дальше.`,1);mail({kind:'info',text:`${PROF[k].n}: отказали. Ищи дальше.`})}}}
  // рукописи у издателей
  for(const ms of S.mss){
@@ -41,14 +41,14 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWe
   const o=ms.pub;if(o&&ms.stat==='signed'){if(o.paid===1&&S.w>=o.next){const a=bookInc(o.adv/3,1);S.money+=a;incWrite(a);o.paid=2}if(S.w>=o.release){if(o.paid===2){const a=bookInc(o.adv/3,1);S.money+=a;incWrite(a);o.paid=3}release(ms)}}}
  // продажи
  let soldAll=0;
- for(const b of S.books){const s=b.sale;if(!s||s.done)continue;s.wk++;let cp=s.wk<=4?s.start/4:s.last*s.dec;s.last=cp;s.fl=(s.fl==null?tailFloor(b):s.fl*tailKeep(b));const back=s.wk>4&&s.fl>cp;if(back)cp=s.fl;const bp=s.bump||0;s.bump=bp*.8;if(s.bump<1)s.bump=0;cp+=bp;cp*=Math.max(0,1-s.total/readers());if(S.prize>S.w)cp*=1.3;if(lateOn('l_radio'))cp*=1.15;if(lateOn('l_school'))cp*=.9;cp=Math.round(cp);s.tail=back?1:0;s.wkCp=s.done?0:cp;s.wkRoy=0;
+ for(const b of S.books){const s=b.sale;if(!s||s.done)continue;s.wk++;let cp=s.wk<=4?s.start/4:s.last*s.dec;s.last=cp;s.fl=(s.fl==null?tailFloor(b):s.fl*tailKeep(b));const back=s.wk>4&&s.fl>cp;if(back)cp=s.fl;const bp=s.bump||0;s.bump=bp*.8;if(s.bump<1)s.bump=0;cp+=bp;cp*=Math.max(0,1-s.total/readers());if(S.prize>S.w)cp*=prizeMul();if(lateOn('l_radio'))cp*=1.15;if(lateOn('l_school'))cp*=.9;cp=Math.round(cp);s.tail=back?1:0;s.wkCp=s.done?0:cp;s.wkRoy=0;
   if(s.wk>4&&cp<15){s.done=true;s.back=0;if(b.pub&&b.pub.pi>=0){if(s.earned>=b.pub.adv)relAdd(b.pub.pi,10,`«${b.title}» отбила аванс`);else relAdd(b.pub.pi,-6,`«${b.title}» не отбила аванс`)}log(`«${esc(b.title)}» ушла из магазинов. Всего ${s.total.toLocaleString('ru-RU')} экз.`);continue}
   s.total+=cp;soldAll+=cp;const rev=cp*s.price;s.earned+=rev*b.pub.roy;
   const owe=Math.max(0,s.earned-b.pub.adv)-s.paidRoy;if(owe>0){const got=bookInc(owe);S.money+=got;s.paidRoy+=owe;incWrite(got);s.wkRoy=got}
-  S.fan=(S.fan||0)+fanRoom()*cp*(.04+.08*b.read/100)*(b.combos||[]).reduce((a,id)=>a*((CBM[id]&&CBM[id].e.fans)||1),1);
+  S.fan=(S.fan||0)+fanRoom()*cp*(.04+.08*b.read/100)*(1+pfx('fanGain')/100)*(b.combos||[]).reduce((a,id)=>a*((CBM[id]&&CBM[id].e.fans)||1),1);
   if(s.total>=100000&&!b.big){b.big=1;S.fame+=10;log(`«${esc(b.title)}» перевалила за 100 000 экз.!`,1);if(S.stage<5){S.stage=5;stageMsg()}}
   if(b.revDue&&S.w>=b.revDue){b.revDue=0;reviews(b)}}
- S.fame=cl(S.fame+soldAll/40000*fameK(),0,100);
+ S.fame=famePut(S.fame+soldAll/40000*fameK());
  // рынок
  for(const g of GL)S.sat[g]*=.9;if(S.w-Math.max(-999,...GL.map(g=>S.lastG[g]))>156)S.fan*=.995;
 
@@ -73,18 +73,18 @@ function reviews(b){const n=3+(b.pub.tier===2?2:b.pub.tier===1?1:0);let fame=0;
  for(let i=0;i<n;i++){const sc=Math.round(cl(b.lit+rnd(-12,12),0,100));const c=pick(b.cards).name.replace(/^[^:]+: /,'');
   let q=sc>=80?`«Сцена „${c}“ — лучшее, что я читал в этом году.»`:sc>=60?`«Крепко сделано. „${c}“ запоминается.»`:sc>=40?`«Читается, но „${c}“ хочется переписать.»`:`«Автору стоит вернуться на почту. „${c}“ — это пытка.»`;
   if(i===0&&b.seam>=3)q=pick(['«Начало и конец будто писали разные люди.»','«Первую половину автор вылизывал, вторую, похоже, диктовал в трамвае.»','«Книга распадается на куски, как плохо сшитый переплёт.»']);
-  b.revs.push({p:pick(PAPERS),sc,q});fame+=Math.max(0,sc-60)/25*(b.pub.tier===2?1.5:1);if(sc<40&&b.pub.tier===2)fame-=1;if(sc<30&&!PC().barFight){PC().barFight=1;log('Встретил того критика в баре и высказал ему всё. Весь город пересказывает.',1);checkStyle()}if(sc<40){pcInc('badRev');if(bkOn('gorod'))S.fame+=5;if(perkOn('spite')){PC().spite=1;S.insp=Math.min(inspCap(),S.insp+40)}}}
- if(b.ps)fame=0;else fame*=fame>0?fameK():1;S.fame=cl(S.fame+fame,0,100);log(`Рецензии на «${esc(b.title)}»: ${b.revs.map(r=>r.sc).join(', ')}. Известность ${fame>=0?'+':''}${fame.toFixed(1)}.`,1)}
+  b.revs.push({p:pick(PAPERS),sc,q});fame+=Math.max(0,sc-60)/25*(b.pub.tier===2?1.5:1)+(tOn(TN.black)&&sc<60?(60-sc)/50:0);if(sc<40&&b.pub.tier===2&&!tOn(TN.black))fame-=1;if(sc<30&&!PC().barFight){PC().barFight=1;log('Встретил того критика в баре и высказал ему всё. Весь город пересказывает.',1);checkStyle()}if(sc<40){pcInc('badRev');if(bkOn('gorod'))S.fame+=5;if(perkOn('spite')){PC().spite=1;S.insp=Math.min(inspCap(),S.insp+40)}}}
+ if(b.ps)fame=0;else fame*=fame>0?fameK()*(1+pfx('relFame')/100):1;S.fame=famePut(S.fame+fame);log(`Рецензии на «${esc(b.title)}»: ${b.revs.map(r=>r.sc).join(', ')}. Известность ${fame>=0?'+':''}${fame.toFixed(1)}.`,1)}
 function prizes(){if(perkOn('trendy'))return;const y=year();const mine=S.books.filter(b=>b.sale&&1930+Math.floor(b.sale.relW/52)===y);
- const lit=mine.filter(b=>b.lit>=75).sort((a,b)=>b.lit-a.lit)[0];
+ const lit=mine.filter(b=>b.lit>=(tOn(TN.laur)?65:75)).sort((a,b)=>b.lit-a.lit)[0];
  const pop=mine.filter(b=>b.sale.total>=50000)[0];
  let won=null;
  const tx=eqOn('c_tux')?2:1;
- for(let t=0;t<tx&&!won;t++){if(lit&&Math.random()<.35+(lit.lit-75)*.03)won=[lit,'премию «Золотое перо» за литературу'];
+ for(let t=0;t<tx&&!won;t++){if(lit&&Math.random()<.35+(lit.lit-75)*.03+(tOn(TN.leo)?.1*(S.leo||0):0))won=[lit,'премию «Золотое перо» за литературу'];
  else if(pop&&Math.random()<.3)won=[pop,'народную премию читателей'];}
- if(tx>1&&(lit||pop))S.fame=cl(S.fame+3*fameK(),0,100);
- if(won){S.fame=cl(S.fame+15,0,100);S.prize=S.w+26;won[0].prize=won[1];if(!S.own.includes('laur'))S.own.push('laur');
+ if(tx>1&&(lit||pop))S.fame=famePut(S.fame+3*fameK());if(lit&&tOn(TN.laur))S.fame=famePut(S.fame+5);
+ if(won){S.leo=0;S.fame=famePut(S.fame+15*(tOn(TN.merit)?1.5:1));S.prize=S.w+26;won[0].prize=won[1];if(!S.own.includes('laur'))S.own.push('laur');
   log(`<b>«${esc(won[0].title)}» получает ${won[1]}!</b> +15 известности, продажи всех книг ×1,3 на полгода, Перо лауреата в магазине.`,1);
   mail({kind:'info',act:1,text:`Премия! «${won[0].title}» получает ${won[1]}.`});if(S.stage<5){S.stage=5;stageMsg()}}
- else if(lit)log(`«${esc(lit.title)}» была в номинантах, но премию отдали другому.`)}
+ else if(lit){S.leo=(S.leo||0)+1;log(`«${esc(lit.title)}» была в номинантах, но премию отдали другому.`)}}
 

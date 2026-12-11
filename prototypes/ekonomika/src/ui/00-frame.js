@@ -1,18 +1,19 @@
 // ===================== РЕНДЕР =====================
-const SECT=[['desk','Стол',[['desk','Стол']]],['life','Жизнь',[['life','Распорядок и быт'],['shop','Магазин']]],['career','Карьера',[['job','Работа'],['ord','Заказы'],['pub','Издатели'],['shelf','Моя полка'],['mkt','Рынок']]],['read','Чтение',[['books','Лавка и библиотека']]],['author','Автор',[['skills','Навыки'],['perks','Перки и голова'],['acards','Карточки автора'],['log','Журнал']]]];
+const SECT=[['desk','Стол',[['desk','Стол']]],['life','Жизнь',[['life','Распорядок и быт'],['shop','Магазин']]],['career','Карьера',[['job','Работа'],['ord','Заказы'],['pub','Издатели'],['shelf','Моя полка'],['mkt','Рынок']]],['read','Чтение',[['books','Лавка и библиотека']]],['author','Автор',[['tree','Умения'],['skills','Навыки'],['perks','Перки и голова'],['acards','Карточки автора'],['log','Журнал']]]];
 const sectOf=t=>SECT.find(x=>x[2].some(y=>y[0]===t))||SECT[0];
-function subTabs(){const sc=sectOf(S.tab);if(sc[2].length<2)return '';return `<div class="subtabs">${sc[2].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}${k==='perks'&&perkUsed()<perkSlots()&&S.perks.some(p=>!p.on&&p.t!=='S')?' <span class="badge">!</span>':''}</button>`).join('')}</div>`}
+function subTabs(){const sc=sectOf(S.tab);if(sc[2].length<2)return '';return `<div class="subtabs">${sc[2].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}${k==='tree'&&tPts()>0?` <span class="badge">${tPts()}</span>`:''}${k==='perks'&&perkUsed()<perkSlots()&&S.perks.some(p=>!p.on&&p.t!=='S')?' <span class="badge">!</span>':''}</button>`).join('')}</div>`}
 function renderStats(){if(!S)return;const e=$('stats');
  const b=(v,low)=>`<span class="bar${v<low?' low':''}"><i style="width:${v}%"></i></span>`;
  e.innerHTML=`<span class="stat"><b id="dnow" class="num">${fullDate()}</b> · ${Math.floor(age())} лет</span>
  <span class="stat">Деньги <b class="${S.money<0?'red':''}">${kr(S.money)}</b> ${(()=>{const d=netWeek();return `<span class="small ${d<0?'red':'mute'}">(${d>=0?'+':''}${kr(d)}/нед)</span>`})()}</span>
  <span class="stat" title="Предел растёт с навыками. Выше 60 тает быстрее, но пишешь быстрее и лучше; выше 100 растёт шанс поднять тир.">Вдохн. ${b(S.insp/inspCap()*100,30*100/inspCap())} <b>${inspFmt(S.insp)}</b><span class="small mute">/${inspFmt(inspCap())}</span>${burnSt()?` <span class="red small" title="Опыт ×${burnMul()}, шанс слечь. Подними вдохновение выше 10.">${burnSt()===2?'выгорание':'хандра'}</span>`:S.insp<10&&S.lowW?` <span class="red small">без вдохновения ${S.lowW} нед.</span>`:''}</span>
  <span class="stat">Известность <b>${S.fame.toFixed(0)}</b></span>
+ <span class="stat" title="Уровень автора: очки умений за каждый уровень"><button class="mini" data-act="tab" data-v="tree">Ур. ${alv()}${tPts()>0?` · <b class="red">${tPts()} оч.</b>`:''}</button></span>
  <span class="stat mute">${STAGES[S.stage]}</span>
  <span class="speed"><button class="mini" data-act="author" title="Все текущие модификаторы автора">Автор</button><button class="mini ${S.help?'on':''}" data-act="help" title="Показать или спрятать пояснения">?</button>${['⏸','▶','▶▶','▶▶▶','⏩'].map((l,i)=>`<button class="mini ${S.spd===i?'on':''}" data-act="spd" data-v="${i}" title="${i?['','3 c/нед','1,2 c/нед','0,4 c/нед','0,1 c/нед (тест)'][i]:'пауза'}">${l}</button>`).join('')}</span>`;
  const n=S.mail.filter(m=>m.act).length;
  const cur=sectOf(S.tab)[0];
- $('tabs').innerHTML=SECT.map(([k,l,subs])=>`<button class="${cur===k?'on':''}" data-act="sect" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
+ $('tabs').innerHTML=SECT.map(([k,l,subs])=>`<button class="${cur===k?'on':''}" data-act="sect" data-v="${k}">${l}${k==='desk'&&n?`<span class="badge">${n}</span>`:''}${k==='author'&&tPts()>0?`<span class="badge">${tPts()}</span>`:''}</button>`).join('');
  $('week').innerHTML=weekLine()}
 function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.book;const ef=effFocus();const G=[];
  const cut=t=>esc(t.length>28?t.slice(0,26)+'…':t);

@@ -1,5 +1,5 @@
 // ===================== ДЕЙСТВИЯ =====================
-const A={
+const A={...TREE_ACT,
  start(){const nm=$('nm').value.trim()||'Аноним';const pf=null;const g=document.querySelector('input[name=sg]:checked').value;const cr=document.querySelector('input[name=cr]:checked').value;newGame(nm,pf,g,cr)},
  cont(){S=load();S.spd=0;if(S.fan==null)S.fan=Object.values(S.fans||{}).reduce((a,b)=>a+b,0);if(!S.late)S.late=[];if(!S.rare)S.rare=[];if(!S.staff)S.staff=[];if(S.veh===undefined)S.veh=null;if(!S.store){S.store=[];S.hown=S.house===2?[2]:[];S.cab=(S.cab||[]).filter(id=>CAB.some(c=>c.id===id))}if(!S.anDone){S.anDone={};S.an=null}if(!S.cli){S.cli={};S.test=null}if(!S.readDone){S.read=null;S.readDone={};S.shelfB=[];S.libB=[];S.perks=[];S.buffs={};refreshLib()}if(!S.acards){S.acards=AC.cards.filter(c=>c.src.start).map(c=>c.id);S.acKnown={};S.combos={};checkSkillAC();for(const id in S.readDone){const bc=AC.cards.find(c=>c.src.book===id);if(bc&&!S.acards.includes(bc.id))S.acards.push(bc.id)}}if(S.job.p&&!PROF[S.job.p]){S.job={p:null,on:false,part:false,effort:false,lvl:0,wk:0,prog:0}}if(S.job.p&&S.job.lvl>=PROF[S.job.p].t.length)S.job.lvl=PROF[S.job.p].t.length-1;if(S.search===undefined)S.search=null;if(!S.edu)S.edu={cur:null,done:{},exam:false,spec:null};if(S.book&&!S.book.ac)S.book.ac=[null,null,null];if(!S.hist){S.hist=[];S.ordN=S.stories||0;let n=0;S.perks.forEach(p=>{const b=BOOKS.find(x=>x.p&&x.p.n===p.n);p.id=b?'bk_'+b.id:'old_'+(++n);p.t=p.v<=6?'D':'C';p.on=false});S.perks.slice(0,perkSlots()).forEach(p=>p.on=true)}render()},
  reset(){if(S&&!S.confirmReset&&!S.ended){S.confirmReset=1;log('<b>Нажми «Новая игра» ещё раз, чтобы стереть сохранение.</b>',1);render();setTimeout(()=>{if(S)S.confirmReset=0},5000);return}try{localStorage.removeItem('chernila-eco')}catch(e){}S=null;render()},
@@ -21,12 +21,12 @@ const A={
  acput(d){const B=S.book,m=S.modal;if(!B||!m)return;B.ac[m.slot]=d.v;S.modal=null;save()},
  acclear(d){if(!S.book||slotLocked(S.book,+d.v))return;S.book.ac[+d.v]=null},
  bdrop(){S.modal=null;log('Идея ушла в мусорную корзину.')},
- take(d){if(S.book)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);S.focus='book';S.book=Object.assign(I,{phase:'work',rq:[],rqh:0,started:S.w,ac:[null,null,null]});runHook('onBookStart',{B:S.book});log(`Начата работа над «${esc(I.title)}».`,1)},
+ take(d){if(S.book)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);S.focus='book';S.book=Object.assign(I,{phase:'work',rq:[],rqh:0,started:S.w,ac:[null,null,null]});treeBookStart(S.book);runHook('onBookStart',{B:S.book});log(`Начата работа над «${esc(I.title)}».`,1)},
  toss(d){S.ideas=S.ideas.filter(x=>x.id!==+d.v)},
  tostory(d){if(S.order||S.test)return;const I=S.ideas.find(x=>x.id===+d.v);S.ideas=S.ideas.filter(x=>x!==I);const best=I.cards.slice().sort((a,b)=>b.tier-a.tier).slice(0,3);
   S.order={n:`Рассказ из идеи «${I.title}»`,title:I.title,t:best[0].tier>=4?'prest':'pulp',h:bkOn('chekhov')?8:20,done:0,sk:[...new Set(best.map(c=>c.skill))],pay:best[0].tier>=4?[40,150]:[5,20],jr:best[0].tier>=4?4:2,g:I.g,bonus:best.reduce((a,c)=>a+c.tier,0)/3*3};log(`Идея «${esc(I.title)}» пойдёт в рассказ.`)},
  up(d){const B=S.book;const i=+d.v;const cur=B.cards.findIndex(c=>!c.done);if(cur<0||i<=cur)return;const [c]=B.cards.splice(i,1);B.cards.splice(cur,0,c)},
- rw(d){const B=S.book;const i=+d.v;const c=B.cards[i];if((c.rw&&!cabOn('a_basket')&&!(eqOn('c_half')&&(c.rwN||0)<3))||B.rq.includes(i))return;B.rq.push(i)},
+ rw(d){const B=S.book;const i=+d.v;const c=B.cards[i];if(tOn(TN.nodraft))return;if((c.rw&&!cabOn('a_basket')&&!(eqOn('c_half')&&(c.rwN||0)<3)&&!(tOn(TN.rw2)&&(c.rwN||0)<2))||B.rq.includes(i))return;B.rq.push(i)},
  finish(){finishBook(false);setSpeed(0)},
  pauseb(){S.book.paused=!S.book.paused;log(S.book.paused?`Работа над «${esc(S.book.title)}» приостановлена. Часы письма уходят в отдых, бумага не тратится.`:`Вернулся к «${esc(S.book.title)}».`)},
  raw(){finishBook(true);setSpeed(0)},
@@ -39,13 +39,13 @@ const A={
  hab(d){const i=S.hab.indexOf(d.v);if(i>=0)S.hab.splice(i,1);else S.hab.push(d.v);fixSched()},
  house(d){moveHouse(+d.v);fixSched()},
  food(d){S.food=+d.v},
- effort(){if(bkOn('oblomov')&&!S.job.effort)return;S.job.effort=!S.job.effort;fixSched()},
+ effort(){if((bkOn('oblomov')||tOn(TN.idler))&&!S.job.effort)return;S.job.effort=!S.job.effort;fixSched()},
  part(){S.job.part=!S.job.part;fixSched()},
  side(){S.job.side=!S.job.side;fixSched();log(S.job.side?'Взял подработку по вечерам: разгружаю вагоны и клею афиши.':'Бросил вечернюю подработку.')},
- quit(){const odd=S.job.p==='odd';S.job.on=false;S.job.effort=false;S.job.part=false;S.job.side=false;if(!odd)S.job.p=null;log(odd?'Бросил подёнщину.':'Уволился. Теперь только письмо.',1)},
- promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
+ quit(){const odd=S.job.p==='odd';S.lastLvl=S.job.lvl;S.job.on=false;S.job.effort=false;S.job.part=false;S.job.side=false;if(!odd)S.job.p=null;log(odd?'Бросил подёнщину.':'Уволился. Теперь только письмо.',1)},
+ promo(){if(!promoOk())return;const ch=promoChance();if(Math.random()*100<ch){S.job.lvl++;S.job.prog=0;S.job.posW=S.w;S.job.told=0;log(`<b>Повышение!</b> ${PROF[S.job.p].t[S.job.lvl]}, ${kr(salary())} в неделю (шанс был ${ch}%).`,1)}else{S.job.cd=S.w+13;S.job.prog*=.9;log(`Начальство отказало в повышении (шанс был ${ch}%). Следующая попытка через квартал.`,1)}},
  seek(d){if(S.search||(S.job.on&&S.job.p!=='odd')||!careerOpen(d.v))return;S.search={p:d.v,left:ri(1,4)*(bkOn('oblomov')?2:1)};log(`Начал искать работу: ${PROF[d.v].n.toLowerCase()}.`)},
- hire(d){S.job={p:d.v,on:true,part:false,effort:false,lvl:0,wk:0,prog:0};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
+ hire(d){if(S.job.on)S.lastLvl=S.job.lvl;S.job={p:d.v,on:true,part:false,effort:false,lvl:resumeLvl(d.v),wk:0,prog:0,posW:S.w};fixSched();log(`Устроился: ${PROF[d.v].n.toLowerCase()}.`,1)},
  takeord(d){if(ordBlock())return;const o=S.board.find(x=>x.id===+d.v);if(!o||ordLv(o.sk)<(o.req||1))return;S.board=S.board.filter(x=>x!==o);S.order=Object.assign({},o,{done:0,tw:S.w});S.focus='ord'},
  dropord(){S.order=null},
  ordbest(){S.ordBest=!S.ordBest},
@@ -66,7 +66,7 @@ const A={
   else{S.mail=S.mail.filter(y=>y!==m);const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(o.pi);if(!ms.subs.length)ms.stat='desk'}relAdd(o.pi,-10);log(`${PUBS[o.pi].n} обиделся на торг и отозвал предложение.`,1)}},
  dec(d){const m=S.mail.find(x=>x.id===+d.v);if(m&&m.kind==='offer'){relAdd(m.o.pi,-5,'ты отказал в предложении');const ms=S.mss.find(y=>y.id===m.ms);if(ms){ms.rej.push(m.o.pi);if(!ms.subs.length&&ms.stat!=='signed')ms.stat='desk'}}S.mail=S.mail.filter(x=>x.id!==+d.v)},
  col(d){S.column={miss:0};S.mail=S.mail.filter(x=>x.id!==+d.v);log('Взял колонку в «Вечернем курьере».',1);if(false)log('Внимание: на заказы меньше 5 часов, колонка будет срываться.',1)},
- buy(d){const it=ITEMS.find(i=>i.id===d.v);const p=it.p*em();if(S.money<p||it.ev||it.lot||it.p<0||(it.req&&S.stage<it.req)||S.own.includes(it.id))return;S.money-=p;S.own.push(it.id);wearItem(it.id,d.s);log(`Куплено: ${esc(it.n)}.`)},
+ buy(d){const it=ITEMS.find(i=>i.id===d.v);const p=it.p*em()*dandyK(it);if(S.money<p||it.ev||it.lot||it.p<0||(it.req&&S.stage<it.req)||S.own.includes(it.id))return;S.money-=p;S.own.push(it.id);wearItem(it.id,d.s);log(`Куплено: ${esc(it.n)}.`)},
  wear(d){wearItem(d.v,d.s)},
  hirest(d){hire(d.v)},lotbuy(d){lotBuy(d.v)},pordacc(d){pordAccept(+d.v)},pordno(d){pordDecline(+d.v)},pordgive(d){pordDeliver(+d.v)},latebuy(d){lateBuy(d.v)},latequit(d){lateQuit(d.v)},phoneapply(){if(S.phoneW==null&&!hasThing('r_phone'))S.phoneW=S.w},ownpub(d){ownPub(+d.v)},fire(d){fireStaff(d.v)},buyveh(d){buyVeh(d.v)},sellveh(){S.veh=null},
  cab(d){cabBuy(d.v)},cplace(d){cabPlace(d.v)},cstore(d){cabStore(d.v)},
@@ -86,6 +86,6 @@ document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dat
 document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=S.house===10?Math.max(80,+ev.target.value):+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
 document.addEventListener('pointerdown',ev=>{if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();el.dataset.fired='1';fire(el)});
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;if(el.dataset.fired){delete el.dataset.fired;return}if(!document.body.contains(el))return;fire(el)});
-window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot){window.__A=A;window.__X={PUBS,ITEMS,CAB,HOUSE,STAFF,VEH,LATE,FOOD}} // для тестов
+window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot){window.__A=A;window.__X={PUBS,ITEMS,CAB,HOUSE,STAFF,VEH,LATE,FOOD};window.__T={TREE,TNM,TN,tOn,tPts,tGenre,TSTUB}} // для тестов
 const boot=d=>{if(d&&d.w!=null){S=d;S.spd=0}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);

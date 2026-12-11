@@ -59,9 +59,9 @@ function salesHTML(){const on=S.books.filter(b=>b.sale&&!b.sale.done);const soon
  <div class="sb">${on.map(b=>{const s=b.sale;const up=s.wk<=4;return `<div class="sr"><b title="${esc(b.title)}">${esc(b.title)}</b><span class="num small">${(s.wkCp||0).toLocaleString('ru-RU')}/нед${up?' ▲':s.tail?' <span class="okc">бэклист</span>':' ▼'}</span><span class="num small mute">всего ${s.total.toLocaleString('ru-RU')}</span><span class="small mute" style="grid-column:1/-1">${esc(b.g)} · ${s.wk} нед. в продаже · роялти ${kr(s.paidRoy)}${s.earned<b.pub.adv?' (аванс не отбит)':''}${s.wkRoy?' · <span class="okc">+'+kr(s.wkRoy)+' за неделю</span>':''}</span></div>`}).join('')}${soon.map(m=>`<div class="sr"><b>${esc(m.title)}</b><span class="small mute" style="grid-column:2/-1">выйдет через ${m.pub.release-S.w} нед.</span></div>`).join('')}</div>`}
 function render(){if(!S){startScreen();return}fixSched();document.body.classList.toggle('help',!!S.help);renderStats();
  const ae=document.activeElement;if(ae&&ae.id==='dil'){$('modal').innerHTML=modalHTML();return}
- const T={desk:deskTab,life:lifeTab,job:jobTab,ord:ordTab,pub:pubTab,mkt:mktTab,shelf:shelfTab,shop:shopTab,books:booksTab,acards:acTab,perks:perksTab,skills:skillsTab,log:logTab}[S.tab]||deskTab;
+ const T={desk:deskTab,life:lifeTab,job:jobTab,ord:ordTab,pub:pubTab,mkt:mktTab,shelf:shelfTab,shop:shopTab,books:booksTab,acards:acTab,tree:treeTab,perks:perksTab,skills:skillsTab,log:logTab}[S.tab]||deskTab;
  const openD=[...document.querySelectorAll('#main details[open]')].length;
- if(!(openD&&S.tab==='shelf'&&S.spd>0))$('main').innerHTML=subTabs()+T();
+ if(!(openD&&S.tab==='shelf'&&S.spd>0)){$('main').innerHTML=subTabs()+T();if(S.tab==='tree')treeAfter()}
  const sh=salesHTML();const se=$('sales');se.innerHTML=sh;se.style.display=sh?'':'none';se.classList.toggle('min',!!S.salesMin);document.body.classList.toggle('hasSales',!!sh&&!S.salesMin);
  $('modal').innerHTML=modalHTML()}
 
