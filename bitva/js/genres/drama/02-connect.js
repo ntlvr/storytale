@@ -16,7 +16,7 @@ const _v119Use = simUseGenre;
 simUseGenre = function(g){ const was = SIMG_CUR, r = _v119Use(g);
   if (r && was !== SIMG_CUR && SIMG_CUR === "drama"){ SIMF_STAGE_NAMES.splice(0, 12, ...DR.STAGES.map(x => x[0]));
     if (typeof ACT_NAMES !== "undefined") ACT_NAMES[1] = "Обстоятельства";
-    if (typeof STAGES !== "undefined"){ if (!STAGES_FAN) STAGES_FAN = STAGES.map(x => [x.name, x.short]); STAGES.forEach((x, i) => { x.name = DR.STAGES[i][0]; x.short = DR.STAGES[i][1]; }); } }
+    if (typeof STAGES !== "undefined"){ if (!STAGES_FAN) STAGES_FAN = STAGES.map(x => [x.name, x.short]); STAGES.forEach((x, i) => { if (!DR.STAGES[i]) return; x.name = DR.STAGES[i][0]; x.short = DR.STAGES[i][1]; }); } }
   return r; };
 // досье: профессия, желание по архетипу, близкие
 const _v119Roll = rollPre;

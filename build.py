@@ -41,7 +41,7 @@ def bundle():
             + "\nwindow.E2={run:__m['./core.js'].exports.run,FORMAT:__m['./core.js'].exports.FORMAT,syn:__m['./synopsis.js'].exports};\n})();\n")
 
 CSS = ['mod.css', 'karta.css', 'ui2.css']
-JS = ['adapter.js', 'fight.js', 'cards.js', 'handcards.js', 'karta.js', 'boylog.js', 'ui2.js']  # storyboard.js выключен (v142)
+JS = ['adapter.js', 'fight.js', 'cards.js', 'handcards.js', 'karta.js', 'boylog.js', 'ui2.js', 'plan15.js']  # storyboard.js выключен (v142)
 
 def e2block():
     return ('<style id="engine2-v131">\n' + ''.join(rd(U, f) for f in CSS) + '</style>\n<script id="engine2-v131-js">\n'

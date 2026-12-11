@@ -220,7 +220,12 @@
   const _intro = edIntro;
   edIntro = function(step){
     step = step || 0;
-    if (!step && SIM_ON(ui.genre) && !ui.keepPre){ showHand(_intro); return; }
+    // v171 (решение PV 2026-12-06): архетип героя больше не выбирается рукой карт — генерируется сам (showHand выключен)
+    if (!step && SIM_ON(ui.genre) && !ui.keepPre){ fixCast(); rollPre(true); if (ui.genre === "drama" && ui.pre) ui.pre.va = ui.pre.ha;
+      ui.keepPre = true; let r; try { r = _intro.apply(this, arguments); } finally { ui.keepPre = false; }
+      if (ui.genre === "detective") pkBox(); // у Детектива нет досье злодея: приёмы автора — на досье героя
+      return r; }
+    void showHand;
     const r = _intro.apply(this, arguments);
     if (step === 1 && SIM_ON(ui.genre)) pkBox();
     return r;

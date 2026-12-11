@@ -27,8 +27,12 @@
   const TITLE_D = {FIND:["Адрес", "Адрес"], WEAK:["Слабое место", "Слабость"], ARMY:["Свои люди", "Люди"], ENTER:["Внутрь", "Внутрь"], MEANS:["Козырь", "Козырь"],
     PRICE:["Деньги", "Деньги"], INSIDE:["Свой человек", "Свой"], ALLY:["Союзник", "Союз"], PROOF:["Улика", "Улика"], ROAD:["Дорога из города", "Дорога"], PEOPLE:["Свидетели", "Свидетели"],
     PLAN:["Замысел", "Замысел"], LEGACY:["Записи", "Записи"]};
+  // план PV 2026-12-01: 15 тактов, по 5 на акт; такт = тик истории (такт 1 = завязка, тик 0), роли тактов 1/5/10/15 закреплены
+  const FIX15 = R => !!(R && R.meta && R.meta.format === "book");
+  const ROLE = {0:["Завязка", "hook"], 4:["Порог", "turn1"], 9:["Кризис", "turn2"], 14:["Развязка", "finale"]};
+  const IDS15 = ["ordinary", "call", "mentor", "mentor", "threshold", "trials", "approach", "approach", "approach", "ordeal", "road", "road", "road", "road", "resurrection"];
   function buildStages(R){
-    const DET = R._run.genre === "detective", TT = DET ? TITLE_D : TITLE;
+    const DET = R._run.genre === "detective", TT = DET ? TITLE_D : TITLE, FIX = FIX15(R);
     const r = R._run, F = E2.syn.filler(r), sent = e => E2.syn.sentence(e, r, F), T = r.targetT || r.maxT, L = r.log;
     const actOf = t => t / T < 0.25 ? 0 : t / T < 0.75 ? 1 : 2;
     const items = R._items, intro = items.filter(x => x.act === 0 && ["start", "hook", "goal"].includes(x.kind)).map(x => x.text);
@@ -49,6 +53,14 @@
       // место действия этапа — по главному событию (фон сцены)
       const loc = !head || DET ? null : head.id === "rest" ? "@camp" : head.id === "counter" || head.who === "злодей" ? "@burned" : head.id === "reveal" ? "@library"
         : head.id === "hurdle" || head.id === "coincidence" ? null : LOC[head.cond] || null;
+      if (FIX){ // один такт = один этап: бой (если был) и мирные события такта вместе
+        const b = fights.find(x => x.id === "finale") || fights[0];
+        if (b) out.push({t, act:0, title:b.id === "finale" ? "Финальный бой" : b.chase ? "Погоня" : ttl[0] === "Затишье" ? "Стычка" : ttl[0], short:b.id === "finale" ? "Босс" : b.chase ? "Погоня" : "Стычка",
+          text:(txt + " " + sent(b)).trim(), fight:r.battles[b.battle], ev:b, boss:b.id === "finale", loc});
+        else if (t === lastT && L.some(e => e.t === t && e.id === "stall")) {} // обрыв рукописи — ниже, отдельным тактом
+        else if (E.some(e => e.id === "vwin")){ const vs = sent(E.find(e => e.id === "vwin")) || ""; out.push({t, act:0, title:"Злодей успел", short:"Конец", text:txt.includes(vs) ? txt : (txt + " " + vs).trim(), loc}); }
+        else out.push({t, act:0, title:ttl[0], short:ttl[1], text:txt || "Несколько дней ничего не происходит.", loc});
+        continue; }
       fights.forEach((b, k) => {
         if (k === 0 && fights.length === 1 && b.id === "skirmish"){ out.push({t, act:actOf(t), title:b.chase ? "Погоня" : ttl[0] === "Затишье" ? "Стычка" : ttl[0], short:b.chase ? "Погоня" : "Стычка", text:(txt + " " + sent(b)).trim(), fight:r.battles[b.battle], ev:b}); return; }
         if (txt && k === 0) out.push({t, act:actOf(t), title:ttl[0], short:ttl[1], text:txt, loc});
@@ -58,12 +70,15 @@
     }
     const st = L.find(e => e.id === "stall"), vw = L.find(e => e.id === "vwin");
     if (st) out.push({t:lastT, act:2, title:"Рукопись заглохла", short:"Обрыв", text:sent(st), stall:true});
-    if (vw) out.push({t:lastT, act:2, title:"Злодей успел", short:"Конец", text:sent(vw)});
+    if (vw && !FIX) out.push({t:lastT, act:2, title:"Злодей успел", short:"Конец", text:sent(vw)});
     const epi = items.find(x => x.kind === "epi");
-    if (epi) out.push({t:lastT, act:2, title:"Эпилог", short:"Эпилог", text:epi.text, last:true});
+    if (FIX){ // эпилог — не отдельный такт: дописывается к последнему (после боя, на итоге он есть в синопсисе)
+      const z = out[out.length - 1]; if (epi && z) z.epi = epi.text;
+      out.forEach((s, i) => { s.act = i < 5 ? 0 : i < 10 ? 1 : 2; s.tact = i + 1; if (ROLE[i]) s.role = ROLE[i][1]; });
+    } else if (epi) out.push({t:lastT, act:2, title:"Эпилог", short:"Эпилог", text:epi.text, last:true});
     // v152 (PV): акты делятся по числу этапов, а не по времени истории (иначе второй акт начинался уже на шаге 2–3):
     // ~30% этапов — завязка, финальный бой и всё после него — третий акт, ещё ~1–2 этапа перед боссом тоже в третьем.
-    { const n = out.length, bi = out.findIndex(s => s.boss || s.stall), end = bi >= 0 ? bi : n - 1, a0 = Math.max(2, Math.round(n * .3)), a2 = Math.max(a0 + 1, Math.min(end, Math.round(n * .72)));
+    if (!FIX){ const n = out.length, bi = out.findIndex(s => s.boss || s.stall), end = bi >= 0 ? bi : n - 1, a0 = Math.max(2, Math.round(n * .3)), a2 = Math.max(a0 + 1, Math.min(end, Math.round(n * .72)));
       out.forEach((s, i) => { s.act = i < a0 ? 0 : i >= a2 || i >= end ? 2 : 1; }); }
     // v139: место действия держится, пока герой реально не переходит: бой переносит сразу, мирная сцена — только после 2+ этапов на старом месте
     // v143 (PV): место держится весь акт и меняется только со сменой акта; исключение — финал в логове злодея.
@@ -75,11 +90,12 @@
     let lair = false;
     out.forEach(s => { if (s.boss) lair = true; s.place = lair ? "@lair" : actPlace[s.act] ? actPlace[s.act].p : null; });
     // v146: развилки героя (r.forks) — этап, с которого начинается выбор, помечается fork:k
-    (r.forks || []).forEach(fk => { const st = out.find(x => x.t >= fk.t && !x.fight && x.t > 0); if (st && st.fork == null) st.fork = fk.k; });
+    (r.forks || []).forEach(fk => { const st = FIX ? out.find(x => x.t === fk.t) : out.find(x => x.t >= fk.t && !x.fight && x.t > 0); if (st && st.fork == null) st.fork = fk.k; });
     return out;
   }
   function useStages(list){
     STAGES.length = 0; const n = [0, 0, 0];
+    if (list.length && list[0].tact){ list.forEach((s, i) => STAGES.push({id:s.boss ? "resurrection" : IDS15[i] || "road", name:(ROLE[i] ? `Такт ${i + 1} · ${ROLE[i][0]}: ` : `Такт ${i + 1}: `) + s.title, short:s.short, act:s.act, boss:!!s.boss, last:i === list.length - 1, role:s.role})); return; }
     list.forEach(s => { const ids = IDS[s.act]; STAGES.push({id:s.boss ? "resurrection" : s.last ? "return" : ids[Math.min(n[s.act]++, ids.length - 1)], name:s.title, short:s.short, act:s.act, boss:!!s.boss, last:!!s.last}); });
   }
   const _sf = startFight;
@@ -97,7 +113,7 @@
     document.querySelectorAll('#world .wheelov').forEach(x => x.remove());
     // v136: карточки битов — из самой истории e2, этап = такт, в котором событие случилось
     if (ui.f && ui.f.e2) try { e2Cards(ui.f); } catch(err){ console.warn("e2 cards", err); }
-    const ed = document.querySelector(".edb-strip ol"); if (ed && ui.e2Next) ed.style.gridTemplateColumns = `repeat(${Math.min(STAGES.length, 14)},minmax(0,1fr))`;
+    const ed = document.querySelector(".edb-strip ol"); if (ed && ui.e2Next) ed.style.gridTemplateColumns = `repeat(${Math.min(STAGES.length, 15)},minmax(0,1fr))`;
     return out;
   };
   function e2Cards(f){
@@ -112,6 +128,13 @@
     let j = 0;
     cards.forEach(c => { if (c.kind === "mono"){ c.si = boss >= 0 ? boss : list.length - 1; } else { while (j < items.length && items[j].kind !== c.kind) j++; c.si = stageOf(items[j]); j++; }
       c.st = (list[c.si] || {}).title || c.st; });
+    // план PV 2026-12-01: в каждом такте ровно одна карточка, случайная из событий такта; пустой такт — карточка самого такта
+    if (FIX15(R) && cards.length){ const rnd = typeof mulberry === "function" ? mulberry((((ui.book && ui.book.seed) || 1) * 7 + 4242) >>> 0) : Math.random, one = [];
+      list.forEach((s, si) => { const mine = cards.filter(c => c.si === si);
+        if (mine.length){ one.push(mine[Math.floor(rnd() * mine.length)]); return; }
+        const like = cards.filter(c => (list[c.si] || {}).act === s.act), src = (like.length ? like : cards)[Math.floor(rnd() * (like.length ? like : cards).length)];
+        one.push(Object.assign({}, src, {si, st:s.title, lab:s.title, kind:s.fight ? "fight" : "tact", text:s.text, perks:[], tact:true})); });
+      ui.preCards = one; ui.bcShown = new Set(); return; }
     ui.preCards = cards; ui.bcShown = new Set();
   }
   // v138–139: фон сцены = место действия; смена места — через затемнение с подписью
@@ -200,7 +223,7 @@
     const list1 = buildStages(R1); return (X.cache[key] = {R:R1, list:list1, t:fk.t}); }
   window.E2preview = function(f, k){ f = f || ui.f; if (!f || !f.e2) return null; const fk = (f.e2.R._run.forks || [])[k]; if (!fk) return null;
     const F = E2.syn.filler(f.e2.R._run);
-    return [0, 1].map(pick => { const b = branchRun(f, k, pick), o = fk.opts[pick]; let label = o.tmpl ? F(o.tmpl) : o.text; if (/\{/.test(label)) label = o.text; label = label.charAt(0).toUpperCase() + label.slice(1);
+    return fk.opts.map((_, pick) => { const b = branchRun(f, k, pick), o = fk.opts[pick]; let label = o.tmpl ? F(o.tmpl) : o.text; if (/\{/.test(label)) label = o.text; label = label.charAt(0).toUpperCase() + label.slice(1);
       const nx = b ? b.list.filter(s => s.t >= fk.t).slice(0, 3) : [];
       return {pick, label, short:o.text, give:o.give, tags:o.tags, cond:o.cond, auto:pick === fk.chosen,
         stages:nx.map(s => ({title:s.title, short:s.short, place:s.place, fight:s.fight ? (s.boss ? "boss" : s.fight.kind) : null, text:s.text, fork:s.fork}))}; }); };
@@ -216,7 +239,7 @@
         STAGES.forEach((S, i) => { if (i < f.si) return; let li = ol.children[i]; if (!li && tpl){ li = tpl.cloneNode(true); li.classList.remove("done", "cur"); ol.appendChild(li); }
           if (!li) return; li.title = S.name; li.className = li.className.replace(/\ba\d\b/, "a" + S.act); const sm = li.querySelector("small"); if (sm) sm.textContent = S.short; });
         while (ol.children.length > STAGES.length) ol.lastElementChild.remove();
-        ol.style.gridTemplateColumns = `repeat(${Math.min(STAGES.length, 14)},minmax(0,1fr))`; } }
+        ol.style.gridTemplateColumns = `repeat(${Math.min(STAGES.length, 15)},minmax(0,1fr))`; } }
     X.decided = X.decided || {}; X.decided[k] = true; if (f.phase === "fork") f.phase = "start";
     return true; };
   function finishE2(f, ev){
@@ -229,4 +252,6 @@
   // вернуть 12 этапов, когда игрок уходит с экрана боя
   const _ed = edIntro;
   edIntro = function(){ restore(); return _ed.apply(this, arguments); };
+  // v171: и при возврате на экран выбора (иначе смена жанра правила названия 15 этапов боя как 12 старых)
+  if (typeof renderSetup === "function"){ const _rs = renderSetup; renderSetup = function(){ if (!ui.f || ui.finished) restore(); return _rs.apply(this, arguments); }; }
 })();
