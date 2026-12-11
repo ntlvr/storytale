@@ -5,9 +5,10 @@
   if (typeof simFantasy !== "function" || !window.E2) return;
   const LS = (k, d) => { try { return localStorage.getItem(k) || d; } catch(e){ return d; } };
   const LSset = (k, v) => { try { localStorage.setItem(k, v); } catch(e){} };
-  ui.engine = LS("chernila-engine", "e2");
-  ui.format = LS("chernila-format", "novella");
-  const FMT = {story:"Рассказ", novella:"Повесть", novel:"Роман"};
+  // план PV 2026-12-01: одна длина книги (15 тактов), переключатели формата и движка убраны
+  ui.engine = "e2"; void LS; void LSset;
+  ui.format = "book";
+  const FMT = {story:"Рассказ", novella:"Повесть", novel:"Роман", book:"Книга"};
   // данные персонажей берём живыми из библий прототипа
   function cast(){
     const H = {}, V = {}, C = {}, D = {};
@@ -101,7 +102,7 @@
     const T = E2.FORMAT[ui.format || "novella"];
     const pipe = [`Персонажи ${skill.chars}: ${SIMF_ARCH[ha].name} и ${SIMF_ARCH[va].name}; Автор держит героя в характере с силой ${(0.3 + skill.chars * 0.25).toFixed(2)}`,
       `Креативность ${skill.cre}: фирменных ходов героя в истории ${rareN}`,
-      `Сюжет ${skill.plot}: ${FMT[ui.format || "novella"]}, тактов ${L[L.length - 1].t} из ${T.min}–${r.maxT}, осложнений Автора ${L.filter(e => ["hurdle", "counter", "skirmish"].includes(e.id)).length}, совпадений ${r.coins}, связность ${Math.round(r.density * 100)}%${stall ? ", рукопись заглохла" : ""}`,
+      `Сюжет ${skill.plot}: ${ui.format === "book" ? `тактов ${L[L.length - 1].t + 1} (по 5 на акт)` : `${FMT[ui.format || "novella"]}, тактов ${L[L.length - 1].t} из ${T.min}–${r.maxT}`}, осложнений Автора ${L.filter(e => ["hurdle", "counter", "skirmish"].includes(e.id)).length}, совпадений ${r.coins}, связность ${Math.round(r.density * 100)}%${stall ? ", рукопись заглохла" : ""}`,
       `Диалоги ${dl}: ${pe.includes("vmono") ? "злодей раскрывает свой мотив" : "монолога нет"}`,
       `Стиль ${sty}: голос ${voice}`];
     const out = stall ? "cut" : r.end.startsWith("победа") ? "win" : r.end === "ничья" || r.end === "без доказательств" ? "open" : r.end === "гибнут оба" ? "both" : "lose";
@@ -128,9 +129,7 @@
   if (typeof score === "function"){ const _sc = score; score = function(f){ const o = _sc.apply(this, arguments);
     try { const R = ui.simR; if (o && R && R.meta && R.meta.stall){ o.lit -= 10; o.read -= 8; (o.notes = o.notes || []).push("Рукопись не дописана: история заглохла на полпути."); } } catch(e){}
     return o; }; }
-  // переключатели на экране настройки героя: формат книги и движок
-  const _ed = edIntro;
-  edIntro = function(){ const r = _ed.apply(this, arguments); try { addCtl(); } catch(e){} return r; };
+  // (v131–v170) переключатели формата и движка жили на экране настройки героя; экран вырезан, одна длина книги
   function addCtl(){
     if (!E2G.includes(ui.genre)) return;
     const host = document.querySelector("section.cc-h .cc-foot") || document.querySelector("section.cc .cc-foot"); if (!host || host.querySelector(".e2-ctl")) return;

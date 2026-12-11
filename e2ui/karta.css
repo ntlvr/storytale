@@ -13,8 +13,14 @@
 #world .karta .k-fork{position:absolute;left:50%;top:9%;transform:translateX(-50%) rotate(-.6deg);width:min(62%,560px);padding:1em 1.2em 1.1em;background:#e9dcbd;box-shadow:3px 4px 0 #0008,0 0 0 1px #6b5233;color:#2a1d12;font:clamp(10px,1.3vw,15px)/1.3 TT2020,"Courier New",monospace;pointer-events:auto;z-index:2}
 #world .karta .k-fh{display:inline-block;color:#a3201c;border:2px solid currentColor;padding:1px 7px;font-size:.85em;margin-bottom:.4em}
 #world .karta .k-fq{font-size:1.45em;line-height:1.1;margin-bottom:.6em}
-#world .karta .k-roads{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+#world .karta .k-roads{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.8em}
 #world .karta .k-road{display:block;text-align:left;font:inherit;color:inherit;background:#f3ead4;border:2px solid #2a1d12;padding:0 0 .6em;cursor:pointer}
+/* v171: развилка из трёх дорог — шире лист, карточки сверху вниз, текст мельче */
+#world .karta .k-road{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+#world .karta .k-fork:has(.k-road:nth-child(3)){width:min(84%,780px)}
+#world .karta .k-rt{display:block;padding:0 .7em .3em;font-size:.8em;font-style:normal;color:#a3201c}
+#world .karta .k-roads:has(.k-road:nth-child(3)) .k-road b{font-size:.95em}
+#world .karta .k-roads:has(.k-road:nth-child(3)) .k-ri{height:4.5em}
 #world .karta .k-road:hover,#world .karta .k-road:focus-visible{outline:3px solid #a3201c}
 #world .karta .k-ri{display:block;height:5.5em;background:#6b5233 center/cover;filter:sepia(.25)}
 #world .karta .k-road b{display:block;font-weight:400;font-size:1.1em;padding:.4em .6em .2em}

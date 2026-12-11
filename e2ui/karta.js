@@ -84,12 +84,15 @@
     const box = document.createElement("div"); box.className = "k-fork";
     box.innerHTML = '<div class="k-fh">Развилка</div><div class="k-fq"></div><div class="k-roads"></div>';
     box.querySelector(".k-fq").textContent = "Куда свернёт " + ((ui.f.hero && ui.f.hero.short) || "герой") + "?";
-    br.slice(0, 2).forEach((b, i) => {
+    br.slice(0, 3).forEach((b, i) => {
       const L = (b.stages || b.list || []).filter(s => s && s.title).slice(0, 3), im = bgOf(L[0]);
       const btn = document.createElement("button"); btn.className = "k-road"; btn.type = "button";
       btn.innerHTML = '<span class="k-ri"></span><b></b><ol></ol>';
       if (im && im.src) btn.querySelector(".k-ri").style.backgroundImage = 'url("' + im.src + '")';
-      btn.querySelector("b").textContent = b.label || (i ? "Другая дорога" : "Одна дорога");
+      btn.querySelector("b").textContent = b.label || ["Одна дорога", "Другая дорога", "Третья дорога"][i];
+      // v171: способ действия (теги планировщика) — чтобы похожие дороги различались
+      const TW = {force:"силой", cunning:"хитростью", talk:"словом", sacrifice:"ценой жертвы", solo:"в одиночку", group:"с людьми"}, tw = (b.tags || []).map(t => TW[t]).filter(Boolean);
+      if (tw.length){ const i2 = document.createElement("i"); i2.className = "k-rt"; i2.textContent = tw.join(", "); btn.querySelector("b").after(i2); }
       const ol = btn.querySelector("ol");
       L.forEach(s => { const li = document.createElement("li"); li.textContent = (s.fight ? (s.boss ? "Финальный бой" : "Стычка") : s.short || s.title); if (s.fight) li.className = "foe"; ol.appendChild(li); });
       btn.onclick = () => { box.remove(); if (K) K.fork = null; try { E2branch(f, k, b.pick != null ? b.pick : i); } catch(err){ console.warn("karta fork", err); } };
@@ -137,7 +140,7 @@
       const hn = H ? H.full : "герой", vn = V ? V.full : "злодей", sub = s => String(s || "").replace(/\{H[^}]*\}/g, hn).replace(/\{V[^}]*\}/g, vn).replace(/\{[^}]+\}/g, "");
       const D = typeof SIMF_DESIRE !== "undefined" && SIMF_DESIRE[r.desire];
       if (H) add([H.full, ...vals(H.f)], H.full, "Главный герой книги." + (D && D.name ? " Чего хочет: " + sub(D.name) + "." : ""), "h");
-      if (V){ const goal = V.goals && V.goals[r.vGoal];
+      if (V && !K.hideV){ const goal = V.goals && V.goals[r.vGoal];
         add([V.full, ...vals(V.f)], V.full, "Злодей." + (goal && goal.aim ? " Замысел: " + sub(goal.aim) + "." : "") + (goal && goal.why ? " Зачем: " + sub(goal.why) + "." : ""), "v");
         add(vals(V.M), V.M && V.M.n ? V.M.n[0].toUpperCase() + V.M.n.slice(1) : "Слуги", "Слуги злодея (" + vn + "). С ними герой бьётся в стычках.", "v");
         add(vals(V.L).filter(x => !/^в /.test(x)), V.L && V.L.n ? V.L.n[0].toUpperCase() + V.L.n.slice(1) : "Логово", "Логово злодея (" + vn + "). Здесь будет финальный бой.", "v"); }
@@ -160,6 +163,9 @@
   }
   function writeLog(si){
     if (K.logN === si) return; K.logN = si;
+    // v171: Детектив — убийца не выбирается игроком, поэтому его имя не подсвечиваем, пока история его не назовёт
+    const hideV = ui.genre === "detective" && !K.list.slice(0, si + 1).some(x => x.boss || x.title === "Имя убийцы");
+    if (K.hideV !== hideV){ K.hideV = hideV; K.G = null; }
     if (!K.G) K.G = glossary();
     // v151 (PV): рукопись показывает текущий шаг целиком; прошлые — только метками-ссылками
     const s = K.list[si] || {}, lab = s.short || s.title || "", pv = si > 0 ? K.list[si - 1] : null;

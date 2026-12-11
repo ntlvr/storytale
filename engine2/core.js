@@ -2,7 +2,8 @@
 const PACKS = {fantasy:require('./fantasy-pack.json'), detective:require('./detective-pack.json')}; // жанр = пакет данных
 const INVD = require('./detective-inv.json'); // Детектив: слой расследования (подозреваемые, улики, крот)
 const {encounter,makeHero,MINIONS}=require('./battle.js');
-const FORMAT = { story:{min:3,max:8,comp:[0,2]}, novella:{min:4,max:14,comp:[1,5]}, novel:{min:5,max:24,comp:[3,10]} };
+const FORMAT = { story:{min:3,max:8,comp:[0,2]}, novella:{min:4,max:14,comp:[1,5]}, novel:{min:5,max:24,comp:[3,10]},
+  book:{min:14,max:14,comp:[2,6]} }; // book (план PV 2026-12-01): одна длина, 15 тактов = завязка (такт 0) + 14 тиков, по 5 на акт
 const HURDLE={есть_войско:'злодей стягивает к логову всех своих слуг: в одиночку туда не пробиться',
  есть_план_логова:'логово перестроено, старые ходы засыпаны: нужен тот, кто знает его изнутри',
  есть_союзник:'дороги перекрыты, и без чужой помощи до логова не дойти',
@@ -19,7 +20,8 @@ function run(o){
   const PACK = PACKS[o.genre] || PACKS.fantasy;
   const R = rng(o.seed), pick=a=>a[Math.floor(R()*a.length)];
   const wpick=(a,f)=>{const w=a.map(f),t=w.reduce((x,y)=>x+y,0);if(!t)return null;let r=R()*t;for(let i=0;i<a.length;i++){if((r-=w[i])<=0)return a[i];}return a[a.length-1];};
-  const sk=o.skill, F=FORMAT[o.format];
+  const sk=o.skill, F=FORMAT[o.format]||FORMAT.novella, FIX=o.format==='book';
+  // FIX: такты 1/5/10/15 = тики 0/4/9/14 — завязка, порог (осложнение Автора), кризис (осложнение Автора), финал; раз в акт развилка из 3 действий
   const talent=(sk.plot*0.5+sk.cre*0.25+sk.chars*0.25)/10;          // 0..1
   const maxT=Math.round(F.min+(F.max-F.min)*talent);
   const targetT=Math.max(F.min,Math.round(F.min+(maxT-F.min)*(0.7+0.3*R())*Math.min(1,talent*1.4)));
@@ -55,7 +57,7 @@ function run(o){
   // --- Детектив: расследование. Убийство уже случилось, виновный = злодей среди трёх подозреваемых.
   const DET = o.genre==='detective' && G.hook!=='take';
   const INV = DET ? {culprit:V, sus:[], clueEv:{}, lies:[], alibi:[], plant:null, plantEv:null, doubted:false, accused:null, clicked:false, clickEv:null,
-    mole:false, mm:false, traces:[], moleRev:false, def:o.format==='novel'?3:2, wit:0, room:'flat'} : null;
+    mole:false, mm:false, traces:[], moleRev:false, def:o.format==='novel'||FIX?3:2, wit:0, room:'flat'} : null;
   if(DET){
     const all=Object.keys(INVD.SUS); INV.sus=all.slice().sort(()=>R()-0.5); INV.wit=Math.floor(R()*INVD.WIT.length);
     ev({t:0,who:'мир',id:'suspects',text:'трое подозреваемых: '+INV.sus.join(', '),give:['трое_подозреваемых'],need:[],src:[0],sus:INV.sus});
@@ -88,10 +90,16 @@ function run(o){
     return u; }
   const forks=[], choices=o.choices||[];
   // два заметно разных варианта: лучший по весу и лучший из тех, что ведут к другим фактам и другим путём (теги/условие)
-  function forkOpts(cand,wf,u,loose){ if(cand.length<2) return null;
-    const seen=new Set(forks.flatMap(f=>f.opts.map(q=>q.id)));
+  function forkOpts(cand,wf,u,loose,reuse){ if(cand.length<2) return null;
+    const seen=new Set(reuse?[]:forks.flatMap(f=>f.opts.map(q=>q.id)));
     const sc=cand.map(a=>({a,w:wf(a)})).filter(z=>z.w>0&&!seen.has(z.a.id)).sort((p,q)=>q.w-p.w||(p.a.id<q.a.id?-1:1)); if(sc.length<2) return null;
     const A=sc[0], gA=new Set(A.a.give.filter(g=>u.has(g)));
+    if(FIX){ // FIX: до трёх вариантов — сначала другие факты/условие, потом хотя бы другой способ (теги)
+      const gs=z=>z.a.give.filter(g=>u.has(g)).sort().join(), tg=z=>z.a.tags.slice().sort().join();
+      const far=(z,X)=>gs(z)!==gs(X)||z.a.cond!==X.a.cond, near=(z,X)=>far(z,X)||tg(z)!==tg(X);
+      const out=[A];
+      for(const ok of [far,near]) for(const z of sc){ if(out.length>=3) break; if(!out.includes(z)&&z.w>=A.w*0.05&&out.every(X=>ok(z,X))) out.push(z); }
+      return out.length>=2?out:null; }
     const B=sc.slice(1).find(z=>z.a.give.filter(g=>u.has(g)).some(g=>!gA.has(g)) && (z.a.cond!==A.a.cond || z.a.tags.join()!==A.a.tags.join()) && z.w>=A.w*0.1);
     const B2=B||(loose?sc.slice(1).find(z=>z.a.give.filter(g=>u.has(g)).some(g=>!gA.has(g))||z.a.cond!==A.a.cond):null); // если книга до середины так и не дала развилку — хватит разницы в цели шага
     return B2?[A,B2]:null; }
@@ -103,10 +111,13 @@ function run(o){
     // развилка (для карты-колеса): во II акте, не чаще двух на книгу; два разных пути к полезным фактам.
     // Случайность тратится одинаково при любом выборе, поэтому прогон с тем же seed повторяет всё до развилки.
     let a=null; const x=t/targetT;
-    if(forks.length<2 && t>=2 && x>=0.1 && x<0.8 && (!forks.length || t-forks[forks.length-1].t>=Math.max(2,Math.round(targetT*0.25)))){
-      const fo=forkOpts(cand,wf,u,!forks.length&&x>=0.3);
-      if(fo){ const k=forks.length, rr=R(), c=choices[k], idx=(c===0||c===1)?c:(rr*(fo[0].w+fo[1].w)<fo[0].w?0:1); a=fo[idx].a;
-        forks.push({t,k,chosen:idx,picked:c===0||c===1,opts:fo.map(z=>({id:z.a.id,text:z.a.log||'',tmpl:z.a.ok||'',tags:z.a.tags,give:z.a.give.filter(g=>u.has(g)&&!has(g)),cond:z.a.cond}))}); }
+    const fa=FIX?(t>=1&&t<=3?0:t>=5&&t<=8?1:t>=10&&t<=13?2:-1):-1; // FIX: окно развилки акта (кроме закреплённых тактов)
+    if(FIX ? fa>=0&&!forks.some(f=>f.act===fa) : forks.length<2 && t>=2 && x>=0.1 && x<0.8 && (!forks.length || t-forks[forks.length-1].t>=Math.max(2,Math.round(targetT*0.25)))){
+      const last=FIX&&t===[3,8,13][fa], fo=forkOpts(cand,wf,u,FIX||!forks.length&&x>=0.3)||(last?forkOpts(cand,wf,u,true,true):null);
+      if(fo){ const k=forks.length, rr=R(), c=choices[k], ok=Number.isInteger(c)&&c>=0&&c<fo.length;
+        let idx=0; if(ok) idx=c; else { let q=rr*fo.reduce((s,z)=>s+z.w,0); for(idx=0;idx<fo.length-1;idx++){ if((q-=fo[idx].w)<=0) break; } }
+        a=fo[idx].a;
+        forks.push({t,k,act:fa,chosen:idx,picked:ok,opts:fo.map(z=>({id:z.a.id,text:z.a.log||'',tmpl:z.a.ok||'',tags:z.a.tags,give:z.a.give.filter(g=>u.has(g)&&!has(g)),cond:z.a.cond}))}); }
     }
     if(!a) a=wpick(cand,wf);
     tried[a.id]=(tried[a.id]||0)+1;
@@ -188,6 +199,8 @@ function run(o){
     return null;
   }
   function authorTurn(t){
+    if(FIX&&t>=maxT) return null;                   // последний такт — только финал
+    const forced=FIX&&(t===4||t===9);              // закреплённые такты 5 и 10: Автор обязательно осложняет историю
     if(DET){ const d=invTurn(t); if(d) return d; }
     const hp=goalFacts.filter(has).length/goalFacts.length, vp=vStep/vConds.length;
     const T=Math.max(0,Math.min(1,0.3+vp-hp*0.6+wounds*0.1+alert*0.05+(noticed.length-revealed.size)*0.05));
@@ -197,7 +210,7 @@ function run(o){
     if(open.length && (!DET||INV.clicked) && (T<target||R()<0.3)){ const i=open[0];revealed.add(i); // в Детективе замысел убийцы раскрывается только после поворота
       return ev({t,who:'автор',id:'reveal',text:log[i].reveal,give:['знает_цель_злодея'],need:[],src:[noticeOf[i]??i]}); }
     const early = goalFacts.every(has) && t < targetT*0.9;
-    if((T<target-0.12||early) && compBudget>0 && (t-lastComp>=compGap||early&&t-lastComp>=1)){ compBudget--; lastComp=t;
+    if(forced || (T<target-0.12||early) && compBudget>0 && (t-lastComp>=compGap||early&&t-lastComp>=1)){ compBudget=Math.max(0,compBudget-1); lastComp=t;
       const lastV=log.filter(x=>x.who==='злодей').slice(-1).map(x=>x.i);
       const held=goalFacts.filter(has);
       // 1) ответный удар: злодей знает о герое и отнимает добытое
@@ -208,7 +221,7 @@ function run(o){
       const lairGoal=goalFacts.some(f=>f==='знает_логово'||f==='внутри_логова');
       const extra=Object.keys(HURDLE).filter(f=>!goalFacts.includes(f)&&!has(f)&&(lairGoal||f==='есть_войско'||f==='есть_союзник'));
       const remain=goalFacts.filter(f=>!has(f)).length;
-      if(extra.length && remain*2<=maxT-t && R()<0.6){ const f=pick(extra); goalFacts.push(f);
+      if(extra.length && remain*2<=maxT-t && (R()<0.6||forced&&!has('слуги_рядом'))){ const f=pick(extra); goalFacts.push(f);
         return ev({t,who:'автор',id:'hurdle',text:HURDLE[f],give:['помеха:'+f],need:[],src:lastV}); }
       // 3) столкнуть со слугами: исход станет фактом
       if(has('слуги_рядом')){ const kind=pickMinion(actOf(t));
@@ -247,10 +260,17 @@ function run(o){
       const f=lastFail&&lastFail.give.find(g=>!has(g))||pick(u);
       ev({t,who:'автор',id:'coincidence',text:'по счастливой случайности: '+f.replace(/_/g,' '),give:[f],need:[],src:lastFail&&lastFail.ev!=null&&failRun===0&&log[lastFail.ev].t>=t-2?[lastFail.ev]:[],coin:true}); }
     villTurn(t); authorTurn(t);
+    if(FIX){ if(t<maxT) continue;                    // FIX: развязка ровно в последнем такте
+      const hpNow=goalFacts.filter(has).length/goalFacts.length;
+      if(goalFacts.every(has)){ const c=clash(t,true); end=c.ok?'победа':c.res==='open'?'ничья':c.res==='both'?'гибнут оба':'поражение'; }
+      else if(hpNow<0.34){ ev({t,who:'мир',id:'stall',text:'злодей уже у цели, а герой даже не в пути: рукопись заглохла',give:['не_дописано'],need:[],src:[]}); end='не дописано'; }
+      else if(vStep>=vConds.length&&talent>=0.7&&hpNow<0.67&&(!o.forceEnd||o.forceEnd==='lose')){ ev({t,who:'злодей',id:'vwin',text:'злодей завершает замысел раньше, чем герой успевает',give:['злодей_победил'],need:[],src:log.filter(x=>x.who==='злодей').slice(-1).map(x=>x.i)}); end='злодей победил досрочно'; }
+      else { const c=clash(t,true); end=c.ok?'победа в последний миг':c.res==='open'?'ничья':c.res==='both'?'гибнут оба':'поражение'; }
+      continue; }
     if(goalFacts.every(has) && t>=F.min && (t>=targetT*0.9||compBudget<=0)){ const c=clash(t,true); end=c.ok?'победа':c.res==='open'?'ничья':c.res==='both'?'гибнут оба':'поражение'; }
     else if(vStep>=vConds.length){
       const hpNow=goalFacts.filter(has).length/goalFacts.length;
-      if(o.format==='novel'&&talent>=0.7&&hpNow<0.67&&(!o.forceEnd||o.forceEnd==='lose')){ ev({t,who:'злодей',id:'vwin',text:'злодей завершает замысел раньше, чем герой успевает',give:['злодей_победил'],need:[],src:[log.filter(x=>x.who==='злодей').slice(-1)[0].i]}); end='злодей победил досрочно'; }
+      if(o.format==='novel'&&talent>=0.7&&hpNow<0.67&&(!o.forceEnd||o.forceEnd==='lose')){ ev({t,who:'злодей',id:'vwin',text:'злодей завершает замысел раньше, чем герой успевает',give:['злодей_победил'],need:[],src:log.filter(x=>x.who==='злодей').slice(-1).map(x=>x.i)}); end='злодей победил досрочно'; }
       else if(hpNow<0.34){ ev({t,who:'мир',id:'stall',text:'злодей уже у цели, а герой даже не в пути: рукопись заглохла',give:['не_дописано'],need:[],src:[]}); end='не дописано'; }
       else { const c=clash(t,true); end=c.ok?'победа в последний миг':c.res==='open'?'ничья':c.res==='both'?'гибнут оба':'поражение'; }
     }

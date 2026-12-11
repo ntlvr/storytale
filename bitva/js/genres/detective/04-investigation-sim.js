@@ -371,7 +371,7 @@ simUseGenre = function(g){ const was = SIMG_CUR, r = _simUseGenreCore(g);
   if (r && was !== SIMG_CUR){ const D = SIMG_CUR === "detective";
     SIMF_STAGE_NAMES.splice(0, 12, ...(D ? SIMI.STAGES.map(x => x[0]) : SIMF_STAGE_FAN));
     if (typeof ACT_NAMES !== "undefined") ACT_NAMES[1] = D ? "Расследование" : "Испытания";
-    if (typeof STAGES !== "undefined"){ if (!STAGES_FAN) STAGES_FAN = STAGES.map(x => [x.name, x.short]); STAGES.forEach((x, i) => { const n = D ? SIMI.STAGES[i] : STAGES_FAN[i]; x.name = n[0]; x.short = n[1]; }); } }
+    if (typeof STAGES !== "undefined"){ if (!STAGES_FAN) STAGES_FAN = STAGES.map(x => [x.name, x.short]); STAGES.forEach((x, i) => { const n = D ? SIMI.STAGES[i] : STAGES_FAN[i]; if (!n) return; x.name = n[0]; x.short = n[1]; }); /* v171: в бою e2 этапов может быть 15 */ } }
   return r; };
 
 // v63: подключение симуляции к синопсису. Пока только Фэнтези; остальные жанры идут старым движком.

@@ -267,9 +267,13 @@
   }
   function goIntro(step){ ui.keepPre = true; try { edIntro(step, true); } finally { ui.keepPre = false; } }
 
+  // v171 (решение PV 2026-12-06): настройка героя и злодея шкалами и карточками ВЫРЕЗАНА — герои генерируются сами.
+  // Экран builder и прогон с карточками остаются в коде выключенными (CC_OFF), чтобы вернуть одной строкой.
+  const CC_OFF = true;
   const _intro = edIntro;
   edIntro = function(step, viaCC){
     step = step || 0;
+    if (CC_OFF) return _intro.call(this, step);
     if (ON() && !viaCC){
       if (step === 0){ ui.keepPre = false; rollPre(true); builder("h", () => { applyPre(); goIntro(0); }); return; }
       if (step === 1){ builder("v", () => { applyPre(); goIntro(1); }); return; }
@@ -294,7 +298,7 @@
   const TNAME = {gun:"Чеховское ружьё", twist:"Неожиданный поворот", sore:"Удар в больное", argue:"Спор у костра", fresh:"Свежий ход", vmono:"Монолог злодея"};
   const _dir = simDirect;
   simDirect = function(inp){
-    if (!ON() || !inp || !ui.cc || ui.cc.key !== ccKey()) return _dir(inp);
+    if (CC_OFF || !ON() || !inp || !ui.cc || ui.cc.key !== ccKey()) return _dir(inp);
     const HD = SIMF_HEROES[inp.hero], VD = SIMF_VILLAINS[inp.villain], ha = inp.ha, va = inp.va;
     const added = [], saved = [];
     const addArch = (D, k) => { if (D && k && !D.arch.includes(k)){ D.arch.push(k); added.push([D, k]); } };
@@ -343,7 +347,7 @@
   const _mf = makeFight;
   makeFight = function(setupO){
     const f = _mf.apply(this, arguments);
-    if (ON() && ui.cc && ui.cc.key === ccKey() && setupO && (setupO.genre === "fantasy" || setupO.genre === "detective")){
+    if (!CC_OFF && ON() && ui.cc && ui.cc.key === ccKey() && setupO && (setupO.genre === "fantasy" || setupO.genre === "detective")){
       const ph = powerOf("h"), pv = powerOf("v");
       const kh = 1 + 0.06 * ph, kv = 1 + 0.06 * pv;
       f.hero.maxHp = Math.round(f.hero.maxHp * (1 + 0.05 * ph)); f.hero.hp = f.hero.maxHp; f.hero.atk *= kh;

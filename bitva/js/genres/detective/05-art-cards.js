@@ -65,7 +65,7 @@ function dBeatKey(b, R){
     case "twist": return R.ev.includes("cheat") && b.tw === "mole" ? "twist.cheat" : "twist." + (b.tw || "click");
     case "strike": return R.meta.vCun ? (b.res ? "strike.res" : "strike.c") : "strike";
     case "finale": return R.meta.deus ? "finale.deus" : R.meta.wrong ? "finale.wrong" : b.ok ? "finale.win" : "finale.x";
-    case "hook": return R.meta && R.meta.hook && R.meta.hook !== "murder" ? "hook." + R.meta.hook : "hook";
+    case "hook": return R.meta && R.meta.hook && R.meta.hook !== "murder" && DBI["hook." + R.meta.hook] ? "hook." + R.meta.hook : "hook"; // v171: у e2 hook = raid/take — таких ключей нет
     case "goal": return R.meta && R.meta.hook === "frame" ? "goal.frame" : "goal";
     case "epi": { const fin = R.beats.find(x => x.kind === "finale"); return fin && !fin.ok ? "epi.x" : "epi"; }
   }
