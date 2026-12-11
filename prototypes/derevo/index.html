@@ -694,7 +694,7 @@ function open(id){flushSave();cur=id;const x=node(id);if(!x)return;const b=base(
  const s=$('side');s.innerHTML=`<button class="x" id="x" aria-label="Закрыть">×</button><h2>${esc(x.n)}</h2>
  <label for="fn">Название</label><input id="fn" value="${esc(x.n)}">
  <label for="fd">Что делает</label><textarea id="fd">${esc(x.d)}</textarea>
- <div class="row2" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><label for="fc">Цена/ур.</label><input id="fc" type="number" min="0" max="9" value="${esc(x.c)}"></div>
+ <div class="row2" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><label for="fc">Цена/ур.</label><input id="fc" type="number" min="0" max="20" value="${esc(x.c)}"></div>
  <div><label for="ft">Ярус</label><select id="ft">${[1,2,3,4,5,6].map(t=>`<option ${x.t===t?'selected':''}>${t}</option>`).join('')}</select></div>
  <div><label for="fk">Размер</label><select id="fk">${KN.map((n,i)=>`<option value="${i}" ${x.k===i?'selected':''}>${n}</option>`).join('')}</select></div>
  <div><label for="fm">Уровней</label><select id="fm">${[1,2,3,4,5].map(t=>`<option ${x.mx===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
