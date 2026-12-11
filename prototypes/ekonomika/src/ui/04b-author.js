@@ -1,7 +1,8 @@
 // v60 (PV): окно «Автор» — все текущие модификаторы в одном месте (перки, жильё, мебель, вещи, прислуга, транспорт, привычки, образование)
 const MODN={sal:['Зарплата','%'],xp:['Опыт всех навыков','%'],xp_cre:['Опыт Креативности','%'],xp_plot:['Опыт Сюжета','%'],xp_char:['Опыт Персонажей','%'],xp_dia:['Опыт Диалогов','%'],xp_sty:['Опыт Стиля','%'],xp_crown:['Опыт коронного навыка','%'],
  wrH:['Часы письма','ч/нед'],freeH:['Свободные часы','ч/нед'],readSpd:['Скорость чтения','%'],readXP:['Опыт от книг','%'],ordSpd:['Скорость заказов','%'],ordPay:['Оплата заказов','%'],storyPay:['Оплата рассказов','%'],storyAcc:['Принятие рассказов','%'],
- acc:['Шанс, что издатель примет книгу','%'],adv:['Аванс','%'],roy:['Роялти','%'],fameK:['Прирост известности','%'],inspW:['Вдохновение','/нед'],inspDecay:['Таяние вдохновения','%'],inspCap:['Предел вдохновения',''],restIns:['Вдохновение от свободного времени','%'],cost:['Расходы','кр/нед'],luck:['Удача','']};
+ acc:['Шанс, что издатель примет книгу','%'],adv:['Аванс','%'],roy:['Роялти','%'],fameK:['Прирост известности','%'],inspW:['Вдохновение','/нед'],inspDecay:['Таяние вдохновения','%'],inspCap:['Предел вдохновения',''],restIns:['Вдохновение от свободного времени','%'],cost:['Расходы','кр/нед'],luck:['Удача',''],
+ spd:['Скорость письма','%'],cap:['Лимит карточек','%'],tierCh:['Шанс поднять тир карточки','%'],inspEff:['Сила эффектов вдохновения','%'],inspReg:['Восстановление вдохновения','% предела/нед'],dilPos:['Плюсы усердия','%'],dilNeg:['Минусы усердия слабее','%'],dilMax:['Предел усердия','+'],rwUp:['Шанс удачно переписать','%'],rwTime:['Время переписки','%'],acPow:['Сила карточек автора','%'],comboPow:['Сила комбо','%'],promo:['Скорость к повышению','%'],ordXP:['Опыт от заказов','%'],storySc:['Качество рассказов','%'],uniCh:['Шанс поступить','%'],anXP:['Опыт разбора книг','%'],eduB:['Бонусы учёбы','%'],poorNeg:['Штрафы бедной еды и жилья слабее','%'],walk:['Прогулки: вдохновение и траты','%'],dandy:['Бонусы одежды','%'],ashK:['Пепел за сожжение','%'],ashPow:['Сила пепла','%'],fanGain:['Прирост фанатов','%'],relFame:['Известность от рецензий','%'],critT:['Критики','']};
 // все источники с fx/on: [{n, src, def}]
 function modSrcs(){const L=[];const add=(def,n,src)=>{if(def)L.push({def,n:n||def.n,src})};
  for(const p of S.perks||[])if(p.on)add(perkDef(p.id),p.n,'перк '+(p.t||''));
@@ -9,6 +10,7 @@ function modSrcs(){const L=[];const add=(def,n,src)=>{if(def)L.push({def,n:n||de
  for(const sl in S.eq||{}){const it=ITEMS.find(i=>i.id===S.eq[sl]);add(it,null,sl.toLowerCase())}
  for(const id of S.staff||[])add(STAFF.find(x=>x.id===id),null,'прислуга');if(S.veh)add(VEH.find(x=>x.id===S.veh),null,'транспорт');
  for(const id of S.late||[]){const d=typeof lateDef==='function'?lateDef(id):null;if(d)add(d,null,'своё дело')}
+ for(const id in S.tree||{}){const r=S.tree[id],n=TNM[id],f=TFX[id];if(!r||!n||!f)continue;const fx={};for(const k in f){const x=f[k];fx[k]=()=>typeof x==='function'?x(r,S.book&&S.book.g):x*r}add({n:n.n,fx},n.n,'умение')}
  return L}
 const fxVal=f=>{try{return typeof f==='function'?f():f}catch(e){return 0}};
 const sgn=(v,u)=>{const r=Math.round(v*10)/10;return (r>0?'+':'')+String(r).replace('.',',')+(u?(u==='%'?'%':' '+u):'')};

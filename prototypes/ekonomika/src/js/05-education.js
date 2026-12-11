@@ -13,9 +13,9 @@ const loanPay=()=>S.loan>0?Math.min(S.loan,S.loanW||0):0;
 const stipend=()=>S.edu&&S.edu.cur&&!S.edu.cur.paused&&S.edu.cur.id==='univ'&&S.edu.budget?STIP*em():0;
 const eduFree=E=>E.id==='univ'&&S.edu.budget;
 const eduDone=id=>!!(S.edu&&S.edu.done[id]);
-const examChance=()=>Math.round(cl(30+avgSk()*10,5,95));
-function eduMul(k){if(!S.edu)return 1;let m=1;for(const e of EDU)if(eduDone(e.id)){m+=e.xp/100;if(e.spec&&S.edu.spec===k)m+=e.spec/100}return m}
-const eduLit=()=>EDU.filter(e=>eduDone(e.id)).reduce((a,e)=>a+(e.lit||0),0);
+const examChance=()=>Math.round(cl(30+avgSk()*10+pfx('uniCh'),5,95));
+function eduMul(k){if(!S.edu)return 1;let m=1;for(const e of EDU)if(eduDone(e.id)){m+=e.xp/100;if(e.spec&&S.edu.spec===k)m+=e.spec/100}return 1+(m-1)*(1+pfx('eduB')/100)}
+const eduLit=()=>EDU.filter(e=>eduDone(e.id)).reduce((a,e)=>a+(e.lit||0),0)*(1+pfx('eduB')/100);
 const studyH=()=>S.edu&&S.edu.cur&&!S.edu.cur.paused?EDU.find(e=>e.id===S.edu.cur.id).h:0;
 const eduOpen=e=>!e.req||(e.req==='exam'?S.edu.exam:eduDone(e.req));
 function eduTick(sick){const C=S.edu&&S.edu.cur;if(!C||C.paused)return;const E=EDU.find(e=>e.id===C.id);

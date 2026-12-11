@@ -38,7 +38,7 @@ function bookPanel(){const B=S.book;if(!B)return `<div class="panel"><h2>Кни�
  else h+=`<p class="small"><b>Все карточки заполнены.</b> Можно переписать каждую по разу (шанс виден на карточке) или закончить книгу. ${B.rq.length?`В очереди ${B.rq.length} (по 10 ч).`:''}</p>`;
  h+=`<p class="small mute">Если сдать сейчас: ${rtag(ev.r)} · критики ${ev.lit} · читатели ${ev.read} · попадание в жанр ${ev.match}%${ev.seam?` · <span class="red">шов −${ev.seam}</span>`:''}</p>`;
  if(B.phase==='work'){const d=dilV();h+=`<div class="ctl" style="flex-wrap:wrap"><span class="lab"><b>Усердие:</b> ${dilName(d)} <span class="num">${d}</span><br><span class="small mute">время ${fmtX(dilT(d))} · очки ${fmtX(dilQ(d))} · потолок карточки ${fmtX(dilCap(d))}${dilUp(d)?' · шанс тира +'+dilUp(d).toFixed(0)+'%':''}${dilDown(d)?' · <span class="red">риск уронить тир '+dilDown(d).toFixed(0)+'%</span>':''}</span></span>
- <input type="range" id="dil" min="0" max="100" step="5" value="${d}" style="width:180px;accent-color:var(--red)"></div>
+ <input type="range" id="dil" min="0" max="${dilMax()}" step="5" value="${d}" style="width:180px;accent-color:var(--red)"></div>
  <p class="note">Ползунок на всю книгу. Менять можно, но резкая смена посреди книги оставляет шов: критики заметят, что куски писались по-разному.</p>`}
  h+=acSlots(B);
  const op=S.cardsOpen||B.phase==='rewrite';

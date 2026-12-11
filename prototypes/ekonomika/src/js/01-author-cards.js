@@ -6,8 +6,8 @@ const HOOKS={onBookStart:[],onCardMod:[],onCardDone:[],onBookEval:[],onRelease:[
 function hook(name,fn){HOOKS[name].push(fn)}
 function runHook(name,ctx){for(const fn of HOOKS[name])fn(ctx);return ctx}
 const actOf=(i,n)=>Math.min(3,Math.floor(i*3/n)+1);
-function acFit(id,slot,g){const c=ACM[id];const a=c.act===0?1:c.act===slot+1?1.3:.6;const gm=!c.genres.length||c.genres.includes(g)?1:.5;return a*gm}
-function bookAC(B){return (B&&B.ac||[null,null,null]).map((id,i)=>id&&ACM[id]?{c:ACM[id],m:acFit(id,i,B.g),slot:i}:null)}
+function acFit(id,slot,g){const c=ACM[id];const a=c.act===0?1:c.act===slot+1?1.3:.6;const gm=!c.genres.length||c.genres.includes(g)||tOn(TN.hand)?1:.5;return a*gm*acPowK()}
+function bookAC(B){return (B&&B.ac&&!tOn(TN.plain)?B.ac:[null,null,null]).map((id,i)=>id&&ACM[id]?{c:ACM[id],m:acFit(id,i,B.g),slot:i}:null)}
 function acTags(B){const t=new Set();bookAC(B).forEach(x=>x&&x.c.tags.forEach(y=>t.add(y)));return t}
 function bookCombos(B){const t=acTags(B);return AC.combos.filter(c=>(!c.g||c.g===B.g)&&c.tags.every(x=>t.has(x))).sort((a,b)=>b.tags.length-a.tags.length||(a.g?-1:1)).slice(0,2)}
 function slotLocked(B,slot){return B.cards.some((c,i)=>c.done&&actOf(i,B.cards.length)===slot+1)}
