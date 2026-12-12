@@ -10,7 +10,7 @@ function newGame(name,prof,g,crown){
   eq:{'Оружие':'pen'},own:['pen'],cab:['f_crate'],store:[],hown:[],hab:[],courses:{},edu:{cur:null,done:{},exam:false,spec:null},
   mail:[],log:[],sick:0,cli:{},test:null,read:null,readDone:{},an:null,anDone:{},acards:AC.cards.filter(c=>c.src.start).map(c=>c.id),acKnown:{},combos:{},hist:[],ordN:0,shelfB:[],libB:[],perks:[],staff:[],veh:null,late:[],leis:'rest',note:0,rare:[],rel:{},pord:null,buffs:{},debtW:0,wInc:[],realMs:0,prize:0,ended:false,tab:'desk',autoPause:true,spd:0,
   totalEarnedWrite:0};
- S.sk[crown]=LV[2];S.crown=crown;checkSkillAC();S.log=[];S.mail=[];
+ S.sk[crown]=LV[2];S.crown=crown;S.sv={};for(const k of SK)S.sv[k]=k===crown?20:10;S.fxp=0;checkSkillAC();S.log=[];S.mail=[];
  for(const x of GL){S.fans[x]=0;S.sat[x]=0;S.gxp[x]=0;S.lastG[x]=-999}
  refreshBoard();refreshLib();
  log(`${esc(name)}, 20 лет, только что приехал в город. В кармане 120 кр (месяца на два с половиной), работы нет, в голове ни одной законченной истории.`,1);
