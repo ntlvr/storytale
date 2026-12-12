@@ -26,7 +26,7 @@ function treeInfo(){const n=TNM[S.tsel];if(!n||(tBr()!=='genres'&&n.b!==tBr())||
   <p class="small mute">${par.length?`Нужно: ${par.map(p=>`${tOn(p.id)?'✓':'○'} ${esc(p.n)}`).join(n.rq==='all'?' <b>и</b> ':' или ')}`:'Корень ветки.'}${forks.length?` · Развилка с: ${forks.map(y=>esc(y.n)).join(', ')}`:''}${kids.length?` · Открывает: ${kids.map(y=>esc(y.n)).join(', ')}`:''}</p>${give}</div>`}
 // v69: карта как в редакторе PV — круги-узлы, связи со стрелками, «или» у развилок. Каждая ветка повёрнута так, чтобы росла снизу вверх
 // (корень и плашка ветки внизу, ульты наверху). Карта во всё окно: тянуть мышью/пальцем, колесо или щипок — масштаб, без полос прокрутки.
-let TVB={},TMH=0,TDR=null;
+let TVB={},TMH=0,TDR=null,TGD=[];const TGRID=10;
 // v70: правка раскладки прямо в игре. Координаты узлов (уже «снизу вверх») по веткам: вшитые из репо (tree-layout.json) <- localStorage <- база артефакта (db: layout/<ветка>)
 const TLAY=/*TLAY*/@@TLAY@@/*/TLAY*/;let TEDIT=false,TDB=null,TSAVE='';
 try{const l=JSON.parse(localStorage.getItem('chernila-tlay')||'{}');for(const b in l)TLAY[b]=Object.assign(TLAY[b]||{},l[b])}catch(e){}
@@ -74,9 +74,9 @@ function treeCanvas(b){const N=TREE.nodes.filter(n=>n.b===b),P=tPos(b),col=tCol(
  const hw=Math.max(120,tBrName(b).length*11+28);
  const hub=`<g class="thb" data-tn="hub" transform="translate(${P.hub[0]},${P.hub[1]})"><rect x="${-hw/2}" y="-20" width="${hw}" height="40" rx="8" stroke="${col}"/><text y="6">${esc(tBrName(b))}</text></g>`;
  const leg=`<div class="tlegm"><span><i style="background:${col};box-shadow:0 0 0 3px #f2c14e"></i>взято</span><span><i class="pul" style="background:${col}"></i>можно взять</span><span><i style="background:${col};opacity:.45"></i>мало очков</span><span><i style="background:#4a3f33"></i>закрыто</span><span><i style="background:#2b241d;box-shadow:0 0 0 2px #ff7a6e"></i>закрыто «или»</span><span><i style="background:none;border:2px dashed #a8987f"></i>заглушка</span><span><i style="background:${col};box-shadow:0 0 0 3px #16130f,0 0 0 5px ${col}"></i>ульта</span><span>тянуть — двигать, колесо — масштаб, клик по кругу — описание</span></div>`;
- return `<div class="tmap${TEDIT?' tedit':''}" id="tmap" data-b="${b}" style="height:${TMH||560}px"><svg id="tsvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"><g>${E}${A}${O}${hub}${G}</g></svg>
+ return `<div class="tmap${TEDIT?' tedit':''}" id="tmap" data-b="${b}" style="height:${TMH||560}px"><svg id="tsvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"><g>${E}${A}${O}${hub}${G}${TDR&&TDR.move?TGD.map(g=>`<line class="tgd ${g[4]}" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}"/>`).join(''):''}</g></svg>
   ${leg}<div class="tzm"><button class="mini" data-act="tzoom" data-v="0.8" title="Крупнее">+</button><button class="mini" data-act="tzoom" data-v="1.25" title="Мельче">−</button><button class="mini" data-act="tzoom" data-v="0" title="Вся ветка">⤢</button></div>
-  <div class="tedb">${TEDIT?`<b>Правка раскладки</b> тяни круги (с Shift — вместе со всем, что выше по ветке) и плашку ветки. ${esc(TSAVE)} <button class="mini" data-act="tlres" title="Вернуть автоматическую раскладку этой ветки">Сбросить ветку</button> <button class="mini pri" data-act="tedit">Готово</button>`:`<button class="mini" data-act="tedit">Двигать узлы</button>`}</div>
+  <div class="tedb">${TEDIT?`<b>Правка раскладки</b> тяни круги (с Shift — вместе со всем, что выше по ветке) и плашку ветки. Круги липнут к мелкой сетке, к линиям других кругов и к зеркальному месту относительно родителя (жёлтый пунктир). ${esc(TSAVE)} <button class="mini" data-act="tlres" title="Вернуть автоматическую раскладку этой ветки">Сбросить ветку</button> <button class="mini pri" data-act="tedit">Готово</button>`:`<button class="mini" data-act="tedit">Двигать узлы</button>`}</div>
   ${S.tsel&&TNM[S.tsel]&&TNM[S.tsel].b===b?treeInfo():''}</div>`}
 function treeGenres(){return `<div class="card small mute">Жанровые ветки остались от первого наброска дерева: показаны как есть, взять пока нельзя (нужны опыт и очки жанра).</div><div class="tgen">${TREE.genres.map(g=>{const N=TREE.nodes.filter(n=>n.b===g.id);
  return `<div><h3>${esc(g.n)}</h3>${N.map(n=>`<div class="tn lock stub${S.tsel===n.id?' sel':''}" style="position:relative;margin:0 0 8px" data-act="tsel" data-v="${n.id}"><b>${esc(n.n)}</b><span class="tm"><span></span><span class="num">${n.c} оч.</span></span></div>`).join('')}</div>`}).join('')}</div>`}
@@ -107,10 +107,22 @@ document.addEventListener('pointerdown',e=>{const m=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(!TDR)return;if(TPT.has(e.pointerId))TPT.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=TDR.b;
  if(TDR.pinch&&TPT.size===2){const[a,c]=[...TPT.values()];const d=Math.hypot(a.x-c.x,a.y-c.y);tZoomAt(b,TDR.pinch/d,(a.x+c.x)/2,(a.y+c.y)/2);TDR.pinch=d;return}
  const dx=e.clientX-TDR.x0,dy=e.clientY-TDR.y0;if(!TDR.mv&&Math.hypot(dx,dy)<5)return;TDR.mv=true;$('tmap')&&$('tmap').classList.add('drag');
- if(TDR.move){const O=TLAY[b]=TLAY[b]||{};for(const [id,x,y] of TDR.move)O[id]=[Math.round(x+dx*TDR.k),Math.round(y+dy*TDR.k)];delete TPOS[b];if(!TDR.raf)TDR.raf=requestAnimationFrame(()=>{if(TDR)TDR.raf=0;render()});return}
+ if(TDR.move){const O=TLAY[b]=TLAY[b]||{};const [mid,mx0,my0]=TDR.move[0];const k=TDR.k,thr=9*k;
+  // сетка с привязкой (шаг TGRID), потом направляющие: та же вертикаль/горизонталь, что у другого круга, и зеркало относительно родителя
+  let x=Math.round((mx0+dx*k)/TGRID)*TGRID,y=Math.round((my0+dy*k)/TGRID)*TGRID;const P=tPos(b),mv=new Set(TDR.move.map(m=>m[0])),G=[];
+  const oth=Object.keys(P).filter(id=>!mv.has(id));let bx=null,by=null;
+  for(const id of oth){const [ox,oy]=P[id];if(Math.abs(ox-x)<thr&&(!bx||Math.abs(ox-x)<Math.abs(bx[1]-x)))bx=[id,ox];if(Math.abs(oy-y)<thr&&(!by||Math.abs(oy-y)<Math.abs(by[1]-y)))by=[id,oy]}
+  if(bx)x=bx[1];if(by)y=by[1];
+  const n=TNM[mid];const par=n?(n.r.find(r=>P[r]&&!mv.has(r))||'hub'):null;let sym=null;
+  if(par&&P[par]){const ax=P[par][0];for(const id of oth){if(id===par)continue;const [ox,oy]=P[id];if(Math.abs(2*ax-ox-x)<thr&&Math.abs(oy-y)<thr&&Math.abs(ox-ax)>TGRID){sym=[id,ax];x=2*ax-ox;y=oy;break}}}
+  if(bx||sym)G.push([x,y,(sym?2*sym[1]-x:bx[1]),sym?y:P[bx[0]][1],'v']);
+  if(by&&!sym)G.push([x,y,P[by[0]][0],y,'h']);
+  if(sym){const ax=sym[1],y0=Math.min(y,P[par][1])-60,y1=Math.max(y,P[par][1])+20;G.push([ax,y0,ax,y1,'ax'])}
+  if(bx&&sym)G.push([x,y,bx[1],P[bx[0]][1],'v']);
+  TGD=G;const ddx=x-mx0,ddy=y-my0;for(const [id,ox,oy] of TDR.move)O[id]=[Math.round(ox+ddx),Math.round(oy+ddy)];delete TPOS[b];if(!TDR.raf)TDR.raf=requestAnimationFrame(()=>{if(TDR)TDR.raf=0;render()});return}
  TVB[b]={...TDR.v0,x:TDR.v0.x-dx*TDR.k,y:TDR.v0.y-dy*TDR.k};tApply(b)});
 const tUp=e=>{TPT.delete(e.pointerId);if(!TDR)return;const d=TDR;if(TPT.size)return;TDR=null;$('tmap')&&$('tmap').classList.remove('drag');
- if(d.move&&d.mv){tLaySave(d.b);render();return}
+ if(d.move){TGD=[];if(d.mv){tLaySave(d.b);render();return}}
  if(!d.mv&&e.type==='pointerup'){if(d.id==='hub')return;const v=d.id?(S.tsel===d.id?null:d.id):null;if(v!==(S.tsel||null)){S.tsel=v;render()}}};
 document.addEventListener('pointerup',tUp);document.addEventListener('pointercancel',tUp);
 document.addEventListener('wheel',e=>{const m=e.target.closest&&e.target.closest('#tmap');if(!m||e.target.closest('.tinfo'))return;e.preventDefault();const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;tZoomAt(m.dataset.b,Math.exp(dy*.0015),e.clientX,e.clientY)},{passive:false});
