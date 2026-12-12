@@ -1,8 +1,9 @@
 // ===================== НАВЫКИ =====================
 // v72 (PV): навыки 1–100 (внутри формулы видят value/10, т.е. 70 = старые 7,0). Растут не сами: опыт за дела копится в кошельке
 // «свободный опыт» S.fxp (×10 к сырому опыту), за него игрок сам покупает пункты. Уровень автора считается по всему опыту (S.axp) и не падает.
-// Цена пункта плавно растёт: SKK × значение × штраф за перекос (навык далеко впереди среднего по остальным). Потолок 70; жанровая ульта снимает его с 2 навыков (S.skUn).
-const SKK=4.5,SKCAP=70,SKMAX=100,FXK=10;
+// Цена пункта плавно растёт: SKK × значение × штраф за перекос (навык далеко впереди среднего по остальным). Потолок 99; жанровая ульта поднимает 2 навыка до 120 (S.skUn), формулы видят до 12,0.
+// v73 (PV): калибровка — к 70 годам коронный 90+, два жанровых 80+, остальные ~75+.
+const SKK=1.8,SKCAP=99,SKMAX=120,FXK=10;
 function skOldLv(k){const x=(S.sk&&S.sk[k])||0;let L=1;while(L<10&&x>=LV[L+1])L++;if(L>=10)return 10;return L+(x-LV[L])/(LV[L+1]-LV[L])}
 function skInit(){if(S.sv)return S.sv;S.sv={};for(const k of SK)S.sv[k]=Math.max(10,Math.min(SKMAX,Math.round(skOldLv(k)*10)));if(S.fxp==null)S.fxp=0;return S.sv}
 function skRaw(k){return Math.max(1,(S.sv||skInit())[k]||10)/10}
@@ -14,7 +15,7 @@ function skBuy(k,n){let got=0;const before=skI(k);while(got<(n||1)&&!skWhyNot(k)
  if(got){const a=skI(k);if(a>before&&S.acards)checkSkillAC();if(Math.floor(S.sv[k]/10)>Math.floor((S.sv[k]-got)/10))log(`Навык <b>${SKN[k]}</b>: ${S.sv[k]}.`,1)}return got}
 const skCanAny=()=>SK.some(k=>!skWhyNot(k));
 const skFlat=()=>{if(!tOn(TN.flat))return 0;const v=SK.map(skRaw);return Math.max(...v)-Math.min(...v)<=2?1:0};
-function sk(k){return Math.min(10,skRaw(k)+skFlat())}
+function sk(k){return Math.min(SKMAX/10,skRaw(k)+skFlat())}
 const skI=k=>Math.floor(sk(k));
 // v44 (PV): долго без вдохновения — хандра, потом выгорание: опыт режется, растёт шанс слечь
 const burnSt=()=>{if(staffOn('l_shrink')||(eqOn('t_letter')&&S.insp<20))return 0;const L=S.lowW||0,b=perkOn('burnt');return L>=(b?34:20)?2:L>=(b?20:6)?1:0};
