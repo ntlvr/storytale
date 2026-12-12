@@ -129,3 +129,38 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .tinfo{padding:10px 12px;font-size:14px;--c:var(--red)}
 .tn.lock,.tn.bl,.tn.av{opacity:1;color:var(--mute)}.tn.lock{border-color:var(--line)}.tn.lock .tm,.tn.bl .tm{opacity:.6}
 .tn.bl{background:repeating-linear-gradient(135deg,var(--paper) 0 6px,var(--bg) 6px 8px)}
+
+/* v69 дерево как в редакторе PV: тёмная карта, круги-узлы, ветка растёт снизу вверх */
+.tmap{position:relative;overflow:hidden;touch-action:none;margin-top:8px;border:1px solid #4a3f33;border-radius:8px;background:#16130f;background-image:radial-gradient(circle,#ffffff12 1px,transparent 1.5px);background-size:28px 28px;color:#ece2cf;user-select:none;-webkit-user-select:none}
+.tmap svg{width:100%;height:100%;display:block;cursor:grab}.tmap.drag svg{cursor:grabbing}
+.tmap .te{stroke-width:3;stroke-linecap:round;opacity:.22}.tmap .te.av{opacity:.55}.tmap .te.on{opacity:1;stroke-width:4}
+.tmap .te.all{stroke-width:8}.tmap .tein{stroke:#16130f;stroke-width:3;pointer-events:none}
+.tmap .te.fk{stroke-dasharray:8 7}
+.tmap .ta{opacity:.3}.tmap .ta.av{opacity:.7}.tmap .ta.on{opacity:1}
+.tmap .tor{stroke:#ff7a6e;stroke-width:2;stroke-dasharray:3 5}.tmap .tort{fill:#ff7a6e;font:400 15px "Special Elite","PT Mono",monospace;text-anchor:middle;paint-order:stroke;stroke:#16130f;stroke-width:5px}
+.tmap .thb rect{fill:#1f1a14;stroke-width:2}.tmap .thb text{fill:#ece2cf;font:700 17px "PT Serif",serif;text-anchor:middle}
+.tnd{cursor:pointer}.tnd .tbody{stroke:#16130f;stroke-width:3}.tnd .tk2{fill:none;stroke-width:3}
+.tnd text{fill:#ece2cf;font:19px "PT Serif",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#16130f;stroke-width:4px;stroke-linejoin:round}
+.tnd .tlbl{font-weight:400}.tnd.k1 .tlbl{font-weight:700}.tnd.k2 .tlbl{font-weight:700;font-size:21px}
+.tnd .tcost{font:700 15px "PT Mono",monospace;fill:#16130f;stroke:none}
+.tnd .tallb{font:400 12px "Special Elite","PT Mono",monospace;fill:#ff7a6e}
+.tnd .tfb{fill:#ff7a6e;stroke:#16130f;stroke-width:2}.tnd .tfl{font:700 11px "PT Mono",monospace;fill:#fff;stroke:none}
+.tnd .tpip{fill:#16130f;stroke:#a8987f;stroke-width:1.5}.tnd .tpip.on{fill:#f2c14e;stroke:#16130f}
+.tnd .tglow{fill:none;stroke:#f2c14e;stroke-width:3;opacity:0}
+.tnd.full .tglow,.tnd.own .tglow{opacity:1}.tnd.full .tbody,.tnd.own .tbody{stroke:#f2c14e}
+.tnd.can .tglow{opacity:.9;stroke-dasharray:5 4;animation:tpul 1.6s ease-in-out infinite}.tnd.own.can .tglow{stroke-dasharray:none}
+@keyframes tpul{50%{opacity:.25}}
+.tnd.av .tbody{opacity:.45}.tnd.av .tlbl{fill:#cdbfa6}
+.tnd.lock .tbody{fill:#4a3f33}.tnd.lock .tlbl{fill:#a3937a}.tnd.lock .tk2{stroke:#4a3f33}
+.tnd.bl .tbody{fill:#2b241d;stroke:#ff7a6e;stroke-width:2}.tnd.bl .tlbl{fill:#8a7a64}.tnd.bl .tcost{fill:#6d604e}.tnd.bl .tk2{stroke:#4a3f33}
+.tnd.lock .tcost{fill:#a8987f}
+.tnd.stub .tbody{stroke:#a8987f;stroke-dasharray:4 3;stroke-width:2}
+.tnd.sel .tbody{stroke:#7fd3ff;stroke-width:5;stroke-dasharray:none}
+.tnd:hover .tbody{stroke:#ece2cf}
+.tmap .tinfo{position:absolute;right:10px;top:10px;width:min(340px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;margin:0;background:var(--paper);color:var(--ink);box-shadow:0 8px 24px #0008;z-index:2;touch-action:auto;user-select:text;-webkit-user-select:text}
+.tmap .tinfo.mute{color:var(--mute)}
+.tlegm{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:min(900px,calc(100% - 90px));background:#1f1a14e6;border:1px solid #4a3f33;border-radius:8px;padding:6px 10px;font-size:12px;color:#a8987f;z-index:1}
+.tlegm span{display:inline-flex;align-items:center;gap:6px}.tlegm i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.tlegm i.pul{box-shadow:0 0 0 3px #f2c14e88}
+.tzm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:1}.tzm .mini{width:40px;height:40px;font-size:20px;padding:0;background:#27211a;color:#ece2cf;border-color:#4a3f33}
+@media(max-width:860px){.tmap .tinfo{top:auto;bottom:10px;right:60px;left:10px;width:auto;max-height:55%}.tlegm{display:none}}
