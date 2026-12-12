@@ -168,3 +168,4 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .tmap.tedit{border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e55}.tmap.tedit .tnd,.tmap.tedit .thb{cursor:move}.tmap.tedit .tedb{border-color:#f2c14e}
 .tmap .thb{cursor:default}
 @media(max-width:860px){.tedb{max-width:calc(100% - 20px)}}
+.tmap .tgd{stroke:#f2c14e;stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;pointer-events:none}.tmap .tgd.ax{stroke:#7fd3ff;stroke-dasharray:2 6}
