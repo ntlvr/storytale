@@ -2,7 +2,7 @@
 // ДЕНЬ: часы и Вдохновение идут по 1/7 недели; деньги, события и письма — в weekTick
 function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=habEff();const sick=S.sick>0;if(sick)S.sickD=(S.sickD||0)+1;
  fixSched();const sm=strMult();let wr=0,ordH=0;
- let broke=false;if(!sick){let wh=(S.sch.write+hb.wr+(S.book?pfx('wrH'):0)+(S.book&&tOn(TN.auto)?jobH()+S.sch.read:0))*f*sm*inspMult();if(S.book&&S.book.paused)wh=0;else if(S.book&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}wr=workBook(wh);if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*f*sm)+anTick((S.sch.an||0)*f*sm)}
+ let broke=false;if(!sick){let wh=(S.sch.write+hb.wr+(S.book?pfx('wrH'):0)+(S.book&&tOn(TN.auto)?jobH()+S.sch.read:0))*f*sm*inspMult();const pz=S.book&&S.book.paused,ew=edWork();if(pz&&!ew)wh=0;else if((S.book||ew)&&S.money<=0){wh=0;broke=true;if(!S.brokeLog||S.w-S.brokeLog>8){S.brokeLog=S.w;log('Нет денег на бумагу и чернила: книга стоит.',1)}}{const eu=edTick(wh);wr=eu+(pz?0:workBook(wh-eu))}if(wr>0)S.money-=wr/(sm*inspMult())*inkCost();ordH=workOrders(S.sch.ord*f*sm)+anTick((S.sch.an||0)*f*sm)}
  if(!sick)readTick((S.sch.read+(S.job.on&&S.read?(S.job.p==='lib'?5:S.job.p==='hotel'&&S.job.lvl===2?3:0):0))*f*sm);
  fixSched();
  const usedW=sick?0:wr/(sm*inspMult()||1),usedO=sick?0:ordH/sm;
@@ -13,7 +13,7 @@ function dayTick(){if(S.ended)return;const f=1/7;const e=eqEff(),c=cabEff(),hb=h
  S.insp=cl(S.insp+dI,0,inspCap());if(tOn(TN.neural))S.insp=.25*inspCap();
  S.d=(S.d||0)+1;if(S.d>=7){S.d=0;weekTick()}}
  function tick(){for(let i=0;i<7&&!S.ended;i++)dayTick()}
-function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWeek();perkWeek();houseWeek();gearWeek();lotsWeek();pubRelWeek();treeWeek();
+function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWeek();perkWeek();houseWeek();gearWeek();lotsWeek();pubRelWeek();edWeek();treeWeek();
  S.wIncCur=0;
  const sick=S.sick>0;if(sick)S.sick--;
  // деньги
@@ -35,7 +35,7 @@ function weekTick(){if(S.ended)return;traceWeek();S.w++;S.lrd=0;S.pulpW=0;burnWe
  // рукописи у издателей
  for(const ms of S.mss){
   for(const sb of ms.subs.slice()){if(S.w>=sb.due){ms.subs=ms.subs.filter(x=>x!==sb);const p=PUBS[sb.pi];
-   if(Math.random()<acceptP(p,ms)){const o=offerFor(p,ms);mail({kind:'offer',ms:ms.id,o,act:1,text:`${p.n} (${TIERN[p.tier]}) берёт «${ms.title}»: аванс ${kr(o.adv)}, роялти ${Math.round(o.roy*100)}%, выход через ${o.lead} нед.`})}
+   if(Math.random()<acceptP(p,ms)){const o=offerFor(p,ms);mail({kind:'offer',ms:ms.id,o,act:1,text:`${p.n} (${TIERN[p.tier]}) берёт «${ms.title}»: аванс ${kr(o.adv)}${o.parts===1?' сразу целиком':''}, роялти ${Math.round(o.roy*100)}%, выход через ${o.lead} нед.${o.eds&&o.eds.length?` после правок (${o.eds.length}):`:''}`})}
    else{pcInc('rejN');if(eqOn('t_shoe')&&Math.random()<.2){log(`${p.n}: «Пришлите ещё, присмотримся». Подкова сработала, можно послать снова.`,1)}else{ms.rej.push(sb.pi);(PC().monte=PC().monte||{})[sb.pi]=1;log(`${p.n} отказал по «${esc(ms.title)}»: «${hint(ms,p)}».`,1)}}
    if(!ms.subs.length&&ms.stat==='sent')ms.stat='desk'}}
   const o=ms.pub;if(o&&ms.stat==='signed'){if(o.paid===1&&S.w>=o.next){const a=bookInc(o.adv/3,1);S.money+=a;incWrite(a);o.paid=2}if(S.w>=o.release){if(o.paid===2){const a=bookInc(o.adv/3,1);S.money+=a;incWrite(a);o.paid=3}release(ms)}}}

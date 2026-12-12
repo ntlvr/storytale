@@ -56,7 +56,7 @@ const OWN_K=1.5;
 // Сжечь рукопись (моя механика по просьбе PV): половина опыта разбора сразу, катарсис вдохновения, «пепел» навсегда +1% шанса тира (до +10)
 function unburn(){if(!bkOn('master')||S.w-(PC().unburnW||-999)<260||!(S.burntMs||[]).length)return;const ms=S.burntMs.pop();ms.stat='desk';ms.subs=[];ms.rej=[];ms.burnAsk=0;S.mss.push(ms);PC().unburnW=S.w;log(`<b>Рукописи не горят:</b> «${esc(ms.title)}» снова на столе. Пепел остался.`,1)}
 const ASH_MAX=10,ashTier=()=>(perkOn('burner')?Math.min(50,5*(S.ash||0)):Math.min(ASH_MAX,S.ash||0))*ashPow();
-function burnMs(id){const ms=S.mss.find(m=>m.id===id);if(!ms||ms.stat==='signed'||ms.subs.length)return;
+function burnMs(id){const ms=S.mss.find(m=>m.id===id);if(!ms||ms.stat==='signed'||ms.stat==='edit'||ms.subs.length)return;
  const b=ownBook(ms);const gg=perkOn('gogol');const x=bkXP(b)*.6*OWN_K*(gg?1:.5),s0=S.sk[b.k],s1=S.sk[b.k2];addXP(b.k,x);addXP(b.k2,x);const g0=S.sk[b.k]-s0,g1=S.sk[b.k2]-s1;if(ms.g)S.gxp[ms.g]=(S.gxp[ms.g]||0)+.5;
  const br=bkOn('bradbury');const i0=S.insp;S.insp=Math.min(inspCap(),S.insp+25*(br?3:1));S.ash=(S.ash||0)+(br?2:1)*(gg?2:1)*((S.cab||[]).includes('f_fire')?2:1)*(1+pfx('ashK')/100);treeBurn(ms);if(gg){S.fame+=15;log('Наследство Гоголя: о сожжённой рукописи ходят легенды. +15 известности.',1)}checkStyle();S.burnt=(S.burnt||[]);S.burnt.push(ms.title);(S.burntMs=S.burntMs||[]).push(Object.assign(JSON.parse(JSON.stringify(ms)),{burnW:S.w}));if(eqOn('a_poker')&&ms.r>=4){const G=PC().pokerG=PC().pokerG||{};G[ms.g]=(G[ms.g]||0)+5;log(`Кочерга: потолок карточек в жанре ${ms.g} +5% навсегда.`,1)}
  S.mss=S.mss.filter(m=>m!==ms);S.mail=S.mail.filter(m=>m.ms!==ms.id);

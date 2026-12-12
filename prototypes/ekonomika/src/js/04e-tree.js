@@ -13,7 +13,7 @@ const TN={pyro:'new_mxdw9e98',phoenix:'new_mxgsb01',ashK:'new_mxgsb02',readBurn:
  resume:'new_mxchuhu9',workah:'new_mxchefo5',idler:'new_mxchwxx5',soul:'new_mxcil1a6',yes:'new_mxdy3olt',brevity:'new_mxdy3jkw',
  habits:'new_mxckzb78',pure:'new_mxclkuzn',dirty:'new_mxcllcza',razum:'new_mxclpovi',neural:'new_mxclqqwr',
  muse:'new_mxlh24',giver:'new_mxlh25',dandy:'new_mxlh22',hoard:'new_mxlh15',bare:'new_mxlh02',cell:'new_mxlh03',
- pet:'new_mxmk12',metro:'new_mxmk21',niche:'new_mxmk23',wave:'new_mxmk24',transl:'new_mxmk31',
+ pet:'new_mxmk12',ultim:'new_mxmk14',metro:'new_mxmk21',niche:'new_mxmk23',wave:'new_mxmk24',transl:'new_mxmk31',
  black:'new_mxfm03',duck:'new_mxfm05',famous:'new_mxfm06',leo:'new_mxfm07',laur:'new_mxfm08',merit:'new_mxfm09',press:'new_mxfm11'};
 const tRank=id=>(S&&S.tree&&S.tree[id])||0;
 const tOn=id=>tRank(id)>0;
@@ -136,7 +136,6 @@ const TSTUB={
  new_mxfcs01:'сборников рассказов в прототипе нет',
  new_mxlh07:'жилья «Бочка» нет; бонусы за пустые места (Келья) работают',
  new_mxlh19:'«пишешь лёжа»: запрет работы, переезда, прогулок и кружка — не сделано',
- new_mxmk14:'правок издателя (редактура красным карандашом) в прототипе пока нет',
  new_mxmk15:'аукциона за рукопись между издателями нет',
  new_mxmk22:'прогноза волны спроса на полгода во вкладке «Рынок» нет',
  new_mxmk25:'«Законодатель мод»: разгон спроса и мода по твоему жанру — не сделано',

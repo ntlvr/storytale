@@ -20,6 +20,7 @@ function weekLine(){const rb=S.read&&BOOKS.find(b=>b.id===S.read.id);const B=S.b
  const pg=(ic,lab,p,on,tail)=>`<span class="pg${on?' on':''}"><span class="ic">${ic}</span>${lab} <span class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span> <b>${Math.round(p)}%</b>${tail?' <span class="mute">'+tail+'</span>':''}</span>`;
  if(B){const n=B.cards.length,p=n?B.cards.reduce((a,c)=>a+(c.done?1:c.prog||0),0)/n*100:0;const d=B.cards.filter(c=>c.done).length;
   G.push(pg('✎',`«${cut(B.title)}»`,p,ef==='book',B.phase==='rewrite'?(B.rq&&B.rq.length?'переписка, в очереди '+B.rq.length:'можно сдавать'):`${d}/${n} карт.`+(ef==='book'?' · '+(S.sch.write+habEff().wr)+' ч/нед':'')+(B.paused?' · <span class="red">пауза</span>':'')))}
+ for(const m of S.mss)if(m.stat==='edit'){const D=m.ed.ds,dn=D.filter(d=>d.st==='done'||d.st==='gone').length,w=D.find(d=>d.st==='work');G.push(pg('✏',`правки «${cut(m.title)}»`,dn/D.length*100,ef==='book'&&!!w,(w?Math.round(w.hd)+'/'+w.h+' ч · ':'')+'до '+dateStr(m.ed.due)))}
  if(S.test){const C=CLIENTS.find(c=>c.id===S.test.c);G.push(pg('✉','тестовое: '+cut(C.n),S.test.done/C.th*100,ef==='ord',Math.round(S.test.done)+'/'+C.th+' ч'))}
  if(S.order){const O=S.order;G.push(pg('✉',cut(O.n),O.done/O.h*100,ef==='ord',Math.round(O.done)+'/'+O.h+' ч'))}
  if(S.an){const ab=anBook(S.an.id);G.push(pg('🔍','разбор «'+cut(ab.t)+'»',S.an.done/anH(ab)*100,ef==='an',Math.round(S.an.done)+'/'+anH(ab)+' ч'))}

@@ -10,7 +10,7 @@ function freeH(){return Math.max(0,168-56-35-jobH()+eqEff().hr+habEff().free+(S.
 const restBase=()=>Math.min(freeH(),Math.max(10,Math.round(freeH()*.5)));
 const hasOrd=()=>!!(S.order||S.test);
 const canRd=()=>!!(S.read||(S.loans&&S.loans.length));
-function effFocus(){let f=S.focus||'book';const bk=S.book&&!S.book.paused;const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':'rest';if(f==='rd')f=alt();if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
+function effFocus(){let f=S.focus||'book';const bk=(S.book&&!S.book.paused)||edWork();const alt=()=>bk?'book':hasOrd()?'ord':S.an?'an':'rest';if(f==='rd')f=alt();if(f==='book'&&!bk)f=alt();if(f==='ord'&&!hasOrd())f=alt();if(f==='an'&&!S.an)f=alt();return f}
 function fixSched(){const fr=freeH();const nl=perkOn('nightlib');const rd=S.read&&!nl?1:0;let act=Math.max(0,fr-restBase()-rd);const col=S.column?Math.min(5,act):0;const ef=effFocus();
  S.sch={read:S.read?(nl?6:3):0,ord:col+(ef==='ord'?act-col:0),write:ef==='book'?act-col:0,an:ef==='an'?act-col:0}}
 const restH=()=>Math.max(0,freeH()-S.sch.write-S.sch.ord-(S.sch.an||0));
