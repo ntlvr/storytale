@@ -164,3 +164,7 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .tlegm i.pul{box-shadow:0 0 0 3px #f2c14e88}
 .tzm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:1}.tzm .mini{width:40px;height:40px;font-size:20px;padding:0;background:#27211a;color:#ece2cf;border-color:#4a3f33}
 @media(max-width:860px){.tmap .tinfo{top:auto;bottom:10px;right:60px;left:10px;width:auto;max-height:55%}.tlegm{display:none}}
+.tedb{position:absolute;left:10px;top:10px;z-index:1;max-width:calc(100% - 380px);background:#1f1a14e6;border:1px solid #4a3f33;border-radius:8px;padding:6px 10px;font-size:13px;color:#ece2cf}
+.tmap.tedit{border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e55}.tmap.tedit .tnd,.tmap.tedit .thb{cursor:move}.tmap.tedit .tedb{border-color:#f2c14e}
+.tmap .thb{cursor:default}
+@media(max-width:860px){.tedb{max-width:calc(100% - 20px)}}

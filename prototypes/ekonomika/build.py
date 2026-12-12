@@ -45,7 +45,9 @@ def build():
     assert html.count('@@E2@@') == 1, 'метка @@E2@@ должна быть ровно одна'
     assert html.count('@@TREE@@') == 1, 'метка @@TREE@@ должна быть ровно одна'
     tree = json.dumps(json.loads(rd(os.path.join(D, 'skill-tree.json'))), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    return html.replace('@@AC@@', ac).replace('@@TREE@@', tree).replace('@@E2@@', e2bundle())
+    assert html.count('@@TLAY@@') == 1, 'метка @@TLAY@@ должна быть ровно одна'
+    tlay = json.dumps(json.loads(rd(os.path.join(D, 'tree-layout.json'))), ensure_ascii=False, separators=(',', ':'))
+    return html.replace('@@TLAY@@', tlay).replace('@@AC@@', ac).replace('@@TREE@@', tree).replace('@@E2@@', e2bundle())
 
 if __name__ == '__main__':
     a = sys.argv[1:]

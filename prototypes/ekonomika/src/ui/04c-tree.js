@@ -27,6 +27,14 @@ function treeInfo(){const n=TNM[S.tsel];if(!n||(tBr()!=='genres'&&n.b!==tBr())||
 // v69: карта как в редакторе PV — круги-узлы, связи со стрелками, «или» у развилок. Каждая ветка повёрнута так, чтобы росла снизу вверх
 // (корень и плашка ветки внизу, ульты наверху). Карта во всё окно: тянуть мышью/пальцем, колесо или щипок — масштаб, без полос прокрутки.
 let TVB={},TMH=0,TDR=null;
+// v70: правка раскладки прямо в игре. Координаты узлов (уже «снизу вверх») по веткам: вшитые из репо (tree-layout.json) <- localStorage <- база артефакта (db: layout/<ветка>)
+const TLAY=/*TLAY*/@@TLAY@@/*/TLAY*/;let TEDIT=false,TDB=null,TSAVE='';
+try{const l=JSON.parse(localStorage.getItem('chernila-tlay')||'{}');for(const b in l)TLAY[b]=Object.assign(TLAY[b]||{},l[b])}catch(e){}
+function tLayKeep(b){try{const l=JSON.parse(localStorage.getItem('chernila-tlay')||'{}');l[b]=TLAY[b];localStorage.setItem('chernila-tlay',JSON.stringify(l))}catch(e){}}
+async function tLaySave(b){tLayKeep(b);if(!TDB){TSAVE='сохранено в этом браузере (база недоступна)';return}TSAVE='сохраняю…';
+ try{await TDB.doc('layout/'+b).set({p:TLAY[b]||{},at:Date.now()});TSAVE='сохранено в базу'}catch(e){TSAVE='не сохранилось в базу: '+(e.message||'ошибка')+' (в браузере осталось)'}if(S&&S.tab==='tree')render()}
+(async()=>{try{TDB=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){TDB=null}if(!TDB)return;
+ TDB.collection('layout').onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;let ch=0;for(const d of snap.docs){const v=d.data();if(v&&v.p){TLAY[d.id]=Object.assign({},v.p);delete TPOS[d.id];ch=1}}if(ch&&S&&S.tab==='tree'&&!TDR)render()},()=>{})})();
 const TCOL=['#d08a4e','#6fa3c8','#7fb46a','#c873a0','#b8a24f','#8d86d6'];
 const tCol=b=>TCOL[Math.max(0,TREE.branches.findIndex(x=>x.id===b))%6];
 function tWrap(t,n){const w=String(t).split(' '),L=[];let s='';for(const x of w){if(s&&(s+' '+x).length>n){L.push(s);s=x}else s=s?s+' '+x:x}if(s)L.push(s);return L.slice(0,3)}
@@ -38,7 +46,8 @@ function tPos(b){if(TPOS[b])return TPOS[b];const B=TREE.branches.find(x=>x.id===
  const P={};N.forEach(n=>P[n.id]=R(n.x,n.y));
  // плашка ветки — прямо под корнями (в редакторе она могла стоять далеко)
  const roots=N.filter(n=>!n.r.some(id=>P[id]));const rs=roots.length?roots:N;
- P.hub=[rs.reduce((a,n)=>a+P[n.id][0],0)/rs.length,Math.max(...rs.map(n=>P[n.id][1]))+130];return TPOS[b]=P}
+ P.hub=[rs.reduce((a,n)=>a+P[n.id][0],0)/rs.length,Math.max(...rs.map(n=>P[n.id][1]))+130];
+ const O=TLAY[b]||{};for(const k in O)if(P[k]&&Array.isArray(O[k]))P[k]=[+O[k][0],+O[k][1]];return TPOS[b]=P}
 function tBox(b){const P=tPos(b);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const k in P){const[x,y]=P[k];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  return {x:x0-120,y:y0-120,w:x1-x0+240,h:y1-y0+270}}
 function treeCanvas(b){const N=TREE.nodes.filter(n=>n.b===b),P=tPos(b),col=tCol(b);const vb=TVB[b]||(TVB[b]=tBox(b));
@@ -63,10 +72,11 @@ function treeCanvas(b){const N=TREE.nodes.filter(n=>n.b===b),P=tPos(b),col=tCol(
    ${n.rq==='all'&&n.r.length>1?`<text class="tallb" y="${r+20}">нужны все</text>`:''}
    ${L.map((l,j)=>`<text class="tlbl" y="${y0+j*20}">${esc(l)}</text>`).join('')}</g>`}
  const hw=Math.max(120,tBrName(b).length*11+28);
- const hub=`<g class="thb"><rect x="${-hw/2}" y="-20" width="${hw}" height="40" rx="8" stroke="${col}"/><text y="6">${esc(tBrName(b))}</text></g>`;
+ const hub=`<g class="thb" data-tn="hub" transform="translate(${P.hub[0]},${P.hub[1]})"><rect x="${-hw/2}" y="-20" width="${hw}" height="40" rx="8" stroke="${col}"/><text y="6">${esc(tBrName(b))}</text></g>`;
  const leg=`<div class="tlegm"><span><i style="background:${col};box-shadow:0 0 0 3px #f2c14e"></i>взято</span><span><i class="pul" style="background:${col}"></i>можно взять</span><span><i style="background:${col};opacity:.45"></i>мало очков</span><span><i style="background:#4a3f33"></i>закрыто</span><span><i style="background:#2b241d;box-shadow:0 0 0 2px #ff7a6e"></i>закрыто «или»</span><span><i style="background:none;border:2px dashed #a8987f"></i>заглушка</span><span><i style="background:${col};box-shadow:0 0 0 3px #16130f,0 0 0 5px ${col}"></i>ульта</span><span>тянуть — двигать, колесо — масштаб, клик по кругу — описание</span></div>`;
- return `<div class="tmap" id="tmap" data-b="${b}" style="height:${TMH||560}px"><svg id="tsvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"><g>${E}${A}${O}${hub}${G}</g></svg>
+ return `<div class="tmap${TEDIT?' tedit':''}" id="tmap" data-b="${b}" style="height:${TMH||560}px"><svg id="tsvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"><g>${E}${A}${O}${hub}${G}</g></svg>
   ${leg}<div class="tzm"><button class="mini" data-act="tzoom" data-v="0.8" title="Крупнее">+</button><button class="mini" data-act="tzoom" data-v="1.25" title="Мельче">−</button><button class="mini" data-act="tzoom" data-v="0" title="Вся ветка">⤢</button></div>
+  <div class="tedb">${TEDIT?`<b>Правка раскладки</b> тяни круги (с Shift — вместе со всем, что выше по ветке) и плашку ветки. ${esc(TSAVE)} <button class="mini" data-act="tlres" title="Вернуть автоматическую раскладку этой ветки">Сбросить ветку</button> <button class="mini pri" data-act="tedit">Готово</button>`:`<button class="mini" data-act="tedit">Двигать узлы</button>`}</div>
   ${S.tsel&&TNM[S.tsel]&&TNM[S.tsel].b===b?treeInfo():''}</div>`}
 function treeGenres(){return `<div class="card small mute">Жанровые ветки остались от первого наброска дерева: показаны как есть, взять пока нельзя (нужны опыт и очки жанра).</div><div class="tgen">${TREE.genres.map(g=>{const N=TREE.nodes.filter(n=>n.b===g.id);
  return `<div><h3>${esc(g.n)}</h3>${N.map(n=>`<div class="tn lock stub${S.tsel===n.id?' sel':''}" style="position:relative;margin:0 0 8px" data-act="tsel" data-v="${n.id}"><b>${esc(n.n)}</b><span class="tm"><span></span><span class="num">${n.c} оч.</span></span></div>`).join('')}</div>`}).join('')}</div>`}
@@ -90,15 +100,20 @@ const TPT=new Map();
 document.addEventListener('pointerdown',e=>{const m=e.target.closest&&e.target.closest('#tmap');if(!m||e.button||e.target.closest('button,.tinfo,.tlegm'))return;
  TPT.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=m.dataset.b;
  if(TPT.size===2){const[a,c]=[...TPT.values()];TDR={b,pinch:Math.hypot(a.x-c.x,a.y-c.y),mv:true};return}
- const g=e.target.closest('[data-tn]');TDR={b,id:g&&g.dataset.tn,x0:e.clientX,y0:e.clientY,v0:{...TVB[b]},k:tScale(b),mv:false};e.preventDefault()});
+ const g=e.target.closest('[data-tn]');TDR={b,id:g&&g.dataset.tn,x0:e.clientX,y0:e.clientY,v0:{...TVB[b]},k:tScale(b),mv:false};
+ if(TEDIT&&TDR.id){const P=tPos(b),ids=[TDR.id];if(e.shiftKey&&TDR.id!=='hub'){const up=new Set([TDR.id]);let ch=1;while(ch){ch=0;for(const n of TREE.nodes)if(n.b===b&&!up.has(n.id)&&n.r.some(r=>up.has(r))){up.add(n.id);ch=1}}ids.splice(0,1,...up)}
+  TDR.move=ids.map(id=>[id,P[id][0],P[id][1]])}
+ e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!TDR)return;if(TPT.has(e.pointerId))TPT.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=TDR.b;
  if(TDR.pinch&&TPT.size===2){const[a,c]=[...TPT.values()];const d=Math.hypot(a.x-c.x,a.y-c.y);tZoomAt(b,TDR.pinch/d,(a.x+c.x)/2,(a.y+c.y)/2);TDR.pinch=d;return}
  const dx=e.clientX-TDR.x0,dy=e.clientY-TDR.y0;if(!TDR.mv&&Math.hypot(dx,dy)<5)return;TDR.mv=true;$('tmap')&&$('tmap').classList.add('drag');
+ if(TDR.move){const O=TLAY[b]=TLAY[b]||{};for(const [id,x,y] of TDR.move)O[id]=[Math.round(x+dx*TDR.k),Math.round(y+dy*TDR.k)];delete TPOS[b];if(!TDR.raf)TDR.raf=requestAnimationFrame(()=>{if(TDR)TDR.raf=0;render()});return}
  TVB[b]={...TDR.v0,x:TDR.v0.x-dx*TDR.k,y:TDR.v0.y-dy*TDR.k};tApply(b)});
 const tUp=e=>{TPT.delete(e.pointerId);if(!TDR)return;const d=TDR;if(TPT.size)return;TDR=null;$('tmap')&&$('tmap').classList.remove('drag');
- if(!d.mv&&e.type==='pointerup'){const v=d.id?(S.tsel===d.id?null:d.id):null;if(v!==(S.tsel||null)){S.tsel=v;render()}}};
+ if(d.move&&d.mv){tLaySave(d.b);render();return}
+ if(!d.mv&&e.type==='pointerup'){if(d.id==='hub')return;const v=d.id?(S.tsel===d.id?null:d.id):null;if(v!==(S.tsel||null)){S.tsel=v;render()}}};
 document.addEventListener('pointerup',tUp);document.addEventListener('pointercancel',tUp);
 document.addEventListener('wheel',e=>{const m=e.target.closest&&e.target.closest('#tmap');if(!m||e.target.closest('.tinfo'))return;e.preventDefault();const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;tZoomAt(m.dataset.b,Math.exp(dy*.0015),e.clientX,e.clientY)},{passive:false});
-const TREE_ACT={tsel(d){S.tsel=d.v},tbuy(d){tBuy(d.v)},tbr(d){S.tbr=d.v;S.tsel=null},tzoom(d){const b=tBr();if(+d.v)tZoomAt(b,+d.v);else TVB[b]=tBox(b)},ttodo(){S.ttodo=!S.ttodo},
+const TREE_ACT={tsel(d){S.tsel=d.v},tbuy(d){tBuy(d.v)},tbr(d){S.tbr=d.v;S.tsel=null},tzoom(d){const b=tBr();if(+d.v)tZoomAt(b,+d.v);else TVB[b]=tBox(b)},ttodo(){S.ttodo=!S.ttodo},tedit(){TEDIT=!TEDIT;TSAVE=''},tlres(){const b=tBr();if(!confirm('Вернуть автоматическую раскладку ветки «'+tBrName(b)+'»?'))return;TLAY[b]={};delete TPOS[b];TVB[b]=null;tLaySave(b)},
  treset(){if(confirm('Сбросить все умения и вернуть очки?'))tReset()},tgo(d){const n=TNM[d.v];if(!n)return;S.tbr=tGenre(n)?'genres':n.b;S.tsel=n.id;S.ttodo=false;const P=tPos(n.b)[n.id];if(P&&!tGenre(n)){const v=TVB[n.b]||tBox(n.b);TVB[n.b]={...v,x:P[0]-v.w/2,y:P[1]-v.h/2}}},
  tgive(d){if(!tOn(TN.giver)||S.money<10)return;const g=Math.round(S.money*(+d.v||.1));S.money-=g;S.given=(S.given||0)+g;log(`Раздал нуждающимся ${kr(g)}. За жизнь: ${kr(S.given)}.`,1)}};
