@@ -72,7 +72,7 @@ const INK=.3; // кр за час письма: бумага, чернила, л
 const inkCost=()=>INK*em()*(eqOn('a_gogol')?5:1);
 function tierChance(card){return Math.max(0,(sk(card.skill)-6))*5+inspTier()+eqEff().ch+dilUp(dilV())+acMod(card).tier+ashTier()+pfx('tierCh')}
 function rewriteOdds(card){const s=skI(card.skill),b=eqEff().ch;
- if(s<=3)return{down:[15,10,5][s-1],up:0};if(s<=6)return{down:0,up:0};return{down:0,up:Math.min(50,[5,10,15,20][s-7]+b)+(eqOn('c_half')?10:0)}}
+ if(s<=3)return{down:[15,10,5][s-1],up:0};if(s<=6)return{down:0,up:0};return{down:0,up:Math.min(50,[5,10,15,20,25,30][Math.min(s,12)-7]+b)+(eqOn('c_half')?10:0)}}
 const rewriteOddsT=c=>{const o=rewriteOdds(c);const u=pfx('rwUp')+(tOn(TN.rw2)&&(c.rwN||0)>=1?10:0);return u?{down:o.down,up:o.up+u}:o};
 const rwNeed=c=>(eqOn('c_half')?20:10)*(1+pfx('rwTime')/100)*(tOn(TN.rw2)&&(c.rwN||0)>=1?2:1);
 function workBook(H){const B=S.book;if(!B)return 0;let used=0;
