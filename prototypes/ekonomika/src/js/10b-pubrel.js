@@ -22,7 +22,7 @@ function pordDecline(mid){const m=S.mail.find(x=>x.id===mid);if(!m)return;S.mail
 const pordFits=ms=>S.pord&&ms.stat==='desk'&&!ms.subs.length&&ms.g===S.pord.g;
 function pordDeliver(msId){const ms=S.mss.find(m=>m.id===msId);if(!ms||!pordFits(ms))return;const O=S.pord;const p=PUBS[O.pi];
  if(ms.r<O.req){relAdd(O.pi,-8,`вернули «${ms.title}»: «не дотягивает до заказанного»`);ms.rej.push(O.pi);return}
- const o=offerFor(p,ms);o.adv=Math.max(0,Math.round((o.adv*ORD_K-O.up)/5)*5);S.pord=null;signOffer(ms,o);relAdd(O.pi,15,'заказ сдан');pcInc('pordN')}
+ const o=offerFor(p,ms);o.eds=edGen(O.pi,ms,'pord');o.adv=Math.max(0,Math.round((o.adv*ORD_K-O.up)/5)*5);S.pord=null;signOffer(ms,o);relAdd(O.pi,15,'заказ сдан');pcInc('pordN')}
 function pubRelWeek(){
  if(S.pord&&S.w>=S.pord.due){const O=S.pord;S.pord=null;S.money-=O.up;relAdd(O.pi,-25,'сорван заказ');log(`Заказ ${PUBS[O.pi].n} сорван: вернул ${kr(O.up)}.`,1)}
  if(S.w%13===0)for(const k in S.rel||{}){const v=S.rel[k];if(v>REL0&&!tOn(TN.pet))S.rel[k]=v-1;else if(v<REL0)S.rel[k]=v+1}
