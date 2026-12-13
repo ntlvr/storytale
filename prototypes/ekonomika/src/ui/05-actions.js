@@ -10,6 +10,9 @@ const A={...TREE_ACT,skb(d){skBuy(d.v,+d.n||1)},
  author(){S.modal={kind:'author'}},
  readall(){S.mail=S.mail.filter(m=>m.kind!=='info')},
  idea(d){const g=d.v;const c=ideaCost(g);if(S.insp<c)return;S.insp-=c;S.lastIdeaG=g;const I=genIdea(g);S.modal={kind:'battle',I,step:0};if(!I.choices.length&&!I.fork)S.modal.F=finalizeIdea(I);setSpeed(0)},
+ // v74 окно идеи с развилками боя (09b-idea-e2.js, окно — ui/04-books-skills-modal.js kind 'battle'):
+ // efork — выбор варианта d.v на текущей развилке I.fork; eauto — остальные развилки решает герой. Когда
+ // развилок больше нет (I.fork=null), идея собирается finalizeIdea (09-idea-book.js) и окно показывает итог.
  efork(d){const m=S.modal;e2Pick(m.I,+d.v);if(!m.I.fork)m.F=finalizeIdea(m.I)},
  eauto(){const m=S.modal;m.F=finalizeIdea(e2Auto(m.I))},
  bpick(d){const m=S.modal;const ch=m.I.choices[m.step];const c=ch.opts[+d.v];m.I.cards[ch.t-1]=c;m.step++;if(m.step>=m.I.choices.length){m.F=finalizeIdea(m.I)}},
