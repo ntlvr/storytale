@@ -111,10 +111,12 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
  //   Навык карточки: 70% — навык вида события (E2KIND), 30% — случайный по весам жанра (GEN[g].w).
  const cards=E.items.map((x,i)=>{const e=x.e,kk=e&&e.coin?'coin':x.kind,[lab,s0]=E2KIND[kk]||['Сцена','plot'];
   let mod=dens;if(e)mod+=chain.has(e.i)?.4:-.4;if(x.rare)mod+=1;if(kk==='coin')mod-=1;if(kk==='twist')mod+=.4;
-  const skill=Math.random()<.7?s0:wpick(G.w);return mk(lab+': '+e2short(x.text),skill,mod,'акт '+['I','II','III'][x.act||0],x.text)});
+  const skill=Math.random()<.7?s0:wpick(G.w);const c=mk(lab+': '+e2short(x.text),skill,mod,'акт '+['I','II','III'][x.act||0],x.text);
+  // для блок-схемы (e2FlowHTML в ui/04-books-skills-modal.js): ft — такт события, fa — акт 0..2
+  c.ft=e?e.t:null;c.fa=x.act||0;return c});
  // книга не короче 14 сцен: недостающее — сцены-связки (пейзаж, передышка), на полтира слабее основных
  const beats=G.beats.slice().sort(()=>Math.random()-.5);let bi=0;
- while(cards.length<14){const at=1+Math.floor(Math.random()*(cards.length-1));cards.splice(at,0,mk('Связка: '+beats[(bi++)%beats.length],wpick(G.w),dens-.5,'связка'))}
+ while(cards.length<14){const at=1+Math.floor(Math.random()*(cards.length-1));const c=mk('Связка: '+beats[(bi++)%beats.length],wpick(G.w),dens-.5,'связка');c.fb=1;cards.splice(at,0,c)} // fb — связка: в схеме встаёт в акт соседа слева
  // Креативность по-прежнему даёт бонусные карточки (перк героя, приём автора…), их тир тоже от прогона
  const extra=(I.e2xb||[]).map(c=>Object.assign({},c,{tier:cl(Math.round(it+gauss()*.8+dens),0,8)})).map(c=>(c.tier0=c.tier,c));
  // синопсис движка: абзацы через пустую строку, по одному на акт; всегда ровно 3+ элемента (окно идеи берёт syn[0..2])
@@ -124,7 +126,7 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
  //   Текст варианта: шаблон действия (tmpl) с подставленными именами (E2.syn.filler), как на колесе в битве
  //   (e2ui/fight.js E2preview); если шаблон не заполнился — короткий текст из лога. auto — выбор самого героя.
  const fk=r.forks[I.e2ch.length],F=fk&&E2.syn.filler(r);
- I.fork=fk?{k:fk.k,act:fk.act==null?0:fk.act,auto:fk.chosen,opts:fk.opts.map(o=>{let l=o.tmpl?F(o.tmpl):o.text;if(/\{/.test(l))l=o.text;return l.charAt(0).toUpperCase()+l.slice(1)})}:null;
+ I.fork=fk?{k:fk.k,t:fk.t,act:fk.act==null?0:fk.act,auto:fk.chosen,opts:fk.opts.map(o=>{let l=o.tmpl?F(o.tmpl):o.text;if(/\{/.test(l))l=o.text;return l.charAt(0).toUpperCase()+l.slice(1)})}:null;
  // choices:[] — у e2-идеи нет старых «выборов карточек»; окно идеи узнаёт развилки по I.fork
  return Object.assign(I,{hero:H.full,vil:V.full,syn,cards,choices:[],extra,story:{lit:sc.lit,read:sc.read,type:sc.type,P:sc.P,end:r.end},
   e2:{end:r.end,dens:Math.round(r.density*100),coins:r.coins||0,acts:r.targetT,ha:E2.cast.arch[P.ha].n,va:E2.cast.arch[P.va].n,
@@ -142,7 +144,13 @@ genIdea=function(g){const I=genIdeaOld(g);if(!E2G[g])return I;
  const base=I.cards.filter(Boolean).concat(...I.choices.map(c=>c.opts));I.e2it=base.reduce((a,c)=>a+c.tier,0)/Math.max(1,base.length);
  I.e2xb=I.extra||[];I.e2p=e2Pass(g);I.e2ch=[];I.e2exp=e2Expect(I.e2p);
  return e2Build(I)};
+// Путь по развилкам для показа игроку (v76, PV не узнал развилки в окне): I.e2path = [{act, text, auto, by}],
+//   by: 'игрок' — выбрал сам, 'герой' — «Пусть решает герой». Пишется до перепрогона, пока I.fork ещё текущая.
+//   Показывают: окно развилки (уже пройденные шаги) и итог идеи (ui/04-books-skills-modal.js).
+// t — такт развилки (по нему схема ставит ромб между карточками), opts/pick — все дороги и выбранная (непринятые
+//   рисуются бледными ветками-тупиками)
+function e2Note(I,i,by){const f=I.fork;if(!f)return;(I.e2path=I.e2path||[]).push({act:f.act,t:f.t,text:f.opts[i],opts:f.opts.slice(),pick:i,auto:i===f.auto,by})}
 // Выбор на развилке в окне идеи (A.efork): дописать выбор и перепрогнать историю с тем же паспортом.
-function e2Pick(I,i){I.e2ch.push(i);return e2Build(I)}
+function e2Pick(I,i){e2Note(I,i,'игрок');I.e2ch.push(i);return e2Build(I)}
 // «Пусть решает герой» (A.eauto) и автоматические идеи: на всех оставшихся развилках — выбор движка (fork.auto).
-function e2Auto(I){while(I.fork){I.e2ch.push(I.fork.auto);e2Build(I)}return I}
+function e2Auto(I){while(I.fork){e2Note(I,I.fork.auto,'герой');I.e2ch.push(I.fork.auto);e2Build(I)}return I}
