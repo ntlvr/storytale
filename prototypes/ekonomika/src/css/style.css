@@ -201,3 +201,4 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .flow .eg{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:1 3}
 /* v79: окно «Идея готова» с деревом решений шире обычного (дерево до 7 колонок ≈1300px), на узком экране — прокрутка вбок */
 .modal .panel:has(.flow){max-width:min(1360px,96vw)}
+.flow .ns{fill:var(--paper);stroke:var(--ink);stroke-width:1;opacity:.95}
