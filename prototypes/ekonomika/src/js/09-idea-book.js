@@ -119,7 +119,7 @@ function finishBook(raw){const B=S.book;const ev=evalBook(B,raw);
  const titles=[titleFor(B,ev.r),pick(GEN[B.g].beats)+(skI('sty')>=5?': '+B.syn[2].split(' ').slice(0,3).join(' ')+'…':''),`${B.hero.split(',')[0][0].toUpperCase()+B.hero.split(',')[0].slice(1)} и ${B.vil}`];
  S.modal={kind:'title',titles,ev,raw}}
 function shipBook(title){const B=S.book,m=S.modal,ev=m.ev;
- const ms={id:++S.uid,title,g:B.g,seam:ev.seam,ac:(B.ac||[]).slice(),combos:ev.combos,syn:B.syn,lit:ev.lit,read:ev.read,r:ev.r,P:ev.P,match:ev.match,ideaR:B.rar,cards:ev.cards,raw:m.raw,story:B.story,sb:ev.sb,e2p:B.e2p,e2ch:B.e2ch, /* v74: история и паспорт идеи (09b-idea-e2.js) — чтобы потом проиграть тот же бой на колесе */ 
+ const ms={id:++S.uid,title,g:B.g,seam:ev.seam,ac:(B.ac||[]).slice(),combos:ev.combos,syn:B.syn,lit:ev.lit,read:ev.read,r:ev.r,P:ev.P,match:ev.match,ideaR:B.rar,cards:ev.cards,raw:m.raw,story:B.story,sb:ev.sb,e2p:B.e2p,e2ch:B.e2ch, /* v74: история и паспорт идеи (09b-idea-e2.js): по ним движок в любой момент пересоберёт ту же историю (игрок бой не смотрит) */ 
   done:S.w,real0:B.real,stat:'desk',subs:[],rej:[],pub:null,dh:B.dh};
  bookAC(B).forEach(a=>{if(!a)return;const k=S.acKnown[a.c.id]=S.acKnown[a.c.id]||{g:{}};k.act=1;k.g[B.g]=!a.c.genres.length||a.c.genres.includes(B.g)?1:0});
  for(const id of ev.combos)if(!S.combos[id]){S.combos[id]=S.w;log(`<b>Открыто комбо «${esc(CBM[id].n)}»!</b> ${esc(CBM[id].d)}`,1)}
