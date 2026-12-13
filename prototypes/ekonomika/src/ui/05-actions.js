@@ -82,12 +82,29 @@ const A={...TREE_ACT,skb(d){skBuy(d.v,+d.n||1)},
  anb(d){const b=anBook(d.v);if(!b||!anOk(b))return;if(S.an&&S.an.id!==b.id){const c=anBook(S.an.id);if(c)log(`Бросил разбор «${esc(c.t)}», прогресс пропал.`)}S.an={id:b.id,done:0};S.focus='an';fixSched();log(`Сел разбирать «${esc(b.t)}».`)},
  libb(d){if(loanN()>=LOAN_MAX)return;pcInc('libN');startRead(d.v,true);S.libB=S.libB.filter(x=>x!==d.v)}
 };
-const fire=el=>{const a=A[el.dataset.act];if(!a)return;if(S)traceAct(el.dataset.act,el.dataset);a(el.dataset);if(S)save();render()};
+// Окно идеи (развилки и итог) защищено от «проскока»: после того как окно открылось или сменило шаг, его кнопки
+//   ~0,45 с не нажимаются. Иначе двойной клик по «Новая идея» или по варианту развилки проваливается в кнопку,
+//   которая только что появилась на том же месте (v74, PV не увидел развилок: окно пролистало их само).
+const MODAL_ACTS=new Set(['efork','eauto','bpick','bkeep','breplace','bdrop']),MODAL_GUARD=450;let modalAt=0;
+const fire=el=>{const a=A[el.dataset.act];if(!a)return;const k=el.dataset.act;if(MODAL_ACTS.has(k)&&performance.now()-modalAt<MODAL_GUARD)return;
+ const m0=S&&S.modal,f0=m0&&m0.I&&m0.I.e2ch?m0.I.e2ch.length:-1;
+ if(S)traceAct(k,el.dataset);a(el.dataset);
+ // окно идеи открылось или перешло на следующую развилку → запускаем паузу заново
+ const m1=S&&S.modal;if(m1&&m1.kind==='battle'&&(m1!==m0||(m1.I&&m1.I.e2ch?m1.I.e2ch.length:-1)!==f0||m1.F))modalAt=performance.now();
+ if(S)save();render()};
 // кнопки срабатывают на нажатие: на большой скорости экран перерисовывается быстрее, чем успевает пройти обычный клик
 document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(k&&S)S[k]=ev.target.open},true);
 document.addEventListener('change',ev=>{if(ev.target.id==='dil'&&S&&S.book){const v=S.house===10?Math.max(80,+ev.target.value):+ev.target.value;const o=dilV();S.book.dil=v;if(Math.abs(v-o)>=30&&S.book.cards.some(c=>c.done))log(`Усердие резко сменилось (${o} → ${v}). На стыке останется шов.`);ev.target.blur();save();render()}});
-document.addEventListener('pointerdown',ev=>{if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();el.dataset.fired='1';fire(el)});
-document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;if(el.dataset.fired){delete el.dataset.fired;return}if(!document.body.contains(el))return;fire(el)});
+// Кнопки срабатывают уже на pointerdown (быстрее отклик), а click того же нажатия надо погасить.
+// v74 баг (PV не видел развилок в окне идеи): нажатие перерисовывает экран, и под пальцем/курсором оказывается
+//   НОВАЯ кнопка (например «Пусть решает герой» или вариант развилки в только что открытом окне). Click того же
+//   нажатия прилетал уже в неё и выбирал за игрока. Раньше гасили флагом data-fired на СТАРОЙ кнопке — новая его
+//   не знает. Теперь помним само нажатие: pdFired = «этот pointerdown уже что-то нажал», и следующий click
+//   (где бы он ни оказался) съедаем. Каждый pointerdown сбрасывает флаг заново, так что «залипнуть» он не может.
+//   Клик с клавиатуры (Enter/пробел) приходит с ev.detail===0 и без pointerdown — он работает всегда.
+let pdFired=false;
+document.addEventListener('pointerdown',ev=>{pdFired=false;if(ev.button)return;const el=ev.target.closest('[data-act]');if(!el||el.tagName==='INPUT'||el.disabled)return;ev.preventDefault();pdFired=true;fire(el)});
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(pdFired&&ev.detail!==0){pdFired=false;return}if(!el)return;if(!document.body.contains(el))return;fire(el)});
 window.claude?.hot?.snapshot?.(()=>S);if(window.claude?.hot){window.__A=A;window.__X={PUBS,ITEMS,CAB,HOUSE,STAFF,VEH,LATE,FOOD};window.__T={TREE,TNM,TN,tOn,tPts,tGenre,TSTUB}} // для тестов
 const boot=d=>{if(d&&d.w!=null){S=d;S.spd=0}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
