@@ -1,0 +1,69 @@
+{
+ "_": "Стили ботов симулятора баланса. Чистые данные (переносимы в LÖVE как таблица Lua). Поля описаны в tools/sim/balance/README.md",
+ "grafoman": {
+  "n": "Графоман", "d": "пишет быстро и много: усердие 15, без переписываний, шлёт всем подряд, самиздат",
+  "crown": "plot", "startG": "Детектив", "genre": "start",
+  "dil": 15, "rewrite": false, "minIdea": 0, "rest": [3, 20],
+  "pub": "fast", "haggle": false, "edits": "do", "selfPub": true,
+  "job": ["fact", "wait", "hotel"], "effort": false, "quitK": 1.0, "edu": [],
+  "orders": false, "column": false, "leis": "rest", "food": 1, "read": "lib",
+  "houses": [4, 1, 6], "gearK": 0.15,
+  "skw": {"cre": 1, "plot": 1.3, "char": 1, "dia": 1, "sty": 0.8},
+  "tree": ["craft", "market", "home", "fame", "read", "life"]
+ },
+ "perf": {
+  "n": "Перфекционист", "d": "усердие 90, переписывает всё, что может поднять, рвётся в топ-издательства",
+  "crown": "sty", "startG": "Фэнтези", "genre": "start",
+  "dil": 90, "rewrite": true, "minIdea": 2,
+  "pub": "top", "haggle": false, "edits": "push", "selfPub": false,
+  "job": ["lib", "hotel", "wait"], "effort": false, "quitK": 1.5, "edu": ["prep", "univ"],
+  "orders": false, "column": false, "leis": "walk", "food": 1, "read": "buy",
+  "houses": [4, 5, 6, 8, 10], "gearK": 0.3,
+  "skw": {"cre": 1, "plot": 1, "char": 1.2, "dia": 0.9, "sty": 1.5},
+  "tree": ["craft", "read", "home", "fame", "market", "life"]
+ },
+ "konj": {
+  "n": "Конъюнктурщик", "d": "пишет то, что в тренде, торгуется, любит издательства с подходящим профилем",
+  "crown": "plot", "startG": "Детектив", "genre": "trend",
+  "dil": 45, "rewrite": false, "minIdea": 1,
+  "pub": "fav", "haggle": true, "edits": "do", "selfPub": false,
+  "job": ["wait", "hotel", "fact"], "effort": false, "quitK": 1.0, "edu": [],
+  "orders": false, "column": false, "leis": "club", "food": 1, "read": "lib",
+  "houses": [5, 1, 6, 9], "gearK": 0.25,
+  "skw": {"cre": 1, "plot": 1.4, "char": 1, "dia": 1.2, "sty": 0.8},
+  "tree": ["market", "fame", "craft", "home", "read", "life"]
+ },
+ "podyon": {
+  "n": "Подёнщик", "d": "держится за работу и повышения, берёт заказы, тестовые и колонку, книги между делом",
+  "crown": "dia", "startG": "Драма", "genre": "start",
+  "dil": 40, "rewrite": false, "minIdea": 0,
+  "pub": "fast", "haggle": false, "edits": "do", "selfPub": false,
+  "job": ["fact", "hotel", "wait"], "effort": true, "quitK": 0, "edu": [],
+  "orders": true, "column": true, "leis": "read", "food": 1, "read": "lib",
+  "houses": [4, 1, 2], "gearK": 0.15,
+  "skw": {"cre": 1, "plot": 1.1, "char": 1, "dia": 1.3, "sty": 1},
+  "tree": ["life", "market", "craft", "home", "read", "fame"]
+ },
+ "boh": {
+  "n": "Богема", "d": "кафе, салоны, вдохновение любой ценой, рано бросает работу, жильё с вдохновением",
+  "crown": "cre", "startG": "Фэнтези", "genre": "rotate",
+  "dil": 60, "rewrite": false, "minIdea": 1,
+  "pub": "top", "haggle": false, "edits": "stub", "selfPub": false,
+  "job": ["wait", "hotel", "lib"], "effort": false, "quitK": 0.5, "edu": [],
+  "orders": false, "column": false, "leis": "walk", "food": 2, "read": "buy", "salon": true,
+  "houses": [5, 7, 9, 11], "gearK": 0.4,
+  "skw": {"cre": 1.5, "plot": 0.9, "char": 1, "dia": 1, "sty": 1.2},
+  "tree": ["home", "fame", "craft", "read", "market", "life"]
+ },
+ "nanny": {
+  "n": "Нянька", "d": "персонажи и чтение: коронные Персонажи, Драма, много читает, учится",
+  "crown": "char", "startG": "Драма", "genre": "start",
+  "dil": 60, "rewrite": true, "minIdea": 1,
+  "pub": "top", "haggle": false, "edits": "do", "selfPub": false,
+  "job": ["hotel", "lib", "wait"], "effort": false, "quitK": 1.2, "edu": ["prep", "univ", "mag", "asp"],
+  "orders": false, "column": false, "leis": "read", "food": 1, "read": "buy",
+  "houses": [4, 1, 2, 11], "gearK": 0.25,
+  "skw": {"cre": 1, "plot": 1, "char": 1.6, "dia": 1.1, "sty": 1},
+  "tree": ["read", "craft", "home", "fame", "market", "life"]
+ }
+}
