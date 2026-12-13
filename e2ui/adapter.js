@@ -146,31 +146,8 @@
   // v135: оценки по самой истории нового движка (раньше считались по статистике старого боя: развороты, смерть наставника и т. п.)
   if (typeof storyParts === "function"){ const _sp = storyParts; storyParts = function(f){
     const R = f && f.e2 && f.e2.R; if (!R || !R._run || !E2G.includes(f.setup.genre)) return _sp.apply(this, arguments);
-    const r = R._run, it = R._items || [], s = f.setup.skills, B = r.battles || [], fin = B.filter(b => b.kind === "boss").pop(), ev = R.ev || [];
-    const stall = !!(R.meta && R.meta.stall), n = k => it.filter(x => x.kind === k).length, cl = (x, a, b) => Math.max(a, Math.min(b, x));
-    const dn = cl((r.density - 0.5) / 0.35, 0, 1), tw = Math.min(2, n("twist")), st = Math.min(3, n("strike")), rare = Math.min(3, it.filter(x => x.rare).length);
-    const minHero = Math.min(...(r.tickHp || [1]).filter(x => x != null)), crits = B.reduce((a, b) => a + (b.crits || 0), 0);
-    const L = r.log, compDied = L.some(e => e.compDied || (e.give || []).includes("попутчик_погиб")), bond = L.some(e => e.id === "rest");
-    const elder = (L[0].give || []).includes("старший_погиб"), sacr = it.some(x => x.e && (x.e.tags || []).includes("sacrifice"));
-    const type = classify(f), win = /победа/.test(r.end);
-    const P = {
-      intr: 5 + 6.5 * s.plot + 25 * dn + 5 * tw + 3 * st - 8 * Math.max(0, (r.coins || 0) - 1) - (stall ? 30 : 0),
-      tens: 14 + 6 * s.plot + 2 * Math.min(4, B.length - 1) + 4 * Math.min(3, fin && fin.swings || 0) + (minHero < 0.3 ? 10 : minHero < 0.5 ? 5 : 0) + (fin && fin.close ? 8 : 0) + 3 * Math.min(4, st + (win ? 0 : 1)) - (stall ? 20 : 0),
-      arcs: 5 + 6 * s.chars + (bond ? 8 : 0) + (compDied ? 10 : 0) + (elder ? 6 : 0) + (sacr ? 8 : 0) + (ev.includes("compmem") ? 6 : 0) + (stall ? -20 : 8),
-      live: 16 + 5 * s.dialog + 4 * Math.min(5, B.length) + 1.5 * Math.min(8, crits) + 3 * rare,
-      prose: 2 + 9.6 * s.style + ((f.live || 75) - 75) * 0.12,
-      orig: 5 + 7.5 * s.creativity + 5 * rare + (ev.includes("fresh") ? 8 : 0) - (ev.includes("trodden") ? 8 : 0) - 8 * (f.setup.repeat || 0),
-    };
-    // Детектив: честная загадка (улики показаны до имени), крот со следами заранее, ложный след, «не тот»
-    if (r.inv){ const sh = id => it.some(x => x.e && x.e.id === id), I = r.inv, clueShown = it.some(x => x.e && x.e.cat && x.e.id !== "click");
-      if (sh("click")) P.intr += clueShown ? 8 : 3;
-      if (I.mole && sh("molerev")) { P.intr += it.some(x => x.e && x.e.id === "moletrace") ? 6 : 2; P.arcs += 6; }
-      if (I.mm) P.orig += 6;
-      if (sh("plant")) P.intr += sh("doubt") ? 5 : 3;
-      if (I.accused) { P.intr += 4; P.arcs += 5; }
-      if (sh("bribe") || sh("threat")) P.tens += 4;
-      if (sh("grill")) P.live += 4;
-      if (r.end === "без доказательств") P.tens += 3; }
-    for (const k in P) P[k] = Math.round(soft(P[k]));
-    return {type, P}; }; }
+    // формулы — в engine2/score.js (общие с экономикой); бой даёт свой тип истории и живость
+    const s = f.setup.skills;
+    return E2.score.parts(R._run, R._items || [], {plot:s.plot, chars:s.chars, dialog:s.dialog, style:s.style, creativity:s.creativity},
+      {type:classify(f), live:f.live || 75, repeat:f.setup.repeat || 0, ev:R.ev || []}); }; }
 })();
