@@ -169,3 +169,21 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .tmap .thb{cursor:default}
 @media(max-width:860px){.tedb{max-width:calc(100% - 20px)}}
 .tmap .tgd{stroke:#f2c14e;stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;pointer-events:none}.tmap .tgd.ax{stroke:#7fd3ff;stroke-dasharray:2 6}
+
+/* v76 блок-схема решений истории (ui/04-books-skills-modal.js e2FlowHTML) */
+.flow{margin:8px 0;padding:8px;border:1px solid #0002;border-radius:6px;background:#00000008;overflow-x:auto}
+.flow .fh{font-size:12px;opacity:.75;margin-bottom:6px}
+.frow{display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+.frow .fa{flex:0 0 74px;font-weight:700;font-size:12px;padding-top:6px}
+.fchain{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 2px}
+.far{opacity:.5;padding:6px 2px 0}
+.fn{display:inline-flex;flex-direction:column;max-width:150px;padding:4px 6px;border:2px solid var(--c);border-radius:6px;font-size:11px;line-height:1.25;background:#fff6}
+.fn b{font-weight:600}.fn i{font-style:normal;opacity:.7;color:var(--c)}
+.fn.fb{border-style:dotted;opacity:.8}
+.ffork{display:inline-flex;align-items:flex-start;gap:4px}
+.fd{font-size:18px;color:#b0281c;padding-top:2px}
+.fopts{display:flex;flex-direction:column;gap:3px;max-width:230px}
+.fo{font-size:11px;line-height:1.25;padding:3px 6px;border-radius:6px}
+.fo i{display:block;font-style:normal;font-size:10px;opacity:.7}
+.fo.on{border:2px solid #b0281c;background:#b0281c14;font-weight:600}
+.fo.off{border:1px dashed #0004;opacity:.45;text-decoration:line-through}
