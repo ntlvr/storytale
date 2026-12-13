@@ -188,6 +188,16 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .fo.on{border:2px solid #b0281c;background:#b0281c14;font-weight:600}
 .fo.off{border:1px dashed #0004;opacity:.45;text-decoration:line-through}
 
-/* v77 дерево решений (SVG, ui/04-books-skills-modal.js e2FlowHTML) */
-.flow svg text{font-family:inherit}.flow .ta{font-size:11px;font-weight:700;letter-spacing:.08em;fill:#3a2a1c}
-.flow .tn{font-size:12px;fill:#222}.flow .tb{font-weight:700}.flow .tk{font-size:10px}.flow .tf{font-size:11px;fill:#b0281c;font-style:italic}.flow .to{font-size:11px;fill:#444;text-decoration:line-through}
+/* v78 дерево решений (SVG node tree, ui/04-books-skills-modal.js e2FlowHTML); цвета из темы */
+.flow{background:var(--paper)!important;color:var(--ink)}
+.flow svg text{font-family:inherit}.flow .tt{font-size:12px;fill:var(--ink)}.flow .tx{text-decoration:line-through;fill:var(--mute)}
+.flow .ts{font-size:10px;fill:var(--mute)}.flow .tm{font-size:10px;fill:var(--sep)}.flow .tl{font-size:10px;font-weight:700;letter-spacing:.06em;fill:var(--red)}
+.flow .nr,.flow .ne{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.flow .no{fill:var(--paper);stroke:var(--red);stroke-width:3}
+.flow .nf{fill:var(--paper);stroke:var(--mute);stroke-width:1;stroke-dasharray:4 3;opacity:.7}
+.flow .ee{fill:none;stroke:var(--red);stroke-width:2.5}.flow .eo{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 3}
+.flow .fsc{overflow-x:auto}.flow .fsc svg{display:block}
+.flow .ng{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:1 3;opacity:.8}.flow .tg{fill:var(--mute);font-style:italic}
+.flow .eg{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:1 3}
+/* v79: окно «Идея готова» с деревом решений шире обычного (дерево до 7 колонок ≈1300px), на узком экране — прокрутка вбок */
+.modal .panel:has(.flow){max-width:min(1360px,96vw)}
