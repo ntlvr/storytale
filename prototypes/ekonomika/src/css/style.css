@@ -187,3 +187,7 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 .fo i{display:block;font-style:normal;font-size:10px;opacity:.7}
 .fo.on{border:2px solid #b0281c;background:#b0281c14;font-weight:600}
 .fo.off{border:1px dashed #0004;opacity:.45;text-decoration:line-through}
+
+/* v77 дерево решений (SVG, ui/04-books-skills-modal.js e2FlowHTML) */
+.flow svg text{font-family:inherit}.flow .ta{font-size:11px;font-weight:700;letter-spacing:.08em;fill:#3a2a1c}
+.flow .tn{font-size:12px;fill:#222}.flow .tb{font-weight:700}.flow .tk{font-size:10px}.flow .tf{font-size:11px;fill:#b0281c;font-style:italic}.flow .to{font-size:11px;fill:#444;text-decoration:line-through}
