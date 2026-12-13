@@ -171,3 +171,11 @@ node tools/sim/eko_bot.js dist/ekonomika.html 520    # бот: seed, случа�
 | `ui/00-frame.js` … `ui/04-books-skills-modal.js` | рендер разделов (стол; жизнь/работа/заказы; издатели/рынок/полка/лавка; книги/навыки/модалки) |
 | `ui/04b-author.js` | окно «Автор» (кнопка в шапке): все модификаторы — навыки (скорость, множитель опыта), `pfx`-ключи по источникам, перки и особые эффекты |
 | `ui/05-actions.js` | действия кнопок `A`, обработчики, запуск |
+
+## Симулятор баланса (`tools/sim/balance/`)
+Боты-стили (графоман, перфекционист, конъюнктурщик, подёнщик, богема, нянька) играют экономику 20→70 лет без браузера:
+```
+python3 prototypes/ekonomika/build.py && node tools/sim/balance/run.js dist/ekonomika.html 30   # -> dist/balance/runs.jsonl
+node tools/sim/balance/report.js dist/balance [выводы.html]                                    # -> summary.json + report.html
+```
+Устройство и поля стилей — `tools/sim/balance/README.md`. Новый рычаг в экономике = строчка в `bot.js` + поле в `styles.json`.
