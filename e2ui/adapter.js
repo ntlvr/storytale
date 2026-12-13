@@ -146,7 +146,11 @@
   // v135: оценки по самой истории нового движка (раньше считались по статистике старого боя: развороты, смерть наставника и т. п.)
   if (typeof storyParts === "function"){ const _sp = storyParts; storyParts = function(f){
     const R = f && f.e2 && f.e2.R; if (!R || !R._run || !E2G.includes(f.setup.genre)) return _sp.apply(this, arguments);
-    // формулы — в engine2/score.js (общие с экономикой); бой даёт свой тип истории и живость
+    // Формулы — в engine2/score.js (общие с экономикой: prototypes/ekonomika/src/js/09b-idea-e2.js e2Score).
+    // Отсюда передаём то, что знает только экран боя: тип истории по здоровью в бою на экране (classify(f),
+    // bitva/js/core/02-companions.js), живость от вмешательств автора f.live, повтор сюжета и полный список
+    // меток событий R.ev (собирает simFantasy выше). Выход {type, P} читает storyScore()/score() старой базы
+    // (bitva/js/core/03-score.js) → экран итога: 6 составляющих, критики, читатели.
     const s = f.setup.skills;
     return E2.score.parts(R._run, R._items || [], {plot:s.plot, chars:s.chars, dialog:s.dialog, style:s.style, creativity:s.creativity},
       {type:classify(f), live:f.live || 75, repeat:f.setup.repeat || 0, ev:R.ev || []}); }; }
