@@ -26,12 +26,12 @@ def e2bundle():
     for f in ('fantasy-pack.json', 'detective-pack.json'):
         for x in j[f]['hero']:
             if x.get('w') == 1: x.pop('w', None)
-    mods = [f"(function(module,exports){{\n{rd(os.path.join(E2, n))}\n}})(__mk('./{n}'),__m['./{n}'].exports);" for n in ('battle.js', 'core.js', 'synopsis.js')]
+    mods = [f"(function(module,exports){{\n{rd(os.path.join(E2, n))}\n}})(__mk('./{n}'),__m['./{n}'].exports);" for n in ('battle.js', 'core.js', 'synopsis.js', 'score.js')]
     m = ','.join(f"'./{f}':{{exports:{cj(o)}}}" for f, o in j.items())
     return ("(function(){\nconst __m={" + m + ",'./fantasy-cast.json':{exports:{H:{},V:{},C:{},D:{}}}};\n"
             "const __mk=n=>(__m[n]={exports:{}}); const require=n=>__m[n].exports; require.main=null;\n"
             + "\n".join(mods)
-            + "\nconst c=__m['./core.js'].exports;return {run:c.run,FORMAT:c.FORMAT,syn:__m['./synopsis.js'].exports,cast:"
+            + "\nconst c=__m['./core.js'].exports;return {run:c.run,FORMAT:c.FORMAT,syn:__m['./synopsis.js'].exports,score:__m['./score.js'].exports,cast:"
             + cj(json.loads(rd(os.path.join(D, 'e2-cast.json')))) + "};\n})()").replace('</script', '<\\/script')
 
 def build():

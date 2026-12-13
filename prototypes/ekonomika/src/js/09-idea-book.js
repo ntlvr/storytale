@@ -20,7 +20,7 @@ function genIdea(g){
  const extra=[];for(let i=0;i<nx;i++){const c=mk(0,xs[i]);c.name=beats[(bi++)%beats.length];extra.push(c)}
  return {id:++S.uid,g,hero,vil,syn,cards,choices,extra,created:S.w,real:S.realMs}}
 function finalizeIdea(I){
- I.cards=I.cards.concat(I.extra).slice(0,20);delete I.extra;delete I.choices;
+ I.cards=I.cards.concat(I.extra).slice(0,20);delete I.extra;delete I.choices;delete I.fork;delete I.e2xb;
  const avg=I.cards.reduce((a,c)=>a+c.tier,0)/I.cards.length;I.rar=cl(Math.round(avg),0,8);
  I.title=titleFor(I,I.rar);return I}
 function titleFor(I,r){const gw={'Фэнтези':'приключение','Детектив':'детектив','Драма':'драма','Хоррор':'хоррор','Любовный роман':'роман','Фантастика':'история'}[I.g];
@@ -107,14 +107,15 @@ function evalBook(B,raw){
  const base=(8+.75*avgP+2.5*avgT)*(.88+.12*match)-seam;
  const litS=(P.cre+P.char+P.sty)/T,readS=(P.plot+P.dia)/T;
  const hx=runHook('onBookEval',{B,lit:0,read:0,mul:1});const combos=bookCombos(B).map(c=>c.id);
- const lit=Math.round(litClamp((base+40*(litS-.6)+hx.lit+rnd(-3,3))*hx.mul)),read=Math.round(readClamp((base+40*(readS-.4)+hx.read+rnd(-3,3))*hx.mul));
+ const sb=typeof e2Bonus==='function'?e2Bonus(B):null; // история из прогона e2: лучше/хуже обычной
+ const lit=Math.round(litClamp((base+40*(litS-.6)+hx.lit+(sb?sb.lit:0)+rnd(-3,3))*hx.mul)),read=Math.round(readClamp((base+40*(readS-.4)+hx.read+(sb?sb.read:0)+rnd(-3,3))*hx.mul));
  const r=rarIdx((lit+read)/2,lit,read);
- return {lit,read,r,P,match:Math.round(match*100),avgT,cards,seam,combos,acLit:Math.round(hx.lit),acRead:Math.round(hx.read)}}
+ return {lit,read,r,P,match:Math.round(match*100),avgT,cards,seam,combos,acLit:Math.round(hx.lit),acRead:Math.round(hx.read),sb}}
 function finishBook(raw){const B=S.book;const ev=evalBook(B,raw);
  const titles=[titleFor(B,ev.r),pick(GEN[B.g].beats)+(skI('sty')>=5?': '+B.syn[2].split(' ').slice(0,3).join(' ')+'…':''),`${B.hero.split(',')[0][0].toUpperCase()+B.hero.split(',')[0].slice(1)} и ${B.vil}`];
  S.modal={kind:'title',titles,ev,raw}}
 function shipBook(title){const B=S.book,m=S.modal,ev=m.ev;
- const ms={id:++S.uid,title,g:B.g,seam:ev.seam,ac:(B.ac||[]).slice(),combos:ev.combos,syn:B.syn,lit:ev.lit,read:ev.read,r:ev.r,P:ev.P,match:ev.match,ideaR:B.rar,cards:ev.cards,raw:m.raw,
+ const ms={id:++S.uid,title,g:B.g,seam:ev.seam,ac:(B.ac||[]).slice(),combos:ev.combos,syn:B.syn,lit:ev.lit,read:ev.read,r:ev.r,P:ev.P,match:ev.match,ideaR:B.rar,cards:ev.cards,raw:m.raw,story:B.story,sb:ev.sb,e2p:B.e2p,e2ch:B.e2ch,
   done:S.w,real0:B.real,stat:'desk',subs:[],rej:[],pub:null,dh:B.dh};
  bookAC(B).forEach(a=>{if(!a)return;const k=S.acKnown[a.c.id]=S.acKnown[a.c.id]||{g:{}};k.act=1;k.g[B.g]=!a.c.genres.length||a.c.genres.includes(B.g)?1:0});
  for(const id of ev.combos)if(!S.combos[id]){S.combos[id]=S.w;log(`<b>Открыто комбо «${esc(CBM[id].n)}»!</b> ${esc(CBM[id].d)}`,1)}

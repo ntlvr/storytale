@@ -32,13 +32,13 @@ def bundle():
         for x in P['hero']:
             if x.get('w') == 1: x.pop('w', None)
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    mods = [f"(function(module,exports){{\n{rd(E, n)}\n}})(__mk('./{n}'),__m['./{n}'].exports);" for n in ('battle.js', 'core.js', 'synopsis.js')]
+    mods = [f"(function(module,exports){{\n{rd(E, n)}\n}})(__mk('./{n}'),__m['./{n}'].exports);" for n in ('battle.js', 'core.js', 'synopsis.js', 'score.js')]
     return ("/* v131: движок «Герой — Злодей — Автор», исходники project-files prototypes/engine2/ */\n(function(){\n"
             "const __m={'./fantasy-pack.json':{exports:" + js(pack) + "},'./detective-pack.json':{exports:" + js(packD)
             + "},'./detective-inv.json':{exports:" + js(invD) + "},'./fantasy-cast.json':{exports:{H:{},V:{},C:{},D:{}}}};\n"
             "const __mk=n=>(__m[n]={exports:{}}); const require=n=>__m[n].exports; require.main=null;\n"
             + "\n".join(mods)
-            + "\nwindow.E2={run:__m['./core.js'].exports.run,FORMAT:__m['./core.js'].exports.FORMAT,syn:__m['./synopsis.js'].exports};\n})();\n")
+            + "\nwindow.E2={run:__m['./core.js'].exports.run,FORMAT:__m['./core.js'].exports.FORMAT,syn:__m['./synopsis.js'].exports,score:__m['./score.js'].exports};\n})();\n")
 
 CSS = ['mod.css', 'karta.css', 'ui2.css']
 JS = ['adapter.js', 'fight.js', 'cards.js', 'handcards.js', 'karta.js', 'boylog.js', 'ui2.js', 'plan15.js']  # storyboard.js выключен (v142)
