@@ -47,7 +47,7 @@ API: `sim.e3.new(args)`, `sim.e3.choose(item,k)`, `sim.e3.restore(raw)`. Сни�
 
 ## Рукопись и оценка
 - `v.cards[i]`: `event`, `act`, `takt`, `who`, `name`, `action`, `txt`, `choice`, `offerSlot`, `skill`, `tier`/`tier0`, `coin`, `ok`, `alts[]`, `chain`, `water`, `value`, `editor`, `syn`, `prog`, `pts`, `done`.
-- `v.links[]` = `{from, to, facts, kind, long, route}` — номера карточек.
+- `v.links[]` = `{from, to, facts, kind, long, route}` — номера карточек. Если между парой карточек несколько разных причин, первая в `facts/kind`, остальные в `more = {{facts, kind}, ...}` (поле есть только тогда). Сохранение (`sim/e3save.lua`) отказывает битому снимку сразу: длина строки только цифрами, прожитое/нить/финал ссылаются на существующие узлы.
 - `v.syn[1..3]`, `v.fragments[]` = `{act, id, ids, facts, body}`.
 - `v.score` = `{mean, water, scale, penalty, total, loose}`, `v.rar`/`v.rarity`, `v.warnings`.
 
