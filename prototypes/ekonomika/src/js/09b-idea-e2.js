@@ -69,14 +69,17 @@ function e2Pass(g){const gk=E2G[g],X=E2.cast[gk],R=Math.random,pk=a=>a[Math.floo
 // format 'book' = 15 тактов (5 на акт) и до 3 развилок, как в бою битвы (e2ui/adapter.js ставит тот же формат).
 // В движок идут только Сюжет/Креативность/Персонажи: они решают, КАКАЯ история выйдет. Диалоги и Стиль
 //   влияют только на оценку (e2Score), как в битве.
-function e2RunP(P,choices,flip){const X=E2.cast[P.gk];E2.syn.setCast(X.cast); // синопсис пишет имена из каста жанра
+// v83: luck — генератор исходов (engine2/core.js o.luck); по умолчанию e2Luck(P,0) — сама история игрока,
+//   так она — один из прогонов «облака судьбы» (e2Cloud). noSyn — без синопсиса (облако: 200 прогонов, текст не нужен).
+const e2Luck=(P,k)=>(P.seed*31+k*7919)%2147483647;
+function e2RunP(P,choices,flip,luck,noSyn){const X=E2.cast[P.gk];E2.syn.setCast(X.cast); // синопсис пишет имена из каста жанра
  // судьба злодея в финале (убить/посадить/пощадить/сдаётся): веса по архетипу героя; RR — генератор движка,
  // поэтому выбор детерминирован паспортом
  const fateOf=(motive,RR)=>{const W=X.fate.w[P.ha]||{kill:1,spare:1,jail:1,yield:1},vy=X.fate.vYield[P.va]||1;
   const ks=['kill','jail'].concat(motive?['spare','yield']:[]);const k=e2wp(RR,ks,k=>(W[k]||1)*(k==='yield'?vy:1));return {k,t:X.fate.t[k][Math.floor(RR()*X.fate.t[k].length)]}};
  const r=E2.run({genre:P.gk,seed:P.seed,villain:P.vil,hero:P.hero,vgoal:P.vg,desire:P.des,format:'book',skill:{plot:P.sk.plot,cre:P.sk.cre,chars:P.sk.char},
-  heroW:E2.cast.arch[P.ha].w,villW:E2.cast.arch[P.va].w,heroA:0,ph:0,pv:0,fateOf,choices:choices||[],flip}); // flip — номер события, чей исход перевернуть (e2Fate)
- return {r,X,items:E2.syn.synopsisItems(r)}}
+  heroW:E2.cast.arch[P.ha].w,villW:E2.cast.arch[P.va].w,heroA:0,ph:0,pv:0,fateOf,choices:choices||[],flip,luck:luck==null?e2Luck(P,0):luck}); // flip — номер события, чей исход перевернуть (e2Fate)
+ return {r,X,items:noSyn?null:E2.syn.synopsisItems(r)}}
 
 // ---------- ОЦЕНКА ИСТОРИИ ----------
 // Та же формула, что у экрана итога битвы: engine2/score.js score(). Выход {lit, read 0..100, type, P (6 частей), end}.
@@ -112,7 +115,7 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
  const cards=E.items.map((x,i)=>{const e=x.e,kk=e&&e.coin?'coin':x.kind,[lab,s0]=E2KIND[kk]||['Сцена','plot'];
   let mod=dens;if(e)mod+=chain.has(e.i)?.4:-.4;if(x.rare)mod+=1;if(kk==='coin')mod-=1;if(kk==='twist')mod+=.4;
   const skill=Math.random()<.7?s0:wpick(G.w);const c=mk(lab+': '+e2short(x.text),skill,mod,'акт '+['I','II','III'][x.act||0],x.text);
-  // для блок-схемы (e2FlowHTML в ui/04-books-skills-modal.js): ft — такт события, fa — акт 0..2
+  // для блок-схемы (e2Steps → ui/04d-story.js): ft — такт события, fa — акт 0..2
   c.ft=e?e.t:null;c.fa=x.act||0;c.fe=e?e.i:null;return c}); // fe — номер события в логе (для развилок судьбы)
  // книга не короче 14 сцен: недостающее — сцены-связки (пейзаж, передышка), на полтира слабее основных
  const beats=G.beats.slice().sort(()=>Math.random()-.5);let bi=0;
@@ -126,9 +129,11 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
  //   Текст варианта: шаблон действия (tmpl) с подставленными именами (E2.syn.filler), как на колесе в битве
  //   (e2ui/fight.js E2preview); если шаблон не заполнился — короткий текст из лога. auto — выбор самого героя.
  const fk=r.forks[I.e2ch.length],F=fk&&E2.syn.filler(r);
- // развилки судьбы считаем один раз, когда игрок прошёл все свои развилки (история окончательная)
- if(!fk)e2Fate(I,E);else{delete I.e2fate;delete I.e2fail}
+ // развилки судьбы (v83: на каждом перепрогоне — экран «История пишется» показывает кубик уже до выбора игрока;
+ //   ~10–15 прогонов по 1 мс)
+ e2Fate(I,E);
  I.fork=fk?{k:fk.k,t:fk.t,act:fk.act==null?0:fk.act,auto:fk.chosen,opts:fk.opts.map(o=>{let l=o.tmpl?F(o.tmpl):o.text;if(/\{/.test(l))l=o.text;return l.charAt(0).toUpperCase()+l.slice(1)})}:null;
+ I.e2cloud=e2Cloud(I,E);I.e2steps=e2Steps(I,E); // v83: шаги для экрана «История пишется» (ui/04d-story.js)
  // choices:[] — у e2-идеи нет старых «выборов карточек»; окно идеи узнаёт развилки по I.fork
  return Object.assign(I,{hero:H.full,vil:V.full,syn,cards,choices:[],extra,story:{lit:sc.lit,read:sc.read,type:sc.type,P:sc.P,end:r.end},
   e2:{end:r.end,dens:Math.round(r.density*100),coins:r.coins||0,acts:r.targetT,ha:E2.cast.arch[P.ha].n,va:E2.cast.arch[P.va].n,
@@ -143,7 +148,7 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
 // Вход: I — идея, E — итоговый прогон (e2RunP). Пишет:
 //   I.e2fate = {номер события: {ok — реальный исход, alt — текст другого исхода, next — что было бы дальше}}
 //   I.e2fail = [{i, t, text}] — сорвавшиеся попытки реального прогона: синопсис их не пишет, а на дереве они нужны.
-// Показывает: e2FlowHTML (ui/04-books-skills-modal.js).
+// Показывает: экран «История пишется» (ui/04d-story.js) через e2Steps.
 const e2IsFate=e=>e&&typeof e.ok==='boolean'&&((e.who==='герой'&&('tmpl' in e||e.id==='grill'))||(e.who==='бой'&&(e.id==='skirmish'||e.id==='finale')));
 function e2Fate(I,E){const r=E.r,FM=E2.syn.filler(r),fate={},fail=[];
  // текст события: из синопсиса прогона, иначе — шаблон исхода (tmpl: удача или провал) с подставленными именами
@@ -155,6 +160,68 @@ function e2Fate(I,E){const r=E.r,FM=E2.syn.filler(r),fate={},fail=[];
   fate[e.i]={ok:e.ok,b:e.who==='бой',alt:txt(C.r,C.items,e.i,E2.syn.filler(C.r)),next:nx?nx.text:''};
   if(!e.ok&&!E.items.some(z=>z.e&&z.e.i===e.i))fail.push({i:e.i,t:e.t,text:txt(r,E.items,e.i,FM)})}
  I.e2fate=fate;I.e2fail=fail}
+
+// ---------- ШАГИ ИСТОРИИ (v83, экран «История пишется») ----------
+// PV: «в колесе было наглядно — видно, что автор сейчас написал, синопсис в динамике; хочу так же через дерево».
+// Превращает прогон в ленту шагов по порядку истории — каждый шаг = узел дерева и (если есть) строка синопсиса:
+//   {k:'sc'}  сцена: строка синопсиса text, kind (вид события, E2KIND), t — такт, i — номер события в логе,
+//             fate — исход кубика (I.e2fate[i]: ok, alt «если бы…», next), merge — это та же сцена, что выбранная
+//             дорога предыдущей развилки (узел не дублируется, строка вешается на узел развилки);
+//   {k:'fx'}  сорвавшаяся попытка (синопсис её не пишет → на листе пометка «за кадром»), fate — что было бы при удаче;
+//   {k:'fork'} развилка игрока n: opts (подписи дорог), pick (номер выбранной; null — ещё не выбрана, экран ждёт),
+//             by ('игрок'/'герой'), alts («было бы» у непринятых, e2Note), auto (выбор самого героя).
+// Развилки после первой невыбранной не включаются: дальше история ещё не решена.
+// Вход: I (e2path, e2ch, fork, e2fate, e2fail), E — прогон e2RunP. Выход: массив шагов. Зовёт e2Build.
+// В LÖVE: та же лента, экран проигрывает её по шагу (ui/04d-story.js).
+const e2Norm=t=>String(t).toLowerCase().replace(/^[^:]{2,14}: /,'').replace(/[^а-яёa-z0-9 ]/g,' ').replace(/^\s*(тогда|однако|но|и|поэтому|из-за этого)\s+/,'').trim();
+// дорога и сцена — одно событие? первые 3 значимых слова дороги встречаются в тексте сцены (грубо, но хватает)
+const e2Same=(o,t)=>{const w=e2Norm(o).split(/\s+/).slice(0,3).join(' ');return w.length>4&&e2Norm(t).includes(w)};
+function e2Steps(I,E){const r=E.r,FT=I.e2fate||{},out=[],P=I.e2path||[],ch=I.e2ch||[];
+ const nF=Math.min(r.forks.length,ch.length+1);
+ const forks=r.forks.slice(0,nF).map((f,k)=>{const p=P[k],cur=k===ch.length;
+  return {k:'fork',n:k,t:f.t,act:f.act==null?0:f.act,opts:p?p.opts:(cur&&I.fork?I.fork.opts:[]),pick:p?p.pick:null,by:p?p.by:null,alts:p?p.alts:null,auto:cur&&I.fork?I.fork.auto:(p?null:f.chosen)}});
+ const fails=(I.e2fail||[]).slice().sort((a,b)=>a.i-b.i);let fi=0,xi=0;
+ const actT=t=>Math.min(2,Math.floor((t||0)/5)); // формат book: 5 тактов на акт
+ const fx=f=>({k:'fx',i:f.i,t:f.t,act:actT(f.t),kind:'hstep',text:f.text,fate:FT[f.i]||null});
+ for(const x of E.items){const e=x.e;
+  if(e){while(xi<fails.length&&fails[xi].i<e.i)out.push(fx(fails[xi++]));
+   while(fi<forks.length&&e.t>=forks[fi].t)out.push(forks[fi++])}
+  const st={k:'sc',i:e?e.i:null,t:e?e.t:null,act:x.act||0,kind:e&&e.coin?'coin':x.kind,text:x.text,fate:e?FT[e.i]||null:null};
+  const pv=out[out.length-1];if(pv&&pv.k==='fork'&&pv.pick!=null&&e2Same(pv.opts[pv.pick],x.text))st.merge=true;
+  out.push(st)}
+ while(xi<fails.length)out.push(fx(fails[xi++]));while(fi<forks.length)out.push(forks[fi++]);
+ return out}
+
+// ---------- ОБЛАКО СУДЬБЫ (v83) ----------
+// PV: дерево из 1-шаговых «было бы» вокруг одной линии выглядит «нарисованным заранее и наёбывающим»; хочет
+//   НАСТОЯЩИЙ граф симуляции. Делаем: E2_CLOUD_N прогонов по тому же паспорту и тем же выборам игрока, меняется только
+//   генератор исходов (luck): завязка одна, а дальше кубики падают по-разному и история реально ветвится.
+// На каждом такте прогоны с одинаковым состоянием склеиваются в узел. Состояние (грубо, чтобы были слияния):
+//   g — сколько целей героя уже добыто (из r.goalFacts), w — герой ранен, a — злодей настороже. Узел помнит, сколько
+//   прогонов через него прошло (n) и чем чаще всего был занят этот такт (top: [текст события, сколько раз]).
+//   Рёбра такт→такт со счётчиком — толщина на экране. Последний ряд — исходы (победа / поражение / …) с частотой.
+// Редкие узлы (<1% прогонов) не показываем, кроме тех, где прошла история игрока (path).
+// Вход: I (паспорт e2p, выборы e2ch), E — прогон игрока (luck e2Luck(P,0) — он же прогон №0 облака).
+// Выход: {N, T, rows:[[узел]], edges:[[from,to,n]] (edges[t] ведут из t-1 в t), ends:[{end,n}], path:[key по тактам], end}.
+//   Узел: {key, x (колонка: g + 0,34·w + 0,17·a), n, g, w, a, top}. Цена ≈ 0,8 мс × N. Показывает ui/04d-story.js.
+const E2_CLOUD_N=200;
+function e2Cloud(I,E){const P=I.e2p,N=E2_CLOUD_N,ch=I.e2ch||[],rows=[],edges=[],ends={};let path=null,pEnd=null;
+ for(let k=0;k<N;k++){const r=k===0?E.r:e2RunP(P,ch,undefined,e2Luck(P,k),true).r,G=r.goalFacts,have=new Set(),keys=[];let ei=0;
+  for(let t=0;t<=r.maxT;t++){let ev=null;
+   while(ei<r.log.length&&r.log[ei].t<=t){const e=r.log[ei++];(e.give||[]).forEach(f=>have.add(f));(e.drop||[]).forEach(f=>have.delete(f));
+    if(e.t===t&&(!ev||e.who==='герой'||e.who==='бой'))ev=e}
+   const g=G.filter(f=>have.has(f)).length,w=have.has('герой_ранен')?1:0,a=have.has('злодей_насторожен')?1:0,key=g+(w?'w':'')+(a?'a':'');
+   const R=rows[t]=rows[t]||{};const nd=R[key]=R[key]||{key,x:g+0.34*w+0.17*a,n:0,g,w,a,ev:{}};nd.n++;
+   if(ev){const l=(ev.who==='злодей'?'злодей ':ev.who==='бой'?'':'')+ev.text+(ev.ok===false?' — сорвалось':'');nd.ev[l]=(nd.ev[l]||0)+1}
+   if(t){const E1=edges[t]=edges[t]||{},ek=keys[t-1]+'>'+key;E1[ek]=(E1[ek]||0)+1}keys.push(key)}
+  ends[r.end]=(ends[r.end]||0)+1;if(k===0){path=keys;pEnd=r.end}}
+ const min=Math.max(2,Math.round(N*0.01)),T=rows.length;
+ const keep=(t,k)=>path[t]===k||(rows[t][k]&&rows[t][k].n>=min);
+ return {N,T,path,end:pEnd,
+  rows:rows.map((R,t)=>Object.values(R).filter(n=>keep(t,n.key)).map(n=>({key:n.key,x:n.x,n:n.n,g:n.g,w:n.w,a:n.a,
+   top:Object.entries(n.ev).sort((a,b)=>b[1]-a[1]).slice(0,3)}))),
+  edges:edges.map((E1,t)=>E1?Object.entries(E1).map(([k,n])=>{const [a,b]=k.split('>');return [a,b,n]}).filter(([a,b])=>keep(t-1,a)&&keep(t,b)):[]),
+  ends:Object.entries(ends).sort((a,b)=>b[1]-a[1]).map(([end,n])=>({end,n}))}}
 
 // ---------- ОБЁРТКА genIdea ----------
 // Старый генератор (09-idea-book.js) остаётся для всех жанров; для жанров на e2 его результат используется
@@ -177,7 +244,7 @@ genIdea=function(g){const I=genIdeaOld(g);if(!E2G[g])return I;
 //   сразу после непринятой дороги j: отдельный прогон по тому же паспорту с выбором j на этой развилке
 //   (e2Alt ниже), берётся первое событие синопсиса не раньше такта развилки — это и есть исход той дороги.
 //   У выбранной дороги alts[pick]=null (её продолжение и так видно в дереве). Цена: 1–2 прогона ≈ 1–2 мс на развилку.
-//   Показывает: e2FlowHTML (ui/04-books-skills-modal.js) — бледный узел «было бы» под каждым ✕.
+//   Показывает: экран «История пишется» (ui/04d-story.js, через e2Steps) — засохшая веточка «было бы» под каждым ✕.
 function e2Note(I,i,by){const f=I.fork;if(!f)return;
  (I.e2path=I.e2path||[]).push({act:f.act,t:f.t,text:f.opts[i],opts:f.opts.slice(),pick:i,auto:i===f.auto,by,alts:f.opts.map((_,j)=>j===i?null:e2Alt(I,j,f.t))})}
 // Исход непринятой дороги. Вход: I — идея (паспорт I.e2p, сделанные выборы I.e2ch — ДО текущей развилки),
