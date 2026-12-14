@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Граф истории E3</title>
+<meta name="claude:search" content="Интерактивный визуализатор причинных графов историй движка E3 игры «Чернила». Выбираешь мир, зерно, навыки автора и путь развилок; граф рисуется точками и прямыми связями без пересечений, красная нить ведёт к финалу. При наведении на точку всплывает окно с описанием события и его типом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Визуализатор графа истории E3.
+   Данные: stories.json — истории, посчитанные настоящим движком (tools/e3/export_viz.py).
+   Раскладка считается здесь, в браузере (функция layout ниже): каркас без пересечений,
+   мягкий квадрат, минимальный угол между связями; прочие связи — по наведению/переключателю. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1d1915,#ece6dc);--mute:light-dark(#6b5f52,#a99d8e);
+--red:light-dark(#c0221a,#ff5a4c);--green:light-dark(#1f4d1a,#7fbf6a);--pale:light-dark(#bdb5aa,#5b554e);--water:light-dark(#e8b4ae,#7a4a45);--card:light-dark(#fbf8f3,#1d1b19);--line:light-dark(#e6e0d6,#2c2926)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+header{padding:18px 20px 6px;max-width:1240px;margin:auto}
+h1{font:700 clamp(26px,4vw,40px)/1.05 "PT Serif",Georgia,serif;margin:0 0 6px}
+#sub{color:var(--mute);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:10px 20px;max-width:1240px;margin:auto}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+select,button{font:16px "PT Sans",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:0 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#wrap{position:relative;aspect-ratio:1/1;width:100%;max-height:82vh;margin:auto}
+svg{width:100%;height:100%;display:block;touch-action:manipulation}
+#tip{position:absolute;pointer-events:none;max-width:300px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px #0003;font-size:14px;line-height:1.4;display:none;z-index:2}
+#tip b{font:700 16px/1.2 "PT Serif",serif;display:block;margin:2px 0 4px}
+#tip .t{color:var(--red);font-size:13px}#tip .m{color:var(--mute);font-size:13px;margin-top:6px}
+aside h2{font:700 18px "PT Serif",serif;margin:8px 0}
+.leg{display:grid;gap:6px;font-size:14px}.leg div{display:flex;gap:8px;align-items:center}
+.leg svg{width:34px;height:16px;flex:none}
+#syn p{margin:0 0 8px;font-family:"PT Serif",serif;font-size:15px}
+#stat{font-size:14px;color:var(--mute)}
+#load{padding:40px 20px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="ttl">Граф истории E3</h1>
+<p id="sub">Каждая точка — сцена, которая случилась в мире. Красная нить — причины, которые привели к финалу.</p>
+</header>
+<div class="bar">
+<label>Мир<select id="sg"></select></label>
+<label>Зерно<select id="ss"></select></label>
+<label>Навыки автора<select id="sk"></select></label>
+<label>Путь развилок<select id="sp"></select></label>
+<button id="rnd" type="button">Случайная история</button>
+<button id="all" type="button" aria-pressed="false">Все связи</button>
+</div>
+<main>
+<div><div id="wrap"><div id="load">Загружаю истории…</div><svg id="g" viewBox="0 0 1000 1000" role="img" aria-label="Граф истории"></svg><div id="tip"></div></div>
+<p id="stat"></p></div>
+<aside>
+<h2>Как читать</h2>
+<div class="leg" id="leg"></div>
+<h2>Синопсис</h2>
+<div id="syn"></div>
+</aside>
+</main>
+<script>
+{
+/* ---------- Словари подписи (тип события для всплывающего окна) ---------- */
+const KIND={action:'поступок',condition:'условие цели',companion:'попутчик',actor:'действующее лицо',goal:'цель',final:'финал',bypass:'обход преграды',block:'преграда',dialogue:'разговор',aside:'отступление',lead:'пустой ход',reaction:'весть',refusal:'отказ',setup:'ружьё (подготовка)',payoff:'выстрел ружья',coincidence:'рояль в кустах'};
+const WHO={'герой':'герой','злодей':'противник','попутчик':'попутчик','режиссёр':'режиссёр','среда':'обстоятельства','мир':'мир'};
+const EK={need:'нужно для',give:'даёт факт',block:'мешает',bypass:'обходит',trace:'след'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=[],cur=null,showAll=false;
+
+/* ---------- Детерминированный генератор (раскладка одна и та же при каждом открытии) ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- Граф истории: какие точки и связи рисуем ----------
+   Вход: история из stories.json. Выход: {V (узлы), base (каркас), extra (прочие связи)}.
+   Каркас = (1) дерево красной нити: у каждой сцены нити одна её связь к следствию на нити —
+   так нить связна и всегда видна; (2) у прочих сцен одна сильнейшая причина;
+   (3) невыбранные варианты у своей развилки; (4) мосты между кусками (Крускал). */
+function build(st){
+  const N=new Map(st.nodes.map(n=>[n.id,n])),route=new Set(st.route);
+  const lived=n=>n.status==='lived'||n.status==='offstage';
+  const keep=new Set(st.nodes.filter(n=>lived(n)||n.status==='alternative'||['actor','goal','condition'].includes(n.kind)).map(n=>n.id));
+  const T=i=>{const n=N.get(i);return lived(n)?n.tick:-1};
+  const str=e=>{let b={need:5,give:4,bypass:3,block:3,trace:1}[e.kind]??2;if(e.kind==='need'&&['был рядом','уже было','не пригодилось','сорвано'].includes(e.label))b=2;return b};
+  const key=(a,b)=>a<b?a+'/'+b:b+'/'+a;
+  const pairs=new Map(); // пара узлов -> {a,b,r,why:[...]}
+  const addP=(a,b,r,why)=>{if(!keep.has(a)||!keep.has(b)||a===b)return;const k=key(a,b);let p=pairs.get(k);if(!p){p={a,b,r:false,why:[]};pairs.set(k,p)}p.r=p.r||r;if(why)p.why.push(why)};
+  for(const e of st.edges) if(e.layer==='intent'||e.active!==false) addP(e.from,e.to,!!e.route,{from:e.from,to:e.to,kind:e.kind,label:e.label});
+  for(const n of st.nodes) for(const o of n.others||[]) addP(n.id,o,false,null);
+  const base=new Set();
+  // (1) дерево нити
+  const rt=new Map();
+  for(const e of st.edges){const a=e.from,b=e.to;if(e.route&&route.has(a)&&route.has(b)&&a!==st.final&&keep.has(a)&&keep.has(b)){const sc=str(e)*1000-T(b);if(!rt.has(a)||sc>rt.get(a)[0])rt.set(a,[sc,b])}}
+  for(const [a,[,b]] of rt) base.add(key(a,b));
+  // (2) сильнейшая причина у прочих
+  for(const i of keep){const n=N.get(i);if(route.has(i)||n.kind==='actor'||n.status==='alternative')continue;let best=null;
+    for(const e of st.edges){const a=e.from;if(e.to!==i||!keep.has(a)||a===i||N.get(a).status==='alternative')continue;if(lived(n)&&!(T(a)<T(i)))continue;if(!lived(n)&&lived(N.get(a)))continue;
+      const sc=str(e)*1000+T(a);if(!best||sc>best[0])best=[sc,a]}
+    if(best)base.add(key(best[1],i))}
+  // (3) невыбранное
+  for(const n of st.nodes) for(const o of n.others||[]) if(keep.has(n.id)&&keep.has(o)) base.add(key(n.id,o));
+  // (4) мосты: Крускал по прочим связям, сначала нить
+  const uf=new Map([...keep].map(i=>[i,i]));const fd=x=>{while(uf.get(x)!==x){uf.set(x,uf.get(uf.get(x)));x=uf.get(x)}return x};
+  for(const k of base){const p=pairs.get(k);if(p)uf.set(fd(p.a),fd(p.b))}
+  for(const p of [...pairs.values()].sort((x,y)=>y.r-x.r)){const k=key(p.a,p.b);if(!base.has(k)&&fd(p.a)!==fd(p.b)){base.add(k);uf.set(fd(p.a),fd(p.b))}}
+  const deg=new Map();for(const k of pairs.keys()){const p=pairs.get(k);deg.set(p.a,(deg.get(p.a)||0)+1);deg.set(p.b,(deg.get(p.b)||0)+1)}
+  const V=[...keep].filter(i=>deg.get(i)).sort((a,b)=>a-b);const ix=new Map(V.map((v,i)=>[v,i]));
+  const B=[],X=[];
+  for(const [k,p] of pairs){if(!ix.has(p.a)||!ix.has(p.b))continue;(base.has(k)?B:X).push(p)}
+  X.sort((x,y)=>y.r-x.r||x.a-y.a);
+  return {N,route,V,ix,B,X,lived}
+}
+
+/* ---------- Геометрия ---------- */
+const orient=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+const cross=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<0&&orient(c,d,a)*orient(c,d,b)<0;
+function crossings(P,E){let c=0;for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const[a,b]=E[i],[u,v]=E[j];if(a===u||a===v||b===u||b===v)continue;if(cross(P[a],P[b],P[u],P[v]))c++}return c}
+function acute(P,nb,lim){let c=0;for(let v=0;v<P.length;v++){const k=nb[v].length;if(k<2)continue;const a=nb[v].map(w=>Math.atan2(P[w][1]-P[v][1],P[w][0]-P[v][0])).sort((x,y)=>x-y);for(let j=0;j<k;j++){const g=(j<k-1?a[j+1]:a[0]+2*Math.PI)-a[j];if(g<lim)c++}}return c}
+
+/* ---------- Раскладка ----------
+   Силы (за шаг): пружины каркаса к длине L=1; слабые пружины прочих связей (держат
+   причинно близкие сцены рядом); отталкивание узлов ~1/d²; угловая сила — соседние связи
+   у узла расходятся до угла не меньше min(50°, 360°/степень·0,85); узел отталкивается от
+   чужой связи ближе 0,45·L; мягкий квадрат: стенки со стороной ≈ √n·1,15 L толкают внутрь,
+   а лёгкая тяга к стенкам у крайних узлов растягивает фигуру до квадрата.
+   Старт — радиальное дерево от финала (без пересечений); шаг, создавший пересечение каркаса,
+   уменьшается или откатывается, поэтому каркас остаётся без пересечений. Из 6 зёрен (повороты,
+   порядок веток) берётся раскладка с наименьшим числом острых углов. */
+/* Радиальная раскладка дерева: корень в центре, у каждого поддерева свой сектор по числу
+   листьев, глубина = радиус. У дерева так пересечений нет вообще — это стартовая точка,
+   а шаги силовой раскладки ниже откатываются, если создают пересечение. */
+function radial(n,nb,root,r){
+  const P=Array.from({length:n},()=>null),par=new Array(n).fill(-1),order=[],seen=new Array(n).fill(false);
+  const roots=[root,...Array.from({length:n},(_,i)=>i).filter(i=>i!==root)];
+  let shift=0;
+  for(const rt of roots){if(seen[rt])continue;const comp=[];seen[rt]=true;const q=[rt];
+    while(q.length){const v=q.shift();comp.push(v);for(const w of nb[v])if(!seen[w]){seen[w]=true;par[w]=v;q.push(w)}}
+    const kids=v=>nb[v].filter(w=>par[w]===v),leaves=new Map();
+    for(const v of [...comp].reverse()){const k=kids(v);leaves.set(v,k.length?k.reduce((s,w)=>s+leaves.get(w),0):1)}
+    const place=(v,a0,a1,d)=>{const a=(a0+a1)/2;P[v]=[shift+Math.cos(a)*d*1.1,Math.sin(a)*d*1.1];let a2=a0;const k=kids(v);
+      k.sort(()=>r()-.5);for(const w of k){const span=(a1-a0)*leaves.get(w)/leaves.get(v);place(w,a2,a2+span,d+1);a2+=span}};
+    const off=r()*Math.PI*2;place(rt,off,off+Math.PI*2,0);shift+=2.5*Math.sqrt(comp.length)}
+  return P
+}
+function layout(n,E,W,seed,root){
+  const r=rng(seed),side=Math.sqrt(n)*1.15;
+  const nb=Array.from({length:n},()=>[]);for(const[a,b]of E){nb[a].push(b);nb[b].push(a)}
+  const P=radial(n,nb,root,r);{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),sp=Math.max(Math.max(...xs)-mx,Math.max(...ys)-my)||1;for(const p of P){p[0]=(p[0]-mx)/sp*side;p[1]=(p[1]-my)/sp*side}}
+  const IT=900;
+  for(let it=0;it<IT;it++){
+    const t=1-it/IT,F=P.map(()=>[0,0]);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d2=dx*dx+dy*dy+1e-6;if(d2>9)continue;const f=0.6/d2,d=Math.sqrt(d2);F[i][0]+=dx/d*f;F[i][1]+=dy/d*f;F[j][0]-=dx/d*f;F[j][1]-=dy/d*f}
+    const spring=(a,b,k,only)=>{const dx=P[b][0]-P[a][0],dy=P[b][1]-P[a][1],d=Math.hypot(dx,dy)+1e-6;let s=(d-1);if(only&&s<0)return;s*=k;F[a][0]+=dx/d*s;F[a][1]+=dy/d*s;F[b][0]-=dx/d*s;F[b][1]-=dy/d*s};
+    for(const[a,b]of E)spring(a,b,0.9);for(const[a,b]of W)spring(a,b,0.1,true);
+    if(it>200){
+      for(let v=0;v<n;v++){const k=nb[v].length;if(k<2)continue;const amin=Math.min(0.87,2*Math.PI/k*0.85);
+        const o=nb[v].map(w=>[Math.atan2(P[w][1]-P[v][1],P[w][0]-P[v][0]),w]).sort((x,y)=>x[0]-y[0]);
+        for(let j=0;j<k;j++){const[a1,p]=o[j],[a2,q]=o[(j+1)%k];const g=(j<k-1?a2:a2+2*Math.PI)-a1;if(g>=amin)continue;const push=(amin-g)*1.2;
+          for(const[w,sg]of[[p,-1],[q,1]]){const rx=P[w][0]-P[v][0],ry=P[w][1]-P[v][1];F[w][0]+=-ry*sg*push;F[w][1]+=rx*sg*push}}}
+      for(const[u,v]of E){const ux=P[u][0],uy=P[u][1],sx=P[v][0]-ux,sy=P[v][1]-uy,sl=sx*sx+sy*sy+1e-9;
+        for(let w=0;w<n;w++){if(w===u||w===v)continue;let tt=((P[w][0]-ux)*sx+(P[w][1]-uy)*sy)/sl;tt=Math.max(0,Math.min(1,tt));const cx=ux+tt*sx,cy=uy+tt*sy,dx=P[w][0]-cx,dy=P[w][1]-cy,d=Math.hypot(dx,dy)+1e-6;
+          if(d<0.45){const f=(0.45-d)*1.5;F[w][0]+=dx/d*f;F[w][1]+=dy/d*f;F[u][0]-=dx/d*f*.5;F[u][1]-=dy/d*f*.5;F[v][0]-=dx/d*f*.5;F[v][1]-=dy/d*f*.5}}}
+    }
+    // мягкий квадрат: стенки внутрь, крайние узлы чуть тянутся к ближайшей стенке
+    for(let i=0;i<n;i++)for(const ax of[0,1]){const x=P[i][ax];if(x<0)F[i][ax]+=-x*2;if(x>side)F[i][ax]-=(x-side)*2;
+      const m=Math.min(x,side-x);if(m<side*0.18&&m>0)F[i][ax]+=(x<side/2?-1:1)*0.04}
+    // шаг; если он создал пересечение каркаса — пробуем треть шага, иначе откат
+    const old=P.map(p=>p.slice());
+    for(const k of[1,0.3,0]){for(let i=0;i<n;i++){const L=Math.hypot(F[i][0],F[i][1])+1e-9,s=k*Math.min(L,0.25*t+0.01)/L;P[i][0]=old[i][0]+F[i][0]*s;P[i][1]=old[i][1]+F[i][1]*s}
+      if(k===0||crossings(P,E)===0)break}
+  }
+  return {P,nb}
+}
+
+/* Полная раскладка истории: 6 зёрен, лучшая по острым углам (пересечений каркаса нет), затем прочие связи
+   дорисовываются по одной, если не пересекают ничего и не дают угла меньше 28°. */
+function solve(st){
+  const g=build(st),n=g.V.length;
+  const E=g.B.map(p=>[g.ix.get(p.a),g.ix.get(p.b)]),W=g.X.map(p=>[g.ix.get(p.a),g.ix.get(p.b)]);
+  let best=null;
+  const root=g.ix.has(st.final)?g.ix.get(st.final):0;
+  for(let s=1;s<=6;s++){const L=layout(n,E,W,st.seed*31+s,root),c=crossings(L.P,E),a=acute(L.P,L.nb,0.44),sc=c*5+a;if(!best||sc<best.sc)best={...L,sc,c};if(best.sc===0)break}
+  const P=best.P,nb=best.nb.map(x=>x.slice()),drawn=E.slice(),shown=g.B.slice(),hidden=[];
+  const angOK=(v,w)=>{const a0=Math.atan2(P[w][1]-P[v][1],P[w][0]-P[v][0]);return nb[v].every(u=>{const a1=Math.atan2(P[u][1]-P[v][1],P[u][0]-P[v][0]);return Math.abs(((a0-a1+3*Math.PI)%(2*Math.PI))-Math.PI)>=0.49})};
+  for(const p of g.X){const u=g.ix.get(p.a),v=g.ix.get(p.b);let ok=angOK(u,v)&&angOK(v,u);
+    if(ok)for(const[a,b]of drawn){if(a===u||a===v||b===u||b===v)continue;if(cross(P[a],P[b],P[u],P[v])){ok=false;break}}
+    if(ok){drawn.push([u,v]);nb[u].push(v);nb[v].push(u);shown.push(p)}else hidden.push(p)}
+  // вписать в квадрат: растяжение по осям сохраняет отсутствие пересечений
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const Q=P.map(([x,y])=>[120+(x-x0)/(x1-x0||1)*760,80+(y-y0)/(y1-y0||1)*840]);
+  return {...g,Q,shown,hidden,cx:best.c}
+}
+
+/* ---------- Рисунок ---------- */
+const svgNS='http://www.w3.org/2000/svg';
+function draw(){
+  const st=cur;if(!st)return;
+  const L=st._L||(st._L=solve(st)),{N,route,V,ix,Q,shown,hidden,lived}=L,g=$('g');
+  const pos=i=>Q[ix.get(i)];
+  const water=i=>{const n=N.get(i);return lived(n)&&!route.has(i)};
+  const alt=i=>N.get(i).status==='alternative';
+  let h='';
+  const arc=(p,cls)=>{const[a,b]=[pos(p.a),pos(p.b)],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `<path class="${cls}" d="M${a[0]},${a[1]} Q${mx-dy*.25},${my+dx*.25} ${b[0]},${b[1]}" fill="none" stroke="var(--pale)" stroke-width="1.2" stroke-dasharray="3 4" data-a="${p.a}" data-b="${p.b}" ${showAll?'':'visibility="hidden"'}/>`};
+  for(const p of hidden)h+=arc(p,'hid');
+  for(const p of [...shown].sort((x,y)=>x.r-y.r)){const[a,b]=[pos(p.a),pos(p.b)],al=alt(p.a)||alt(p.b),wt=!al&&(water(p.a)||water(p.b));
+    const col=p.r?'var(--red)':(al||wt)?'var(--pale)':'var(--green)';
+    h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${p.r?3.2:1.7}"${al?' stroke-dasharray="5 5"':''} data-a="${p.a}" data-b="${p.b}"/>`}
+  for(const i of V){const n=N.get(i),[x,y]=pos(i);let c;
+    if(n.kind==='actor')c=`<circle cx="${x}" cy="${y}" r="13" fill="var(--ink)"/><text x="${x}" y="${y-20}" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${esc(n.title)}</text>`;
+    else if(alt(i))c=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--bg)" stroke="var(--pale)" stroke-width="2"/>`;
+    else if(!lived(n))c=`<circle cx="${x}" cy="${y}" r="${n.kind==='goal'?9:6.5}" fill="var(--bg)" stroke="var(--green)" stroke-width="2.4"/>`;
+    else{const on=route.has(i),cut=!n.card,fin=st.final===i;
+      c=`<circle cx="${x}" cy="${y}" r="${fin?12:7.5}" fill="${cut?'var(--bg)':on?'var(--red)':'var(--water)'}" stroke="${on?'var(--red)':'var(--water)'}" stroke-width="${cut?2.6:1}"/>`+(n.card?`<text x="${x+10}" y="${y-8}" font-size="14" fill="var(--mute)">${n.card}</text>`:'')}
+    h+=`<g class="nd" data-id="${i}" tabindex="0">${c}<circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
+  g.innerHTML=h;
+  const cuts=V.filter(i=>lived(N.get(i))&&!N.get(i).card).length,sc=V.filter(i=>lived(N.get(i))).length;
+  $('stat').textContent=`Прожито сцен ${sc}, в рукописи ${sc-cuts}. Связей на рисунке ${shown.length}, ещё ${hidden.length} показываются при наведении или кнопкой «Все связи». Пересечений каркаса: ${L.cx}. Оценка ${st.score}.`;
+  $('ttl').textContent=`${st.title} · ${st.ending}`;
+  $('sub').textContent=`${st.genre}, зерно ${st.seed}, навыки: ${st.skills}, путь развилок ${st.path}`;
+  $('syn').innerHTML=(st.syn||[]).map((t,k)=>`<p><b>Акт ${k+1}.</b> ${esc(typeof t==='string'?t:(t.txt||''))}</p>`).join('');
+}
+
+/* ---------- Всплывающее окно ---------- */
+function tipFor(i){
+  const L=cur._L,n=L.N.get(i),route=L.route,lived=L.lived(n);
+  let type=n.kind==='action'?(n.why||'поступок'):(KIND[n.kind]||n.kind);
+  if(n.why&&n.kind!=='action'&&n.why!==type)type+=' · '+n.why;
+  if(n.coin)type+=' · рояль';if(n.foiled)type+=' · сорвано';
+  let state=n.status==='alternative'?'не выбрано на развилке':!lived?'':route.has(i)?'на красной нити':'вода (к финалу не ведёт)';
+  if(lived&&!n.card)state+=' · вне рукописи';
+  const causes=cur.edges.filter(e=>e.to===i&&e.layer!=='intent'&&e.active!==false).map(e=>`${EK[e.kind]||e.kind}: ${e.label||''} ← ${L.N.get(e.from)?.title||'?'}`).slice(0,4);
+  const who=WHO[n.who]||n.who||'';
+  return `<div class="t">${esc(type)}${who?' · '+esc(who):''}</div><b>${esc(n.title)}</b>${n.body&&n.body!==n.title?`<div>${esc(n.body)}</div>`:''}`+
+   `<div class="m">${lived?`акт ${n.act}, такт ${Math.round(n.tick*10)/10}`:''}${n.card?` · карточка №${n.card}`:''}${n.rar!=null?` · редкость ${n.rar}`:''}${state?'<br>'+esc(state):''}</div>`+
+   (causes.length?`<div class="m">${causes.map(esc).join('<br>')}</div>`:'')
+}
+function hover(i){
+  const g=$('g'),tip=$('tip');
+  for(const el of g.querySelectorAll('[data-a]')){const on=i!=null&&(+el.dataset.a===i||+el.dataset.b===i);
+    if(el.classList.contains('hid'))el.setAttribute('visibility',on||showAll?'visible':'hidden');
+    el.style.opacity=i==null||on?1:.25;if(on&&el.classList.contains('hid'))el.setAttribute('stroke','var(--ink)');else if(el.classList.contains('hid'))el.setAttribute('stroke','var(--pale)')}
+  if(i==null){tip.style.display='none';return}
+  const L=cur._L,[x,y]=L.Q[L.ix.get(i)],r=g.getBoundingClientRect(),k=r.width/1000;
+  tip.innerHTML=tipFor(i);tip.style.display='block';
+  let left=x*k+16,top=y*k+16;if(left+300>r.width)left=Math.max(0,x*k-316);if(top+tip.offsetHeight>r.height)top=Math.max(0,y*k-tip.offsetHeight-16);
+  tip.style.left=left+'px';tip.style.top=top+'px';
+}
+
+/* ---------- Выбор истории ---------- */
+const uniq=a=>[...new Set(a)];
+function opts(id,vals,v){$(id).innerHTML=vals.map(x=>`<option${x==v?' selected':''}>${esc(x)}</option>`).join('')}
+function sync(from){
+  const g=$('sg').value;let L=S.filter(s=>s.genre===g);
+  if(from==='sg')opts('ss',uniq(L.map(s=>s.seed)));const sd=+$('ss').value;L=L.filter(s=>s.seed===sd);
+  if(from!=='sk'&&from!=='sp')opts('sk',uniq(L.map(s=>s.skills)),$('sk').value);const sk=$('sk').value;L=L.filter(s=>s.skills===sk);
+  if(from!=='sp')opts('sp',uniq(L.map(s=>s.path)),$('sp').value);const p=$('sp').value;
+  cur=L.find(s=>s.path===p)||L[0];hover(null);draw();
+  try{localStorage.setItem('e3viz',JSON.stringify([g,sd,sk,cur.path]))}catch(e){}
+}
+for(const id of['sg','ss','sk','sp'])$(id).addEventListener('change',()=>sync(id));
+$('rnd').addEventListener('click',()=>{const s=S[Math.floor(Math.random()*S.length)];$('sg').value=s.genre;opts('ss',uniq(S.filter(x=>x.genre===s.genre).map(x=>x.seed)),s.seed);
+  opts('sk',uniq(S.filter(x=>x.genre===s.genre&&x.seed===s.seed).map(x=>x.skills)),s.skills);opts('sp',uniq(S.filter(x=>x.genre===s.genre&&x.seed===s.seed&&x.skills===s.skills).map(x=>x.path)),s.path);sync('sp')});
+$('all').addEventListener('click',e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);draw()});
+const gg=$('g');
+gg.addEventListener('pointerover',e=>{const n=e.target.closest('.nd');if(n)hover(+n.dataset.id)});
+gg.addEventListener('pointerout',e=>{const n=e.target.closest('.nd');if(n&&!n.contains(e.relatedTarget))hover(null)});
+gg.addEventListener('focusin',e=>{const n=e.target.closest('.nd');if(n)hover(+n.dataset.id)});
+gg.addEventListener('focusout',()=>hover(null));
+gg.addEventListener('click',e=>{const n=e.target.closest('.nd');hover(n?+n.dataset.id:null)});
+
+/* ---------- Легенда ---------- */
+const LEG=[['<line x1="2" y1="8" x2="32" y2="8" stroke="var(--red)" stroke-width="3"/><circle cx="17" cy="8" r="5" fill="var(--red)"/>','красная нить к финалу'],
+['<line x1="2" y1="8" x2="32" y2="8" stroke="var(--green)" stroke-width="1.7"/>','причинная связь'],
+['<path d="M2,12 Q17,0 32,12" fill="none" stroke="var(--pale)" stroke-dasharray="3 4"/>','прочая связь (наведение, «Все связи»)'],
+['<circle cx="17" cy="8" r="6" fill="var(--water)"/>','вода: к финалу не ведёт'],
+['<circle cx="17" cy="8" r="6" fill="var(--bg)" stroke="var(--red)" stroke-width="2.4"/>','сцена вне рукописи (не вошла в 20)'],
+['<circle cx="17" cy="8" r="5" fill="var(--bg)" stroke="var(--pale)" stroke-width="2"/>','не выбрано на развилке'],
+['<circle cx="17" cy="8" r="6" fill="var(--bg)" stroke="var(--green)" stroke-width="2.4"/>','цель и её условия'],
+['<circle cx="17" cy="8" r="7" fill="var(--ink)"/>','герой и противник']];
+$('leg').innerHTML=LEG.map(([s,t])=>`<div><svg viewBox="0 0 34 16">${s}</svg>${t}</div>`).join('');
+
+/* ---------- Загрузка ---------- */
+fetch('stories.json').then(async r=>{
+  const rd=r.body.getReader();let got=0,parts=[];
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent=`Загружаю истории… ${(got/1e6).toFixed(1)} МБ`}
+  S=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));$('load').remove();
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('e3viz'))}catch(e){}
+  const gs=uniq(S.map(s=>s.genre));opts('sg',gs,saved?.[0]);sync('sg');
+  if(saved){opts('ss',uniq(S.filter(x=>x.genre===saved[0]).map(x=>x.seed)),saved[1]);sync('ss')}
+}).catch(e=>{$('load').textContent='Не удалось загрузить истории: '+e.message});
+}
+</script>
+</body>
+</html>

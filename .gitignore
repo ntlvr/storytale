@@ -15,3 +15,4 @@ node_modules/
 # Стенд E3, собранный из love/StoryTale (tools/build_e3.py), и его архив
 love/E3/
 love/StoryTale/builds/
+love/StoryTale/tools/e3/viz/stories.json
