@@ -1,0 +1,48 @@
+{
+  "genres": [
+    "Фэнтези",
+    "Детектив",
+    "Драма",
+    "Хоррор",
+    "Любовный роман",
+    "Фантастика"
+  ],
+  "jobs": [
+    "wait",
+    "fact",
+    "taxi",
+    "hotel",
+    "lib",
+    "rep",
+    "school",
+    "radio",
+    "office",
+    "adv",
+    "odd"
+  ],
+  "publishers": 9,
+  "houses": [
+    "h_attic",
+    "h_flat",
+    "h_house",
+    "h_flop",
+    "h_board",
+    "h_furn",
+    "h_study",
+    "h_loft",
+    "h_lake",
+    "h_mansion",
+    "h_villa",
+    "h_estate"
+  ],
+  "items": 57,
+  "room": 34,
+  "cards": 35,
+  "nodes": 154,
+  "branches": 6,
+  "effects": 62,
+  "e2": {
+    "Фэнтези": "fantasy",
+    "Детектив": "detective"
+  }
+}

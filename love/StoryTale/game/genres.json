@@ -1,0 +1,282 @@
+[
+  {
+    "id": "fantasy",
+    "ru": "Фэнтези",
+    "bases": [
+      "fantasy"
+    ]
+  },
+  {
+    "id": "detective",
+    "ru": "Детектив",
+    "bases": [
+      "detective"
+    ]
+  },
+  {
+    "id": "adventure",
+    "ru": "Приключения",
+    "bases": [
+      "adventure"
+    ]
+  },
+  {
+    "id": "romance",
+    "ru": "Любовный роман",
+    "bases": [
+      "romance"
+    ]
+  },
+  {
+    "id": "horror",
+    "ru": "Хоррор",
+    "bases": [
+      "horror"
+    ]
+  },
+  {
+    "id": "drama",
+    "ru": "Драма",
+    "bases": [
+      "drama"
+    ]
+  },
+  {
+    "id": "scifi",
+    "ru": "Фантастика",
+    "bases": [
+      "scifi"
+    ]
+  },
+  {
+    "id": "dystopia",
+    "ru": "Антиутопия",
+    "bases": [
+      "dystopia"
+    ]
+  },
+  {
+    "id": "fantasy_detective",
+    "ru": "Магический детектив",
+    "bases": [
+      "fantasy",
+      "detective"
+    ]
+  },
+  {
+    "id": "fantasy_adventure",
+    "ru": "Героическая сага",
+    "bases": [
+      "fantasy",
+      "adventure"
+    ]
+  },
+  {
+    "id": "fantasy_romance",
+    "ru": "Романтическое фэнтези",
+    "bases": [
+      "fantasy",
+      "romance"
+    ]
+  },
+  {
+    "id": "fantasy_horror",
+    "ru": "Тёмное фэнтези",
+    "bases": [
+      "fantasy",
+      "horror"
+    ]
+  },
+  {
+    "id": "fantasy_drama",
+    "ru": "Трагическое фэнтези",
+    "bases": [
+      "fantasy",
+      "drama"
+    ]
+  },
+  {
+    "id": "fantasy_scifi",
+    "ru": "Звёздное фэнтези",
+    "bases": [
+      "fantasy",
+      "scifi"
+    ]
+  },
+  {
+    "id": "fantasy_dystopia",
+    "ru": "Чёрная сказка",
+    "bases": [
+      "fantasy",
+      "dystopia"
+    ]
+  },
+  {
+    "id": "detective_adventure",
+    "ru": "Авантюрный детектив",
+    "bases": [
+      "detective",
+      "adventure"
+    ]
+  },
+  {
+    "id": "detective_romance",
+    "ru": "Романтический детектив",
+    "bases": [
+      "detective",
+      "romance"
+    ]
+  },
+  {
+    "id": "detective_horror",
+    "ru": "Мистический детектив",
+    "bases": [
+      "detective",
+      "horror"
+    ]
+  },
+  {
+    "id": "detective_drama",
+    "ru": "Нуар",
+    "bases": [
+      "detective",
+      "drama"
+    ]
+  },
+  {
+    "id": "detective_scifi",
+    "ru": "Космический детектив",
+    "bases": [
+      "detective",
+      "scifi"
+    ]
+  },
+  {
+    "id": "detective_dystopia",
+    "ru": "Политический триллер",
+    "bases": [
+      "detective",
+      "dystopia"
+    ]
+  },
+  {
+    "id": "adventure_romance",
+    "ru": "Авантюрный роман",
+    "bases": [
+      "adventure",
+      "romance"
+    ]
+  },
+  {
+    "id": "adventure_horror",
+    "ru": "Мистическое приключение",
+    "bases": [
+      "adventure",
+      "horror"
+    ]
+  },
+  {
+    "id": "adventure_drama",
+    "ru": "Роман странствий",
+    "bases": [
+      "adventure",
+      "drama"
+    ]
+  },
+  {
+    "id": "adventure_scifi",
+    "ru": "Космическая опера",
+    "bases": [
+      "adventure",
+      "scifi"
+    ]
+  },
+  {
+    "id": "adventure_dystopia",
+    "ru": "Постапокалипсис",
+    "bases": [
+      "adventure",
+      "dystopia"
+    ]
+  },
+  {
+    "id": "romance_horror",
+    "ru": "Готический роман",
+    "bases": [
+      "romance",
+      "horror"
+    ]
+  },
+  {
+    "id": "romance_drama",
+    "ru": "Мелодрама",
+    "bases": [
+      "romance",
+      "drama"
+    ]
+  },
+  {
+    "id": "romance_scifi",
+    "ru": "Звёздный роман",
+    "bases": [
+      "romance",
+      "scifi"
+    ]
+  },
+  {
+    "id": "romance_dystopia",
+    "ru": "Запретная любовь",
+    "bases": [
+      "romance",
+      "dystopia"
+    ]
+  },
+  {
+    "id": "horror_drama",
+    "ru": "Психологический триллер",
+    "bases": [
+      "horror",
+      "drama"
+    ]
+  },
+  {
+    "id": "horror_scifi",
+    "ru": "Космический ужас",
+    "bases": [
+      "horror",
+      "scifi"
+    ]
+  },
+  {
+    "id": "horror_dystopia",
+    "ru": "Тоталитарный кошмар",
+    "bases": [
+      "horror",
+      "dystopia"
+    ]
+  },
+  {
+    "id": "drama_scifi",
+    "ru": "Социальная фантастика",
+    "bases": [
+      "drama",
+      "scifi"
+    ]
+  },
+  {
+    "id": "drama_dystopia",
+    "ru": "Роман-предупреждение",
+    "bases": [
+      "drama",
+      "dystopia"
+    ]
+  },
+  {
+    "id": "scifi_dystopia",
+    "ru": "Киберпанк",
+    "bases": [
+      "scifi",
+      "dystopia"
+    ]
+  }
+]
