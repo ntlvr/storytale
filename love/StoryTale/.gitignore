@@ -1,0 +1,14 @@
+checks/probe.html
+__pycache__/
+*.pyc
+checks/v06/
+
+/StoryTale.exe
+/StoryTaleDev.exe
+/*.dll
+/LOVE-license.txt
+/builds/*.stage
+/builds/*.lnk
+/builds/StoryTale-*.zip
+/builds/StoryTale-current.love
+checks/v07/

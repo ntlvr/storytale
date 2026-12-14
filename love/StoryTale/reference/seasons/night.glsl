@@ -1,0 +1,85 @@
+extern number lampX;
+extern number lamp;
+extern number fire;
+extern number dusk;
+extern number ambient;
+extern Image subject;
+extern number sunrise;
+extern vec4 season;
+extern vec2 moon;
+extern number phase;
+
+float halo(vec2 p,vec2 r){vec2 d=p/r;return exp(-dot(d,d));}
+float hash(float n){return fract(sin(n*12.132)*4125.7);}
+const vec2 size=vec2(1672.,941.);
+vec4 effect(vec4 tint,Image img,vec2 uv,vec2 coord){
+ vec2 p=uv*size;
+ vec2 q=floor(p/3.)*3.;
+ vec2 l=p-vec2(lampX,526.);
+ vec2 f=p-vec2(1535.,680.);
+ float check=mod(floor(p.x/3.)+floor(p.y/3.),2.);
+ float glass=step(490.,p.x)*step(p.x,1174.)*step(137.,p.y)*step(p.y,461.);
+ glass*=step(8.,abs(p.x-669.))*step(8.,abs(p.x-836.))*step(8.,abs(p.x-1006.))*step(7.,abs(p.y-227.));
+ vec3 c=Texel(img,uv).rgb;
+ float y=clamp((p.y-137.)/324.,0.,1.);
+ float light=dot(c,vec3(.26,.61,.13));
+ vec3 cool=vec3(.012,.024,.087)+c*vec3(.39,.58,.91)+light*vec3(.04,.14,.18);
+ vec3 warm=c*vec3(1.12,.87,.76);
+ vec3 col=mix(cool,warm,dusk*.8)*(.42+.85*ambient);
+ vec3 sky=c*vec3(.58,1.01,1.13)+vec3(.036,.072,.112)*y;
+ sky+=vec3(.1,.21,.32)*halo(p-moon,vec2(101.,91.));
+ sky+=vec3(.46,.17,.02)*smoothstep(.05,.48,c.r-c.b);
+ float def=smoothstep(.19,.59,c.b);
+ vec3 sunset=mix(c*vec3(.91,.51,.79),vec3(.48,.21,.51)+vec3(.82,.42,.037)*smoothstep(.0,.66,y),def*.56);
+ sky=mix(sky,sunset+vec3(.18,.094,.04)*light,dusk);
+ vec3 morning=c*vec3(.98,.88,.78)+vec3(.49,.27,.12)*def;
+ vec2 sun=vec2(1034.-165.*(phase-.6),320.-517.*(phase-.6));
+ vec3 sunriseCol=morning+vec3(.59,.31,.09)*halo(p-sun,vec2(189.,122.))*def;
+ sunriseCol+=vec3(1.,.82,.49)*step(length(q-sun),32.)*def;
+ sky=mix(sky,sunriseCol,sunrise);
+ float leaf=clamp(max(c.g-c.b,c.r-c.b)*3.7,0.,1.);
+ sky=mix(sky,c*vec3(.91,.99,1.03),leaf*.84);
+ sky+=season.x*vec3(.065,.11,.15)*light;
+ col=mix(col,sky,glass);
+ col+=vec3(.04,.09,.13)*season.x*halo(p-vec2(820.,459.),vec2(540.,389.));
+ col+=vec3(.088,.029,.007)*season.w*halo(p-vec2(820.,459.),vec2(540.,389.));
+ vec2 shadowUV=(p-vec2(lampX,526.))*vec2(.76,.82)+vec2(lampX,526.-29.);
+ float shadow=Texel(subject,shadowUV/size).a;
+ float cone=halo(l,vec2(392.,343.))*(1.-.66*shadow)*(1.-.91*glass);
+ col+=lamp*(c*vec3(1.12,.59,.18)+vec3(.21,.075,.006))*cone;
+ col+=vec3(.018,.056,.10)*halo(p-vec2(816.,452.),vec2(492.,268.));
+ float slat=mod(q.x+(.66+.21*sin(phase*6.283))*q.y,173.);
+ float ray=.145*pow(.5-.5*cos(slat*.03632),2.)*(1.-glass);
+ col+=ray*halo(p-vec2(592.,512.),vec2(377.,355.))*vec3(.039,.088,.127);
+ float beam=halo(p-vec2(745.,499.),vec2(427.,516.))*(1.-glass);
+ col+=sunrise*(vec3(.25,.14,.054)*beam*(.26+ray)+c*vec3(.95,.54,.11));
+ col+=dusk*beam*ray*vec3(.23,.053,.055);
+ float floorY=p.y-814.;
+ if(floorY>0.){
+  float grain=hash(floor(q.y*.3333));
+  vec2 refl=vec2(q.x+(grain-.5)*21.,814.-floorY*1.92);
+  vec4 ob=Texel(subject,refl/size);
+  vec3 bounce=mix(vec3(.15,.44,.76),ob.rgb,ob.a);
+  float windowShade=step(abs(p.x-804.),374.)*step(14.,abs(mod(p.x+89.,168.)-84.));
+  col+=bounce*(.06+.24*grain)*windowShade*exp(-floorY/78.);
+  col+=vec3(1.,.44,.09)*lamp*(.14+.3*grain)*halo(l-vec2(0.,313.),vec2(104.,82.));
+ }
+ vec4 a=Texel(subject,uv);
+ vec3 person=a.rgb*mix(vec3(.44,.54,.76),vec3(.94,.9,.92),ambient*.7+dusk*.3);
+ person+=a.rgb*lamp*vec3(.65,.39,.12)*halo(l,vec2(355.,324.));
+ float rim=1.-Texel(subject,uv-vec2(3.,4.)/size).a;
+ float edge=1.-Texel(subject,uv+vec2(4.,-2.)/size).a;
+ person+=rim*vec3(.14,.36,.50)*halo(p-vec2(812.,407.),vec2(290.,246.));
+ person+=edge*vec3(.68,.32,.07)*lamp*halo(l,vec2(300.,224.));
+ person+=sunrise*(vec3(.49,.29,.09)*rim+a.rgb*vec3(.36,.17,.03));
+ col=mix(col,person,a.a);
+ col+=fire*vec3(1.,.29,.038)*(.42*halo(f,vec2(174.,198.))+.71*halo(f,vec2(48.,39.))+.28*halo(f-vec2(-51.,147.),vec2(190.,34.)));
+ float glow=.25*halo(l,vec2(257.,206.))+.47*halo(l,vec2(82.,93.))+.41*halo(l,vec2(32.,44.));
+ col+=lamp*vec3(1.,.52,.098)*(glow*.62+floor(glow*13.+.38*check)*.029);
+ col+=lamp*vec3(1.,.42,.12)*halo(l-vec2(-3.,-4.),vec2(181.,5.))*.085;
+ col+=(1.-sunrise)*(1.-dusk)*glass*vec3(.12,.25,.35)*halo(p-moon,vec2(45.,45.));
+ col*=.48+.62*halo(p-vec2(866.,492.),vec2(850.,610.));
+ col-=max(col-vec3(.82),vec3(0.))*.69;
+ col+=.009*(check-.5);
+ return vec4(col,1.);
+}
