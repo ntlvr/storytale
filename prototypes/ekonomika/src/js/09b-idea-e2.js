@@ -69,13 +69,13 @@ function e2Pass(g){const gk=E2G[g],X=E2.cast[gk],R=Math.random,pk=a=>a[Math.floo
 // format 'book' = 15 тактов (5 на акт) и до 3 развилок, как в бою битвы (e2ui/adapter.js ставит тот же формат).
 // В движок идут только Сюжет/Креативность/Персонажи: они решают, КАКАЯ история выйдет. Диалоги и Стиль
 //   влияют только на оценку (e2Score), как в битве.
-function e2RunP(P,choices){const X=E2.cast[P.gk];E2.syn.setCast(X.cast); // синопсис пишет имена из каста жанра
+function e2RunP(P,choices,flip){const X=E2.cast[P.gk];E2.syn.setCast(X.cast); // синопсис пишет имена из каста жанра
  // судьба злодея в финале (убить/посадить/пощадить/сдаётся): веса по архетипу героя; RR — генератор движка,
  // поэтому выбор детерминирован паспортом
  const fateOf=(motive,RR)=>{const W=X.fate.w[P.ha]||{kill:1,spare:1,jail:1,yield:1},vy=X.fate.vYield[P.va]||1;
   const ks=['kill','jail'].concat(motive?['spare','yield']:[]);const k=e2wp(RR,ks,k=>(W[k]||1)*(k==='yield'?vy:1));return {k,t:X.fate.t[k][Math.floor(RR()*X.fate.t[k].length)]}};
  const r=E2.run({genre:P.gk,seed:P.seed,villain:P.vil,hero:P.hero,vgoal:P.vg,desire:P.des,format:'book',skill:{plot:P.sk.plot,cre:P.sk.cre,chars:P.sk.char},
-  heroW:E2.cast.arch[P.ha].w,villW:E2.cast.arch[P.va].w,heroA:0,ph:0,pv:0,fateOf,choices:choices||[]});
+  heroW:E2.cast.arch[P.ha].w,villW:E2.cast.arch[P.va].w,heroA:0,ph:0,pv:0,fateOf,choices:choices||[],flip}); // flip — номер события, чей исход перевернуть (e2Fate)
  return {r,X,items:E2.syn.synopsisItems(r)}}
 
 // ---------- ОЦЕНКА ИСТОРИИ ----------
@@ -113,7 +113,7 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
   let mod=dens;if(e)mod+=chain.has(e.i)?.4:-.4;if(x.rare)mod+=1;if(kk==='coin')mod-=1;if(kk==='twist')mod+=.4;
   const skill=Math.random()<.7?s0:wpick(G.w);const c=mk(lab+': '+e2short(x.text),skill,mod,'акт '+['I','II','III'][x.act||0],x.text);
   // для блок-схемы (e2FlowHTML в ui/04-books-skills-modal.js): ft — такт события, fa — акт 0..2
-  c.ft=e?e.t:null;c.fa=x.act||0;return c});
+  c.ft=e?e.t:null;c.fa=x.act||0;c.fe=e?e.i:null;return c}); // fe — номер события в логе (для развилок судьбы)
  // книга не короче 14 сцен: недостающее — сцены-связки (пейзаж, передышка), на полтира слабее основных
  const beats=G.beats.slice().sort(()=>Math.random()-.5);let bi=0;
  while(cards.length<14){const at=1+Math.floor(Math.random()*(cards.length-1));const c=mk('Связка: '+beats[(bi++)%beats.length],wpick(G.w),dens-.5,'связка');c.fb=1;cards.splice(at,0,c)} // fb — связка: в схеме встаёт в акт соседа слева
@@ -126,11 +126,35 @@ function e2Build(I){const P=I.e2p,E=e2RunP(P,I.e2ch),r=E.r,chain=new Set(r.chain
  //   Текст варианта: шаблон действия (tmpl) с подставленными именами (E2.syn.filler), как на колесе в битве
  //   (e2ui/fight.js E2preview); если шаблон не заполнился — короткий текст из лога. auto — выбор самого героя.
  const fk=r.forks[I.e2ch.length],F=fk&&E2.syn.filler(r);
+ // развилки судьбы считаем один раз, когда игрок прошёл все свои развилки (история окончательная)
+ if(!fk)e2Fate(I,E);else{delete I.e2fate;delete I.e2fail}
  I.fork=fk?{k:fk.k,t:fk.t,act:fk.act==null?0:fk.act,auto:fk.chosen,opts:fk.opts.map(o=>{let l=o.tmpl?F(o.tmpl):o.text;if(/\{/.test(l))l=o.text;return l.charAt(0).toUpperCase()+l.slice(1)})}:null;
  // choices:[] — у e2-идеи нет старых «выборов карточек»; окно идеи узнаёт развилки по I.fork
  return Object.assign(I,{hero:H.full,vil:V.full,syn,cards,choices:[],extra,story:{lit:sc.lit,read:sc.read,type:sc.type,P:sc.P,end:r.end},
   e2:{end:r.end,dens:Math.round(r.density*100),coins:r.coins||0,acts:r.targetT,ha:E2.cast.arch[P.ha].n,va:E2.cast.arch[P.va].n,
    want:(E.X.cast.D[r.desire]||{}).name||r.desire,forks:r.forks.length}})}
+
+// ---------- РАЗВИЛКИ СУДЬБЫ (v81) ----------
+// PV: «там же в движке тоже развилки — нашёл или не нашёл улику», их надо видеть на дереве решений.
+// В движке (engine2/core.js) кубик решает: попытку героя (удалась/сорвалась), допрос в Детективе, стычку/погоню
+//   и финальный бой (выигран/проигран). Для каждого такого события делаем отдельный прогон с тем же паспортом и
+//   выборами, но с перевёрнутым исходом (опция flip движка) — и берём, что вышло бы: текст перевёрнутого события
+//   и следующее событие после него. Прогон ≈1 мс, событий судьбы 6–15 на историю.
+// Вход: I — идея, E — итоговый прогон (e2RunP). Пишет:
+//   I.e2fate = {номер события: {ok — реальный исход, alt — текст другого исхода, next — что было бы дальше}}
+//   I.e2fail = [{i, t, text}] — сорвавшиеся попытки реального прогона: синопсис их не пишет, а на дереве они нужны.
+// Показывает: e2FlowHTML (ui/04-books-skills-modal.js).
+const e2IsFate=e=>e&&typeof e.ok==='boolean'&&((e.who==='герой'&&('tmpl' in e||e.id==='grill'))||(e.who==='бой'&&(e.id==='skirmish'||e.id==='finale')));
+function e2Fate(I,E){const r=E.r,FM=E2.syn.filler(r),fate={},fail=[];
+ // текст события: из синопсиса прогона, иначе — шаблон исхода (tmpl: удача или провал) с подставленными именами
+ const txt=(R,items,i,Fx)=>{const y=items.find(z=>z.e&&z.e.i===i);if(y)return y.text;const e=R.log[i];
+  let t=e.tmpl?Fx(e.tmpl):'';if(!t||/\{/.test(t))t=e.text||'';return t.charAt(0).toUpperCase()+t.slice(1)};
+ for(const e of r.log){if(!e2IsFate(e))continue;
+  const C=e2RunP(I.e2p,I.e2ch,e.i),ce=C.r.log[e.i];if(!ce||ce.ok===e.ok)continue; // переворот не прошёл (событие сдвинулось)
+  const nx=C.items.find(z=>z.e&&z.e.i>e.i);
+  fate[e.i]={ok:e.ok,b:e.who==='бой',alt:txt(C.r,C.items,e.i,E2.syn.filler(C.r)),next:nx?nx.text:''};
+  if(!e.ok&&!E.items.some(z=>z.e&&z.e.i===e.i))fail.push({i:e.i,t:e.t,text:txt(r,E.items,e.i,FM)})}
+ I.e2fate=fate;I.e2fail=fail}
 
 // ---------- ОБЁРТКА genIdea ----------
 // Старый генератор (09-idea-book.js) остаётся для всех жанров; для жанров на e2 его результат используется
