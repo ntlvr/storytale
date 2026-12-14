@@ -304,7 +304,19 @@ function verify()
  local same=skillInvariance()
  local deep=depthStructure()
  local most=ceilingExtremes()
- local key=hash(run(2,973,10,10,10,10,10,'121','open'))
+ -- Битые снимки (ревью 15.12.2026): длина строки не цифрами, лишняя длина, ссылка
+ -- прожитого на несуществующий узел — sim/e3save.read должен отказать сразу.
+ local save=require 'sim.e3save'
+ local good=run(2,973,10,10,10,10,10,'121','open')
+ assert(pcall(save.read,good))
+ -- та же строка «5:lived» с испорченной длиной: пробел, шестнадцатеричная, экспонента, слишком длинная
+ for _,len in ipairs{' 5','0x5','5e0','0000000005'} do
+  local bad=good:gsub('5:lived',len..':lived',1)
+  assert(not pcall(save.read,bad),'corrupt save accepted: '..len)
+ end
+ local broken=good:gsub('5:lived{=1;=%d+;','5:lived{=1;=9999;',1)
+ assert(broken~=good and not pcall(save.read,broken),'dangling lived id accepted')
+ local key=hash(good)
  return ('E3 OK %d stories, %d branch leaves, %d outdated beliefs, %d skill pairs same world, %d depth checks, max %d cards, %d names declined, parity=%d'):format(total,branches,mistakes,same,deep,most,names,key)
 end
 

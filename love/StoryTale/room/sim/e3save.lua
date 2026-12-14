@@ -47,9 +47,13 @@ function M.read(raw)
    i=j+1
    return n
   end
+  -- Строка «длина:текст». Длина — только цифры (не « 12», не «0x1F», не «1e2»),
+  -- не длиннее 9 знаков, и текст целиком помещается в снимок (ревью 15.12.2026).
   local j=assert(raw:find(':',i,true))
-  local len=tonumber(raw:sub(i-1,j-1))
-  assert(len and len>=0 and len%1==0 and j+len<=#raw)
+  local digits=raw:sub(i-1,j-1)
+  assert(#digits<=9 and digits:match('^%d+$'),'save: bad string length')
+  local len=tonumber(digits)
+  assert(j+len<=#raw)
   i=j+len+1
   return raw:sub(j+1,i-1)
  end
@@ -57,6 +61,11 @@ function M.read(raw)
  assert(i==#raw+1 and #v.path<=3 and #v.cards<=20)
  for j,n in ipairs(v.nodes) do assert(n.id==j) end
  for _,e in ipairs(v.edges) do assert(v.nodes[e.from] and v.nodes[e.to]) end
+ -- Ссылки на узлы из списков истории: прожитое, нить, финал — все должны существовать,
+ -- иначе битый снимок прочитается и упадёт позже, в симуляции или на экране.
+ for _,id in ipairs(v.lived or {}) do assert(v.nodes[id] and (v.nodes[id].status=='lived' or v.nodes[id].status=='offstage')) end
+ for _,id in ipairs(v.route or {}) do assert(v.nodes[id]) end
+ assert(v.final==nil or v.nodes[v.final])
  for j,c in ipairs(v.cards) do assert(v.nodes[c.event].card==j and c.act>=1 and c.act<=3) end
  return v
 end

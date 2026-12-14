@@ -39,28 +39,42 @@ local function routeOf(v,incoming)
 end
 -- Связи карточек: промежуточные узлы, которые не карточки (условия, сцены вне рукописи),
 -- схлопываются — нить идёт сквозь них к ближайшим карточкам-причинам.
+-- Одна пара карточек = одна связь v.links (так её рисует экран). Если между парой
+-- несколько разных причин (разные факты или виды рёбер), первая остаётся в facts/kind,
+-- остальные копятся в link.more = {{facts=..,kind=..},...} (ревью 15.12.2026: раньше терялись).
+-- Поле more появляется только при второй причине, поэтому старые истории не меняются.
 local function linksOf(v,incoming)
- local seen={}
+ local seen={}   -- 'откуда/куда' (номера карточек) -> запись в v.links
  v.links={}
- local function sources(id,dst,label,depth)
+ local function sources(id,dst,label,depth,passed)
   for _,e in ipairs(incoming[id] or {}) do
    local p=v.nodes[e.from]
    if p.card then
     local key=p.card..'/'..dst.card
-    if not seen[key] then
-     seen[key]=true
+    local facts=label or e.label
+    local l=seen[key]
+    if not l then
      local long=dst.act-p.act>=2
-     v.links[#v.links+1]={from=p.card,to=dst.card,facts=label or e.label,kind=e.kind,
+     l={from=p.card,to=dst.card,facts=facts,kind=e.kind,
        long=long,route=dst.route and p.route or false}
+     seen[key]=l
+     v.links[#v.links+1]=l
      p.effect=true dst.reason=true
      if long then p.long=true end
+    elseif not (l.facts==facts and l.kind==e.kind) then
+     local dup=false
+     for _,m in ipairs(l.more or {}) do if m.facts==facts and m.kind==e.kind then dup=true end end
+     if not dup then l.more=l.more or {} l.more[#l.more+1]={facts=facts,kind=e.kind} end
     end
-   elseif p.kind=='condition' or p.kind=='turn' then sources(p.id,dst,p.title,depth+1)
+   -- Промежуточный узел (условие, поворот, сцена вне рукописи) обходится один раз на
+   -- карточку-следствие (passed): сходящиеся пути не перебирают его предков повторно.
+   elseif passed[p.id] then
+   elseif p.kind=='condition' or p.kind=='turn' then passed[p.id]=true sources(p.id,dst,p.title,depth+1,passed)
    -- Сцена вне рукописи (e3result.pick) или за кадром (старые снимки): сквозь неё.
-   elseif (p.status=='lived' or p.status=='offstage') and depth<12 then sources(p.id,dst,label or e.label,depth+1) end
+   elseif (p.status=='lived' or p.status=='offstage') and depth<12 then passed[p.id]=true sources(p.id,dst,label or e.label,depth+1,passed) end
   end
  end
- for _,id in ipairs(v.lived) do local n=v.nodes[id] if n.card then sources(id,n,nil,0) end end
+ for _,id in ipairs(v.lived) do local n=v.nodes[id] if n.card then sources(id,n,nil,0,{}) end end
 end
 
 --------------------------------------------------------------------------------
