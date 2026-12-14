@@ -26,10 +26,17 @@ return function()
     v=I.choose(prev,k)
     assert(v.raw==I.choose(I.restore(prev.raw)[1],k).raw)
     assert(v.path[act].event==prev.options[k].event)
-    assert(#v.cards>=#prev.cards+2 and #v.cards<=20)
-    for j,n in ipairs(prev.cards) do assert(v.cards[j].event==n.event and v.cards[j].txt==n.txt) end
+    -- Мир и граф без лимита; рукопись — до 20 лучших карточек (e3result.pick, PV 14.12.2026).
+    assert(#v.lived>=#prev.lived+2 and #v.cards<=20)
+    -- Прежние карточки не меняются; выпасть могут, только когда сцен больше 20.
+    local now={}
+    for _,c in ipairs(v.cards) do now[c.event]=c end
+    for _,n in ipairs(prev.cards) do
+     local c=now[n.event]
+     assert(c and c.txt==n.txt or not c and #v.lived>20)
+    end
    end
-   assert(#v.nodes<=60 and #v.syn==3 and #v.cards==#v.lived)
+   assert(#v.syn==3 and #v.cards==math.min(20,#v.lived))
    -- E3.1: длину задаёт история, а не навык (было: навык 10 → ≤10 карточек, 100 → ≥15).
    -- Проверяем пол 2 на акт (выше), потолок 20 и класс финала постфактум (sim/e3core.finale).
    assert(v.engine=='e3.1' and v.outcome and v.outcome.class==v.ending and v.cards[#v.cards].event==v.final)

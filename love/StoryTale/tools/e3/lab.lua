@@ -30,7 +30,12 @@ end
 --------------------------------------------------------------------------------
 local CLASSES={['победа']=1,['пиррова победа']=1,['поражение']=1,['трагедия']=1,['открытый финал']=1}
 local function check(v)
- assert(#v.nodes<=60 and #v.cards<=20 and #v.timeline==#v.cards+1)
+ -- Граф и мир без лимита (решение PV 14.12.2026); рукопись — не больше 20 карточек
+ -- (отбор e3result.pick), timeline — по всем прожитым сценам.
+ assert(#v.cards<=20 and #v.timeline==#v.lived+1)
+ local cut=0
+ for _,id in ipairs(v.lived) do if v.nodes[id].cut then cut=cut+1 else assert(v.nodes[id].card) end end
+ assert(#v.cards+cut==#v.lived)
  for _,n in ipairs(v.nodes) do
   for _,id in ipairs(n.reads) do
    local f=v.history[id]
@@ -471,7 +476,7 @@ end
 -- при Креативности, Диалогах и Стиле = 50. Главная проверка: доля побед не зависит от
 -- ступени (строки «итог»). Ещё — что именно происходит: шагов плана, сорвано, запасных,
 -- отставаний, ответов злодея; попутчиков, уходов, предательств, жертв, подмоги;
--- сцен за кадром и карточек. Политика выбора та же, что в stats.
+-- сцен вне рукописи (прожиты, но не попали в 20 карточек) и карточек. Политика выбора та же, что в stats.
 --------------------------------------------------------------------------------
 function depthStats(n,worlds)
  n=n or 300
@@ -489,7 +494,7 @@ function depthStats(n,worlds)
    if v.outcome.win then c.W=c.W+1 end
    c.cls[v.ending]=(c.cls[v.ending] or 0)+1
    c.steps=c.steps+v.design.steps c.lag=c.lag+v.lag c.react=c.react+v.reacts
-   c.comp=c.comp+#v.party c.cards=c.cards+#v.cards c.off=c.off+(v.offstage or 0)
+   c.comp=c.comp+#v.party c.cards=c.cards+#v.cards c.off=c.off+(#v.lived-#v.cards)
    for _,nd in ipairs(v.nodes) do
     if nd.foiled then c.foil=c.foil+1 end
     if nd.backup then c.back=c.back+1 end
@@ -504,7 +509,7 @@ function depthStats(n,worlds)
   for k,x in pairs(c.cls) do cl[#cl+1]=('%s %d%%'):format(k,math.floor(100*x/c.N+.5)) end
   table.sort(cl)
   local N=c.N
-  out[#out+1]=('Сюжет %2d Персонажи %2d: побед %3.0f%% · шагов %.1f сорвано %.2f запасных %.2f отставаний %.2f ответов %.2f · попутчиков %.2f ушли %.2f предали %.2f погибли %.2f верны %.2f · за кадром %.2f карточек %.1f · %s'):format(
+  out[#out+1]=('Сюжет %2d Персонажи %2d: побед %3.0f%% · шагов %.1f сорвано %.2f запасных %.2f отставаний %.2f ответов %.2f · попутчиков %.2f ушли %.2f предали %.2f погибли %.2f верны %.2f · вне рукописи %.2f карточек %.1f · %s'):format(
    pl,ch,100*c.W/N,c.steps/N,c.foil/N,c.back/N,c.lag/N,c.react/N,c.comp/N,c.left/N,c.betr/N,c.dead/N,c.loyal/N,c.off/N,c.cards/N,table.concat(cl,', '))
  end end
  -- Итог: разброс доли побед по ступени Сюжета (Персонажи усреднены) и наоборот.

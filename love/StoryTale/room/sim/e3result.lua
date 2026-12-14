@@ -4,7 +4,8 @@
 -- и №49 (причинность). Не зависит от раскладки на экране.
 -- Вход: v после e3core.new/choose. Выход (поля для визуализации, docs/e3-contract.md):
 --   v.route — узлы, достижимые обратным проходом от финала по активным рёбрам;
---   v.cards — карточки в порядке прожитого (chain/water, value, alts, syn…);
+--   v.cards — карточки в порядке прожитого (chain/water, value, alts, syn…); не больше
+--             CARDS=20: при более длинной истории — отбор M.pick (лучшие и связные);
 --   v.links — причинные нитки между карточками (служебные узлы-условия схлопнуты);
 --   v.score, v.rar/v.rarity, v.warnings; затем текст — sim/e3text.lua.
 -- E3.1: рёбра слоя целей (layer='intent') неактивны и в нить не входят. Финал читает всё,
@@ -12,7 +13,8 @@
 -- Вызывается из sim/e3.lua snapshot. Замороженная версия для E3.0 — sim/e3v0result.lua.
 local M={}
 local ranks={'Мусорная','Банальная','Обычная','Необычная','Редкая','Эпическая','Легендарная','Уникальная','Шедевральная'}
-local function trace(v)
+-- Входящие активные рёбра причин (без слоя целей): incoming[id] = {рёбра}. Общие для нити и связей.
+local function incomingOf(v)
  local incoming={}
  for _,e in ipairs(v.edges) do
   if e.active then
@@ -21,6 +23,10 @@ local function trace(v)
    incoming[e.to]=list
   end
  end
+ return incoming
+end
+-- Красная нить: обратный проход от финала по всем прожитым сценам (не только карточкам).
+local function routeOf(v,incoming)
  local function visit(id)
   local n=v.nodes[id]
   if n.route then return end
@@ -30,10 +36,13 @@ local function trace(v)
  if v.final then visit(v.final) end
  v.route={}
  for _,n in ipairs(v.nodes) do if n.route then v.route[#v.route+1]=n.id end end
- -- Collapse intermediate fact nodes only in the card view.
+end
+-- Связи карточек: промежуточные узлы, которые не карточки (условия, сцены вне рукописи),
+-- схлопываются — нить идёт сквозь них к ближайшим карточкам-причинам.
+local function linksOf(v,incoming)
  local seen={}
  v.links={}
- local function sources(id,dst,label)
+ local function sources(id,dst,label,depth)
   for _,e in ipairs(incoming[id] or {}) do
    local p=v.nodes[e.from]
    if p.card then
@@ -46,13 +55,49 @@ local function trace(v)
      p.effect=true dst.reason=true
      if long then p.long=true end
     end
-   elseif p.kind=='condition' or p.kind=='turn' then sources(p.id,dst,p.title)
-   -- Сцена за кадром (e3core.extra) — не карточка: нить идёт сквозь неё к её причинам.
-   elseif p.status=='offstage' then sources(p.id,dst,label or e.label) end
+   elseif p.kind=='condition' or p.kind=='turn' then sources(p.id,dst,p.title,depth+1)
+   -- Сцена вне рукописи (e3result.pick) или за кадром (старые снимки): сквозь неё.
+   elseif (p.status=='lived' or p.status=='offstage') and depth<12 then sources(p.id,dst,label or e.label,depth+1) end
   end
  end
- for _,id in ipairs(v.lived) do sources(id,v.nodes[id]) end
+ for _,id in ipairs(v.lived) do local n=v.nodes[id] if n.card then sources(id,n,nil,0) end end
 end
+
+--------------------------------------------------------------------------------
+-- pick: какие прожитые сцены становятся карточками рукописи (решение PV 14.12.2026:
+-- мир и граф без лимита, в рукопись — CARDS=20 лучших и самых связных). Пока сцен не
+-- больше 20, берутся все (как раньше). Иначе — по приоритету:
+--   выбор игрока, шаг противника, финал       — обязательно (каркас: пол 2 карточки на акт);
+--   сцены судеб и потерь (v.cost)            +3000 (цена должна быть названа);
+--   на красной нити                          +1000;
+--   связность: число активных причинных рёбер ×20 (вход-причина и выход-следствие);
+--   редкость (тир) ×3; рояль −30; вода автора (отступление, пустой ход, отказ) −200.
+-- Ничья — раньше прожитая. Выход: множество id; порядок карточек — хронология (v.lived).
+-- Остальные прожитые сцены получают n.cut=true («вне рукописи»): они в графе и в timeline.
+--------------------------------------------------------------------------------
+local WATERY={aside=true,lead=true,refusal=true}
+function M.pick(v)
+ local cap=require('sim.e3core').CARDS
+ local keep={}
+ if #v.lived<=cap then for _,id in ipairs(v.lived) do keep[id]=true end return keep end
+ local deg,loss={}, {}
+ for _,e in ipairs(v.edges) do
+  if e.active and e.layer~='intent' then deg[e.from]=(deg[e.from] or 0)+1 deg[e.to]=(deg[e.to] or 0)+1 end
+ end
+ for _,id in ipairs(v.cost or {}) do loss[v.history[id].source]=true end
+ local list={}
+ for _,id in ipairs(v.lived) do
+  local n=v.nodes[id]
+  local must=n.choice or n.turn or n.kind=='final'
+  local w=(must and 1e6 or 0)+((n.fate or loss[id]) and 3000 or 0)+(n.route and 1000 or 0)
+   +20*(deg[id] or 0)+3*(n.tier or 0)-(n.coin and 30 or 0)-(WATERY[n.kind] and 200 or 0)
+  list[#list+1]={id=id,w=w,t=n.tick}
+ end
+ table.sort(list,function(a,b) if a.w==b.w then return a.t<b.t end return a.w>b.w end)
+ for i=1,cap do keep[list[i].id]=true end
+ return keep
+end
+
 function M.score(sum,size,water)
  local scale=math.min(.05,math.max(0,size-6)/240)
  local penalty=water/size>.3 and .1 or 0
@@ -61,19 +106,26 @@ function M.score(sum,size,water)
 end
 function M.project(v)
  v.cards={}
- for i,id in ipairs(v.lived) do
+ local incoming=incomingOf(v)
+ routeOf(v,incoming)
+ local keep=M.pick(v)
+ for _,id in ipairs(v.lived) do
   local n=v.nodes[id]
-  n.card=i
-  local c={event=id,act=n.act,takt=i-1,who=n.who,name=n.title,action=n.action,txt=n.body,
-   choice=n.choice or 0,offerSlot=n.slot,skill=n.skill,tier=n.tier,tier0=n.tier,coin=n.coin,
-   ok=n.ok,src='E3',prog=0,pts={cre=0,plot=0,char=0,dia=0,sty=0},done=false,alts={}}
-  for _,other in ipairs(n.others or {}) do
-   local a=v.nodes[other]
-   c.alts[#c.alts+1]={name=a.title,action=a.action,label=a.body,tier=a.tier,skill=a.skill,event=other}
+  n.card=nil n.cut=not keep[id] or nil   -- n.cut: прожита, но вне рукописи
+  if keep[id] then
+   local i=#v.cards+1
+   n.card=i
+   local c={event=id,act=n.act,takt=i-1,who=n.who,name=n.title,action=n.action,txt=n.body,
+    choice=n.choice or 0,offerSlot=n.slot,skill=n.skill,tier=n.tier,tier0=n.tier,coin=n.coin,
+    ok=n.ok,src='E3',prog=0,pts={cre=0,plot=0,char=0,dia=0,sty=0},done=false,alts={}}
+   for _,other in ipairs(n.others or {}) do
+    local a=v.nodes[other]
+    c.alts[#c.alts+1]={name=a.title,action=a.action,label=a.body,tier=a.tier,skill=a.skill,event=other}
+   end
+   v.cards[i]=c
   end
-  v.cards[i]=c
  end
- trace(v)
+ linksOf(v,incoming)
  if not v.final then return end
  local sum,water,tiers=0,0,0
  for i,c in ipairs(v.cards) do

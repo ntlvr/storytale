@@ -54,7 +54,7 @@ function M.read(raw)
   return raw:sub(j+1,i-1)
  end
  local v=get(1)
- assert(i==#raw+1 and #v.nodes<=60 and #v.path<=3 and #v.cards<=20)
+ assert(i==#raw+1 and #v.path<=3 and #v.cards<=20)
  for j,n in ipairs(v.nodes) do assert(n.id==j) end
  for _,e in ipairs(v.edges) do assert(v.nodes[e.from] and v.nodes[e.to]) end
  for j,c in ipairs(v.cards) do assert(v.nodes[c.event].card==j and c.act>=1 and c.act<=3) end
