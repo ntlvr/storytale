@@ -27,16 +27,27 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 main{max-width:1240px;margin:auto;padding:0 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-#wrap{position:relative;aspect-ratio:1/1;width:100%;max-height:82vh;margin:auto}
+.wrap{position:relative;aspect-ratio:1000/1040;width:100%;max-height:80vh;margin:auto}
+main.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 280px}
+@media(max-width:1100px){main.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}main.two aside{grid-column:1/-1}}
+@media(max-width:700px){main.two{grid-template-columns:minmax(0,1fr)}}
+.pan h3{font:700 17px "PT Serif",serif;margin:4px 0}
+.cnt{display:grid;gap:4px;font-size:14px;margin-top:6px}
+.cn{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;align-items:center;gap:8px}
+.cn i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--w),var(--line) var(--w))}
+.cn b{text-align:end}
+.how{padding-left:20px;margin:0 0 12px;font-size:14.5px}.how li{margin-bottom:5px}
 svg{width:100%;height:100%;display:block;touch-action:manipulation}
-#tip{position:absolute;pointer-events:none;max-width:300px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px #0003;font-size:14px;line-height:1.4;display:none;z-index:2}
-#tip b{font:700 16px/1.2 "PT Serif",serif;display:block;margin:2px 0 4px}
-#tip .t{color:var(--red);font-size:13px}#tip .m{color:var(--mute);font-size:13px;margin-top:6px}
+.tip{position:absolute;pointer-events:none;max-width:300px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px #0003;font-size:14px;line-height:1.4;display:none;z-index:2}
+
+.tip b{font:700 16px/1.2 "PT Serif",serif;display:block;margin:2px 0 4px}
+
+.tip .t{color:var(--red);font-size:13px}.tip .m{color:var(--mute);font-size:13px;margin-top:6px}
 aside h2{font:700 18px "PT Serif",serif;margin:8px 0}
 .leg{display:grid;gap:6px;font-size:14px}.leg div{display:flex;gap:8px;align-items:center}
 .leg svg{width:34px;height:16px;flex:none}
 #syn p{margin:0 0 8px;font-family:"PT Serif",serif;font-size:15px}
-#stat{font-size:14px;color:var(--mute)}
+.stat{font-size:13.5px;color:var(--mute)}
 #load{padding:40px 20px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -52,13 +63,22 @@ aside h2{font:700 18px "PT Serif",serif;margin:8px 0}
 <label>Навыки автора<select id="sk"></select></label>
 <label>Путь развилок<select id="sp"></select></label>
 <button id="rnd" type="button">Случайная история</button>
+<label>Сравнить с навыками<select id="cmp"></select></label>
 <button id="all" type="button" aria-pressed="false">Все связи</button>
 </div>
 <main>
-<div><div id="wrap"><div id="load">Загружаю истории…</div><svg id="g" viewBox="0 0 1000 1000" role="img" aria-label="Граф истории"></svg><div id="tip"></div></div>
-<p id="stat"></p></div>
+<section id="pA" class="pan"><h3 id="hA"></h3><div class="wrap"><div id="load">Загружаю истории…</div><svg id="gA" viewBox="0 0 1000 1040" role="img" aria-label="Граф истории"></svg><div class="tip" id="tipA"></div></div><div class="cnt" id="cntA"></div><p class="stat" id="statA"></p></section>
+<section id="pB" class="pan" hidden><h3 id="hB"></h3><div class="wrap"><svg id="gB" viewBox="0 0 1000 1040" role="img" aria-label="Граф для сравнения"></svg><div class="tip" id="tipB"></div></div><div class="cnt" id="cntB"></div><p class="stat" id="statB"></p></section>
 <aside>
 <h2>Как читать</h2>
+<ol class="how">
+<li>Чёрные точки — герой и противник. От каждого идёт его <b>цель</b> (белая точка в зелёном ободке) и её условия.</li>
+<li>Каждая цветная точка — <b>сцена</b>, которая случилась. Линия между точками значит «одно стало причиной другого». Наведи на точку: всплывёт, что это за сцена и откуда её причины.</li>
+<li><b>Красное</b> — нить к финалу: сцены, без которых финал не случился бы. Самая крупная красная точка и есть финал.</li>
+<li>Розовые точки — <b>вода</b>: сцена была, но к финалу не ведёт. Пунктирное кольцо — <b>рояль в кустах</b>.</li>
+<li>Серые пустые точки на пунктире — то, что ты <b>не выбрал</b> на развилке.</li>
+<li>Масштаб у всех историй общий. Больше точек и связей — история богаче. Включи «Сравнить с навыками», чтобы увидеть тот же мир у слабого и сильного автора рядом.</li>
+</ol>
 <div class="leg" id="leg"></div>
 <h2>Синопсис</h2>
 <div id="syn"></div>
@@ -72,7 +92,7 @@ const WHO={'герой':'герой','злодей':'противник','поп
 const EK={need:'нужно для',give:'даёт факт',block:'мешает',bypass:'обходит',trace:'след'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=[],cur=null,showAll=false;
+let S=[],showAll=false;
 
 /* ---------- Детерминированный генератор (раскладка одна и та же при каждом открытии) ---------- */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -191,17 +211,37 @@ function solve(st){
   for(const p of g.X){const u=g.ix.get(p.a),v=g.ix.get(p.b);let ok=angOK(u,v)&&angOK(v,u);
     if(ok)for(const[a,b]of drawn){if(a===u||a===v||b===u||b===v)continue;if(cross(P[a],P[b],P[u],P[v])){ok=false;break}}
     if(ok){drawn.push([u,v]);nb[u].push(v);nb[v].push(u);shown.push(p)}else hidden.push(p)}
-  // вписать в квадрат: растяжение по осям сохраняет отсутствие пересечений
-  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const Q=P.map(([x,y])=>[120+(x-x0)/(x1-x0||1)*760,80+(y-y0)/(y1-y0||1)*840]);
-  return {...g,Q,shown,hidden,cx:best.c}
+  // P — в единицах «длины связи» (L=1): размер рисунка честный, большой граф = большой рисунок
+  return {...g,P,shown,hidden,cx:best.c}
 }
 
-/* ---------- Рисунок ---------- */
-const svgNS='http://www.w3.org/2000/svg';
-function draw(){
-  const st=cur;if(!st)return;
-  const L=st._L||(st._L=solve(st)),{N,route,V,ix,Q,shown,hidden,lived}=L,g=$('g');
+/* ---------- Масштаб ----------
+   Все истории рисуются в одном масштабе: одна связь ≈ UNIT пикселей листа 1000×1000.
+   UNIT подобран так, чтобы самая большая история набора влезала в лист (считается при
+   загрузке, см. fitUnit). Поэтому история слабого автора (меньше сцен и связей) выглядит
+   меньше, чем история сильного, — раньше каждую растягивали на весь квадрат. */
+let UNIT=100;
+function place(L){
+  const xs=L.P.map(p=>p[0]),ys=L.P.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  return L.P.map(([x,y])=>[500+(x-cx)*UNIT,520+(y-cy)*UNIT]);
+}
+function extent(L){const xs=L.P.map(p=>p[0]),ys=L.P.map(p=>p[1]);return Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))}
+
+/* ---------- Счётчики истории (то, чем навыки меняют граф) ---------- */
+function counts(st){
+  const route=new Set(st.route),lv=st.nodes.filter(n=>n.status==='lived'||n.status==='offstage');
+  return {scenes:lv.length,links:st.edges.filter(e=>e.active!==false&&e.layer!=='intent').length,
+    thread:st.route.length,water:lv.filter(n=>!route.has(n.id)).length,coin:lv.filter(n=>n.coin).length,
+    cut:lv.filter(n=>!n.card).length,score:st.score}
+}
+const CNT=[['scenes','сцен прожито'],['links','причинных связей'],['thread','сцен на красной нити'],['water','сцен-воды'],['coin','роялей в кустах'],['score','оценка истории']];
+let MAX={};
+
+/* ---------- Рисунок одной панели ----------
+   pan = {svg, tip, stat, cnt, head, st}: А — выбранная история, Б — она же с другими навыками. */
+function draw(pan){
+  const st=pan.st;if(!st){pan.box.hidden=true;return}pan.box.hidden=false;
+  const L=st._L||(st._L=solve(st)),{N,route,V,ix,shown,hidden,lived}=L,g=pan.svg,Q=L.Q=place(L);
   const pos=i=>Q[ix.get(i)];
   const water=i=>{const n=N.get(i);return lived(n)&&!route.has(i)};
   const alt=i=>N.get(i).status==='alternative';
@@ -216,41 +256,49 @@ function draw(){
     else if(alt(i))c=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--bg)" stroke="var(--pale)" stroke-width="2"/>`;
     else if(!lived(n))c=`<circle cx="${x}" cy="${y}" r="${n.kind==='goal'?9:6.5}" fill="var(--bg)" stroke="var(--green)" stroke-width="2.4"/>`;
     else{const on=route.has(i),cut=!n.card,fin=st.final===i;
-      c=`<circle cx="${x}" cy="${y}" r="${fin?12:7.5}" fill="${cut?'var(--bg)':on?'var(--red)':'var(--water)'}" stroke="${on?'var(--red)':'var(--water)'}" stroke-width="${cut?2.6:1}"/>`+(n.card?`<text x="${x+10}" y="${y-8}" font-size="14" fill="var(--mute)">${n.card}</text>`:'')}
+      c=`<circle cx="${x}" cy="${y}" r="${fin?12:7.5}" fill="${cut?'var(--bg)':on?'var(--red)':'var(--water)'}" stroke="${on?'var(--red)':'var(--water)'}" stroke-width="${cut?2.6:1}"/>`+
+        (n.coin?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2 3"/>`:'')+
+        (n.card?`<text x="${x+10}" y="${y-8}" font-size="14" fill="var(--mute)">${n.card}</text>`:'')}
     h+=`<g class="nd" data-id="${i}" tabindex="0">${c}<circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
   g.innerHTML=h;
-  const cuts=V.filter(i=>lived(N.get(i))&&!N.get(i).card).length,sc=V.filter(i=>lived(N.get(i))).length;
-  $('stat').textContent=`Прожито сцен ${sc}, в рукописи ${sc-cuts}. Связей на рисунке ${shown.length}, ещё ${hidden.length} показываются при наведении или кнопкой «Все связи». Пересечений каркаса: ${L.cx}. Оценка ${st.score}.`;
-  $('ttl').textContent=`${st.title} · ${st.ending}`;
-  $('sub').textContent=`${st.genre}, зерно ${st.seed}, навыки: ${st.skills}, путь развилок ${st.path}`;
-  $('syn').innerHTML=(st.syn||[]).map((t,k)=>`<p><b>Акт ${k+1}.</b> ${esc(typeof t==='string'?t:(t.txt||''))}</p>`).join('');
+  const c=counts(st);
+  pan.head.textContent=`Навыки: ${st.skills} · ${st.ending}`;
+  pan.cnt.innerHTML=CNT.map(([k,t])=>`<div class="cn"><span>${t}</span><i style="--w:${Math.round(100*c[k]/(MAX[k]||1))}%"></i><b>${c[k]}</b></div>`).join('');
+  pan.stat.textContent=`Связей на рисунке ${shown.length}, ещё ${hidden.length} при наведении или кнопкой «Все связи». Пересечений каркаса: ${L.cx}.`+(c.cut?` Вне рукописи: ${c.cut}.`:'');
 }
 
 /* ---------- Всплывающее окно ---------- */
-function tipFor(i){
-  const L=cur._L,n=L.N.get(i),route=L.route,lived=L.lived(n);
+function tipFor(pan,i){
+  const st=pan.st,L=st._L,n=L.N.get(i),route=L.route,lived=L.lived(n);
   let type=n.kind==='action'?(n.why||'поступок'):(KIND[n.kind]||n.kind);
   if(n.why&&n.kind!=='action'&&n.why!==type)type+=' · '+n.why;
   if(n.coin)type+=' · рояль';if(n.foiled)type+=' · сорвано';
   let state=n.status==='alternative'?'не выбрано на развилке':!lived?'':route.has(i)?'на красной нити':'вода (к финалу не ведёт)';
   if(lived&&!n.card)state+=' · вне рукописи';
-  const causes=cur.edges.filter(e=>e.to===i&&e.layer!=='intent'&&e.active!==false).map(e=>`${EK[e.kind]||e.kind}: ${e.label||''} ← ${L.N.get(e.from)?.title||'?'}`).slice(0,4);
+  const causes=st.edges.filter(e=>e.to===i&&e.layer!=='intent'&&e.active!==false).map(e=>`${EK[e.kind]||e.kind}: ${e.label||''} ← ${L.N.get(e.from)?.title||'?'}`).slice(0,4);
   const who=WHO[n.who]||n.who||'';
   return `<div class="t">${esc(type)}${who?' · '+esc(who):''}</div><b>${esc(n.title)}</b>${n.body&&n.body!==n.title?`<div>${esc(n.body)}</div>`:''}`+
    `<div class="m">${lived?`акт ${n.act}, такт ${Math.round(n.tick*10)/10}`:''}${n.card?` · карточка №${n.card}`:''}${n.rar!=null?` · редкость ${n.rar}`:''}${state?'<br>'+esc(state):''}</div>`+
-   (causes.length?`<div class="m">${causes.map(esc).join('<br>')}</div>`:'')
+   (causes.length?`<div class="m">Причины:<br>${causes.map(esc).join('<br>')}</div>`:'')
 }
-function hover(i){
-  const g=$('g'),tip=$('tip');
+function hover(pan,i){
+  const g=pan.svg,tip=pan.tip;
   for(const el of g.querySelectorAll('[data-a]')){const on=i!=null&&(+el.dataset.a===i||+el.dataset.b===i);
-    if(el.classList.contains('hid'))el.setAttribute('visibility',on||showAll?'visible':'hidden');
-    el.style.opacity=i==null||on?1:.25;if(on&&el.classList.contains('hid'))el.setAttribute('stroke','var(--ink)');else if(el.classList.contains('hid'))el.setAttribute('stroke','var(--pale)')}
+    if(el.classList.contains('hid')){el.setAttribute('visibility',on||showAll?'visible':'hidden');el.setAttribute('stroke',on?'var(--ink)':'var(--pale)')}
+    el.style.opacity=i==null||on?1:.25}
   if(i==null){tip.style.display='none';return}
-  const L=cur._L,[x,y]=L.Q[L.ix.get(i)],r=g.getBoundingClientRect(),k=r.width/1000;
-  tip.innerHTML=tipFor(i);tip.style.display='block';
+  const L=pan.st._L,[x,y]=L.Q[L.ix.get(i)],r=g.getBoundingClientRect(),k=r.width/1000;
+  tip.innerHTML=tipFor(pan,i);tip.style.display='block';
   let left=x*k+16,top=y*k+16;if(left+300>r.width)left=Math.max(0,x*k-316);if(top+tip.offsetHeight>r.height)top=Math.max(0,y*k-tip.offsetHeight-16);
   tip.style.left=left+'px';tip.style.top=top+'px';
 }
+const PAN=['A','B'].map(k=>({box:$('p'+k),svg:$('g'+k),tip:$('tip'+k),stat:$('stat'+k),cnt:$('cnt'+k),head:$('h'+k),st:null}));
+for(const pan of PAN){const g=pan.svg;
+  g.addEventListener('pointerover',e=>{const n=e.target.closest('.nd');if(n)hover(pan,+n.dataset.id)});
+  g.addEventListener('pointerout',e=>{const n=e.target.closest('.nd');if(n&&!n.contains(e.relatedTarget))hover(pan,null)});
+  g.addEventListener('focusin',e=>{const n=e.target.closest('.nd');if(n)hover(pan,+n.dataset.id)});
+  g.addEventListener('focusout',()=>hover(pan,null));
+  g.addEventListener('click',e=>{const n=e.target.closest('.nd');hover(pan,n?+n.dataset.id:null)})}
 
 /* ---------- Выбор истории ---------- */
 const uniq=a=>[...new Set(a)];
@@ -258,27 +306,31 @@ function opts(id,vals,v){$(id).innerHTML=vals.map(x=>`<option${x==v?' selected':
 function sync(from){
   const g=$('sg').value;let L=S.filter(s=>s.genre===g);
   if(from==='sg')opts('ss',uniq(L.map(s=>s.seed)));const sd=+$('ss').value;L=L.filter(s=>s.seed===sd);
+  const same=L;
   if(from!=='sk'&&from!=='sp')opts('sk',uniq(L.map(s=>s.skills)),$('sk').value);const sk=$('sk').value;L=L.filter(s=>s.skills===sk);
   if(from!=='sp')opts('sp',uniq(L.map(s=>s.path)),$('sp').value);const p=$('sp').value;
-  cur=L.find(s=>s.path===p)||L[0];hover(null);draw();
-  try{localStorage.setItem('e3viz',JSON.stringify([g,sd,sk,cur.path]))}catch(e){}
+  const cur=L.find(s=>s.path===p)||L[0];
+  // Б: тот же мир и зерно с другими навыками; путь развилок тот же, если такой посчитан
+  const ck=$('cmp').value,Lb=same.filter(s=>s.skills===ck);
+  PAN[0].st=cur;PAN[1].st=ck==='нет'||ck===sk?null:(Lb.find(s=>s.path===cur.path)||Lb[0]||null);
+  document.querySelector('main').classList.toggle('two',!!PAN[1].st);
+  for(const pan of PAN){hover(pan,null);draw(pan)}
+  $('ttl').textContent=`${cur.title} · ${cur.ending}`;
+  $('sub').textContent=`${cur.genre}, зерно ${cur.seed}, путь развилок ${cur.path}`+(PAN[1].st&&PAN[1].st.path!==cur.path?` (справа путь ${PAN[1].st.path}: такой же не посчитан)`:'');
+  $('syn').innerHTML=(cur.syn||[]).map((t,k)=>`<p><b>Акт ${k+1}.</b> ${esc(typeof t==='string'?t:(t.txt||''))}</p>`).join('');
+  try{localStorage.setItem('e3viz',JSON.stringify([g,sd,sk,cur.path,ck]))}catch(e){}
 }
-for(const id of['sg','ss','sk','sp'])$(id).addEventListener('change',()=>sync(id));
+for(const id of['sg','ss','sk','sp','cmp'])$(id).addEventListener('change',()=>sync(id==='cmp'?'sp':id));
 $('rnd').addEventListener('click',()=>{const s=S[Math.floor(Math.random()*S.length)];$('sg').value=s.genre;opts('ss',uniq(S.filter(x=>x.genre===s.genre).map(x=>x.seed)),s.seed);
   opts('sk',uniq(S.filter(x=>x.genre===s.genre&&x.seed===s.seed).map(x=>x.skills)),s.skills);opts('sp',uniq(S.filter(x=>x.genre===s.genre&&x.seed===s.seed&&x.skills===s.skills).map(x=>x.path)),s.path);sync('sp')});
-$('all').addEventListener('click',e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);draw()});
-const gg=$('g');
-gg.addEventListener('pointerover',e=>{const n=e.target.closest('.nd');if(n)hover(+n.dataset.id)});
-gg.addEventListener('pointerout',e=>{const n=e.target.closest('.nd');if(n&&!n.contains(e.relatedTarget))hover(null)});
-gg.addEventListener('focusin',e=>{const n=e.target.closest('.nd');if(n)hover(+n.dataset.id)});
-gg.addEventListener('focusout',()=>hover(null));
-gg.addEventListener('click',e=>{const n=e.target.closest('.nd');hover(n?+n.dataset.id:null)});
+$('all').addEventListener('click',e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);for(const pan of PAN)draw(pan)});
 
 /* ---------- Легенда ---------- */
 const LEG=[['<line x1="2" y1="8" x2="32" y2="8" stroke="var(--red)" stroke-width="3"/><circle cx="17" cy="8" r="5" fill="var(--red)"/>','красная нить к финалу'],
 ['<line x1="2" y1="8" x2="32" y2="8" stroke="var(--green)" stroke-width="1.7"/>','причинная связь'],
 ['<path d="M2,12 Q17,0 32,12" fill="none" stroke="var(--pale)" stroke-dasharray="3 4"/>','прочая связь (наведение, «Все связи»)'],
 ['<circle cx="17" cy="8" r="6" fill="var(--water)"/>','вода: к финалу не ведёт'],
+['<circle cx="17" cy="8" r="4" fill="var(--red)"/><circle cx="17" cy="8" r="7" fill="none" stroke="var(--ink)" stroke-dasharray="2 2"/>','рояль в кустах (выручка без подготовки)'],
 ['<circle cx="17" cy="8" r="6" fill="var(--bg)" stroke="var(--red)" stroke-width="2.4"/>','сцена вне рукописи (не вошла в 20)'],
 ['<circle cx="17" cy="8" r="5" fill="var(--bg)" stroke="var(--pale)" stroke-width="2"/>','не выбрано на развилке'],
 ['<circle cx="17" cy="8" r="6" fill="var(--bg)" stroke="var(--green)" stroke-width="2.4"/>','цель и её условия'],
@@ -291,8 +343,13 @@ fetch('stories.json').then(async r=>{
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent=`Загружаю истории… ${(got/1e6).toFixed(1)} МБ`}
   S=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));$('load').remove();
   let saved=null;try{saved=JSON.parse(localStorage.getItem('e3viz'))}catch(e){}
+  // максимумы счётчиков по всему набору — для полосок; масштаб — по самой большой истории
+  for(const st of S){const c=counts(st);for(const k in c)MAX[k]=Math.max(MAX[k]||0,c[k])}
+  const big=[...S].sort((a,b)=>b.nodes.length-a.nodes.length).slice(0,6);let ext=1;for(const st of big){st._L=solve(st);ext=Math.max(ext,extent(st._L))}
+  UNIT=Math.min(110,880/ext);
+  opts('cmp',['нет',...uniq(S.map(s=>s.skills))],saved?.[4]||'нет');
   const gs=uniq(S.map(s=>s.genre));opts('sg',gs,saved?.[0]);sync('sg');
-  if(saved){opts('ss',uniq(S.filter(x=>x.genre===saved[0]).map(x=>x.seed)),saved[1]);sync('ss')}
+  if(saved){opts('ss',uniq(S.filter(x=>x.genre===saved[0]).map(x=>x.seed)),saved[1]);sync('ss');$('sk').value=saved[2];sync('sk')}
 }).catch(e=>{$('load').textContent='Не удалось загрузить истории: '+e.message});
 }
 </script>
