@@ -19,6 +19,11 @@ function rng(seed){ let s=seed>>>0||1; return ()=>((s=Math.imul(s^s>>>15,1|s)+0x
 function run(o){
   const PACK = PACKS[o.genre] || PACKS.fantasy;
   const R = rng(o.seed), pick=a=>a[Math.floor(R()*a.length)];
+  // o.luck (экономика v83, «облако судьбы»): отдельный генератор для ИСХОДОВ — удалась ли попытка героя, допрос,
+  //   стычки и финальный бой. Всё остальное (каст, крючок, кто когда ходит, выбор шагов) — по seed. Разные luck при
+  //   одном seed = та же завязка, но кубики падают иначе: история ветвится только там, где решает случай.
+  //   Без o.luck L — это тот же R, прогон байт в байт прежний. Зовёт: prototypes/ekonomika/src/js/09b-idea-e2.js e2Cloud.
+  const L = o.luck!=null ? rng(o.luck) : R;
   const wpick=(a,f)=>{const w=a.map(f),t=w.reduce((x,y)=>x+y,0);if(!t)return null;let r=R()*t;for(let i=0;i<a.length;i++){if((r-=w[i])<=0)return a[i];}return a[a.length-1];};
   const sk=o.skill, F=FORMAT[o.format]||FORMAT.novella, FIX=o.format==='book';
   // FIX: такты 1/5/10/15 = тики 0/4/9/14 — завязка, порог (осложнение Автора), кризис (осложнение Автора), финал; раз в акт развилка из 3 действий
@@ -139,7 +144,7 @@ function run(o){
     if(!a) a=wpick(cand,wf);
     tried[a.id]=(tried[a.id]||0)+1;
     const p=Math.max(0.25,0.7+(1-talent)*0.25-alert*0.08-wounds*0.07+(has('есть_попутчик')&&a.tags.includes('group')?0.1:0));
-    const ok=flipOk(R()<p);
+    const ok=flipOk(L()<p);
     const e=ev({t,who:'герой',id:a.id,cond:a.cond,text:(a.log||a.ok||'').replace(/\{[^}]+\}/g,'…'),tmpl:ok?a.ok:(a.failText||a.fail_t||null),ok,need:a.need,src:[...needSrc(a.need),...a.give.flatMap(g=>[lost[g],world.get('помеха:'+g)?.ev,link()?failedFor[g]:null]).filter(x=>x!=null),...(firstHero&&log[0]&&log[0].id==='hook'?[0]:[]),...(compEv!=null&&has('есть_попутчик')&&a.tags.includes('group')?[compEv]:[])],
       give:ok?a.give.filter(g=>!has(g)):a.fail.filter(f=>f!=='время_потеряно'),tags:a.tags});
     firstHero=false; e.src=[...new Set(e.src)];
@@ -170,7 +175,7 @@ function run(o){
     if(I.mole&&I.clicked&&!I.moleRev){ I.moleRev=true;
       return ev({t,who:'автор',id:'molerev',text:'попутчик всё это время работал на злодея',give:['крот_раскрыт'],drop:['есть_попутчик'],need:[],src:[I.clickEv,...I.traces,...(compEv!=null?[compEv]:[])]}); }
     // допрос убийцы: после поворота герой сажает его в допросную и давит
-    if(I.clicked&&!I.grill&&R()<0.3){ I.grill=true; const ok=flipOk(R()<0.4+sk.chars*0.04);
+    if(I.clicked&&!I.grill&&R()<0.3){ I.grill=true; const ok=flipOk(L()<0.4+sk.chars*0.04);
       if(!ok) alert++;
       return ev({t,who:'герой',id:'grill',ok,text:ok?'на допросе убийца проговаривается':'убийца молчит на допросе',give:ok?['знает_цель_злодея']:[],need:['знает_убийцу'],src:[I.clickEv]}); }
     // подкуп полиции: убийца покупает участок, и арестовать его будет некому
@@ -194,7 +199,7 @@ function run(o){
       return ev({t,who:'злодей',id:'threat',k,ok:true,text:'люди убийцы давят на героя',give:['слуги_рядом'],need:[],src:[...lastV,...alertSrc.splice(0)]}); }
     // погоня: герой садится на хвост людям убийцы; пойманный громила рассказывает, что видел
     if(!I.chase&&has('слуги_рядом')&&x>=0.25&&x<0.85&&R()<0.4){ I.chase=true; const kind=pickMinion(actOf(t));
-      const b=encounter(R,H,kind,{genre:o.genre,act:actOf(t),mods:{comp:has('есть_попутчик'),bond:has('дружба_крепче'),hardened:has('герой_закалён')}});
+      const b=encounter(L,H,kind,{genre:o.genre,act:actOf(t),mods:{comp:has('есть_попутчик'),bond:has('дружба_крепче'),hardened:has('герой_закалён')}});
       battles.push(b); flipB(b); const win=b.win; if(b.res==='lose') wounds++;
       const tell=win&&!has('улика:WIT')&&!has('знает_убийцу');
       const give=win?(tell?['улика:WIT']:['герой_закалён']):b.res==='draw'?[]:['герой_ранен'], drop=['слуги_рядом'];
@@ -242,7 +247,7 @@ function run(o){
         return ev({t,who:'автор',id:'hurdle',text:HURDLE[f],give:['помеха:'+f],need:[],src:lastV}); }
       // 3) столкнуть со слугами: исход станет фактом
       if(has('слуги_рядом')){ const kind=pickMinion(actOf(t));
-        const b=encounter(R,H,kind,{genre:o.genre,act:actOf(t),mods:{comp:has('есть_попутчик'),bond:has('дружба_крепче'),hardened:has('герой_закалён')}});
+        const b=encounter(L,H,kind,{genre:o.genre,act:actOf(t),mods:{comp:has('есть_попутчик'),bond:has('дружба_крепче'),hardened:has('герой_закалён')}});
         battles.push(b); flipB(b); const win=b.win; if(b.res==='lose'){wounds++;}
         const pr=useful().size&&heroActs.some(a=>a.need.includes('есть_пленный')&&a.give.some(g=>useful().has(g)))&&!has('есть_пленный');
         const give=win?[pr?'есть_пленный':'герой_закалён']:b.res==='draw'?[]:['герой_ранен']; const drop=['слуги_рядом'];
@@ -259,7 +264,7 @@ function run(o){
   function clash(t,final){
     const mods={means:has('есть_средство'),army:has('есть_войско')||has('есть_союзник'),comp:has('есть_попутчик'),bond:has('дружба_крепче'),
       hardened:has('герой_закалён'),knowsGoal:has('знает_цель_злодея')||has('есть_план_логова'),vpower:vStep};
-    const b=encounter(R,H,'boss',{act:2,villain:V,pv:o.pv||0,mods}); battles.push(b);
+    const b=encounter(L,H,'boss',{act:2,villain:V,pv:o.pv||0,mods}); battles.push(b);
     const fe=o.forceEnd; if(fe){ b.win=fe==='win'; b.res=fe; } else flipB(b); const win=b.win; if(o.compDies) b.compDied=true;
     let fate=null; if(win&&o.fateOf) fate=o.fateOf(has('знает_цель_злодея'),R);
     const used=[...new Set([...goalFacts,'дружба_крепче','герой_закалён','есть_план_логова','знает_цель_злодея','есть_попутчик',...(DET?['улика:PHYS','улика:OBJ','улика:WIT','подброшено','полиция_куплена','честный_коп']:[])])].filter(has);
