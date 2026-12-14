@@ -46,7 +46,9 @@ local function trace(v)
      p.effect=true dst.reason=true
      if long then p.long=true end
     end
-   elseif p.kind=='condition' or p.kind=='turn' then sources(p.id,dst,p.title) end
+   elseif p.kind=='condition' or p.kind=='turn' then sources(p.id,dst,p.title)
+   -- Сцена за кадром (e3core.extra) — не карточка: нить идёт сквозь неё к её причинам.
+   elseif p.status=='offstage' then sources(p.id,dst,label or e.label) end
   end
  end
  for _,id in ipairs(v.lived) do sources(id,v.nodes[id]) end

@@ -19,6 +19,7 @@
 local cast=require 'sim.e3cast'
 local pack=require 'sim.e3pack'
 local details=require 'sim.e3beats'
+local arcs=require 'sim.e3arcs' -- глубина замысла: подготовки злодея, запасные планы, попутчики
 local W=require 'sim.e3words'   -- шаблоны текста: падежи и род ({hero.gen}, {hero?m|f})
 
 -- Глубокая копия таблицы данных: шаблоны заполняются в копии, а не в общем e3cast.
@@ -90,6 +91,17 @@ local function quest(g,seed)
  p.actions[#p.actions+1]={id='contact',name=link[2],text=h[1]..' '..link[3]..'.',skill='dia',
   need={'знает_логово'},test={'trace/знает_логово',link[1]},observer='lead',
   target='внутри_логова',channel='слухи',unlock=true}
+ -- Глубина замысла (sim/e3arcs.lua): ядро возьмёт столько, сколько велят Сюжет и
+ -- Персонажи (sim/e3plan.lua, sim/e3party.lua). Тексты шагов — «имя + что делает».
+ local a,pv=arcs[g],arcs[g].vill[i]
+ p.other.preps={}
+ for _,x in ipairs(pv.preps) do
+  p.other.preps[#p.other.preps+1]={id=x[1],name=x[2],text=z[1]..' '..x[3]..'.',rumor=x[4],
+   backup={a.text.backupName,z[1]..' '..x[5]..'.'}}
+ end
+ p.other.backup={{a.text.backupName,z[1]..' '..pv.backup[1]..'.'},{a.text.backupName,z[1]..' '..pv.backup[2]..'.'}}
+ for _,k in ipairs({'foil','trap','haste','retarget','ambush'}) do p.other[k]=copy(a.text[k]) end
+ p.party=copy(a.party)
  -- Падежи и род: все шаблоны пакета заполняются один раз, ядро получает готовые строки.
  return W.deep(p,{hero=W.forms(p.lead.name,p.lead.g),enemy=W.forms(p.other.name,p.other.g)})
 end
@@ -184,6 +196,15 @@ local function sample(g)
     recover=a[7] and {'Попутка','Лиза отдаёт последние деньги за место в попутной машине.','деньги'} or nil}
   end
  end
+ -- Глубина замысла (sim/e3arcs.lua): подготовки среды, запасные ходы, попутчики Лизы.
+ local a=arcs[g]
+ p.other.preps={}
+ for _,x in ipairs(a.plan.preps) do
+  p.other.preps[#p.other.preps+1]={id=x[1],name=x[2],text=x[3],rumor=x[4],backup={a.text.backupName,x[5]}}
+ end
+ p.other.backup={{a.text.backupName,a.plan.backup[1]},{a.text.backupName,a.plan.backup[2]}}
+ for _,k in ipairs({'foil','trap','haste','retarget','ambush'}) do p.other[k]=copy(a.text[k]) end
+ p.party=copy(a.party)
  if not solo then
   p.actions[#p.actions+1]={id='ride',name='Вместе с отцом',text='Отец предлагает Лизе ехать вместе.',
    target='route',test={'trace/company','invite'},need={'company'},observer='lead',skill='dia',channel='слухи',unlock=true}

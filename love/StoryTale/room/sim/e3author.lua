@@ -97,6 +97,8 @@ end
 --------------------------------------------------------------------------------
 function A.afterStep(v,p,n,k,f)
  local s=p.other.steps[k]
+ -- Сорванный шаг без запасного плана (Сюжет ≥ 40, e3plan) — слуха о нём нет: не вышло.
+ if f.value==false then return end
  if k>=3 or not s.public or not room(v,p) or roll(v,'react',k)>=A.skill(v,'char')/100 then return end
  local core=C()
  for _,c in ipairs(p.lead.needs) do

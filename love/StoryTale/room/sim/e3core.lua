@@ -7,10 +7,14 @@
 -- устаревших знаний и гонки с планом противника.
 --
 -- Главное правило E3.1 (решение Редколлегии после ревью 14.12.2026):
---   НАВЫКИ АВТОРА НЕ ВЛИЯЮТ НА ИСХОД. Этот файл читает только мир пакета, выборы игрока,
+--   НАВЫКИ ПОДАЧИ НЕ ВЛИЯЮТ НА ИСХОД. Этот файл читает только мир пакета, выборы игрока,
 --   уклон финала (args[17]) и ключевую случайность. Навыки автора читает лишь
 --   sim/e3author.lua, а его сцены пишут факты, которые мир не читает (или повторяют
 --   уже истинный факт новой версией). Проверка: lab.lua stats() — доля побед по уровням навыка.
+--   Исключение (решение PV 14.12.2026): Сюжет и Персонажи решают, ЧТО автор вписал в
+--   паспорт до симуляции — длину плана злодея (sim/e3plan.lua) и попутчиков (sim/e3party.lua).
+--   Это устройство мира, а не броски; доля побед от них тоже не зависит (lab.lua depthStats).
+--   Креативность, Диалоги и Стиль — только подача (тест skillInvariance).
 --
 -- Связи:
 --   sim/e3.lua         — точка входа, вызывает M.new и M.choose, строит timeline и снимок;
@@ -29,6 +33,8 @@
 
 local A=require 'sim.e3author'
 local F=require 'sim.e3fates'   -- судьбы: источники тяжёлых потерь (заложник, предательство…)
+local P=require 'sim.e3plan'    -- план злодея по Сюжету: подготовки, запасные планы, ответ на след
+local Q=require 'sim.e3party'   -- попутчики по Персонажам: желание, спор, уход/предательство/жертва
 local M={}
 
 -- Константы мира. Предварительные, подбирались по статистике lab.lua stats() (см. docs/e3-contract.md).
@@ -95,7 +101,11 @@ M.give=give
 --------------------------------------------------------------------------------
 local function put(v,n,key,value,audience)
  local id=#v.history+1
- local f={id=id,key=key,value=value,source=n.id,tick=#v.lived,previous=v.world[key],readers=audience}
+ -- Такт версии = такт сцены-источника. Сцена за кадром (M.extra) живёт между карточками
+ -- (дробный такт); прожитая сцена может дописать факт и после того, как за ней прожиты
+ -- другие (шаг злодея → запасной план → заложник шага 2, e3fates.step).
+ local live=n.status=='lived' or n.status=='offstage'
+ local f={id=id,key=key,value=value,source=n.id,tick=live and n.tick or #v.lived,previous=v.world[key],readers=audience}
  v.history[id]=f
  v.world[key]=id
  n.writes[#n.writes+1]=id
@@ -143,6 +153,23 @@ local function live(v,n,id,skill)
 end
 M.live=live
 
+--------------------------------------------------------------------------------
+-- extra: мировая сцена глубины замысла (подготовка и запасной план злодея, ответ на след,
+-- попутчики). В мире она случается всегда (факты те же), а карточкой становится, только
+-- если есть место под потолком 20 с учётом запаса будущих мировых сцен (M.reserve).
+-- Иначе — «за кадром»: status='offstage', узел и рёбра есть в графе, карточки нет; такт
+-- дробный (между карточками), чтобы причины оставались в прошлом. Это подача, не исход:
+-- мир не читает, карточка это или нет. Вход/выход: узел n (тот же), key и skill — как у live.
+--------------------------------------------------------------------------------
+function M.extra(v,p,n,key,skill)
+ if #v.lived+1+M.reserve(v,p)<=CEILING then return live(v,n,key,skill) end
+ v.offstage=(v.offstage or 0)+1
+ n.status='offstage' n.offstage=true n.tick=#v.lived+v.offstage/64 n.appears=#v.lived
+ n.ok=n.ok~=false n.action=key n.skill=skill
+ n.tier=n.tier or A.tier(v,skill,key)
+ return n
+end
+
 -- Запас мировых сцен до конца истории (строгая верхняя граница). Нужен автору, чтобы его
 -- необязательные сцены никогда не вытеснили мир за потолок 20. См. e3author.room.
 function M.reserve(v,p)
@@ -153,7 +180,8 @@ function M.reserve(v,p)
   -- +1: сцена смены плана сильного автора (e3author.recovery) не входит в spent.
   if not holds(v,c[1]) then r=r+SCENES+1-v.spent[c[1]] end
  end
- return r
+ -- Глубина замысла: несделанные подготовки злодея и сцены попутчиков (e3plan, e3party).
+ return r+P.reserve(v)+Q.reserve(v)
 end
 
 --------------------------------------------------------------------------------
@@ -264,11 +292,23 @@ local function step(v,p,k)
  if k>1 then use(v,n,knows(v,'plan'..(k-1)),'need',p.other.steps[k-1].name) end
  if k==3 then
   for _,id in ipairs(v.alarm) do use(v,n,v.history[id],'trace','заметил след') end
+  P.completion(v,p,n)   -- развязка опирается на подготовки (Сюжет ≥ 40)
+ else
+  P.stage(v,p,n,k)      -- шаг акта опирается на подготовки этого акта (Сюжет ≥ 40)
  end
- local f=put(v,n,'plan'..k,true,s.public and {'lead','other'} or {'other'})
+ -- Сюжет ≥ 40: герой мог сорвать шаг 1–2 (слабое место уже у него). Тогда факт шага —
+ -- false, а дальше запасной план злодея (новая сцена восстанавливает факт) или отставание.
+ local audience=s.public and {'lead','other'} or {'other'}
+ local foiled=k<3 and P.foil(v,p,n,'plan'..k)
+ local f=put(v,n,'plan'..k,not foiled,audience)
+ local giver=not foiled and n
+ if foiled then
+  local b=p.other.backup and p.other.backup[k]
+  giver=P.after(v,p,n,'plan'..k,f,b or {'Запасной план',s.text},audience)
+ end
  for _,x in ipairs(s.set or {}) do put(v,n,x[1],x[2],x[3]) end
  local c=v.bad.conditions['plan'..k]
- if c then edge(v,n.id,c,'give',v.nodes[c].title,true) v.nodes[c].source=n.id end
+ if c and giver then edge(v,giver.id,c,'give',v.nodes[c].title,true) v.nodes[c].source=giver.id end
  v.stepNode[k]=n.id v.nextStep=k+1
  F.step(v,p,n,k)   -- поворот акта 2: заложник или предательство (e3fates)
  A.afterStep(v,p,n,k,f)
@@ -279,6 +319,7 @@ end
 -- В актах 1–2 шаг k допускается только в акте k (раньше — нельзя, позже — его делает actEnd).
 -- Возвращает true, если план противника завершён (история кончена).
 local function clock(v,p,act)
+ P.clock(v,p,act)   -- подготовки злодея, чей срок наступил (Сюжет ≥ 40)
  local k=v.nextStep
  if k<=3 and k<=act and v.due[k] and v.beat>v.due[k] then step(v,p,k) end
  return v.stepNode[3]~=nil
@@ -336,7 +377,8 @@ local function succeed(v,p,r,n,key)
    use(v,x,done,'need','уже было')
    v.clashes[#v.clashes+1]=barrier.id
    -- Стычка может стоить спутника (судьба ally, e3fates.conflict) — тогда раны нет.
-   if not F.conflict(v,p,x,barrier) and p.other.channel=='шум' and p.wound and rnd(v,'wound',key)<.5 then
+   -- Верный попутчик в стычке акта 3 может закрыть героя собой (e3party.clash).
+   if not Q.clash(v,p,x) and not F.conflict(v,p,x,barrier) and p.other.channel=='шум' and p.wound and rnd(v,'wound',key)<.5 then
     x.body=x.body..' '..p.wound
     v.wounded=lose(v,p,x,key,p.woundKind or 'рана').id
    end
@@ -346,6 +388,9 @@ local function succeed(v,p,r,n,key)
    v.nodes[n.target].source=x.id
    n=x
   end
+  -- Сюжет ≥ 70: злодей отвечает на след (спешка, засада, смена цели). После преграды и
+  -- обхода, чтобы запас карточек (M.reserve) уже учитывал их как прожитые.
+  P.react(v,p,trace,key)
  end
  return true,n,done
 end
@@ -406,12 +451,15 @@ local function attempt(v,p,r,act,why,n,motive)
  -- причинную смену плана отдельной сценой, слабый — наивное совпадение «по счастливой
  -- случайности» прямо в этой сцене (рояль, −20 к ценности карточки). Исход одинаков.
  -- Непоправимый срыв — честная неудача, следующая попытка опирается на неё.
+ -- Засада злодея (Сюжет ≥ 70, e3plan.react): поступок в его канале честно срывается.
+ if P.trap(v,p,r,n) then return false,n,put(v,n,'failed/'..key,r.id,{'lead'}) end
  if not r.unlock and rnd(v,'fail',r.id)<FAIL then
   if rnd(v,'recover',r.id)<.5 then
    -- Срыв, который мир исправит в этом же такте: факт мира slip/<цель> (его читает только
-   -- подача автора — e3author.recovery; мир и судьбы его не читают).
+   -- подача автора — e3author.recovery; мир и судьбы его не читают). Если рядом попутчик
+   -- (Персонажи ≥ 40), выручает он (e3party.help) — тоже только подача.
    local slip=put(v,n,'slip/'..key,r.id,{'lead'})
-   n=A.recovery(v,p,r,n,key,slip)
+   n=Q.help(v,p,n) or A.recovery(v,p,r,n,key,slip)
   else
    n.ok=false n.failed=true
    n.body=A.failText(v,r,n)
@@ -527,11 +575,18 @@ local function finale(v,p,open)
  -- Спасённый заложник — тоже часть ответа «чем кончилось» (последняя версия факта stake).
  if v.hostage and not open then use(v,n,knows(v,'hostage'),'trace','заложник') end
  if v.rescued then use(v,n,knows(v,'rescue'),'bypass','случайность') end
+ -- Подмога верного попутчика дала лишний такт — тоже часть ответа «чем кончилось».
+ for _,id in ipairs(v.helps) do use(v,n,v.history[id],'bypass','подмога') end
+ -- Глубина замысла в ответе «чем кончилось»: сорванные героем шаги злодея (почему у героя
+ -- было время) и где теперь каждый попутчик (ушёл, остался). Иначе эти сцены — вода.
+ P.final(v,p,n)
+ Q.final(v,p,n)
  put(v,n,'outcome',class,{'lead','other'})
  -- Открытый финал не закрывает ни одну цель (ревью Codex): исход повис.
  if open then elseif win then v.nodes[v.good.goal].closedBy=n.id elseif v.bad.goal then v.nodes[v.bad.goal].closedBy=n.id end
  v.final=n.id v.ending=class
- v.outcome={class=class,win=win,goal=goal,threat=threat,cost=cost,heavy=heavy,losses=#v.cost,fate=fate,beat=v.beat,due=v.due[3],alarm=#v.alarm}
+ v.outcome={class=class,win=win,goal=goal,threat=threat,cost=cost,heavy=heavy,losses=#v.cost,fate=fate,beat=v.beat,due=v.due[3],alarm=#v.alarm,
+  lag=v.lag,haste=v.haste}
 end
 
 --------------------------------------------------------------------------------
@@ -544,12 +599,15 @@ function M.new(p,args)
   nodes={},edges={},lived={},path={},picks={},choices={},syn={},options={},
   spent={},tried={},alarm={},cost={},fates={},clashes={},motive={},stepNode={},due={},nextStep=1,beat=0,
   hero=p.lead.name,enemy=p.other.name,heroG=p.lead.g or 'm',enemyG=p.other.g or 'm',title=p.title,intro=p.intro,ending='-',packVersion=p.version,
-  format=p.format,visualSeed=(args[2]*97+41)%2147483647,exposure=0,conflicts=0}
+  format=p.format,visualSeed=(args[2]*97+41)%2147483647,exposure=0,conflicts=0,design={}}
  for _,c in ipairs(p.lead.needs) do v.spent[c[1]]=0 end
  v.good=actor(v,p.lead,'герой',p.lead.needs)
  local keys={}
  for k=1,3 do keys[k]={'plan'..k,p.other.steps[k].name} end
  v.bad=actor(v,p.other,p.other.role,keys)
+ -- Глубина замысла по Сюжету и Персонажам: что автор вписал в паспорт до симуляции.
+ P.design(v,p)
+ Q.design(v,p)
  -- Исходные сведения паспорта — от отдельного корня «мир», а не от противника.
  local root=node(v,'premise','мир','Исходные обстоятельства',p.intro)
  v.premise=root.id
@@ -564,6 +622,11 @@ end
 --------------------------------------------------------------------------------
 function M.choose(v,p,k)
  assert(v.packVersion==p.version,'E3 pack version mismatch')
+ -- Идея, начатая до глубины замысла (нет v.design): продолжается как Сюжет и Персонажи < 40.
+ if not v.design then
+  v.design={plot=0,steps=3,backups=0,foil=false,react=false,cast=0,companions=0}
+  v.preps,v.weak,v.lag,v.haste,v.backups,v.reacts,v.party,v.helps={},{},0,0,0,0,{},{}
+ end
  local act=#v.path+1
  local o=assert(v.options[k],'invalid E3 choice')
  local r=p.actions[o.rule]
@@ -571,7 +634,7 @@ function M.choose(v,p,k)
  local start=v.beat
  -- Расписание противника на этот акт. Шаг act в актах 1–2: через 0–2 такта от начала акта.
  -- Завершение (акт 3): через 1–4 такта, раньше на заметенные следы (до 2) и с уклоном финала.
- if act<3 then v.due[act]=start+math.floor(rnd(v,'due',act)*3)
+ if act<3 then v.due[act]=start+math.floor(rnd(v,'due',act)*3) P.due(v,act,start)
  else
   -- Уклон финала (args[17]): +1 — к трагедии (противник спешит), −1 — к триумфу.
   -- Не приказ: победа остаётся возможной (решение PV 14.12.2026). Пока его никто не задаёт.
@@ -579,6 +642,10 @@ function M.choose(v,p,k)
   -- Мрачность жанра p.tone (0..1): с этой вероятностью противник успевает на такт раньше.
   local dark=(rnd(v,'tone')<(p.tone or 0) and 1 or 0)+(rnd(v,'tone',2)<(p.tone or 0)*.5 and 1 or 0)+F.due(v,p)
   v.due[3]=start+math.max(0,2+math.floor(rnd(v,'due',3)*4)-math.min(2,#v.alarm)-math.floor(bias+.5)-dark)
+  -- План по Сюжету (e3plan): длинный план зреет дольше (SLACK), сорванные шаги без
+  -- запасного плана задерживают развязку (lag), ответы на след торопят её (haste),
+  -- выполненные подготовки приближают её (ripe).
+  v.due[3]=v.due[3]+P.SLACK[v.design.plot]+v.lag-v.haste-P.ripe(v)
  end
  local a=live(v,v.nodes[o.event],r.id,r.skill)
  a.choice=act a.others={}
@@ -587,10 +654,14 @@ function M.choose(v,p,k)
  end
  for _,e in ipairs(v.edges) do if e.from==a.id then e.resolved=a.tick end end
  edge(v,v.good.goal,a.id,'need','намерение',false,'intent')
+ -- Попутчики (Персонажи ≥ 40): появляются после выбора акта 1; в акте 3 решается их арка.
+ if act==1 then Q.join(v,p,a) elseif act==3 then Q.act3(v,p,a,r.channel) end
  v.line=r.target   -- цель акта: по ней автор пишет сцены конца акта (e3author.actEnd)
  local state=pursue(v,p,r.target,act,r,a)
  if act<3 then
+  if state~='over' then P.flush(v,p,act) end   -- подготовки акта — до его основного шага
   if state~='over' and v.nextStep<=act then step(v,p,act) end
+  Q.actEnd(v,p,act,a,r.channel)                -- отношение попутчиков к выбору акта
  elseif state~='over' then
   -- Акт 3: герой сам добивается оставшихся целей, пока противник не завершит план.
   for _,c in ipairs(p.lead.needs) do
