@@ -126,7 +126,10 @@ end
 
 --------------------------------------------------------------------------------
 -- skillInvariance (ревью Codex 14.12.2026): одно зерно, одни и те же поступки героя,
--- разные навыки автора → мир обязан совпасть ПОШТУЧНО: факты мира, такт, срок противника,
+-- разные навыки ПОДАЧИ (Креативность, Диалоги, Стиль) при тех же Сюжете и Персонажах
+-- → мир обязан совпасть ПОШТУЧНО. Сюжет и Персонажи с 14.12.2026 задают устройство мира
+-- (план злодея, попутчики — sim/e3plan.lua, sim/e3party.lua), поэтому пары перебираются
+-- при пяти фиксированных сочетаниях Сюжет/Персонажи (обе ступени < 40, 40–69, ≥ 70 и смеси): факты мира, такт, срок противника,
 -- класс финала, судьбы, потери. Средний процент побед такие утечки не ловит.
 -- Поступок выбирается по id: первый (с поворотом по зерну) из вариантов слабого автора,
 -- который есть и у сильного (ширина развилки и minChar зависят от навыка). Нет общего — пропуск.
@@ -142,8 +145,15 @@ local function fingerprint(v)
 end
 local function skillInvariance()
  local pairsDone=0
- local skills={{{0,0,0,0,0},{100,100,100,100,100}},{{10,90,10,90,10},{90,10,90,10,90}},{{30,30,30,30,30},{70,70,70,70,70}}}
- for g=1,5 do for seed=1,40 do for _,sp in ipairs(skills) do
+ -- Пары подачи {Креативность, Диалоги, Стиль}; в паспорт они встают вокруг Сюжета и Персонажей.
+ local looks={{{0,0,0},{100,100,100}},{{10,90,10},{90,10,90}},{{30,30,30},{70,70,70}}}
+ local depth={{0,0},{55,55},{90,90},{90,10},{10,90}}
+ local skills={}
+ for _,d in ipairs(depth) do for _,l in ipairs(looks) do
+  local a,b=l[1],l[2]
+  skills[#skills+1]={{a[1],d[1],d[2],a[2],a[3]},{b[1],d[1],d[2],b[2],b[3]}}
+ end end
+ for g=1,5 do for seed=1,16 do for _,sp in ipairs(skills) do
   local a,b=start(g,seed*131,sp[1],'open'),start(g,seed*131,sp[2],'open')
   local ok=true
   for act=1,3 do
@@ -163,6 +173,39 @@ local function skillInvariance()
   end
  end end end
  return pairsDone
+end
+
+--------------------------------------------------------------------------------
+-- depthStructure: пороги PV 14.12.2026 соблюдены. Сюжет < 40 — ровно три шага и ни одного
+-- срыва/запасного плана/ответа; 40–69 — 4–5 шагов, ≤ 1 запасного, без ответов на след;
+-- ≥ 70 — 5–6 шагов, ≤ 2 запасных, ≤ 2 ответов. Персонажи < 40 — никого; 40–69 — ровно
+-- один без споров, предательства и жертвы; ≥ 70 — один-два. Возвращает число историй.
+--------------------------------------------------------------------------------
+local function depthStructure()
+ local done=0
+ for g=1,5 do for seed=1,24 do for _,lv in ipairs({10,55,90}) do
+  local v=start(g,seed*7717,{50,lv,lv,50,50},'open')
+  for act=1,3 do v=engine.choose(v,1+(act*seed)%#v.options) end
+  check(v)
+  local d=v.design
+  local steps,backs,reacts,argues=0,0,0,0
+  for _,n in ipairs(v.nodes) do
+   if n.status=='lived' or n.status=='offstage' then
+    if n.prep or n.step then steps=steps+1 end
+    if n.backup then backs=backs+1 end
+    if n.reactKind then reacts=reacts+1 end
+    if n.party and n.why=='спор' then argues=argues+1 end
+   end
+  end
+  -- Завершение плана (шаг 3) случается, только если герой не успел раньше.
+  steps=steps+(v.stepNode[3] and 0 or 1)
+  if lv<40 then assert(d.plot==0 and d.steps==3 and steps==3 and backs==0 and reacts==0 and v.lag==0 and d.companions==0 and #v.party==0)
+  elseif lv<70 then assert(d.plot==1 and d.steps>=4 and d.steps<=5 and steps==d.steps and backs<=1 and reacts==0 and d.companions==1 and argues==0)
+   for _,m in ipairs(v.party) do assert(m.state~='betrayed' and m.state~='dead') end
+  else assert(d.plot==2 and d.steps>=5 and d.steps<=6 and steps==d.steps and backs<=2 and reacts<=2 and d.companions>=1 and d.companions<=2) end
+  done=done+1
+ end end end
+ return done
 end
 
 -- Потолок 20 карточек на крайних сочетаниях навыков и форматов (check проверяет #cards<=20).
@@ -254,9 +297,10 @@ function verify()
  assert(mistakes>0,'missing false belief test')
  local names=declension()
  local same=skillInvariance()
+ local deep=depthStructure()
  local most=ceilingExtremes()
  local key=hash(run(2,973,10,10,10,10,10,'121','open'))
- return ('E3 OK %d stories, %d branch leaves, %d outdated beliefs, %d skill pairs same world, max %d cards, %d names declined, parity=%d'):format(total,branches,mistakes,same,most,names,key)
+ return ('E3 OK %d stories, %d branch leaves, %d outdated beliefs, %d skill pairs same world, %d depth checks, max %d cards, %d names declined, parity=%d'):format(total,branches,mistakes,same,deep,most,names,key)
 end
 
 --------------------------------------------------------------------------------
@@ -419,5 +463,63 @@ function stats(version,n)
  local lo,hi=1,0
  for _,w in pairs(skillWins) do lo=math.min(lo,w/(5*n)) hi=math.max(hi,w/(5*n)) end
  out[#out+1]=('итог: доля побед по уровням навыка от %.0f%% до %.0f%% (разброс %.0f п.п.)'):format(100*lo,100*hi,100*(hi-lo))
+ return table.concat(out,'\n')
+end
+
+--------------------------------------------------------------------------------
+-- depthStats (python e3.py --depth N): Сюжет и Персонажи по ступеням (<40, 40–69, ≥70)
+-- при Креативности, Диалогах и Стиле = 50. Главная проверка: доля побед не зависит от
+-- ступени (строки «итог»). Ещё — что именно происходит: шагов плана, сорвано, запасных,
+-- отставаний, ответов злодея; попутчиков, уходов, предательств, жертв, подмоги;
+-- сцен за кадром и карточек. Политика выбора та же, что в stats.
+--------------------------------------------------------------------------------
+function depthStats(n,worlds)
+ n=n or 300
+ local list={}
+ for w in (worlds or '1,2,3,4,5'):gmatch('%d+') do list[#list+1]=tonumber(w) end
+ local out={'Глубина замысла · '..n..' историй на клетку · миры '..table.concat(list,',')}
+ local LV={10,55,90}
+ local cell={}
+ for pi,pl in ipairs(LV) do for ci,ch in ipairs(LV) do
+  local c={W=0,N=0,steps=0,foil=0,back=0,lag=0,react=0,comp=0,left=0,betr=0,dead=0,loyal=0,off=0,cards=0,cls={}}
+  for _,g in ipairs(list) do for seed=1,n do
+   local v=start(g,seed*104729,{50,pl,ch,50,50},'open')
+   for act=1,3 do v=engine.choose(v,1+(seed*7+act*13)%#v.options) end
+   c.N=c.N+1
+   if v.outcome.win then c.W=c.W+1 end
+   c.cls[v.ending]=(c.cls[v.ending] or 0)+1
+   c.steps=c.steps+v.design.steps c.lag=c.lag+v.lag c.react=c.react+v.reacts
+   c.comp=c.comp+#v.party c.cards=c.cards+#v.cards c.off=c.off+(v.offstage or 0)
+   for _,nd in ipairs(v.nodes) do
+    if nd.foiled then c.foil=c.foil+1 end
+    if nd.backup then c.back=c.back+1 end
+   end
+   for _,m in ipairs(v.party) do
+    if m.state=='left' then c.left=c.left+1 elseif m.state=='betrayed' then c.betr=c.betr+1
+    elseif m.state=='dead' then c.dead=c.dead+1 elseif m.state=='loyal' then c.loyal=c.loyal+1 end
+   end
+  end end
+  cell[pi..'/'..ci]=c
+  local cl={}
+  for k,x in pairs(c.cls) do cl[#cl+1]=('%s %d%%'):format(k,math.floor(100*x/c.N+.5)) end
+  table.sort(cl)
+  local N=c.N
+  out[#out+1]=('Сюжет %2d Персонажи %2d: побед %3.0f%% · шагов %.1f сорвано %.2f запасных %.2f отставаний %.2f ответов %.2f · попутчиков %.2f ушли %.2f предали %.2f погибли %.2f верны %.2f · за кадром %.2f карточек %.1f · %s'):format(
+   pl,ch,100*c.W/N,c.steps/N,c.foil/N,c.back/N,c.lag/N,c.react/N,c.comp/N,c.left/N,c.betr/N,c.dead/N,c.loyal/N,c.off/N,c.cards/N,table.concat(cl,', '))
+ end end
+ -- Итог: разброс доли побед по ступени Сюжета (Персонажи усреднены) и наоборот.
+ local function spread(byPlot)
+  local lo,hi=1,0
+  for i=1,3 do
+   local W,N=0,0
+   for j=1,3 do local c=byPlot and cell[i..'/'..j] or cell[j..'/'..i] W=W+c.W N=N+c.N end
+   lo=math.min(lo,W/N) hi=math.max(hi,W/N)
+  end
+  return lo,hi
+ end
+ local a,b=spread(true)
+ out[#out+1]=('итог Сюжет: доля побед по ступеням от %.0f%% до %.0f%% (разброс %.1f п.п.)'):format(100*a,100*b,100*(b-a))
+ a,b=spread(false)
+ out[#out+1]=('итог Персонажи: доля побед по ступеням от %.0f%% до %.0f%% (разброс %.1f п.п.)'):format(100*a,100*b,100*(b-a))
  return table.concat(out,'\n')
 end

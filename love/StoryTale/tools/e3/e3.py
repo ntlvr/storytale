@@ -201,6 +201,8 @@ def main(lua):
     p.add_argument('--audit',action='store_true',help='все комбинации выборов одного паспорта')
     p.add_argument('--audit-all',type=int,nargs='?',const=30,help='сводка аудита по N паспортам на клетку')
     p.add_argument('--stats',type=int,nargs='?',const=300,help='статистика по N историй на клетку')
+    p.add_argument('--depth',type=int,nargs='?',const=300,help='Сюжет и Персонажи по ступеням: N историй на клетку')
+    p.add_argument('--worlds',default='1,2,3,4,5',help='миры для --depth через запятую')
     p.add_argument('--rebase',action='store_true',help='переписать эталон baseline.txt')
     args=p.parse_args()
     global VER
@@ -216,6 +218,8 @@ def main(lua):
         (ROOT/'baseline.txt').write_text(lua.eval('return baseline()').decode()+'\n',encoding='utf8')
         print('Эталон записан в',ROOT/'baseline.txt','— перенеси его в StoryTale/tools/e3/baseline.txt')
         return
+    if args.depth:
+        return save_text(lua.eval(f"return depthStats({args.depth},'{args.worlds}')").decode(),f"depth-{args.depth}")
     if args.stats:
         return save_text(lua.eval(f'return stats({VER},{args.stats})').decode(),f"stats-E3.{VER[1]}-{args.stats}")
     if args.audit_all:
