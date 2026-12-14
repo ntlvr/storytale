@@ -24,7 +24,9 @@ local function selectScenes(v,act)
  local candidates={}
  for _,id in ipairs(v.lived) do
   local n=v.nodes[id]
-  if n.act==act then
+  -- В синопсис идут только карточки рукописи (отбор e3result.pick); остальные прожитые
+  -- сцены есть в графе, но пересказываются через свои карточки-следствия.
+  if n.act==act and n.card then
    assert(eligible(v,n),'E3 missing narrative cause')
    local required=n.choice or n.turn or n.kind=='final'
    -- n.fate — сцена судьбы (sim/e3fates.lua): без неё кода финала («друг, продавший героя…»)
@@ -50,7 +52,7 @@ local function selectScenes(v,act)
   local n=used[i]
   if n.kind=='bypass' and n.reads[1] then
    local cause=v.nodes[v.history[n.reads[1]].source]
-   if not included[cause.id] and cause.act==act then
+   if not included[cause.id] and cause.act==act and cause.card then
     -- Сцена потери (рана, гибель спутника) не выпадает: ради неё абзац может стать длиннее.
     if #used<4 or v.lossNodes[n.id] then used[#used+1]=cause else table.remove(used,i) end
    end
