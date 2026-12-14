@@ -6,59 +6,86 @@
 //   v80 (PV: «тут 4 шага, а у нас 15»): сцены больше НЕ свёрнуты — каждая карточка истории отдельным узлом
 //   цепочкой по выбранной ветке (подпись «сцена N · такт T»), развилки встают между ними в своём месте.
 //   Подписи в 2 строки (~24 знака), полный текст по наведению. Цвета — переменные темы (светлая и тёмная).
-// Раскладка: обычная «по листьям» — каждый лист (✕-ветка с «было бы», финал) получает свою колонку слева направо,
-//   родитель встаёт по центру над детьми. Так ветки не пересекаются; ширина = число листьев (до 7 при 3×3 развилках),
-//   поэтому схема прокручивается вбок, а не сжимается (иначе текст нечитаем).
-// Вход: F — идея: F.cards с ft/fa/fb, F.e2path [{t, act, opts, pick, by, alts}]. Выход: HTML со <svg>.
+//   v81 (PV: «в движке тоже развилки — нашёл или не нашёл улику»): РАЗВИЛКИ СУДЬБЫ — исходы кубика движка (попытка
+//   героя, допрос, стычка, финал; F.e2fate из 09b-idea-e2.js e2Fate). У такой сцены серый ромб ◆ и подпись исхода,
+//   а сбоку бледный узел ◇ «если бы …» — честный перепрогон с перевёрнутым исходом (по наведению — что было бы дальше).
+//   Сорвавшиеся попытки (F.e2fail) — тоже узлы цепочки (синопсис их не пишет, карточек у них нет).
+//   Выбор игрока — красное (✔/✕, «развилка N»), судьба — серое (◆/◇): их не спутать.
+// Раскладка (v81): главная ветка — прямой столб; ответвления — в ближайшую свободную колонку на своей глубине:
+//   непринятые дороги левее выбранной — влево, правее — вправо, «если бы» судьбы — вправо. Так ширина остаётся
+//   3–5 колонок даже при 15 развилках судьбы; на узком экране — прокрутка вбок.
+// Вход: F — идея: F.cards с ft/fa/fb/fe, F.e2path [{t, act, opts, pick, by, alts}], F.e2fate, F.e2fail. Выход: HTML со <svg>.
 // Зовёт окно «Идея готова» (ниже, kind 'battle'). В LÖVE — тот же список узлов {X,Y,label,kind} и рёбер.
 function e2FlowHTML(F){if(!F.cards.some(c=>c.fa!=null))return '';
  // 1) сюжетные карточки по порядку (связка — в акт соседа слева), без «вне сюжета»
  const story=[];let lastA=0;for(const c of F.cards){if(c.fa!=null){lastA=c.fa;story.push(Object.assign({},c,{_a:c.fa}))}else if(c.fb)story.push(Object.assign({},c,{_a:lastA}))}
+ // 1б) сорвавшиеся попытки — в сюжет по такту: после последней сцены с тактом ≤ такта попытки (акт = такт/5, формат book)
+ for(const x of (F.e2fail||[])){let at=0;story.forEach((c,j)=>{if(c.ft!=null&&c.ft<=x.t)at=j+1});
+  story.splice(Math.max(1,at),0,{name:x.text,txt:x.text,ft:x.t,fe:x.i,fail:1,_a:Math.min(2,Math.floor(x.t/5))})}
+ const FT=F.e2fate||{};
  // 2) режем сюжет развилками на сегменты: seg[0] — до первой развилки (корень), seg[k] — после k-й развилки
  const P=(F.e2path||[]),segs=P.map(()=>[]);segs.push([]);let k=0;
- for(const c of story){while(k<P.length&&(c._a>P[k].act||(c._a===P[k].act&&c.ft!=null&&c.ft>=P[k].t)))k++;segs[k].push(c)}
- const W=172,H=50,VG=26,HG=14,LH=H+VG,cut=(t,n)=>t.length>n?t.slice(0,n).replace(/\s\S*$/,'')+'…':t,sx=s=>esc(s);
+ // у сцены с тактом решает такт (акт абзаца синопсиса бывает сдвинут), у связки — акт
+ for(const c of story){while(k<P.length&&(c.ft!=null?c.ft>=P[k].t:c._a>P[k].act))k++;segs[k].push(c)}
+ const W=184,H=50,VG=26,HG=14,LH=H+VG,cut=(t,n)=>t.length>n?t.slice(0,n).replace(/\s\S*$/,'')+'…':t,sx=s=>esc(s);
  const wrap=t=>{t=String(t).replace(/^[^:]{2,14}: /,'');const a=cut(t,24),rest=t.slice(a.replace(/…$/,'').length).trim();return [a.replace(/…$/,''),rest?cut(rest,23):'']};
   // 3) дерево узлов {kind, label, tip, kids}: сцены сегмента 0 цепочкой (первая — корень) → дороги развилки 1 →
  //    у выбранной — сцены сегмента 1 цепочкой → дороги развилки 2 … → финал. kind: root/sc (сцена), on/off (дороги),
  //    ghost («было бы» под непринятой; у старых идей без alts нет), end (последняя сцена-финал).
- let num=0;const scene=c=>({kind:'sc',label:c.name,tip:c.txt||c.name,sub:'сцена '+(++num)+(c.fb?' · связка':c.ft!=null?' · такт '+c.ft:''),kids:[]});
+ // сцена; у сцены-исхода кубика (fate) подпись ◆ и бледный сосед ◇ «если бы» (kids[1], ставится в chain)
+ let num=0;const OUT=f=>f.b?(f.ok?'бой выигран':'бой проигран'):(f.ok?'удалось':'сорвалось'),
+  ALT=f=>f.b?(f.ok?'если бы проиграл':'если бы выиграл'):(f.ok?'если бы сорвалось':'если бы вышло');
+ const scene=c=>{const f=c.fe!=null?FT[c.fe]:null;
+  const n={kind:c.fail?'fx':'sc',label:c.name,tip:c.txt||c.name,sub:(c.fail?'попытка':'сцена '+(++num))+(c.fb?' · связка':c.ft!=null?' · такт '+c.ft:''),kids:[]};
+  if(f){n.sub+=' · ◆ '+OUT(f);n.fate=f;n.tip+='\n\n◆ Случай: '+OUT(f)+'. '+ALT(f)+':\n'+f.alt+(f.next?'\n\nДальше было бы:\n'+f.next:'')}return n};
+ const ghostOf=n=>({kind:'fq',label:n.fate.alt,tip:ALT(n.fate)+':\n'+n.fate.alt+(n.fate.next?'\n\nДальше было бы:\n'+n.fate.next:''),sub:'◇ '+ALT(n.fate),kids:[]});
  // та же сцена, что выбранная дорога? Дорога — это событие, которое сразу становится сценой («Тогда Эдвин…»), и без
  //   слияния узел повторялся бы дважды. Сравнение грубое: первые 3 слова дороги (без «тогда/однако/но») есть в тексте сцены.
  const norm=t=>String(t).toLowerCase().replace(/^[^:]{2,14}: /,'').replace(/[^а-яёa-z0-9 ]/g,' ').replace(/^\s*(тогда|однако|но|и)\s+/,'').trim();
  const same=(o,c)=>{const w=norm(o).split(/\s+/).slice(0,3).join(' ');return w.length>4&&norm(c.txt||c.name).includes(w)};
  // цепочка: каждая сцена — единственный ребёнок предыдущей; возвращает последний узел
- const chain=(par,L)=>{for(const c of L){const n=scene(c);par.kids.push(n);par=n}return par};
- const first=segs[0][0]||story[0];const root=first?scene(first):{kind:'sc',label:'Начало',sub:'начало',kids:[]};root.kind='root';
+ //   (сначала главный ребёнок, затем — «если бы» судьбы, если есть: раскладка ставит kids[mk] в столб)
+ const chain=(par,L)=>{for(const c of L){const n=scene(c);par.kids.push(n);if(n.fate)par.kids.push(ghostOf(n));par=n}return par};
+ const first=segs[0][0]||story[0];const root=first?scene(first):{kind:'sc',label:'Начало',sub:'начало',kids:[]};root.kind='root';root.fate=null;
  let cur=chain(root,(segs[0][0]?segs[0]:story).slice(1));
  P.forEach((f,i)=>{const kids=f.opts.map((o,j)=>{const on=j===f.pick,alt=f.alts&&f.alts[j];
    const n={kind:on?'on':'off',label:o,by:f.by,fk:i,kids:[],tip:on?(f.by==='герой'?'Решил герой':'Твой выбор')+': '+o:'Не выбрано: '+o};
    if(alt)n.kids.push({kind:'ghost',label:alt,tip:'Было бы, выбери ты «'+o+'»:\n'+alt,kids:[]});return n});
-  cur.kids.push(...kids);const on=kids[f.pick],L=segs[i+1].slice();
+  const m0=cur.kids.length;cur.kids.push(...kids);cur.mk=m0+f.pick;const on=kids[f.pick],L=segs[i+1].slice();
   // слияние: выбранная дорога и есть первая сцена после развилки — номер сцены и такт пишем в узел дороги
-  if(L[0]&&same(f.opts[f.pick],L[0])){const c=L.shift(),n=scene(c);on.sub=n.sub+' · '+(f.by==='герой'?'решил герой':'твой выбор');on.tip+='\n\n'+(c.txt||c.name)}
+  if(L[0]&&same(f.opts[f.pick],L[0])){const c=L.shift(),n=scene(c);on.sub=n.sub.replace(/ · такт \d+/,'').replace(/^(сцена \d+)/,'$1 · '+(f.by==='герой'?'решил герой':'твой выбор'));on.tip+='\n\n'+(c.txt||c.name)}
   cur=chain(on,L)});
  if(cur.kind==='sc'){cur.kind='end';cur.tip='Финал: '+(F.e2?F.e2.end:'')+'\n'+cur.tip}
- // 4) раскладка по листьям: col — колонка, d — глубина; X/Y — пиксели левого верхнего угла узла
- const all=[];let col=0;
- const lay=(n,d)=>{n.d=d;all.push(n);if(!n.kids.length)n.c=col++;else{n.kids.forEach(x=>lay(x,d+1));n.c=(n.kids[0].c+n.kids[n.kids.length-1].c)/2}};
- lay(root,0);for(const n of all){n.X=10+n.c*(W+HG);n.Y=22+n.d*LH}
+ // 4) раскладка: столб + ответвления. place(n, d, c, dir): узел на глубину d в колонку c (если занята — дальше в сторону dir).
+ //    Главный ребёнок (kids[mk], по умолчанию 0) — в ту же колонку; дети левее главного — влево, правее — вправо.
+ //    Главная ветка раскладывается раньше боковых, поэтому столб всегда прямой.
+ const all=[],occ=new Set,free=(d,c,dir)=>{while(occ.has(d+':'+c))c+=dir;return c};
+ const place=(n,d,c,dir)=>{n.d=d;n.c=free(d,c,dir);occ.add(d+':'+n.c);all.push(n);if(!n.kids.length)return;
+  const m=n.mk||0;place(n.kids[m],d+1,n.c,dir);
+  for(let j=m-1;j>=0;j--)place(n.kids[j],d+1,n.c-1,-1);
+  for(let j=m+1;j<n.kids.length;j++)if(n.kids[j].kind==='fq')later.push([n.kids[j],d+1,n.c+1]);else place(n.kids[j],d+1,n.c+1,1)};
+ // «если бы» судьбы ставим последними: непринятые дороги игрока и их «было бы» встают ровно под родителя,
+ //   а ◇ занимают то, что осталось справа
+ const later=[];place(root,0,0,1);for(const [n,d,c] of later)place(n,d,c,1);const minC=Math.min(...all.map(n=>n.c)),col=Math.max(...all.map(n=>n.c))-minC+1;
+ for(const n of all){n.X=10+(n.c-minC)*(W+HG);n.Y=22+n.d*LH}
  // 5) рёбра родитель → ребёнок: красные по выбранному пути, пунктир к непринятым, точки к «было бы»
  const E=[],N=[];
  for(const p of all)for(const n of p.kids){const x1=p.X+W/2,y1=p.Y+H,x2=n.X+W/2,y2=n.Y,my=(y1+y2)/2;
-  E.push(`<path class="${n.kind==='off'?'eo':n.kind==='ghost'?'eg':'ee'}" d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>`)}
+  E.push(`<path class="${n.kind==='off'?'eo':n.kind==='ghost'||n.kind==='fq'?'eg':'ee'}" d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>`)}
+ // серый ромб на ребре к сцене-исходу кубика: здесь судьба ветвится (выбор игрока — без ромба, красной подписью)
+ for(const n of all)if(n.fate&&n.d>0)E.push(`<path class="fd" d="M${n.X+W/2} ${n.Y-17}l7 7l-7 7l-7-7z"><title>Случай: ${OUT(n.fate)}</title></path>`);
  // подписи уровней: над каждой строкой дорог — «развилка N · акт»
  // подпись уровня развилки — над строкой её дорог (глубина выбранной дороги)
  all.filter(n=>n.kind==='on').forEach(n=>{const f=P[n.fk],i=n.fk;N.push(`<text class="tl" x="2" y="${n.Y-6}">развилка ${i+1} · акт ${['I','II','III'][f.act]||'I'}</text>`)});
- const SUB={root:n=>n.sub,sc:n=>n.sub,end:n=>n.sub+' · финал · '+sx((F.e2&&F.e2.end)||''),on:n=>n.sub||(n.by==='герой'?'решил герой':'твой выбор'),off:()=>'не выбрано',ghost:()=>'было бы · упущено'};
- for(const n of all){const [l1,l2]=wrap(n.label),cls={root:'nr',sc:'ns',on:'no',off:'nf',end:'ne',ghost:'ng'}[n.kind],tc=n.kind==='off'?' tx':n.kind==='ghost'?' tg':'';
-  N.push(`<g><title>${sx(n.tip||n.label)}</title><rect class="${cls}" x="${n.X}" y="${n.Y}" width="${W}" height="${H}" rx="${n.kind==='off'||n.kind==='ghost'?8:10}"/>`+
+ const SUB={root:n=>n.sub,sc:n=>n.sub,fx:n=>n.sub,fq:n=>n.sub,end:n=>n.sub+' · финал · '+sx((F.e2&&F.e2.end)||''),on:n=>n.sub||(n.by==='герой'?'решил герой':'твой выбор'),off:()=>'не выбрано',ghost:()=>'было бы · упущено'};
+ for(const n of all){const [l1,l2]=wrap(n.label),cls={root:'nr',sc:'ns',fx:'nx',on:'no',off:'nf',end:'ne',ghost:'ng',fq:'nq'}[n.kind],tc=n.kind==='off'?' tx':n.kind==='ghost'||n.kind==='fq'?' tg':'';
+  N.push(`<g><title>${sx(n.tip||n.label)}</title><rect class="${cls}" x="${n.X}" y="${n.Y}" width="${W}" height="${H}" rx="${n.kind==='off'||n.kind==='ghost'||n.kind==='fq'?8:10}"/>`+
    `<text class="tt${tc}" x="${n.X+10}" y="${n.Y+17}">${n.kind==='on'?'✔ ':n.kind==='off'?'✕ ':n.kind==='ghost'?'… ':''}${sx(l1)}</text>`+
    (l2?`<text class="tt${tc}" x="${n.X+10}" y="${n.Y+31}">${sx(l2)}</text>`:'')+
    `<text class="ts" x="${n.X+10}" y="${n.Y+44}">${SUB[n.kind](n)}</text>`+
    `</g>`)}
  const w=col*(W+HG)+10,h=22+(Math.max(...all.map(n=>n.d))+1)*LH;
- return `<div class="flow"><div class="fh">Дерево решений: сверху начало истории, на каждой развилке дорога ветвится вниз. ✔ — выбранная (растёт дальше), ✕ — непринятые, под ними «…» — что было бы, пойди герой туда. Все сцены истории — узлы по порядку; полный текст — наведи на узел.</div><div class="fsc"><svg data-cx="${root.X+W/2}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${E.join('')}${N.join('')}</svg></div></div>`}
+ return `<div class="flow"><div class="fh">Дерево решений: сверху начало истории, на каждой развилке дорога ветвится вниз. ✔ — выбранная (растёт дальше), ✕ — непринятые, под ними «…» — что было бы, пойди герой туда. Серый ромб ◆ — развилка судьбы (кубик движка: удалась ли попытка, выигран ли бой), сбоку ◇ — что было бы при другом исходе. Все сцены — узлы по порядку; полный текст — наведи на узел.</div><div class="fsc"><svg data-cx="${root.X+W/2}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${E.join('')}${N.join('')}</svg></div></div>`}
 // v76: путь по развилкам e2 (I.e2path из 09b-idea-e2.js e2Note) — цепочка «акт → выбранная дорога».
 //   full=1 — в итоге идеи (все шаги), иначе — над текущей развилкой (что уже выбрано).
 function e2PathHTML(P,full){if(!P||!P.length)return '';return `<ol class="small" style="margin:4px 0 8px 18px;padding:0">${P.map(x=>`<li>акт ${['I','II','III'][x.act]||'I'} → ${esc(x.text)} <span class="mute">· ${x.by==='герой'?'решил герой':x.auto?'ты, как и герой бы':'ты'}</span></li>`).join('')}</ol>`}

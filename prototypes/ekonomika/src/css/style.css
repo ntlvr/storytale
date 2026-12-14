@@ -202,3 +202,7 @@ body.hasSales #main{padding-bottom:min(46vh,340px)}
 /* v79: окно «Идея готова» с деревом решений шире обычного (дерево до 7 колонок ≈1300px), на узком экране — прокрутка вбок */
 .modal .panel:has(.flow){max-width:min(1360px,96vw)}
 .flow .ns{fill:var(--paper);stroke:var(--ink);stroke-width:1;opacity:.95}
+/* v81 развилки судьбы: ◇ другой исход кубика, ◆ ромб на ребре, сорвавшаяся попытка */
+.flow .nq{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:2 2;opacity:.7}
+.flow .nx{fill:var(--paper);stroke:var(--mute);stroke-width:1.5}
+.flow .fd{fill:var(--mute);stroke:var(--paper);stroke-width:1}
