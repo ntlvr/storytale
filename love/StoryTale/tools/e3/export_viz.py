@@ -7,7 +7,8 @@
 
 Запуск (из love/E3 после python3 love/StoryTale/tools/build_e3.py):
     python3 export_viz.py [выход.json]        # по умолчанию viz-stories.json рядом
-Набор: 5 миров × 6 зёрен × 4 набора навыков × 2 пути развилок = до 240 историй.
+Набор: 5 миров × 6 зёрен × 4 набора навыков × 2 пути развилок = 240 историй
+(пути из вариантов 1–2, чтобы у всех наборов навыков были одни и те же пути).
 """
 import json, sys, random
 import e3
@@ -49,14 +50,16 @@ def main():
     for g in range(1, 6):
         for s in range(SEEDS):
             seed = rnd.randint(1, 99999)
+            # одни и те же кандидаты путей для всех наборов навыков: в режиме сравнения
+            # визуализатор показывает тот же мир, то же зерно и тот же путь развилок
+            cands = list(dict.fromkeys(''.join(rnd.choice('12') for _ in range(3)) for _ in range(12)))
+            cands += [c for c in ('111', '222', '121', '212') if c not in cands]
             for label, sk in SKILLS:
                 sk = sk*5 if len(sk) == 1 else sk
                 prefix = ','.join(map(str, [g, seed, *sk]))
                 done = set()
-                for _ in range(PATHS*4):
+                for path in cands:
                     if len(done) >= PATHS: break
-                    path = ''.join(rnd.choice('123') for _ in range(3))
-                    if path in done: continue
                     try:
                         v = e3.decode(lua.eval(f"return run({prefix},'{path}','open',{e3.VER})"))
                     except RuntimeError as exc:
