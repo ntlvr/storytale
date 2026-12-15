@@ -241,6 +241,19 @@ P.premise={
   {id='stop',  text='знает, что затевает некромант, и хочет его остановить',requires={villain='rite'},fx={{op='hero',v='stop'}}},
   {id='cure',  text='думает не о злодее: сестра при смерти, нужен Эликсир живой воды',fx={{op='hero',v='cure'}}},
  }},
+ -- E4.4: третий вопрос — ОТНОШЕНИЕ между целями (а не ещё одна цель). Задаётся, когда герой думает
+ -- не о злодее (cure): иначе его цель и так направлена против злодея. Ответ превращает две
+ -- параллельные линии в одну: что именно сделает злодей с условием цели героя, решает симуляция.
+ -- Анализ связи — sim/e4links.lua; применение — e4world M.build (applyLink).
+ {id='link',ask='Но судьбы героя и злодея связаны тем, что…',options={
+  {id='rival', text='злодей тайно болен: Эликсир живой воды нужен и ему, а он один на свете',requires={hero='cure',villain='usurp'},fx={{op='link',v='rival'}}},
+  {id='rival', text='для ритуала нужен тот же Эликсир живой воды — другого нет',requires={hero='cure',villain='rite'},fx={{op='link',v='rival'}}},
+  {id='trade', text='Эликсир у злодея, и отдаст он его только за Корону Вальдгарда',requires={hero='cure',villain='usurp'},fx={{op='link',v='trade'}}},
+  {id='trade', text='Эликсир у злодея, и отдаст он его только за Чашу Рассвета',requires={hero='cure',villain='rite'},fx={{op='link',v='trade'}}},
+  {id='path',  text='Эликсир заперт в королевской сокровищнице, а злодей метит на трон',requires={hero='cure',villain='usurp'},fx={{op='link',v='path'}}},
+  {id='path',  text='Эликсир сварят только из воды Чаши Рассвета, а Чаша нужна злодею',requires={hero='cure',villain='rite'},fx={{op='link',v='path'}}},
+  {id='witness',text='сестра видела злодея за тёмным делом: выздоровеет — заговорит',requires={hero='cure'},fx={{op='link',v='witness'}}},
+ }},
  {id='tie',ask='И есть одно обстоятельство…',options={
   {id='confidant',text='у злодея есть наперсник, который знает его тайну',fx={{op='confidant'}}},
   {id='exile',text='улику против злодея хранит опальный рыцарь, которому никто не верит',fx={{op='role',v='exile'}}},

@@ -200,7 +200,7 @@ local function sellout(W,s,l)
    -- Два вида сделки: продать факт (l его не знает) или перейти на сторону l и свидетельствовать
    -- (l замысел уже подозревает, но доказательств нет; свидетель-сообщник = донос с доверием +0,5).
    local turn=kind=='goal' and l.bel[k]~=nil and s.accomplice==y.id
-   if (not l.bel[k] or turn) and (kind~='goal' or (y.goals[1] and y.goals[1].secret and y.goals[1].kind==b.v)) then
+   if (not l.bel[k] or turn) and (kind~='goal' or (U.main(y) and U.main(y).secret and U.main(y).kind==b.v)) then
     local bond=(s.rel[y.id] or 0)>=.3 or s.accomplice==y.id or (s.employers and s.employers[y.id])
     local hunt=false
     for _,g in ipairs(l.goals) do if not g.done and g.target==y.id and g.kind~='usurp' then hunt=true end end
@@ -598,6 +598,7 @@ function M.seedContra(W)
    local who={}
    for _,a in ipairs(W.agents) do if c:find(a.name,1,true) then who[#who+1]=a end end
    local id=Act.ev(W,'contra',c,{who=who[1] and who[1].id,whom=who[2] and who[2].id,tags={'завязка'}})
+   if c==W.linkText then W.linkEv=id end -- E4.4: подцель злодея из связи судеб растёт из этой строки
    for _,a in ipairs(who) do first[a.id]=first[a.id] or id end
    for _,it in ipairs(W.items) do
     local stem=it.nom:match('^(%S+)')
@@ -615,6 +616,7 @@ function M.seedContra(W)
    first[a.id]=Act.ev(W,'contra',a.name..' ('..a.title..') хочет '..(a.goals[1].text or a.goals[1].kind)..'.',{who=a.id,tags={'завязка'}})
   end
  end
+ if W.linkGoal and W.linkEv then W.linkGoal.ev=W.linkEv end
  for _,a in ipairs(W.agents) do for _,g in ipairs(a.goals) do g.ev=g.ev or first[a.id] end
   if a.wanted and not a.wantedEv then a.wantedEv=first[a.id] end end -- изгнанник в розыске с завязки
  W.contraOf=first

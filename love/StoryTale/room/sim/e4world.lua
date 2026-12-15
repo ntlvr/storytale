@@ -281,6 +281,8 @@ function M.build(seed,pack,opts)
  end
 
  M.contradictions(W,r)
+ -- E4.4: чем связаны судьбы героя и злодея в начальном состоянии (только описание, мир не меняет).
+ W.links=require('sim.e4links').analyze(W)
  return W
 end
 
@@ -293,7 +295,7 @@ function M.contradictions(W,r)
  local A=W.byRole local I=W.byKey local hero,villain,ruler=A.hero,A.villain,A.ruler
  local function say(s) W.contra[#W.contra+1]=s end
  local function rel(a,b,v) if a and b then a.rel[b.id]=v end end
- local isUsurp=villain.goals[1].kind=='usurp'
+ local isUsurp=U.main(villain).kind=='usurp'
 
  -- (а) Тайный замысел злодея и доверие двора.
  if isUsurp then
@@ -315,8 +317,8 @@ function M.contradictions(W,r)
 
  -- (б) Компромат: письмо злодея с замыслом. Содержание — его тайная цель.
  local letter=I.letter
- letter.author=villain.id letter.content={about=villain.id,goal=villain.goals[1].kind}
- letter.story[#letter.story+1]='написано рукой '..U.decl(villain.name,villain.sex,'g')..' сообщнику; выдаёт замысел «'..villain.goals[1].text..'»'
+ letter.author=villain.id letter.content={about=villain.id,goal=U.main(villain).kind}
+ letter.story[#letter.story+1]='написано рукой '..U.decl(villain.name,villain.sex,'g')..' сообщнику; выдаёт замысел «'..U.main(villain).text..'»'
  local holder=letter.holder and W.agents[letter.holder]
  if not holder then
   -- опального рыцаря нет: письмо случайно попало к купцу/трактирщику/вору вместе с товаром,
@@ -328,7 +330,7 @@ function M.contradictions(W,r)
   say(holder.name..' ('..holder.title..') держит письмо, выдающее злодея, и не знает об этом.')
  else
   letter.story[#letter.story+1]='перехвачено: '..holder.name..' хранит его как доказательство'
-  M.know(holder,'goal:'..villain.id,villain.goals[1].kind,0) M.know(holder,'proof:'..villain.id,true,0)
+  M.know(holder,'goal:'..villain.id,U.main(villain).kind,0) M.know(holder,'proof:'..villain.id,true,0)
   rel(holder,villain,-.8) rel(ruler,holder,-.5)
   say(holder.name..' держит письмо, выдающее злодея, но правитель изгнал '..U.g(holder,'его','её')..' и не поверит на слово.')
  end
@@ -373,23 +375,26 @@ function M.contradictions(W,r)
  -- (д) Несовместимые ценности: маг (знание любой ценой) и настоятельница (святыни не трогать).
  if A.mage and A.priest then rel(A.mage,A.priest,-.3) rel(A.priest,A.mage,-.4)
   say(A.mage.name..' и '..A.priest.name..' давно в ссоре: маг считает святыни «просто артефактами».') end
- if A.mage then
+ -- Связь судеб из замысла (E4.4, см. applyLink ниже): при trade и path (переворот) Эликсир у мага не лежит.
+ local LK=(W.premise or {}).link
+ if A.mage and LK~='trade' and LK~='path' then
   -- Маг меняет Эликсир только на Свиток: путь героя (если ему нужен эликсир) идёт через Свиток.
   say(A.mage.name..' отдаст Эликсир живой воды только в обмен на Свиток Пепла.')
   A.mage.hold=A.mage.hold or {} A.mage.hold[I.cure.id]=true
   A.mage.holdFor={[I.cure.id]=I.scroll.id}
   M.know(hero,'it:'..I.cure.id,'a'..A.mage.id,0)
  end
+ M.applyLink(W,r,LK,say)
 
  -- (е) Завязка героя: что он знает в начале.
  local hg=hero.goals[1]
  if hg.kind=='expose' then
-  M.know(hero,'goal:'..villain.id,villain.goals[1].kind,0,0,nil) -- подозревает, но без улик
+  M.know(hero,'goal:'..villain.id,U.main(villain).kind,0,0,nil) -- подозревает, но без улик
   say(hero.name..' подозревает '..U.decl(villain.name,villain.sex,'a')..', но доказательств нет.')
  elseif hg.kind=='remove' then
   -- знает, кто враг и где его логово, но в лоб не одолеть (сила равна) — нужен Меч или союз
   hero.rel[villain.id]=-.7
-  M.know(hero,'goal:'..villain.id,villain.goals[1].kind,0)
+  M.know(hero,'goal:'..villain.id,U.main(villain).kind,0)
   -- Пока злодея не одолеть — стеречь Чашу там, где она хранится (убежище).
   local ref=locOf(W,'refuge')
   table.insert(hero.goals,1,{kind='guard',item=I.relic.id,loc=ref.id,until_=villain.id,react=true,text='стеречь Чашу Рассвета '..ref.inn})
@@ -419,7 +424,7 @@ function M.contradictions(W,r)
  if (W.chr.confidant or PR.confidant) and #side>0 then
   local c=side[1] for _,x in ipairs(side) do if x.t.honesty<c.t.honesty then c=x end end
   rel(c,villain,.6) rel(villain,c,.5) c.accomplice=villain.id
-  M.know(c,'goal:'..villain.id,villain.goals[1].kind,0)
+  M.know(c,'goal:'..villain.id,U.main(villain).kind,0)
   say(c.name..' ('..c.title..') — '..U.g(c,'наперсник','наперсница')..' '..U.decl(villain.name,villain.sex,'g')..' и знает '..U.g(villain,'его','её')..' замысел.')
  end
  -- Связи берутся между всеми, кроме правителя: герой и злодей тоже могут с кем-то дружить/враждовать.
@@ -455,10 +460,10 @@ function M.contradictions(W,r)
  for _,l in ipairs(W.locs) do if l.type=='info' then W.gossip[l.id]={} end end
  local inf=M.locOf(W,'info')
  local gp=W.gossip[inf.id]
- gp[#gp+1]={key='goal:'..villain.id,v=villain.goals[1].kind,ev=0,truth=true,text='говорят, '..villain.name..' '..(isUsurp and 'метит на трон' or 'роется в старых могилах')}
+ gp[#gp+1]={key='goal:'..villain.id,v=U.main(villain).kind,ev=0,truth=true,text='говорят, '..villain.name..' '..(isUsurp and 'метит на трон' or 'роется в старых могилах')}
  local scape=A.exile or A.merchant or A.thief
  if scape then
-  gp[#gp+1]={key='goal:'..scape.id,v=villain.goals[1].kind,ev=0,truth=false,text='говорят, '..scape.name..' '..(isUsurp and 'метит на трон' or 'балуется некромантией')}
+  gp[#gp+1]={key='goal:'..scape.id,v=U.main(villain).kind,ev=0,truth=false,text='говорят, '..scape.name..' '..(isUsurp and 'метит на трон' or 'балуется некромантией')}
   say('Ложный слух '..inf.inn..': будто злодей — '..scape.name..'.')
  end
  local hid
@@ -471,6 +476,63 @@ function M.contradictions(W,r)
   if it.holder then it.story[#it.story+1]='в начале у '..U.decl(W.agents[it.holder].name,W.agents[it.holder].sex,'g')
   else it.story[#it.story+1]='в начале '..W.locs[it.loc].inn..(it.vault and ', в сокровищнице' or '')..(it.hidden and ', спрятан' or '') end
  end
+end
+
+--------------------------------------------------------------------------------
+-- E4.4 · Связь судеб героя и злодея (ответ замысла на вопрос «link», sim/e4fantasy.lua P.premise).
+-- Меняет только НАЧАЛЬНОЕ состояние: кто держит Эликсир, что нужно злодею, что знает герой.
+-- Что из этого выйдет, решает симуляция. Проверка: sim/e4links.lua M.analyze (e4premise M.check).
+--   rival   — Эликсир нужен и злодею: переворот — подцель «добыть себе», ритуал — Эликсир в составе (сгорает).
+--   trade   — Эликсир у злодея, отдаст только за свой ключевой предмет (Корону / Чашу): помочь врагу ради сестры.
+--   path    — переворот: Эликсир в сокровищнице (её стережёт стража того, кто на троне);
+--             ритуал: маг меняет Эликсир только на Чашу (блок мага в M.contradictions).
+--   witness — злодей хочет сжечь Эликсир (сестра — свидетель); герой не знает; его успех откроет ему тайну.
+-- Вход: мир, rng, вид связи (или nil), функция say (строка завязки). Вызывает: M.contradictions.
+--------------------------------------------------------------------------------
+function M.applyLink(W,r,LK,say)
+ if not LK then return end
+ local A=W.byRole local I=W.byKey local hero,villain=A.hero,A.villain
+ local vg=U.main(villain) local cure=I.cure
+ local isUsurp=vg.kind=='usurp'
+ local hg for _,g in ipairs(hero.goals) do if g.main then hg=g end end
+ local function sub(g) g.ev=nil table.insert(villain.goals,1,g) W.linkGoal=g end
+ if LK=='rival' then
+  if isUsurp then
+   sub({kind='own',item=cure.id,text='добыть Эликсир живой воды для себя: '..U.g(villain,'он','она')..' тайно болен'..U.g(villain,'','а')})
+   say(villain.name..' тайно болен'..U.g(villain,'','а')..': '..U.g(villain,'ему','ей')..' самому нужен Эликсир живой воды, а он один на свете.')
+  else
+   vg.items[#vg.items+1]=cure.id
+   say('Для ритуала '..U.decl(villain.name,villain.sex,'d')..' нужен и Эликсир живой воды — ритуал его выпьет, другого нет.')
+  end
+  knowItem(villain,cure)
+ elseif LK=='trade' then
+  local x=isUsurp and I.crown or I.relic
+  cure.loc=nil cure.vault=nil cure.hidden=nil cure.holder=villain.id
+  villain.hold=villain.hold or {} villain.hold[cure.id]=true
+  villain.holdFor=villain.holdFor or {} villain.holdFor[cure.id]=x.id
+  M.know(hero,'it:'..cure.id,'a'..villain.id,0) knowItem(hero,x)
+  say(villain.name..' держит Эликсир живой воды и отдаст его только за '..x.acc..'.')
+ elseif LK=='path' and isUsurp then
+  local pw=M.locOf(W,'power')
+  cure.holder=nil cure.loc=pw.id cure.vault=true cure.hidden=nil
+  knowItem(hero,cure)
+  say('Эликсир живой воды заперт в сокровищнице '..pw.inn..', а '..villain.name..' метит на трон.')
+ elseif LK=='path' then
+  -- Ритуал: Эликсир держит маг (нет мага — купец или любой побочный) и отдаст только за Чашу Рассвета.
+  local x=A.mage or A.merchant
+  if not x then for _,y in ipairs(W.agents) do if not x and y.role~='hero' and y.role~='villain' and y.role~='ruler' and y.role~='priest' then x=y end end end
+  cure.loc=nil cure.vault=nil cure.hidden=nil cure.holder=x.id
+  x.hold=x.hold or {} x.hold[cure.id]=true
+  x.holdFor=x.holdFor or {} x.holdFor[cure.id]=I.relic.id
+  M.know(hero,'it:'..cure.id,'a'..x.id,0) knowItem(hero,I.relic)
+  say(x.name..' отдаст Эликсир живой воды только в обмен на Чашу Рассвета: без её воды эликсир мёртв, а Чаша нужна и '..U.decl(villain.name,villain.sex,'d')..'.')
+ elseif LK=='witness' then
+  sub({kind='own',item=cure.id,burn=true,text='сжечь Эликсир живой воды: сестра '..U.decl(hero.name,hero.sex,'g')..' видела '..U.g(villain,'его','её')..' за тёмным делом'})
+  knowItem(villain,cure)
+  if hg then hg.reveals=villain.id end
+  say('Сестра '..U.decl(hero.name,hero.sex,'g')..' видела '..U.decl(villain.name,villain.sex,'a')..' за тёмным делом: выздоровеет — заговорит. '..villain.name..' хочет, чтобы Эликсира живой воды не стало.')
+ end
+ W.link=LK W.linkText=W.contra[#W.contra] -- строка завязки о связи: e4sim M.seedContra даст ей событие
 end
 
 return M

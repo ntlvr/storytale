@@ -82,7 +82,7 @@ function M.leverage(W,a,x)
  if a.bel['thief:'..x.id] then return 'знает о краже' end
  if a.bel['secret:'..x.id] then return 'знает тайну прошлого' end -- e4world (и): глубина лиц
  local g=a.bel['goal:'..x.id]
- if g and x.goals[1] and x.goals[1].secret and x.goals[1].kind==g.v then return 'знает тайну' end
+ if g and U.main(x) and U.main(x).secret and U.main(x).kind==g.v then return 'знает тайну' end
 end
 
 -- Выгнали ли a из локации l за последние 10 тактов (ставит e4act ACT.search, a.shoo).
@@ -537,7 +537,7 @@ local function goalStep(W,a,g)
  elseif k=='hide' then
   -- Разыскиваемый ищет укрытия: в убежище (настоятельница пустит) — дальше от стражи.
   if not a.wanted or W.tick>=(g.till or 0) then return true end
-  if a.sheltered then return false,0,{act='wait',why='прячется '..W.locs[a.loc].inn} end
+  if a.sheltered then return false,0,{act='wait',why='прячется '..(W.locs[a.loc] and W.locs[a.loc].inn or 'в пути')} end
   local L,ld
   for _,l in ipairs(W.locs) do if l.type=='refuge' and not a.asked['shelter'..l.id] then local dd=M.reach(W,a,l.id) if not ld or dd<ld then L,ld=l.id,dd end end end
   if not L then return FAILED end -- укрыться негде
