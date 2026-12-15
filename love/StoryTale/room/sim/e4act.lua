@@ -58,7 +58,7 @@ function M.ev(W,kind,text,o)
  local e={id=#W.events+1,t=W.tick,kind=kind,text=text,who=o.who,whom=o.whom,item=o.item,
   loc=o.loc,tags=o.tags or {},cause=o.cause,ctype=ctype,note=o.note,routine=o.routine}
  -- мотив исполнителя (текст цели и её вид) — для литературного слоя sim/e4prose.lua; на ход мира не влияет
- if W.actor and W.goalNow and o.who==W.actor.id then e.goal=W.goalNow.text e.gkind=W.goalNow.kind
+ if W.actor and W.goalNow and o.who==W.actor.id then e.goal=W.goalNow.text e.gkind=W.goalNow.kind e.motive=W.goalNow.motive
   e.gmain=(W.goalNow.main or W.goalNow.main2 or W.goalNow==W.linkGoal) and true or nil end
  -- Повтор слово в слово за последние 10 тактов (второй отказ, вторая поимка) — тоже рутина.
  W.seenText=W.seenText or {}
@@ -142,7 +142,7 @@ function M.react(W,a,key,v,ev,src)
   if x==a then -- кто-то говорит о моём тайном замысле
    if src and a.t.honesty<.35 then
     a.rel[src.id]=(a.rel[src.id] or 0)-.5
-    if pushGoal(a,{kind='remove',target=src.id,text='заставить '..N(src,'a')..' замолчать',react=ev},2) then
+    if pushGoal(a,{kind='remove',motive='silence_witness',target=src.id,text='заставить '..N(src,'a')..' замолчать',react=ev},2) then
      M.ev(W,'plan',N(a)..' '..G(a,'понял','поняла')..', что '..N(src)..' знает '..G(a,'его','её')..' тайну, и решает '..G(src,'его','её')..' убрать.',{who=a.id,whom=src.id,tags={'интрига'},cause={ev}})
     end
    end
@@ -154,8 +154,8 @@ function M.react(W,a,key,v,ev,src)
   end
   -- Герой (или честный смелый) узнал о замысле злодея → новая цель помешать.
   if a.role=='hero' and x.role=='villain' then
-   if v=='usurp' then pushGoal(a,{kind='expose',target=x.id,text='разоблачить '..N(x,'a'),react=ev},2)
-   elseif v=='rite' then pushGoal(a,{kind='place',item=W.byKey.relic.id,loc=M.refuge(W),text='уберечь Чашу Рассвета от '..N(x,'g'),react=ev},2) end
+   if v=='usurp' then pushGoal(a,{kind='expose',motive='expose_plot',target=x.id,text='разоблачить '..N(x,'a'),react=ev},2)
+   elseif v=='rite' then pushGoal(a,{kind='place',motive='protect',item=W.byKey.relic.id,loc=M.refuge(W),text='уберечь Чашу Рассвета от '..N(x,'g'),react=ev},2) end
   end
   if a.role=='priest' and v=='rite' then
    a.hold=a.hold or {} a.hold[W.byKey.relic.id]=true
@@ -167,14 +167,14 @@ function M.react(W,a,key,v,ev,src)
   if x==a then return end
   if item.kind=='proof' and item.content and item.content.about==a.id and a.t.honesty<.35 then
    -- Ищут письмо против меня: добыть и уничтожить его первым, а искателя — убрать.
-   if pushGoal(a,{kind='own',item=it,burn=true,text='добыть и сжечь '..item.acc,react=ev},1) then
+   if pushGoal(a,{kind='own',motive='destroy_proof',item=it,burn=true,text='добыть и сжечь '..item.acc,react=ev},1) then
     M.ev(W,'plan',N(a)..' '..G(a,'узнал','узнала')..', что '..N(x)..' ищет '..item.acc..', и сам'..G(a,'','а')..' бросается на поиски улики.',{who=a.id,whom=x.id,item=it,tags={'интрига'},cause={ev}})
    end
    a.rel[x.id]=(a.rel[x.id] or 0)-.4
   elseif Mind.needs(W,a,it) and a.role=='villain' then
    a.rel[x.id]=(a.rel[x.id] or 0)-.3
    if a.rel[x.id]<-.5 and a.t.honesty<.35 then
-    if pushGoal(a,{kind='remove',target=x.id,text='убрать соперника '..N(x,'a'),react=ev},2) then
+    if pushGoal(a,{kind='remove',motive='rival',target=x.id,text='убрать соперника '..N(x,'a'),react=ev},2) then
      M.ev(W,'plan',N(a)..' '..G(a,'узнал','узнала')..', что '..N(x)..' ищет '..item.acc..', и решает избавиться от соперника.',{who=a.id,whom=x.id,item=it,tags={'интрига'},cause={ev}})
     end
    end
@@ -205,15 +205,15 @@ function M.react(W,a,key,v,ev,src)
    a.accuse[x.id]=a.accuse[x.id] or ((kind=='killer' and 'убийство' or kind=='assault' and 'нападение' or 'кража')..(src and (', '..G(src,'донёс','донесла')..' '..N(src)) or ''))
   elseif R and R~=x and R.alive and a.t.honesty>.4 and (a.rel[x.id] or 0)<.5 then
    -- Честный свидетель идёт к правителю (донос).
-   pushGoal(a,{kind='report',target=x.id,crime=kind,text='рассказать правителю про '..N(x,'a'),react=ev},1)
+   pushGoal(a,{kind='report',motive='justice',target=x.id,crime=kind,text='рассказать правителю про '..N(x,'a'),react=ev},1)
   end
  elseif kind=='wanted' then
   local x=W.agents[tonumber(rest)]
   -- Сам в розыске: искать укрытия (кроме злодея — тот обходит стражу и гнёт своё).
-  if x==a and a.role~='villain' then pushGoal(a,{kind='hide',till=W.tick+25,text='укрыться от стражи',react=ev},1) end
+  if x==a and a.role~='villain' then pushGoal(a,{kind='hide',motive='fear',till=W.tick+25,text='укрыться от стражи',react=ev},1) end
   -- Сообщник узнаёт, что его покровителя ищут: неверный сдаёт его, чтобы спасти себя.
   if x~=a and a.accomplice==x.id and a.turned~=x.id and R and R~=x and R.alive and U.roll(W.simSeed,W.tick,'defect',a.id)<(1-a.t.loyalty)+.2 then
-   pushGoal(a,{kind='report',target=x.id,crime='goal',insider=true,text='сдать '..N(x,'a')..' правителю, пока не поздно',react=ev},1)
+   pushGoal(a,{kind='report',motive='save_skin',target=x.id,crime='goal',insider=true,text='сдать '..N(x,'a')..' правителю, пока не поздно',react=ev},1)
    a.bel['goal:'..x.id]=a.bel['goal:'..x.id] or {v=U.main(x) and U.main(x).kind or 'usurp',t=W.tick,ev=ev}
    M.ev(W,'plan',N(a)..', сообщни'..G(a,'к','ца')..' '..N(x,'g')..', решает спасти свою шкуру и сдать '..G(x,'его','её')..'.',{who=a.id,whom=x.id,tags={'предательство','интрига'},cause={ev}})
   end
@@ -235,7 +235,7 @@ function M.nextGoal(W,a,g,out)
   t=t or (W.byRole.hero.alive and W.byRole.hero)
   if t then
    a.rel[t.id]=-1
-   pushGoal(a,{kind='remove',target=t.id,text='отомстить '..N(t,'d'),main2=true},1)
+   pushGoal(a,{kind='remove',motive='revenge',target=t.id,text='отомстить '..N(t,'d'),main2=true},1)
    M.ev(W,'plan',N(a)..' в бешенстве: замысел сорван. Теперь '..G(a,'он','она')..' хочет отомстить '..N(t,'d')..'.',{who=a.id,whom=t.id,tags={'интрига'},cause=U.list(M.lastEvId)})
   end
  elseif a.role=='hero' and out=='fail' then
@@ -244,7 +244,7 @@ function M.nextGoal(W,a,g,out)
   local t=(h and h~=a and h.alive) and h or (V.alive and V)
   if t then
    a.rel[t.id]=-.9
-   pushGoal(a,{kind='remove',target=t.id,text='поквитаться с '..N(t,'i'),main2=true},1)
+   pushGoal(a,{kind='remove',motive='revenge',target=t.id,text='поквитаться с '..N(t,'i'),main2=true},1)
    M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..((W.clock.sick and W.tick<W.clock.sick) and ' того, что сестра теперь обречена.' or ' смерти сестры.'),{who=a.id,whom=t.id,tags={'конфликт'},cause=U.list(M.lastEvId)})
   end
  elseif a.role=='hero' and out=='done' then
@@ -257,8 +257,8 @@ function M.nextGoal(W,a,g,out)
   -- Своё дело сделано — теперь злодей (если герой знает о замысле).
   if V.alive and not V.jailed and a.bel['goal:'..V.id] then
    a.rel[V.id]=math.min(a.rel[V.id] or 0,-.7)
-   if a.bel['goal:'..V.id].v=='usurp' and not V.wanted then pushGoal(a,{kind='expose',target=V.id,text='разоблачить '..N(V,'a')},1)
-   else pushGoal(a,{kind='remove',target=V.id,text='остановить '..N(V,'a')},1) end
+   if a.bel['goal:'..V.id].v=='usurp' and not V.wanted then pushGoal(a,{kind='expose',motive='expose_plot',target=V.id,text='разоблачить '..N(V,'a')},1)
+   else pushGoal(a,{kind='remove',motive='stop_rite',target=V.id,text='остановить '..N(V,'a')},1) end
   end
  elseif g.kind=='wealth' and out=='done' then
   table.insert(a.goals,{kind='wealth',n=g.n*2,text='разбогатеть ещё больше ('..(g.n*2)..' мон.)'})
@@ -667,7 +667,7 @@ ACT.press=function(W,a,s)
   M.learn(W,x,'seeks:'..a.id..':'..it.id,true,id,a)
   if x.t.loyalty>.5 and (it.kind=='key' or it.kind=='seal' or it.kind=='regalia') then
    x.bel['goal:'..a.id]={v=U.main(a) and U.main(a).kind or 'usurp',t=W.tick,ev=id}
-   pushGoal(x,{kind='report',target=a.id,crime='goal',text='предупредить правителя о '..U.decl(a.name,a.sex,'p'),react=id},1)
+   pushGoal(x,{kind='report',motive='loyalty',target=a.id,crime='goal',text='предупредить правителя о '..U.decl(a.name,a.sex,'p'),react=id},1)
   end
   if lev=='долг' then a.bel['debt:'..x.id]=nil end -- второй раз не прокатит
  end
@@ -745,7 +745,7 @@ ACT.extort=function(W,a,s)
   local id=M.ev(W,'extort',N(a)..' '..G(a,'вытряс','вытрясла')..' из '..N(x,'g')..' 8 мон. за молчание ('..lev..').',{who=a.id,whom=x.id,loc=a.loc,tags={'интрига'},cause=U.list(M.levEv(W,a,x)),note='шантаж'})
   x.rel[a.id]=-.7
   if x.t.honesty<.35 then
-   pushGoal(x,{kind='remove',target=a.id,text='избавиться от шантажиста '..N(a,'g'),react=id},2)
+   pushGoal(x,{kind='remove',motive='silence_witness',target=a.id,text='избавиться от шантажиста '..N(a,'g'),react=id},2)
    M.ev(W,'plan',N(x)..' решает избавиться от шантажиста '..N(a,'g')..'.',{who=x.id,whom=a.id,tags={'интрига'},cause={id}})
   end
  else
@@ -753,7 +753,7 @@ ACT.extort=function(W,a,s)
   M.ev(W,'extort',N(x)..' '..G(x,'отказался','отказалась')..' платить '..N(a,'d')..' за молчание.',{who=x.id,whom=a.id,loc=a.loc,tags={'интрига','конфликт'},cause=U.list(M.levEv(W,a,x))})
   -- отказ — шантажист выполняет угрозу: рассказывает правителю (если тот не сам x)
   local R=W.rulerId and W.agents[W.rulerId]
-  if R and R~=x and R~=a then pushGoal(a,{kind='report',target=x.id,crime='secret',text='выдать тайну '..N(x,'g')..' правителю',react=true},1) end
+  if R and R~=x and R~=a then pushGoal(a,{kind='report',motive='spite',target=x.id,crime='secret',text='выдать тайну '..N(x,'g')..' правителю',react=true},1) end
  end
 end
 
@@ -891,9 +891,9 @@ ACT.hire=function(W,a,s)
  local what=s.kind=='kill' and ('убить '..N(victim,'a')) or ('добыть '..W.items[s.item].acc..' у '..N(victim,'g'))
  local id=M.ev(W,'hire',N(a)..' '..G(a,'нанял','наняла')..' '..N(t,'a')..' '..what..' за '..s.pay..' мон. (половина вперёд).',{who=a.id,whom=t.id,item=s.item,loc=a.loc,tags={'интрига'},cause=s.cause,note='сделка тайная'})
  t.job.ev=id
- if s.kind=='kill' then pushGoal(t,{kind='kill',target=victim.id,text=what,job=true},1)
+ if s.kind=='kill' then pushGoal(t,{kind='kill',motive='hire',target=victim.id,text=what,job=true},1)
  else
-  pushGoal(t,{kind='deliver',item=s.item,to=a.id,text=what..' для '..N(a,'g'),job=true},1)
+  pushGoal(t,{kind='deliver',motive='hire',item=s.item,to=a.id,text=what..' для '..N(a,'g'),job=true},1)
   local b=a.bel['it:'..s.item] if b then M.learn(W,t,'it:'..s.item,b.v,id,a,{hidden=b.hidden}) end
  end
  M.learn(W,t,'pos:'..victim.id,Mind.posOf(a,victim) or victim.home,id,a)

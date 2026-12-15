@@ -245,25 +245,25 @@ function M.build(seed,pack,opts)
  -- Цели героя и злодея.
  local dz2=locOf(W,'danger',1) -- место ритуала: первая опасная локация (не логово злодея)
  if vg.id=='usurp' then
-  villain.goals={{kind='usurp',item=I.crown.id,target=ruler.id,loc=locOf(W,'power').id,text=vg.text,secret=true}}
+  villain.goals={{kind='usurp',motive='usurp',item=I.crown.id,target=ruler.id,loc=locOf(W,'power').id,text=vg.text,secret=true}}
  else
-  villain.goals={{kind='rite',items={I.scroll.id,I.relic.id},loc=dz2.id,text=vg.text,secret=true}}
+  villain.goals={{kind='rite',motive='complete_ritual',items={I.scroll.id,I.relic.id},loc=dz2.id,text=vg.text,secret=true}}
  end
  local hg=r.pick(pack.heroGoals[vg.id])
  if PR.hero then for _,x in ipairs(pack.heroGoals[vg.id]) do if x.id==PR.hero then hg=x end end end
- if hg.id=='expose' then hero.goals={{kind='expose',target=villain.id,text=hg.text}}
- elseif hg.id=='cure' then hero.goals={{kind='place',item=I.cure.id,loc=hero.home,text=hg.text}}
- else hero.goals={{kind='remove',target=villain.id,text=hg.text}} end
+ if hg.id=='expose' then hero.goals={{kind='expose',motive='expose_plot',target=villain.id,text=hg.text}}
+ elseif hg.id=='cure' then hero.goals={{kind='place',motive='save_sister',item=I.cure.id,loc=hero.home,text=hg.text}}
+ else hero.goals={{kind='remove',motive='stop_rite',target=villain.id,text=hg.text}} end
 
  -- Цели побочных (по роли).
  for _,a in ipairs(W.agents) do
   local tx=pack.sideText[a.role]
   if a.role=='ruler' then a.goals={{kind='rule',text=tx}}
-  elseif a.role=='keeper' then a.goals={{kind='debt',n=12,to=nil,text=tx}}
-  elseif a.role=='merchant' or a.role=='thief' or a.role=='innkeeper' then a.goals={{kind='wealth',n=pack.wealth[a.role],text=tx}}
-  elseif a.role=='mage' then a.goals={{kind='own',item=I.scroll.id,text=tx,public=true}}
-  elseif a.role=='priest' then a.goals={{kind='place',item=I.relic.id,loc=a.home,text=tx,public=true,keep=true}}
-  elseif a.role=='exile' then a.goals={{kind='expose',target=villain.id,text=tx}} end
+  elseif a.role=='keeper' then a.goals={{kind='debt',motive='pay_debt',n=12,to=nil,text=tx}}
+  elseif a.role=='merchant' or a.role=='thief' or a.role=='innkeeper' then a.goals={{kind='wealth',motive='greed',n=pack.wealth[a.role],text=tx}}
+  elseif a.role=='mage' then a.goals={{kind='own',motive='study',item=I.scroll.id,text=tx,public=true}}
+  elseif a.role=='priest' then a.goals={{kind='place',motive='guard_relic',item=I.relic.id,loc=a.home,text=tx,public=true,keep=true}}
+  elseif a.role=='exile' then a.goals={{kind='expose',motive='clear_name',target=villain.id,text=tx}} end
  end
 
  -- Главная цель каждого (по ней итог в сводке; реактивные и заказы — второстепенные).
@@ -366,7 +366,7 @@ function M.contradictions(W,r)
   local it=isUsurp and I.crown or I.relic
   local who=A.merchant or A.thief or A.innkeeper
   if who then
-   table.insert(who.goals,1,{kind='own',item=it.id,text='добыть '..it.acc..' для заезжего коллекционера (400 монет)',public=false})
+   table.insert(who.goals,1,{kind='own',motive='commission',item=it.id,text='добыть '..it.acc..' для заезжего коллекционера (400 монет)',public=false})
    knowItem(who,it)
    say(who.name..' получил'..U.g(who,'','а')..' тайный заказ на '..it.acc..' — тот же предмет нужен злодею.')
   end
@@ -397,7 +397,7 @@ function M.contradictions(W,r)
   M.know(hero,'goal:'..villain.id,U.main(villain).kind,0)
   -- Пока злодея не одолеть — стеречь Чашу там, где она хранится (убежище).
   local ref=locOf(W,'refuge')
-  table.insert(hero.goals,1,{kind='guard',item=I.relic.id,loc=ref.id,until_=villain.id,react=true,text='стеречь Чашу Рассвета '..ref.inn})
+  table.insert(hero.goals,1,{kind='guard',motive='protect',item=I.relic.id,loc=ref.id,until_=villain.id,react=true,text='стеречь Чашу Рассвета '..ref.inn})
   knowItem(hero,I.relic)
   say(hero.name..' знает, что '..villain.name..' затевает недоброе, но в одиночку '..U.g(villain,'его','её')..' не одолеть.')
  end
@@ -498,7 +498,7 @@ function M.applyLink(W,r,LK,say)
  local function sub(g) g.ev=nil table.insert(villain.goals,1,g) W.linkGoal=g end
  if LK=='rival' then
   if isUsurp then
-   sub({kind='own',item=cure.id,text='добыть Эликсир живой воды для себя: '..U.g(villain,'он','она')..' тайно болен'..U.g(villain,'','а')})
+   sub({kind='own',motive='save_self',item=cure.id,text='добыть Эликсир живой воды для себя: '..U.g(villain,'он','она')..' тайно болен'..U.g(villain,'','а')})
    say(villain.name..' тайно болен'..U.g(villain,'','а')..': '..U.g(villain,'ему','ей')..' самому нужен Эликсир живой воды, а он один на свете.')
   else
    vg.items[#vg.items+1]=cure.id
@@ -531,7 +531,7 @@ function M.applyLink(W,r,LK,say)
   M.know(hero,'it:'..cure.id,'a'..x.id,0) knowItem(hero,I.relic)
   say(x.name..' отдаст Эликсир живой воды только в обмен на Чашу Рассвета: без её воды эликсир мёртв, а Чаша нужна и '..U.decl(villain.name,villain.sex,'d')..'.')
  elseif LK=='witness' then
-  sub({kind='own',item=cure.id,burn=true,text='сжечь Эликсир живой воды: сестра '..U.decl(hero.name,hero.sex,'g')..' видела '..U.g(villain,'его','её')..' за тёмным делом'})
+  sub({kind='own',motive='silence_witness',item=cure.id,burn=true,text='сжечь Эликсир живой воды: сестра '..U.decl(hero.name,hero.sex,'g')..' видела '..U.g(villain,'его','её')..' за тёмным делом'})
   knowItem(villain,cure)
   if hg then hg.reveals=villain.id end
   say('Сестра '..U.decl(hero.name,hero.sex,'g')..' видела '..U.decl(villain.name,villain.sex,'a')..' за тёмным делом: выздоровеет — заговорит. '..villain.name..' хочет, чтобы Эликсира живой воды не стало.')
