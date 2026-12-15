@@ -69,7 +69,13 @@ for i,path in ipairs(PREM) do
  if #cf.tests==0 then md[#md+1]='- у героя нет поступков против кого-то, проверять нечего.' end
  for _,t in ipairs(cf.tests) do md[#md+1]=string.format('- т.%d «%s» → %s', t.t, t.text, t.changed and ('**исход другой:** '..t.after) or 'исход тот же') end
  md[#md+1]=''
+  -- контроль P0: тот же мир, отбор синопсиса v3 (лучшие карточки) — метрики рядом с хребтом
+  local PL=Prose.render(r.best.W,b,{legacy=true})
   local P=Prose.render(r.best.W,b)
+  PM=PM or {old={},new={}}
+  for _,pair in ipairs({{PM.old,PL},{PM.new,P}}) do local t,m=pair[1],pair[2].metrics.synopsis
+   for k,v in pairs(m) do t[k]=(t[k] or 0)+v end t.n=(t.n or 0)+1
+   local sn=0 for _,x in ipairs(pair[2].synopsis) do for _ in x:gmatch('[%.!?] ') do sn=sn+1 end sn=sn+1 end t.sent=(t.sent or 0)+sn end
  -- линтер на ходу: причинные связки сверяются с причинами событий (prose.links)
  do local nm={} for _,a in ipairs(r.best.W.agents) do nm[#nm+1]=a.name end
   local cl={} for _,c in ipairs(P.cards) do cl[#cl+1]=c.linked end
@@ -90,6 +96,12 @@ row('один прогон (Composer v1)',acc.single) row('лучший по М�
 row('все прогоны, Composer v0',acc.v0) row('все прогоны, Composer v1',acc.v1)
 L[#L+1]=string.format('проза: причинных связок %d, без причины в событиях %d',connAll or 0,connBad or 0)
 L[#L+1]=string.format('контрфакты: поступок героя изменил исход в %d из %d проверок',decisive,tested)
+-- метрики синопсиса: отбор v3 (лучшие карточки) против хребта P0 на тех же мирах
+if PM then
+ local MK={'continuity','itemGaps','closure','motivation','causalCoverage','premisePayoff','redundancy','sent'}
+ L[#L+1]='синопсис, отбор v3 → хребет P0 (среднее на книгу):'
+ for _,k in ipairs(MK) do L[#L+1]=string.format('  %-15s %.2f → %.2f',k,(PM.old[k] or 0)/PM.old.n,(PM.new[k] or 0)/PM.new.n) end
+end
 local txt=table.concat(L,'\n') print(txt)
 local f=io.open(out..'/summary.txt','w') f:write(txt..'\n') f:close()
 md[#md+1]='## Сводка' md[#md+1]='' md[#md+1]='```' md[#md+1]=txt md[#md+1]='```'
