@@ -437,6 +437,26 @@ function M.contradictions(W,r)
   knowItem(hero,sw)
   W.heroStake='home'
   W.swordAt=sw.vault and 'хранился в королевской сокровищнице' or ('был спрятан '..W.locs[sw.loc].inn) -- для экспозиции e4prose
+  -- Связь судеб для защитника дома (вопрос замысла link, ревью Codex: «герой и злодей в разных книгах»):
+  -- sword — общий ресурс: Меч нужен и злодею (коронации — e4mind goalStep usurp, e4act ACT.crown;
+  --         ритуалу — в g.items, e4act ACT.rite). Кто первым добудет меч, тот лишит другого цели.
+  -- woke  — виновник: чудовище разбудил советник; пока оно живо, стража замка в разъездах по деревням
+  --         (у места власти guards=false: переворот легче), победа над чудовищем возвращает стражу (ACT.slay).
+  local LK2=(W.premise or {}).link
+  local vg2=U.main(villain)
+  if LK2=='sword' then
+   if isUsurp then vg2.sword=sw.id else vg2.items[#vg2.items+1]=sw.id end
+   knowItem(villain,sw)
+   W.link='sword'
+   say('Меч Рассвета нужен и '..U.decl(villain.name,villain.sex,'d')..': '..(isUsurp and 'без него коронацию не признают' or 'им открывают врата мёртвых')..'.')
+  elseif LK2=='woke' and isUsurp then
+   local pw=locOf(W,'power') pw.guards=false W.guardsAway=pw.id
+   W.monster.wokeBy=villain.id
+   W.link='woke'
+   hero.rel[villain.id]=-.6
+   M.know(hero,'goal:'..villain.id,'usurp',0)
+   say(villain.name..' разбудил'..U.g(villain,'','а')..' '..W.monster.gen..', чтобы стража ушла из замка защищать деревни.')
+  end
   say('Ранить '..W.monster.gen..' '..W.monster.name..' можно только Мечом Рассвета; меч '..(sw.vault and 'хранится в королевской сокровищнице' or ('спрятан '..W.locs[sw.loc].inn))..'.')
  elseif hg.kind=='remove' then
   -- Блок 5: герой — сторож старого кладбища, где некромант разрывает могилы (личная связь и статус).

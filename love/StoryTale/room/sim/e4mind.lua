@@ -458,8 +458,16 @@ local function goalStep(W,a,g)
   local c1,s1=solve(W,a,{'have',g.item},0)
   local c2,s2=solve(W,a,{'removed',g.target},0)
   if not c1 or not c2 then return false end
+  -- Связь замысла sword (e4world): без Меча Рассвета коронацию не признают — добыть и меч.
+  local c3,s3=0,nil
+  if g.sword then
+   if W.items[g.sword].gone then return FAILED end
+   c3,s3=solve(W,a,{'have',g.sword},0)
+   if not c3 then return false end
+  end
   -- Сначала убрать правителя, потом брать корону: кража регалии до переворота подняла бы тревогу.
-  local s=s2 or s1
+  local s=s2 or s3 or s1
+  c1=c1+c3
   if not s then
    if a.loc~=g.loc then s={act='go',loc=g.loc,why='вернуться ко двору с короной'} else s={act='crown',why='короноваться'} end
   end
