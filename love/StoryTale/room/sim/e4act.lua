@@ -56,7 +56,8 @@ function M.ev(W,kind,text,o)
  o.cause=#cause>0 and cause or nil
  -- routine — будничное (переходы, пустые обыски, «не знаю»): в сжатом журнале схлопывается.
  local e={id=#W.events+1,t=W.tick,kind=kind,text=text,who=o.who,whom=o.whom,item=o.item,
-  loc=o.loc,tags=o.tags or {},cause=o.cause,ctype=ctype,note=o.note,routine=o.routine}
+  loc=o.loc,tags=o.tags or {},cause=o.cause,ctype=ctype,note=o.note,routine=o.routine,
+  give=o.give} -- give: что отдал исполнитель в обмене (ACT.swap) — для памяти читателя о вещах (e4prose)
  -- мотив исполнителя (текст цели и её вид) — для литературного слоя sim/e4prose.lua; на ход мира не влияет
  if W.actor and W.goalNow and o.who==W.actor.id then e.goal=W.goalNow.text e.gkind=W.goalNow.kind e.motive=W.goalNow.motive e.gtarget=W.goalNow.target
   e.gmain=(W.goalNow.main or W.goalNow.main2 or W.goalNow==W.linkGoal) and true or nil end
@@ -617,7 +618,7 @@ ACT.swap=function(W,a,s)
  local it,gv=W.items[s.item],W.items[s.give]
  if it.holder~=x.id or gv.holder~=a.id then return end
  if not Mind.needs(W,x,gv.id) then return end
- local id=M.ev(W,'swap',N(a)..' и '..N(x)..' обменялись: '..gv.nom..' за '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'сделка'},cause=s.cause})
+ local id=M.ev(W,'swap',N(a)..' и '..N(x)..' обменялись: '..gv.nom..' за '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,give=gv.id,loc=a.loc,tags={'сделка'},cause=s.cause})
  M.move(W,it.id,a,nil,'выменян'..U.gi(it,'','а','о')..' '..N(a,'i')..' у '..N(x,'g'),id)
  M.move(W,gv.id,x,nil,'отдан'..U.gi(gv,'','а','о')..' '..N(x,'d')..' в обмен',id)
  a.rel[x.id]=(a.rel[x.id] or 0)+.2 x.rel[a.id]=(x.rel[a.id] or 0)+.2

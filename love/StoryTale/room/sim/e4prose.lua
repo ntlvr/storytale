@@ -221,7 +221,9 @@ local function freeText(R,s)
    if not seenForm[f] then seenForm[f]=true
     local i=1
     while true do local p,q=s:find(f,i,true) if not p then break end
-     if not letterBefore(s,p) and not letterAt(s,q+1) then hits[#hits+1]={p=p,q=q,a=a,c=c} end i=q+1 end
+     -- «монастырь Святой Ильзы» — имя места, не лицо: не заменять
+     local saint=s:sub(math.max(1,p-13),p-1):find('Святой $') or s:sub(math.max(1,p-15),p-1):find('Святого $')
+     if not letterBefore(s,p) and not letterAt(s,q+1) and not saint then hits[#hits+1]={p=p,q=q,a=a,c=c} end i=q+1 end
    end
   end
  end
@@ -578,7 +580,7 @@ local DEED={take=true,find=true,steal=true,buy=true,press=true,promise=true,swap
 -- Значение: список вариантов-префиксов; функция — префикс зависит от мира (кого спасает, о ком молчат).
 local MOTIVE={
  save_sister={'Ради сестры ','Думая только о сестре, '},
- protect_home={'Чтобы спасти родные места, ','Думая о сожжённых домах, '},
+ protect_home={'Чтобы спасти родные места, ','Защищая родные места, '},
  revenge_father={'Помня об отце, ','Ради памяти отца '},
  save_self={'Спасая собственную жизнь, '},
  silence_witness=function(W,e,a)
@@ -666,7 +668,7 @@ local INFO={listen=true,ask=true,inquire=true,chat=true,learn=true}
 local function relation(W,pe,e)
  if pe.kind=='decree' and e.kind=='arrest' and pe.whom==e.whom then return 'Вскоре ' end
  if pe.kind=='promise' and e.kind=='broken' and pe.who==e.who then return 'Несмотря на обещание, ' end
- if INFO[pe.kind] and e.kind=='find' and pe.who==e.who then return 'По наводке ' end
+ if INFO[pe.kind] and e.kind=='find' and pe.who==e.who and (not pe.item or pe.item==e.item) then return 'По наводке ' end
  if pe.kind=='arrest' and e.kind=='release' and pe.whom==e.who then return 'Однако вскоре ' end
  if pe.kind=='poison' and e.kind=='death' and pe.whom==e.who then return '' end
  return nil
@@ -1042,8 +1044,8 @@ local function epilogue(R,lastE)
   if not V.alive then vs=nil
   elseif V.jailed and not R.fateSaid and not (function() for _,f in ipairs(M.fates(W)) do if f.whom==V.id and R.rendered[f.id] then return true end end end)() then vs=ref(R,V,'nom')..' '..G(V,'ждал','ждала')..' суда в темнице.'
   elseif V.jailed then vs=nil
-  elseif vgS=='achieved' and vk=='usurp' then vs='А на троне теперь '..G(V,'сидел','сидела')..' '..V.name..'.'
-  elseif vgS=='achieved' and vk=='rite' then vs='А по ночам над землёй стелился мёртвый туман.'
+  elseif vgS=='achieved' and vk=='usurp' then R.epiV=true vs='А на троне теперь '..G(V,'сидел','сидела')..' '..V.name..'.'
+  elseif vgS=='achieved' and vk=='rite' then R.epiV=true vs='А по ночам над землёй стелился мёртвый туман.'
   else vs=({V.name..' '..G(V,'затаил','затаила')..' злобу, но время '..G(V,'его','её')..' ушло.',
    V.name..' '..G(V,'остался','осталась')..' ни с чем и '..G(V,'затаился','затаилась')..'.',
    'А '..V.name..' '..G(V,'исчез','исчезла')..', и больше о '..G(V,'нём','ней')..' не слышали.'})[pick(W,'epiV',3)] end
@@ -1080,7 +1082,114 @@ end
 -- synopsis={[1..3]}, links}. Зовут tools/e4/muse.lua и (позже) экран книги LÖVE.
 --------------------------------------------------------------------------------
 local LIGHT={ask=true,listen=true,inquire=true,chat=true,arrive=true,depart=true,notice=true,heal=true,stale=true}
-function M.render(W,b)
+
+--------------------------------------------------------------------------------
+-- ПАМЯТЬ О ВЕЩАХ (ревью Codex 15.12, P0): кто держит вещь после события и кто должен её держать,
+-- чтобы событие случилось. Вход: событие. Выход: holdAfter(e) → {[вещь]=агент|false}, needs(e) →
+-- {вещь, агент}|nil. Зовут M.spine (вставить, как вещь попала в руки) и M.metrics (continuity).
+--------------------------------------------------------------------------------
+local GETS={take=true,find=true,steal=true,buy=true,press=true,promise=true,rob=true}
+local function holdAfter(e)
+ local h={}
+ if not e.item and not e.give then return h end
+ if GETS[e.kind] and e.who then h[e.item]=e.who
+ elseif (e.kind=='sell' or e.kind=='give' or e.kind=='gift') and e.whom then h[e.item]=e.whom
+ elseif e.kind=='swap' then h[e.item]=e.who if e.give then h[e.give]=e.whom end
+ elseif e.kind=='crown' then h[e.item]=e.who
+ elseif e.kind=='burn' or e.kind=='drop' then h[e.item]=false end
+ return h
+end
+M.holdAfter=holdAfter
+local USES={sell=true,give=true,gift=true,burn=true,drop=true,show=true,crown=true,slay=true}
+local function needs(e)
+ if e.kind=='swap' and e.give then return e.give,e.who end
+ if USES[e.kind] and e.item and e.who then return e.item,e.who end
+end
+M.needs=needs
+
+--------------------------------------------------------------------------------
+-- ХРЕБЕТ СИНОПСИСА (ревью Codex 15.12, P0: «сначала минимальная история, которую можно понять,
+-- потом расширять интересным в пределах объёма»). Вход: мир, карточки книги C, судьбы FATE.
+-- Выход: список событий хребта (по id) и множество обязательных {id=true}.
+-- 1) РАЗВЯЗКИ: судьбы героя и злодея (FATE), итоги их главных целей, коронация, ритуал, победа над
+--    чудовищем, смерть правителя — то, чем кончается замысел.
+-- 2) ЦЕПОЧКА назад: от каждой развязки идём по одной самой важной причине до завязки (≤ 8 шагов):
+--    причина того же лица > причина с героем/злодеем > причина о той же вещи > самая весомая по виду.
+--    Рутина и завязка в хребет не идут, через них цепочка проходит насквозь.
+-- 3) ВЕЩИ: если событие хребта требует, чтобы лицо держало вещь (отдал, выменял, короновался, сжёг),
+--    а читатель не знает, как вещь к нему попала, — добавляем событие, где она попала в руки
+--    (вещь, которую лицо держало с самого начала, объясняет экспозиция).
+-- 4) ЗНАНИЕ: находку (find) объясняет сведение, по которому искали (ask/listen/scry среди причин).
+-- Зовёт M.render (синопсис). Бюджет и добор интересным — там же.
+--------------------------------------------------------------------------------
+local SPKW={crown=10,rite=10,slay=10,death=9,poison=8,swap=8,sellout=8,arrest=7,goal=7,decree=6,forge=6,burn=6,show=6,denounce=6,
+ steal=5,take=5,buy=5,press=5,promise=4,raid=6,clock=6,fight=5,hire=5,find=4,give=4,sell=4,gift=4,extort=4,unmask=4,plan=3}
+function M.spine(W,C,FATE)
+ local E=W.events
+ local H,V=W.byRole.hero,W.byRole.villain
+ local R0=W.byRole.ruler
+ local lastT=0 for _,c in ipairs(C) do for _,id in ipairs(c.eventIds) do if E[id].t>lastT then lastT=E[id].t end end end
+ local function main(a) return U.main(a) end
+ local hg,vg=main(H),main(V)
+ local ends={}
+ for _,e in ipairs(FATE or {}) do ends[#ends+1]=e end
+ for _,e in ipairs(E) do
+  if e.t<=lastT+15 and not e.routine then
+   if e.kind=='goal' and (e.who==H.id or e.who==V.id) and e.tags[1]=='финал' then
+    local g=e.who==H.id and hg or vg
+    if g and e.text:find(g.text or '\0',1,true) then ends[#ends+1]=e end
+   elseif e.kind=='crown' or e.kind=='rite' or e.kind=='slay' then ends[#ends+1]=e
+   elseif e.kind=='death' and R0 and e.who==R0.id then ends[#ends+1]=e
+   elseif e.kind=='clock' and e.text:find('умерла, не дождавшись',1,true) then ends[#ends+1]=e end
+  end
+ end
+ local inSp,must={},{}
+ local function add(e,m) if e and e.kind~='contra' and not e.routine then inSp[e.id]=true if m then must[e.id]=true end end end
+ local function involves(x,a) return a and (x.who==a.id or x.whom==a.id) end
+ local function best(e)
+  local bc,bs
+  for _,c in ipairs(e.cause or {}) do local x=E[c]
+   if x and x.kind~='contra' then
+    local sc=(SPKW[x.kind] or 1)
+    if x.who and x.who==e.who then sc=sc+20 end
+    if involves(x,H) or involves(x,V) then sc=sc+10 end
+    if x.item and x.item==e.item then sc=sc+5 end
+    if x.routine or LIGHT[x.kind] then sc=sc-8 end
+    if not bs or sc>bs then bc,bs=x,sc end
+   end
+  end
+  return bc
+ end
+ for _,e in ipairs(ends) do
+  add(e,true)
+  local x,k=e,0
+  while k<8 do
+   local c=best(x) if not c then break end
+   if not c.routine and not LIGHT[c.kind] then add(c,false) end
+   x=c k=k+1
+  end
+ end
+ -- вещи и знание: до неподвижной точки (добавленное событие само может требовать вещь)
+ local changed=true local guard=0
+ while changed and guard<6 do changed=false guard=guard+1
+  local list={} for id in pairs(inSp) do list[#list+1]=id end table.sort(list)
+  for _,id in ipairs(list) do local e=E[id]
+   local it,a=needs(e)
+   if it and a and W.items[it].owner~=a then
+    local got
+    for j=id-1,1,-1 do local x=E[j] local h=holdAfter(x) if h[it]~=nil then if h[it]==a then got=x end break end end
+    if got and not inSp[got.id] then add(got,true) changed=true end
+   end
+   if e.kind=='find' or e.kind=='take' then
+    for _,c in ipairs(e.cause or {}) do local x=E[c] if x and (x.kind=='ask' or x.kind=='listen' or x.kind=='scry') and x.who==e.who and not inSp[x.id] and not x.routine then inSp[x.id]=true changed=true break end end
+   end
+  end
+ end
+ local out={} for id in pairs(inSp) do out[#out+1]=id end table.sort(out)
+ return out,must
+end
+function M.render(W,b,opt)
+ opt=opt or {}
  local E=W.events
  local C=b.cards
  -- сколько событий текста касаются каждого лица (≤1 — эпизодическое: только роль)
@@ -1151,17 +1260,70 @@ function M.render(W,b)
  -- бюджет: экспозиция сжатая (~4 предложения), всего T≈14: акт 1 ≈ 4 (+1–2 поворота), акт 2 ≈ 5–6, акт 3 ≈ 4 с эпилогом
  local T=14
  local LIM={2,math.floor(.4*T+.5),math.floor(.3*T+.5)-1}
- local picks={}
- for act=1,3 do
-  local pool={} for _,c in ipairs(C) do if c.act==act and c.kind~='contra' then pool[#pool+1]=c end end
-  table.sort(pool,function(x,y) if sw(x)~=sw(y) then return sw(x)>sw(y) end return x.n<y.n end)
-  local p={}
-  if act==3 and C[#C].act==3 then p[1]=C[#C] end
-  local kinds={} if p[1] then kinds[p[1].kind]=true end
-  for _,c in ipairs(pool) do if #p<LIM[act] and c~=p[1] and not kinds[c.kind] then p[#p+1]=c kinds[c.kind]=true end end
-  table.sort(p,function(x,y) return x.n<y.n end)
-  picks[act]=p
+ -- P0 (ревью Codex 15.12): сначала ХРЕБЕТ (M.spine) — обязательная причинная цепочка замысла с
+ -- вещами и знанием; потом, если остался объём, добор интересным по весу карточек (sw), не больше
+ -- LIM на акт. Хребет в бюджет не режется: длиннее книга — лучше, чем непонятная (PV: пропорции мягкие).
+ -- Акт события — акт его карточки; события вне карточек — акт последней карточки не позже по времени.
+ local SP,MUST=M.spine(W,C,FATE)
+ local actOf={} for _,c in ipairs(C) do for _,id in ipairs(c.eventIds) do actOf[id]=c.act end end
+ local function evAct(id)
+  if actOf[id] then return actOf[id] end
+  local t=E[id].t local a=1
+  for _,c in ipairs(C) do if c.kind~='contra' and E[c.key].t<=t then a=c.act end end
+  return a
  end
+ local chosen={} local nAct={0,0,0}
+ local fateIds={} for _,e in ipairs(FATE) do fateIds[e.id]=true end
+ for _,id in ipairs(SP) do chosen[id]=true local a=evAct(id) if not fateIds[id] then nAct[a]=nAct[a]+1 end end
+ -- бюджет на хребет: если он длиннее T−4 (экспозиция ~4), убираем необязательные звенья с наименьшим
+ -- весом (MUST — развязки, вещи и знание — не трогаем)
+ local spN=0 for _ in pairs(chosen) do spN=spN+1 end
+ while spN>T-4 do
+  local worst,ws
+  for id in pairs(chosen) do if not MUST[id] then local w=(SPKW[E[id].kind] or 1)+((E[id].who==H.id or E[id].whom==H.id) and 3 or 0)
+   if not ws or w<ws or (w==ws and id<worst) then worst,ws=id,w end end end
+  if not worst then break end
+  chosen[worst]=nil spN=spN-1 nAct[evAct(worst)]=nAct[evAct(worst)]-1
+ end
+ for act=1,3 do
+  local pool={} for _,c in ipairs(C) do if c.act==act and c.kind~='contra' and not chosen[c.key] then pool[#pool+1]=c end end
+  table.sort(pool,function(x,y) if sw(x)~=sw(y) then return sw(x)>sw(y) end return x.n<y.n end)
+  local kinds={} for id in pairs(chosen) do if evAct(id)==act then kinds[E[id].kind]=true end end
+  -- добор только связанным с историей: с героем/злодеем или прямая причина/следствие уже взятого
+  -- (иначе в синопсис лезут чужие линии: «воровка срезала кошель у купчихи»)
+  local function tied(c) local e=E[c.key]
+   if e.who==H.id or e.whom==H.id or e.who==V.id or e.whom==V.id then return true end
+   for _,x in ipairs(e.cause or {}) do if chosen[x] then return true end end
+   for id in pairs(chosen) do for _,x in ipairs(E[id].cause or {}) do if x==e.id then return true end end end
+   return false end
+  for _,c in ipairs(pool) do
+   if nAct[act]<LIM[act] and spN<T-4 and not kinds[c.kind] and tied(c) then chosen[c.key]=true kinds[c.kind]=true nAct[act]=nAct[act]+1 spN=spN+1 end
+  end
+ end
+ local picks={{},{},{}}
+ local ids={} for id in pairs(chosen) do ids[#ids+1]=id end table.sort(ids)
+ for _,id in ipairs(ids) do local a=evAct(id) picks[a][#picks[a]+1]={key=id,n=id} end
+ -- P1 (ревью Codex): бюджет по актам. Акты карточек (повороты Composer) иногда оставляют второму
+ -- акту одно предложение. Мягкая правка: у акта 2 не меньше 2 событий — берём первое событие акта 3
+ -- (если там останется ≥2) или последнее событие акта 1 (если там останется ≥1). Порядок не меняется.
+ while #picks[2]<2 do
+  if #picks[3]>2 then table.insert(picks[2],table.remove(picks[3],1))
+  elseif #picks[1]>1 then table.insert(picks[2],1,table.remove(picks[1]))
+  else break end
+ end
+ if opt.legacy then
+  -- контроль (только для сравнения метрик на тех же мирах): отбор v3 — лучшие карточки по весу sw
+  picks={}
+  for act=1,3 do
+   local pool={} for _,c in ipairs(C) do if c.act==act and c.kind~='contra' then pool[#pool+1]=c end end
+   table.sort(pool,function(x,y) if sw(x)~=sw(y) then return sw(x)>sw(y) end return x.n<y.n end)
+   local p={} if act==3 and C[#C].act==3 then p[1]=C[#C] end
+   local kinds={} if p[1] then kinds[p[1].kind]=true end
+   for _,c in ipairs(pool) do if #p<LIM[act] and c~=p[1] and not kinds[c.kind] then p[#p+1]=c kinds[c.kind]=true end end
+   table.sort(p,function(x,y) return x.n<y.n end) picks[act]=p
+  end
+ end
+ b.spine={n=#SP,must=0} for _ in pairs(MUST) do b.spine.must=b.spine.must+1 end
  -- в синопсисе знакомство заново (его читают отдельно), эпизодичность — по самому синопсису
  local scount,need={}, {}
  local function countS(e)
@@ -1228,8 +1390,32 @@ function M.metrics(W,R,FATE)
  local tr=R.trace
  local acts=0 for _,t in ipairs(tr) do if t.e.who and not INVOL[t.e.kind] then acts=acts+1 end end
  local m={}
- m.continuity=acts>0 and (1-R.contViol/acts) or 1
+ -- continuity (калибровка по ревью Codex): кроме «действует из темницы/мёртвым» (R.contViol) —
+ -- ВЕЩИ: лицо отдаёт/сжигает/надевает вещь, о которой читатель не знает, что она у него.
+ -- Читатель знает начального владельца вещи, если вещь названа в экспозиции (R.expo.items), дальше
+ -- держатель меняется только рассказанными событиями (holdAfter).
+ local held={}
+ for _,it in ipairs(W.items) do if R.expo and R.expo.items[it.id] then held[it.id]=it.owner end end
+ local itemViol=0
+ for _,t in ipairs(tr) do local e=t.e
+  local it,a=needs(e)
+  if it and a and held[it]~=a and W.items[it].owner~=a then itemViol=itemViol+1 end
+  for k,v in pairs(holdAfter(e)) do held[k]=v end
+ end
+ m.continuity=acts>0 and math.max(0,1-(R.contViol+itemViol)/acts) or 1
+ m.itemGaps=itemViol
+ -- closure: судьбы героя и злодея (FATE) + итог главной цели злодея (герой подытожен эпилогом всегда;
+ -- итог злодея эпилог называет только при победе трона/ритуала, R.epiV).
  local fn,fc=0,0 for _,e in ipairs(FATE or {}) do fn=fn+1 if R.rendered[e.id] then fc=fc+1 end end
+ local vg=U.main(V)
+ if vg and (vg.status=='achieved' or vg.status=='failed') then fn=fn+1
+  local ok=R.epiV or false
+  for _,t in ipairs(tr) do if t.e.kind=='goal' and t.e.who==V.id then ok=true end
+   if vg.status=='achieved' and (t.e.kind=='crown' or t.e.kind=='rite') and t.e.who==V.id then ok=true end
+   if vg.status=='failed' and t.e.kind=='clock' and (t.e.text:find('закрыт',1,true) or t.e.text:find('не состоялся',1,true)) then ok=true end end
+  if (not V.alive) or V.jailed then ok=true end -- судьба важнее несбывшейся цели
+  if ok then fc=fc+1 end
+ end
  m.closure=fn>0 and fc/fn or 1
  local deeds,known=0,0
  local told={}
@@ -1237,19 +1423,28 @@ function M.metrics(W,R,FATE)
  for _,t in ipairs(tr) do local e=t.e
   if DEED[e.kind] and e.who then deeds=deeds+1
    local a=W.agents[e.who]
-   if a==H or a==V or t.motive or told[a.id] or t.causal or t.trans then known=known+1 end
+   -- герой и злодей больше не мотивированы «по должности» (ревью Codex): только если поступок прямо
+   -- про их главную цель (вещь цели или её лицо), иначе нужен названный мотив, причина или ответ
+   local g=(a==H or a==V) and U.main(a)
+   local onGoal=g and ((g.item and (e.item==g.item or e.give==g.item)) or (g.target and e.whom==g.target) or (g.items and e.item and (function() for _,x in ipairs(g.items) do if x==e.item then return true end end end)()))
+   if onGoal or t.motive or told[a.id] or t.causal or t.trans then known=known+1 end
    if t.motive then told[a.id]=true end
   end
  end
  m.motivation=deeds>0 and known/deeds or 1
  local seen,cov,n={},0,0
  for _,t in ipairs(tr) do local e=t.e n=n+1
-  local ok=false
-  local front,depth={e.id},0
-  while depth<2 and not ok do local nf={}
-   for _,id in ipairs(front) do local x=W.events[id]
-    for _,c in ipairs(x and x.cause or {}) do if seen[c] or (depth==0 and contra(c)) then ok=true end nf[#nf+1]=c end end
-   front=nf depth=depth+1 end
+  -- строже (ревью Codex: «хватало одной рассказанной причины»): КАЖДАЯ весомая прямая причина
+  -- (не рутина, не разговор, не завязка) должна быть рассказана сама или через свою причину (2 шага)
+  local function told2(c,d) if seen[c] or contra(c) then return true end
+   local x=W.events[c] if not x or d>=2 then return false end
+   if x.routine or LIGHT[x.kind] then for _,cc in ipairs(x.cause or {}) do if told2(cc,d+1) then return true end end return true end
+   for _,cc in ipairs(x.cause or {}) do if seen[cc] then return true end end
+   return false end
+  local need,got=0,0
+  for _,c in ipairs(e.cause or {}) do local x=W.events[c]
+   if x and not x.routine and not LIGHT[x.kind] and x.kind~='contra' then need=need+1 if told2(c,0) then got=got+1 end end end
+  local ok=(need==0 and (#(e.cause or {})>0 or n==1)) or (need>0 and got==need)
   if (e.cause==nil or #e.cause==0) and (e.kind=='clock' or e.kind=='goal') then ok=true end
   if ok then cov=cov+1 end
   seen[e.id]=true
