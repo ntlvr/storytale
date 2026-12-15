@@ -171,6 +171,10 @@ function U.clamp(x,lo,hi) if x<lo then return lo elseif x>hi then return hi end 
 
 -- Копия массива/таблицы (неглубокая).
 -- Список из аргументов без nil (в Lua {nil, x} обрывает ipairs на первом nil).
+-- Главная цель агента: первая с флагом main (e4world ставит его исходной цели), иначе первая в списке.
+-- Нужна потому, что E4.4 кладёт злодею перед главной целью подцель (Эликсир), а «тайный замысел»
+-- (слухи, улики, донос) — всегда о главной. Вход: агент. Выход: цель или nil.
+function U.main(a) for _,g in ipairs(a.goals) do if g.main then return g end end return a.goals[1] end
 function U.list(...) local t={} for i=1,select('#',...) do local v=select(i,...) if v then t[#t+1]=v end end return t end
 function U.copy(t) local o={} for k,v in pairs(t) do o[k]=v end return o end
 

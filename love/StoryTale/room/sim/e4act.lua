@@ -211,7 +211,7 @@ function M.react(W,a,key,v,ev,src)
   -- Сообщник узнаёт, что его покровителя ищут: неверный сдаёт его, чтобы спасти себя.
   if x~=a and a.accomplice==x.id and a.turned~=x.id and R and R~=x and R.alive and U.roll(W.simSeed,W.tick,'defect',a.id)<(1-a.t.loyalty)+.2 then
    pushGoal(a,{kind='report',target=x.id,crime='goal',insider=true,text='сдать '..N(x,'a')..' правителю, пока не поздно',react=ev},1)
-   a.bel['goal:'..x.id]=a.bel['goal:'..x.id] or {v=x.goals[1] and x.goals[1].kind or 'usurp',t=W.tick,ev=ev}
+   a.bel['goal:'..x.id]=a.bel['goal:'..x.id] or {v=U.main(x) and U.main(x).kind or 'usurp',t=W.tick,ev=ev}
    M.ev(W,'plan',N(a)..', сообщни'..G(a,'к','ца')..' '..N(x,'g')..', решает спасти свою шкуру и сдать '..G(x,'его','её')..'.',{who=a.id,whom=x.id,tags={'предательство','интрига'},cause={ev}})
   end
  end
@@ -245,6 +245,12 @@ function M.nextGoal(W,a,g,out)
    M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..' смерти сестры.',{who=a.id,whom=t.id,tags={'конфликт'}})
   end
  elseif a.role=='hero' and out=='done' then
+  -- E4.4 witness: выздоровевшая сестра рассказывает, что видела, — герой узнаёт тайный замысел злодея
+  -- (последствие успеха: своё дело сделано, и оно же втягивает героя в чужое).
+  if g.reveals and V.alive and not a.bel['goal:'..V.id] then
+   local id=M.ev(W,'learn','Сестра '..N(a,'g')..' очнулась и рассказала, что видела: '..V.name..' '..(U.main(V).kind=='usurp' and 'метит на трон' or 'затевает ритуал Пепла')..'.',{who=a.id,whom=V.id,tags={'интрига'},cause=U.list(M.lastEvId)})
+   M.learn(W,a,'goal:'..V.id,U.main(V).kind,id,nil)
+  end
   -- Своё дело сделано — теперь злодей (если герой знает о замысле).
   if V.alive and not V.jailed and a.bel['goal:'..V.id] then
    a.rel[V.id]=math.min(a.rel[V.id] or 0,-.7)
@@ -651,13 +657,13 @@ ACT.press=function(W,a,s)
   if lev=='долг' then for _,g in ipairs(x.goals) do if g.kind=='debt' and not g.done then g.paid=true g.done=true g.status='achieved' g.doneAt=W.tick end end a.bel['debt:'..x.id]=nil end
   -- сообщник: знает, зачем это нужно a (если у a тайная цель)
   x.accomplice=a.id
-  if a.goals[1] and a.goals[1].secret then x.bel['goal:'..a.id]={v=a.goals[1].kind,t=W.tick,ev=id} end
+  if U.main(a) and U.main(a).secret then x.bel['goal:'..a.id]={v=U.main(a).kind,t=W.tick,ev=id} end
  else
   x.rel[a.id]=(x.rel[a.id] or 0)-.4
   local id=M.ev(W,'press',N(a)..' '..G(a,'пытался','пыталась')..' давить на '..N(x,'a')..' ('..lev..'), но '..N(x)..' не '..G(x,'уступил','уступила')..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига','конфликт'}})
   M.learn(W,x,'seeks:'..a.id..':'..it.id,true,id,a)
   if x.t.loyalty>.5 and (it.kind=='key' or it.kind=='seal' or it.kind=='regalia') then
-   x.bel['goal:'..a.id]={v=a.goals[1] and a.goals[1].kind or 'usurp',t=W.tick,ev=id}
+   x.bel['goal:'..a.id]={v=U.main(a) and U.main(a).kind or 'usurp',t=W.tick,ev=id}
    pushGoal(x,{kind='report',target=a.id,crime='goal',text='предупредить правителя о '..U.decl(a.name,a.sex,'p'),react=id},1)
   end
   if lev=='долг' then a.bel['debt:'..x.id]=nil end -- второй раз не прокатит
@@ -676,7 +682,7 @@ ACT.bribe=function(W,a,s)
   M.move(W,it.id,a,nil,N(x)..' '..G(x,'продал','продала')..' '..N(a,'d')..' за взятку',id)
   M.duty(W,id,x,it)
   x.accomplice=a.id
-  if a.goals[1] and a.goals[1].secret then x.bel['goal:'..a.id]={v=a.goals[1].kind,t=W.tick,ev=id} end
+  if U.main(a) and U.main(a).secret then x.bel['goal:'..a.id]={v=U.main(a).kind,t=W.tick,ev=id} end
  else
   x.rel[a.id]=(x.rel[a.id] or 0)-.3
   local id=M.ev(W,'bribe',N(x)..' '..G(x,'отверг','отвергла')..' взятку '..N(a,'g')..' за '..it.acc..'.',{who=x.id,whom=a.id,item=it.id,loc=a.loc,tags={'интрига'}})
@@ -1029,10 +1035,15 @@ end
 
 ACT.rite=function(W,a,s)
  for _,k in ipairs({'scroll','relic'}) do if W.byKey[k].holder~=a.id then return end end
+ -- E4.4 rival: ритуалу нужен и Эликсир (он в составе цели) — без него не начать, а ритуал его выпьет.
+ local g=U.main(a) local cure=W.byKey.cure local eats=false
+ if g and g.items then for _,x in ipairs(g.items) do if x==cure.id then eats=true end end end
+ if eats and cure.holder~=a.id then return end
  W.doom=W.tick
  a.str=a.str+3
  local id=M.ev(W,'rite',N(a)..' '..G(a,'провёл','провела')..' ритуал Пепла '..W.locs[a.loc].inn..'. Над землёй поднимается мёртвый туман.',{who=a.id,loc=a.loc,tags={'финал'},also=U.list(W.itemEv and W.itemEv[W.byKey.scroll.id],W.itemEv and W.itemEv[W.byKey.relic.id])})
  for _,y in ipairs(W.agents) do if y.alive then M.learn(W,y,'goal:'..a.id,'rite',id,nil) end end
+ if eats then M.destroy(W,cure.id,'выпит ритуалом',id) end
 end
 
 ACT.rest=function(W,a,s)

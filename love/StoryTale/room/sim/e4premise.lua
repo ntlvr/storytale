@@ -8,6 +8,8 @@
 -- UI конструктора — зона Codex (LÖVE); здесь только логика и контракт.
 
 local M={}
+local U=require 'sim.e4util'
+local Links=require 'sim.e4links'
 
 -- Новый конструктор. Вход: пакет жанра. Выход: состояние {pack, answers={[вопрос]=ответ}, c={условия}}.
 function M.new(pack) return {pack=pack,answers={},order={},c={roles={},ties={}}} end
@@ -36,6 +38,7 @@ local function apply(c,fx)
   if f.op=='villain' then c.villain=f.v
   elseif f.op=='hero' then c.hero=f.v
   elseif f.op=='role' then c.roles[#c.roles+1]=f.v
+  elseif f.op=='link' then c.link=f.v
   elseif f.op=='confidant' then c.confidant=true
   elseif f.op=='creditor' then c.creditor='villain'
   elseif f.op=='tie' then c.ties[#c.ties+1]={f.a,f.b,f.v} end
@@ -56,7 +59,7 @@ end
 -- Итог: условия для e4world M.build (opts.premise). Копия, чтобы мир не менял состояние конструктора.
 function M.compile(st)
  local c=st.c
- local o={villain=c.villain,hero=c.hero,confidant=c.confidant,creditor=c.creditor,roles={},ties={},answers=table.concat(st.order,', ')}
+ local o={villain=c.villain,hero=c.hero,link=c.link,confidant=c.confidant,creditor=c.creditor,roles={},ties={},answers=table.concat(st.order,', ')}
  for i,r in ipairs(c.roles) do o.roles[i]=r end
  for i,t in ipairs(c.ties) do o.ties[i]={t[1],t[2],t[3]} end
  return o
@@ -68,12 +71,16 @@ function M.check(W,C)
  local bad={}
  local V,H=W.byRole.villain,W.byRole.hero
  local function main(a) for _,g in ipairs(a.goals) do if g.main then return g end end end
- if C.villain and V.goals[1].kind~=C.villain then bad[#bad+1]='цель злодея не '..C.villain end
+ if C.villain and U.main(V).kind~=C.villain then bad[#bad+1]='цель злодея не '..C.villain end
  if C.hero then
   local want=({expose='expose',cure='place',stop='remove'})[C.hero]
   local g=main(H)
   if not g or g.kind~=want then bad[#bad+1]='цель героя не '..C.hero end
  end
+ -- E4.4: связь судеб из замысла — объективно есть в мире до 1-го такта (анализ sim/e4links.lua).
+ -- Гарантирована только в НАЧАЛЕ: дальше герой может найти обход, и это честно.
+ local need=({rival='конкуренция',trade='сделка',path='зависимость',witness='препятствие'})[C.link or '']
+ if need and not Links.has(Links.analyze(W),need) then bad[#bad+1]='нет связи «'..need..'»' end
  for _,r in ipairs(C.roles or {}) do if not W.byRole[r] then bad[#bad+1]='нет роли '..r end end
  if C.confidant then local ok=false for _,a in ipairs(W.agents) do if a.accomplice==V.id then ok=true end end if not ok then bad[#bad+1]='у злодея нет наперсника' end end
  if C.creditor then local k=W.byRole.keeper
