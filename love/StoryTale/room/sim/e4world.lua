@@ -253,6 +253,8 @@ function M.build(seed,pack,opts)
  if PR.hero then for _,x in ipairs(pack.heroGoals[vg.id]) do if x.id==PR.hero then hg=x end end end
  if hg.id=='expose' then hero.goals={{kind='expose',motive='expose_plot',target=villain.id,text=hg.text}}
  elseif hg.id=='cure' then hero.goals={{kind='place',motive='save_sister',item=I.cure.id,loc=hero.home,text=hg.text}}
+ elseif hg.id=='revenge' then hero.goals={{kind='remove',motive='revenge_father',target=villain.id,text=hg.text}}
+ elseif hg.id=='slay' then hero.goals={{kind='slay',motive='protect_home',text=hg.text}}
  else hero.goals={{kind='remove',motive='stop_rite',target=villain.id,text=hg.text}} end
 
  -- Цели побочных (по роли).
@@ -386,12 +388,59 @@ function M.contradictions(W,r)
  end
  M.applyLink(W,r,LK,say)
 
+ -- (д2) Чудовище (блок 5): сила мира в опасном месте. Для ритуала логово — там, где спрятан Свиток
+ -- (некроманту придётся идти к чудовищу). Выбор — по зерну через U.roll, чтобы не сдвигать поток
+ -- случайностей мира (миры старых замыслов остаются теми же).
+ do
+  local md=W.pack.monsters and W.pack.monsters[1+math.floor(U.roll(W.seed,'monster')*#W.pack.monsters)]
+  if md then
+   local lair=locOf(W,'danger',1)
+   local sc=I.scroll if not isUsurp and sc and sc.loc and W.locs[sc.loc].type=='danger' then lair=W.locs[sc.loc] end
+   W.monster={name=md.name,sex=md.sex,title=md.title,gen=md.gen,ins=md.ins,Title=md.Title,lair=lair.id,alive=true,hp=2,homeRaids=0,raids=0}
+   -- Первый набег — через 7–11 тактов после начала (P.clocks.raid), дальше каждые 9–13 (e4sim M.raid).
+   local rc=(W.pack.clocks or {}).raid or {7,11}
+   W.monster.next=rc[1]+math.floor(U.roll(W.seed,'raid0')*(rc[2]-rc[1]+1))
+   say(md.Title..' '..md.name..' из логова '..lair.inn..' разоряет округу: то и дело нападает на жильё.')
+  end
+ end
+
  -- (е) Завязка героя: что он знает в начале.
  local hg=hero.goals[1]
  if hg.kind=='expose' then
   M.know(hero,'goal:'..villain.id,U.main(villain).kind,0,0,nil) -- подозревает, но без улик
-  say(hero.name..' подозревает '..U.decl(villain.name,villain.sex,'a')..', но доказательств нет.')
+  -- Блок 5 (PV: «рыбачка раскрывает заговор против короля — ни мотива, ни статуса»): герой —
+  -- писарь замковой канцелярии (статус: доступ ко двору, e4prose экспозиция по W.heroStake) и
+  -- случайно подслушал советника. Злодей знает, что его слышали: вражда −0,5, а бесчестный
+  -- (честность < 0,35) хочет заставить свидетеля замолчать — как в правиле M.react 'goal' (e4act).
+  -- Мотив героя теперь личный: разоблачить, пока не убрали его самого.
+  W.heroStake='overheard'
+  villain.rel[hero.id]=-.5
+  if villain.t.honesty<.35 then
+   table.insert(villain.goals,2,{kind='remove',motive='silence_witness',target=hero.id,text='заставить '..U.decl(hero.name,hero.sex,'a')..' замолчать'})
+  end
+  say(hero.name..', писар'..U.g(hero,'ь','ица')..' замковой канцелярии, подслушал'..U.g(hero,'','а')..' '..U.decl(villain.name,villain.sex,'a')..', но доказательств нет; '..villain.name..' знает, что '..U.g(villain,'его','её')..' слышали.')
+ elseif hg.kind=='remove' and hg.motive=='revenge_father' then
+  -- Месть: злодей погубил отца героя (факт мира до 1-го такта). Герой знает убийцу — может донести
+  -- (правитель поверит, если доверяет) или драться: вражда −1 открывает бой насмерть (e4mind solveRemoved).
+  hero.rel[villain.id]=-1
+  M.know(hero,'killer:'..villain.id,hero.id,0)
+  M.know(hero,'goal:'..villain.id,U.main(villain).kind,0)
+  W.heroStake='father'
+  say(villain.name..' погубил'..U.g(villain,'','а')..' отца '..U.decl(hero.name,hero.sex,'g')..', и '..hero.name..' поклял'..U.g(hero,'ся','ась')..' отомстить.')
+ elseif hg.kind=='slay' then
+  local sw=I.sword
+  if isUsurp then
+   -- Меч хранится в королевской сокровищнице — там же, где корона: путь героя пересекает заговор.
+   local pw=locOf(W,'power') sw.holder=nil sw.loc=pw.id sw.vault=true sw.hidden=nil
+   if I.key then knowItem(hero,I.key) end
+  end
+  knowItem(hero,sw)
+  W.heroStake='home'
+  W.swordAt=sw.vault and 'хранился в королевской сокровищнице' or ('был спрятан '..W.locs[sw.loc].inn) -- для экспозиции e4prose
+  say('Ранить '..W.monster.gen..' '..W.monster.name..' можно только Мечом Рассвета; меч '..(sw.vault and 'хранится в королевской сокровищнице' or ('спрятан '..W.locs[sw.loc].inn))..'.')
  elseif hg.kind=='remove' then
+  -- Блок 5: герой — сторож старого кладбища, где некромант разрывает могилы (личная связь и статус).
+  W.heroStake='graves'
   -- знает, кто враг и где его логово, но в лоб не одолеть (сила равна) — нужен Меч или союз
   hero.rel[villain.id]=-.7
   M.know(hero,'goal:'..villain.id,U.main(villain).kind,0)

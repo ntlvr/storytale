@@ -73,7 +73,7 @@ function M.check(W,C)
  local function main(a) for _,g in ipairs(a.goals) do if g.main then return g end end end
  if C.villain and U.main(V).kind~=C.villain then bad[#bad+1]='цель злодея не '..C.villain end
  if C.hero then
-  local want=({expose='expose',cure='place',stop='remove'})[C.hero]
+  local want=({expose='expose',cure='place',stop='remove',revenge='remove',slay='slay'})[C.hero]
   local g=main(H)
   if not g or g.kind~=want then bad[#bad+1]='цель героя не '..C.hero end
  end

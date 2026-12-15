@@ -189,6 +189,17 @@ local function solveHave(W,a,it,d)
     add(way(W,a,d,L.id,nil,3+UNKNOWN+(L.danger and 3 or 0),{act='search',loc=L.id,item=it,why='поискать '..item.acc..' наугад'}))
    end
   end
+  -- Магия (блок 5): маг видит в зеркале воды, где вещь, — но колдовство отнимает силы (рана, e4act
+  -- ACT.scry). Сам маг гадает, пока у него больше 1 здоровья; чужому — за 3 монеты и если не враг.
+  -- Цена 3+UNKNOWN (+путь к магу): дороже, чем спросить того, кто рядом, дешевле обыска наугад.
+  local mg=W.byRole.mage
+  if mg and mg.alive and not mg.jailed and mg.hp>1 and not a.asked['scry:'..it] then
+   if a==mg then add(2+UNKNOWN,{act='scry',item=it,why='увидеть в зеркале воды, где '..item.nom})
+   elseif a.gold>=3 and (mg.rel[a.id] or 0)>-.3 then
+    local L=M.posOf(a,mg)
+    if L then add(way(W,a,d,L,nil,3+UNKNOWN,{act='scry',who=mg.id,item=it,why='просить '..U.decl(mg.name,mg.sex,'a')..' поворожить, где '..item.nom})) end
+   end
+  end
   return best(opts)
  end
 
@@ -497,6 +508,24 @@ local function goalStep(W,a,g)
   -- разоблачение исполнено, когда правитель отдал приказ схватить (дальше дело стражи)
   if k=='expose' and x.wanted and x.wantedEv and W.events[x.wantedEv].kind=='decree' then return true end
   local c,s=solve(W,a,{'removed',g.target},0)
+  return false,c,s
+ elseif k=='slay' then
+  -- Защитить дом от чудовища (блок 5): добыть Меч Рассвета (только он ранит чудовище, e4act
+  -- ACT.slay), прийти в логово и сразиться. Чудовище мертво — достигнуто; деревня сожжена (три
+  -- набега на дом героя, e4sim M.raid) или меч уничтожен — провал.
+  local m=W.monster
+  if not m or not m.alive then return true end
+  if m.ruined then return FAILED end
+  local sw=W.byKey.sword
+  if not sw or sw.gone then return FAILED end
+  local c,s=solve(W,a,{'have',sw.id},0)
+  if not c then return false end
+  if not s then
+   if a.hp<2 then s={act='rest',why='залечить раны перед схваткой'}
+   elseif a.loc~=m.lair then s={act='go',loc=m.lair,why='идти к логову '..m.gen}
+   else s={act='slay',why='сразиться с чудовищем'} end
+   c=c+M.reach(W,a,m.lair)+2
+  end
   return false,c,s
  elseif k=='wealth' then
   if a.gold>=g.n then return true end

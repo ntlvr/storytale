@@ -32,7 +32,8 @@ local KW={crown=10,rite=10,death=9,poison=8,sellout=8,broken=6,arrest=7,decree=6
  denounce=6,show=6,clock=6,extort=5,press=5,threaten=5,steal=5,rob=5,attack=5,fight=5,hire=5,
  confess=6,switch=6,unmask=5,plan=4,promise=4,shelter=4,take=4,bribe=4,buy=3,sell=3,swap=3,give=3,
  find=3,suspect=3,stale=2,caught=2,wound=3,notice=2,pick=3,gift=3,pay=3,refuse=2,loyal=4,
- chat=1,ask=1,listen=1,inquire=1,drop=2,heal=1,release=3,read=4,deduce=4,goal=7,contra=2}
+ chat=1,ask=1,listen=1,inquire=1,drop=2,heal=1,release=3,read=4,deduce=4,goal=7,contra=2,
+ raid=6,slay=10,slayfail=5,scry=5} -- блок 5: набег чудовища, победа над ним, неудачная схватка, гадание мага
 
 -- Заголовок карточки по виду ключевого события (часть заголовков — с именем лица).
 local TITLE={crown='Корона',rite='Ночь Пепла',death='Смерть',poison='Кубок',sellout='Цена верности',
@@ -43,7 +44,8 @@ local TITLE={crown='Корона',rite='Ночь Пепла',death='Смерть
  take='Добыча',bribe='Взятка',buy='Сделка',sell='Сделка',swap='Обмен',give='Передача',find='Находка',
  suspect='Подозрение',stale='Ложный след',caught='Пойман',wound='Рана',pick='Срезанный кошель',
  loyal='Верность',goal='Итог',contra='Завязка',read='Прочитанное письмо',deduce='Догадка',
- drop='Тайник',ask='Расспросы',listen='Слухи',chat='Слух',inquire='Расспросы',heal='Передышка',notice='Пропажа',release='На свободе',gift='Подарок',pay='Расчёт',refuse='Отказ'}
+ drop='Тайник',ask='Расспросы',listen='Слухи',chat='Слух',inquire='Расспросы',heal='Передышка',notice='Пропажа',release='На свободе',gift='Подарок',pay='Расчёт',refuse='Отказ',
+ raid='Набег',slay='Победа над чудовищем',slayfail='Схватка в логове',scry='Зеркало воды'}
 
 -- Тип карточки (метка для игрока) по меткам событий карточки: самый «острый» тег.
 local TYPEORD={'предательство','обман','интрига','конфликт','финал','сделка','расследование','завязка'}
@@ -54,7 +56,8 @@ local function weight(e)
  local w=KW[e.kind] or 1
  if e.kind=='bribe' and e.text:find('стражник',1,true) then w=1 end
  for _,t in ipairs(e.tags) do
-  if t=='предательство' then w=w+3 elseif t=='обман' then w=w+1 elseif t=='финал' and e.kind=='goal' then w=w+1 end
+  -- 'дом': набег чудовища на дом героя (e4sim M.raid) — беда самого героя, важнее набега на чужое жильё
+  if t=='предательство' then w=w+3 elseif t=='дом' then w=w+2 elseif t=='обман' then w=w+1 elseif t=='финал' and e.kind=='goal' then w=w+1 end
  end
  return w
 end

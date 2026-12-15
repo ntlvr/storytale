@@ -58,7 +58,7 @@ function M.ev(W,kind,text,o)
  local e={id=#W.events+1,t=W.tick,kind=kind,text=text,who=o.who,whom=o.whom,item=o.item,
   loc=o.loc,tags=o.tags or {},cause=o.cause,ctype=ctype,note=o.note,routine=o.routine}
  -- мотив исполнителя (текст цели и её вид) — для литературного слоя sim/e4prose.lua; на ход мира не влияет
- if W.actor and W.goalNow and o.who==W.actor.id then e.goal=W.goalNow.text e.gkind=W.goalNow.kind e.motive=W.goalNow.motive
+ if W.actor and W.goalNow and o.who==W.actor.id then e.goal=W.goalNow.text e.gkind=W.goalNow.kind e.motive=W.goalNow.motive e.gtarget=W.goalNow.target
   e.gmain=(W.goalNow.main or W.goalNow.main2 or W.goalNow==W.linkGoal) and true or nil end
  -- Повтор слово в слово за последние 10 тактов (второй отказ, вторая поимка) — тоже рутина.
  W.seenText=W.seenText or {}
@@ -1047,6 +1047,59 @@ ACT.rite=function(W,a,s)
  local id=M.ev(W,'rite',N(a)..' '..G(a,'провёл','провела')..' ритуал Пепла '..W.locs[a.loc].inn..'. Над землёй поднимается мёртвый туман.',{who=a.id,loc=a.loc,tags={'финал'},also=U.list(W.itemEv and W.itemEv[W.byKey.scroll.id],W.itemEv and W.itemEv[W.byKey.relic.id])})
  for _,y in ipairs(W.agents) do if y.alive then M.learn(W,y,'goal:'..a.id,'rite',id,nil) end end
  if eats then M.destroy(W,cure.id,'выпит ритуалом',id) end
+end
+
+--------------------------------------------------------------------------------
+-- Чудовище и магия (блок 5, PV: «фэнтези, а драконов и магии не видно»).
+-- ACT.slay: схватка с чудовищем в его логове (W.monster, e4world блок д2). Правило предмета: ранить
+-- чудовище можно только Мечом Рассвета — без меча шаг не делается. До 3 обменов ударами: в каждом
+-- бросок < 0,45 + 0,25·отвага — рана чудовищу (у него 2 здоровья), иначе рана герою (M.hurt).
+-- При отваге 0,5 шанс удара ~0,57: чудовище падает примерно в половине схваток, герой ранен почти всегда.
+-- Вызов: e4mind goalStep 'slay'. Выход: событие 'slay' (победа) или 'slayfail' (отступил/погиб).
+--------------------------------------------------------------------------------
+ACT.slay=function(W,a,s)
+ local m=W.monster local sw=W.byKey.sword
+ if not m or not m.alive or a.loc~=m.lair or not sw or sw.holder~=a.id then return end
+ local L=W.locs[a.loc]
+ local id=M.ev(W,'slayfail',N(a)..' '..G(a,'вступил','вступила')..' в схватку '..m.ins..' '..m.name..' '..L.inn..'.',{who=a.id,item=sw.id,loc=a.loc,tags={'конфликт'},cause=s.cause})
+ for k=1,3 do
+  if not a.alive then break end
+  if U.roll(W.simSeed,W.tick,'slay'..k,a.id)<.45+.25*a.t.courage then
+   m.hp=m.hp-1
+   if m.hp<=0 then
+    m.alive=false m.slainBy=a.id
+    local e=W.events[id]
+    e.kind='slay' e.tags={'финал','конфликт'}
+    e.text=N(a)..' '..G(a,'сразил','сразила')..' '..m.gen..' '..m.name..' Мечом Рассвета '..L.inn..'.'
+    for _,y in ipairs(W.agents) do if y.alive then M.learn(W,y,'monster:dead',a.id,id,nil) end end
+    return
+   end
+  else
+   local died=M.hurt(W,a,id,nil)
+   if died then W.events[id].text=W.events[id].text..' '..m.Title..' оказался сильнее.' return end
+  end
+ end
+ W.events[id].text=W.events[id].text..' Оба изранены, '..N(a)..' '..G(a,'отступил','отступила')..'.'
+end
+
+-- ACT.scry: гадание мага в зеркале воды — где вещь на самом деле (ложь и слухи тут бессильны).
+-- Цена магии: маг теряет 1 здоровья (колдовство отнимает силы; отдых лечит, ACT.rest). Если s.who —
+-- маг гадает для a за 3 монеты (e4mind solveHave), иначе маг гадает себе. Вещь уничтожена — «пусто».
+ACT.scry=function(W,a,s)
+ local mg=s.who and here(W,a,s.who) or a
+ if not mg or mg.role~='mage' or mg.hp<=1 then return end
+ local it=W.items[s.item]
+ a.asked['scry:'..it.id]=true
+ if mg~=a then
+  if a.gold<3 then return end
+  a.gold=a.gold-3 mg.gold=mg.gold+3
+ end
+ mg.hp=mg.hp-1
+ local v=(not it.gone) and (it.holder and ('a'..it.holder) or ('l'..(it.loc or 0))) or nil
+ local id=M.ev(W,'scry',N(mg)..' '..G(mg,'заглянул','заглянула')..' в зеркало воды'..(mg~=a and (' для '..N(a,'g')..' (за 3 мон.)') or '')..': '..it.nom..' — '..(v and ('«'..M.placeText(W,v)..'»') or 'нигде, '..U.gi(it,'его','её','его')..' больше нет')..'. Колдовство отняло у '..G(mg,'него','неё')..' силы.',
+  {who=mg.id,whom=mg~=a and a.id or nil,item=it.id,loc=a.loc,tags={'магия','расследование'},cause=s.cause})
+ if v then M.learn(W,a,'it:'..it.id,v,id,mg,{hidden=Mind.locIn(v) and W.locs[Mind.locIn(v)].hide}) end
+ if mg~=a then M.learn(W,mg,'seeks:'..a.id..':'..it.id,true,id,a) end
 end
 
 ACT.rest=function(W,a,s)
