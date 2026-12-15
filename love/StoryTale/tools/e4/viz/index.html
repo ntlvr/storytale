@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E4 · мир живёт сам</title>
+<meta name="claude:search" content="Просмотрщик симуляции мира E4 для игры «Чернила»: гекс-карта фэнтезийного королевства 7×7 с локациями, персонажами и предметами, ползунок тактов и журнал событий. Можно листать 20 миров, смотреть, кто куда идёт, что знает и где ошибается, читать ложь, кражи, доносы и предательства. Тёмная карта как на столе редактора.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* E4 · просмотрщик мира. Данные: worlds.json рядом (пишет tools/e4/run.lua; формат кадров — room/sim/e4sim.lua M.snapshot). */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe6d2,#17140f);--panel:light-dark(#f8f2e4,#221d16);--ink:light-dark(#2a241c,#ece2cc);--dim:light-dark(#7a6c58,#a3937a);
+--line:light-dark(#d8cbb0,#3a3226);--red:light-dark(#b3261e,#e5534b);--gold:light-dark(#9a6b12,#e0b450);--sea:light-dark(#9fb6bf,#26404a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PT Serif",Georgia,serif;overflow-x:clip}
+h1{font:400 clamp(28px,4vw,44px)/1.05 "Special Elite",monospace;margin:0}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+header{padding:18px clamp(12px,3vw,32px) 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1500px;margin:auto}
+header p{margin:4px 0 0;color:var(--dim);max-width:62ch;font-size:15px}
+#worlds{display:flex;flex-wrap:wrap;gap:6px}
+#worlds button{min-width:44px;padding:0 6px;font-family:"Special Elite",monospace}
+#worlds button.rite{border-style:dashed}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:0 clamp(12px,3vw,32px) 24px;max-width:1500px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#mapbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ctl input[type=range]{flex:1 1 220px;accent-color:var(--red);height:40px}
+#tick{font:22px "Special Elite",monospace;min-width:5.5ch;text-align:right}
+#tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+#tags button{min-height:32px;font-size:14px}
+#tags b{font-weight:700;margin-left:4px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;max-height:calc(100vh - 120px);min-height:520px}
+@media(max-width:900px){aside{max-height:none}}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{min-height:36px}
+#pane{overflow:auto;padding:10px 14px 16px;flex:1}
+.ev{padding:5px 0 5px 10px;border-left:3px solid transparent;font-size:15px}
+.ev .t{font-family:"Special Elite",monospace;color:var(--dim);font-size:13px;margin-right:6px}
+.ev.now{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.ev.future{opacity:.28}
+.ev.hl{outline:2px solid var(--gold);outline-offset:-2px}
+.ev .note{color:var(--red);font-style:italic}
+.ev .tg{color:var(--dim);font-size:13px}
+.ev .cz{font-size:13px;color:var(--gold);cursor:pointer;text-decoration:underline dotted}
+.card{border-bottom:1px solid var(--line);padding:10px 0}
+.card h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid #0006}
+.meta{color:var(--dim);font-size:14px}
+.bel{font-size:14px;margin:4px 0 0;padding:0;list-style:none}
+.bel li.no{color:var(--red)}
+.bel li.no::before{content:"✗ "}.bel li.ok::before{content:"✓ ";color:var(--gold)}
+.goal.done{text-decoration:line-through;color:var(--dim)}
+.contra li{margin:6px 0}
+#legend{font-size:13px;color:var(--dim);margin-top:6px}
+.lbl{font:12px "PT Serif",serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none}
+.tok{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>E4 · мир живёт сам</h1>
+ <p>Фэнтези, 20 миров по 100 тактов. Никакого сюжета: у восьми персонажей свои цели, знания и характер, остальное получилось само. Нажми на фишку — увидишь, что персонаж думает о вещах (красным — где он ошибается).</p></div>
+ <div id="worlds" aria-label="Мир"></div>
+</header>
+<main>
+ <section id="mapbox">
+  <svg id="map" viewBox="-34 0 610 466" role="img" aria-label="Карта мира"></svg>
+  <div class="ctl">
+   <button id="play" aria-label="Пуск">▶</button>
+   <button id="prev" aria-label="Такт назад">‹</button>
+   <input id="slider" type="range" min="0" max="100" value="0" aria-label="Такт">
+   <button id="next" aria-label="Такт вперёд">›</button>
+   <span id="tick">т.0</span>
+  </div>
+  <div id="tags"></div>
+  <div id="legend">Фишки — персонажи (буква = имя), ромбы — предметы. Пунктир от выбранного — где он думает, что лежит вещь; красный — ошибается. Серый крест — мёртв, решётка — в темнице, красное кольцо — в розыске.</div>
+ </section>
+ <aside>
+  <div class="tabs" role="tablist">
+   <button data-tab="log" aria-pressed="true">Журнал</button>
+   <button data-tab="cast" aria-pressed="false">Персонажи</button>
+   <button data-tab="items" aria-pressed="false">Предметы</button>
+   <button data-tab="contra" aria-pressed="false">Противоречия</button>
+  </div>
+  <div id="pane">Загружаю миры…</div>
+ </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TER={plain:'#8c8a5a',forest:'#3f5a3a',hills:'#7b6a4a',mount:'#4b4743',water:'#33566a',swamp:'#4e5a45'};
+const LOCICON={power:'♜',info:'☕',danger:'☠',trade:'⚖',research:'✦',refuge:'✚',home:'⌂'};
+const COL=['#e5534b','#6c8cd5','#e0b450','#b07cc6','#5fb38a','#d98b4b','#c9c0a8','#62b6c9','#d46fa0','#8fae4a'];
+const TAGS=['интрига','обман','предательство','конфликт','расследование','сделка','финал'];
+let D=[],W=null,wi=0,t=0,sel=0,tab='log',filt=null,timer=null,hl=0;
+const R=40,SQ=Math.sqrt(3);
+const cxy=id=>{const i=id-1,c=i%7,r=Math.floor(i/7);return [R*SQ*(c+.5*(r&1))+R*SQ/2+8,R*1.5*r+R+8]};
+const hexPts=(x,y)=>[0,1,2,3,4,5].map(k=>{const a=Math.PI/180*(60*k-30);return (x+R*Math.cos(a)).toFixed(1)+','+(y+R*Math.sin(a)).toFixed(1)}).join(' ');
+function frame(){return W.frames[Math.min(t,W.frames.length-1)]}
+function where(v){if(!v)return null;const n=+v.slice(1);return v[0]=='a'?{a:n}:{l:n}}
+function placeText(v){const p=where(v);if(!p)return 'не знает';if(p.a)return 'у '+W.agents[p.a-1].name;const l=W.locs[p.l-1];return l?l.nom:'?'}
+function itemTruth(f,i){const x=f[1][i];if(x[2]&4)return 'gone';return x[0]?'a'+x[0]:'l'+x[1]}
+function drawMap(){
+ const f=frame(),svg=$('#map');let s='';
+ W.cells.forEach((c,i)=>{const [x,y]=cxy(i+1);s+=`<polygon points="${hexPts(x,y)}" fill="${TER[c[0]]}" stroke="#0004" stroke-width="1"/>`});
+ W.cells.forEach((c,i)=>{if(!c[1])return;const [x,y]=cxy(i+1);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#d8c79a" opacity=".55"/>`});
+ W.locs.forEach((l,i)=>{const [x,y]=cxy(l.cell);s+=`<circle cx="${x}" cy="${y}" r="17" fill="#1b1712" stroke="#d8c79a" stroke-width="1.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#efe2c2">${LOCICON[l.type]||'•'}</text><text class="lbl" x="${x}" y="${y+R-6}" text-anchor="middle">${esc(l.nom.replace(/^(Таверна|Постоялый двор|Корчма) /,''))}</text>`});
+ // убеждения выбранного: пунктир к месту, где, по его мнению, лежит вещь
+ const pos={};
+ W.agents.forEach((a,i)=>{const x=f[0][i];(pos[x[0]]=pos[x[0]]||[]).push(i)});
+ const ap=i=>{const x=f[0][i],g=pos[x[0]],k=g.indexOf(i),n=g.length;const [cx,cy]=cxy(x[0]);if(n==1)return [cx,cy-4];const a=2*Math.PI*k/n-Math.PI/2;return [cx+16*Math.cos(a),cy-4+16*Math.sin(a)]};
+ if(sel){const bs=f[2][sel-1].split(',');const [ax,ay]=ap(sel-1);
+  bs.forEach((v,i)=>{if(!v)return;const p=where(v);let tx,ty;if(p.a){[tx,ty]=ap(p.a-1)}else{const l=W.locs[p.l-1];if(!l)return;[tx,ty]=cxy(l.cell)}
+   const ok=v==itemTruth(f,i);s+=`<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="${ok?'#e0b450':'#e5534b'}" stroke-width="${ok?1.5:2.5}" stroke-dasharray="5 4" opacity=".9"/>`})}
+ // предметы на земле
+ W.items.forEach((it,i)=>{const x=f[1][i];if(x[0]||!x[1]||x[2]&4)return;const l=W.locs[x[1]-1];const [lx,ly]=cxy(l.cell);const k=i%5,a=k*1.2;
+  s+=`<rect x="${lx+22*Math.cos(a)-5}" y="${ly+22*Math.sin(a)-5}" width="10" height="10" transform="rotate(45 ${lx+22*Math.cos(a)} ${ly+22*Math.sin(a)})" fill="${x[2]&1?'none':'#e0b450'}" stroke="#e0b450" stroke-width="1.5" opacity="${x[2]&2?.6:1}"><title>${esc(it.nom)}${x[2]&1?' (спрятан)':''}${x[2]&2?' (в сокровищнице)':''}</title></rect>`});
+ // персонажи
+ W.agents.forEach((a,i)=>{const x=f[0][i],[px,py]=ap(i),st=x[3],c=COL[i];
+  const held=W.items.filter((it,j)=>f[1][j][0]==i+1&&!(f[1][j][2]&4)).length;
+  s+=`<g class="tok" data-a="${i+1}" tabindex="0" role="button" aria-label="${esc(a.name)}"><title>${esc(a.name+' ('+a.title+') — '+x[4])}</title>`;
+  if(st=='wanted')s+=`<circle cx="${px}" cy="${py}" r="15" fill="none" stroke="#e5534b" stroke-width="3"/>`;
+  if(sel==i+1)s+=`<circle cx="${px}" cy="${py}" r="17" fill="none" stroke="#efe2c2" stroke-width="2"/>`;
+  s+=`<circle cx="${px}" cy="${py}" r="11" fill="${st=='dead'?'#555':c}" stroke="#000a" stroke-width="1.5"/><text x="${px}" y="${py+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#111" pointer-events="none">${esc(a.name[0])}</text>`;
+  if(st=='dead')s+=`<path d="M${px-8} ${py-8}L${px+8} ${py+8}M${px+8} ${py-8}L${px-8} ${py+8}" stroke="#ddd" stroke-width="2"/>`;
+  if(st=='jail')s+=`<path d="M${px-7} ${py-11}V${py+11}M${px} ${py-11}V${py+11}M${px+7} ${py-11}V${py+11}" stroke="#ddd" stroke-width="2"/>`;
+  for(let h=0;h<held;h++)s+=`<rect x="${px+8+h*6}" y="${py-14}" width="6" height="6" transform="rotate(45 ${px+11+h*6} ${py-11})" fill="#e0b450" stroke="#000" stroke-width=".8"/>`;
+  s+='</g>'});
+ svg.innerHTML=s;
+}
+function evHtml(e,i,f){const [et,kind,text,note,tags,who,whom,cause]=e;const now=et==t,fut=et>t;
+ const tg=tags.filter(x=>x!='путь');
+ const cz=cause.length?` <span class="cz" data-c="${cause[0]}">причина</span>`:'';
+ return `<div class="ev${now?' now':''}${fut?' future':''}${hl==i+1?' hl':''}" id="e${i+1}"><span class="t">т.${et}</span>${esc(text)}${note?` <span class="note">[${esc(note)}]</span>`:''}${tg.length?` <span class="tg">#${tg.map(esc).join(' #')}</span>`:''}${cz}</div>`}
+function render(){
+ const f=frame();$('#tick').textContent='т.'+t;$('#slider').value=t;drawMap();
+ const pane=$('#pane');
+ if(tab=='log'){
+  const ev=W.events.map((e,i)=>[e,i]).filter(([e])=>e[1]!='arrive'&&(filt?e[4].includes(filt):(e[1]!='chat'||e[4].length)));
+  pane.innerHTML=ev.map(([e,i])=>evHtml(e,i,f)).join('')||'<p class="meta">Событий нет.</p>';
+  const cur=pane.querySelector('.ev.now')||[...pane.querySelectorAll('.ev:not(.future)')].pop();
+  if(cur&&!hl)cur.scrollIntoView({block:'center'});
+ }else if(tab=='cast'){
+  pane.innerHTML=W.agents.map((a,i)=>{const x=f[0][i];const bs=f[2][i].split(',');
+   const st={dead:'мёртв',jail:'в темнице',wanted:'в розыске',hurt:'ранен'}[x[3]]||'';
+   const tr=Object.entries({honesty:'честность',greed:'жадность',courage:'смелость',loyalty:'верность',talk:'болтливость'}).map(([k,n])=>n+' '+a.t[k].toFixed(1)).join(', ');
+   const goals=a.goals.map(g=>`<div class="goal${g.done&&g.at<=t?' done':''}">${esc(g.text)}</div>`).join('');
+   const bel=W.items.map((it,j)=>{const v=bs[j];if(!v)return '';const ok=v==itemTruth(f,j);return `<li class="${ok?'ok':'no'}">${esc(it.nom)}: ${esc(placeText(v))}${ok?'':' (на деле: '+esc(placeText(itemTruth(f,j)=='gone'?'':itemTruth(f,j)))+')'}</li>`}).join('');
+   return `<div class="card"><h3><span class="dot" style="background:${COL[i]}"></span><button data-a="${i+1}" style="min-height:32px">${esc(a.name)}</button> <span class="meta">${esc(a.title)}${st?' · '+st:''}</span></h3>
+   <div class="meta">монет ${x[2]} · здоровье ${x[1]}/3 · сейчас: ${esc(x[4]||'—')}</div><div>${goals}</div><div class="meta">${tr}</div><ul class="bel">${bel}</ul></div>`}).join('');
+ }else if(tab=='items'){
+  pane.innerHTML=W.items.map((it,j)=>{const v=itemTruth(f,j);return `<div class="card"><h3>${esc(it.nom)}${it.authentic===false?' <span class="meta">(подделка)</span>':''}</h3><div class="meta">сейчас: ${v=='gone'?'уничтожен':esc(placeText(v))}</div><div style="font-size:14px">${it.story.map(esc).join(' → ')}</div></div>`}).join('');
+ }else{
+  pane.innerHTML=`<p class="meta">Посеяны при генерации мира, до первого такта. Не сюжет — стартовые условия, где интересы сталкиваются.</p><ul class="contra">${W.contra.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul>`;
+ }
+}
+function loadWorld(i){wi=i;W=D[i];t=0;sel=0;hl=0;$('#slider').max=W.frames.length-1;
+ document.querySelectorAll('#worlds button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
+ $('#tags').innerHTML=TAGS.map(g=>`<button data-tag="${g}" aria-pressed="${filt==g}">${g}<b>${W.tags[g]||0}</b></button>`).join('');
+ try{localStorage.setItem('e4w',i)}catch(e){}
+ render()}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='▶'}
+$('#play').onclick=()=>{if(timer)return stop();$('#play').textContent='❚❚';timer=setInterval(()=>{if(t>=W.frames.length-1)return stop();t++;render()},450)};
+$('#prev').onclick=()=>{stop();t=Math.max(0,t-1);render()};
+$('#next').onclick=()=>{stop();t=Math.min(W.frames.length-1,t+1);render()};
+$('#slider').oninput=e=>{stop();t=+e.target.value;hl=0;render()};
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='range')return;if(e.key=='ArrowRight'){$('#next').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('#prev').click();e.preventDefault()}});
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.tok');sel=g?(sel==+g.dataset.a?0:+g.dataset.a):0;render()});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.tok');if(g&&(e.key=='Enter'||e.key==' ')){sel=+g.dataset.a;render();e.preventDefault()}});
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));hl=0;render()};
+$('#tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=filt==b.dataset.tag?null:b.dataset.tag;tab='log';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab=='log'));loadTags();render()};
+function loadTags(){document.querySelectorAll('#tags button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag==filt))}
+$('#pane').onclick=e=>{const c=e.target.closest('.cz');if(c){hl=+c.dataset.c;const ev=W.events[hl-1];if(ev&&ev[0]>t)t=ev[0];render();const el=$('#e'+hl);if(el)el.scrollIntoView({block:'center'});return}
+ const b=e.target.closest('button[data-a]');if(b){sel=+b.dataset.a;render()}};
+fetch('worlds.json').then(async r=>{
+ const total=+r.headers.get('Content-Length')||0;const rd=r.body.getReader();let got=0,parts=[];
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#pane').textContent='Загружаю миры… '+Math.round(got/1024)+' КБ'+(total?' из '+Math.round(total/1024):'')}
+ const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+ D=JSON.parse(new TextDecoder().decode(buf));
+ $('#worlds').innerHTML=D.map((w,i)=>`<button class="${w.contra[0].includes('некромант')?'rite':''}" aria-pressed="false" title="${w.contra[0].includes('некромант')?'ритуал некроманта':'заговор при дворе'}">${i+1}</button>`).join('');
+ $('#worlds').onclick=e=>{const b=e.target.closest('button');if(b){stop();loadWorld([...b.parentNode.children].indexOf(b))}};
+ let i0=0;try{i0=+localStorage.getItem('e4w')||0}catch(e){}
+ loadWorld(Math.min(i0,D.length-1));
+}).catch(e=>{$('#pane').textContent='Не удалось загрузить worlds.json: '+e.message});
+}
+</script>
+</body>
+</html>
