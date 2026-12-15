@@ -224,7 +224,8 @@ local function sellout(W,s,l)
       else
        text=N(s)..' '..U.g(s,'продал','продала')..' '..N(l,'d')..' '..price..' то, что знал'..U.g(s,'','а')..(y.name:match('^[АЕЁИОУЫЭЮЯ]') and ' об ' or ' о ')..U.decl(y.name,y.sex,'p')..': '..Act.factText(W,k,b.v)..'.'
       end
-      local id=Act.ev(W,'sellout',text,{who=s.id,whom=l.id,loc=s.loc,tags={'предательство','интрига'},note=s.name..' — '..(why=='наниматель' and U.g(s,'наёмник','наёмница') or why=='сообщник' and U.g(s,'сообщник','сообщница') or U.g(s,'друг','подруга'))..' '..U.decl(y.name,y.sex,'g'),cause=(b.ev and b.ev>0) and {b.ev} or nil})
+      local hg for _,g in ipairs(l.goals) do if not g.done and g.target==y.id then hg=g end end
+      local id=Act.ev(W,'sellout',text,{who=s.id,whom=l.id,loc=s.loc,tags={'предательство','интрига'},cause=U.list((b.ev and b.ev>0) and b.ev or Act.levEv(W,s,y),hg and hg.ev),note=s.name..' — '..(why=='наниматель' and U.g(s,'наёмник','наёмница') or why=='сообщник' and U.g(s,'сообщник','сообщница') or U.g(s,'друг','подруга'))..' '..U.decl(y.name,y.sex,'g')})
       if turn then
        s.rel[y.id]=-.2 s.rel[l.id]=math.max(s.rel[l.id] or 0,.4) s.turned=y.id
        Act.pushGoal(s,{kind='report',target=y.id,crime='goal',text='свидетельствовать против '..U.decl(y.name,y.sex,'g'),react=true},1)
@@ -316,7 +317,7 @@ local function guards(W)
     if a.gold>=BRIBE and a.t.honesty<.6 then
      a.gold=a.gold-BRIBE
      a.paidOff=W.tick+8
-     Act.ev(W,'bribe',N(a)..' '..U.g(a,'сунул','сунула')..' стражникам '..BRIBE..' мон. и '..U.g(a,'ушёл','ушла')..' '..W.locs[a.loc].inn..' безнаказанно.',{who=a.id,loc=a.loc,tags={'интрига'}})
+     Act.ev(W,'bribe',N(a)..' '..U.g(a,'сунул','сунула')..' стражникам '..BRIBE..' мон. и '..U.g(a,'ушёл','ушла')..' '..W.locs[a.loc].inn..' безнаказанно.',{who=a.id,loc=a.loc,tags={'интрига'},cause=U.list(a.wantedEv)})
     else
      local minor=a.wanted:match('кража') or a.wanted:match('разбой')
      a.jailed=minor and (W.tick+JAIL) or 9999
@@ -364,16 +365,16 @@ function M.clocks(W)
  local V,H,R0=W.byRole.villain,W.byRole.hero,W.byRole.ruler
  if C.feast==t then
   if R0.alive and not R0.jailed and W.rulerId==R0.id then
-   Act.ev(W,'clock','Праздник Урожая: '..N(R0)..' '..U.g(R0,'назвал','назвала')..' наследника. Путь к трону для заговорщика закрыт.',{who=R0.id,tags={'финал'}})
+   Act.ev(W,'clock','Праздник Урожая: '..N(R0)..' '..U.g(R0,'назвал','назвала')..' наследника. Путь к трону для заговорщика закрыт.',{cause=U.list(W.clockEv and W.clockEv.feast),who=R0.id,tags={'финал'}})
    if V.alive then fail(W,V,'usurp') end
   else
-   Act.ev(W,'clock','Праздник Урожая не состоялся: '..(W.rulerId==R0.id and 'трон пустует' or 'на троне другой')..'.',{tags={}})
+   Act.ev(W,'clock','Праздник Урожая не состоялся: '..(W.rulerId==R0.id and 'трон пустует' or 'на троне другой')..'.',{cause=U.list(W.clockEv and W.clockEv.feast),tags={}})
   end
  end
  if C.rite then
-  if t==C.rite then Act.ev(W,'clock','Наступила Ночь Пепла: '..W.pack.riteWindow..' тактов, когда возможен ритуал.',{tags={}}) end
+  if t==C.rite then Act.ev(W,'clock','Наступила Ночь Пепла: '..W.pack.riteWindow..' тактов, когда возможен ритуал.',{cause=U.list(W.clockEv and W.clockEv.rite),tags={}}) end
   if t==C.rite+W.pack.riteWindow+1 and not W.doom then
-   Act.ev(W,'clock','Ночь Пепла прошла, ритуал не состоялся.',{tags={'финал'}})
+   Act.ev(W,'clock','Ночь Пепла прошла, ритуал не состоялся.',{cause=U.list(W.clockEv and W.clockEv.rite),tags={'финал'}})
    if V.alive then fail(W,V,'rite') end
   end
  end
@@ -383,7 +384,7 @@ function M.clocks(W)
   if k and k.alive and g and not g.paid and g.to then
    local cr=W.agents[g.to] local R=W.rulerId and W.agents[W.rulerId]
    if cr.alive and R and R.alive and R~=k then
-    local id=Act.ev(W,'clock','Срок долга вышел: '..N(cr)..' '..U.g(cr,'донёс','донесла')..' '..N(R,'d')..', что '..N(k)..' '..U.g(k,'запустил','запустила')..' руку в казну.',{who=cr.id,whom=k.id,tags={'конфликт','интрига'}})
+    local id=Act.ev(W,'clock','Срок долга вышел: '..N(cr)..' '..U.g(cr,'донёс','донесла')..' '..N(R,'d')..', что '..N(k)..' '..U.g(k,'запустил','запустила')..' руку в казну.',{cause=U.list(W.clockEv and W.clockEv.debt),who=cr.id,whom=k.id,tags={'конфликт','интрига'}})
     R.accuse=R.accuse or {} R.accuse[k.id]='растрата'
     g.done=true g.failed=true g.status="failed" g.doneAt=W.tick
    end
@@ -394,10 +395,10 @@ function M.clocks(W)
   local saved=cure and cure.loc==H.home and not cure.holder
   if t==C.sick-20 and not saved and H.alive then
    H.t.honesty=math.max(.3,H.t.honesty-.35)
-   Act.ev(W,'clock','Сестре '..N(H,'g')..' хуже. В отчаянии '..N(H)..' готов'..U.g(H,'','а')..' на то, о чём раньше не думал'..U.g(H,'','а')..'.',{who=H.id,tags={'конфликт'},note='честность героя падает'})
+   Act.ev(W,'clock','Сестре '..N(H,'g')..' хуже. В отчаянии '..N(H)..' готов'..U.g(H,'','а')..' на то, о чём раньше не думал'..U.g(H,'','а')..'.',{cause=U.list(W.clockEv and W.clockEv.sick),who=H.id,tags={'конфликт'},note='честность героя падает'})
   end
   if t==C.sick and not saved then
-   Act.ev(W,'clock','Сестра '..N(H,'g')..' умерла, не дождавшись Эликсира.',{who=H.id,tags={'финал'}})
+   Act.ev(W,'clock','Сестра '..N(H,'g')..' умерла, не дождавшись Эликсира.',{who=H.id,cause=U.list(W.clockEv and W.clockEv.sick),tags={'финал'}})
    if H.alive then fail(W,H,'place') end
   end
  end
@@ -511,16 +512,18 @@ function M.run(W,simSeed,interventions,ticks)
  -- опального рыцаря стража хватает при появлении (изгнан под страхом темницы)
  if W.byRole.exile then local x=W.byRole.exile x.wanted='изгнание' x.bel['wanted:'..x.id]={v=true,t=0,ev=0} end
  W.goalDone=function(W,a,g)
-  Act.ev(W,'goal',N(a)..': цель достигнута — '..(g.text or g.kind)..'.',{who=a.id,tags=(g.main or g.main2) and {'финал'} or {}})
+  -- Причины достижения: последний значимый поступок самого персонажа (W.lastBy) и то, откуда цель взялась (g.ev).
+  Act.ev(W,'goal',N(a)..': цель достигнута — '..(g.text or g.kind)..'.',{who=a.id,tags=(g.main or g.main2) and {'финал'} or {},cause=U.list(W.lastBy and W.lastBy[a.id],g.ev)})
   if g.main or g.main2 then Act.nextGoal(W,a,g,'done') end
  end
  -- Главная цель закрылась без успеха (провалена или потеряла смысл): строка в журнал и новая цель.
  W.goalLost=function(W,a,g)
-  Act.ev(W,'goal',N(a)..': '..(g.status=='failed' and 'цель провалена' or 'цель потеряла смысл')..' — '..(g.text or g.kind)..'.',{who=a.id,tags={'финал'}})
+  Act.ev(W,'goal',N(a)..': '..(g.status=='failed' and 'цель провалена' or 'цель потеряла смысл')..' — '..(g.text or g.kind)..'.',{who=a.id,tags={'финал'},cause=U.list(Act.lastEvId,g.ev)})
   Act.nextGoal(W,a,g,'fail')
  end
  W.tick=0
  W.violations={}
+ M.seedContra(W)
  Act.ev(W,'start','Мир «'..W.pack.title..'», зерно '..W.seed..'. Начало.',{tags={}})
  W.frames[1]=M.snapshot(W)
  for t=1,ticks do
@@ -572,6 +575,49 @@ function M.stats(W)
  end
  W.stats=s
  return s
+end
+
+--------------------------------------------------------------------------------
+-- Завязка как события (E4.3): каждое противоречие из W.contra (e4world M.contradictions) становится
+-- событием такта 0 вида 'contra' с меткой «завязка». Кого и что оно касается — по именам в тексте.
+-- Корни причинного графа: первая главная цель персонажа получает g.ev = первое противоречие о нём,
+-- предмет — W.itemEv = первое противоречие о нём. Composer идёт назад по причинам и упирается сюда.
+--------------------------------------------------------------------------------
+function M.seedContra(W)
+ W.itemEv=W.itemEv or {}
+ local first={}
+ for _,c in ipairs(W.contra) do
+  if c:match('^Т%.%d') then
+   -- часы мира («Т.55: праздник…»): событие завязки без персонажей; на него ссылаются события часов
+   local id=Act.ev(W,'contra',c,{tags={'завязка'}})
+   W.clockEv=W.clockEv or {}
+   local k=c:find('праздник',1,true) and 'feast' or c:find('Ночь Пепла',1,true) and 'rite' or c:find('долга',1,true) and 'debt' or c:find('сестра',1,true) and 'sick'
+   if k then W.clockEv[k]=id end
+   for _,a in ipairs(W.agents) do if c:find(a.name,1,true) then first[a.id]=first[a.id] or id end end
+  else
+   local who={}
+   for _,a in ipairs(W.agents) do if c:find(a.name,1,true) then who[#who+1]=a end end
+   local id=Act.ev(W,'contra',c,{who=who[1] and who[1].id,whom=who[2] and who[2].id,tags={'завязка'}})
+   for _,a in ipairs(who) do first[a.id]=first[a.id] or id end
+   for _,it in ipairs(W.items) do
+    local stem=it.nom:match('^(%S+)')
+    -- только строки о владении/хранении («держит письмо», «ключ от сокровищницы», «отдаст Эликсир»),
+    -- а не «нужна нескольким»: та строка о желании, а не о том, где вещь
+    local own=c:find('держит',1,true) or c:find('ключ от',1,true) or c:find('отдаст',1,true)
+    if own and stem and #stem>4 and c:find(stem:sub(1,#stem-2),1,true) then W.itemEv[it.id]=W.itemEv[it.id] or id end
+   end
+  end
+ end
+ -- Кого завязка не упомянула — у того корнем служит его собственное желание (роль: купец хочет
+ -- разбогатеть, трактирщик — торговать слухами): тоже событие завязки.
+ for _,a in ipairs(W.agents) do
+  if not first[a.id] and a.goals[1] then
+   first[a.id]=Act.ev(W,'contra',a.name..' ('..a.title..') хочет '..(a.goals[1].text or a.goals[1].kind)..'.',{who=a.id,tags={'завязка'}})
+  end
+ end
+ for _,a in ipairs(W.agents) do for _,g in ipairs(a.goals) do g.ev=g.ev or first[a.id] end
+  if a.wanted and not a.wantedEv then a.wantedEv=first[a.id] end end -- изгнанник в розыске с завязки
+ W.contraOf=first
 end
 
 --------------------------------------------------------------------------------

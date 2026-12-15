@@ -33,16 +33,37 @@ local function G(a,m,f) return U.g(a,m,f) end
 -- Событие журнала. Вход: мир, вид, текст, поля (who/whom/item/loc/tags/cause/note).
 -- Выход: номер события. Вызывают все действия ниже и sim/e4sim.lua.
 --------------------------------------------------------------------------------
+--
+-- ПРИЧИННОСТЬ (E4.3, ревью Codex §4). У события e.cause — список номеров событий-причин, e.ctype —
+-- вид каждой связи: 'motive' (цель, ради которой действует исполнитель; откуда цель взялась — g.ev),
+-- 'item' (как предмет попал туда, где он сейчас: W.itemEv), 'knew' (откуда исполнитель знал то, на что
+-- опирался шаг: step.cause), 'given' (связь, проставленная вручную в действии). Ручные связи остаются,
+-- автоматические добавляются: у исполнителя текущего шага (W.actor, ставит M.run) — мотив и знание,
+-- у события с предметом — происхождение предмета. Так причинный граф строится без ручной разметки
+-- каждого действия. Читает его Composer (tools/e4/compose.lua) — идёт назад от кульминации.
 function M.ev(W,kind,text,o)
  o=o or {}
+ local cause,ctype,seen={}, {}, {}
+ local function add(c,ty) if c and c>0 and not seen[c] then seen[c]=true cause[#cause+1]=c ctype[c]=ty end end
+ for _,c in ipairs(o.cause or {}) do add(c,'given') end
+ -- исполнитель шага — и тот, кто действует, и тот, на кого направлено (поймал вора за руку: причина — замысел вора)
+ if W.actor and (o.who==W.actor.id or o.whom==W.actor.id) then
+  add(W.motive,'motive')
+  for _,c in ipairs(W.stepCause or {}) do add(c,'knew') end
+ end
+ if o.item and W.itemEv then add(W.itemEv[o.item],'item') end
+ for _,c in ipairs(o.also or {}) do add(c,'item') end
+ o.cause=#cause>0 and cause or nil
  -- routine — будничное (переходы, пустые обыски, «не знаю»): в сжатом журнале схлопывается.
  local e={id=#W.events+1,t=W.tick,kind=kind,text=text,who=o.who,whom=o.whom,item=o.item,
-  loc=o.loc,tags=o.tags or {},cause=o.cause,note=o.note,routine=o.routine}
+  loc=o.loc,tags=o.tags or {},cause=o.cause,ctype=ctype,note=o.note,routine=o.routine}
  -- Повтор слово в слово за последние 10 тактов (второй отказ, вторая поимка) — тоже рутина.
  W.seenText=W.seenText or {}
  if W.seenText[text] and W.seenText[text]>W.tick-10 then e.routine=true end
  W.seenText[text]=W.tick
  W.events[e.id]=e
+ M.lastEvId=e.id
+ if o.who and not e.routine then W.lastBy=W.lastBy or {} W.lastBy[o.who]=e.id end
  return e.id
 end
 local function tag(W,id,t) local e=W.events[id] for _,x in ipairs(e.tags) do if x==t then return end end e.tags[#e.tags+1]=t end
@@ -84,10 +105,23 @@ local function witness(W,cell,key,v,ev,ex1,ex2)
 end
 
 -- Вставить реактивную цель в начало (если такой ещё нет).
+-- Событие, из которого a знает свой рычаг против x (долг, преступление, тайна) — причина давления/шантажа.
+-- Знание из предыстории (ev=0) указывает на завязку: первое противоречие о x (W.contraOf, e4sim seedContra).
+function M.levEv(W,a,x)
+ for _,k in ipairs({'debt:','killer:','assault:','thief:','secret:','goal:'}) do
+  local b=a.bel[k..x.id] if b then if b.ev and b.ev>0 then return b.ev end return W.contraOf and (W.contraOf[a.id] or W.contraOf[x.id]) end
+ end
+end
+
+-- Запомнить, из-за какого события a обвиняет x (донос, улика, слух): причина будущего приказа.
+function M.accEv(a,x,ev) a.accuseEv=a.accuseEv or {} if ev and not a.accuseEv[x.id] then a.accuseEv[x.id]=ev end end
+
 local function pushGoal(a,g,pos)
  for _,h in ipairs(a.goals) do
   if not h.done and h.kind==g.kind and h.item==g.item and h.target==g.target then return false end
  end
+ -- Откуда взялась цель (для причинности): событие-реакция g.react, иначе последнее событие мира.
+ g.ev=g.ev or (type(g.react)=='number' and g.react) or M.lastEvId
  table.insert(a.goals,math.min(pos or 1,#a.goals+1),g)
  return true
 end
@@ -113,7 +147,7 @@ function M.react(W,a,key,v,ev,src)
   end
   -- Правитель узнал о покушении на трон от того, кому верит больше, чем подозреваемому.
   if a==R and v=='usurp' and src and (a.rel[src.id] or 0)>(a.rel[x.id] or 0)+.2 then
-   a.accuse=a.accuse or {} a.accuse[x.id]=a.accuse[x.id] or ('слух о заговоре от '..N(src,'g'))
+   a.accuse=a.accuse or {} a.accuse[x.id]=a.accuse[x.id] or ('слух о заговоре от '..N(src,'g')) M.accEv(a,x,ev)
   end
   -- Герой (или честный смелый) узнал о замысле злодея → новая цель помешать.
   if a.role=='hero' and x.role=='villain' then
@@ -164,6 +198,7 @@ function M.react(W,a,key,v,ev,src)
   if x==a then return end
   if a==R and x then
    a.accuse=a.accuse or {}
+   M.accEv(a,x,ev)
    a.accuse[x.id]=a.accuse[x.id] or ((kind=='killer' and 'убийство' or kind=='assault' and 'нападение' or 'кража')..(src and (', '..G(src,'донёс','донесла')..' '..N(src)) or ''))
   elseif R and R~=x and R.alive and a.t.honesty>.4 and (a.rel[x.id] or 0)<.5 then
    -- Честный свидетель идёт к правителю (донос).
@@ -369,7 +404,7 @@ ACT.take=function(W,a,s)
   if not key or key.holder~=a.id then return end
  end
  local wasVault=it.vault
- local id=M.ev(W,'take',N(a)..' '..G(a,'забрал','забрала')..' '..it.acc..(wasVault and ' из сокровищницы' or '')..'.',{who=a.id,item=it.id,loc=a.loc,tags=wasVault and {'конфликт'} or {},cause=s.cause})
+ local id=M.ev(W,'take',N(a)..' '..G(a,'забрал','забрала')..' '..it.acc..(wasVault and ' из сокровищницы' or '')..'.',{who=a.id,item=it.id,loc=a.loc,tags=wasVault and {'конфликт'} or {},cause=s.cause,also=wasVault and W.byKey.key and U.list(W.itemEv and W.itemEv[W.byKey.key.id]) or nil})
  M.move(W,it.id,a,nil,N(a)..' '..G(a,'забрал','забрала')..' '..(wasVault and 'из сокровищницы' or W.locs[a.loc].inn),id)
  local seen=witness(W,a.cell,'it:'..it.id,'a'..a.id,id,a)
  if wasVault then
@@ -698,7 +733,7 @@ ACT.extort=function(W,a,s)
  local lev=Mind.leverage(W,a,x) or 'знает тайну'
  if U.roll(W.simSeed,W.tick,'extort',a.id,x.id)<.5+.3*(1-x.t.courage) then
   x.gold=x.gold-8 a.gold=a.gold+8
-  local id=M.ev(W,'extort',N(a)..' '..G(a,'вытряс','вытрясла')..' из '..N(x,'g')..' 8 мон. за молчание ('..lev..').',{who=a.id,whom=x.id,loc=a.loc,tags={'интрига'},note='шантаж'})
+  local id=M.ev(W,'extort',N(a)..' '..G(a,'вытряс','вытрясла')..' из '..N(x,'g')..' 8 мон. за молчание ('..lev..').',{who=a.id,whom=x.id,loc=a.loc,tags={'интрига'},cause=U.list(M.levEv(W,a,x)),note='шантаж'})
   x.rel[a.id]=-.7
   if x.t.honesty<.35 then
    pushGoal(x,{kind='remove',target=a.id,text='избавиться от шантажиста '..N(a,'g'),react=id},2)
@@ -706,7 +741,7 @@ ACT.extort=function(W,a,s)
   end
  else
   x.rel[a.id]=-.8
-  M.ev(W,'extort',N(x)..' '..G(x,'отказался','отказалась')..' платить '..N(a,'d')..' за молчание.',{who=x.id,whom=a.id,loc=a.loc,tags={'интрига','конфликт'}})
+  M.ev(W,'extort',N(x)..' '..G(x,'отказался','отказалась')..' платить '..N(a,'d')..' за молчание.',{who=x.id,whom=a.id,loc=a.loc,tags={'интрига','конфликт'},cause=U.list(M.levEv(W,a,x))})
   -- отказ — шантажист выполняет угрозу: рассказывает правителю (если тот не сам x)
   local R=W.rulerId and W.agents[W.rulerId]
   if R and R~=x and R~=a then pushGoal(a,{kind='report',target=x.id,crime='secret',text='выдать тайну '..N(x,'g')..' правителю',react=true},1) end
@@ -816,9 +851,10 @@ end
 ACT.poison=function(W,a,s)
  local x=here(W,a,s.who) if not x then return end
  local p=Mind.hasKind(W,a,'poison') if not p then return end
+ local pev=W.itemEv and W.itemEv[p.id] -- как яд попал в руки: причина отравления
  M.destroy(W,p.id,'вылит в кубок '..N(x,'g'))
  if U.roll(W.simSeed,W.tick,'poison',a.id,x.id)<.75 then
-  local id=M.ev(W,'poison',N(a)..' '..G(a,'подлил','подлила')..' сонную траву в кубок '..N(x,'g')..'.',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт','интрига'},cause=s.cause,note='никто не видел'})
+  local id=M.ev(W,'poison',N(a)..' '..G(a,'подлил','подлила')..' сонную траву в кубок '..N(x,'g')..'.',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт','интрига'},cause=s.cause,also=U.list(pev),note='никто не видел'})
   betray(W,id,a,x)
   x.hp=1
   local _,did=M.hurt(W,x,id,nil)
@@ -826,7 +862,7 @@ ACT.poison=function(W,a,s)
   W.events[did].note='яд, '..N(a)
   for _,y in ipairs(W.agents) do if y.alive and y~=a and (y.cell==x.cell or y.id==W.rulerId) then M.learn(W,y,'dead:'..x.id,'внезапно',did,nil) end end
  else
-  M.ev(W,'poison',N(a)..' '..G(a,'пытался','пыталась')..' отравить '..N(x,'a')..', но '..N(x)..' не '..G(x,'допил','допила')..' кубок.',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт','интрига'},note='никто не заметил'})
+  M.ev(W,'poison',N(a)..' '..G(a,'пытался','пыталась')..' отравить '..N(x,'a')..', но '..N(x)..' не '..G(x,'допил','допила')..' кубок.',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт','интрига'},also=U.list(pev),note='никто не заметил'})
  end
 end
 
@@ -888,7 +924,7 @@ ACT.show=function(W,a,s)
   {who=a.id,whom=R.id,item=it.id,loc=a.loc,tags={'интрига'},cause=s.cause,note=(not it.authentic) and 'письмо подложное' or nil})
  if not it.authentic then tag(W,id,'обман') end
  if ok then
-  R.accuse=R.accuse or {} R.accuse[x.id]='улика: '..it.nom
+  R.accuse=R.accuse or {} R.accuse[x.id]='улика: '..it.nom M.accEv(R,x,id)
   M.learn(W,R,'goal:'..x.id,it.content.goal,id,a)
   R.rel[a.id]=(R.rel[a.id] or 0)+.4
   M.move(W,it.id,R,nil,'передан'..U.gi(it,'','а','о')..' правителю как улика',id)
@@ -910,7 +946,7 @@ ACT.denounce=function(W,a,s)
  local insider=a.accomplice==x.id
  if insider then trust=trust+.5 end
  local ok=trust>.15 or (R.accuse and R.accuse[x.id]) or (trust>-.3 and U.roll(W.simSeed,W.tick,'den',a.id)<.35)
- local id=M.ev(W,'denounce',N(a)..' '..G(a,'донёс','донесла')..' '..N(R,'d')..' на '..N(x,'a')..' за '..what..'. '..(ok and (N(R)..' '..G(R,'поверил','поверила')..'.') or (N(R)..' не '..G(R,'поверил','поверила')..'.')),{who=a.id,whom=R.id,loc=a.loc,tags={'интрига'},cause=a.bel['killer:'..x.id] and {a.bel['killer:'..x.id].ev} or nil})
+ local id=M.ev(W,'denounce',N(a)..' '..G(a,'донёс','донесла')..' '..N(R,'d')..' на '..N(x,'a')..' за '..what..'. '..(ok and (N(R)..' '..G(R,'поверил','поверила')..'.') or (N(R)..' не '..G(R,'поверил','поверила')..'.')),{who=a.id,whom=R.id,loc=a.loc,tags={'интрига'},cause=U.list(M.levEv(W,a,x))})
  -- Ложный донос: доносчик ошибается (или лжёт) — обвиняемый на деле невиновен.
  local guilty=true
  if what=='убийство' then local b=a.bel['killer:'..x.id] guilty=b and M.reallyKilled(W,x.id,b.v) end
@@ -918,7 +954,7 @@ ACT.denounce=function(W,a,s)
  if not guilty then W.events[id].note='обвинение ложное' tag(W,id,'обман') end
  -- перекупленный (e4sim sellout) уже посчитан как предательство там — второй раз не метим
  if insider and a.turned~=x.id then tag(W,id,'предательство') W.events[id].note=(W.events[id].note and W.events[id].note..'; ' or '')..'сдаёт сообщника' end
- if ok then R.accuse=R.accuse or {} R.accuse[x.id]=what..', '..G(a,'донёс','донесла')..' '..N(a) end
+ if ok then M.accEv(R,x,id) R.accuse=R.accuse or {} R.accuse[x.id]=what..', '..G(a,'донёс','донесла')..' '..N(a) end
  for _,g in ipairs(a.goals) do if g.kind=='report' and g.target==x.id and not g.done then g.done=true g.status='achieved' g.doneAt=W.tick end end
 end
 function M.reallyKilled(W,killer,victim)
@@ -945,7 +981,7 @@ ACT.decree=function(W,a,s)
  local x=W.agents[s.target]
  if x.wanted or x.jailed or not x.alive then return end
  x.wanted=s.why or 'приказ'
- local id=M.ev(W,'decree',N(a)..' '..G(a,'приказал','приказала')..' схватить '..N(x,'a')..' ('..x.wanted..').',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт'}})
+ local id=M.ev(W,'decree',N(a)..' '..G(a,'приказал','приказала')..' схватить '..N(x,'a')..' ('..x.wanted..').',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт'},cause=a.accuseEv and a.accuseEv[x.id] and {a.accuseEv[x.id]} or nil})
  x.wantedEv=id
  witness(W,a.cell,'wanted:'..x.id,true,id)
  for _,l in ipairs(W.locs) do if l.type=='info' then M.addGossip(W,l.id,{key='wanted:'..x.id,v=true,ev=id,truth=true,text=N(x,'a')..' ищет стража'}) end end
@@ -981,11 +1017,13 @@ ACT.crown=function(W,a,s)
  local old=W.rulerId and W.agents[W.rulerId]
  if old and old.alive and not old.jailed then return end
  W.rulerId=a.id
- local id=M.ev(W,'crown',N(a)..' '..G(a,'возложил','возложила')..' на себя Корону Вальдгарда. Стража теперь служит '..G(a,'ему','ей')..'.',{who=a.id,item=cr.id,loc=a.loc,tags={'финал'}})
+ local fall
+ if old then for i=#W.events,1,-1 do local e=W.events[i] if (e.kind=='death' and e.who==old.id) or (e.kind=='arrest' and e.whom==old.id) or (e.kind=='poison' and e.whom==old.id) then fall=i break end end end
+ local id=M.ev(W,'crown',N(a)..' '..G(a,'возложил','возложила')..' на себя Корону Вальдгарда. Стража теперь служит '..G(a,'ему','ей')..'.',{who=a.id,item=cr.id,loc=a.loc,tags={'финал'},cause=fall and {fall} or nil})
  for _,y in ipairs(W.agents) do if y.alive then M.learn(W,y,'goal:'..a.id,'usurp',id,nil) end end
  -- Новый правитель разыскивает тех, кого считает врагами.
  a.accuse={}
- for _,y in ipairs(W.agents) do if y~=a and y.alive and (a.rel[y.id] or 0)<-.3 then a.accuse[y.id]='враг короны' end end
+ for _,y in ipairs(W.agents) do if y~=a and y.alive and (a.rel[y.id] or 0)<-.3 then a.accuse[y.id]='враг короны' M.accEv(a,y,id) end end
  table.insert(a.goals,{kind='rule',text='удержать трон'})
 end
 
@@ -993,7 +1031,7 @@ ACT.rite=function(W,a,s)
  for _,k in ipairs({'scroll','relic'}) do if W.byKey[k].holder~=a.id then return end end
  W.doom=W.tick
  a.str=a.str+3
- local id=M.ev(W,'rite',N(a)..' '..G(a,'провёл','провела')..' ритуал Пепла '..W.locs[a.loc].inn..'. Над землёй поднимается мёртвый туман.',{who=a.id,loc=a.loc,tags={'финал'}})
+ local id=M.ev(W,'rite',N(a)..' '..G(a,'провёл','провела')..' ритуал Пепла '..W.locs[a.loc].inn..'. Над землёй поднимается мёртвый туман.',{who=a.id,loc=a.loc,tags={'финал'},also=U.list(W.itemEv and W.itemEv[W.byKey.scroll.id],W.itemEv and W.itemEv[W.byKey.relic.id])})
  for _,y in ipairs(W.agents) do if y.alive then M.learn(W,y,'goal:'..a.id,'rite',id,nil) end end
 end
 
@@ -1090,9 +1128,16 @@ end
 -- исполняем next. Вызывает sim/e4sim.lua.
 --------------------------------------------------------------------------------
 function M.run(W,a,s)
+ local gi=s.goal
+ local stepCause=s.cause
  if s.act=='go' and a.loc==s.loc and s.next then s=s.next end
  local f=ACT[s.act]
+ -- Исполнитель и его мотив для автоматических причин в M.ev (см. шапку M.ev).
+ local g=gi and a.goals[gi]
+ W.actor=a W.motive=g and g.ev W.stepCause=s.cause or stepCause
+ if type(W.stepCause)~='table' then W.stepCause=nil end
  if f then f(W,a,s) end
+ W.actor=nil W.motive=nil W.stepCause=nil
  a.doing=s.why or s.act
  a.lastAct=s.act
 end

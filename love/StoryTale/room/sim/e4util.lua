@@ -170,6 +170,8 @@ function U.gi(it,m,f,n) if it.g=='f' then return f elseif it.g=='n' then return 
 function U.clamp(x,lo,hi) if x<lo then return lo elseif x>hi then return hi end return x end
 
 -- Копия массива/таблицы (неглубокая).
+-- Список из аргументов без nil (в Lua {nil, x} обрывает ipairs на первом nil).
+function U.list(...) local t={} for i=1,select('#',...) do local v=select(i,...) if v then t[#t+1]=v end end return t end
 function U.copy(t) local o={} for k,v in pairs(t) do o[k]=v end return o end
 
 -- Отсортированные ключи (для детерминированного обхода pairs).

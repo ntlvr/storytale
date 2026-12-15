@@ -89,7 +89,7 @@ local function data(W)
  for _,a in ipairs(W.agents) do d.agents[a.id]={name=a.name,title=a.title,role=a.role,sex=a.sex,goal=a.goals0,home=a.home,t=a.t,goals={}}
   for _,g in ipairs(a.goals) do table.insert(d.agents[a.id].goals,{text=g.text or g.kind,done=g.status=='achieved',status=g.status or 'active',at=g.doneAt or 0}) end end
  for _,it in ipairs(W.items) do d.items[it.id]={nom=it.nom,kind=it.kind,story=it.story,authentic=it.authentic} end
- for _,e in ipairs(W.events) do d.events[e.id]={e.t,e.kind,e.text,e.note or '',e.tags,e.who or 0,e.whom or 0,e.cause or {},sig(e) and 1 or 0} end
+ for _,e in ipairs(W.events) do d.events[e.id]={e.t,e.kind,e.text,e.note or '',e.tags,e.who or 0,e.whom or 0,e.cause or {},sig(e) and 1 or 0,(function() local t={} for _,c in ipairs(e.cause or {}) do t[#t+1]=e.ctype and e.ctype[c] or 'given' end return t end)()} end
  for i,f in ipairs(W.frames) do
   local fa={} for id,x in ipairs(f.a) do fa[id]=x end
   local fi={} for id,x in ipairs(f.i) do fi[id]=x end
@@ -170,6 +170,19 @@ if arg[1]=='--check' then
  -- 4) Инварианты предметов и целей на 20 мирах (e4sim M.invariants).
  local nv=0 for seed=1,20 do local W=run1(seed,100,skills(seed)) nv=nv+#W.violations if #W.violations>0 and nv==#W.violations then print('нарушение: мир '..seed..': '..W.violations[1]) end end
  if nv>0 then ok=false print('нарушений инвариантов: '..nv) end
+ -- 5) E4.3: причинность. Доля значимых событий с причиной и доля кульминаций (цель, ритуал,
+ -- коронация, смерть, предательство, отравление, арест), чья цепочка причин доходит до завязки.
+ local K={goal=1,rite=1,crown=1,death=1,sellout=1,poison=1,arrest=1}
+ local tot,has,cn,croot=0,0,0,0
+ for seed=1,20 do local W=run1(seed,100,skills(seed))
+  for _,e in ipairs(W.events) do if sig(e) and e.kind~='contra' and e.kind~='start' then
+   tot=tot+1 if e.cause then has=has+1 end
+   if K[e.kind] then cn=cn+1
+    local seen,st,r={}, {e.id},false
+    while #st>0 do local x=table.remove(st) if not seen[x] then seen[x]=true if W.events[x].kind=='contra' then r=true end for _,c in ipairs(W.events[x].cause or {}) do st[#st+1]=c end end end
+    if r then croot=croot+1 end end end end end
+ print(string.format('причины: у %d%% значимых событий; кульминаций до завязки %d%% (%d из %d)',math.floor(has/tot*100+.5),math.floor(croot/cn*100+.5),croot,cn))
+ if has/tot<.75 or croot/cn<.8 then ok=false print('причинность ниже порога (75%% событий / 80%% кульминаций)') end
  print('совпало событий до т.20: '..same..'; после: '..(E4.fingerprint(W1)==E4.fingerprint(W2) and 'тоже совпало (вмешательство ни на что не повлияло)' or 'расходится'))
  print(ok and 'E4 OK' or 'E4 FAIL')
  os.exit(ok and 0 or 1)
