@@ -183,6 +183,22 @@ if arg[1]=='--check' then
     if r then croot=croot+1 end end end end end
  print(string.format('причины: у %d%% значимых событий; кульминаций до завязки %d%% (%d из %d)',math.floor(has/tot*100+.5),math.floor(croot/cn*100+.5),croot,cn))
  if has/tot<.75 or croot/cn<.8 then ok=false print('причинность ниже порога (75%% событий / 80%% кульминаций)') end
+ -- 6) Замысел v0: каждое сочетание ответов × 10 зёрен — обязательные условия выполнены до 1-го такта,
+ -- и мир доживает 100 тактов без ошибок и нарушений инвариантов.
+ local Pm=require 'sim.e4premise' local Pk=require 'sim.e4fantasy'
+ local combos=Pm.all(Pk) local pbad=0
+ for _,path in ipairs(combos) do
+  local st=Pm.new(Pk) for _,a in ipairs(path) do assert(Pm.answer(st,a)) end
+  local C=Pm.compile(st)
+  for seed=1,10 do
+   local W=E4.world(seed,nil,{premise=C,creativity=CRE[(seed-1)%5+1],characters=CHR[(seed-1)%5+1]})
+   local bad=Pm.check(W,C)
+   if #bad>0 then pbad=pbad+1 if pbad<=3 then print('замысел '..C.answers..', мир '..seed..': '..bad[1]) end end
+   E4.simulate(W,seed,nil,100) if #W.violations>0 then pbad=pbad+1 end
+  end
+ end
+ print('замысел: сочетаний ответов '..#combos..', миров '..(#combos*10)..', нарушений '..pbad)
+ if pbad>0 then ok=false end
  print('совпало событий до т.20: '..same..'; после: '..(E4.fingerprint(W1)==E4.fingerprint(W2) and 'тоже совпало (вмешательство ни на что не повлияло)' or 'расходится'))
  print(ok and 'E4 OK' or 'E4 FAIL')
  os.exit(ok and 0 or 1)
