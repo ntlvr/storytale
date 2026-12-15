@@ -337,6 +337,37 @@ function M.metrics(W,book)
   if (g and g.status) or not x.alive or x.jailed then done=done+1 end
  end
  m.closure=done/2
+ -- E4.5 · метрики связи героя с историей (ревью Codex, PV 2026-12-15). Считаются по карточкам,
+ -- кроме первой (завязки). Влияние ≠ успех: герой может проиграть, но изменить ход событий.
+ local H=W.byRole.hero
+ local hg for _,y in ipairs(H.goals) do if y.main then hg=y end end
+ local hit=hg and hg.item and W.items[hg.item]
+ local stem=hit and hit.nom:match('^(%S+)')
+ local own={}  -- события, совершённые героем (не завязка)
+ for _,e in ipairs(W.events) do if e.who==H.id and e.kind~='contra' then own[e.id]=true end end
+ local part,agency,rel,spine,cnt=0,0,0,0,0
+ for _,c in ipairs(C) do if c.n>1 then
+  cnt=cnt+1
+  local mine,anc,involve,item={}, {},false,false
+  for _,id in ipairs(c.eventIds) do mine[id]=true local e=W.events[id]
+   if has(e,H) then involve=true end
+   if stem and e.text:find(stem,1,true) then item=true end
+   ancestors(W,id,anc) end
+  -- участие: герой — действующее лицо или адресат хотя бы одного события карточки
+  if involve then part=part+1 end
+  -- влияние: среди причин карточки (не её собственных событий) есть поступок героя
+  local ag=false for id in pairs(anc) do if own[id] and not mine[id] then ag=true break end end
+  if ag then agency=agency+1 end
+  -- вес замысла: карточка о герое, о предмете его цели или растёт из строки связи судеб (W.linkEv)
+  if involve or item or (W.linkEv and anc[W.linkEv]) then rel=rel+1 end
+  -- сквозная причинность: причина карточки — другая карточка, а не только завязка (№1)
+  local sp=false for _,f in ipairs(c.causeCards) do if f~=1 then sp=true end end
+  if sp then spine=spine+1 end
+ end end
+ m.hero=cnt>0 and part/cnt or 0
+ m.agency=cnt>0 and agency/cnt or 0
+ m.relevance=cnt>0 and rel/cnt or 0
+ m.spine=cnt>0 and spine/cnt or 0
  return m
 end
 

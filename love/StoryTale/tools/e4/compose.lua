@@ -33,9 +33,10 @@ local out=arg[2] or 'dist/e4books'
 os.execute('mkdir -p "'..out..'"')
 local combos=Pm.all(Pack)
 local books={}
-local KEYS={'causal','progress','surprise','coherence','escalation','economy','closure'}
+local KEYS={'causal','progress','surprise','coherence','escalation','economy','closure','hero','agency','relevance','spine'}
 local NAMES={causal='причинность',progress='прогрессия',surprise='неожиданность',coherence='связность',
- escalation='эскалация',economy='экономность',closure='завершённость'}
+ escalation='эскалация',economy='экономность',closure='завершённость',
+ hero='участие героя',agency='влияние героя',relevance='вес замысла',spine='сквозная причинность'}
 local sum={} for _,k in ipairs(KEYS) do sum[k]=0 end
 local rows={}
 
