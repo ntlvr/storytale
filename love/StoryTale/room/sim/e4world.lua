@@ -38,11 +38,11 @@ M.MAXHP=MAXHP
 -- Этап 1а. Местность. Вес w из пакета → случайный тип на каждую клетку.
 -- Края карты чуть чаще горы/вода (рамка мира): вес гор и воды ×1,6 на краю.
 --------------------------------------------------------------------------------
-local function terrain(r,pack)
+local function terrain(r,pack,N)
  local cells={}
- for id=1,U.N*U.N do
-  local c,row=U.cr(id)
-  local edge=(c==0 or row==0 or c==U.N-1 or row==U.N-1)
+ for id=1,N*N do
+  local c,row=U.cr(id,N)
+  local edge=(c==0 or row==0 or c==N-1 or row==N-1)
   local sum=0
   for _,t in ipairs(pack.terrain) do sum=sum+t.w*((edge and not t.cost) and 1.6 or 1) end
   local x=r.f()*sum local pick=pack.terrain[1]
@@ -68,20 +68,21 @@ local function placeLocs(r,pack,map,want)
  local i=0
  while #types<want do types[#types+1]=pack.extra[(k0+i-1)%#pack.extra+1] i=i+1 end
  local used,locs,taken={}, {}, {}
- local h=math.floor(U.N/2)
- local centre=U.id(h,h)
+ local N=map.N
+ local h=math.floor(N/2)
+ local centre=U.id(h,h,N)
  for i,ty in ipairs(types) do
   local cand={}
-  for id=1,U.N*U.N do
+  for id=1,N*N do
    local cell=map.cells[id]
    if cell.cost and cell.terrain~='swamp' and not taken[id] then
     local ok=true
-    for _,l in ipairs(locs) do if U.hexdist(l.cell,id)<2 then ok=false break end end
-    if ok and (ty~='power' or U.hexdist(id,centre)<=2) then cand[#cand+1]=id end
+    for _,l in ipairs(locs) do if U.hexdist(l.cell,id,N)<2 then ok=false break end end
+    if ok and (ty~='power' or U.hexdist(id,centre,N)<=2) then cand[#cand+1]=id end
    end
   end
   if #cand==0 then -- тесно: снимаем требование «≥2 шага» (на случай редкой гористой карты)
-   for id=1,U.N*U.N do if map.cells[id].cost and not taken[id] then cand[#cand+1]=id end end
+   for id=1,N*N do if map.cells[id].cost and not taken[id] then cand[#cand+1]=id end end
   end
   local cell=r.pick(cand)
   local def=pack.loctypes[ty]
@@ -171,7 +172,6 @@ function M.build(seed,pack,opts)
  -- Креативность автора → размер карты, число локаций, мелкие ценности (pack.creativity).
  local cre=opts.creativity or 50
  local cfg=pack.creativity(cre)
- U.N=cfg.N
  local W={seed=seed,pack=pack,map={},locs={},items={},agents={},byRole={},byKey={},
   gossip={},contra={},events={},tick=0,N=cfg.N,creativity=cre,clock={}}
  -- Персонажи автора → число побочных лиц и их глубина (тайны прошлого, дружбы/вражды).
@@ -179,7 +179,8 @@ function M.build(seed,pack,opts)
  W.chr=pack.characters(W.characters)
 
  -- Этап 1. Карта.
- W.map.cells=terrain(r,pack)
+ W.map.N=cfg.N -- сторона карты: её читают U.path/U.nbr (см. e4util)
+ W.map.cells=terrain(r,pack,cfg.N)
  W.locs=placeLocs(r,pack,W.map,cfg.locs)
  connect(W.map,W.locs,pack)
 

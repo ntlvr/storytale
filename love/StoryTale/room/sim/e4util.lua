@@ -64,22 +64,23 @@ end
 -- Гекс-карта N×N, раскладка «odd-r»: нечётные ряды (0-базные) сдвинуты вправо на полклетки.
 -- Клетка — номер id=(r*N+c)+1, где c,r с нуля. Так id совпадает с индексом массива map.cells.
 --------------------------------------------------------------------------------
-U.N=7
-function U.cr(id) local i=id-1 return i%U.N,math.floor(i/U.N) end
-function U.id(c,r) if c<0 or r<0 or c>=U.N or r>=U.N then return nil end return r*U.N+c+1 end
+-- Сторона карты N передаётся ЯВНО (map.N / W.N), глобального размера нет: в одном процессе могут
+-- жить миры разных размеров (поиск по нескольким мирам), и геометрия одного не должна течь в другой.
+function U.cr(id,N) local i=id-1 return i%N,math.floor(i/N) end
+function U.id(c,r,N) if c<0 or r<0 or c>=N or r>=N then return nil end return r*N+c+1 end
 
 -- Соседи клетки (до 6). Смещения разные для чётных и нечётных рядов (odd-r).
 local EVEN={{1,0},{0,-1},{-1,-1},{-1,0},{-1,1},{0,1}}
 local ODD ={{1,0},{1,-1},{0,-1},{-1,0},{0,1},{1,1}}
-function U.nbr(id)
- local c,r=U.cr(id) local d=(r%2==0) and EVEN or ODD local out={}
- for _,o in ipairs(d) do local n=U.id(c+o[1],r+o[2]) if n then out[#out+1]=n end end
+function U.nbr(id,N)
+ local c,r=U.cr(id,N) local d=(r%2==0) and EVEN or ODD local out={}
+ for _,o in ipairs(d) do local n=U.id(c+o[1],r+o[2],N) if n then out[#out+1]=n end end
  return out
 end
 
 -- Расстояние в шагах (через кубические координаты x+y+z=0). Без учёта местности.
-function U.hexdist(a,b)
- local ac,ar=U.cr(a) local bc,br=U.cr(b)
+function U.hexdist(a,b,N)
+ local ac,ar=U.cr(a,N) local bc,br=U.cr(b,N)
  local ax=ac-(ar-ar%2)/2 local bx=bc-(br-br%2)/2
  local dx,dz=ax-bx,ar-br local dy=-dx-dz
  return math.max(math.abs(dx),math.abs(dy),math.abs(dz))
@@ -105,7 +106,7 @@ function U.path(map,from,to)
   for id,d in pairs(dist) do if not done[id] and (d<bd or (d==bd and best and id<best)) then best,bd=id,d end end
   if not best or best==to then break end
   done[best]=true
-  for _,n in ipairs(U.nbr(best)) do
+  for _,n in ipairs(U.nbr(best,map.N)) do
    local c=map.cells[n].cost
    if c and not done[n] then
     local nd=bd+c

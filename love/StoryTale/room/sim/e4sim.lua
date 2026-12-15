@@ -498,7 +498,6 @@ end
 function M.run(W,simSeed,interventions,ticks)
  ticks=ticks or M.TICKS
  W.simSeed=simSeed or 1
- U.N=W.N or U.N
  W.rulerId=W.byRole.ruler.id
  W.frames={}
  for _,a in ipairs(W.agents) do a.heard={} a.searched={} a.told={} a.said={} a.asked=a.asked or {} end

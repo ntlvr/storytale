@@ -40,7 +40,7 @@ local function text(W)
  p('МИР '..W.seed..' · '..W.pack.title..' · карта '..W.N..'×'..W.N..', '..#W.locs..' локаций, '..#W.agents..' персонажей · Креативность '..W.creativity..', Персонажи '..W.characters)
  p('')
  p('ЛОКАЦИИ')
- for _,l in ipairs(W.locs) do local c,r=U.cr(l.cell) p(string.format('  %-30s %-10s клетка %d,%d',l.nom,l.label,c+1,r+1)) end
+ for _,l in ipairs(W.locs) do local c,r=U.cr(l.cell,W.N) p(string.format('  %-30s %-10s клетка %d,%d',l.nom,l.label,c+1,r+1)) end
  p('')
  p('ПЕРСОНАЖИ')
  for _,a in ipairs(W.agents) do

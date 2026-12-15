@@ -275,7 +275,7 @@ function M.hurt(W,x,ev,by)
  end
 end
 function M.nearLoc(W,x) -- ближайшая локация к клетке (куда уносят тело/вещи с дороги)
- local b,bd for _,l in ipairs(W.locs) do local d=U.hexdist(l.cell,x.cell) if not bd or d<bd then b,bd=l.id,d end end return b
+ local b,bd for _,l in ipairs(W.locs) do local d=U.hexdist(l.cell,x.cell,W.N) if not bd or d<bd then b,bd=l.id,d end end return b
 end
 
 --------------------------------------------------------------------------------
