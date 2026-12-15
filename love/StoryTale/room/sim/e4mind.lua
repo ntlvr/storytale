@@ -418,12 +418,20 @@ end
 M.solve=solve
 
 --------------------------------------------------------------------------------
--- Цель → (выполнена?, цена, первый шаг). Вызывает M.decide.
+-- Цель → (итог, цена, первый шаг). Вызывает M.decide.
+-- Итог (E4.2, ревью Codex 3.3): false — цель активна; true — ДОСТИГНУТА (желаемое состояние мира
+-- наступило); FAILED — провалена (больше невозможна: вещь уничтожена, адресат мёртв);
+-- OBSOLETE — потеряла смысл (жертву заказа посадили раньше, кредитор умер). Закрытую цель
+-- e4mind M.decide помечает g.status = 'achieved' | 'failed' | 'obsolete' (+ 'abandoned' ставит
+-- e4act M.nextGoal/часы мира, когда персонаж сам бросает цель). Сводка считает успехом ТОЛЬКО achieved.
 --------------------------------------------------------------------------------
+local FAILED,OBSOLETE='failed','obsolete'
+M.FAILED,M.OBSOLETE=FAILED,OBSOLETE
 local function goalStep(W,a,g)
  local k=g.kind
  if k=='usurp' then
   if W.rulerId==a.id then return true end
+  if W.items[g.item].gone then return FAILED end -- корону уничтожили — трон не взять
   local c1,s1=solve(W,a,{'have',g.item},0)
   local c2,s2=solve(W,a,{'removed',g.target},0)
   if not c1 or not c2 then return false end
@@ -435,6 +443,7 @@ local function goalStep(W,a,g)
   return false,c1+c2,s
  elseif k=='rite' then
   if W.doom then return true end
+  for _,x in ipairs(g.items) do if W.items[x].gone then return FAILED end end
   local c,s=0,nil
   for _,it in ipairs(g.items) do
    local ci,si=solve(W,a,{'have',it},0)
@@ -451,6 +460,7 @@ local function goalStep(W,a,g)
  elseif k=='place' then
   local it=W.items[g.item]
   -- keep: хранитель (настоятельница) не «выполняет» цель раз и навсегда — следит, чтобы вещь была на месте
+  if it.gone then return FAILED end
   if it.loc==g.loc and not it.holder then if g.keep then return false end return true end
   local c,s=solve(W,a,{'have',g.item},0)
   if not c then return false end
@@ -461,7 +471,8 @@ local function goalStep(W,a,g)
   return false,c,s
  elseif k=='own' then
   local it=W.items[g.item]
-  if it.gone then return true end
+  -- Уничтожение выполняет только цель «сжечь» (g.burn); цель «владеть» оно проваливает.
+  if it.gone then if g.burn then return true end return FAILED end
   if it.holder==a.id then
    if g.burn then return false,1,{act='burn',item=g.item,why='сжечь '..it.acc} end
    return true
@@ -470,7 +481,10 @@ local function goalStep(W,a,g)
   return false,c,s
  elseif k=='expose' or k=='remove' then
   local x=W.agents[g.target]
-  if not x.alive or x.jailed then return true end
+  -- remove: врага нет (мёртв или в темнице) — достигнуто. expose: в темнице — достигнуто;
+  -- умер, не разоблачённый, — разоблачать некого (потеряла смысл).
+  if x.jailed then return true end
+  if not x.alive then if k=='remove' then return true end return OBSOLETE end
   -- разоблачение исполнено, когда правитель отдал приказ схватить (дальше дело стражи)
   if k=='expose' and x.wanted and x.wantedEv and W.events[x.wantedEv].kind=='decree' then return true end
   local c,s=solve(W,a,{'removed',g.target},0)
@@ -482,15 +496,15 @@ local function goalStep(W,a,g)
  elseif k=='debt' then
   if g.paid then return true end
   local cr=g.to and W.agents[g.to]
-  if not cr or not cr.alive then return true end
+  if not cr or not cr.alive then return OBSOLETE end -- платить некому
   local c,s=solve(W,a,{'gold',g.n},0)
   if not c then return false end
   if not s then s={act='pay',who=cr.id,n=g.n,why='вернуть долг'} local L=M.posOf(a,cr) if L and a.loc~=L then s={act='go',loc=L,why='отнести долг',next=s} end end
   return false,c,s
  elseif k=='deliver' then
   local it=W.items[g.item] local to=W.agents[g.to]
-  if not to or not to.alive or to.jailed then return true end
   if it.holder==to.id then return true end
+  if it.gone or not to or not to.alive or to.jailed then return FAILED end -- доставить некому/нечего
   local c,s=solve(W,a,{'have',g.item},0)
   if not c then return false end
   if not s then
@@ -502,7 +516,8 @@ local function goalStep(W,a,g)
   return false,c,s
  elseif k=='kill' then
   local x=W.agents[g.target]
-  if not x.alive or x.jailed then return true end
+  if not x.alive then return true end
+  if x.jailed then return OBSOLETE end -- в темнице не достать: заказ не исполнен, но и не нужен
   local L=M.posOf(a,x)
   if not L then return false end
   local s={act='attack',who=x.id,why='выполнить заказ на '..U.decl(x.name,x.sex,'a')}
@@ -512,8 +527,8 @@ local function goalStep(W,a,g)
   -- Донести правителю о преступлении/заговоре x (реакция свидетеля, e4act M.react).
   local R=W.rulerId and W.agents[W.rulerId]
   local x=W.agents[g.target]
-  if not R or not R.alive or R.jailed or R==x or R==a or not x.alive or x.jailed or x.wanted then return true end
   if a.told[R.id..':'..x.id] then return true end
+  if not R or not R.alive or R.jailed or R==x or R==a or not x.alive or x.jailed or x.wanted then return OBSOLETE end
   local L=M.posOf(a,R)
   if not L then return false end
   local s={act='denounce',who=R.id,target=x.id,why='рассказать правителю про '..U.decl(x.name,x.sex,'a')}
@@ -525,7 +540,7 @@ local function goalStep(W,a,g)
   if a.sheltered then return false,0,{act='wait',why='прячется '..W.locs[a.loc].inn} end
   local L,ld
   for _,l in ipairs(W.locs) do if l.type=='refuge' and not a.asked['shelter'..l.id] then local dd=M.reach(W,a,l.id) if not ld or dd<ld then L,ld=l.id,dd end end end
-  if not L then return true end
+  if not L then return FAILED end -- укрыться негде
   local host
   for _,y in ipairs(W.agents) do if y.home==L and y.alive and not y.jailed and y~=a then host=y end end
   if a.loc~=L then return false,ld,{act='go',loc=L,why='укрыться от стражи'} end
@@ -533,8 +548,9 @@ local function goalStep(W,a,g)
  elseif k=='guard' then
   -- Сторожить вещь на месте (герой у святыни). Пока вещь там — быть рядом и ждать.
   local it=W.items[g.item]
-  if it.loc~=g.loc or it.holder or it.gone then return true end
+  -- угрозы больше нет — достигнуто; вещь унесли или уничтожили — не устерёг (провал)
   if g.until_ and (not W.agents[g.until_].alive or W.agents[g.until_].jailed) then return true end
+  if it.loc~=g.loc or it.holder or it.gone then return FAILED end
   if a.loc~=g.loc then return false,M.reach(W,a,g.loc),{act='go',loc=g.loc,why='стеречь '..it.acc} end
   return false,0,{act='wait',why='стережёт '..it.acc}
  elseif k=='rule' then
@@ -568,8 +584,10 @@ function M.decide(W,a)
  for gi,g in ipairs(a.goals) do
   if not g.done then
    local done,c,s=goalStep(W,a,g)
-   if done then g.done=true g.doneAt=W.tick
+   if done==true then g.done=true g.doneAt=W.tick g.status='achieved'
     if not g.react and not g.job and g.kind~='report' then W.goalDone(W,a,g) end
+   elseif done then g.done=true g.doneAt=W.tick g.status=done
+    if g.main or g.main2 then W.goalLost(W,a,g) end
    elseif s then s.goal=gi return s end
   end
  end

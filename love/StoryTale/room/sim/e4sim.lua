@@ -357,7 +357,7 @@ end
 -- проваливается, и у персонажа появляется новая (e4act M.nextGoal).
 --------------------------------------------------------------------------------
 local function fail(W,a,kind)
- for _,g in ipairs(a.goals) do if g.kind==kind and not g.done then g.done=true g.failed=true Act.nextGoal(W,a,g,'fail') return true end end
+ for _,g in ipairs(a.goals) do if g.kind==kind and not g.done then g.done=true g.failed=true g.status=g.status or "failed" g.doneAt=W.tick Act.nextGoal(W,a,g,'fail') return true end end
 end
 function M.clocks(W)
  local C,t=W.clock,W.tick
@@ -385,7 +385,7 @@ function M.clocks(W)
    if cr.alive and R and R.alive and R~=k then
     local id=Act.ev(W,'clock','Срок долга вышел: '..N(cr)..' '..U.g(cr,'донёс','донесла')..' '..N(R,'d')..', что '..N(k)..' '..U.g(k,'запустил','запустила')..' руку в казну.',{who=cr.id,whom=k.id,tags={'конфликт','интрига'}})
     R.accuse=R.accuse or {} R.accuse[k.id]='растрата'
-    g.done=true g.failed=true
+    g.done=true g.failed=true g.status="failed" g.doneAt=W.tick
    end
   end
  end
@@ -484,7 +484,8 @@ function M.intervene(W,list)
     local id=Act.ev(W,'author','[автор] '..N(W.agents[x.agent])..' узнаёт: '..Act.factText(W,x.key,x.v)..'.',{who=x.agent,tags={'автор'}})
     Act.learn(W,W.agents[x.agent],x.key,x.v,id,nil)
    elseif x.kind=='destroy' then
-    local it=W.items[x.item] it.holder=nil it.gone=true
+    local it=W.items[x.item]
+    Act.destroy(W,it.id,'уничтожен'..U.gi(it,'','а','о')..' волей автора')
     Act.ev(W,'author','[автор] '..it.nom..' '..U.gi(it,'погиб','погибла','погибло')..': '..(x.why or 'случай')..'.',{item=x.item,tags={'автор'}})
    end
   end
@@ -498,7 +499,6 @@ end
 function M.run(W,simSeed,interventions,ticks)
  ticks=ticks or M.TICKS
  W.simSeed=simSeed or 1
- U.N=W.N or U.N
  W.rulerId=W.byRole.ruler.id
  W.frames={}
  for _,a in ipairs(W.agents) do a.heard={} a.searched={} a.told={} a.said={} a.asked=a.asked or {} end
@@ -514,7 +514,13 @@ function M.run(W,simSeed,interventions,ticks)
   Act.ev(W,'goal',N(a)..': цель достигнута — '..(g.text or g.kind)..'.',{who=a.id,tags=(g.main or g.main2) and {'финал'} or {}})
   if g.main or g.main2 then Act.nextGoal(W,a,g,'done') end
  end
+ -- Главная цель закрылась без успеха (провалена или потеряла смысл): строка в журнал и новая цель.
+ W.goalLost=function(W,a,g)
+  Act.ev(W,'goal',N(a)..': '..(g.status=='failed' and 'цель провалена' or 'цель потеряла смысл')..' — '..(g.text or g.kind)..'.',{who=a.id,tags={'финал'}})
+  Act.nextGoal(W,a,g,'fail')
+ end
  W.tick=0
+ W.violations={}
  Act.ev(W,'start','Мир «'..W.pack.title..'», зерно '..W.seed..'. Начало.',{tags={}})
  W.frames[1]=M.snapshot(W)
  for t=1,ticks do
@@ -538,6 +544,7 @@ function M.run(W,simSeed,interventions,ticks)
   mercenaries(W)
   -- правитель отдаёт приказы сразу, где бы ни был (гонцы)
   guards(W)
+  M.invariants(W)
   W.frames[#W.frames+1]=M.snapshot(W)
  end
  M.stats(W)
@@ -556,12 +563,37 @@ function M.stats(W)
  for _,a in ipairs(W.agents) do
   local g=a.goals[1]
   for _,x in ipairs(a.goals) do if x.main then g=x break end end
-  local done=g and not g.failed and (g.done or (Mind.goalStep(W,a,g)==true)) or false
+  -- Успех — только закрытая со статусом achieved (не пересчитываем планировщиком: персонаж мог
+  -- сидеть в темнице и не дожить до проверки — тогда цель честно «не достигнута»). Исключение —
+  -- «хранить» (keep): она не закрывается, итог — вещь на месте в конце прогона.
+  local done=g and g.status=='achieved' or false
   if g and g.keep then local it=W.items[g.item] done=(it.loc==g.loc and not it.holder and not it.gone) end
-  s.goals[a.id]={done=done,text=g and g.text or '',alive=a.alive,jailed=a.jailed and true or false}
+  s.goals[a.id]={done=done,status=g and (g.keep and (done and 'achieved' or 'failed') or g.status or 'active') or 'none',text=g and g.text or '',alive=a.alive,jailed=a.jailed and true or false}
  end
  W.stats=s
  return s
+end
+
+--------------------------------------------------------------------------------
+-- Инварианты мира после такта (E4.2). Нарушения копятся в W.violations (строки), стенд
+-- tools/e4/run.lua --check требует, чтобы их не было. Проверяем предметы: уничтоженная вещь ни у
+-- кого и нигде; целая — ровно в одном месте (в руках живого ИЛИ в локации); и цели: закрытая цель
+-- имеет статус, открытая — нет.
+--------------------------------------------------------------------------------
+function M.invariants(W)
+ local v=W.violations
+ for _,it in ipairs(W.items) do
+  if it.gone then
+   if it.holder or it.loc then v[#v+1]='т.'..W.tick..' '..it.nom..': уничтожен, но holder/loc заданы' end
+  else
+   if (it.holder and it.loc) or (not it.holder and not it.loc) then v[#v+1]='т.'..W.tick..' '..it.nom..': не ровно одно из holder/loc' end
+   if it.holder and not W.agents[it.holder].alive then v[#v+1]='т.'..W.tick..' '..it.nom..': в руках мёртвого' end
+  end
+ end
+ for _,a in ipairs(W.agents) do for _,g in ipairs(a.goals) do
+  if g.done and not g.status then v[#v+1]='т.'..W.tick..' '..a.name..': закрытая цель без статуса ('..g.kind..')' end
+  if not g.done and g.status then v[#v+1]='т.'..W.tick..' '..a.name..': открытая цель со статусом ('..g.kind..')' end
+ end end
 end
 
 -- Отпечаток прогона: хэш журнала (детерминизм: тот же вход → тот же отпечаток).
