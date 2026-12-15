@@ -156,6 +156,23 @@ local function pickFact(W,s,l)
  return bk,best
 end
 
+-- Причина разговора (E4.6: разговоры были главным источником причинных дыр в книгах).
+-- Правда: откуда рассказчик это знает (событие-источник). Ложь: настоящее знание рассказчика и его
+-- цель, ради которой он прячет вещь (врёт, потому что она нужна ему самому). Знание с предыстории
+-- (ev=0) — из завязки о рассказчике (W.contraOf). Вход: мир, рассказчик, ключ факта, убеждение, ложь?
+local function chatCause(W,s,k,b,lie)
+ local real=s.bel[k]
+ local ev=(b and b.ev and b.ev>0 and b.ev) or (real and real.ev and real.ev>0 and real.ev) or nil
+ local need
+ if lie then
+  local it=tonumber(k:match('(%d+)$'))
+  for _,g in ipairs(s.goals) do if not g.done and it and (g.item==it or (g.items and (function() for _,x in ipairs(g.items) do if x==it then return true end end end)())) then need=g.ev end end
+ end
+ local c=U.list(ev,need)
+ if #c==0 and W.contraOf and W.contraOf[s.id] then c={W.contraOf[s.id]} end
+ return #c>0 and c or nil
+end
+
 local function chat(W,s,l)
  local k,b=pickFact(W,s,l)
  if not k then return end
@@ -171,7 +188,7 @@ local function chat(W,s,l)
  s.said[l.id..'|'..k]=(b and b.lie) and 'lie' or tostring(v)
  local ck=k:match('^(%a+)')
  local routine=not lie and (ck=='it' or ck=='pos' or ck=='seeks') and not matters(W,l,k)
- local id=Act.ev(W,'chat',N(s)..' '..U.g(s,'рассказал','рассказала')..' '..N(l,'d')..': '..Act.factText(W,k,v)..'.',{who=s.id,whom=l.id,loc=s.loc,tags=lie and {'обман'} or {},cause=(b and b.ev and b.ev>0) and {b.ev} or nil,note=lie and 'ложь: сбивает со следа' or nil,routine=routine})
+ local id=Act.ev(W,'chat',N(s)..' '..U.g(s,'рассказал','рассказала')..' '..N(l,'d')..': '..Act.factText(W,k,v)..'.',{who=s.id,whom=l.id,loc=s.loc,tags=lie and {'обман'} or {},cause=chatCause(W,s,k,b,lie),note=lie and 'ложь: сбивает со следа' or nil,routine=routine})
  Act.learn(W,l,k,v,id,s,{lie=lie,hidden=b and b.hidden})
  -- В месте сведений разговор слышит вся таверна.
  if s.loc and W.gossip[s.loc] then
@@ -234,7 +251,9 @@ local function sellout(W,s,l)
       end
      else
       s.rel[l.id]=(s.rel[l.id] or 0)-.2
-      Act.ev(W,'loyal',N(s)..' '..U.g(s,'отказался','отказалась')..' '..(turn and 'свидетельствовать' or 'выдать')..' против '..U.decl(y.name,y.sex,'g')..', хотя '..N(l)..' '..U.g(l,'предлагал','предлагала')..' '..(promise and 'награду' or (offer..' мон.'))..' ('..why..').',{who=s.id,whom=l.id,loc=s.loc,tags={'интрига'}})
+      Act.ev(W,'loyal',N(s)..' '..U.g(s,'отказался','отказалась')..' '..(turn and 'свидетельствовать' or 'выдать')..' против '..U.decl(y.name,y.sex,'g')..', хотя '..N(l)..' '..U.g(l,'предлагал','предлагала')..' '..(promise and 'награду' or (offer..' мон.'))..' ('..why..').',{who=s.id,whom=l.id,loc=s.loc,tags={'интрига'},
+       -- причина отказа — то, из-за чего охотник пришёл: его цель против y (как у перекупки)
+       cause=U.list((function() for _,g in ipairs(l.goals) do if not g.done and g.target==y.id then return g.ev end end end)())})
      end
      return
     end
@@ -481,6 +500,10 @@ function M.intervene(W,list)
  for _,x in ipairs(list or {}) do
   if x.t==W.tick then
    if x.kind=='order' then W.agents[x.agent].force=x.step
+   elseif x.kind=='forbid' then
+    -- E4.8 контрфакт: с этого такта агент не совершает поступок act (против who). Планировщик
+    -- его по-прежнему выбирает — тогда агент бездействует этот такт (см. главный цикл M.run).
+    local a=W.agents[x.agent] a.forbid=a.forbid or {} a.forbid[#a.forbid+1]={act=x.act,who=x.who}
    elseif x.kind=='reveal' then
     local id=Act.ev(W,'author','[автор] '..N(W.agents[x.agent])..' узнаёт: '..Act.factText(W,x.key,x.v)..'.',{who=x.agent,tags={'автор'}})
     Act.learn(W,W.agents[x.agent],x.key,x.v,id,nil)
@@ -524,7 +547,9 @@ function M.run(W,simSeed,interventions,ticks)
  end
  -- Главная цель закрылась без успеха (провалена или потеряла смысл): строка в журнал и новая цель.
  W.goalLost=function(W,a,g)
-  Act.ev(W,'goal',N(a)..': '..(g.status=='failed' and 'цель провалена' or 'цель потеряла смысл')..' — '..(g.text or g.kind)..'.',{who=a.id,tags={'финал'},cause=U.list(Act.lastEvId,g.ev)})
+  Act.ev(W,'goal',N(a)..': '..(g.status=='failed' and 'цель провалена' or 'цель потеряла смысл')..' — '..(g.text or g.kind)..'.',{who=a.id,tags={'финал'},
+   -- причина провала: если погиб предмет цели — событие его гибели (W.itemEv), иначе последнее событие мира
+   cause=U.list((g.item and W.items[g.item] and W.items[g.item].gone and W.itemEv[g.item]) or Act.lastEvId,g.ev)})
   Act.nextGoal(W,a,g,'fail')
  end
  W.tick=0
@@ -545,6 +570,13 @@ function M.run(W,simSeed,interventions,ticks)
     perceive(W,a)
     local s=a.force or Mind.decide(W,a)
     a.force=nil
+    if a.forbid and s then
+     -- запрещённый поступок (сам шаг или цель похода «go → next») заменяется ожиданием
+     for _,f in ipairs(a.forbid) do
+      local q=s.act=='go' and s.next or s
+      if q and q.act==f.act and (not f.who or q.who==f.who) then s={act='wait',why='не решается'} break end
+     end
+    end
     if a.alive and not a.jailed then Act.run(W,a,s) end
    end
   end

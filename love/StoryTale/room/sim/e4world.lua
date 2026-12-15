@@ -516,7 +516,11 @@ function M.applyLink(W,r,LK,say)
   local pw=M.locOf(W,'power')
   cure.holder=nil cure.loc=pw.id cure.vault=true cure.hidden=nil
   knowItem(hero,cure)
-  say('Эликсир живой воды заперт в сокровищнице '..pw.inn..', а '..villain.name..' метит на трон.')
+  -- Герой знает и то, что знает двор: ключ от сокровищницы — у казначея (иначе он месяцами ищет
+  -- ключ наугад, E4.6: победа героя в этом варианте была 5%).
+  local key=I.key
+  if key then knowItem(hero,key) end
+  say('Эликсир живой воды заперт в сокровищнице '..pw.inn..(key and key.holder and ' (ключ — у '..U.decl(W.agents[key.holder].name,W.agents[key.holder].sex,'g')..')' or '')..', а '..villain.name..' метит на трон.')
  elseif LK=='path' then
   -- Ритуал: Эликсир держит маг (нет мага — купец или любой побочный) и отдаст только за Чашу Рассвета.
   local x=A.mage or A.merchant

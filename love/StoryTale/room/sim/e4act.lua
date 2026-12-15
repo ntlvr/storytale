@@ -233,7 +233,7 @@ function M.nextGoal(W,a,g,out)
   if t then
    a.rel[t.id]=-1
    pushGoal(a,{kind='remove',target=t.id,text='отомстить '..N(t,'d'),main2=true},1)
-   M.ev(W,'plan',N(a)..' в бешенстве: замысел сорван. Теперь '..G(a,'он','она')..' хочет отомстить '..N(t,'d')..'.',{who=a.id,whom=t.id,tags={'интрига'}})
+   M.ev(W,'plan',N(a)..' в бешенстве: замысел сорван. Теперь '..G(a,'он','она')..' хочет отомстить '..N(t,'d')..'.',{who=a.id,whom=t.id,tags={'интрига'},cause=U.list(M.lastEvId)})
   end
  elseif a.role=='hero' and out=='fail' then
   -- Горе: виноват тот, кто держал Эликсир и не отдал.
@@ -242,7 +242,7 @@ function M.nextGoal(W,a,g,out)
   if t then
    a.rel[t.id]=-.9
    pushGoal(a,{kind='remove',target=t.id,text='поквитаться с '..N(t,'i'),main2=true},1)
-   M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..' смерти сестры.',{who=a.id,whom=t.id,tags={'конфликт'}})
+   M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..' смерти сестры.',{who=a.id,whom=t.id,tags={'конфликт'},cause=U.list(M.lastEvId)})
   end
  elseif a.role=='hero' and out=='done' then
   -- E4.4 witness: выздоровевшая сестра рассказывает, что видела, — герой узнаёт тайный замысел злодея
