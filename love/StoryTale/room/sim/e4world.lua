@@ -110,7 +110,7 @@ local function connect(map,locs,pack)
  local power=locs[1].cell
  for _,l in ipairs(locs) do
   if not U.path(map,power,l.cell) then
-   local free={cells={}} for id,c in ipairs(map.cells) do free.cells[id]={cost=1} end
+   local free={cells={},N=map.N} for id,c in ipairs(map.cells) do free.cells[id]={cost=1} end
    local p=U.path(free,power,l.cell)
    for _,id in ipairs(p) do
     local c=map.cells[id]

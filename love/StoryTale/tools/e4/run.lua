@@ -32,6 +32,9 @@ local TAGS={'интрига','обман','предательство','конф
 -- e.routine ставит e4act/e4sim). Доля значимых — главная метрика сжатого журнала.
 local function sig(e) return e.kind~='arrive' and e.kind~='depart' and not e.routine end
 
+-- Итог главной цели по статусу (e4mind goalStep / e4sim M.stats): успех только achieved.
+local STATUS={achieved='достигнута',failed='провалена',obsolete='потеряла смысл',abandoned='брошена',active='нет',none='нет'}
+
 -- Журнал мира для чтения человеком.
 local function text(W)
  local L={}
@@ -67,7 +70,7 @@ local function text(W)
  p('ИТОГ')
  for _,a in ipairs(W.agents) do
   local g=W.stats.goals[a.id]
-  p('  '..nm(a)..': '..(a.alive and (a.jailed and 'в темнице' or (a.wanted and 'в розыске' or 'жив'..U.g(a,'','а'))) or 'мёртв'..U.g(a,'','а'))..', монет '..a.gold..'; цель «'..g.text..'» — '..(g.done and 'достигнута' or 'нет'))
+  p('  '..nm(a)..': '..(a.alive and (a.jailed and 'в темнице' or (a.wanted and 'в розыске' or 'жив'..U.g(a,'','а'))) or 'мёртв'..U.g(a,'','а'))..', монет '..a.gold..'; цель «'..g.text..'» — '..(STATUS[g.status] or 'нет'))
  end
  p('')
  p('СУДЬБЫ ПРЕДМЕТОВ')
@@ -84,7 +87,7 @@ local function data(W)
  for id,c in ipairs(W.map.cells) do d.cells[id]={c.terrain,c.road and 1 or 0,c.loc or 0} end
  for _,l in ipairs(W.locs) do d.locs[l.id]={nom=l.nom,type=l.type,label=l.label,cell=l.cell} end
  for _,a in ipairs(W.agents) do d.agents[a.id]={name=a.name,title=a.title,role=a.role,sex=a.sex,goal=a.goals0,home=a.home,t=a.t,goals={}}
-  for _,g in ipairs(a.goals) do table.insert(d.agents[a.id].goals,{text=g.text or g.kind,done=g.done and true or false,at=g.doneAt or 0}) end end
+  for _,g in ipairs(a.goals) do table.insert(d.agents[a.id].goals,{text=g.text or g.kind,done=g.status=='achieved',status=g.status or 'active',at=g.doneAt or 0}) end end
  for _,it in ipairs(W.items) do d.items[it.id]={nom=it.nom,kind=it.kind,story=it.story,authentic=it.authentic} end
  for _,e in ipairs(W.events) do d.events[e.id]={e.t,e.kind,e.text,e.note or '',e.tags,e.who or 0,e.whom or 0,e.cause or {},sig(e) and 1 or 0} end
  for i,f in ipairs(W.frames) do
@@ -148,6 +151,25 @@ if arg[1]=='--check' then
  E4.simulate(W2,3,{{t=20,kind='reveal',agent=1,key='goal:2',v=W2.agents[2].goals[1].kind}})
  local same=0
  for i,e in ipairs(W1.events) do local f=W2.events[i] if f and f.text==e.text and e.t<20 then same=same+1 elseif e.t<20 then ok=false print('вмешательство на т.20 изменило прошлое: событие '..i) break end end
+ -- 2) E4.2: геометрия не течёт между мирами. Мир 6×6 и мир 9×9, прогнанные «вперемешку» (сначала
+ -- построены оба, потом симулируются), дают те же отпечатки, что и поодиночке.
+ local A1=E4.world(1,nil,{creativity=10}) local B1=E4.world(5,nil,{creativity=90})
+ E4.simulate(A1,1,nil,100) E4.simulate(B1,5,nil,100)
+ local A0=E4.world(1,nil,{creativity=10}) E4.simulate(A0,1,nil,100)
+ local B0=E4.world(5,nil,{creativity=90}) E4.simulate(B0,5,nil,100)
+ if A1.N==B1.N or E4.fingerprint(A1)~=E4.fingerprint(A0) or E4.fingerprint(B1)~=E4.fingerprint(B0) then ok=false print('миры разных размеров влияют друг на друга') end
+ -- 3) E4.2: уничтоженный Свиток не засчитывает магу «заполучить Свиток» (ревью Codex 3.1),
+ -- уничтоженную Корону нельзя взять (3.2). Вмешательства автора: destroy и приказ order.
+ local Wd=E4.world(1) E4.simulate(Wd,1,{{t=1,kind='destroy',item=Wd.byKey.scroll.id}},5)
+ local mage=Wd.byRole.mage
+ local mg for _,g in ipairs(mage and mage.goals or {}) do if g.main then mg=g end end
+ if not mage or not mg or mg.status~='failed' then ok=false print('уничтоженный Свиток: цель мага не провалена (статус '..tostring(mg and mg.status)..')') end
+ local Wc=E4.world(1) local who=Wc.byRole.keeper or Wc.agents[5]
+ E4.simulate(Wc,1,{{t=1,kind='destroy',item=Wc.byKey.crown.id},{t=1,kind='order',agent=who.id,step={act='take',item=Wc.byKey.crown.id}}},2)
+ if Wc.byKey.crown.holder or Wc.byKey.crown.loc then ok=false print('уничтоженную Корону удалось взять') end
+ -- 4) Инварианты предметов и целей на 20 мирах (e4sim M.invariants).
+ local nv=0 for seed=1,20 do local W=run1(seed,100,skills(seed)) nv=nv+#W.violations if #W.violations>0 and nv==#W.violations then print('нарушение: мир '..seed..': '..W.violations[1]) end end
+ if nv>0 then ok=false print('нарушений инвариантов: '..nv) end
  print('совпало событий до т.20: '..same..'; после: '..(E4.fingerprint(W1)==E4.fingerprint(W2) and 'тоже совпало (вмешательство ни на что не повлияло)' or 'расходится'))
  print(ok and 'E4 OK' or 'E4 FAIL')
  os.exit(ok and 0 or 1)

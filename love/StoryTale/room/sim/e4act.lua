@@ -248,12 +248,37 @@ end
 --------------------------------------------------------------------------------
 -- Передача предмета. Обновляет держателя, историю вещи и знания участников.
 --------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-- ЕДИНЫЕ функции состояния предметов (E4.2, ревью Codex 3.2): менять holder/loc/gone/hidden
+-- можно ТОЛЬКО через M.move (передать в руки или положить в локацию), M.place (положить и,
+-- может быть, спрятать) и M.destroy (уничтожить). Уничтоженную вещь двигать нельзя: M.move вернёт false.
+-- Инвариант (проверяет e4sim M.invariants): у вещи ровно одно из «в руках» / «в локации» / gone.
+--------------------------------------------------------------------------------
 function M.move(W,it,toAgent,toLoc,how,ev)
  local item=W.items[it]
+ if item.gone then return false end
  item.holder=toAgent and toAgent.id or nil
  item.loc=toLoc item.vault=nil item.hidden=nil
  item.story[#item.story+1]='т.'..W.tick..': '..how
  if toAgent then M.learn(W,toAgent,'it:'..it,'a'..toAgent.id,ev,nil) end
+ W.itemEv=W.itemEv or {} W.itemEv[it]=ev -- последнее событие, изменившее вещь (для причинности E4.3)
+ return true
+end
+-- Положить вещь в локацию; hidden — спрятать (только в месте с тайниками).
+function M.place(W,it,loc,hidden,how,ev)
+ if not M.move(W,it,nil,loc,how,ev) then return false end
+ W.items[it].hidden=hidden and true or nil
+ return true
+end
+-- Уничтожить вещь (яд вылит, письмо сожжено, вмешательство автора). Вход: мир, id вещи, текст для
+-- истории вещи, событие. Снимает владельца, локацию, сокровищницу, тайник.
+function M.destroy(W,it,how,ev)
+ local item=W.items[it]
+ if item.gone then return false end
+ item.holder=nil item.loc=nil item.vault=nil item.hidden=nil item.gone=true
+ item.story[#item.story+1]='т.'..W.tick..': '..how
+ W.itemEv=W.itemEv or {} W.itemEv[it]=ev
+ return true
 end
 
 -- Драка: шанс победы a = Pa^1,5 / (Pa^1,5 + Px^1,5), где P — сила (e4mind M.power).
@@ -338,7 +363,7 @@ end
 
 ACT.take=function(W,a,s)
  local it=W.items[s.item]
- if it.holder or it.loc~=a.loc then return end
+ if it.gone or it.holder or it.loc~=a.loc then return end
  if it.vault and a.role~='keeper' and a.id~=W.rulerId then
   local key=W.byKey.key
   if not key or key.holder~=a.id then return end
@@ -588,7 +613,7 @@ ACT.press=function(W,a,s)
   local id=M.ev(W,'press',N(a)..' '..G(a,'надавил','надавила')..' на '..N(x,'a')..' ('..lev..'), и '..N(x)..' '..G(x,'отдал','отдала')..' '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига'},cause=s.cause})
   M.move(W,it.id,a,nil,N(x)..' '..G(x,'отдал','отдала')..' под давлением '..N(a,'g'),id)
   M.duty(W,id,x,it)
-  if lev=='долг' then for _,g in ipairs(x.goals) do if g.kind=='debt' then g.paid=true g.done=true end end a.bel['debt:'..x.id]=nil end
+  if lev=='долг' then for _,g in ipairs(x.goals) do if g.kind=='debt' and not g.done then g.paid=true g.done=true g.status='achieved' g.doneAt=W.tick end end a.bel['debt:'..x.id]=nil end
   -- сообщник: знает, зачем это нужно a (если у a тайная цель)
   x.accomplice=a.id
   if a.goals[1] and a.goals[1].secret then x.bel['goal:'..a.id]={v=a.goals[1].kind,t=W.tick,ev=id} end
@@ -791,7 +816,7 @@ end
 ACT.poison=function(W,a,s)
  local x=here(W,a,s.who) if not x then return end
  local p=Mind.hasKind(W,a,'poison') if not p then return end
- p.holder=nil p.gone=true p.story[#p.story+1]='т.'..W.tick..': вылит'..' в кубок '..N(x,'g')
+ M.destroy(W,p.id,'вылит в кубок '..N(x,'g'))
  if U.roll(W.simSeed,W.tick,'poison',a.id,x.id)<.75 then
   local id=M.ev(W,'poison',N(a)..' '..G(a,'подлил','подлила')..' сонную траву в кубок '..N(x,'g')..'.',{who=a.id,whom=x.id,loc=a.loc,tags={'конфликт','интрига'},cause=s.cause,note='никто не видел'})
   betray(W,id,a,x)
@@ -839,7 +864,7 @@ ACT.give=function(W,a,s)
    -- Заказчику нечем платить: наёмник оставляет вещь себе (и обиду).
    a.rel[x.id]=-.6
    M.ev(W,'refuse',N(x)..' не может доплатить '..N(a,'d')..', и '..N(a)..' уносит '..it.acc..' с собой.',{who=a.id,whom=x.id,item=it.id,tags={'конфликт'}})
-   a.job=nil for _,g in ipairs(a.goals) do if g.job then g.done=true end end
+   a.job=nil for _,g in ipairs(a.goals) do if g.job and not g.done then g.done=true g.status='abandoned' g.doneAt=W.tick end end
    return
   end
   x.gold=x.gold-job.rest a.gold=a.gold+job.rest
@@ -847,7 +872,7 @@ ACT.give=function(W,a,s)
  local id=M.ev(W,'give',N(a)..' '..G(a,'передал','передала')..' '..N(x,'d')..' '..it.acc..(job and ' — заказ выполнен' or '')..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'сделка'},cause=job and {job.ev} or nil})
  if job and job.by~=x.id then tag(W,id,'предательство') W.events[id].text=W.events[id].text..' Прежний наниматель, '..N(W.agents[job.by])..', ничего не получит.' end
  M.move(W,it.id,x,nil,N(a)..' '..G(a,'передал','передала')..' '..N(x,'d'),id)
- a.job=nil for _,g in ipairs(a.goals) do if g.job then g.done=true end end
+ a.job=nil for _,g in ipairs(a.goals) do if g.job and not g.done then g.done=true g.status='achieved' g.doneAt=W.tick end end
 end
 
 -- Показать улику правителю. Подлинное письмо — веский довод (70% даже от недруга, иначе 95%).
@@ -894,7 +919,7 @@ ACT.denounce=function(W,a,s)
  -- перекупленный (e4sim sellout) уже посчитан как предательство там — второй раз не метим
  if insider and a.turned~=x.id then tag(W,id,'предательство') W.events[id].note=(W.events[id].note and W.events[id].note..'; ' or '')..'сдаёт сообщника' end
  if ok then R.accuse=R.accuse or {} R.accuse[x.id]=what..', '..G(a,'донёс','донесла')..' '..N(a) end
- for _,g in ipairs(a.goals) do if g.kind=='report' and g.target==x.id then g.done=true end end
+ for _,g in ipairs(a.goals) do if g.kind=='report' and g.target==x.id and not g.done then g.done=true g.status='achieved' g.doneAt=W.tick end end
 end
 function M.reallyKilled(W,killer,victim)
  for _,e in ipairs(W.events) do if e.kind=='death' and e.whom==killer and e.who==victim then return true end
@@ -930,8 +955,7 @@ ACT.drop=function(W,a,s)
  local it=W.items[s.item] if it.holder~=a.id or a.loc~=s.loc then return end
  local L=W.locs[a.loc]
  local id=M.ev(W,'drop',N(a)..' '..G(a,'оставил','оставила')..' '..it.acc..' '..L.inn..(L.hide and ' и '..G(a,'спрятал','спрятала')..' понадёжнее' or '')..'.',{who=a.id,item=it.id,loc=a.loc,tags={},cause=s.cause})
- M.move(W,it.id,nil,a.loc,N(a)..' '..G(a,'оставил','оставила')..' '..L.inn,id)
- it.hidden=L.hide and true or nil
+ M.place(W,it.id,a.loc,L.hide,N(a)..' '..G(a,'оставил','оставила')..' '..L.inn,id)
  for _,y in ipairs(M.present(W,a.cell)) do M.learn(W,y,'it:'..it.id,'l'..a.loc,id,y==a and nil or a,{hidden=it.hidden}) end
 end
 
@@ -1022,7 +1046,7 @@ end
 -- Сжечь вещь (злодей уничтожает улику против себя).
 ACT.burn=function(W,a,s)
  local it=W.items[s.item] if it.holder~=a.id then return end
- it.holder=nil it.gone=true it.story[#it.story+1]='т.'..W.tick..': сожжен'..U.gi(it,'','а','о')..' '..N(a,'i')
+ M.destroy(W,it.id,'сожжен'..U.gi(it,'','а','о')..' '..N(a,'i'))
  M.ev(W,'burn',N(a)..' '..G(a,'сжёг','сожгла')..' '..it.acc..'.',{who=a.id,item=it.id,loc=a.loc,tags={'интрига'},note='улики больше нет'})
 end
 
