@@ -35,7 +35,7 @@ local md={'# E4.6–E4.8: 10 книг Музы','',
  'Каждый замысел Муза прогнала '..n..' раз с разными мелочами мира (география, побочные лица, их тайны и связи) и выбрала лучшую книгу по влиянию героя, сквозной причинности, окупаемости завязки и сжатости, без учёта того, победил ли герой. Под каждой книгой — проверка «что было бы, если бы герой этого не сделал»: тот же мир и те же кубики, запрещён один поступок героя.',''}
 local decisive,tested=0,0
 -- те же книги литературным слоем (компрессор sim/e4prose.lua) — для сравнения рядом со «сухими»
-local pr={'# 10 книг Музы — литературный слой (компрессор)','','Те же 10 книг, что в knigi.md, только текст собран компрессором: мотивы, связки по причинам, эпизодические лица по роли, без денег и служебных скобок.',''}
+local pr={'# 10 книг Музы — литературный слой (компрессор)','','Те же 10 книг, что в knigi.md, текст собран компрессором v2 (sim/e4prose.lua): экспозиция из замысла, знакомство с лицами при первом упоминании, связки только по настоящим причинам, эпилог. Линтер: tools/e4/lint.lua.',''}
 for i,path in ipairs(PREM) do
  local st=Pm.new(Pack) local ptext={}
  for _,a in ipairs(path) do local q=Pm.next(st) for _,o in ipairs(q.options) do if o.id==a then ptext[#ptext+1]=q.ask:gsub('…$','')..' '..o.text end end assert(Pm.answer(st,a)) end
@@ -62,6 +62,12 @@ for i,path in ipairs(PREM) do
  for _,t in ipairs(cf.tests) do md[#md+1]=string.format('- т.%d «%s» → %s', t.t, t.text, t.changed and ('**исход другой:** '..t.after) or 'исход тот же') end
  md[#md+1]=''
   local P=Prose.render(r.best.W,b)
+ -- линтер на ходу: причинные связки сверяются с причинами событий (prose.links)
+ do local nm={} for _,a in ipairs(r.best.W.agents) do nm[#nm+1]=a.name end
+  local cl={} for _,c in ipairs(P.cards) do cl[#cl+1]=c.linked end
+  local l1=Prose.lint(table.concat(cl,' '),{names=nm,links=P.links.cards})
+  local l2=Prose.lint(table.concat(P.synopsis,' '),{names=nm,links=P.links.synopsis})
+  connAll=(connAll or 0)+l1.connChecked+l2.connChecked connBad=(connBad or 0)+l1.connNoCause+l2.connNoCause end
  pr[#pr+1]=string.format('## %d. %s',i,table.concat(ptext,'; ')..'.') pr[#pr+1]=''
  pr[#pr+1]='### Синопсис' pr[#pr+1]=''
  for a=1,3 do pr[#pr+1]='**Акт '..a..'.** '..P.synopsis[a] pr[#pr+1]='' end
@@ -74,6 +80,7 @@ local L={string.format('%-28s','')..' '..table.concat((function() local t={} for
 local function row(name,t) local s={} for _,k in ipairs(KEYS) do s[#s+1]=string.format('%.2f',t[k]/t.n) end L[#L+1]=string.format('%-28s',name)..' '..table.concat(s,' | ') end
 row('один прогон (Composer v1)',acc.single) row('лучший по Музе',acc.best)
 row('все прогоны, Composer v0',acc.v0) row('все прогоны, Composer v1',acc.v1)
+L[#L+1]=string.format('проза: причинных связок %d, без причины в событиях %d',connAll or 0,connBad or 0)
 L[#L+1]=string.format('контрфакты: поступок героя изменил исход в %d из %d проверок',decisive,tested)
 local txt=table.concat(L,'\n') print(txt)
 local f=io.open(out..'/summary.txt','w') f:write(txt..'\n') f:close()
