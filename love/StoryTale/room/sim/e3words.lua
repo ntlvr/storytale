@@ -54,7 +54,8 @@ local function word(w,g,surname)
  -- Слова на -а/-я склоняются в обоих родах (Мара, Никита).
  if last=='а' then
   local s=cut(w,1)
-  local y=(VELAR[tail(s,1)] or SIBILANT[tail(s,1)]) and 'и' or 'ы'
+  -- после «ц» — «ы» (настоятельницы), после шипящих и г/к/х — «и»
+  local y=(VELAR[tail(s,1)] or (SIBILANT[tail(s,1)] and tail(s,1)~='ц')) and 'и' or 'ы'
   local o=SIBILANT[tail(s,1)] and 'ей' or 'ой'
   return {gen=s..y,dat=s..'е',acc=s..'у',ins=s..o,pre=s..'е'} end
  if last=='я' then

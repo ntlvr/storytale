@@ -1,43 +1,59 @@
--- E4 · КОМПРЕССОР (литературный слой). Из книги Composer'а (карточки = цепочки событий) — живой
--- текст: заголовок и 1–3 предложения на карточку, синопсис по абзацу на акт (2–4 предложения).
+-- E4 · КОМПРЕССОР v2 (литературный слой). Из книги Composer'а (карточки = цепочки событий) — связный
+-- текст: экспозиция, карточки по 1–2 предложения, синопсис по абзацу на акт, эпилог.
 --
--- Зачем (PV 2026-12-15): «по сухим фактам логичность не оценить». Симуляция пишет журнал фактов
--- («Х купил у Y Z за 13 мон.»), а читатель ждёт сцены: кто, ради чего, что из этого вышло.
--- Компрессор ничего не выдумывает о мире: каждое предложение стоит на событии карточки, мотив —
--- на цели, ради которой персонаж сделал шаг (e.goal, пишет e4act M.ev), связка — на типе причины
--- (e.ctype: motive/knew/item/given). Без LLM, процедурно.
+-- Зачем (PV 2026-12-15): v1 переписывал строки журнала заменами и давал тавтологии («Чтобы добыть
+-- эликсир, Изольда забрала эликсир»), повторы и связки без причины; читать было нельзя. v2 строит текст
+-- ЗАНОВО из полей события (кто, кого, что, где, вид), а не из его строки, через «модель читателя».
 --
--- Что делает:
---   1) ЧИСТКА: деньги, «(половина вперёд)», «(яд, X)» и прочие служебные скобки — прочь; «Ответ: «…»» —
---      в речь; предметы без собственного имени — со строчной («флакон сонной травы»).
---   2) ЛИЦА: побочный персонаж, который появляется только в одной карточке, называется по роли
---      («вор», «казначей», «королева»), остальные при первом появлении — «казначей Оттон».
---      Падежи ролей — sim/e3words.lua M.forms (та же склонялка, что у E3).
---   3) СЖАТИЕ: подряд идущие поступки одного лица — одно предложение через «и» («купил… и подлил…»);
---      разговоры, расспросы, слухи без лжи в карточке не пересказываются, если есть что-то весомее.
---   4) МОТИВ: «Чтобы занять трон, …», «Загнанный долгами, …», «Не зная, что Y солгал, …» — из цели
---      шага, долга, лжи среди причин. Мотив одного лица не повторяется в соседних карточках.
---   5) СВЯЗКИ между карточками по типу причины: «Узнав об этом,» (знание), «Поэтому/И тогда»
---      (мотив/предмет), «Но» (отказ, неудача, «не поверил», провал цели), «Тем временем» (нет связи).
+-- Правила (критерии PV и координатора, «колесо историй» как образец):
+--   1) ЭКСПОЗИЦИЯ: обычная жизнь героя до беды (занятие — от его дома на карте), затем побуждающее
+--      событие («Но тихой она оставалась недолго…»), злодей, связь судеб и обстоятельство из замысла.
+--   2) МОДЕЛЬ ЧИТАТЕЛЯ (R): лицо при первом упоминании — с ролью (и эпитетом по характеру у побочных):
+--      «болтливая трактирщица Грета»; дальше — имя; в том же предложении второй раз — роль или «тот/та»;
+--      тот же субъект, что в прошлом предложении, — «он/она». Эпизодическое лицо (одно событие на весь
+--      текст) — только по роли, без имени. Вещь: первый раз полностью («ключ от сокровищницы»), потом
+--      коротко («ключ»).
+--   3) КАЖДЫЙ ФАКТ ОДИН РАЗ: мотив пишется раз на лицо и акт и только высокого уровня («Ради сестры»,
+--      «Рвясь к трону»), никогда не повторяет действие; мотив не ставится при причинной связке.
+--   4) СВЯЗКИ: «Поэтому/Тогда/Из-за этого/Узнав об этом/В ответ» — только если прошлое предложение
+--      стоит среди причин события (e.cause); «Но» — неудача; «Тем временем» — смена линии героя/злодея,
+--      не чаще раза на абзац. Каждая связка записывается в R.links (проверяет линтер, M.lint).
+--   5) СЛИЯНИЕ: подряд идущие поступки одного лица — одно предложение («купил… и подлил…»); разговоры
+--      и расспросы без лжи выпадают, если в карточке есть поступок весомее.
+--   6) РАЗНООБРАЗИЕ: у вида события 2–3 варианта сказуемого, выбор — хэш (мир, событие): тот же мир
+--      даёт тот же текст (детерминизм).
+--   7) ФИНАЛ: эпилог по судьбам героя и злодея (жив, в темнице, цель, сестра), без повтора последней
+--      карточки.
+-- Компрессор ничего не выдумывает о ХОДЕ истории: каждое предложение после экспозиции стоит на событии.
+-- Выдумано только оформление: занятие героя (по типу его дома) и эпитеты (по чертам a.t).
 --
--- Связи: вход — мир W и книга из sim/e4compose.lua M.compose; выход — book.prose = {cards, synopsis}.
--- Вызывает tools/e4/prose.lua (10 книг Музы); позже — экран книги в LÖVE (зона Codex).
--- Стиль пока средний (без «КАРОЧ» низкого Стиля и без «Такие дела» высокого).
+-- Связи: вход — мир W и книга из sim/e4compose.lua M.compose (cards: eventIds, key, act, weight,
+-- causeCards); выход — b.prose={cards, synopsis, links}. Линтер M.lint — tools/e4/lint.lua и
+-- tools/e4/muse.lua (отчёт по 10 книгам). Падежи имён — U.decl (e4util), ролей и эпитетов —
+-- Words.forms (sim/e3words.lua). Стиль пока средний (без «КАРОЧ» низкого Стиля и «Такие дела» высокого).
 
 local U=require 'sim.e4util'
 local Words=require 'sim.e3words'
 local M={}
+-- «королём», а не «королем» (склонялка e3words ставит -ем после мягкой основы)
+Words.exact('король',{'короля','королю','короля','королём','короле'})
+Words.exact('купец',{'купца','купцу','купца','купцом','купце'})
 
--- Участвует ли агент a в событии e (исполнитель или адресат).
-local function has(e,a) return a and (e.who==a.id or e.whom==a.id) end
+--------------------------------------------------------------------------------
+-- Строки: заглавная/строчная буква (UTF-8 кириллица), чистка служебного.
+--------------------------------------------------------------------------------
+local UP,DOWN={}, {}
+do local lo='абвгдеёжзийклмнопрстуфхцчшщъыьэюя' local hi='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
+ local i=1 for c in lo:gmatch('[\xD0\xD1][\x80-\xBF]') do local h=hi:sub(2*i-1,2*i) UP[c]=h DOWN[h]=c i=i+1 end end
+local function cap(s) local c=s:sub(1,2) if UP[c] then return UP[c]..s:sub(3) end return s:sub(1,1):upper()..s:sub(2) end
+local function low(s) local c=s:sub(1,2) if DOWN[c] then return DOWN[c]..s:sub(3) end return s end
+M.cap,M.low=cap,low
 
--- Женские формы ролей и роль правителя по полу (title из пакета жанра — мужская форма).
-local FEM={['правитель']='королева',['купец']='купчиха',['маг']='чародейка',
- ['вор']='воровка',['трактирщик']='трактирщица',['опальный рыцарь']='опальная воительница',['герой']='героиня'}
-local MASC={['правитель']='король'}
-local function roleOf(a) if a.sex=='f' then return FEM[a.title] or a.title end return MASC[a.title] or a.title end
-
--- Буква ли перед позицией i (UTF-8: кириллица = ведущий 0xD0/0xD1 + байт 0x80–0xBF; латиница).
+-- Буква ли в позиции i (кириллица = ведущий байт 0xD0/0xD1; латиница).
+local function letterAt(s,i)
+ local b=s:byte(i) if not b then return false end
+ return b==0xD0 or b==0xD1 or (b>=65 and b<=90) or (b>=97 and b<=122)
+end
 local function letterBefore(s,i)
  if i<=1 then return false end
  local p=s:byte(i-1)
@@ -45,325 +61,999 @@ local function letterBefore(s,i)
  if p>=0x80 and p<=0xBF and i>2 then local q=s:byte(i-2) return q==0xD0 or q==0xD1 end
  return false
 end
-local function letterAt(s,i)
- local b=s:byte(i) if not b then return false end
- return b==0xD0 or b==0xD1 or (b>=65 and b<=90) or (b>=97 and b<=122)
-end
--- Заменить слово w на r только целиком (не внутри другого слова). n — сколько раз (nil — все).
--- Вход: строка, слово, замена, лимит. Выход: новая строка. Зовут people() и things() ниже.
-local function replaceWord(s,w,r,n)
- local out,i,done={},1,0
- while true do
-  local a,b=s:find(w,i,true)
-  if not a or (n and done>=n) then out[#out+1]=s:sub(i) break end
-  if not letterBefore(s,a) and not letterAt(s,b+1) then out[#out+1]=s:sub(i,a-1)..r done=done+1 else out[#out+1]=s:sub(i,b) end
-  i=b+1
- end
- return table.concat(out)
-end
 
--- Первая буква строки — заглавная / строчная (кириллица и латиница).
-local UP,DOWN={}, {}
-do local lo='абвгдеёжзийклмнопрстуфхцчшщъыьэюя' local hi='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
- local i=1 for c in lo:gmatch('[\xD0\xD1][\x80-\xBF]') do local h=hi:sub(2*i-1,2*i) UP[c]=h DOWN[h]=c i=i+1 end end
-local function cap(s) local c=s:sub(1,2) if UP[c] then return UP[c]..s:sub(3) end return s:sub(1,1):upper()..s:sub(2) end
-local function low(s) local c=s:sub(1,2) if DOWN[c] then return DOWN[c]..s:sub(3) end return s end
-
--- Формы имени по падежам (как их строил e4: U.decl), чтобы найти имя в тексте в любом падеже.
-local CASE={nom=nil,gen='g',dat='d',acc='a',ins='i',pre='p'}
-local function nameForms(a)
- local f={nom=a.name}
- for k,c in pairs(CASE) do f[k]=U.decl(a.name,a.sex,c) end
- return f
-end
-
---------------------------------------------------------------------------------
--- Чистка одной строки события. Вход: текст. Выход: текст без служебных скобок и денег.
---------------------------------------------------------------------------------
+-- Чистка строки журнала (для запасного пути, когда у вида события нет шаблона): деньги, служебные
+-- скобки, «через N тактов». Вход: текст. Выход: текст.
 local function clean(s)
  s=s:gsub('%s*%b()','')
  s=s:gsub(' за %d+ мон%.:',':'):gsub(' за %d+ мон%.',''):gsub(' %d+ мон%.','')
- -- (в шаблонах Lua «а?» относится к последнему БАЙТУ буквы, поэтому окончания рода — через %S*)
  s=s:gsub('(обещал%S*) через %d+ тактов','%1 расплатиться позже')
- s=s:gsub('(%S+) (спросил%S*) (.-) про (.-)%. Ответ: «(.-)»%.','%1 %2 %3 про %4 — ответ был: «%5».')
  s=s:gsub(' %.','.'):gsub('%.%.','.'):gsub('%s+',' ')
  return s
 end
 
+-- Детерминированный выбор варианта: хэш строки (мир + событие + метка) → индекс 1..n.
+local function pick(W,key,n) return (tonumber(U.hash(tostring(W.seed)..':'..tostring(W.simSeed)..':'..key),16)%n)+1 end
+
 --------------------------------------------------------------------------------
--- Главная функция. Вход: мир W, книга b (e4compose). Выход: b.prose={cards={{n,act,title,text}},synopsis={…}}.
+-- Словарь лиц: роль по полу, эпитет по характеру. Роль героя не называется (он вводится занятием).
 --------------------------------------------------------------------------------
-function M.render(W,b)
- local E=W.events
+-- ROLE[role] = {мужская форма, женская форма, род слова для женщины}. «казначей» — мужского рода и у
+-- женщины (склоняется как м.р.: «казначею Фелиции»).
+local ROLE={
+ ruler={'король','королева'}, keeper={'казначей','казначей','m'}, merchant={'купец','купчиха'},
+ mage={'маг','чародейка'}, thief={'вор','воровка'}, innkeeper={'трактирщик','трактирщица'},
+ priest={'настоятель','настоятельница'}, exile={'опальный рыцарь','опальная воительница'},
+}
+-- Роль злодея — по его цели (usurp — советник, rite — некромант).
+local function villainRole(W,a)
+ local k=U.main(a).kind
+ if k=='rite' then return a.sex=='f' and 'некромантка' or 'некромант' end
+ return a.sex=='f' and 'советница' or 'советник'
+end
+-- Роль лица: слово и его грамматический род. Вход: мир, агент. Выход: слово|nil, 'm'|'f'.
+local function roleOf(W,a)
+ if a.role=='villain' then return villainRole(W,a),a.sex end
+ local r=ROLE[a.role] if not r then return nil end
+ if a.sex=='f' then return r[2],r[3] or 'f' end
+ return r[1],'m'
+end
+-- Эпитет первого упоминания побочного лица — по самой яркой черте характера (a.t из пакета жанра).
+-- Порог .8/.2 — «яркая» черта: у роли по умолчанию черты .3–.7, крайние значения — характер.
+local function epithet(a)
+ if a.role=='ruler' or a.role=='hero' or a.role=='villain' then return nil end
+ local t=a.t or {}
+ if (t.talk or 0)>=.85 then return 'болтливый' end
+ if (t.greed or 0)>=.8 then return 'жадный' end
+ if (t.honesty or 1)<=.2 then return 'лживый' end
+ if (t.loyalty or 0)>=.8 then return 'верный' end
+ if (t.courage or 1)<=.3 then return 'трусливый' end
+ return nil
+end
+-- Прилагательное м.р. на -ый → ж.р. на -ая.
+local function adjF(w) return (w:gsub('ый$','ая'):gsub('ий$','ая'):gsub('ой$','ая')) end
+
+local CC={nom=nil,gen='g',dat='d',acc='a',ins='i',pre='p'}
+-- Формы фразы (роль, эпитет + роль) по падежам: nom/gen/dat/acc/ins/pre.
+local function phraseForms(s,g) local f=Words.forms(s,g) f.nom=s return f end
+local function nameCase(a,c) if c=='nom' or not c then return a.name end return U.decl(a.name,a.sex,CC[c]) end
+-- Указательное местоимение для второго упоминания в том же предложении («тот/та»).
+local DEM={m={nom='тот',gen='того',dat='тому',acc='того',ins='тем',pre='том'},f={nom='та',gen='той',dat='той',acc='ту',ins='той',pre='той'}}
+local PRON={m={nom='он',gen='его',dat='ему',acc='его',ins='им',pre='нём'},f={nom='она',gen='её',dat='ей',acc='её',ins='ей',pre='ней'}}
+
+--------------------------------------------------------------------------------
+-- Словарь вещей: полное имя при первом упоминании, короткое потом. Формы nom/acc/gen/ins/pre.
+--------------------------------------------------------------------------------
+local function F(nom,acc,gen,ins,pre,suf) suf=suf or '' return {nom=nom..suf,acc=acc..suf,gen=gen..suf,ins=ins..suf,pre=pre..suf} end
+local ITEM={
+ crown ={full=F('корона','корону','короны','короной','короне',' Вальдгарда'), short=F('корона','корону','короны','короной','короне')},
+ key   ={full=F('ключ','ключ','ключа','ключом','ключе',' от сокровищницы'), short=F('ключ','ключ','ключа','ключом','ключе')},
+ seal  ={full=F('королевская печать','королевскую печать','королевской печати','королевской печатью','королевской печати'), short=F('печать','печать','печати','печатью','печати')},
+ relic ={full=F('Чаша Рассвета','Чашу Рассвета','Чаши Рассвета','Чашей Рассвета','Чаше Рассвета'), short=F('Чаша','Чашу','Чаши','Чашей','Чаше')},
+ scroll={full=F('Свиток Пепла','Свиток Пепла','Свитка Пепла','Свитком Пепла','Свитке Пепла'), short=F('свиток','свиток','свитка','свитком','свитке')},
+ letter={full=F('письмо','письмо','письма','письмом','письме',' с печатью из чёрного воска'), short=F('письмо','письмо','письма','письмом','письме')},
+ poison={full=F('флакон','флакон','флакона','флаконом','флаконе',' сонной травы'), short=F('яд','яд','яда','ядом','яде')},
+ cure  ={full=F('эликсир','эликсир','эликсира','эликсиром','эликсире',' живой воды'), short=F('эликсир','эликсир','эликсира','эликсиром','эликсире')},
+ sword ={full=F('Меч Рассвета','Меч Рассвета','Меча Рассвета','Мечом Рассвета','Мече Рассвета'), short=F('меч','меч','меча','мечом','мече')},
+ map   ={full=F('карта','карту','карты','картой','карте',' подземелий'), short=F('карта','карту','карты','картой','карте')},
+ ring  ={full=F('перстень','перстень','перстня','перстнем','перстне',' с рубином'), short=F('перстень','перстень','перстня','перстнем','перстне')},
+ purse ={full=F('кошель','кошель','кошеля','кошелем','кошеле',' старого золота'), short=F('кошель','кошель','кошеля','кошелем','кошеле')},
+ casket={full=F('шкатулка','шкатулку','шкатулки','шкатулкой','шкатулке',' с жемчугом'), short=F('шкатулка','шкатулку','шкатулки','шкатулкой','шкатулке')},
+ beads ={full=F('янтарное ожерелье','янтарное ожерелье','янтарного ожерелья','янтарным ожерельем','янтарном ожерелье'), short=F('ожерелье','ожерелье','ожерелья','ожерельем','ожерелье')},
+ idol  ={full=F('золотой идол','золотой идол','золотого идола','золотым идолом','золотом идоле'), short=F('идол','идол','идола','идолом','идоле')},
+}
+
+--------------------------------------------------------------------------------
+-- МОДЕЛЬ ЧИТАТЕЛЯ. R знает, кого и что читатель уже видел, кто был субъектом прошлого предложения,
+-- кто назван в прошлом и в текущем предложении. Новый R — на каждый отдельно читаемый текст
+-- (синопсис; список карточек). Вход: мир W, счёт упоминаний (эпизодичность). Выход: таблица R.
+--------------------------------------------------------------------------------
+local function reader(W,count)
+ return {W=W,intro={},items={},count=count or {},last=nil,lastPron=false,prev={},cur={},links={},motive={},tw=0}
+end
+-- Начать новое предложение: названные в текущем становятся «прошлыми».
+local function nextSentence(R) R.prev=R.cur R.cur={} R.curSubj=nil R.curItem={} end
+-- Начать новый абзац (карточку): местоимение-субъект через границу абзаца не переносится.
+local function newPara(R) R.locSaid=nil R.prevText=nil R.last=nil R.prev={} R.cur={} R.tw=0 R.lastConn=nil end
+
+-- Как назвать лицо a в падеже c. Вход: R, агент, падеж ('nom'...). Выход: строка.
+-- Порядок: (1) уже названо в этом предложении — роль («королева») или «тот/та»;
+-- (2) эпизодическое (≤1 события на весь текст) — роль, при первом упоминании с эпитетом;
+-- (3) первое упоминание — «[эпитет] роль Имя»; (4) имя было в прошлом предложении — роль, если есть;
+-- (5) иначе имя.
+local function ref(R,a,c)
+ c=c or 'nom'
+ local W=R.W
+ local role,rg=roleOf(W,a)
  local H,V=W.byRole.hero,W.byRole.villain
- local C=b.cards
+ local out
+ if R.cur[a.id] and R.curSubj==a.id then
+  out=PRON[a.sex=='f' and 'f' or 'm'][c]
+ elseif R.cur[a.id] then
+  if c=='nom' then out=DEM[a.sex=='f' and 'f' or 'm'].nom
+  elseif role and a.role~='hero' then out=phraseForms(role,rg)[c] else out=nameCase(a,c) end
+ elseif (R.count[a.id] or 0)<=1 and role and a~=H and a~=V and a.role~='ruler' then
+  local ep=not R.intro[a.id] and epithet(a)
+  local ph=role if ep then ph=(rg=='f' and adjF(ep) or ep)..' '..role end
+  out=phraseForms(ph,rg)[c]
+ elseif not R.intro[a.id] then
+  local ep=epithet(a)
+  if role and a~=H then
+   local ph=role if ep then ph=(rg=='f' and adjF(ep) or ep)..' '..role end
+   out=phraseForms(ph,rg)[c]..' '..nameCase(a,c)
+  else out=nameCase(a,c) end
+ elseif R.prev[a.id] and role and a~=H and (a.role=='ruler' or a==V) then
+  out=phraseForms(role,rg)[c]
+ else out=nameCase(a,c) end
+ R.intro[a.id]=true R.cur[a.id]=true
+ return out
+end
+-- Как назвать вещь it в падеже c: первый раз полно, потом коротко.
+local IPRON={m={nom='он',acc='его',gen='него',ins='им',pre='нём'},f={nom='она',acc='её',gen='неё',ins='ей',pre='ней'},n={nom='оно',acc='его',gen='него',ins='им',pre='нём'}}
+local function iref(R,it,c)
+ c=c or 'acc'
+ -- вторая встреча вещи в том же предложении — местоимение («забрал корону и надел её»)
+ if R.curItem and R.curItem[it.id] then local t=IPRON[it.g or 'm'] or IPRON.m return t[c] or t.acc end
+ R.curItem=R.curItem or {} R.curItem[it.id]=true
+ local d=ITEM[it.key or '']
+ if not d then local s=({nom=it.nom,acc=it.acc,gen=it.gen})[c] or it.nom R.items[it.id]=true return low(s) end
+ local f=R.items[it.id] and d.short or d.full
+ R.items[it.id]=true
+ return f[c] or f.nom
+end
 
- -- 2) Кто сколько раз появляется в карточках (кроме завязки): один раз — по роли.
- local seenIn={}
- for _,c in ipairs(C) do if c.n>1 then local here={}
-  for _,id in ipairs(c.eventIds) do local e=E[id]
-   for _,x in ipairs({e.who,e.whom}) do if x then here[x]=true end end
-   for _,a in ipairs(W.agents) do if e.text:find(a.name,1,true) or e.text:find(U.decl(a.name,a.sex,'g'),1,true) then here[a.id]=true end end
-  end
-  for x in pairs(here) do seenIn[x]=(seenIn[x] or 0)+1 end
- end end
- local introduced={}
- local goalLine,rewrite
- local function a0(e) return e.who and W.agents[e.who] end
- local NAMES={} for _,a in ipairs(W.agents) do NAMES[#NAMES+1]=a.name end -- роли («воровка») — не имена, их строчим
- -- строчная первая буква, если строка не начинается с имени (имена всегда с заглавной)
- local function lowx(s) for _,n in ipairs(NAMES) do if s:sub(1,#n)==n and not letterAt(s,#n+1) then return s end end
-  for _,it in ipairs(W.items) do if s:sub(1,#it.nom)==it.nom then return s end end return low(s) end
- -- заглавная в начале каждого предложения (после замены имён на роли «воровка и Эдвин…»)
- local function caps(s) s=cap(s) return (s:gsub('([%.!?] )([\xD0\xD1][\x80-\xBF])',function(p,c) return p..(UP[c] or c) end)) end
- local function people(s)
-  for _,a in ipairs(W.agents) do if a~=H and a~=V then
-   local nf=nameForms(a)
-   -- род склонения — род самого слова роли: «казначей» мужского рода и у женщины (казначею Фелиции)
-   local rf=Words.forms(roleOf(a),(a.sex=='f' and FEM[a.title]) and 'f' or 'm')
-   local order={'gen','dat','acc','ins','pre','nom'}
-   if (seenIn[a.id] or 0)<=1 and a.role~='ruler' then
-    -- эпизодическое лицо: имя не нужно, роли хватает
-    for _,k in ipairs(order) do local r=(k=='nom') and rf.nom or rf[k] s=replaceWord(s,nf[k],r) end
-   elseif not introduced[a.id] then
-    -- первое появление: «казначей Оттон», «королеве Агнессе»
-    for _,k in ipairs(order) do
-     local a1=s:find(nf[k],1,true)
-     if a1 then s=replaceWord(s,nf[k],((k=='nom') and rf.nom or rf[k])..' '..nf[k],1) introduced[a.id]=true break end
-    end
-   end
-  end end
-  return s
+-- Найти агента по форме имени в строке после позиции (для разбора «на Изольду», «против Ортрана»).
+local function agentIn(W,s)
+ if not s then return nil end
+ for _,a in ipairs(W.agents) do
+  for _,c in ipairs({'nom','gen','dat','acc','ins','pre'}) do local f=nameCase(a,c)
+   local i=s:find(f,1,true) if i and not letterBefore(s,i) and not letterAt(s,i+#f) then return a,c end end
  end
- -- Предметы без собственного имени — со строчной (одна заглавная во всём названии).
- local function things(s)
-  for _,it in ipairs(W.items) do
-   local caps=0 for w in it.nom:gmatch('%S+') do if UP[low(w):sub(1,2)] and w:sub(1,2)~=low(w):sub(1,2) then caps=caps+1 end end
-   if caps==1 then for _,f in ipairs({it.nom,it.acc,it.gen}) do s=replaceWord(s,f,low(f)) end end
-  end
-  return s
- end
-
- -- 4) Мотив для события. Выход: префикс «Чтобы …, » или nil.
- local lastMotive={}
- local function goalPhrase(g) g=g:gsub('%s*%b()',''):gsub(':.*$','') return low(g) end
- local function motive(e,prevCard)
-  local a=e.who and W.agents[e.who]
-  if not a then return nil end
-  -- ложь среди причин, адресованная самому исполнителю: он действует, не зная правды
-  for _,c in ipairs(e.cause or {}) do local x=E[c]
-   if x and x.note and x.note:find('^ложь') and x.whom==a.id and x.who then
-    local liar=W.agents[x.who]
-    return 'Не зная, что '..liar.name..' '..U.g(liar,'солгал','солгала')..', '
+end
+-- Свободный текст (факт из разговора, запасной путь): имена → ссылки по модели читателя.
+-- Вход: R, строка. Выход: строка. Совпадения ищутся по всем падежам, заменяются слева направо.
+local function freeText(R,s)
+ local W=R.W local hits={}
+ for _,a in ipairs(W.agents) do
+  local seenForm={}
+  for _,c in ipairs({'nom','gen','dat','acc','ins','pre'}) do local f=nameCase(a,c)
+   if not seenForm[f] then seenForm[f]=true
+    local i=1
+    while true do local p,q=s:find(f,i,true) if not p then break end
+     if not letterBefore(s,p) and not letterAt(s,q+1) then hits[#hits+1]={p=p,q=q,a=a,c=c} end i=q+1 end
    end
   end
-  if a.role=='keeper' and (e.kind=='sell' or e.kind=='give' or e.kind=='buy') then return U.g(a,'Загнанный','Загнанная')..' долгами, ' end
-  if e.goal and e.gmain and (a==H or a==V) and lastMotive[a.id]~=e.goal and (e.gkind~='expose' or e.kind~='denounce') then
-   lastMotive[a.id]=e.goal
-   local g=goalPhrase(e.goal)
-   if e.gkind=='remove' and g:find('^поквитаться') or g:find('^отомстить') then return U.g(a,'Одержимый','Одержимая')..' местью, ' end
-   return 'Чтобы '..g..', '
+ end
+ table.sort(hits,function(x,y) return x.p<y.p end)
+ local out,i={},1
+ for _,h in ipairs(hits) do if h.p>=i then
+  out[#out+1]=s:sub(i,h.p-1)
+  -- в чужой речи анафора («тот») неуместна: только имя/роль
+  local keep=R.cur[h.a.id] R.cur[h.a.id]=nil
+  out[#out+1]=ref(R,h.a,h.c)
+  if keep then R.cur[h.a.id]=true end
+  i=h.q+1 end end
+ out[#out+1]=s:sub(i)
+ local r=table.concat(out)
+ -- предметы: полные имена из журнала → наш словарь (строчные, короткие при повторе)
+ for _,it in ipairs(W.items) do
+  for _,c in ipairs({'gen','nom','acc'}) do local f=it[c]
+   if f and r:find(f,1,true) then local keep=R.curItem R.curItem={} r=r:gsub(f:gsub('%p','%%%0'),(iref(R,it,c):gsub('%%','%%%%'))) R.curItem=keep end
   end
+ end
+ return r
+end
+
+--------------------------------------------------------------------------------
+-- ШАБЛОНЫ событий. T[kind](X) → {p=сказуемое} (субъект — X.a, имя ставит сборщик) или {s=предложение
+-- целиком, subj=агент|nil}. Поле fail=true — неудача (связка «Но»). X: e, a (кто), y (кого), it, inn
+-- (где), R, G(a,м,ж), S(агент,падеж) = ref, I(вещь,падеж) = iref, v(n) — номер варианта 1..n.
+--------------------------------------------------------------------------------
+local T={}
+local function G(a,m,f) return a.sex=='f' and f or m end
+-- «обвинение»: «за заговор» → «в заговоре».
+local CRIME={['заговор']='в заговоре',['кражу']='в краже',['убийство']='в убийстве',['колдовство']='в колдовстве',['измену']='в измене',['отравление']='в отравлении',['разбой']='в разбое',['некромантию']='в некромантии',['нападение']='в нападении',['поджог']='в поджоге',['шантаж']='в шантаже',['подлог']='в подлоге'}
+
+T.take=function(X) local a=X.a
+ local v=X.v(3)
+ if v==1 then return {p=G(a,'забрал','забрала')..' '..X.I(X.it,'acc')} end
+ if v==2 then return {p=G(a,'прибрал','прибрала')..' к рукам '..X.I(X.it,'acc')} end
+ return {p=G(a,'завладел','завладела')..' '..X.I(X.it,'ins')}
+end
+T.find=function(X) local a=X.a
+ local v=X.v(2)
+ if v==1 then return {p=G(a,'нашёл','нашла')..' '..X.I(X.it,'acc')..(X.inn and (' '..X.inn) or '')} end
+ return {p=G(a,'отыскал','отыскала')..' '..X.I(X.it,'acc')..(X.inn and (' '..X.inn) or '')}
+end
+T.steal=function(X) local a=X.a
+ if X.v(2)==1 then return {p=G(a,'украл','украла')..' '..X.I(X.it,'acc')..' у '..X.S(X.y,'gen')} end
+ return {p=G(a,'выкрал','выкрала')..' у '..X.S(X.y,'gen')..' '..X.I(X.it,'acc')}
+end
+T.buy=function(X) local a=X.a
+ if X.v(2)==1 then return {p=G(a,'купил','купила')..' у '..X.S(X.y,'gen')..' '..X.I(X.it,'acc')} end
+ return {p=G(a,'выкупил','выкупила')..' у '..X.S(X.y,'gen')..' '..X.I(X.it,'acc')}
+end
+T.sell=function(X) return {p=G(X.a,'продал','продала')..' '..X.S(X.y,'dat')..' '..X.I(X.it,'acc')} end
+T.give=function(X) return {p=G(X.a,'передал','передала')..' '..X.S(X.y,'dat')..' '..X.I(X.it,'acc')} end
+T.gift=function(X) return {p='по дружбе '..G(X.a,'отдал','отдала')..' '..X.S(X.y,'dat')..' '..X.I(X.it,'acc')} end
+T.swap=function(X) local a,W=X.a,X.R.W
+ local gname=X.e.text:match('обменялись: (.-) за ')
+ local gv for _,it in ipairs(W.items) do if it.nom==gname then gv=it end end
+ if not gv then return nil end
+ local H,V=W.byRole.hero,W.byRole.villain
+ local get=X.it
+ if (a==H and X.y==V) or (a==V and X.y==H) then
+  -- сделка героя со злодеем: пишем от лица героя, что он отдал врагу
+  local give,take=gv,get if a==V then give,take=get,gv end
+  return {s=X.S(H,'nom')..' '..G(H,'пошёл','пошла')..' на сделку с врагом: '..G(H,'отдал','отдала')..' '..X.S(V,'dat')..' '..X.I(give,'acc')..' в обмен на '..X.I(take,'acc')..'.',subj=H}
+ end
+ return {p=G(a,'выменял','выменяла')..' у '..X.S(X.y,'gen')..' '..X.I(get,'acc')..' на '..X.I(gv,'acc')}
+end
+T.drop=function(X) local a,W=X.a,X.R.W
+ if X.it and X.it.key=='cure' and a==W.byRole.hero and X.e.loc==a.home then
+  return {p=G(a,'довёз','довезла')..' '..X.I(X.it,'acc')..' до дома'} end
+ if X.v(2)==1 then return {p=G(a,'спрятал','спрятала')..' '..X.I(X.it,'acc')..(X.inn and (' '..X.inn) or '')} end
+ return {p=G(a,'оставил','оставила')..' '..X.I(X.it,'acc')..(X.inn and (' '..X.inn) or '')}
+end
+T.burn=function(X) local a=X.a
+ if X.v(2)==1 then return {p=G(a,'сжёг','сожгла')..' '..X.I(X.it,'acc')} end
+ return {p=G(a,'бросил','бросила')..' '..X.I(X.it,'acc')..' в огонь'}
+end
+T.press=function(X) local a=X.a
+ local why=X.e.text:match('%((.-)%)') or ''
+ local how=(why=='долг') and 'напомнив о долге' or ('пригрозив выдать '..G(X.y,'его','её')..' тайну')
+ return {p=G(a,'вынудил','вынудила')..' '..X.S(X.y,'acc')..' отдать '..X.I(X.it,'acc')..', '..how}
+end
+T.promise=function(X) local a=X.a
+ return {p=G(a,'выпросил','выпросила')..' у '..X.S(X.y,'gen')..' '..X.I(X.it,'acc')..' в долг, '..G(a,'пообещав','пообещав')..' расплатиться позже'}
+end
+T.broken=function(X) local a=X.a
+ if X.v(2)==1 then return {p='так и не '..G(a,'расплатился','расплатилась')..' с '..X.S(X.y,'ins')} end
+ return {p='не '..G(a,'вернул','вернула')..' '..X.S(X.y,'dat')..' долг'}
+end
+T.poison=function(X) local a,y=X.a,X.y
+ if X.e.text:find('пытал',1,true) then
+  return {p=G(a,'попытался','попыталась')..' отравить '..X.S(y,'acc')..', но '..X.S(y,'nom')..' не '..G(y,'допил','допила')..' кубок',fail=true} end
+ if X.v(2)==1 then return {p=G(a,'подлил','подлила')..' яд в кубок '..X.S(y,'gen')} end
+ return {p=G(a,'подмешал','подмешала')..' яд в вино '..X.S(y,'gen')}
+end
+T.death=function(X) local a=X.a local W=X.R.W
+ local byPoison=false for _,c in ipairs(X.e.cause or {}) do local x=W.events[c] if x and x.kind=='poison' then byPoison=true end end
+ if byPoison then return {s='Яд сделал своё дело: '..X.S(a,'nom')..' '..G(a,'умер','умерла')..(X.inn and (' '..X.inn) or '')..'.',subj=a} end
+ local by=X.e.text:match('погиб') and true
+ return {p=(by and G(a,'погиб','погибла') or ('внезапно '..G(a,'скончался','скончалась')))..(X.inn and (' '..X.inn) or '')}
+end
+T.fight=function(X) local a,y,t=X.a,X.y,X.e.text
+ if not y then return nil end
+ if t:find('одолел',1,true) and X.it then return {p=G(a,'напал','напала')..' на '..X.S(y,'acc')..' и силой '..G(a,'отнял','отняла')..' '..X.I(X.it,'acc')} end
+ if t:find('отбил',1,true) and X.it then return {p=G(a,'напал','напала')..' на '..X.S(y,'acc')..' ради '..X.I(X.it,'gen')..', но '..G(a,'получил','получила')..' отпор',fail=true} end
+ if t:find('застал',1,true) then return nil end
+ return {p=G(a,'напал','напала')..' на '..X.S(y,'acc')}
+end
+T.denounce=function(X) local a,y,W=X.a,X.y,X.R.W
+ local z=agentIn(W,X.e.text:match(' на (.-) за ')) if not z or not y then return nil end
+ local crime=X.e.text:match(' за (.-)%.') or ''
+ local cr=CRIME[crime] or ('за '..crime)
+ local believe=not X.e.text:find('не повер',1,true)
+ local head
+ if X.v(2)==1 then head=G(a,'донёс','донесла')..' '..X.S(y,'dat')..' на '..X.S(z,'acc')..', '..(CRIME[crime] and 'обвинив '..G(z,'его','её')..' '..cr or cr)
+ else head=G(a,'обвинил','обвинила')..' '..X.S(z,'acc')..' '..cr..' перед '..X.S(y,'ins') end
+ if believe then return {p=head..', и '..X.S(y,'nom')..' '..G(y,'поверил','поверила')} end
+ return {p=head..', но '..X.S(y,'nom')..' не '..G(y,'поверил','поверила'),fail=true}
+end
+T.decree=function(X) local a,y=X.a,X.y if not y then return nil end
+ local v=X.v(3)
+ if v==1 then return {p=G(a,'приказал','приказала')..' схватить '..X.S(y,'acc')} end
+ if v==2 then return {p=G(a,'велел','велела')..' страже схватить '..X.S(y,'acc')} end
+ return {p=G(a,'отдал','отдала')..' приказ об аресте '..X.S(y,'gen')}
+end
+local function R0text(X) return X.R.prevText or '' end
+T.arrest=function(X) local y=X.y if not y then return nil end
+ local W=X.R.W local fail=(y==W.byRole.hero)
+ local v=X.v(3) local where=X.inn and (' '..X.inn) or ''
+ if R0text(X):find('страж') then v=3 end
+ if v==1 then return {s='Стража схватила '..X.S(y,'acc')..where..'.',fail=fail,subj=nil} end
+ if v==2 then return {s='Стражники взяли '..X.S(y,'acc')..where..'.',fail=fail,subj=nil} end
+ return {s=cap(X.S(y,'acc'))..' схватили'..where..'.',fail=fail,subj=nil}
+end
+T.chat=function(X) local a,y=X.a,X.y if not y then return nil end
+ local fact=X.e.text:match(': (.-)%.$') if not fact then return nil end
+ local lie=X.e.note and X.e.note:find('^ложь')
+ local head
+ if lie then head=G(a,'солгал','солгала')..' '..X.S(y,'dat')..', будто '
+ elseif X.v(2)==1 then head=G(a,'рассказал','рассказала')..' '..X.S(y,'dat')..', что '
+ else head=G(a,'шепнул','шепнула')..' '..X.S(y,'dat')..', что ' end
+ return {p=head..freeText(X.R,fact)}
+end
+T.sellout=function(X) local a,y,W=X.a,X.y,X.R.W if not y then return nil end
+ local fact=X.e.text:match('знал%S*%s+об?%s+%S+: (.-)%.$')
+ if fact then return {p='за обещанную награду '..G(a,'выдал','выдала')..' '..X.S(y,'dat')..' чужую тайну: '..freeText(X.R,fact)} end
+ local z=agentIn(W,X.e.text:match('против (.-)%.'))
+ if z then return {p=G(a,'перешёл','перешла')..' на сторону '..X.S(y,'gen')..' и '..G(a,'согласился','согласилась')..' свидетельствовать против '..X.S(z,'gen')} end
+ return nil
+end
+T.loyal=function(X) local a,y,W=X.a,X.y,X.R.W
+ local z=agentIn(W,X.e.text:match('против (.-),'))
+ if not z or not y then return nil end
+ return {p='не '..G(a,'стал','стала')..' свидетельствовать против '..X.S(z,'gen')..', хотя '..X.S(y,'nom')..' '..G(y,'сулил','сулила')..' награду',fail=true}
+end
+T.unmask=function(X) local a,y=X.a,X.y if not y then return nil end
+ return {p=G(a,'понял','поняла')..', что '..X.S(y,'nom')..' '..G(y,'солгал','солгала')..(X.it and (' про '..X.I(X.it,'acc')) or '')}
+end
+T.suspect=function(X) local a,y,W=X.a,X.y,X.R.W if not y then return nil end
+ local what=X.e.text:match(': (.-)%.$') or ''
+ if what:find('^кража') then local it for _,x in ipairs(W.items) do if what:find(x.gen,1,true) then it=x end end
+  return {p=G(a,'заподозрил','заподозрила')..' '..X.S(y,'acc')..' в краже'..(it and (' '..X.I(it,'gen')) or '')} end
+ if what:find('^смерть') then local z=agentIn(W,what) return {p=G(a,'заподозрил','заподозрила')..' '..X.S(y,'acc')..' в смерти'..(z and (' '..X.S(z,'gen')) or '')} end
+ if what:find('кошел') then return {p=G(a,'заподозрил','заподозрила')..' '..X.S(y,'acc')..' в краже кошелька'} end
+ return nil
+end
+T.notice=function(X) local a=X.a
+ if X.it then return {p=G(a,'хватился','хватилась')..' '..X.I(X.it,'gen')} end
+ return {p=G(a,'обнаружил','обнаружила')..', что кошель срезан'}
+end
+T.caught=function(X) local a,y=X.a,X.y if not y then return nil end
+ if X.it then return {p=G(a,'поймал','поймала')..' '..X.S(y,'acc')..' за руку, когда '..G(y,'тот','та')..' '..G(y,'пытался','пыталась')..' украсть '..X.I(X.it,'acc')} end
+ return nil
+end
+T.extort=function(X) local a,y=X.a,X.y if not y then return nil end
+ if X.e.text:find('отказал',1,true) then return {p=G(a,'отказался','отказалась')..' платить '..X.S(y,'dat')..' за молчание'} end
+ if X.v(2)==1 then return {p=G(a,'вытянул','вытянула')..' из '..X.S(y,'gen')..' деньги за молчание'} end
+ return {p=G(a,'стал','стала')..' шантажировать '..X.S(y,'acc')}
+end
+T.hire=function(X) local a,y,W=X.a,X.y,X.R.W if not y then return nil end
+ local kill=X.e.text:match(' убить (.-) за ')
+ if kill then local z=agentIn(W,kill) if z then return {p=G(a,'нанял','наняла')..' '..X.S(y,'acc')..' убить '..X.S(z,'acc')} end end
+ if X.it then local z=agentIn(W,X.e.text:match(' у (.-) за '))
+  return {p=G(a,'нанял','наняла')..' '..X.S(y,'acc')..' добыть '..X.I(X.it,'acc')..(z and (' у '..X.S(z,'gen')) or '')} end
+ return nil
+end
+T.bribe=function(X) local a,y=X.a,X.y if not y or not X.it then return nil end
+ if X.v(2)==1 then return {p=G(a,'подкупил','подкупила')..' '..X.S(y,'acc')..' и '..G(a,'получил','получила')..' '..X.I(X.it,'acc')} end
+ return {p='за взятку '..G(a,'выманил','выманила')..' у '..X.S(y,'gen')..' '..X.I(X.it,'acc')}
+end
+T.forge=function(X) local a,y=X.a,X.y if not y then return nil end
+ return {p=G(a,'подделал','подделала')..' письмо, будто '..X.S(y,'nom')..' '..G(y,'готовит','готовит')..' переворот'}
+end
+T.show=function(X) local a,y,W=X.a,X.y,X.R.W if not y or not X.it then return nil end
+ local z=agentIn(W,X.e.text:match('против (.-)%.'))
+ local fake=X.e.note and X.e.note:find('подложное')
+ local what=(fake and X.it.key=='letter') and 'подложное письмо' or X.I(X.it,'acc')
+ local head=G(a,'показал','показала')..' '..X.S(y,'dat')..' '..what..(z and (' — улику против '..X.S(z,'gen')) or '')
+ if X.e.text:find('не повер',1,true) then return {p=head..', но '..X.S(y,'nom')..' не '..G(y,'поверил','поверила'),fail=true} end
+ return {p=head..', и '..X.S(y,'nom')..' '..G(y,'поверил','поверила')}
+end
+T.crown=function(X) local a=X.a
+ if X.v(2)==1 then return {p=G(a,'возложил','возложила')..' на себя '..X.I(X.it,'acc')..', и стража '..G(a,'присягнула ему','присягнула ей')} end
+ return {p=G(a,'надел','надела')..' '..X.I(X.it,'acc')..' — теперь стража служила '..G(a,'ему','ей')}
+end
+T.rite=function(X) local a=X.a
+ return {s=cap(X.inn or 'Той ночью')..' '..X.S(a,'nom')..' '..G(a,'провёл','провела')..' ритуал Пепла, и над землёй пополз мёртвый туман.',subj=a}
+end
+T.pick=function(X) local a,y=X.a,X.y if not y then return nil end return {p=G(a,'срезал','срезала')..' кошель у '..X.S(y,'gen')} end
+T.ask=function(X) local a,y=X.a,X.y if not y or not X.it then return nil end
+ local ans=X.e.text:match('Ответ: «(.-)»')
+ if ans and (ans:find('^у ') or ans:find('^в ') or ans:find('^на ')) then
+  return {p=G(a,'узнал','узнала')..' от '..X.S(y,'gen')..', что '..X.I(X.it,'nom')..' '..freeText(X.R,ans)} end
+ return {p=G(a,'расспросил','расспросила')..' '..X.S(y,'acc')..' про '..X.I(X.it,'acc')}
+end
+T.inquire=function(X) local a,y=X.a,X.y if not y then return nil end
+ local facts=X.e.text:match('%. (.-)%.$')
+ local first=facts and facts:match('^([^;]+)')
+ if first then return {p=G(a,'расспросил','расспросила')..' '..X.S(y,'acc')..' и '..G(a,'узнал','узнала')..', что '..freeText(X.R,first:gsub(' — ',' — ',1))} end
+ return nil
+end
+T.listen=function(X) local a=X.a
+ local r=X.e.text:match('говорят, ([^;]+)')
+ if not r then return nil end
+ r=r:gsub('%.$','')
+ return {p=G(a,'прислушался','прислушалась')..' к разговорам'..(X.inn and (' '..X.inn) or '')..' и '..G(a,'узнал','узнала')..', что '..freeText(X.R,r)}
+end
+T.plan=function(X) local a,y,t=X.a,X.y,X.e.text
+ if not y then return nil end
+ if t:find('смерти сестры',1,true) then
+  if R0text(X):find('умерла',1,true) then return {p='не '..G(a,'простил','простила')..' '..X.S(y,'dat')..' этой смерти'} end
+  if X.v(2)==1 then return {p=G(a,'поклялся','поклялась')..' отомстить '..X.S(y,'dat')..' за сестру'} end
+  return {p='не '..G(a,'простил','простила')..' '..X.S(y,'dat')..' смерти сестры'} end
+ if t:find('обречена',1,true) then return {p='не '..G(a,'простил','простила')..' '..X.S(y,'dat')..' того, что сестра теперь обречена'} end
+ if t:find('замысел сорван',1,true) then return {p='в ярости '..G(a,'поклялся','поклялась')..' отомстить '..X.S(y,'dat')} end
+ if t:find('ищет',1,true) and X.it then
+  if t:find('избавиться',1,true) then return {p=G(a,'узнал','узнала')..', что '..X.S(y,'nom')..' ищет '..X.I(X.it,'acc')..', и '..G(a,'решил','решила')..' избавиться от соперника'} end
+  return {p=G(a,'узнал','узнала')..', что '..X.S(y,'nom')..' ищет '..X.I(X.it,'acc')..', и '..G(a,'бросился','бросилась')..' на поиски сам'..G(a,'','а')} end
+ if t:find('знает',1,true) and t:find('тайну',1,true) then return {p=G(a,'понял','поняла')..', что '..X.S(y,'nom')..' знает '..G(a,'его','её')..' тайну, и '..G(a,'решил','решила')..' избавиться от '..X.S(y,'gen')} end
+ if t:find('спасти свою шкуру',1,true) then return {p=G(a,'решил','решила')..' спасти свою шкуру и сдать '..X.S(y,'acc')} end
+ if t:find('избавиться от',1,true) then return {p=G(a,'решил','решила')..' избавиться от '..X.S(y,'gen')} end
+ return nil
+end
+T.stale=function(X) local a=X.a if not X.it then return nil end
+ return {p=G(a,'искал','искала')..' '..X.I(X.it,'acc')..' по чужой подсказке, но '..G(a,'опоздал','опоздала'),fail=true}
+end
+T.clock=function(X) local W,t=X.R.W,X.e.text local H=W.byRole.hero
+ if t:find('хуже',1,true) then
+  return {s='Сестре '..X.S(H,'gen')..' становилось всё хуже, и '..G(H,'он','она')..' '..G(H,'был готов','была готова')..' на то, о чём раньше и не '..G(H,'думал','думала')..'.',subj=H} end
+ if t:find('умерла, не дождавшись',1,true) then
+  return {s='Сестра '..X.S(H,'gen')..' умерла, так и не дождавшись эликсира.',subj=nil,fail=true} end
+ if t:find('Праздник Урожая:',1,true) and X.a then
+  return {s='На празднике Урожая '..X.S(X.a,'nom')..' '..G(X.a,'назвал','назвала')..' наследника, и путь к трону для заговорщика закрылся.',subj=X.a,fail=(W.byRole.villain and true)} end
+ if t:find('Наступила Ночь Пепла',1,true) then return {s='Наступила Ночь Пепла — единственная пора, когда возможен ритуал.'} end
+ if t:find('ритуал не состоялся',1,true) then return {s='Ночь Пепла прошла, а ритуал так и не состоялся.',fail=true} end
+ if t:find('Срок долга вышел',1,true) and X.a and X.y then
+  return {s='Срок долга вышел, и '..X.S(X.a,'nom')..' '..G(X.a,'донёс','донесла')..', что '..X.S(X.y,'nom')..' '..G(X.y,'запустил','запустила')..' руку в казну.',subj=X.a} end
+ return nil
+end
+T.learn=function(X) local W=X.R.W local H=W.byRole.hero
+ local f=X.e.text:match('что видела: (.-)%.$')
+ if f then return {s='Сестра '..X.S(H,'gen')..' очнулась и рассказала, что видела: '..freeText(X.R,f)..'.'} end
+ return nil
+end
+
+--------------------------------------------------------------------------------
+-- Итог цели (вид 'goal'): что изменилось в мире. Вход: X (как у шаблонов), карточка. Выход: {s=…}.
+--------------------------------------------------------------------------------
+T.goal=function(X) local a,W=X.a,X.R.W
+ local t=X.e.text local g=t:match('— (.*)%.$') or ''
+ local won=t:find('достигнута',1,true) local lost=t:find('провалена',1,true)
+ local own=X.own
+ if won then
+  local V0,H0=W.byRole.villain,W.byRole.hero
+  local gk=U.main(a).kind
+  if a==V0 and gk=='rite' then return {s='Замысел '..X.S(a,'gen')..' свершился: мёртвые поднимались из могил.',subj=a} end
+  if a==H0 and gk=='remove' then return {s=W.byRole.villain.name..' '..G(W.byRole.villain,'был остановлен','была остановлена')..(own and '' or ' — но не руками '..X.S(a,'gen'))..'.',subj=nil} end
+  if a==H0 and gk=='expose' then return {s='Заговор был раскрыт'..(own and '' or ', хоть и не руками '..X.S(a,'gen'))..'.',subj=nil} end
+  if g:find('трон',1,true) and a==W.byRole.villain then return {s='Замысел удался: '..X.S(a,'nom')..' '..G(a,'стал','стала')..' '..G(a,'королём','королевой')..'.',subj=a} end
+  if g:find('мёртвых',1,true) or g:find('ритуал',1,true) then return {s='Замысел '..X.S(a,'gen')..' свершился: мёртвые поднимались из могил.',subj=a} end
+  if g:find('сестр',1,true) then return {s=own and ('Сестра '..X.S(a,'gen')..' была спасена.') or ('Сестра '..X.S(a,'gen')..' была спасена — но не '..G(a,'его','её')..' руками.'),subj=nil} end
+  if g:find('разоблачить',1,true) then return {s='Заговор был раскрыт'..(own and '' or ', хоть и не руками '..X.S(a,'gen'))..'.',subj=nil} end
+  if g:find('отомстить',1,true) or g:find('поквитаться',1,true) then return {p=G(a,'отомстил','отомстила')} end
+  if g:find('остановить',1,true) then return {s='Некромант был остановлен'..(own and '' or ' — но не руками '..X.S(a,'gen'))..'.',subj=nil} end
+  return {p=G(a,'добился','добилась')..' своего'}
+ end
+ if lost then
+  if g:find('сестр',1,true) then return {s='Надежды '..X.S(a,'gen')..' рухнули: эликсира больше не было.',fail=true} end
+  if (g:find('ритуал',1,true) or g:find('мёртвых',1,true)) and W.link=='rival' and W.byKey.cure and W.byKey.cure.gone then
+   return {s='Эликсир был выпит, а без него ритуалу не бывать: замысел '..X.S(a,'gen')..' рухнул.',fail=true} end
+  if g:find('ритуал',1,true) or g:find('мёртвых',1,true) then return {s='Ритуалу уже не бывать: замысел '..X.S(a,'gen')..' рухнул.',fail=true} end
+  if g:find('трон',1,true) then return {s='Трона '..X.S(a,'dat')..' было уже не видать.',fail=true} end
+  return {p=G(a,'проиграл','проиграла'),fail=true}
+ end
+ return nil
+end
+
+--------------------------------------------------------------------------------
+-- Мотив высокого уровня (раз на лицо и акт). Вход: R, событие, агент. Выход: префикс «Ради сестры »|nil.
+-- Никогда не повторяет действие: только цель уровнем выше (сестра, трон, ритуал, месть, своя жизнь).
+--------------------------------------------------------------------------------
+local DEED={take=true,find=true,steal=true,buy=true,press=true,promise=true,swap=true,poison=true,denounce=true,hire=true,fight=true,burn=true,show=true,drop=false}
+local function motive(R,e,a,act)
+ local W=R.W local H,V=W.byRole.hero,W.byRole.villain
+ if not DEED[e.kind] then return nil end
+ -- ложь среди причин, адресованная самому исполнителю: он действует, не зная правды
+ for _,c in ipairs(e.cause or {}) do local x=W.events[c]
+  if x and x.note and x.note:find('^ложь') and x.whom==a.id and x.who and W.agents[x.who]~=a then
+   local liar=W.agents[x.who]
+   return 'Не зная, что '..ref(R,liar,'nom')..' '..G(liar,'солгал','солгала')..', ' end
+ end
+ if a.role=='keeper' and (e.kind=='sell' or e.kind=='buy') then return G(a,'Загнанный','Загнанная')..' долгами, ' end
+ if (a~=H and a~=V) or not e.goal or not e.gmain then return nil end
+ -- донос и улика и есть цель «разоблачить/остановить» — мотив повторил бы действие
+ if a==H and (e.kind=='denounce' or e.kind=='show') and (e.gkind=='expose' or e.gkind=='remove') then return nil end
+ local k=a.id..':'..act if R.motive[k] then return nil end
+ R.motive[k]=true
+ local g=e.goal or ''
+ if g:find('отомстить',1,true) or g:find('поквитаться',1,true) then return G(a,'Одержимый','Одержимая')..' местью, ' end
+ if a==H then
+  if e.gkind=='place' then return (pick(W,'mh'..e.id,2)==1) and 'Ради сестры ' or 'Думая только о сестре, ' end
+  if e.gkind=='expose' then return 'Чтобы вывести заговорщика на чистую воду, ' end
+  if e.gkind=='remove' then return 'Чтобы сорвать ритуал, ' end
   return nil
  end
+ if g:find('Эликсир',1,true) then return 'Спасая собственную жизнь, ' end
+ if e.gkind=='usurp' then return (pick(W,'mv'..e.id,2)==1) and 'Рвясь к трону, ' or 'Ради трона ' end
+ if e.gkind=='rite' then return 'Готовясь к ритуалу, ' end
+ return nil
+end
 
- -- Итог цели — фразой о том, что изменилось в мире, а не «цель достигнута — …».
- -- Вид цели узнаём по её тексту в событии (у итога нет исполнителя шага, e.gkind пуст).
- goalLine=function(e,c)
-  local a=W.agents[e.who] local g=e.text:match('— (.*)%.$') or ''
-  local won=e.text:find('достигнута',1,true) local lost=e.text:find('провалена',1,true)
-  local own=c.text:find('добил',1,true)
-  if won then
-   if g:find('трон',1,true) and a==V then return 'Замысел удался: '..a.name..' — '..U.g(a,'король','королева')..'.' end
-   if g:find('мёртвых',1,true) or g:find('ритуал',1,true) then return 'Замысел '..U.decl(a.name,a.sex,'g')..' свершился: мёртвые поднимаются.' end
-   if g:find('сестр',1,true) then return own and ('Сестра '..U.decl(a.name,a.sex,'g')..' спасена.') or ('Сестра '..U.decl(a.name,a.sex,'g')..' спасена — но не '..U.g(a,'его','её')..' руками.') end
-   if g:find('разоблачить',1,true) then return 'Заговор раскрыт'..(own and '' or ', хоть и не руками '..U.decl(a.name,a.sex,'g'))..'.' end
-   if g:find('отомстить',1,true) or g:find('поквитаться',1,true) then return a.name..' '..U.g(a,'отомстил','отомстила')..'.' end
-   if g:find('остановить',1,true) then return 'Злодей остановлен'..(own and '' or ' — но не руками '..U.decl(a.name,a.sex,'g'))..'.' end
-   return a.name..' '..U.g(a,'добился','добилась')..' своего.'
-  end
-  if lost then
-   if W.link=='rival' and (g:find('ритуал',1,true) or g:find('мёртвых',1,true)) and W.byKey.cure.gone then return 'Эликсир выпит — и ритуалу без него не бывать: замысел '..U.decl(a.name,a.sex,'g')..' рухнул.' end
-   if g:find('сестр',1,true) then return 'Надежды '..U.decl(a.name,a.sex,'g')..' рухнули: эликсира больше нет.' end
-   return a.name..' '..U.g(a,'проиграл','проиграла')..': '..low(g:gsub(':.*$',''))..' уже не выйдет.'
-  end
-  return 'Для '..U.decl(a.name,a.sex,'g')..' всё потеряло смысл.'
+--------------------------------------------------------------------------------
+-- Связка перед предложением. Вход: R, событие, прошлое событие (или nil), шаблон (fail), глубина
+-- поиска причины (1 — только прямая причина; синопсис — до 4 шагов назад). Выход: строка-связка|''.
+-- Каждая связка — в R.links {w=слово, causal=true|false, ev, prev} (их сверяет линтер).
+--------------------------------------------------------------------------------
+local CAUSAL={'Поэтому ','Тогда ','Из-за этого '}
+-- «В ответ» — только на враждебный поступок против субъекта (донос, нападение, яд, кража, давление)
+local HOSTILE={fight=true,poison=true,steal=true,press=true,extort=true,forge=true,plan=true,caught=true,pick=true,broken=true}
+-- невольные события (смерть, арест, итог, часы) не «делают» связкой: «Поэтому королева погибла» звучит как умысел
+local INVOL={death=true,arrest=true,goal=true,clock=true}
+M.CAUSAL_WORDS={'Поэтому','Тогда','Из-за этого','Узнав об этом','В ответ'}
+local function causedBy(W,e,p,depth)
+ local seen,front={}, {e.id}
+ for d=1,depth do local nf={}
+  for _,id in ipairs(front) do local x=W.events[id]
+   for _,c in ipairs(x and x.cause or {}) do
+    if c==p.id then return (d==1 and x.ctype and x.ctype[c]) or 'given' end
+    if not seen[c] then seen[c]=true nf[#nf+1]=c end end end
+  front=nf end
+ return nil
+end
+local function lineOf(W,a) if not a then return nil end if a==W.byRole.hero then return 'h' end if a==W.byRole.villain then return 'v' end return nil end
+local function connective(R,e,pe,tpl,depth,subj,psubj)
+ local W=R.W
+ if not pe then return '' end
+ if tpl.fail and tpl.p and not tpl.s then
+  -- неудача внутри предложения уже несёт «но» («…, но королева не поверила») — вторая «Но» лишняя
+  if tpl.p:find(', но ',1,true) then return '' end
  end
- -- Живые обороты для частых строк журнала (смысл тот же, факты те же).
- rewrite=function(t,e)
-  t=t:gsub('подозревает (%S+): смерть (.-)%.','подозревает %1 в смерти %2.')
-  t=t:gsub('подозревает (%S+): срезанный кошель%.','подозревает %1 в краже кошелька.')
-  t=t:gsub(' внезапно скончал(%S*) в (.-)%.',' внезапно скончал%1 — прямо в %2.')
-  -- «не нашёл X там, где говорил Y: сведения устарели» → поиск и опоздание
-  if e.kind=='stale' and a0(e) then local x=a0(e)
-   local it,where=t:match('не %S+ (.-) там, где (.-): сведения устарели')
-   if it then t=x.name..' '..U.g(x,'искал','искала')..' '..it..' там, где '..where..', но '..U.g(x,'опоздал','опоздала')..': вещь уже ушла.' end
-  end
-  -- слухи: только первый, как услышанное
-  t=t:gsub('(%S+) (слушал%S*) разговоры (.-)%. Слухи: говорят, ([^;]+);?.*$','%1 %2 разговоры %3 и %2 главное: %4.')
-  t=t:gsub(', решает спасти свою шкуру и сдать (%S+)%.',', решает спасти свою шкуру: сдать %1, пока не поздно.')
-  -- обмен героя со злодеем — та самая сделка с совестью
-  local a=e.who and W.agents[e.who]
-  if e.kind=='swap' and a and e.whom and ((a==H and e.whom==V.id) or (a==V and e.whom==H.id)) then
-   local give,get=t:match('обменялись: (.-) за (.-)%.$')
-   if give then
-    -- в журнале имена предметов в именительном: «за что» и «что отдал» — винительный
-    local function acc(x) for _,it in ipairs(W.items) do if low(x)==low(it.nom) then return it.acc end end return x end
-    if a==V then give,get=get,give end
-    return H.name..' '..U.g(H,'отдал','отдала')..' врагу '..acc(give)..' — в обмен на '..acc(get)..'.' end
-  end
-  return t
+ if tpl.fail and not (tpl.p and tpl.p:find(', но ',1,true)) then R.links[#R.links+1]={w='Но',causal=false} return 'Но ' end
+ local ty=causedBy(W,e,pe,depth)
+ if ty and INVOL[e.kind] then ty=nil end
+ if ty then
+  local w
+  if ty=='knew' then w='Узнав об этом, '
+  elseif subj and pe.whom==subj.id and pe.who~=subj.id and HOSTILE[pe.kind] then w='В ответ '
+  else
+   local i=pick(W,'c'..e.id,#CAUSAL)
+   if CAUSAL[i]==R.lastConn then i=i%#CAUSAL+1 end
+   w=CAUSAL[i] end
+  R.lastConn=w
+  R.links[#R.links+1]={w=w:gsub('[ ,]+$',''),causal=true,ev=e.id,prev=pe.id}
+  return w
  end
+ local l1,l2=lineOf(W,subj),lineOf(W,psubj)
+ if l1 and l2 and l1~=l2 and R.tw==0 then R.tw=1 R.links[#R.links+1]={w='Тем временем',causal=false} return 'Тем временем ' end
+ return ''
+end
 
- -- 3) Текст карточки: весомые события, сжатые по исполнителю, с мотивом в начале.
- local LIGHT={ask=true,listen=true,inquire=true,chat=true,arrive=true,depart=true,drop=true,notice=true,heal=true}
- local function body(c)
+--------------------------------------------------------------------------------
+-- Сборка предложения из события. Вход: R, событие, контекст {act, prev=прошлое событие, depth,
+-- own}. Выход: {text, subj, ev, p (сказуемое для слияния), fail} или nil (нечего сказать).
+--------------------------------------------------------------------------------
+local function clause(R,e,ctx)
+ local W=R.W
+ local a=e.who and W.agents[e.who]
+ local inn=e.loc and W.locs[e.loc] and W.locs[e.loc].inn
+ -- то же место, что в прошлом предложении, — «там» (место звучит один раз)
+ if inn and R.locSaid and R.locSaid[e.loc] then inn='там' end
+ local X={e=e,a=a,y=e.whom and W.agents[e.whom],it=e.item and W.items[e.item],inn=inn,R=R,own=ctx.own}
+ X.S=function(x,c) return ref(R,x,c) end
+ X.I=function(it,c) return iref(R,it,c) end
+ X.v=function(n) return pick(W,e.kind..e.id,n) end
+ -- субъект называем ДО сказуемого: порядок знакомства = порядок чтения
+ local pre=nil
+ local fn=T[e.kind]
+ local snapshot={cur={},intro={},items={},curItem={}}
+ for k,v in pairs(R.curItem or {}) do snapshot.curItem[k]=v end
+ for k,v in pairs(R.cur) do snapshot.cur[k]=v end
+ for k,v in pairs(R.intro) do snapshot.intro[k]=v end
+ for k,v in pairs(R.items) do snapshot.items[k]=v end
+ local subjTxt
+ local usePron=false
+ if a then
+  if R.last==a.id and not R.lastPron and not ctx.noPron then usePron=true subjTxt=PRON[a.sex=='f' and 'f' or 'm'].nom R.cur[a.id]=true
+  else subjTxt=ref(R,a,'nom') end
+  R.curSubj=a.id
+ end
+ local tpl=fn and fn(X)
+ if tpl and tpl.s then
+  -- готовое предложение: субъект называл сам шаблон — откатываем наше «знакомство»
+  R.cur=snapshot.cur for k in pairs(R.intro) do if not snapshot.intro[k] then R.intro[k]=nil end end
+  for k in pairs(R.items) do if not snapshot.items[k] then R.items[k]=nil end end
+  for k in pairs(R.cur) do end
+  -- перестроить: шаблон вызывается заново на чистом состоянии
+  R.cur={} for k,v in pairs(snapshot.cur) do R.cur[k]=v end
+  R.curItem={} for k,v in pairs(snapshot.curItem) do R.curItem[k]=v end
+  R.curSubj=nil
+  tpl=fn(X)
+  return {text=tpl.s,subj=tpl.subj,ev=e,fail=tpl.fail,full=true}
+ end
+ if not tpl then
+  -- запасной путь: строка журнала без служебного, имена по модели читателя
+  local raw=clean(e.text)
+  if a and raw:sub(1,#a.name)==a.name and not letterAt(raw,#a.name+1) then
+   tpl={p=freeText(R,raw:sub(#a.name+2):gsub('%.$',''))}
+  else
+   R.cur={} for k,v in pairs(snapshot.cur) do R.cur[k]=v end
+   for k in pairs(R.intro) do if not snapshot.intro[k] then R.intro[k]=nil end end
+   return {text=freeText(R,raw),subj=nil,ev=e,full=true}
+  end
+ end
+ return {subjTxt=subjTxt,pron=usePron,p=tpl.p,subj=a,ev=e,fail=tpl.fail}
+end
+
+-- Собрать абзац из списка событий. Вход: R, события (по порядку), контекст {act, depth, own,
+-- motive=true|false, merge=true|false}. Выход: строка абзаца.
+local function paragraph(R,evs,ctx)
+ local sents={}
+ local prevE,prevSubj=ctx.prevE,ctx.prevSubj
+ local i=1
+ while i<=#evs do
+  local e=evs[i]
+  nextSentence(R)
+  local cl
+  -- итог цели сразу после короны/ритуала того же лица — тот же факт второй раз; пропускаем
+  if e.kind=='goal' and i>1 and prevE and (prevE.kind=='crown' or prevE.kind=='rite') and prevE.who==e.who and e.text:find('достигнута',1,true) then cl=nil
+  else cl=clause(R,e,ctx) end
+  if cl then
+   local conn=connective(R,e,prevE,{fail=cl.fail,p=cl.p,s=cl.full and cl.text},ctx.depth or 1,cl.subj,prevSubj)
+   local txt
+   if cl.full then txt=cl.text
+   else
+    local mot=(conn=='' and ctx.motive~=false and not cl.pron) and motive(R,e,cl.subj,ctx.act or 0) or nil
+    local p=cl.p
+    -- слияние: следующий поступок того же лица в той же карточке — «… и …»
+    local j=i+1
+    while ctx.merge and j<=#evs and j<=i+1 do
+     local e2=evs[j]
+     if e2.who and cl.subj and e2.who==cl.subj.id and T[e2.kind] and not p:find(',',1,true) and #p<110 then
+      local save=R.last R.last=nil
+      local X2=clause(R,e2,{noPron=true,act=ctx.act})
+      R.last=save
+      if X2 and not X2.full and X2.subj==cl.subj and not X2.fail and not X2.p:find(',',1,true) then
+       p=p..' и '..X2.p prevE=e2 i=j
+      end
+     end
+     j=j+1
+    end
+    if mot then txt=mot..(cl.pron and cl.subjTxt or cl.subjTxt)..' '..p..'.'
+    else txt=cl.subjTxt..' '..p..'.' end
+    R.lastPron=cl.pron
+   end
+   if cl.full then R.lastPron=false end
+   if conn~='' then
+    -- после связки — строчная, если не имя/роль с заглавной (имена всегда с заглавной)
+    local first=txt:match('^(%S+)')
+    local isName=false for _,a in ipairs(R.W.agents) do if first and first:find('^'..a.name:sub(1,4)) then isName=true end end
+    if not isName and not first:find('^Чаш') and not first:find('^Свит') and not first:find('^Меч') then txt=low(txt) end
+    txt=conn..txt
+   end
+   sents[#sents+1]=cap(txt)
+   R.last=cl.subj and cl.subj.id or nil
+   -- места, названные в этом предложении: в следующем то же место — «там»
+   R.locSaid={} for id,L in pairs(R.W.locs) do if L.inn and txt:find(L.inn,1,true) then R.locSaid[id]=true end end
+   R.prevText=txt
+   prevE=e prevSubj=cl.subj
+  end
+  i=i+1
+ end
+ return table.concat(sents,' '),prevE,prevSubj
+end
+
+--------------------------------------------------------------------------------
+-- ЭКСПОЗИЦИЯ: обычная жизнь героя → беда → злодей → связь судеб → обстоятельство. Вход: R, мир.
+-- Выход: абзац. Занятие героя — по его дому на карте (тип 'home' пакета Фэнтези).
+--------------------------------------------------------------------------------
+local HOMEJOB={
+ ['Деревня Ольховка']={m='кузнец из деревни Ольховка',f='травница из деревни Ольховка',lm='ковал подковы и серпы для соседей',lf='собирала травы и лечила соседей'},
+ ['Мельница у запруды']={m='мельник с мельницы у запруды',f='мельничиха с мельницы у запруды',lm='молол зерно для всей округи',lf='молола зерно для всей округи'},
+ ['Хутор Горелый']={m='хуторянин с Горелого',f='хуторянка с Горелого',lm='пахал землю и растил ячмень',lf='пахала землю и растила ячмень'},
+ ['Рыбацкий посёлок']={m='рыбак из прибрежного посёлка',f='рыбачка из прибрежного посёлка',lm='чинил сети и ходил на лодке в море',lf='чинила сети и ходила на лодке в море'},
+ ['Пасека у леса']={m='пасечник с пасеки у леса',f='пасечница с пасеки у леса',lm='держал пчёл и возил мёд на ярмарку',lf='держала пчёл и возила мёд на ярмарку'},
+ ['Лесопилка']={m='пильщик с лесопилки',f='хозяйка лесопилки',lm='валил лес и пилил доски',lf='валила лес и пилила доски'},
+}
+local function exposition(R)
+ local W=R.W local H,V,Rl=W.byRole.hero,W.byRole.villain,W.byRole.ruler
+ local hg,vg=U.main(H).kind,U.main(V).kind
+ local home=W.locs[H.home] and W.locs[H.home].nom
+ local job=HOMEJOB[home] or {m='кузнец из горной деревушки',f='травница из горной деревушки',lm='ковал подковы и серпы для соседей',lf='собирала травы и лечила соседей'}
+ local he=G(H,'он','она')
+ local S={}
+ local function say(s) nextSentence(R) S[#S+1]=cap(s) R.prevText=s end
+ -- (1) обычная жизнь
+ R.intro[H.id]=true R.cur[H.id]=true
+ if hg=='place' then
+  say(H.name..' — '..G(H,job.m,job.f)..'. '..cap(he)..' '..G(H,job.lm,job.lf)..', '..G(H,'жил','жила')..' вдвоём с младшей сестрой, и дни '..G(H,'его','её')..' текли тихо и размеренно.')
+  say('Но тихой жизнь оставалась недолго: девочка слегла, и лекари сказали, что спасти её может только эликсир живой воды, а времени у неё немного.')
+  R.items[W.byKey.cure.id]=true
+ else
+  say(H.name..' — '..G(H,job.m,job.f)..'. '..cap(he)..' '..G(H,job.lm,job.lf)..', и дни '..G(H,'его','её')..' текли тихо и размеренно.')
+  if vg=='usurp' then say('Но тихой жизнь оставалась недолго: до '..G(H,'него','неё')..' дошёл слух о заговоре при дворе.')
+  else say('Но тихой жизнь оставалась недолго: на старом кладбище стали находить разрытые могилы.') end
+ end
+ -- (2) злодей
+ if vg=='usurp' then
+  local ruler=Rl and ref(R,Rl,'gen') or 'правителя'
+  R.intro[V.id]=true
+  local place=W.locs[V.home] and W.locs[V.home].inn
+  if hg=='expose' then say('Слух не лгал: '..villainRole(W,V)..' '..ruler..' '..V.name..' втайне '..G(V,'метил','метила')..' на трон.')
+  else say('А '..(place and (place..' ') or '')..villainRole(W,V)..' '..ruler..' '..V.name..' втайне '..G(V,'метил','метила')..' на трон.') end
+ else
+  R.intro[V.id]=true
+  local lair=W.locs[V.home] and W.locs[V.home].inn
+  local lead=(hg=='remove') and 'Это был' or 'А'
+  if hg=='remove' then say('Это '..G(V,'был','была')..' '..villainRole(W,V)..' '..V.name..': '..G(V,'он','она')..' '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета, чтобы поднять мёртвых.')
+  else say('А '..(lair and (lair..' ') or '')..villainRole(W,V)..' '..V.name..' '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета, чтобы поднять мёртвых.') end
+  R.items[W.byKey.scroll.id]=true R.items[W.byKey.relic.id]=true
+ end
+ if hg=='expose' then say(H.name..' '..G(H,'решил','решила')..' вывести заговорщика на чистую воду, хотя доказательств у '..G(H,'него','неё')..' не было.') end
+ if hg=='remove' then say(H.name..' '..G(H,'понял','поняла')..', что затевается, и '..G(H,'решил','решила')..' помешать, хотя в одиночку с '..G(V,'ним','ней')..' не совладать.') end
+ -- (3) связь судеб (вопрос замысла link, e4world M.applyLink)
+ local L=W.link
+ local vn=G(V,'он','она')
+ if L=='rival' then
+  if vg=='usurp' then say('Беда в том, что '..G(V,'он','она')..' и сам'..G(V,'','а')..' '..G(V,'был','была')..' тайно '..G(V,'болен','больна')..': спасти '..G(V,'его','её')..' могло то же самое средство, а другого на свете нет.')
+  else say('Беда в том, что для ритуала нужно было то же самое средство, а другого на свете нет.') end
+ elseif L=='trade' then
+  local price=(vg=='usurp') and iref(R,W.byKey.crown,'acc') or iref(R,W.byKey.relic,'acc')
+  say('Единственное такое средство хранилось у '..ref(R,V,'gen')..', и '..vn..' '..G(V,'соглашался','соглашалась')..' отдать его только за '..price..'.')
+  if vg=='usurp' then R.items[W.byKey.crown.id]=true else R.items[W.byKey.relic.id]=true end
+ elseif L=='path' then
+  if vg=='usurp' then say('Средство хранилось в королевской сокровищнице — рядом с короной, к которой давно '..G(V,'подбирался заговорщик','подбиралась заговорщица')..'.')
+  else
+   local hname=W.linkText and W.linkText:match('^(%S+)')
+   local h for _,a in ipairs(W.agents) do if a.name==hname then h=a end end
+   if h then say('Сварить эликсир '..G(h,'взялся','взялась')..' бы '..ref(R,h,'nom')..', но только из воды '..iref(R,W.byKey.relic,'gen')..', а Чашу '..G(V,'искал','искала')..' и '..villainRole(W,V)..'.')
+   else say('Сварить средство можно было только из воды Чаши Рассвета, а Чашу '..G(V,'искал','искала')..' и '..villainRole(W,V)..'.') end
+   R.items[W.byKey.relic.id]=true
+  end
+ elseif L=='witness' then
+  say('Хуже того, сестра видела '..U.decl(V.name,V.sex,'a')..' за тёмным делом — и, поправившись, могла заговорить.')
+ end
+ -- (4) обстоятельство (вопрос замысла tie)
+ local P=W.premise or {}
+ if P.confidant then
+  local c for _,a in ipairs(W.agents) do if a.accomplice==V.id then c=a end end
+  if c then say('Тайну '..ref(R,V,'gen')..' знал'..G(c,'','а')..' лишь '..G(V,'его','её')..' '..G(c,'наперсник','наперсница')..' — '..ref(R,c,'nom')..'.') end
+ elseif P.creditor and W.byRole.keeper then
+  local k=W.byRole.keeper
+  say(cap(ref(R,k,'nom'))..', у '..G(k,'которого','которой')..' был ключ '..(L=='path' and 'от неё' or 'от сокровищницы')..', '..G(k,'был','была')..' по уши в долгах у '..ref(R,V,'gen')..'.')
+  R.items[W.byKey.key.id]=true
+ elseif W.byRole.exile and (function() for _,r in ipairs(P.roles or {}) do if r=='exile' then return true end end end)() then
+  local x=W.byRole.exile
+  say('Письмо, выдающее '..ref(R,V,'acc')..', хранил'..G(x,'','а')..' '..ref(R,x,'nom')..', но после опалы '..G(x,'ему','ей')..' никто не верил.')
+  R.items[W.byKey.letter.id]=true
+ elseif P.ties and #P.ties>0 then
+  say('С '..ref(R,V,'ins')..' '..H.name..' '..G(H,'был','была')..' в давней вражде.')
+ end
+ return table.concat(S,' ')
+end
+
+--------------------------------------------------------------------------------
+-- ЭПИЛОГ: судьба героя и злодея после финала. Вход: R, мир, последнее событие текста. Выход: строка.
+-- Не повторяет последнюю карточку: если она — итог цели злодея, о злодее молчим.
+--------------------------------------------------------------------------------
+local function epilogue(R,lastE)
+ local W=R.W local H,V=W.byRole.hero,W.byRole.villain
+ local hgS,vgS=U.main(H).status,U.main(V).status
+ local hk,vk=U.main(H).kind,U.main(V).kind
+ local said=lastE and lastE.kind=='goal' and lastE.who==V.id
+ local sisterDead=false for _,e in ipairs(W.events) do if e.kind=='clock' and e.text:find('умерла, не дождавшись',1,true) then sisterDead=true end end
+ local heSubj=(R.last==H.id)
+ local HN=heSubj and G(H,'он','она') or H.name
+ nextSentence(R) R.last=nil
+ local hs
+ if not H.alive then hs=HN..' так и не '..G(H,'вернулся','вернулась')..' домой.'
+ elseif H.jailed then hs=HN..' '..G(H,'остался','осталась')..' в темнице, и заступиться за '..G(H,'него','неё')..' было некому.'
+ elseif hk=='place' and (W.sisterSaved or hgS=='achieved') then hs='К зиме сестра '..U.decl(H.name,H.sex,'g')..' встала на ноги.'
+ elseif hk=='place' and sisterDead then hs=HN..' '..G(H,'вернулся','вернулась')..' в опустевший дом.'
+ elseif hgS=='achieved' then hs=HN..' '..G(H,'вернулся','вернулась')..' к прежней жизни — только '..G(H,'сам','сама')..' '..G(H,'стал другим','стала другой')..'.'
+ else hs=HN..' '..G(H,'вернулся','вернулась')..' домой ни с чем.' end
+ local vs
+ if not said then
+  nextSentence(R)
+  if not V.alive then vs=nil
+  elseif V.jailed then vs=ref(R,V,'nom')..' '..G(V,'ждал','ждала')..' суда в темнице.'
+  elseif vgS=='achieved' and vk=='usurp' then vs='А на троне теперь '..G(V,'сидел','сидела')..' '..V.name..'.'
+  elseif vgS=='achieved' and vk=='rite' then vs='А по ночам над землёй стелился мёртвый туман.'
+  else vs=V.name..' '..G(V,'затаил','затаила')..' злобу, но время '..G(V,'его','её')..' ушло.' end
+ end
+ return cap(hs)..(vs and (' '..cap(vs)) or '')
+end
+
+--------------------------------------------------------------------------------
+-- Заголовок карточки — по виду ключевого события (как в v1).
+--------------------------------------------------------------------------------
+local function title(W,c,E)
+ local H,V=W.byRole.hero,W.byRole.villain
+ local e=E[c.eventIds[1]] for _,id in ipairs(c.eventIds) do if id==c.key then e=E[id] end end
+ local k=c.kind local a=e.who and W.agents[e.who]
+ if k=='contra' then return 'Завязка' end
+ if k=='poison' then local y=e.whom and W.agents[e.whom] return 'Кубок для '..(y and (y.role=='ruler' and G(y,'короля','королевы') or U.decl(y.name,y.sex,'g')) or 'гостя') end
+ if k=='crown' and a then return G(a,'Новый король','Новая королева') end
+ if k=='sellout' then return 'Цена верности' end
+ if k=='loyal' then return 'Верность' end
+ if k=='rite' then return 'Ночь Пепла' end
+ if k=='swap' and a and e.whom and ((a==H and e.whom==V.id) or (a==V and e.whom==H.id)) then return 'Сделка с совестью' end
+ if k=='goal' then
+  if e.text:find('достигнута',1,true) then return a==H and 'Своими руками' or ('Торжество '..U.decl(a.name,a.sex,'g')) end
+  return 'Крушение надежд' end
+ if k=='clock' then return e.text:find('умерла',1,true) and 'Слишком поздно' or 'Время уходит' end
+ if k=='death' then local y=W.agents[e.who] return y and ('Смерть '..(y==H and 'героя' or y==V and 'злодея' or U.decl(y.name,y.sex,'g'))) or 'Смерть' end
+ if k=='unmask' then return 'Ложь раскрыта' end
+ if k=='plan' and (e.text:find('отомстить',1,true) or e.text:find('простил',1,true)) then return 'Месть' end
+ return c.title
+end
+
+--------------------------------------------------------------------------------
+-- Главная функция. Вход: мир W, книга b (e4compose). Выход: b.prose={cards={{n,act,title,text,linked}},
+-- synopsis={[1..3]}, links}. Зовут tools/e4/muse.lua и (позже) экран книги LÖVE.
+--------------------------------------------------------------------------------
+local LIGHT={ask=true,listen=true,inquire=true,chat=true,arrive=true,depart=true,notice=true,heal=true,stale=true}
+function M.render(W,b)
+ local E=W.events
+ local C=b.cards
+ -- сколько событий текста касаются каждого лица (≤1 — эпизодическое: только роль)
+ local count={}
+ local function countEv(e)
+  local here={}
+  for _,x in ipairs({e.who,e.whom}) do if x then here[x]=true end end
+  for _,a in ipairs(W.agents) do if e.text:find(a.name,1,true) then here[a.id]=true end end
+  for x in pairs(here) do count[x]=(count[x] or 0)+1 end
+ end
+ -- события карточки, которые идут в текст: без рутины; лёгкие — только если нет весомее (ложь — весомо)
+ local function evsOf(c)
   local evs={}
-  for _,id in ipairs(c.eventIds) do local e=E[id] if not e.routine then evs[#evs+1]=e end end
-  -- лёгкие (разговоры без лжи) выкидываем, если в карточке есть что-то весомее
+  for _,id in ipairs(c.eventIds) do local e=E[id] if not e.routine and e.kind~='contra' then evs[#evs+1]=e end end
   local heavy=false for _,e in ipairs(evs) do if not LIGHT[e.kind] then heavy=true end end
   if heavy then local k={} for _,e in ipairs(evs) do if not LIGHT[e.kind] or (e.note and e.note:find('^ложь')) then k[#k+1]=e end end evs=k end
-  -- не больше трёх: ключевое событие и ближайшие к нему
-  while #evs>3 do
-   local drop=1 for i,e in ipairs(evs) do if e.id~=c.key and (LIGHT[e.kind] or i==1) then drop=i break end end
-   table.remove(evs,drop)
-  end
-  local sents,subj,kinds={}, {}, {}
-  local NOJOIN={goal=true,plan=true,clock=true,learn=true}
-  local pre
-  for _,e in ipairs(evs) do
-   local t=clean(e.text)
-   -- итог цели: Composer уже переписал его по-человечески («добился своего», «сбылось не его руками»)
-   if e.kind=='goal' then t=goalLine(e,c) end
-   t=rewrite(t,e)
-   local a=e.who and W.agents[e.who]
-   local i=#sents
-   -- тот же исполнитель, что в прошлом предложении, — склеиваем через «и»
-   -- (не клеим, если в прошлом предложении уже есть второе лицо через «, и …» — иначе неясно, кто «забрал»)
-   if i>0 and a and subj[i]==a.id and t:sub(1,#a.name)==a.name and #sents[i]<180 and not sents[i]:find(', и ',1,true) and not t:find(', и ',1,true) and not NOJOIN[e.kind] and not NOJOIN[kinds[i] or ''] then
-    sents[i]=sents[i]:gsub('%.$','')..' и '..t:sub(#a.name+2)
-   else
-    sents[#sents+1]=t subj[#sents]=a and a.id kinds[#sents]=e.kind
-   end
-   if not pre then pre=motive(e) end
-  end
-  if pre and sents[1] then sents[1]=pre..lowx(sents[1]) end
-  local s=table.concat(sents,' ')
-  return caps(things(people(s))),pre
+  while #evs>3 do local drop=1 for i,e in ipairs(evs) do if e.id~=c.key then drop=i break end end table.remove(evs,drop) end
+  return evs
  end
+ local cardEvs={} for _,c in ipairs(C) do cardEvs[c.n]=evsOf(c) for _,e in ipairs(cardEvs[c.n]) do countEv(e) end end
+ local H,V=W.byRole.hero,W.byRole.villain
+ -- «своими руками»: герой сам добыл вещь цели (взял, нашёл, купил, выменял, отнял) или сам довёл дело
+ local heroDid=false
+ for _,e in ipairs(E) do if e.who==H.id and e.kind~='goal' and e.kind~='clock' and e.kind~='plan' and (e.item and W.items[e.item].key=='cure' or e.whom==V.id) then heroDid=true end end
+ local function ownOf(c) return heroDid end
 
- -- Заголовки: по виду ключевого события и обстоятельствам.
- local function title(c)
-  local e=E[c.eventIds[1]] for _,id in ipairs(c.eventIds) do if id==c.key then e=E[id] end end
-  local k=c.kind local a=e.who and W.agents[e.who]
-  if k=='contra' then return 'Завязка' end
-  if k=='poison' then local y=e.whom and W.agents[e.whom]
-   if not y then for _,x in ipairs(W.agents) do if x~=a and e.text:find(U.decl(x.name,x.sex,'g'),1,true) then y=x end end end return 'Кубок для '..(y and (y.role=='ruler' and U.g(y,'короля','королевы') or U.decl(y.name,y.sex,'g')) or 'гостя') end
-  if k=='crown' and a then return U.g(a,'Новый король','Новая королева') end
-  if k=='sellout' then return 'Цена верности' end
-  if k=='loyal' then return 'Верность' end
-  if k=='rite' then return 'Ночь Пепла' end
-  if k=='swap' and a and e.whom and ((a==H and e.whom==V.id) or (a==V and e.whom==H.id)) then return 'Сделка с совестью' end
-  if k=='goal' then
-   if c.text:find('добил',1,true) then return a==H and 'Своими руками' or 'Торжество '..U.decl(a.name,a.sex,'g') end
-   if c.text:find('сбылось',1,true) then return 'Чужими руками' end
-   return 'Крушение надежд'
-  end
-  if k=='clock' then return c.text:find('умерла',1,true) and 'Слишком поздно' or 'Время уходит' end
-  if k=='death' then local y=W.agents[e.who] return y and ('Смерть '..(y==H and 'героя' or y==V and 'злодея' or U.decl(y.name,y.sex,'g'))) or 'Смерть' end
-  if k=='unmask' then return 'Ложь раскрыта' end
-  if k=='plan' and c.text:find('отомстить',1,true) then return 'Месть' end
-  return c.title
- end
-
- -- 5) Связка карточки с прошлой. Вход: карточка, прошлая карточка, есть ли уже мотив-префикс.
- local CAUSE={'Поэтому','И тогда','Из-за этого'}
- local NOC={'Тем временем','А','Между тем'}
- local ci,ni=0,0
- local function failure(c,txt)
-  local k=E[c.key] or {}
-  if (k.kind=='death' and k.who==H.id) or (k.kind=='arrest' and k.whom==H.id) then return true end
-  return c.kind=='refuse' or c.kind=='loyal' or c.kind=='caught' or txt:find('не поверил',1,true) or txt:find('проиграл',1,true)
-   or txt:find('умерла, не дождавшись',1,true) or txt:find('потеряло смысл',1,true) or txt:find('пытал',1,true)
- end
- local function linkType(c,prev)
-  if not prev then return nil end
-  local inPrev={} for _,id in ipairs(prev.eventIds) do inPrev[id]=true end
-  local ty
-  for _,id in ipairs(c.eventIds) do local e=E[id]
-   for _,x in ipairs(e.cause or {}) do if inPrev[x] then ty=(e.ctype and e.ctype[x]) or ty or 'given' if ty=='knew' then return ty end end end
-  end
-  return ty
- end
- local function connect(c,prev,txt,hasPre)
-  if not prev or prev.kind=='contra' then return txt end
-  if failure(c,txt) then return 'Но '..lowx(txt) end
-  local ty=linkType(c,prev)
-  if hasPre then return txt end
-  if ty=='knew' then return 'Узнав об этом, '..lowx(txt) end
-  if ty then ci=ci+1 return CAUSE[(ci-1)%#CAUSE+1]..' '..lowx(txt) end
-  -- тот же исполнитель, что в прошлой карточке, — продолжение его линии, а не «тем временем»
-  local kc,kp=E[c.key],E[prev.key]
-  if kc and kp and kc.who and kc.who==kp.who then return 'Затем '..lowx(txt) end
-  ni=ni+1 return NOC[(ni-1)%#NOC+1]..' '..lowx(txt)
- end
-
- -- Завязка: замысел злодея, цель героя, связь судеб — не больше трёх строк.
- local function setup(c)
-  -- порядок: замысел злодея, связь судеб (E4.4), цель героя; затем прочее о паре — всего не больше трёх
-  local lines,used={}, {}
-  local function take(f) for _,id in ipairs(c.eventIds) do local e=E[id] if not used[id] and #lines<3 and f(e) then used[id]=true lines[#lines+1]=clean(e.text) return end end end
-  take(function(e) return e.who==V.id end)
-  take(function(e) return W.linkText and e.text==W.linkText end)
-  take(function(e) return e.who==H.id or e.text:find('(герой)',1,true) end)
-  take(function(e) return has(e,V) or has(e,H) end)
-  local s=table.concat(lines,' ')
-  -- «советник правителя (Агнесса)» — скобки чистка бы съела вместе с именем: «советник королевы Агнессы»
-  local R=W.byRole.ruler
-  if R then for _,id in ipairs(c.eventIds) do local raw=E[id].text if raw:find('правителя ('..R.name..')',1,true) then
-   local rf=Words.forms(roleOf(R),R.sex=='f' and 'f' or 'm')
-   s=s:gsub('правителя',rf.gen..' '..U.decl(R.name,R.sex,'g'),1) introduced[R.id]=true end end end
-  s=s:gsub('(%S+) %(герой%) хочет','%1 мечтает только об одном —'):gsub('%(герой%) ','')
-  return caps(things(people(s)))
- end
-
- local outCards={}
- local prev
+ -- 1) КАРТОЧКИ: один читатель на весь список (знакомство переносится), абзац = карточка
+ local R=reader(W,count)
+ local out={}
+ local prevE,prevSubj
  for _,c in ipairs(C) do
-  local txt,pre
-  if c.kind=='contra' then txt=setup(c) else txt,pre=body(c) end
-  txt=cap(txt)
-  local linked=connect(c,(prev and prev.act==c.act) and prev or nil,txt,pre~=nil)
-  outCards[#outCards+1]={n=c.n,act=c.act,title=title(c),text=txt,linked=cap(linked),w=c.weight,kind=c.kind}
-  prev=c
- end
-
- -- Синопсис: абзац на акт, 2–4 предложения — самые весомые карточки акта (по порядку),
- -- первое предложение каждой, со связками между выбранными.
- local syn={}
- for act=1,3 do
-  local pool={} for _,x in ipairs(outCards) do if x.act==act then pool[#pool+1]=x end end
-  local pick={}
-  if act==1 and pool[1] then pick[1]=pool[1] end
-  local rest={} for _,x in ipairs(pool) do if x~=pick[1] then rest[#rest+1]=x end end
-  -- в синопсис — поступки и повороты, не поиски и тайники (вес ниже на 4)
-  local SOFTK={drop=true,find=true,ask=true,listen=true,chat=true,stale=true,inquire=true}
-  local function sw(x) return x.w-(SOFTK[x.kind] and 4 or 0) end
-  table.sort(rest,function(a,b) if sw(a)~=sw(b) then return sw(a)>sw(b) end return a.n<b.n end)
-  for _,x in ipairs(rest) do if #pick<4 then pick[#pick+1]=x end end
-  table.sort(pick,function(a,b) return a.n<b.n end)
-  local parts={}
-  for i,x in ipairs(pick) do
-   local s=(i==1) and x.text or x.linked
-   local first=s:match('^(.-[%.!?])%s') or s
-   if #first<60 then first=s:match('^(.-[%.!?]%s.-[%.!?])%s') or s end
-   parts[#parts+1]=first
+  newPara(R)
+  local txt
+  if c.kind=='contra' then txt=exposition(R)
+  else
+   -- связка с прошлой карточкой — только внутри акта
+   local pe=(out[#out] and out[#out].act==c.act) and prevE or nil
+   local t,le,ls=paragraph(R,cardEvs[c.n],{act=c.act,depth=1,own=ownOf(c),merge=true,prevE=pe,prevSubj=pe and prevSubj})
+   txt=t if le then prevE,prevSubj=le,ls end
   end
+  if txt=='' then txt=clean(E[c.key].text) end
+  if c==C[#C] then nextSentence(R) txt=txt..' '..epilogue(R,prevE) end
+  out[#out+1]={n=c.n,act=c.act,title=title(W,c,E),text=txt,linked=txt,w=c.weight,kind=c.kind}
+ end
+ local cardLinks=R.links
+
+ -- 2) СИНОПСИС: абзац на акт. Акт 1 — экспозиция + 2 поворота; акт 2 — до 4; акт 3 — до 3 и эпилог.
+ -- Выбор карточек: вес (поиски и тайники −4) + 2 за каждую позднюю карточку, которой эта — причина
+ -- (хребет истории важнее эпизода). Последняя карточка книги в акт 3 идёт всегда (развязка).
+ local down={} for _,c in ipairs(C) do for _,p in ipairs(c.causeCards or {}) do down[p]=(down[p] or 0)+1 end end
+ local SOFTK={drop=true,find=true,ask=true,listen=true,chat=true,stale=true,inquire=true,notice=true}
+ local function sw(c) local e=E[c.key] or {}
+  local pro=((e.who==H.id or e.whom==H.id) and 3 or 0)+((e.who==V.id or e.whom==V.id) and 2 or 0)
+  return (c.weight or 0)-(SOFTK[c.kind] and 4 or 0)+2*(down[c.n] or 0)+pro end
+ local LIM={3,4,4}
+ local picks={}
+ for act=1,3 do
+  local pool={} for _,c in ipairs(C) do if c.act==act and c.kind~='contra' then pool[#pool+1]=c end end
+  table.sort(pool,function(x,y) if sw(x)~=sw(y) then return sw(x)>sw(y) end return x.n<y.n end)
+  local p={}
+  if act==3 and C[#C].act==3 then p[1]=C[#C] end
+  local kinds={} if p[1] then kinds[p[1].kind]=true end
+  for _,c in ipairs(pool) do if #p<LIM[act] and c~=p[1] and not kinds[c.kind] then p[#p+1]=c kinds[c.kind]=true end end
+  table.sort(p,function(x,y) return x.n<y.n end)
+  picks[act]=p
+ end
+ -- в синопсисе знакомство заново (его читают отдельно), эпизодичность — по самому синопсису
+ local scount={}
+ for act=1,3 do for _,c in ipairs(picks[act]) do local e=E[c.key] if e then
+  local here={} for _,x in ipairs({e.who,e.whom}) do if x then here[x]=true end end
+  for _,a in ipairs(W.agents) do if e.text:find(a.name,1,true) then here[a.id]=true end end
+  for x in pairs(here) do scount[x]=(scount[x] or 0)+1 end end end end
+ local SR=reader(W,scount)
+ local syn={}
+ local pe,ps
+ for act=1,3 do
+  newPara(SR)
+  local parts={}
+  if act==1 then parts[1]=exposition(SR) end
+  local evs={} for _,c in ipairs(picks[act]) do evs[#evs+1]=E[c.key] end
+  local own=false for _,c in ipairs(picks[act]) do if ownOf(c) then own=true end end
+  local t,le,ls=paragraph(SR,evs,{act=act,depth=2,own=own,merge=false,prevE=pe,prevSubj=ps})
+  if t~='' then parts[#parts+1]=t end
+  if le then pe,ps=le,ls end
+  if act==3 then nextSentence(SR) parts[#parts+1]=epilogue(SR,pe) end
   syn[act]=table.concat(parts,' ')
  end
- b.prose={cards=outCards,synopsis=syn}
+ b.prose={cards=out,synopsis=syn,links={cards=cardLinks,synopsis=SR.links}}
  return b.prose
 end
 
+--------------------------------------------------------------------------------
+-- ЛИНТЕР. Проверяет готовый текст на четыре беды из отзыва PV. Вход: текст, opts {names={имена},
+-- links={…} (из render; без них связки не проверить), intro={имя=true} (введены заранее)}.
+-- Выход: {sent, tauto, adjWord, adjName, unknown, connNoCause, connChecked, ex={…}}.
+--   tauto      — в одном предложении дважды слово с той же основой (5 букв; «эликсир … эликсир»);
+--   adjWord    — значимое слово (основа 5 букв, не имя, не служебное) в двух соседних предложениях;
+--   adjName    — одно и то же имя в соседних предложениях (мягкая беда: местоимение читалось бы лучше);
+--   unknown    — имя при первом появлении без роли рядом (читатель не знает, кто это);
+--   connNoCause— причинная связка («Поэтому», «Тогда»…), не подтверждённая причиной события.
+--------------------------------------------------------------------------------
+local STOP={}
+for w in ('который которая которые только теперь чтобы когда после этого этому перед через всего очень больше также будто хотя своего своей своих свою своим тогда поэтому однако между время самого самой самим никто ничего никого всегда снова уже было были была будет '..
+ 'него неё нему ними нами вдвоём потом лишь даже кроме'):gmatch('%S+') do STOP[w]=true end
+-- Основа слова: первые 5 букв (UTF-8), если в слове ≥5 букв. Вход: слово (строчное). Выход: основа|nil.
+local function stem(w)
+ local n,out=0,{}
+ for ch in w:gmatch('[\xD0\xD1][\x80-\xBF]') do n=n+1 if n<=5 then out[#out+1]=ch end end
+ if n<5 then return nil end
+ return table.concat(out)
+end
+local function lowerAll(s) return (s:gsub('[\xD0][\x90-\xAF]',function(c) return DOWN[c] or c end):gsub('Ё','ё')) end
+-- Разбить на предложения: точка/!/? + пробел + заглавная (кавычки «…» не режем).
+local function sentences(t)
+ local out,cur={}, ''
+ local depth=0
+ local i=1
+ while i<=#t do
+  local ch=t:sub(i,i)
+  local u=t:sub(i,i+1)
+  if u=='«' then depth=depth+1 elseif u=='»' then depth=math.max(0,depth-1) end
+  cur=cur..ch
+  if (ch=='.' or ch=='!' or ch=='?') and depth==0 and (t:sub(i+1,i+1)==' ' or i==#t) then out[#out+1]=cur:gsub('^%s+','') cur='' end
+  i=i+1
+ end
+ if cur:match('%S') then out[#out+1]=cur:gsub('^%s+','') end
+ return out
+end
+M.sentences=sentences
+-- Слова-роли, после которых имя считается представленным («королева Агнесса», «казначей Оттон»).
+local ROLESTEM={'корол','казна','купец','купца','купцу','купчи','маг','мага','магу','чарод','вор','вора','вору','воров','тракт','насто','рыцар','воите','совет','некро','напер','сестр','героя','герой','жадн','болтл','лжив','верн','трусл','опаль'}
+function M.lint(t,o)
+ o=o or {}
+ local names=o.names or {}
+ local S=sentences(t)
+ local r={sent=#S,tauto=0,adjWord=0,adjName=0,unknown=0,connNoCause=0,connChecked=0,ex={}}
+ local function ex(kind,s) if #r.ex<40 then r.ex[#r.ex+1]=kind..': '..s end end
+ -- основа имени: без последней гласной («Кир» ловит Кира/Киру/Кирой), не короче 3 букв
+ local nameStem={} for _,n in ipairs(names) do local l=lowerAll(n)
+  local cut=l:gsub('\xD0[\xB0\xB5\xB8\xBE]$',''):gsub('\xD1[\x8F\x83\x8E\x8B]$','')
+  if #cut<6 then cut=l end
+  nameStem[#nameStem+1]={n=n,s=cut} end
+ local function isName(w) for _,x in ipairs(nameStem) do if w:sub(1,#x.s)==x.s then return x.n end end return nil end
+ local prevW,prevN={}, {}
+ local seenName={}
+ for k,v in pairs(o.intro or {}) do seenName[k]=v end
+ for _,s in ipairs(S) do
+  local ws,ns={}, {}
+  local words={}
+  for w in s:gmatch('[\xD0\xD1A-Za-z][\xD0\xD1\x80-\xBFA-Za-z%-]*') do words[#words+1]=w end
+  for wi,w in ipairs(words) do
+   local lw=lowerAll(w)
+   local nm=isName(lw)
+   -- «монастырь Святой Ильзы» — место, а не лицо
+   if nm and words[wi-1] and lowerAll(words[wi-1]):find('^свят') then nm=nil end
+   if nm and w:sub(1,2)~=lw:sub(1,2) then
+    ns[nm]=true
+    if not seenName[nm] then
+     -- представлен: роль/эпитет прямо перед именем (в пределах 2 слов) или «Имя — …» (определение)
+     local ok=false
+     for d=1,2 do local pw=words[wi-d] if pw then local pl=lowerAll(pw) for _,rs in ipairs(ROLESTEM) do if pl:sub(1,#rs)==rs then ok=true end end end end
+     local after=s:find(w..' —',1,true)
+     if after then ok=true end
+     if not ok then r.unknown=r.unknown+1 ex('незнакомое имя «'..nm..'»',s) end
+     seenName[nm]=true
+    end
+   elseif not STOP[lw] then
+    local st=stem(lw)
+    if st then
+     if ws[st] then r.tauto=r.tauto+1 ex('тавтология «'..st..'…»',s) end
+     ws[st]=true
+    end
+   end
+  end
+  for st in pairs(ws) do if prevW[st] then r.adjWord=r.adjWord+1 ex('повтор в соседних «'..st..'…»',s) end end
+  for nm in pairs(ns) do if prevN[nm] then r.adjName=r.adjName+1 end end
+  prevW,prevN=ws,ns
+  -- причинные связки в начале предложения и после запятой-связки
+  for _,cw in ipairs(M.CAUSAL_WORDS) do
+   if s:sub(1,#cw)==cw then r.connChecked=r.connChecked+1 end
+  end
+ end
+ if o.links then
+  local causal=0 for _,l in ipairs(o.links) do if l.causal then causal=causal+1 end end
+  r.connNoCause=math.max(0,r.connChecked-causal)
+ else r.connNoCause=nil end
+ return r
+end
 
 return M
