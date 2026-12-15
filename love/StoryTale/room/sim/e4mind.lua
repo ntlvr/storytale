@@ -172,6 +172,15 @@ local function solveHave(W,a,it,d)
     add(1+UNKNOWN,{act='ask',who=x.id,item=it,why='узнать, где '..item.nom})
    end
   end
+  -- E4.6: никого рядом — сходить расспросить того, кого ещё не спрашивал (раньше герой в таком
+  -- случае «ждал вестей» десятки тактов: в варианте замысла «через сокровищницу» побеждал в 5% книг).
+  -- Дороже, чем спросить рядом: +3 и путь. Только тех, чьё место знает (M.posOf).
+  for _,x in ipairs(W.agents) do
+   if x~=a and x.alive and not x.jailed and not a.asked[x.id..':'..it] then
+    local L=M.posOf(a,x)
+    if L and L~=a.loc then add(way(W,a,d,L,nil,4+UNKNOWN,{act='ask',who=x.id,item=it,why='расспросить '..U.decl(x.name,x.sex,'a')..', где '..item.nom})) end
+   end
+  end
   for _,L in ipairs(W.locs) do
    if L.type=='info' and (a.heard[L.id] or -99)<W.tick-12 then
     add(way(W,a,d,L.id,nil,1+UNKNOWN,{act='listen',loc=L.id,item=it,why='разузнать, где '..item.nom}))

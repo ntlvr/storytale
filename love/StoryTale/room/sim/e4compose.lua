@@ -81,7 +81,25 @@ function M.compose(W,o)
  local MIN,MAX,GAP=o.min or M.MIN,o.max or M.MAX,o.gap or M.GAP
  local H,V=W.byRole.hero,W.byRole.villain
  local E=W.events
+ local v1=not o.v0 -- E4.7: Composer v1 по умолчанию; o.v0=true — старая сборка (для сравнения)
  local wt={} for _,e in ipairs(E) do wt[e.id]=weight(e) end
+ if v1 then
+  -- E4.7 · Вес v1 — «насколько это про центральный конфликт», а не «насколько громко»:
+  -- вид события срезан до 6 (коронация не перевешивает поступок героя), ложь и предательство
+  -- сами по себе не добавляют; +3 — событие героя, +2 — злодея, +2 — о предмете цели героя
+  -- (Эликсир) или из строки связи судеб. Разброс: фон 0–2, побочная линия 3–6, центр 7–13.
+  local hg for _,g in ipairs(H.goals) do if g.main then hg=g end end
+  local stem=hg and hg.item and W.items[hg.item] and W.items[hg.item].nom:match('^(%S+)')
+  for _,e in ipairs(E) do if not e.routine then
+   local w=math.min(KW[e.kind] or 1,6)
+   if e.kind=='bribe' and e.text:find('стражник',1,true) then w=1 end
+   if has(e,H) then w=w+3 end
+   if has(e,V) then w=w+2 end
+   if stem and e.kind~='contra' and e.text:find(stem,1,true) then w=w+2 end
+   if W.linkEv and e.cause then for _,c in ipairs(e.cause) do if c==W.linkEv then w=w+2 end end end
+   wt[e.id]=w
+  end end
+ end
 
  -- 1б) КОНЕЦ КНИГИ: развязка главной пары — позднейшее из «главная цель героя закрыта»,
  -- «главная цель злодея закрыта», «герой/злодей погиб или в темнице»; после неё берём только
@@ -103,7 +121,7 @@ function M.compose(W,o)
  -- 2) кульминации главной пары
  local climax={}
  for _,e in ipairs(E) do
-  if wt[e.id]>=6 and (has(e,H) or has(e,V)) and e.kind~='contra' then climax[#climax+1]=e.id end
+  if wt[e.id]>=(v1 and 8 or 6) and (has(e,H) or has(e,V)) and e.kind~='contra' then climax[#climax+1]=e.id end
  end
  -- 3) история = кульминации + предки
  local S={}
@@ -118,7 +136,9 @@ function M.compose(W,o)
   if wt[a.id]~=wt[b.id] then return wt[a.id]>wt[b.id] end return a.id<b.id end)
  local function count(set) local n=0 for id in pairs(set) do if wt[id]>0 then n=n+1 end end return n end
  local k=1
- while count(S)<MIN*2 and side[k] do if wt[side[k].id]>0 then ancestors(W,side[k].id,S) end k=k+1 end
+ -- v1: побочные добираются только если задевают уже взятых в историю лиц (не «чужие» линии ради счёта):
+ -- короткая цельная книга лучше длинной с вставными новеллами (ревью Codex к Composer v0).
+ while count(S)<MIN*2 and side[k] and (not v1 or near(side[k])) do if wt[side[k].id]>0 then ancestors(W,side[k].id,S) end k=k+1 end
 
  -- выбрасываем рутину и нулевой вес (переходы), оставляя причинные связи «насквозь»
  local ids={}
@@ -260,9 +280,42 @@ function M.compose(W,o)
    who=key.who,whom=key.whom}
  end
 
- -- акты: первая четверть, середина, последняя четверть карточек
+ -- акты: v0 — первая четверть, середина, последняя четверть карточек.
  local N=#out
  local a1=math.max(1,math.floor(N*.25+.5)) local a2=math.max(a1+1,math.floor(N*.75+.5))
+ if v1 and N>=4 then
+  -- v1 (E4.7): акты по поворотам центрального конфликта.
+  -- Конец акта 1 — линии героя и злодея впервые сошлись: карточка, где есть оба, или карточка
+  -- одного из них, выросшая (по причинам) из поступка другого.
+  -- Акт 3 — кульминация и развязка: начинается за две карточки до ПОСЛЕДНЕЙ развязки главной пары
+  -- (закрылась главная цель героя или злодея, в т.ч. новая — месть; один из них погиб или схвачен).
+  -- Первая развязка часто рано (сестра умерла в середине книги), а дальше идёт новая линия — месть.
+  -- Нет поворота — остаётся деление по счёту.
+  local function touch(c)
+   local hh,vv=false,false
+   for _,id in ipairs(c.eventIds) do local e=E[id] if has(e,H) then hh=true end if has(e,V) then vv=true end end
+   if hh and vv then return true end
+   if not (hh or vv) then return false end
+   local anc={} for _,id in ipairs(c.eventIds) do ancestors(W,id,anc) end
+   for id in pairs(anc) do local e=E[id] if e.kind~='contra' and ((hh and e.who==V.id) or (vv and e.who==H.id)) then return true end end
+   return false
+  end
+  local function closes(c)
+   local e=E[c.eventIds[#c.eventIds]]
+   for _,id in ipairs(c.eventIds) do local x=E[id]
+    if (x.kind=='goal' and x.tags[1]=='финал' and (x.who==H.id or x.who==V.id)) or
+       ((x.kind=='death' or x.kind=='arrest') and ((x.who==H.id or x.who==V.id) and x.kind=='death' or (x.whom==H.id or x.whom==V.id) and x.kind=='arrest')) then return true end
+   end
+   return false
+  end
+  local t1,t2
+  for _,c in ipairs(out) do if c.n>1 then
+   if not t1 and touch(c) then t1=c.n end
+   if closes(c) then t2=c.n end
+  end end
+  if t1 then a1=math.max(2,math.min(t1,N-2)) end
+  if t2 then a2=math.max(a1+1,math.min(t2-3,N-1)) end
+ end
  for _,c in ipairs(out) do c.act=(c.n<=a1) and 1 or (c.n<=a2 and 2 or 3) end
 
  -- синопсис: абзац на акт, связки по причинам
@@ -368,6 +421,20 @@ function M.metrics(W,book)
  m.agency=cnt>0 and agency/cnt or 0
  m.relevance=cnt>0 and rel/cnt or 0
  m.spine=cnt>0 and spine/cnt or 0
+ -- E4.6 окупаемость (Payoff): доля строк завязки (карточка №1), чьё «ружьё стреляет» — лица этой
+ -- строки действуют в последующих карточках (строка часов — её событие есть в книге). Только
+ -- «предок по причинам» не годится: все цели растут из завязки, и метрика была бы всегда 1.
+ local setupIds=C[1] and C[1].kind=='contra' and C[1].eventIds or {}
+ local acting,kinds={}, {}
+ for _,c in ipairs(C) do if c.n>1 then for _,id in ipairs(c.eventIds) do local e=W.events[id]
+  if e.who then acting[e.who]=true end if e.whom then acting[e.whom]=true end
+  for _,x in ipairs(e.cause or {}) do kinds[x]=true end end end end
+ local paid=0
+ for _,id in ipairs(setupIds) do local e=W.events[id]
+  if (e.who and acting[e.who] and (not e.whom or acting[e.whom])) or (not e.who and kinds[id]) then paid=paid+1 end end
+ m.payoff=#setupIds>0 and paid/#setupIds or 0
+ -- E4.6 сжатость (Compression): история укладывается в 10–16 карточек и почти без тупиков.
+ m.compression=((N>=10 and N<=16) and 1 or (N>=8 and N<=18) and .6 or .3)*(.5+.5*m.economy)
  return m
 end
 
