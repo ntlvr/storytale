@@ -121,7 +121,9 @@ local function worldState(v)
  local t={}
  for key,id in pairs(v.world) do
   if not key:match('^aside/') and not key:match('^quiet/') and not key:match('^promise/')
-   and not key:match('^refused/') and not key:match('^motive/') and key~='setup' then
+   and not key:match('^refused/') and not key:match('^motive/') and key~='setup'
+   -- ткань мира (e3web): её размер задают Креативность и Диалоги, исход она не читает
+   and not key:match('^web/') then
    t[#t+1]=key..'='..tostring(v.history[id].value)
   end
  end

@@ -39,7 +39,9 @@ end
 -- мировые сцены за потолок 20 (core.reserve — строгая верхняя граница). Короткая форма
 -- (№33, args[16]='short') — одна проблема без побочных линий: сцен автора нет.
 local function room(v,p)
- return p.format~='short' and #v.lived+C().reserve(v,p)<20
+ -- Сцены ткани мира (e3web, v.web.n) не считаются: автор пишет столько же своих сцен,
+ -- сколько без неё, — иначе Креативность и Диалоги через размер мира меняли бы подачу.
+ return p.format~='short' and #v.lived-(v.web and v.web.n or 0)+C().reserve(v,p)<20
 end
 A.room=room
 

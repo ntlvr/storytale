@@ -35,6 +35,7 @@ local A=require 'sim.e3author'
 local F=require 'sim.e3fates'   -- судьбы: источники тяжёлых потерь (заложник, предательство…)
 local P=require 'sim.e3plan'    -- план злодея по Сюжету: подготовки, запасные планы, ответ на след
 local Q=require 'sim.e3party'   -- попутчики по Персонажам: желание, спор, уход/предательство/жертва
+local W=require 'sim.e3web'     -- ткань мира: побочные линии, подручные, отклики, разговоры (размер мира)
 local M={}
 
 -- Константы мира. Предварительные, подбирались по статистике lab.lua stats() (см. docs/e3-contract.md).
@@ -575,6 +576,7 @@ local function finale(v,p,open)
  -- было время) и где теперь каждый попутчик (ушёл, остался). Иначе эти сцены — вода.
  P.final(v,p,n)
  Q.final(v,p,n)
+ W.final(v,p,n)   -- эпилог: что стало с побочными линиями и подручными
  put(v,n,'outcome',class,{'lead','other'})
  -- Открытый финал не закрывает ни одну цель (ревью Codex): исход повис.
  if open then elseif win then v.nodes[v.good.goal].closedBy=n.id elseif v.bad.goal then v.nodes[v.bad.goal].closedBy=n.id end
@@ -602,6 +604,7 @@ function M.new(p,args)
  -- Глубина замысла по Сюжету и Персонажам: что автор вписал в паспорт до симуляции.
  P.design(v,p)
  Q.design(v,p)
+ W.design(v,p)   -- размер мира по навыкам (e3web): исход не меняет
  -- Исходные сведения паспорта — от отдельного корня «мир», а не от противника.
  local root=node(v,'premise','мир','Исходные обстоятельства',p.intro)
  v.premise=root.id
@@ -665,6 +668,8 @@ function M.choose(v,p,k)
  end
  -- Необязательные сцены автора (вода слабого автора и т. п.) — до финала, чтобы финал
  -- оставался последней карточкой.
+ -- Ткань мира (e3web): побочные линии, подручные, отклики и разговоры этого акта.
+ W.act(v,p,act)
  A.actEnd(v,p,act)
  if act==3 then
   local open=false
