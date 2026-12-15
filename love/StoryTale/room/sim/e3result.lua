@@ -112,6 +112,23 @@ function M.pick(v)
  return keep
 end
 
+--------------------------------------------------------------------------------
+-- M.value: ценность карточки 0..100 (решение PV 15.12.2026: «при навыках 20 оценка 60 — это
+-- много, мусорных историй не бывает»). Раньше база 25 + связность давали ~60 любой связной
+-- сцене, а мастерство (тир) добавляло лишь 3 очка за ступень. Теперь оценку задаёт мастерство,
+-- а связность её поправляет:
+--   мастерство = (тир / 6,5)^0,85, не больше 1 — тир 2 → 0,37; тир 4 → 0,66; тир 6 → 0,93;
+--   связность  = 0,55 + 0,45 × (причина 15 + следствие 20 + длинная связь 12 − рояль 20) / 47 —
+--                голая сцена 0,55, причина и следствие ~0,88, всё вместе 1.
+-- Прогон 240 историй (визуализатор): навыки 20 → медиана ~32, треть ниже 30; 50 → ~53; 90 → ~75.
+-- Вход: тир карточки и флаги узла. Вызывает project (ниже). Итог истории — M.score.
+--------------------------------------------------------------------------------
+function M.value(tier,reason,effect,long,coin)
+ local struct=(reason and 15 or 0)+(effect and 20 or 0)+(long and 12 or 0)-(coin and 20 or 0)
+ struct=math.max(0,math.min(47,struct))
+ return 100*math.min(1,(tier or 0)/6.5)^.85*(.55+.45*struct/47)
+end
+
 function M.score(sum,size,water)
  local scale=math.min(.05,math.max(0,size-6)/240)
  local penalty=water/size>.3 and .1 or 0
@@ -147,8 +164,7 @@ function M.project(v)
   c.chain=n.route==true
   c.water=not c.chain
   if c.water then water=water+1 c.editor='К сюжету не относится' end
-  c.value=math.max(0,25+(n.reason and 15 or 0)+((n.effect or v.final==n.id) and 20 or 0)
-    +(n.long and 12 or 0)-(n.coin and 20 or 0)+3*c.tier)
+  c.value=M.value(c.tier,n.reason,n.effect or v.final==n.id,n.long,n.coin)
   sum=sum+c.value tiers=tiers+c.tier
  end
  local size=#v.cards

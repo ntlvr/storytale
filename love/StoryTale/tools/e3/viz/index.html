@@ -32,6 +32,8 @@ main.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 280px}
 @media(max-width:1100px){main.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}main.two aside{grid-column:1/-1}}
 @media(max-width:700px){main.two{grid-template-columns:minmax(0,1fr)}}
 .pan h3{font:700 17px "PT Serif",serif;margin:4px 0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.zm{display:flex;gap:6px}.zm button{min-width:44px;padding:4px 10px}
+.wrap svg{cursor:grab}.wrap svg.drag{cursor:grabbing}
 .cnt{display:grid;gap:4px;font-size:14px;margin-top:6px}
 .cn{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;align-items:center;gap:8px}
 .cn i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--w),var(--line) var(--w))}
@@ -67,8 +69,8 @@ aside h2{font:700 18px "PT Serif",serif;margin:8px 0}
 <button id="all" type="button" aria-pressed="false">Все связи</button>
 </div>
 <main>
-<section id="pA" class="pan"><h3 id="hA"></h3><div class="wrap"><div id="load">Загружаю истории…</div><svg id="gA" viewBox="0 0 1000 1040" role="img" aria-label="Граф истории"></svg><div class="tip" id="tipA"></div></div><div class="cnt" id="cntA"></div><p class="stat" id="statA"></p></section>
-<section id="pB" class="pan" hidden><h3 id="hB"></h3><div class="wrap"><svg id="gB" viewBox="0 0 1000 1040" role="img" aria-label="Граф для сравнения"></svg><div class="tip" id="tipB"></div></div><div class="cnt" id="cntB"></div><p class="stat" id="statB"></p></section>
+<section id="pA" class="pan"><div class="ph"><h3 id="hA"></h3><span class="zm"><button type="button" data-z="1.4" aria-label="Приблизить">+</button><button type="button" data-z="0.7" aria-label="Отдалить">−</button><button type="button" data-z="0" aria-label="Весь граф">Весь</button></span></div><div class="wrap"><div id="load">Загружаю истории…</div><svg id="gA" viewBox="0 0 1000 1040" role="img" aria-label="Граф истории"></svg><div class="tip" id="tipA"></div></div><div class="cnt" id="cntA"></div><p class="stat" id="statA"></p></section>
+<section id="pB" class="pan" hidden><div class="ph"><h3 id="hB"></h3><span class="zm"><button type="button" data-z="1.4" aria-label="Приблизить">+</button><button type="button" data-z="0.7" aria-label="Отдалить">−</button><button type="button" data-z="0" aria-label="Весь граф">Весь</button></span></div><div class="wrap"><svg id="gB" viewBox="0 0 1000 1040" role="img" aria-label="Граф для сравнения"></svg><div class="tip" id="tipB"></div></div><div class="cnt" id="cntB"></div><p class="stat" id="statB"></p></section>
 <aside>
 <h2>Как читать</h2>
 <ol class="how">
@@ -77,6 +79,7 @@ aside h2{font:700 18px "PT Serif",serif;margin:8px 0}
 <li><b>Красное</b> — нить к финалу: сцены, без которых финал не случился бы. Самая крупная красная точка и есть финал.</li>
 <li>Розовые точки — <b>вода</b>: сцена была, но к финалу не ведёт. Пунктирное кольцо — <b>рояль в кустах</b>.</li>
 <li>Серые пустые точки на пунктире — то, что ты <b>не выбрал</b> на развилке.</li>
+<li>Колесо мыши приближает, перетаскивание двигает лист, «Весь» возвращает весь граф. Мелкие точки — второстепенные лица, отклики мира и подручные противника.</li>
 <li>Масштаб у всех историй общий. Больше точек и связей — история богаче. Включи «Сравнить с навыками», чтобы увидеть тот же мир у слабого и сильного автора рядом.</li>
 </ol>
 <div class="leg" id="leg"></div>
@@ -87,8 +90,8 @@ aside h2{font:700 18px "PT Serif",serif;margin:8px 0}
 <script>
 {
 /* ---------- Словари подписи (тип события для всплывающего окна) ---------- */
-const KIND={action:'поступок',condition:'условие цели',companion:'попутчик',actor:'действующее лицо',goal:'цель',final:'финал',bypass:'обход преграды',block:'преграда',dialogue:'разговор',aside:'отступление',lead:'пустой ход',reaction:'весть',refusal:'отказ',setup:'ружьё (подготовка)',payoff:'выстрел ружья',coincidence:'рояль в кустах'};
-const WHO={'герой':'герой','злодей':'противник','попутчик':'попутчик','режиссёр':'режиссёр','среда':'обстоятельства','мир':'мир'};
+const KIND={side:'побочная линия',echo:'отклик мира',talk:'разговор лиц',action:'поступок',condition:'условие цели',companion:'попутчик',actor:'действующее лицо',goal:'цель',final:'финал',bypass:'обход преграды',block:'преграда',dialogue:'разговор',aside:'отступление',lead:'пустой ход',reaction:'весть',refusal:'отказ',setup:'ружьё (подготовка)',payoff:'выстрел ружья',coincidence:'рояль в кустах'};
+const WHO={'персонаж':'второстепенное лицо','герой':'герой','злодей':'противник','попутчик':'попутчик','режиссёр':'режиссёр','среда':'обстоятельства','мир':'мир'};
 const EK={need:'нужно для',give:'даёт факт',block:'мешает',bypass:'обходит',trace:'след'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -169,10 +172,9 @@ function radial(n,nb,root,r){
   return P
 }
 function layout(n,E,W,seed,root){
-  const r=rng(seed),side=Math.sqrt(n)*1.15;
+  const r=rng(seed),side=Math.sqrt(n)*1.15,IT=n>70?600:900;
   const nb=Array.from({length:n},()=>[]);for(const[a,b]of E){nb[a].push(b);nb[b].push(a)}
   const P=radial(n,nb,root,r);{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),sp=Math.max(Math.max(...xs)-mx,Math.max(...ys)-my)||1;for(const p of P){p[0]=(p[0]-mx)/sp*side;p[1]=(p[1]-my)/sp*side}}
-  const IT=900;
   for(let it=0;it<IT;it++){
     const t=1-it/IT,F=P.map(()=>[0,0]);
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d2=dx*dx+dy*dy+1e-6;if(d2>9)continue;const f=0.6/d2,d=Math.sqrt(d2);F[i][0]+=dx/d*f;F[i][1]+=dy/d*f;F[j][0]-=dx/d*f;F[j][1]-=dy/d*f}
@@ -205,7 +207,8 @@ function solve(st){
   const E=g.B.map(p=>[g.ix.get(p.a),g.ix.get(p.b)]),W=g.X.map(p=>[g.ix.get(p.a),g.ix.get(p.b)]);
   let best=null;
   const root=g.ix.has(st.final)?g.ix.get(st.final):0;
-  for(let s=1;s<=6;s++){const L=layout(n,E,W,st.seed*31+s,root),c=crossings(L.P,E),a=acute(L.P,L.nb,0.44),sc=c*5+a;if(!best||sc<best.sc)best={...L,sc,c};if(best.sc===0)break}
+  const tries=n>70?2:n>40?3:6;
+  for(let s=1;s<=tries;s++){const L=layout(n,E,W,st.seed*31+s,root),c=crossings(L.P,E),a=acute(L.P,L.nb,0.44),sc=c*5+a;if(!best||sc<best.sc)best={...L,sc,c};if(best.sc===0)break}
   const P=best.P,nb=best.nb.map(x=>x.slice()),drawn=E.slice(),shown=g.B.slice(),hidden=[];
   const angOK=(v,w)=>{const a0=Math.atan2(P[w][1]-P[v][1],P[w][0]-P[v][0]);return nb[v].every(u=>{const a1=Math.atan2(P[u][1]-P[v][1],P[u][0]-P[v][0]);return Math.abs(((a0-a1+3*Math.PI)%(2*Math.PI))-Math.PI)>=0.49})};
   for(const p of g.X){const u=g.ix.get(p.a),v=g.ix.get(p.b);let ok=angOK(u,v)&&angOK(v,u);
@@ -256,11 +259,13 @@ function draw(pan){
     else if(alt(i))c=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--bg)" stroke="var(--pale)" stroke-width="2"/>`;
     else if(!lived(n))c=`<circle cx="${x}" cy="${y}" r="${n.kind==='goal'?9:6.5}" fill="var(--bg)" stroke="var(--green)" stroke-width="2.4"/>`;
     else{const on=route.has(i),cut=!n.card,fin=st.final===i;
-      c=`<circle cx="${x}" cy="${y}" r="${fin?12:7.5}" fill="${cut?'var(--bg)':on?'var(--red)':'var(--water)'}" stroke="${on?'var(--red)':'var(--water)'}" stroke-width="${cut?2.6:1}"/>`+
+      c=`<circle cx="${x}" cy="${y}" r="${fin?12:n.web?5:7.5}" fill="${cut?'var(--bg)':on?'var(--red)':'var(--water)'}" stroke="${on?'var(--red)':'var(--water)'}" stroke-width="${cut?2.6:1}"/>`+
         (n.coin?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2 3"/>`:'')+
         (n.card?`<text x="${x+10}" y="${y-8}" font-size="14" fill="var(--mute)">${n.card}</text>`:'')}
     h+=`<g class="nd" data-id="${i}" tabindex="0">${c}<circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
   g.innerHTML=h;
+  if(pan.shown!==st){pan.vb=[0,0,1000,1040];pan.shown=st}
+  g.setAttribute('viewBox',pan.vb.join(' '));
   const c=counts(st);
   pan.head.textContent=`Навыки: ${st.skills} · ${st.ending}`;
   pan.cnt.innerHTML=CNT.map(([k,t])=>`<div class="cn"><span>${t}</span><i style="--w:${Math.round(100*c[k]/(MAX[k]||1))}%"></i><b>${c[k]}</b></div>`).join('');
@@ -287,12 +292,25 @@ function hover(pan,i){
     if(el.classList.contains('hid')){el.setAttribute('visibility',on||showAll?'visible':'hidden');el.setAttribute('stroke',on?'var(--ink)':'var(--pale)')}
     el.style.opacity=i==null||on?1:.25}
   if(i==null){tip.style.display='none';return}
-  const L=pan.st._L,[x,y]=L.Q[L.ix.get(i)],r=g.getBoundingClientRect(),k=r.width/1000;
+  const L=pan.st._L,[x0,y0]=L.Q[L.ix.get(i)],r=g.getBoundingClientRect(),vb=pan.vb,k=r.width/vb[2],x=(x0-vb[0])*k,y=(y0-vb[1])*k;
   tip.innerHTML=tipFor(pan,i);tip.style.display='block';
-  let left=x*k+16,top=y*k+16;if(left+300>r.width)left=Math.max(0,x*k-316);if(top+tip.offsetHeight>r.height)top=Math.max(0,y*k-tip.offsetHeight-16);
+  let left=x+16,top=y+16;if(left+300>r.width)left=Math.max(0,x-316);if(top+tip.offsetHeight>r.height)top=Math.max(0,y-tip.offsetHeight-16);
   tip.style.left=left+'px';tip.style.top=top+'px';
 }
-const PAN=['A','B'].map(k=>({box:$('p'+k),svg:$('g'+k),tip:$('tip'+k),stat:$('stat'+k),cnt:$('cnt'+k),head:$('h'+k),st:null}));
+const PAN=['A','B'].map(k=>({box:$('p'+k),svg:$('g'+k),tip:$('tip'+k),stat:$('stat'+k),cnt:$('cnt'+k),head:$('h'+k),st:null,vb:[0,0,1000,1040]}));
+/* Зум и сдвиг: колесо — приблизить к курсору, перетаскивание — сдвинуть лист, кнопки
+   «+ / − / Весь» в шапке панели. Состояние — pan.vb (viewBox), сбрасывается при смене истории. */
+function zoom(pan,f,cx,cy){
+  const vb=pan.vb;if(!f){pan.vb=[0,0,1000,1040]}else{const w=Math.min(1000,Math.max(120,vb[2]/f)),h=w*1.04;
+    cx=cx??vb[0]+vb[2]/2;cy=cy??vb[1]+vb[3]/2;pan.vb=[cx-(cx-vb[0])*w/vb[2],cy-(cy-vb[1])*h/vb[3],w,h]}
+  pan.svg.setAttribute('viewBox',pan.vb.join(' '));pan.tip.style.display='none'}
+for(const pan of PAN){const g=pan.svg;let drag=null;
+  pan.box.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>zoom(pan,+b.dataset.z)));
+  const toVB=e=>{const r=g.getBoundingClientRect(),vb=pan.vb;return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]};
+  g.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toVB(e);zoom(pan,e.deltaY<0?1.25:0.8,x,y)},{passive:false});
+  g.addEventListener('pointerdown',e=>{if(e.target.closest('.nd'))return;drag={x:e.clientX,y:e.clientY,vb:pan.vb.slice()};g.classList.add('drag');g.setPointerCapture(e.pointerId)});
+  g.addEventListener('pointermove',e=>{if(!drag)return;const r=g.getBoundingClientRect(),k=drag.vb[2]/r.width;pan.vb=[drag.vb[0]-(e.clientX-drag.x)*k,drag.vb[1]-(e.clientY-drag.y)*k,drag.vb[2],drag.vb[3]];g.setAttribute('viewBox',pan.vb.join(' '))});
+  const end=()=>{drag=null;g.classList.remove('drag')};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
 for(const pan of PAN){const g=pan.svg;
   g.addEventListener('pointerover',e=>{const n=e.target.closest('.nd');if(n)hover(pan,+n.dataset.id)});
   g.addEventListener('pointerout',e=>{const n=e.target.closest('.nd');if(n&&!n.contains(e.relatedTarget))hover(pan,null)});

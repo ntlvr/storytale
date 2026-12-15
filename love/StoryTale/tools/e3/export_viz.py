@@ -24,7 +24,8 @@ PATHS = 2                     # сколько разных путей разв�
 
 # Поля узла, которые нужны рисунку и окошку (остальное — внутренняя кухня движка).
 NODE = ('id','kind','who','title','body','why','status','card','act','tick','coin','foiled',
-        'others','backup','party','prep','reactKind','sacrifice','helped','trapped','tier')
+        'others','backup','party','prep','reactKind','sacrifice','helped','trapped','tier',
+        'web','line','crew')
 EDGE = ('from','to','kind','label','route','active','layer')
 
 def slim(v, label, path):
