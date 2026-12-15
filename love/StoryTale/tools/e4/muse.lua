@@ -30,7 +30,7 @@ local PREM={
 -- Третий аргумент old — прежние 10 замыслов (контрольная выборка v2/v3).
 if arg[3]~='old' then PREM={
  {'crown','cure','witness','exile'},{'dead','cure','trade','feud'},{'crown','expose','debt'},{'dead','stop','exile'},
- {'crown','revenge','confidant'},{'dead','revenge','exile'},{'crown','slay','debt'},{'dead','slay','confidant'},
+ {'crown','revenge','confidant'},{'dead','revenge','exile'},{'crown','slay','woke','debt'},{'dead','slay','sword','confidant'},
  {'crown','cure','rival','feud'},{'dead','stop','confidant'},
 } end
 local CRE={30,50,70,90,50} local CHR={50,70,90,30,70}

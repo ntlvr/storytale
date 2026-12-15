@@ -242,7 +242,7 @@ local function freeText(R,s)
     if before:sub(-(#w+1))==w..' ' and (#before==#w+1 or before:sub(-(#w+2),-(#w+2))==' ') then pr='н'..pr break end end
    -- родительный без предлога — притяжательное: ставим перед словом («погубил его отца», не «отца его»)
    local pre,wd=(out[#out] or ''):match('^(.-)(%S+) $')
-   if h.c=='gen' and pr:sub(1,1)~='н' and wd then out[#out]=pre..pr..' '..wd
+   if h.c=='gen' and pr:sub(1,#'н')~='н' and wd then -- «н» в UTF-8 — 2 байта out[#out]=pre..pr..' '..wd
    else out[#out+1]=pr end
   else out[#out+1]=ref(R,h.a,h.c) end
   if keep then R.cur[h.a.id]=true end
@@ -617,8 +617,24 @@ local MOTIVE={
   return 'Заметая следы, ' end,
  complete_ritual={'Готовясь к ритуалу, '},
  usurp={'Рвясь к трону, ','Ради трона '},
- expose_plot={'Чтобы вывести заговорщика на чистую воду, '},
- stop_rite={'Чтобы сорвать ритуал, '},
+ -- АКТУАЛЬНОСТЬ ЦЕЛИ (ревью Codex: «герой срывает ритуал, который уже прошёл»): если то, чему
+ -- герой мешал, уже случилось, мотив меняется. Знает (весть дошла: убеждение после события) —
+ -- борется с последствиями; не знает — «не подозревая, что опоздал» (драматическая ирония).
+ expose_plot=function(W,e,a)
+  local V=W.byRole.villain local cr
+  for _,x in ipairs(W.events) do if x.kind=='crown' and x.who==V.id and x.id<e.id then cr=x end end
+  if not cr then return 'Чтобы вывести заговорщика на чистую воду, ' end
+  -- коронация публична (e4act ACT.crown: весть всем живым) — знают все: борьба с узурпатором
+  return 'Чтобы свергнуть узурпатора, ' end,
+ stop_rite=function(W,e,a)
+  local V=W.byRole.villain
+  if not (W.doom and e.t>W.doom) then return 'Чтобы сорвать ритуал, ' end
+  -- ритуал виден всем (мёртвый туман, e4act ACT.rite: весть всем живым): герой знает, что опоздал,
+  -- и бьётся с последствиями. Ветка «не подозревая» — для вести, которая до лица не дошла
+  -- (убеждение о ритуале появилось позже поступка или его нет).
+  local b=a.bel['goal:'..V.id]
+  if b and b.v=='rite' and b.t<=e.t then return 'Чтобы покончить с некромантом, пока мёртвые бродят по земле, ' end
+  return 'Не подозревая, что уже опоздал'..G(a,'','а')..', ' end,
  revenge=function(W,e,a) return G(a,'Одержимый','Одержимая')..' местью, ' end,
  destroy_proof={'Заметая следы, '},
  pay_debt=function(W,e,a) return G(a,'Загнанный','Загнанная')..' долгами, ' end,
@@ -732,6 +748,7 @@ end
 -- Сборка предложения из события. Вход: R, событие, контекст {act, prev=прошлое событие, depth,
 -- own}. Выход: {text, subj, ev, p (сказуемое для слияния), fail} или nil (нечего сказать).
 --------------------------------------------------------------------------------
+local ACTORLESS={raid=true,clock=true,learn=true}
 local function clause(R,e,ctx)
  local W=R.W
  local a=e.who and W.agents[e.who]
@@ -757,6 +774,10 @@ local function clause(R,e,ctx)
   else subjTxt=ref(R,a,'nom') end
   R.curSubj=a.id
  end
+ -- Шаблоны пишут «кто сделал» (X.a). Событие без исполнителя (тревога стражи — коллективный субъект,
+ -- набег чудовища, часы мира) берёт только шаблоны, которые умеют без него (ACTORLESS); остальные —
+ -- запасной путь по строке журнала (ревью Codex: вылет на decree без инициатора).
+ if not a and not ACTORLESS[e.kind] then fn=nil end
  local tpl=fn and fn(X)
  if tpl and tpl.s then
   -- готовое предложение: субъект называл сам шаблон — откатываем наше «знакомство»
@@ -1003,6 +1024,10 @@ local function exposition(R,opts)
    else say('Сварить средство можно было только из воды Чаши Рассвета, а Чашу '..G(V,'искал','искала')..' и '..villainRole(W,V)..'.') end
    R.items[W.byKey.relic.id]=true
   end
+ elseif L=='sword' then
+  say('Но меч был нужен и '..ref(R,V,'dat')..': '..(vg=='usurp' and 'без него коронацию не признали бы' or 'им открывают врата мёртвых')..'.')
+ elseif L=='woke' then
+  say('Чудовище разбудил'..G(V,'','а')..' '..ref(R,V,'nom')..': пока оно жгло деревни, стража была далеко от трона.')
  elseif L=='witness' then
   say('Хуже того, сестра видела '..U.decl(V.name,V.sex,'a')..' за тёмным делом — и, поправившись, могла заговорить.')
  end
@@ -1077,7 +1102,18 @@ local function epilogue(R,lastE)
    -- если он при этом убрал героя (тот в темнице или мёртв из-за него) — так и сказать.
    R.epiV=true
    local what=(vk=='usurp') and 'трон' or 'ритуал'
-   local gotHero=(H.jailed or not H.alive)
+   -- «избавился от героя» — только если поступок злодея среди причин гибели/ареста героя (до 6 шагов,
+   -- как месть героя в T.goal), а не если героя сгубило чудовище или он попался на своей краже
+   local gotHero=false
+   if H.jailed or not H.alive then
+    local fate for _,x in ipairs(W.events) do if (x.kind=='death' and x.who==H.id) or (x.kind=='arrest' and x.whom==H.id) then fate=x end end
+    if fate then local front,seen={fate.id},{}
+     for d=1,6 do local nf={}
+      for _,id in ipairs(front) do local x=W.events[id]
+       if x and x.who==V.id and x.kind~='contra' and x.kind~='goal' then gotHero=true end
+       for _,c in ipairs(x and x.cause or {}) do if not seen[c] then seen[c]=true nf[#nf+1]=c end end end
+      front=nf end end
+   end
    if vgS=='failed' then
     vs=(vk=='usurp') and ({'Трона '..V.name..' так и не '..G(V,'получил','получила')..'.','Корона так и не досталась '..U.decl(V.name,V.sex,'d')..'.'})[pick(W,'epiVf',2)]
      or ({'Ритуала '..V.name..' так и не '..G(V,'провёл','провела')..'.','Мёртвые так и остались в могилах: '..V.name..' '..G(V,'опоздал','опоздала')..'.'})[pick(W,'epiVf',2)]
@@ -1201,6 +1237,16 @@ function M.spine(W,C,FATE)
    elseif e.kind=='death' and R0 and e.who==R0.id then ends[#ends+1]=e
    elseif e.kind=='clock' and e.text:find('умерла, не дождавшись',1,true) then ends[#ends+1]=e end
   end
+ end
+ -- НЕОБРАТИМОЕ (ревью Codex: «эликсир украли — а почему его больше нет?»): гибель ключевой вещи —
+ -- вещи главных целей героя и злодея, Эликсир, Корона, Меч — тоже развязка: событие, которое её
+ -- уничтожило (W.itemEv, e4act M.destroy), идёт в хребет со своей цепочкой причин.
+ local key={}
+ for _,g in ipairs({hg,vg}) do if g then if g.item then key[g.item]=true end for _,x in ipairs(g.items or {}) do key[x]=true end end end
+ for _,k in ipairs({'cure','crown','sword'}) do if W.byKey[k] then key[W.byKey[k].id]=true end end
+ for _,it in ipairs(W.items) do
+  local ev=it.gone and W.itemEv and W.itemEv[it.id]
+  if key[it.id] and ev and E[ev] and E[ev].t<=lastT+15 and E[ev].kind~='goal' then ends[#ends+1]=E[ev] end
  end
  local inSp,must={},{}
  local function add(e,m) if e and e.kind~='contra' and not e.routine then inSp[e.id]=true if m then must[e.id]=true end end end
@@ -1354,12 +1400,28 @@ function M.render(W,b,opt)
  local picks={{},{},{}}
  local ids={} for id in pairs(chosen) do ids[#ids+1]=id end table.sort(ids)
  for _,id in ipairs(ids) do local a=evAct(id) picks[a][#picks[a]+1]={key=id,n=id} end
+ -- P1 (ревью Codex 15.12, «объём по словам»): акт 1 с экспозицией занимал ~52% слов. Оценка: слова
+ -- экспозиции (черновой прогон на отдельном читателе) + ~13 слов на событие + ~15 на эпилог. Пока доля
+ -- акта 1 больше 38% и в нём есть события — последнее событие акта 1 уходит в акт 2; пока акт 3
+ -- длиннее акта 2 и в нём больше 2 событий — первое событие акта 3 уходит в акт 2. Порядок событий
+ -- не меняется — сдвигается только граница актов.
+ do
+  local scratch=reader(W,{})
+  local ew=0 for _ in exposition(scratch,{compact=true,need={}}):gmatch('%S+') do ew=ew+1 end
+  local function words() return ew+13*#picks[1],13*#picks[2],13*#picks[3]+15 end
+  for _=1,20 do
+   local w1,w2,w3=words() local tot=w1+w2+w3
+   if w1/tot>.38 and #picks[1]>0 then table.insert(picks[2],1,table.remove(picks[1]))
+   elseif w3>w2+13 and #picks[3]>2 then table.insert(picks[2],table.remove(picks[3],1))
+   else break end
+  end
+ end
  -- P1 (ревью Codex): бюджет по актам. Акты карточек (повороты Composer) иногда оставляют второму
  -- акту одно предложение. Мягкая правка: у акта 2 не меньше 2 событий — берём первое событие акта 3
  -- (если там останется ≥2) или последнее событие акта 1 (если там останется ≥1). Порядок не меняется.
  while #picks[2]<2 do
-  if #picks[3]>2 then table.insert(picks[2],table.remove(picks[3],1))
-  elseif #picks[1]>1 then table.insert(picks[2],1,table.remove(picks[1]))
+  if #picks[3]>2 or (#picks[2]==0 and #picks[3]>1) then table.insert(picks[2],table.remove(picks[3],1))
+  elseif #picks[1]>1 or (#picks[2]==0 and #picks[1]>0) then table.insert(picks[2],1,table.remove(picks[1]))
   else break end
  end
  if opt.legacy then
@@ -1401,6 +1463,9 @@ function M.render(W,b,opt)
     if t2~='' then parts[#parts+1]=t2 SR.closed=(SR.closed or 0)+#miss end if le2 then pe,ps=le2,ls2 end end
    nextSentence(SR) parts[#parts+1]=epilogue(SR,pe)
   end
+  -- пустой акт (мир, где за прогон почти ничего не случилось — у книги 0–1 карточки): честная фраза
+  -- о затишье, а не пустой абзац (tools/e4/render_all.lua ловит пустые акты)
+  if #parts==0 then nextSentence(SR) parts[1]='Время шло, но ни '..H.name..', ни '..V.name..' так и не '..'решились на первый шаг.' end
   syn[act]=table.concat(parts,' ')
  end
  b.prose={cards=out,synopsis=syn,links={cards=cardLinks,synopsis=SR.links},

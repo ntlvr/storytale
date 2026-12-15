@@ -1024,6 +1024,7 @@ end
 ACT.crown=function(W,a,s)
  local cr=W.byKey.crown
  if cr.holder~=a.id then return end
+ local g0=U.main(a) if g0 and g0.sword and W.items[g0.sword].holder~=a.id then return end -- связь sword: нужен и меч
  local old=W.rulerId and W.agents[W.rulerId]
  if old and old.alive and not old.jailed then return end
  W.rulerId=a.id
@@ -1039,6 +1040,9 @@ end
 
 ACT.rite=function(W,a,s)
  for _,k in ipairs({'scroll','relic'}) do if W.byKey[k].holder~=a.id then return end end
+ -- связь sword (e4world): Меч Рассвета в составе цели — без него врата не открыть
+ do local g0=U.main(a) local sw=W.byKey.sword
+  if g0 and g0.items and sw then for _,x in ipairs(g0.items) do if x==sw.id and sw.holder~=a.id then return end end end end
  -- E4.4 rival: ритуалу нужен и Эликсир (он в составе цели) — без него не начать, а ритуал его выпьет.
  local g=U.main(a) local cure=W.byKey.cure local eats=false
  if g and g.items then for _,x in ipairs(g.items) do if x==cure.id then eats=true end end end
@@ -1073,6 +1077,9 @@ ACT.slay=function(W,a,s)
     e.kind='slay' e.tags={'финал','конфликт'}
     e.text=N(a)..' '..G(a,'сразил','сразила')..' '..m.gen..' '..m.name..' Мечом Рассвета '..L.inn..'.'
     for _,y in ipairs(W.agents) do if y.alive then M.learn(W,y,'monster:dead',a.id,id,nil) end end
+    -- связь woke: чудовища нет — стража возвращается в замок (переворот снова труден)
+    if W.guardsAway then local pw=W.locs[W.guardsAway] pw.guards=true W.guardsAway=nil
+     M.ev(W,'clock','Чудовища больше нет, и стража вернулась '..pw.to..'.',{cause={id},tags={}}) end
     return
    end
   else

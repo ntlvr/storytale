@@ -273,6 +273,10 @@ P.premise={
   {id='path',  text='Эликсир заперт в королевской сокровищнице, а злодей метит на трон',requires={hero='cure',villain='usurp'},fx={{op='link',v='path'}}},
   {id='path',  text='Эликсир сварят только из воды Чаши Рассвета, а Чаша нужна злодею',requires={hero='cure',villain='rite'},fx={{op='link',v='path'}}},
   {id='witness',text='сестра видела злодея за тёмным делом: выздоровеет — заговорит',requires={hero='cure'},fx={{op='link',v='witness'}}},
+  -- Блок P1 ревью Codex 15.12: «дракон и заговор живут в разных книгах» — связь для героя-защитника.
+  {id='sword', text='Меч Рассвета нужен и советнику: без него коронация не признается',requires={hero='slay',villain='usurp'},fx={{op='link',v='sword'}}},
+  {id='sword', text='Меч Рассвета нужен и некроманту: им открывают врата мёртвых',requires={hero='slay',villain='rite'},fx={{op='link',v='sword'}}},
+  {id='woke',  text='чудовище разбудил советник: пока оно жжёт деревни, стража далеко от трона',requires={hero='slay',villain='usurp'},fx={{op='link',v='woke'}}},
  }},
  {id='tie',ask='И есть одно обстоятельство…',options={
   {id='confidant',text='у злодея есть наперсник, который знает его тайну',fx={{op='confidant'}}},
