@@ -28,12 +28,16 @@ end
 
 local TAGS={'интрига','обман','предательство','конфликт','расследование','сделка','финал'}
 
+-- Значимое событие: не переход и не рутина (пустой обыск, «не знает», отказ и т.п. — флаг
+-- e.routine ставит e4act/e4sim). Доля значимых — главная метрика сжатого журнала.
+local function sig(e) return e.kind~='arrive' and e.kind~='depart' and not e.routine end
+
 -- Журнал мира для чтения человеком.
 local function text(W)
  local L={}
  local function p(s) L[#L+1]=s end
  local function nm(a) return a.name..' ('..a.title..')' end
- p('МИР '..W.seed..' · '..W.pack.title..' · '..#W.locs..' локаций, '..#W.agents..' персонажей')
+ p('МИР '..W.seed..' · '..W.pack.title..' · карта '..W.N..'×'..W.N..', '..#W.locs..' локаций, '..#W.agents..' персонажей · Креативность '..W.creativity..', Персонажи '..W.characters)
  p('')
  p('ЛОКАЦИИ')
  for _,l in ipairs(W.locs) do local c,r=U.cr(l.cell) p(string.format('  %-30s %-10s клетка %d,%d',l.nom,l.label,c+1,r+1)) end
@@ -48,10 +52,13 @@ local function text(W)
  for _,c in ipairs(W.contra) do p('  • '..c) end
  p('')
  p('ЖУРНАЛ (в [скобках] — то, чего персонажи не знают)')
- local last=-1
+ -- Сжатый журнал: рутина (переходы, пустые обыски, «не знает», отказы) не печатается строкой,
+ -- а копится и выводится одной строкой «… N шагов рутины» перед следующим значимым событием.
+ local rout=0
  for _,e in ipairs(W.events) do
-  if e.kind~='arrive' then
-   if e.t~=last then last=e.t end
+  if e.kind~='arrive' and not sig(e) then rout=rout+1
+  elseif e.kind~='arrive' then
+   if rout>0 then p(string.format('       … %d %s рутины (переходы, пустые обыски, отказы)',rout,rout%10==1 and rout%100~=11 and 'шаг' or ((rout%10>=2 and rout%10<=4 and (rout%100<10 or rout%100>=20)) and 'шага' or 'шагов'))) rout=0 end
    local tg={} for _,t in ipairs(e.tags) do if t~='путь' then tg[#tg+1]=t end end
    p(string.format('т.%03d  %s%s%s',e.t,e.text,e.note and (' ['..e.note..']') or '',#tg>0 and ('  #'..table.concat(tg,' #')) or ''))
   end
@@ -73,13 +80,13 @@ end
 
 -- Данные мира для просмотрщика.
 local function data(W)
- local d={seed=W.seed,title=W.pack.title,cells={},locs={},agents={},items={},events={},frames={},contra=W.contra,tags=W.stats.tags}
+ local d={seed=W.seed,N=W.N,creativity=W.creativity,characters=W.characters,metrics=W.metrics,title=W.pack.title,cells={},locs={},agents={},items={},events={},frames={},contra=W.contra,tags=W.stats.tags}
  for id,c in ipairs(W.map.cells) do d.cells[id]={c.terrain,c.road and 1 or 0,c.loc or 0} end
  for _,l in ipairs(W.locs) do d.locs[l.id]={nom=l.nom,type=l.type,label=l.label,cell=l.cell} end
  for _,a in ipairs(W.agents) do d.agents[a.id]={name=a.name,title=a.title,role=a.role,sex=a.sex,goal=a.goals0,home=a.home,t=a.t,goals={}}
   for _,g in ipairs(a.goals) do table.insert(d.agents[a.id].goals,{text=g.text or g.kind,done=g.done and true or false,at=g.doneAt or 0}) end end
  for _,it in ipairs(W.items) do d.items[it.id]={nom=it.nom,kind=it.kind,story=it.story,authentic=it.authentic} end
- for _,e in ipairs(W.events) do d.events[e.id]={e.t,e.kind,e.text,e.note or '',e.tags,e.who or 0,e.whom or 0,e.cause or {}} end
+ for _,e in ipairs(W.events) do d.events[e.id]={e.t,e.kind,e.text,e.note or '',e.tags,e.who or 0,e.whom or 0,e.cause or {},sig(e) and 1 or 0} end
  for i,f in ipairs(W.frames) do
   local fa={} for id,x in ipairs(f.a) do fa[id]=x end
   local fi={} for id,x in ipairs(f.i) do fi[id]=x end
@@ -89,12 +96,38 @@ local function data(W)
  return d
 end
 
-local function run1(seed,ticks)
- local W=E4.world(seed)
+-- Навыки автора по миру (итерация 2): чтобы в 20 мирах были все размеры. Креативность (размер
+-- карты/локаций) и Персонажи (число и глубина лиц) идут разными циклами, пары не повторяются.
+-- opts=nil (режим --check) → оба навыка по 50.
+local CRE={10,30,50,70,90} local CHR={50,90,10,70,30}
+local function skills(seed) local k=(seed-1)%5+1 local m=math.floor((seed-1)/5)%5
+ return {creativity=CRE[k],characters=CHR[(k+m-1)%5+1]} end
+
+
+-- Метрики мира: доля значимых строк (от всех, кроме прибытий), предательства, плотность значимых
+-- по четвертям тактов. Вход: W после симуляции. Выход: {share, betray, q={…4}, sig, all}.
+local function metrics(W,ticks)
+ -- move — сколько строк журнала занимают уходы в дорогу (depart): их показываем и вторую долю «без переходов».
+ local m={sig=0,all=0,move=0,betray=W.stats.tags['предательство'] or 0,q={0,0,0,0}}
+ local qn=math.max(1,math.ceil((ticks or 100)/4))
+ for _,e in ipairs(W.events) do if e.kind~='arrive' then
+  m.all=m.all+1
+  if e.kind=='depart' then m.move=m.move+1 end
+  if sig(e) then m.sig=m.sig+1 local q=math.min(4,math.floor(math.max(0,e.t-1)/qn)+1) m.q[q]=m.q[q]+1 end
+ end end
+ m.share=m.all>0 and m.sig/m.all or 0
+ return m
+end
+
+local function run1(seed,ticks,opts)
+ local W=E4.world(seed,nil,opts)
  for _,a in ipairs(W.agents) do a.goals0=a.goals[1] and a.goals[1].text or '' a.gold0=a.gold end
  E4.simulate(W,seed,nil,ticks)
  return W
 end
+
+-- Отпечаток одного мира (для проверки детерминизма между процессами, см. --check).
+if arg[1]=='--fp' then print(E4.fingerprint(run1(tonumber(arg[2]),100,skills(tonumber(arg[2]))))) os.exit(0) end
 
 if arg[1]=='--check' then
  -- 1) тот же вход → тот же журнал; 2) вмешательство меняет журнал только с такта вмешательства.
@@ -102,6 +135,13 @@ if arg[1]=='--check' then
  for seed=1,5 do
   local a,b=E4.fingerprint(run1(seed)),E4.fingerprint(run1(seed))
   if a~=b then ok=false print('НЕ детерминирован: мир '..seed) end
+ end
+ -- 1б) Между процессами: LuaJIT 2.1 солит хэш строк случайно, и обход pairs() по строковым ключам
+ -- в разных запусках идёт в разном порядке. Два отдельных процесса должны дать тот же отпечаток.
+ local function fp(seed) local h=io.popen('"'..arg[-1]..'" "'..arg[0]..'" --fp '..seed) local s=h:read('*a') h:close() return s end
+ for _,seed in ipairs({2,7,12}) do
+  local a,b=fp(seed),fp(seed)
+  if a~=b or a=='' then ok=false print('НЕ детерминирован между процессами: мир '..seed) end
  end
  local W1=run1(3)
  local W2=E4.world(3) for _,a in ipairs(W2.agents) do a.goals0='' a.gold0=0 end
@@ -119,19 +159,25 @@ local ticks=tonumber(arg[3]) or 100
 os.execute('mkdir -p "'..out..'"')
 local all={} local sum={}
 local total={}
+local M4={q={0,0,0,0},sig=0,all=0,move=0,betray=0,bw=0}
 for seed=1,n do
- local W=run1(seed,ticks)
+ local W=run1(seed,ticks,skills(seed))
+ local m=metrics(W,ticks) W.metrics=m
+ for k=1,4 do M4.q[k]=M4.q[k]+m.q[k] end M4.sig=M4.sig+m.sig M4.all=M4.all+m.all M4.betray=M4.betray+m.betray M4.move=M4.move+m.move
+ if m.betray>0 then M4.bw=M4.bw+1 end
  local f=io.open(string.format('%s/world-%02d.txt',out,seed),'w') f:write(text(W)) f:close()
  all[#all+1]=data(W)
  local row={} for _,t in ipairs(TAGS) do row[#row+1]=string.format('%3d',W.stats.tags[t] or 0) total[t]=(total[t] or 0)+(W.stats.tags[t] or 0) end
  local h=W.agents[1] local v=W.agents[2]
- sum[#sum+1]=string.format('мир %02d  %s  | событий %4d | герой: %s; злодей: %s',seed,table.concat(row,' '),#W.events,
+ sum[#sum+1]=string.format('мир %02d кр%2d пс%2d %dx%d %2dл %da | %s | знач %3d%% | четв %s | герой: %s; злодей: %s',seed,W.creativity,W.characters,W.N,W.N,#W.locs,#W.agents,table.concat(row,' '),math.floor(m.share*100+.5),table.concat(m.q,'/'),
   W.stats.goals[1].done and 'цель✓' or (h.alive and (h.jailed and 'темница' or '—') or 'погиб'),
   W.stats.goals[2].done and 'цель✓' or (v.alive and (v.jailed and 'темница' or '—') or 'погиб'))
 end
 local f=io.open(out..'/worlds.json','w') f:write(J(all)) f:close()
 local hdr='        '..table.concat((function() local o={} for _,t in ipairs(TAGS) do o[#o+1]=t:sub(1,6) end return o end)(),' ')
 local tot={} for _,t in ipairs(TAGS) do tot[#tot+1]=t..' '..total[t] end
-local s=hdr..'\n'..table.concat(sum,'\n')..'\nВСЕГО: '..table.concat(tot,', ')
+local s=hdr..'\n'..table.concat(sum,'\n')..'\nВСЕГО: '..table.concat(tot,', ')..
+ string.format('\nМЕТРИКИ: значимых строк %d%% (%d из %d), без учёта переходов %d%%; предательств %.1f на мир, миров с предательством %d из %d; значимых по четвертям тактов %s',
+  math.floor(M4.sig/math.max(1,M4.all)*100+.5),M4.sig,M4.all,math.floor(M4.sig/math.max(1,M4.all-M4.move)*100+.5),M4.betray/n,M4.bw,n,table.concat(M4.q,' / '))
 f=io.open(out..'/summary.txt','w') f:write(s) f:close()
 print(s)

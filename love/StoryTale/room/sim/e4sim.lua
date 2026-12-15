@@ -32,6 +32,7 @@ local CHAT=.6      -- шанс разговора двоих на клетке =
 local ARREST=.5    -- шанс, что стража на охраняемой локации схватит разыскиваемого за такт
 local BRIBE=6      -- столько монет стоит откупиться от стражи
 local JAIL=25      -- срок за кражу/разбой; за заговор и убийство — бессрочно
+local PATROL=.12   -- шанс дозора схватить разыскиваемого за такт в поселении без стражи
 
 -- Какие знания можно пересказывать в болтовне (долги, «улика у меня» и т.п. — тайна).
 local SHARE={it=true,pos=false,goal=true,killer=true,thief=true,assault=true,dead=true,wanted=true,seeks=true,liar=true}
@@ -79,7 +80,7 @@ local function perceive(W,a)
  end
  -- Пропажи из рук: вор срезал/украл — жертва замечает на своём следующем такте.
  if a.lost then
-  for it,info in pairs(a.lost) do
+  for _,it in ipairs(U.keys(a.lost)) do local info=a.lost[it]
    local item=W.items[it]
    if item.holder~=a.id and W.tick>info.t then
     a.lost[it]=nil
@@ -113,6 +114,21 @@ end
 -- CHAT·(болтливость_1+болтливость_2)/2 делятся по одному самому свежему факту.
 -- Свою тайну и нужную себе вещь не выдают; бесчестный о нужной вещи врёт.
 --------------------------------------------------------------------------------
+-- Важен ли факт k слушателю l: нужна ли ему вещь (it), ищет ли он этого человека (pos — есть цель
+-- против него), касается ли его чужой интерес (seeks — ищут то, что у него или что нужно ему).
+-- Неважное про людей не пересказывают вовсе (pickFact), неважное про вещи — рутина (chat).
+local function matters(W,l,k)
+ local kind,rest=k:match('^(%a+):(.*)$')
+ local id=tonumber(rest:match('^(%d+)'))
+ if kind=='it' then
+  -- Наводка: бесчестному (честность < 0,35) важна любая ценная вещь (≥ 10 мон.) — её можно украсть.
+  return Mind.goalNeeds(l,id) or (l.t.honesty<.35 and W.items[id].value>=10 and W.items[id].holder~=l.id)
+ end
+ if kind=='pos' then for _,g in ipairs(l.goals) do if not g.done and g.target==id then return true end end return false end
+ if kind=='seeks' then local it=tonumber(rest:match(':(%d+)$')) return it and (W.items[it].holder==l.id or Mind.goalNeeds(l,it)) end
+ return true
+end
+
 local function pickFact(W,s,l)
  local best,bk,bt
  for _,k in ipairs(U.keys(s.bel)) do
@@ -124,11 +140,15 @@ local function pickFact(W,s,l)
    local fresh=not lb or (lb.v~=b.v and lb.t<b.t)
    local ok=fresh
    if s.said[l.id..'|'..k]==(b.lie and 'lie' or tostring(b.v)) then ok=false end -- уже говорил ему это
-   if kind=='goal' or kind=='killer' or kind=='thief' or kind=='assault' or kind=='wanted' then
+   if kind=='goal' or kind=='killer' or kind=='thief' or kind=='assault' or kind=='wanted' or kind=='liar' then
     if id==s.id or (s.rel[id] or 0)>.5 then ok=false end -- себя и друзей не сдают
     if id==l.id then ok=false end
    end
    if kind=='seeks' and tonumber(rest:match('^(%d+)'))==l.id then ok=false end
+   if kind=='pos' and not matters(W,l,k) then ok=false end
+   -- Неважное про вещи пересказывают изредка (30%): сплетни разносят знание дальше по цепочке,
+   -- но не забивают журнал. Бросок по такту и паре — детерминирован.
+   if kind=='it' and ok and ok~='lie' and not matters(W,l,k) and U.roll(W.simSeed,W.tick,'idle',s.id,l.id,id)>.3 then ok=false end
    if kind=='it' and Mind.needs(W,s,id) then ok=(s.said[l.id..'|'..k]~='lie') and 'lie' or false end
    if ok and (not bt or b.t>bt) then best,bk,bt=b,k,b.t if ok=='lie' then best={lie=true} end end
   end
@@ -149,13 +169,77 @@ local function chat(W,s,l)
   if not lie then return end
  end
  s.said[l.id..'|'..k]=(b and b.lie) and 'lie' or tostring(v)
- local id=Act.ev(W,'chat',N(s)..' '..U.g(s,'рассказал','рассказала')..' '..N(l,'d')..': '..Act.factText(W,k,v)..'.',{who=s.id,whom=l.id,loc=s.loc,tags=lie and {'обман'} or {},cause=(b and b.ev and b.ev>0) and {b.ev} or nil,note=lie and 'ложь: сбивает со следа' or nil})
+ local ck=k:match('^(%a+)')
+ local routine=not lie and (ck=='it' or ck=='pos' or ck=='seeks') and not matters(W,l,k)
+ local id=Act.ev(W,'chat',N(s)..' '..U.g(s,'рассказал','рассказала')..' '..N(l,'d')..': '..Act.factText(W,k,v)..'.',{who=s.id,whom=l.id,loc=s.loc,tags=lie and {'обман'} or {},cause=(b and b.ev and b.ev>0) and {b.ev} or nil,note=lie and 'ложь: сбивает со следа' or nil,routine=routine})
  Act.learn(W,l,k,v,id,s,{lie=lie,hidden=b and b.hidden})
  -- В месте сведений разговор слышит вся таверна.
  if s.loc and W.gossip[s.loc] then
   Act.addGossip(W,s.loc,{key=k,v=v,ev=id,truth=not lie,by=s.id,text=Act.factText(W,k,v)})
  end
  return true
+end
+
+--------------------------------------------------------------------------------
+-- Продать своего (итерация 2: предательство из верности против выгоды). s знает компромат на Y
+-- (замысел, убийство, кражу, нападение, тайну прошлого), но не болтает — Y ему друг (rel ≥ 0,3),
+-- наниматель или сообщник. Слушатель l охотится на Y (у l есть цель против Y) и предлагает деньги:
+-- 6 + 30% кошелька. s соглашается с шансом жадность + плата/30 − 0,7·верность − 0,3·дружба (+ давление
+-- долга казначея, e4act M.debtPressure). Предлагают один раз на пару и Y (l.asked).
+-- Вход: мир, s, l. Зовёт social() на встрече. Выход: событие в журнале и знание у l (e4act learn
+-- → react: донос, разоблачение, месть — дальше мир решает сам).
+--------------------------------------------------------------------------------
+local DIRT={goal=true,killer=true,thief=true,assault=true,secret=true}
+local function sellout(W,s,l)
+ if s.jailed or l.jailed then return end
+ for _,k in ipairs(U.keys(s.bel)) do
+  local kind,rest=k:match('^(%a+):(%d+)')
+  local y=DIRT[kind] and W.agents[tonumber(rest)]
+  local b=s.bel[k]
+  if y and y~=l and y~=s and y.alive and not b.lie and not l.asked['sell'..s.id..':'..k] then
+   -- Два вида сделки: продать факт (l его не знает) или перейти на сторону l и свидетельствовать
+   -- (l замысел уже подозревает, но доказательств нет; свидетель-сообщник = донос с доверием +0,5).
+   local turn=kind=='goal' and l.bel[k]~=nil and s.accomplice==y.id
+   if (not l.bel[k] or turn) and (kind~='goal' or (y.goals[1] and y.goals[1].secret and y.goals[1].kind==b.v)) then
+    local bond=(s.rel[y.id] or 0)>=.3 or s.accomplice==y.id or (s.employers and s.employers[y.id])
+    local hunt=false
+    for _,g in ipairs(l.goals) do if not g.done and g.target==y.id and g.kind~='usurp' then hunt=true end end
+    if bond and hunt then
+     l.asked['sell'..s.id..':'..k]=true
+     -- Плата: 6 монет + 30% кошелька, но не больше, чем есть. Бедный (меньше 4 мон.) обещает
+     -- награду правителя — в расчёте согласия она весит как 8 монет, но не платится.
+     local offer=math.min(l.gold,6+math.floor(l.gold*.3))
+     local promise=offer<4
+     local worth=promise and 8 or offer
+     local p=s.t.greed+worth/30-.7*s.t.loyalty-.3*math.max(0,s.rel[y.id] or 0)+Act.debtPressure(W,s)
+     -- Сообщник в розыске или в страхе (злодей уже под подозрением) сдаёт охотнее.
+     if s.wanted or (y.wanted) then p=p+.25 end
+     local why=(s.employers and s.employers[y.id]) and 'наниматель' or (s.accomplice==y.id and 'сообщник') or 'друг'
+     local price=promise and 'за обещанную награду' or ('за '..offer..' мон.')
+     if U.roll(W.simSeed,W.tick,'sellout',s.id,l.id,y.id)<p then
+      if not promise then l.gold=l.gold-offer s.gold=s.gold+offer end
+      local text
+      if turn then
+       text=N(s)..' '..U.g(s,'перешёл','перешла')..' на сторону '..U.decl(l.name,l.sex,'g')..' '..price..': '..U.g(s,'готов','готова')..' свидетельствовать против '..U.decl(y.name,y.sex,'g')..'.'
+      else
+       text=N(s)..' '..U.g(s,'продал','продала')..' '..N(l,'d')..' '..price..' то, что знал'..U.g(s,'','а')..(y.name:match('^[АЕЁИОУЫЭЮЯ]') and ' об ' or ' о ')..U.decl(y.name,y.sex,'p')..': '..Act.factText(W,k,b.v)..'.'
+      end
+      local id=Act.ev(W,'sellout',text,{who=s.id,whom=l.id,loc=s.loc,tags={'предательство','интрига'},note=s.name..' — '..(why=='наниматель' and U.g(s,'наёмник','наёмница') or why=='сообщник' and U.g(s,'сообщник','сообщница') or U.g(s,'друг','подруга'))..' '..U.decl(y.name,y.sex,'g'),cause=(b.ev and b.ev>0) and {b.ev} or nil})
+      if turn then
+       s.rel[y.id]=-.2 s.rel[l.id]=math.max(s.rel[l.id] or 0,.4) s.turned=y.id
+       Act.pushGoal(s,{kind='report',target=y.id,crime='goal',text='свидетельствовать против '..U.decl(y.name,y.sex,'g'),react=true},1)
+      else
+       Act.learn(W,l,k,b.v,id,s,{hidden=b.hidden})
+      end
+     else
+      s.rel[l.id]=(s.rel[l.id] or 0)-.2
+      Act.ev(W,'loyal',N(s)..' '..U.g(s,'отказался','отказалась')..' '..(turn and 'свидетельствовать' or 'выдать')..' против '..U.decl(y.name,y.sex,'g')..', хотя '..N(l)..' '..U.g(l,'предлагал','предлагала')..' '..(promise and 'награду' or (offer..' мон.'))..' ('..why..').',{who=s.id,whom=l.id,loc=s.loc,tags={'интрига'}})
+     end
+     return
+    end
+   end
+  end
+ end
 end
 
 local function social(W)
@@ -167,6 +251,8 @@ local function social(W)
   local g=cells[c]
   for i=1,#g do for j=i+1,#g do
    local a,b=g[i],g[j]
+   -- Охотник расспрашивает каждого встречного о своей жертве — не только в дружеской болтовне.
+   sellout(W,a,b) sellout(W,b,a)
    if (a.rel[b.id] or 0)>=-.4 and (b.rel[a.id] or 0)>=-.4 then
     local p=CHAT*(a.t.talk+b.t.talk)/2
     if U.roll(W.simSeed,W.tick,'chat',a.id,b.id)<p then
@@ -218,10 +304,18 @@ local function guards(W)
  if not R or not R.alive or R.jailed then return end
  local power=nil for _,l in ipairs(W.locs) do if l.vault then power=l end end
  for _,a in ipairs(W.agents) do
-  if a.alive and not a.jailed and a.wanted and a~=R and a.loc and W.locs[a.loc].guards then
-   if U.roll(W.simSeed,W.tick,'arrest',a.id)<ARREST then
+  if a.sheltered and a.loc~=a.sheltered then a.sheltered=nil end
+  -- Дозоры: в поселениях (жильё, таверны) без стражи хватают реже (PATROL), в убежище под защитой
+  -- хозяина и в диких опасных местах — нет.
+  local L=a.loc and W.locs[a.loc]
+  local chance=L and (L.guards and ARREST or ((L.type=='home' or L.type=='info' or (L.type=='refuge' and not a.sheltered)) and PATROL or 0)) or 0
+  -- Подкупленный дозор 8 тактов «не видит» того же человека (a.paidOff), иначе взятки шли бы каждый такт.
+  if a.paidOff and a.paidOff>W.tick then chance=0 end
+  if a.alive and not a.jailed and a.wanted and a~=R and chance>0 then
+   if U.roll(W.simSeed,W.tick,'arrest',a.id)<chance then
     if a.gold>=BRIBE and a.t.honesty<.6 then
      a.gold=a.gold-BRIBE
+     a.paidOff=W.tick+8
      Act.ev(W,'bribe',N(a)..' '..U.g(a,'сунул','сунула')..' стражникам '..BRIBE..' мон. и '..U.g(a,'ушёл','ушла')..' '..W.locs[a.loc].inn..' безнаказанно.',{who=a.id,loc=a.loc,tags={'интрига'}})
     else
      local minor=a.wanted:match('кража') or a.wanted:match('разбой')
@@ -235,6 +329,14 @@ local function guards(W)
      end
      a.cell=power.cell a.loc=power.id
      if R.accuse then R.accuse[a.id]=nil end
+     -- Схваченный наёмник выдаёт нанимателей (кроме тех, кому верен: rel > 0,5).
+     for _,eid in ipairs(U.keys(a.employers or {})) do
+      local e=W.agents[tonumber(eid)]
+      if e.alive and not e.jailed and e~=R and (a.rel[e.id] or 0)<=.5 then
+       local d=Act.ev(W,'confess','На допросе '..N(a)..' '..U.g(a,'выдал','выдала')..' нанимателя: '..N(e)..'.',{who=a.id,whom=e.id,tags={'предательство','интрига'},cause={id}})
+       R.accuse=R.accuse or {} R.accuse[e.id]='наём вора, выдал'..U.g(a,'','а')..' '..N(a)
+      end
+     end
      for _,y in ipairs(W.agents) do if y.alive and (y.cell==power.cell or y==R) then Act.learn(W,y,'pos:'..a.id,-1,id,nil) end end
      for _,l in ipairs(W.locs) do if l.type=='info' then Act.addGossip(W,l.id,{key='wanted:'..a.id,v=true,ev=id,truth=true,text=N(a,'a')..' бросили в темницу'}) end end
     end
@@ -249,6 +351,86 @@ end
 
 -- Приказ правителя по обвинению (подложное письмо помечаем: схваченный будет невиновен).
 -- (Сам приказ — действие decree в e4act; здесь только пометка правды для журнала.)
+
+--------------------------------------------------------------------------------
+-- Часы мира (итерация 2): сроки из W.clock (e4world, pack.clocks). Срок прошёл — цель
+-- проваливается, и у персонажа появляется новая (e4act M.nextGoal).
+--------------------------------------------------------------------------------
+local function fail(W,a,kind)
+ for _,g in ipairs(a.goals) do if g.kind==kind and not g.done then g.done=true g.failed=true Act.nextGoal(W,a,g,'fail') return true end end
+end
+function M.clocks(W)
+ local C,t=W.clock,W.tick
+ local V,H,R0=W.byRole.villain,W.byRole.hero,W.byRole.ruler
+ if C.feast==t then
+  if R0.alive and not R0.jailed and W.rulerId==R0.id then
+   Act.ev(W,'clock','Праздник Урожая: '..N(R0)..' '..U.g(R0,'назвал','назвала')..' наследника. Путь к трону для заговорщика закрыт.',{who=R0.id,tags={'финал'}})
+   if V.alive then fail(W,V,'usurp') end
+  else
+   Act.ev(W,'clock','Праздник Урожая не состоялся: '..(W.rulerId==R0.id and 'трон пустует' or 'на троне другой')..'.',{tags={}})
+  end
+ end
+ if C.rite then
+  if t==C.rite then Act.ev(W,'clock','Наступила Ночь Пепла: '..W.pack.riteWindow..' тактов, когда возможен ритуал.',{tags={}}) end
+  if t==C.rite+W.pack.riteWindow+1 and not W.doom then
+   Act.ev(W,'clock','Ночь Пепла прошла, ритуал не состоялся.',{tags={'финал'}})
+   if V.alive then fail(W,V,'rite') end
+  end
+ end
+ if C.debt==t then
+  local k=W.byRole.keeper
+  local g if k then for _,x in ipairs(k.goals) do if x.kind=='debt' then g=x end end end
+  if k and k.alive and g and not g.paid and g.to then
+   local cr=W.agents[g.to] local R=W.rulerId and W.agents[W.rulerId]
+   if cr.alive and R and R.alive and R~=k then
+    local id=Act.ev(W,'clock','Срок долга вышел: '..N(cr)..' '..U.g(cr,'донёс','донесла')..' '..N(R,'d')..', что '..N(k)..' '..U.g(k,'запустил','запустила')..' руку в казну.',{who=cr.id,whom=k.id,tags={'конфликт','интрига'}})
+    R.accuse=R.accuse or {} R.accuse[k.id]='растрата'
+    g.done=true g.failed=true
+   end
+  end
+ end
+ if C.sick then
+  local cure=W.byKey.cure
+  local saved=cure and cure.loc==H.home and not cure.holder
+  if t==C.sick-20 and not saved and H.alive then
+   H.t.honesty=math.max(.3,H.t.honesty-.35)
+   Act.ev(W,'clock','Сестре '..N(H,'g')..' хуже. В отчаянии '..N(H)..' готов'..U.g(H,'','а')..' на то, о чём раньше не думал'..U.g(H,'','а')..'.',{who=H.id,tags={'конфликт'},note='честность героя падает'})
+  end
+  if t==C.sick and not saved then
+   Act.ev(W,'clock','Сестра '..N(H,'g')..' умерла, не дождавшись Эликсира.',{who=H.id,tags={'финал'}})
+   if H.alive then fail(W,H,'place') end
+  end
+ end
+end
+
+--------------------------------------------------------------------------------
+-- Обещания «заплачу потом» (e4act ACT.promise): в срок честный платит, бесчестный — нет.
+-- Платит с шансом честность + 0,35, если хватает монет. Обманутый: rel −1, хочет вернуть вещь,
+-- и теперь у него есть рычаг (долг) — может давить или вымогать.
+--------------------------------------------------------------------------------
+function M.promises(W)
+ for _,a in ipairs(W.agents) do
+  if a.promises then
+   for _,xid in ipairs(U.keys(a.promises)) do
+    local pr=a.promises[xid] local x=W.agents[tonumber(xid)]
+    if not pr.refused and not pr.done and W.tick>=pr.due and a.alive and not a.jailed then
+     pr.done=true
+     if a.gold>=pr.price and U.roll(W.simSeed,W.tick,'keep',a.id,x.id)<a.t.honesty+.35 then
+      a.gold=a.gold-pr.price x.gold=x.gold+pr.price
+      Act.ev(W,'pay',N(a)..' '..U.g(a,'расплатился','расплатилась')..' с '..N(x,'i')..', как обещал'..U.g(a,'','а')..'.',{who=a.id,whom=x.id,tags={'сделка'},cause={pr.ev}})
+      x.rel[a.id]=(x.rel[a.id] or 0)+.2
+     else
+      local id=Act.ev(W,'broken',N(a)..' не '..U.g(a,'заплатил','заплатила')..' '..N(x,'d')..', как обещал'..U.g(a,'','а')..'.',{who=a.id,whom=x.id,item=pr.item,tags={'обман','предательство'},cause={pr.ev}})
+      x.rel[a.id]=-1
+      x.bel['debt:'..a.id]={v=x.id,t=W.tick,ev=id}
+      local it=W.items[pr.item]
+      if it and not it.gone and it.holder~=x.id then Act.pushGoal(x,{kind='own',item=it.id,text='вернуть '..it.acc..' у обманщика',react=id},1) Act.learn(W,x,'it:'..it.id,it.holder and 'a'..it.holder or 'l'..(it.loc or 0),id,nil) end
+     end
+    end
+   end
+  end
+ end
+end
 
 --------------------------------------------------------------------------------
 -- После ритуала Пепла мёртвые бродят по земле: каждый вне стен (не в убежище и не в месте
@@ -316,6 +498,7 @@ end
 function M.run(W,simSeed,interventions,ticks)
  ticks=ticks or M.TICKS
  W.simSeed=simSeed or 1
+ U.N=W.N or U.N
  W.rulerId=W.byRole.ruler.id
  W.frames={}
  for _,a in ipairs(W.agents) do a.heard={} a.searched={} a.told={} a.said={} a.asked=a.asked or {} end
@@ -328,7 +511,8 @@ function M.run(W,simSeed,interventions,ticks)
  -- опального рыцаря стража хватает при появлении (изгнан под страхом темницы)
  if W.byRole.exile then local x=W.byRole.exile x.wanted='изгнание' x.bel['wanted:'..x.id]={v=true,t=0,ev=0} end
  W.goalDone=function(W,a,g)
-  Act.ev(W,'goal',N(a)..': цель достигнута — '..(g.text or g.kind)..'.',{who=a.id,tags=(g==a.goals[#a.goals] or not g.react) and {'финал'} or {}})
+  Act.ev(W,'goal',N(a)..': цель достигнута — '..(g.text or g.kind)..'.',{who=a.id,tags=(g.main or g.main2) and {'финал'} or {}})
+  if g.main or g.main2 then Act.nextGoal(W,a,g,'done') end
  end
  W.tick=0
  Act.ev(W,'start','Мир «'..W.pack.title..'», зерно '..W.seed..'. Начало.',{tags={}})
@@ -336,6 +520,8 @@ function M.run(W,simSeed,interventions,ticks)
  for t=1,ticks do
   W.tick=t
   M.intervene(W,interventions)
+  M.clocks(W)
+  M.promises(W)
   local order={}
   for _,a in ipairs(W.agents) do order[#order+1]=a end
   table.sort(order,function(x,y) return U.roll(W.simSeed,t,'ord',x.id)<U.roll(W.simSeed,t,'ord',y.id) end)
@@ -370,7 +556,7 @@ function M.stats(W)
  for _,a in ipairs(W.agents) do
   local g=a.goals[1]
   for _,x in ipairs(a.goals) do if x.main then g=x break end end
-  local done=g and (g.done or (Mind.goalStep(W,a,g)==true)) or false
+  local done=g and not g.failed and (g.done or (Mind.goalStep(W,a,g)==true)) or false
   if g and g.keep then local it=W.items[g.item] done=(it.loc==g.loc and not it.holder and not it.gone) end
   s.goals[a.id]={done=done,text=g and g.text or '',alive=a.alive,jailed=a.jailed and true or false}
  end
