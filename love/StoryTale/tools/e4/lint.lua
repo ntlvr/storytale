@@ -63,6 +63,35 @@ for i=1,#arg do
   local v={} for _,k in ipairs(KEYS) do v[#v+1]=string.format('%'..#KN[k]..'d',tot[part][k]) end
   print(string.format('%-6s %-9s %s','ВСЕГО',part=='syn' and 'синопсис' or 'карточки',table.concat(v,' | ')))
  end
+ -- Блок 4: одна фраза в разных книгах (PV: «Но тихой жизнь оставалась недолго» стояла в каждой).
+ -- Фраза = 5 слов подряд в синопсисе; считаем, в скольких книгах она есть. Фразы с именем
+ -- собственным (слово с заглавной не в начале предложения: Свиток Пепла, имена) не считаем — их
+ -- повтор задан замыслом, а не слогом. Печатаем число фраз в 3+ книгах и до 6 самых частых.
+ do
+  local books=parse(path) local inBooks={}
+  local LOW={} -- нижний регистр кириллицы по 2 байтам: А..Я → а..я, Ё → ё
+  local function low(w) return (w:gsub('\xD0([\x90-\xAF])',function(c) local b=c:byte() if b<0xA0 then return '\xD0'..string.char(b+0x20) end return '\xD1'..string.char(b-0x20) end):gsub('\xD0\x81','\xD1\x91')) end
+  for _,bk in ipairs(books) do
+   local seen={}
+   for sent in table.concat(bk.syn,' '):gmatch('[^%.!?]+') do
+    local ws={} local k=0
+    for w in sent:gmatch('[\xD0\xD1A-Za-z][\xD0\xD1\x80-\xBFA-Za-z%-]*') do
+     k=k+1
+     local proper=k>1 and low(w)~=w
+     ws[#ws+1]={w=low(w),p=proper}
+    end
+    for i=1,#ws-4 do
+     local ok=true local t={}
+     for j=i,i+4 do if ws[j].p then ok=false end t[#t+1]=ws[j].w end
+     if ok then local f=table.concat(t,' ') if not seen[f] then seen[f]=true inBooks[f]=(inBooks[f] or 0)+1 end end
+    end
+   end
+  end
+  local top={} for f,c in pairs(inBooks) do if c>=3 then top[#top+1]={f,c} end end
+  table.sort(top,function(x,y) if x[2]~=y[2] then return x[2]>y[2] end return x[1]<y[1] end)
+  print(string.format('одна фраза в разных книгах (5 слов, синопсис, 3+ книг из %d): %d',#books,#top))
+  for i=1,math.min(6,#top) do print(string.format('  %d кн.: «%s»',top[i][2],top[i][1])) end
+ end
  -- примеры (первые 12) — что именно ловит линтер
  if os.getenv('LINT_EX') then
   for _,b in ipairs(parse(path)) do local r=Prose.lint(table.concat(b.syn,' '),{names=names})
