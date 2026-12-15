@@ -149,7 +149,8 @@ local ITEM={
 -- (синопсис; список карточек). Вход: мир W, счёт упоминаний (эпизодичность). Выход: таблица R.
 --------------------------------------------------------------------------------
 local function reader(W,count)
- return {W=W,intro={},items={},count=count or {},last=nil,lastPron=false,prev={},cur={},links={},motive={},tw=0}
+ return {W=W,intro={},items={},count=count or {},last=nil,lastPron=false,prev={},cur={},links={},motive={},tw=0,
+  motKnown={},state={},jailEv={},trace={},contViol=0,rendered={}}
 end
 -- Начать новое предложение: названные в текущем становятся «прошлыми».
 local function nextSentence(R) R.prev=R.cur R.cur={} R.curSubj=nil R.curItem={} end
@@ -320,8 +321,10 @@ end
 T.death=function(X) local a=X.a local W=X.R.W
  local byPoison=false for _,c in ipairs(X.e.cause or {}) do local x=W.events[c] if x and x.kind=='poison' then byPoison=true end end
  if byPoison then return {s='Яд сделал своё дело: '..X.S(a,'nom')..' '..G(a,'умер','умерла')..(X.inn and (' '..X.inn) or '')..'.',subj=a} end
- local by=X.e.text:match('погиб') and true
- return {p=(by and G(a,'погиб','погибла') or ('внезапно '..G(a,'скончался','скончалась')))..(X.inn and (' '..X.inn) or '')}
+ if X.e.text:find('погиб',1,true) then
+  local k=X.e.whom and W.agents[X.e.whom]
+  return {p=G(a,'погиб','погибла')..(k and (' от руки '..X.S(k,'gen')) or '')..(X.inn and (' '..X.inn) or '')} end
+ return {p='внезапно '..G(a,'скончался','скончалась')..(X.inn and (' '..X.inn) or '')}
 end
 T.fight=function(X) local a,y,t=X.a,X.y,X.e.text
  if not y then return nil end
@@ -423,6 +426,10 @@ T.show=function(X) local a,y,W=X.a,X.y,X.R.W if not y or not X.it then return ni
  if X.e.text:find('не повер',1,true) then return {p=head..', но '..X.S(y,'nom')..' не '..G(y,'поверил','поверила'),fail=true} end
  return {p=head..', и '..X.S(y,'nom')..' '..G(y,'поверил','поверила')}
 end
+T.release=function(X) local a=X.a
+ if X.v(2)==1 then return {p=G(a,'вышел','вышла')..' из темницы'} end
+ return {p=G(a,'вырвался','вырвалась')..' на волю'}
+end
 T.crown=function(X) local a=X.a
  if X.v(2)==1 then return {p=G(a,'возложил','возложила')..' на себя '..X.I(X.it,'acc')..', и стража '..G(a,'присягнула ему','присягнула ей')} end
  return {p=G(a,'надел','надела')..' '..X.I(X.it,'acc')..' — теперь стража служила '..G(a,'ему','ей')}
@@ -523,7 +530,46 @@ end
 -- Мотив высокого уровня (раз на лицо и акт). Вход: R, событие, агент. Выход: префикс «Ради сестры »|nil.
 -- Никогда не повторяет действие: только цель уровнем выше (сестра, трон, ритуал, месть, своя жизнь).
 --------------------------------------------------------------------------------
-local DEED={take=true,find=true,steal=true,buy=true,press=true,promise=true,swap=true,poison=true,denounce=true,hire=true,fight=true,burn=true,show=true,drop=false}
+local DEED={take=true,find=true,steal=true,buy=true,press=true,promise=true,swap=true,poison=true,denounce=true,hire=true,fight=true,burn=true,show=true,forge=true,bribe=true,sellout=true,extort=true,sell=true}
+-- МОТИВЫ по id цели (g.motive в e4world/e4act; событие несёт e.motive, пишет e4act M.ev). Раньше
+-- мотив угадывался по слову в тексте цели («Эликсир» → «спасая жизнь») и ошибался: злодей, сжигающий
+-- эликсир, чтобы свидетельница умерла, «спасал собственную жизнь». Теперь мотив — данные.
+-- Значение: список вариантов-префиксов; функция — префикс зависит от мира (кого спасает, о ком молчат).
+local MOTIVE={
+ save_sister={'Ради сестры ','Думая только о сестре, '},
+ save_self={'Спасая собственную жизнь, '},
+ silence_witness=function(W,e,a)
+  local y=e.whom and W.agents[e.whom]
+  if W.link=='witness' and e.item and W.items[e.item].key=='cure' then return 'Чтобы сестра '..U.decl(W.byRole.hero.name,W.byRole.hero.sex,'g')..' не заговорила, ' end
+  if y then return 'Чтобы '..y.name..' '..G(y,'замолчал','замолчала')..' навсегда, ' end
+  return 'Заметая следы, ' end,
+ complete_ritual={'Готовясь к ритуалу, '},
+ usurp={'Рвясь к трону, ','Ради трона '},
+ expose_plot={'Чтобы вывести заговорщика на чистую воду, '},
+ stop_rite={'Чтобы сорвать ритуал, '},
+ revenge=function(W,e,a) return G(a,'Одержимый','Одержимая')..' местью, ' end,
+ destroy_proof={'Заметая следы, '},
+ pay_debt=function(W,e,a) return G(a,'Загнанный','Загнанная')..' долгами, ' end,
+ greed={'Ради наживы ','Почуяв выгоду, '},
+ save_skin={'Спасая свою шкуру, '},
+ recover={'Желая вернуть своё, '},
+ bribed={'Соблазнившись наградой, '},
+ hire={'Отрабатывая плату, '},
+ commission={'Выполняя тайный заказ, '},
+ study={'Ради своих изысканий '},
+ guard_relic={'Оберегая святыню, '},
+ protect={'Оберегая Чашу, '},
+ clear_name={'Мечтая вернуть доброе имя, '},
+ justice={'Желая справедливости, '},
+ loyalty={'Из верности трону '},
+ spite={'Назло обидчику '},
+ rival={'Устраняя соперника, '},
+ fear={},
+}
+M.MOTIVE=MOTIVE
+-- Мотив поступка (раз на лицо и акт). Вход: R, событие, исполнитель, акт. Выход: префикс|nil.
+-- Никогда не повторяет действие: мотив — цель уровнем выше. У побочных лиц тоже: читатель должен
+-- понимать, зачем трактирщица идёт к королю (метрика motivation, M.metrics).
 local function motive(R,e,a,act)
  local W=R.W local H,V=W.byRole.hero,W.byRole.villain
  if not DEED[e.kind] then return nil end
@@ -531,26 +577,19 @@ local function motive(R,e,a,act)
  for _,c in ipairs(e.cause or {}) do local x=W.events[c]
   if x and x.note and x.note:find('^ложь') and x.whom==a.id and x.who and W.agents[x.who]~=a then
    local liar=W.agents[x.who]
+   R.motKnown[a.id]=true
    return 'Не зная, что '..ref(R,liar,'nom')..' '..G(liar,'солгал','солгала')..', ' end
  end
- if a.role=='keeper' and (e.kind=='sell' or e.kind=='buy') then return G(a,'Загнанный','Загнанная')..' долгами, ' end
- if (a~=H and a~=V) or not e.goal or not e.gmain then return nil end
- -- донос и улика и есть цель «разоблачить/остановить» — мотив повторил бы действие
- if a==H and (e.kind=='denounce' or e.kind=='show') and (e.gkind=='expose' or e.gkind=='remove') then return nil end
+ local id=e.motive
+ if not id then return nil end
  local k=a.id..':'..act if R.motive[k] then return nil end
- R.motive[k]=true
- local g=e.goal or ''
- if g:find('отомстить',1,true) or g:find('поквитаться',1,true) then return G(a,'Одержимый','Одержимая')..' местью, ' end
- if a==H then
-  if e.gkind=='place' then return (pick(W,'mh'..e.id,2)==1) and 'Ради сестры ' or 'Думая только о сестре, ' end
-  if e.gkind=='expose' then return 'Чтобы вывести заговорщика на чистую воду, ' end
-  if e.gkind=='remove' then return 'Чтобы сорвать ритуал, ' end
-  return nil
- end
- if g:find('Эликсир',1,true) then return 'Спасая собственную жизнь, ' end
- if e.gkind=='usurp' then return (pick(W,'mv'..e.id,2)==1) and 'Рвясь к трону, ' or 'Ради трона ' end
- if e.gkind=='rite' then return 'Готовясь к ритуалу, ' end
- return nil
+ -- донос и улика и есть цель «разоблачить/остановить» — мотив повторил бы действие
+ if (id=='expose_plot' or id=='stop_rite' or id=='justice' or id=='save_skin' or id=='loyalty' or id=='spite' or id=='bribed') and (e.kind=='denounce' or e.kind=='show') then return nil end
+ local m=MOTIVE[id]
+ local out
+ if type(m)=='function' then out=m(W,e,a) elseif type(m)=='table' and #m>0 then out=m[pick(W,'m'..id..e.id,#m)] end
+ if out then R.motive[k]=true R.motKnown[a.id]=true end
+ return out
 end
 
 --------------------------------------------------------------------------------
@@ -563,7 +602,7 @@ local CAUSAL={'Поэтому ','Тогда ','Из-за этого '}
 local HOSTILE={fight=true,poison=true,steal=true,press=true,extort=true,forge=true,plan=true,caught=true,pick=true,broken=true}
 -- невольные события (смерть, арест, итог, часы) не «делают» связкой: «Поэтому королева погибла» звучит как умысел
 local INVOL={death=true,arrest=true,goal=true,clock=true}
-M.CAUSAL_WORDS={'Поэтому','Тогда','Из-за этого','Узнав об этом','В ответ'}
+M.CAUSAL_WORDS={'Поэтому','Тогда','Из-за этого','Узнав об этом','В ответ','Вскоре','Несмотря на обещание','По наводке','Однако вскоре'}
 local function causedBy(W,e,p,depth)
  local seen,front={}, {e.id}
  for d=1,depth do local nf={}
@@ -575,13 +614,28 @@ local function causedBy(W,e,p,depth)
  return nil
 end
 local function lineOf(W,a) if not a then return nil end if a==W.byRole.hero then return 'h' end if a==W.byRole.villain then return 'v' end return nil end
+-- ОТНОШЕНИЯ между соседними событиями (ревью Codex): не только «есть причина», но и какая.
+-- Вход: прошлое событие, текущее. Выход: связка|nil. Приказ → исполнение — «Вскоре», а не «Но»;
+-- обещание → обман — «Несмотря на обещание»; слух/расспрос → находка — «По наводке».
+local INFO={listen=true,ask=true,inquire=true,chat=true,learn=true}
+local function relation(W,pe,e)
+ if pe.kind=='decree' and e.kind=='arrest' and pe.whom==e.whom then return 'Вскоре ' end
+ if pe.kind=='promise' and e.kind=='broken' and pe.who==e.who then return 'Несмотря на обещание, ' end
+ if INFO[pe.kind] and e.kind=='find' and pe.who==e.who then return 'По наводке ' end
+ if pe.kind=='arrest' and e.kind=='release' and pe.whom==e.who then return 'Однако вскоре ' end
+ if pe.kind=='poison' and e.kind=='death' and pe.whom==e.who then return '' end
+ return nil
+end
 local function connective(R,e,pe,tpl,depth,subj,psubj)
  local W=R.W
  if not pe then return '' end
+ local rel=relation(W,pe,e)
+ if rel then if rel~='' then R.links[#R.links+1]={w=rel:gsub('[ ,]+$',''),causal=true,ev=e.id,prev=pe.id,rel=true} end R.lastCausal=true return rel end
  if tpl.fail and tpl.p and not tpl.s then
   -- неудача внутри предложения уже несёт «но» («…, но королева не поверила») — вторая «Но» лишняя
   if tpl.p:find(', но ',1,true) then return '' end
  end
+ R.lastCausal=false
  if tpl.fail and not (tpl.p and tpl.p:find(', но ',1,true)) then R.links[#R.links+1]={w='Но',causal=false} return 'Но ' end
  local ty=causedBy(W,e,pe,depth)
  if ty and INVOL[e.kind] then ty=nil end
@@ -593,7 +647,7 @@ local function connective(R,e,pe,tpl,depth,subj,psubj)
    local i=pick(W,'c'..e.id,#CAUSAL)
    if CAUSAL[i]==R.lastConn then i=i%#CAUSAL+1 end
    w=CAUSAL[i] end
-  R.lastConn=w
+  R.lastConn=w R.lastCausal=true
   R.links[#R.links+1]={w=w:gsub('[ ,]+$',''),causal=true,ev=e.id,prev=pe.id}
   return w
  end
@@ -672,11 +726,24 @@ local function paragraph(R,evs,ctx)
   if e.kind=='goal' and i>1 and prevE and (prevE.kind=='crown' or prevE.kind=='rite') and prevE.who==e.who and e.text:find('достигнута',1,true) then cl=nil
   else cl=clause(R,e,ctx) end
   if cl then
-   local conn=connective(R,e,prevE,{fail=cl.fail,p=cl.p,s=cl.full and cl.text},ctx.depth or 1,cl.subj,prevSubj)
-   local txt
+   -- ПАМЯТЬ ЧИТАТЕЛЯ: действует тот, кого читатель видел в темнице, — нужен переход. Ищем в мире
+   -- освобождение между арестом и этим событием; есть — «Выйдя из темницы, …»; нет — нарушение
+   -- непрерывности (считает M.metrics, continuity).
+   local trans=''
+   -- (событие раньше ареста — не нарушение: карточка собрала цепочку, начавшуюся до него)
+   if cl.subj and not INVOL[e.kind] and R.state[cl.subj.id]=='jailed' and e.id>(R.jailEv[cl.subj.id] or 0) then
+    local rel for id=(R.jailEv[cl.subj.id] or 0)+1,e.id-1 do local x=R.W.events[id] if x and x.kind=='release' and x.who==cl.subj.id then rel=x end end
+    if rel then trans=(cl.subj.sex=='f' and 'Выйдя' or 'Выйдя')..' из темницы, ' R.state[cl.subj.id]=nil R.trans=(R.trans or 0)+1
+    else R.contViol=R.contViol+1 R.contEx=(R.contEx or '')..e.id..':'..e.text..' | ' end
+   end
+   if cl.subj and R.state[cl.subj.id]=='dead' and not INVOL[e.kind] then R.contViol=R.contViol+1 end
+   local conn=trans~='' and '' or connective(R,e,prevE,{fail=cl.fail,p=cl.p,s=cl.full and cl.text},ctx.depth or 1,cl.subj,prevSubj)
+   if trans~='' then R.lastCausal=false end
+   local txt local motUsed=false
    if cl.full then txt=cl.text
    else
-    local mot=(conn=='' and ctx.motive~=false and not cl.pron) and motive(R,e,cl.subj,ctx.act or 0) or nil
+    local mot=(conn=='' and trans=='' and ctx.motive~=false and not cl.pron) and motive(R,e,cl.subj,ctx.act or 0) or nil
+    if mot then motUsed=true end
     local p=cl.p
     -- слияние: следующий поступок того же лица в той же карточке — «… и …»
     local j=i+1
@@ -687,12 +754,13 @@ local function paragraph(R,evs,ctx)
       local X2=clause(R,e2,{noPron=true,act=ctx.act})
       R.last=save
       if X2 and not X2.full and X2.subj==cl.subj and not X2.fail and not X2.p:find(',',1,true) then
-       p=p..' и '..X2.p prevE=e2 i=j
+       p=p..' и '..X2.p prevE=e2 i=j R.rendered[e2.id]=true R.trace[#R.trace+1]={e=e2,merged=true}
       end
      end
      j=j+1
     end
-    if mot then txt=mot..(cl.pron and cl.subjTxt or cl.subjTxt)..' '..p..'.'
+    if mot then txt=mot..cl.subjTxt..' '..p..'.'
+    elseif trans~='' then txt=trans..(cl.pron and cl.subj.name or cl.subjTxt)..' '..p..'.'
     else txt=cl.subjTxt..' '..p..'.' end
     R.lastPron=cl.pron
    end
@@ -706,6 +774,13 @@ local function paragraph(R,evs,ctx)
    end
    sents[#sents+1]=cap(txt)
    R.last=cl.subj and cl.subj.id or nil
+   -- след для метрик: что сказано, с мотивом ли, со связкой ли
+   R.trace[#R.trace+1]={e=e,motive=motUsed,conn=conn,trans=trans~='',causal=R.lastCausal and true or false}
+   R.rendered[e.id]=true
+   -- состояние лиц глазами читателя
+   if e.kind=='arrest' and e.whom then R.state[e.whom]='jailed' R.jailEv[e.whom]=e.id end
+   if e.kind=='release' and e.who then R.state[e.who]=nil end
+   if e.kind=='death' and e.who then R.state[e.who]='dead' end
    -- места, названные в этом предложении: в следующем то же место — «там»
    R.locSaid={} for id,L in pairs(R.W.locs) do if L.inn and txt:find(L.inn,1,true) then R.locSaid[id]=true end end
    R.prevText=txt
@@ -728,7 +803,8 @@ local HOMEJOB={
  ['Пасека у леса']={m='пасечник с пасеки у леса',f='пасечница с пасеки у леса',lm='держал пчёл и возил мёд на ярмарку',lf='держала пчёл и возила мёд на ярмарку'},
  ['Лесопилка']={m='пильщик с лесопилки',f='хозяйка лесопилки',lm='валил лес и пилил доски',lf='валила лес и пилила доски'},
 }
-local function exposition(R)
+local function exposition(R,opts)
+ opts=opts or {}
  local W=R.W local H,V,Rl=W.byRole.hero,W.byRole.villain,W.byRole.ruler
  local hg,vg=U.main(H).kind,U.main(V).kind
  local home=W.locs[H.home] and W.locs[H.home].nom
@@ -786,9 +862,15 @@ local function exposition(R)
  elseif L=='witness' then
   say('Хуже того, сестра видела '..U.decl(V.name,V.sex,'a')..' за тёмным делом — и, поправившись, могла заговорить.')
  end
- -- (4) обстоятельство (вопрос замысла tie)
+ -- (4) обстоятельство (вопрос замысла tie). В сжатой экспозиции синопсиса — только если его лицо
+ -- потом действует (opts.need): иначе это ружьё, которое не стреляет (метрика premisePayoff).
  local P=W.premise or {}
- if P.confidant then
+ local function needed(a) return not opts.compact or (a and opts.need and opts.need[a.id]) end
+ local conf for _,a in ipairs(W.agents) do if a.accomplice==V.id then conf=a end end
+ if P.confidant and not needed(conf) then
+ elseif P.creditor and W.byRole.keeper and not needed(W.byRole.keeper) then
+ elseif W.byRole.exile and opts.compact and not needed(W.byRole.exile) and not P.confidant and not P.creditor and not (P.ties and #P.ties>0) then
+ elseif P.confidant then
   local c for _,a in ipairs(W.agents) do if a.accomplice==V.id then c=a end end
   if c then say('Тайну '..ref(R,V,'gen')..' знал'..G(c,'','а')..' лишь '..G(V,'его','её')..' '..G(c,'наперсник','наперсница')..' — '..ref(R,c,'nom')..'.') end
  elseif P.creditor and W.byRole.keeper then
@@ -802,6 +884,11 @@ local function exposition(R)
  elseif P.ties and #P.ties>0 then
   say('С '..ref(R,V,'ins')..' '..H.name..' '..G(H,'был','была')..' в давней вражде.')
  end
+ -- что экспозиция ввела (для premisePayoff): побочные лица и вещи, кроме героя, злодея и правителя
+ R.expo={agents={},items={}}
+ for id in pairs(R.intro) do local a=W.agents[id] if a and a~=H and a~=V and a.role~='ruler' then R.expo.agents[id]=true end end
+ for id in pairs(R.items) do R.expo.items[id]=true end
+ R.expoN=#S
  return table.concat(S,' ')
 end
 
@@ -829,7 +916,8 @@ local function epilogue(R,lastE)
  if not said then
   nextSentence(R)
   if not V.alive then vs=nil
-  elseif V.jailed then vs=ref(R,V,'nom')..' '..G(V,'ждал','ждала')..' суда в темнице.'
+  elseif V.jailed and not R.fateSaid and not (function() for _,f in ipairs(M.fates(W)) do if f.whom==V.id and R.rendered[f.id] then return true end end end)() then vs=ref(R,V,'nom')..' '..G(V,'ждал','ждала')..' суда в темнице.'
+  elseif V.jailed then vs=nil
   elseif vgS=='achieved' and vk=='usurp' then vs='А на троне теперь '..G(V,'сидел','сидела')..' '..V.name..'.'
   elseif vgS=='achieved' and vk=='rite' then vs='А по ночам над землёй стелился мёртвый туман.'
   else vs=V.name..' '..G(V,'затаил','затаила')..' злобу, но время '..G(V,'его','её')..' ушло.' end
@@ -893,6 +981,11 @@ function M.render(W,b)
  for _,e in ipairs(E) do if e.who==H.id and e.kind~='goal' and e.kind~='clock' and e.kind~='plan' and (e.item and W.items[e.item].key=='cure' or e.whom==V.id) then heroDid=true end end
  local function ownOf(c) return heroDid end
 
+ -- ЗАКРЫТИЕ ЛИНИЙ: судьба героя и злодея (смерть; темница в конце) обязана попасть в текст, если
+ -- она случилась в мире. Открытый финал честен, только когда судьба неизвестна самому миру
+ -- (жив, на свободе, цель не закрыта), а не потеряна монтажом (ревью Codex/PV).
+ local FATE=M.fates(W)
+
  -- 1) КАРТОЧКИ: один читатель на весь список (знакомство переносится), абзац = карточка
  local R=reader(W,count)
  local out={}
@@ -908,20 +1001,30 @@ function M.render(W,b)
    txt=t if le then prevE,prevSubj=le,ls end
   end
   if txt=='' then txt=clean(E[c.key].text) end
-  if c==C[#C] then nextSentence(R) txt=txt..' '..epilogue(R,prevE) end
+  if c==C[#C] then
+   -- недостающие судьбы — в последнюю карточку, до эпилога
+   local miss={} for _,e in ipairs(FATE) do if not R.rendered[e.id] then miss[#miss+1]=e end end
+   if #miss>0 then R.fateSaid=true local t2,le,ls=paragraph(R,miss,{act=c.act,depth=3,merge=false,prevE=prevE,prevSubj=prevSubj})
+    if t2~='' then txt=txt..' '..t2 R.closed=(R.closed or 0)+#miss end if le then prevE,prevSubj=le,ls end end
+   nextSentence(R) txt=txt..' '..epilogue(R,prevE)
+  end
   out[#out+1]={n=c.n,act=c.act,title=title(W,c,E),text=txt,linked=txt,w=c.weight,kind=c.kind}
  end
  local cardLinks=R.links
 
- -- 2) СИНОПСИС: абзац на акт. Акт 1 — экспозиция + 2 поворота; акт 2 — до 4; акт 3 — до 3 и эпилог.
+ -- 2) СИНОПСИС: абзац на акт. Объём — мягко 30/40/30 по предложениям (ревью Codex): экспозиция
+ -- входит в долю акта 1, эпилог — в долю акта 3. Если для понимания нужно больше (судьба злодея,
+ -- переход), доля нарушается: причинность важнее пропорции.
  -- Выбор карточек: вес (поиски и тайники −4) + 2 за каждую позднюю карточку, которой эта — причина
- -- (хребет истории важнее эпизода). Последняя карточка книги в акт 3 идёт всегда (развязка).
+ -- (хребет), +3/+2 за героя/злодея. Последняя карточка книги в акт 3 идёт всегда (развязка).
  local down={} for _,c in ipairs(C) do for _,p in ipairs(c.causeCards or {}) do down[p]=(down[p] or 0)+1 end end
  local SOFTK={drop=true,find=true,ask=true,listen=true,chat=true,stale=true,inquire=true,notice=true}
  local function sw(c) local e=E[c.key] or {}
   local pro=((e.who==H.id or e.whom==H.id) and 3 or 0)+((e.who==V.id or e.whom==V.id) and 2 or 0)
   return (c.weight or 0)-(SOFTK[c.kind] and 4 or 0)+2*(down[c.n] or 0)+pro end
- local LIM={3,4,4}
+ -- бюджет: экспозиция сжатая (~4 предложения), всего T≈14: акт 1 ≈ 4 (+1–2 поворота), акт 2 ≈ 5–6, акт 3 ≈ 4 с эпилогом
+ local T=14
+ local LIM={2,math.floor(.4*T+.5),math.floor(.3*T+.5)-1}
  local picks={}
  for act=1,3 do
   local pool={} for _,c in ipairs(C) do if c.act==act and c.kind~='contra' then pool[#pool+1]=c end end
@@ -934,28 +1037,111 @@ function M.render(W,b)
   picks[act]=p
  end
  -- в синопсисе знакомство заново (его читают отдельно), эпизодичность — по самому синопсису
- local scount={}
- for act=1,3 do for _,c in ipairs(picks[act]) do local e=E[c.key] if e then
+ local scount,need={}, {}
+ local function countS(e)
   local here={} for _,x in ipairs({e.who,e.whom}) do if x then here[x]=true end end
   for _,a in ipairs(W.agents) do if e.text:find(a.name,1,true) then here[a.id]=true end end
-  for x in pairs(here) do scount[x]=(scount[x] or 0)+1 end end end end
+  for x in pairs(here) do scount[x]=(scount[x] or 0)+1 need[x]=true end end
+ for act=1,3 do for _,c in ipairs(picks[act]) do local e=E[c.key] if e then countS(e) end end end
+ for _,e in ipairs(FATE) do countS(e) end
  local SR=reader(W,scount)
  local syn={}
  local pe,ps
  for act=1,3 do
   newPara(SR)
   local parts={}
-  if act==1 then parts[1]=exposition(SR) end
+  if act==1 then parts[1]=exposition(SR,{compact=true,need=need}) end
   local evs={} for _,c in ipairs(picks[act]) do evs[#evs+1]=E[c.key] end
   local own=false for _,c in ipairs(picks[act]) do if ownOf(c) then own=true end end
   local t,le,ls=paragraph(SR,evs,{act=act,depth=2,own=own,merge=false,prevE=pe,prevSubj=ps})
   if t~='' then parts[#parts+1]=t end
   if le then pe,ps=le,ls end
-  if act==3 then nextSentence(SR) parts[#parts+1]=epilogue(SR,pe) end
+  if act==3 then
+   local miss={} for _,e in ipairs(FATE) do if not SR.rendered[e.id] then miss[#miss+1]=e end end
+   if #miss>0 then SR.fateSaid=true local t2,le2,ls2=paragraph(SR,miss,{act=3,depth=3,merge=false,prevE=pe,prevSubj=ps})
+    if t2~='' then parts[#parts+1]=t2 SR.closed=(SR.closed or 0)+#miss end if le2 then pe,ps=le2,ls2 end end
+   nextSentence(SR) parts[#parts+1]=epilogue(SR,pe)
+  end
   syn[act]=table.concat(parts,' ')
  end
- b.prose={cards=out,synopsis=syn,links={cards=cardLinks,synopsis=SR.links}}
+ b.prose={cards=out,synopsis=syn,links={cards=cardLinks,synopsis=SR.links},
+  metrics={cards=M.metrics(W,R,FATE),synopsis=M.metrics(W,SR,FATE)}}
  return b.prose
+end
+
+-- Обязательные судьбы героя и злодея: смерть (если погиб) или последний арест (если в темнице в
+-- конце). Вход: мир. Выход: события по порядку. Зовут M.render (закрытие линий) и M.metrics (closure).
+function M.fates(W)
+ local need={}
+ for _,a in ipairs({W.byRole.hero,W.byRole.villain}) do
+  local last
+  for _,e in ipairs(W.events) do
+   if (not a.alive) and e.kind=='death' and e.who==a.id then last=e end
+   if a.alive and a.jailed and e.kind=='arrest' and e.whom==a.id then last=e end
+  end
+  if last then need[#need+1]=last end
+ end
+ table.sort(need,function(x,y) return x.id<y.id end)
+ return need
+end
+
+--------------------------------------------------------------------------------
+-- МЕТРИКИ ЛИТЕРАТУРНОЙ ЛОГИКИ (ревью Codex, PV 2026-12-15). Считаются по следу планировщика R.trace
+-- (что сказано и как), а не по тексту. Вход: мир, читатель R после текста, судьбы FATE. Выход: таблица 0..1
+-- (redundancy — число повторов).
+--   continuity     — 1 − доля поступков лица, которое читатель считает в темнице/мёртвым, без перехода;
+--   closure        — доля обязательных судеб героя и злодея (смерть, темница в конце), попавших в текст;
+--   motivation     — доля поступков с понятным мотивом: герой/злодей (цель дана в экспозиции), мотив
+--                    назван, мотив лица назван раньше, или поступок — прямой ответ на прошлое событие;
+--   causalCoverage — доля событий, у которых причина (до 3 шагов назад) уже рассказана или это завязка;
+--   premisePayoff  — доля лиц и вещей экспозиции (кроме героя/злодея/правителя), которые потом действуют;
+--   redundancy     — сколько раз одно и то же (вид, кто, кого, что) рассказано повторно.
+--------------------------------------------------------------------------------
+function M.metrics(W,R,FATE)
+ local H,V=W.byRole.hero,W.byRole.villain
+ local tr=R.trace
+ local acts=0 for _,t in ipairs(tr) do if t.e.who and not INVOL[t.e.kind] then acts=acts+1 end end
+ local m={}
+ m.continuity=acts>0 and (1-R.contViol/acts) or 1
+ local fn,fc=0,0 for _,e in ipairs(FATE or {}) do fn=fn+1 if R.rendered[e.id] then fc=fc+1 end end
+ m.closure=fn>0 and fc/fn or 1
+ local deeds,known=0,0
+ local told={}
+ local function contra(id) local x=W.events[id] return x and x.kind=='contra' end
+ for _,t in ipairs(tr) do local e=t.e
+  if DEED[e.kind] and e.who then deeds=deeds+1
+   local a=W.agents[e.who]
+   if a==H or a==V or t.motive or told[a.id] or t.causal or t.trans then known=known+1 end
+   if t.motive then told[a.id]=true end
+  end
+ end
+ m.motivation=deeds>0 and known/deeds or 1
+ local seen,cov,n={},0,0
+ for _,t in ipairs(tr) do local e=t.e n=n+1
+  local ok=false
+  local front,depth={e.id},0
+  while depth<2 and not ok do local nf={}
+   for _,id in ipairs(front) do local x=W.events[id]
+    for _,c in ipairs(x and x.cause or {}) do if seen[c] or (depth==0 and contra(c)) then ok=true end nf[#nf+1]=c end end
+   front=nf depth=depth+1 end
+  if (e.cause==nil or #e.cause==0) and (e.kind=='clock' or e.kind=='goal') then ok=true end
+  if ok then cov=cov+1 end
+  seen[e.id]=true
+ end
+ m.causalCoverage=n>0 and cov/n or 1
+ local pn,pc=0,0
+ if R.expo then
+  for id in pairs(R.expo.agents) do pn=pn+1 for _,t in ipairs(tr) do if t.e.who==id or t.e.whom==id then pc=pc+1 break end end end
+  for id in pairs(R.expo.items) do pn=pn+1 for _,t in ipairs(tr) do if t.e.item==id then pc=pc+1 break end end end
+ end
+ m.premisePayoff=pn>0 and pc/pn or 1
+ local keys,red={},0
+ for _,t in ipairs(tr) do local e=t.e local k=e.kind..':'..tostring(e.who)..':'..tostring(e.whom)..':'..tostring(e.item)
+  if keys[k] and e.kind~='clock' then red=red+1 end keys[k]=true end
+ m.redundancy=red
+ m.transitions=R.trans or 0
+ m.sentences=#tr
+ return m
 end
 
 --------------------------------------------------------------------------------

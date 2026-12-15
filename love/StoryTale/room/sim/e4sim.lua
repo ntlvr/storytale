@@ -91,7 +91,7 @@ local function perceive(W,a)
      local thief=W.events[info.ev].who
      if s.id~=thief then W.events[id].note='на деле украл'..U.g(W.agents[thief],'','а')..' '..W.agents[thief].name Act.tag(W,id,'обман') end
      if Mind.needs(W,a,it) or item.value>=10 then
-      Act.pushGoal(a,{kind='own',item=it,text='вернуть '..item.acc,react=id},1)
+      Act.pushGoal(a,{kind='own',motive='recover',item=it,text='вернуть '..item.acc,react=id},1)
       Act.learn(W,a,'it:'..it,'a'..s.id,id,nil)
      end
     end
@@ -245,7 +245,7 @@ local function sellout(W,s,l)
       local id=Act.ev(W,'sellout',text,{who=s.id,whom=l.id,loc=s.loc,tags={'предательство','интрига'},cause=U.list((b.ev and b.ev>0) and b.ev or Act.levEv(W,s,y),hg and hg.ev),note=s.name..' — '..(why=='наниматель' and U.g(s,'наёмник','наёмница') or why=='сообщник' and U.g(s,'сообщник','сообщница') or U.g(s,'друг','подруга'))..' '..U.decl(y.name,y.sex,'g')})
       if turn then
        s.rel[y.id]=-.2 s.rel[l.id]=math.max(s.rel[l.id] or 0,.4) s.turned=y.id
-       Act.pushGoal(s,{kind='report',target=y.id,crime='goal',text='свидетельствовать против '..U.decl(y.name,y.sex,'g'),react=true},1)
+       Act.pushGoal(s,{kind='report',motive='bribed',target=y.id,crime='goal',text='свидетельствовать против '..U.decl(y.name,y.sex,'g'),react=true},1)
       else
        Act.learn(W,l,k,b.v,id,s,{hidden=b.hidden})
       end
@@ -444,7 +444,7 @@ function M.promises(W)
       x.rel[a.id]=-1
       x.bel['debt:'..a.id]={v=x.id,t=W.tick,ev=id}
       local it=W.items[pr.item]
-      if it and not it.gone and it.holder~=x.id then Act.pushGoal(x,{kind='own',item=it.id,text='вернуть '..it.acc..' у обманщика',react=id},1) Act.learn(W,x,'it:'..it.id,it.holder and 'a'..it.holder or 'l'..(it.loc or 0),id,nil) end
+      if it and not it.gone and it.holder~=x.id then Act.pushGoal(x,{kind='own',motive='recover',item=it.id,text='вернуть '..it.acc..' у обманщика',react=id},1) Act.learn(W,x,'it:'..it.id,it.holder and 'a'..it.holder or 'l'..(it.loc or 0),id,nil) end
      end
     end
    end
