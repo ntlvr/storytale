@@ -306,7 +306,7 @@ function M.contradictions(W,r)
   if I.key.holder then M.know(villain,'it:'..I.key.id,'a'..I.key.holder,0) end
   M.know(villain,'it:'..I.seal.id,I.seal.holder and 'a'..I.seal.holder or 'l'..I.seal.loc,0)
  else
-  say(villain.name..' — некромант '..W.locs[villain.home].inn..', ему нужны Свиток Пепла и Чаша Рассвета.')
+  say(villain.name..' — некромант '..W.locs[villain.home].inn..', '..U.g(villain,'ему','ей')..' нужны Свиток Пепла и Чаша Рассвета.')
   knowItem(villain,I.relic)
   -- о Свитке он знает старое: «в руинах» — это может быть уже неправдой (устаревшее знание)
   local sv=I.scroll.holder and ('a'..I.scroll.holder) or ('l'..I.scroll.loc)

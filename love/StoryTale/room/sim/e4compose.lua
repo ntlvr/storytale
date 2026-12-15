@@ -276,7 +276,7 @@ function M.compose(W,o)
   elseif key.kind=='goal' then title=(key.text:find('достигнута',1,true) and 'Победа' or 'Поражение')..(who and (': '..who.name) or '') end
   local from={} for _,f in ipairs(c.from) do from[#from+1]=f.n end table.sort(from)
   local evs={} for _,id in ipairs(c.ev) do evs[#evs+1]=id end table.sort(evs)
-  out[n]={n=n,title=title,type=ty,text=text,eventIds=evs,causeCards=from,weight=c.w,t=math.max(0,c.t),kind=key.kind,
+  out[n]={n=n,title=title,type=ty,text=text,eventIds=evs,causeCards=from,weight=c.w,t=math.max(0,c.t),kind=key.kind,key=c.key,
    who=key.who,whom=key.whom}
  end
 
