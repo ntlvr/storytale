@@ -25,6 +25,14 @@ local PREM={
  {'dead','cure','rival','confidant'},{'dead','cure','trade','feud'},{'dead','cure','path','exile'},{'dead','cure','witness','feud'},
  {'crown','expose','debt'},{'dead','stop','exile'},
 }
+-- Блок 5 (PV: «80% книг про эликсир и больную сестру»): по умолчанию — разнообразные замыслы,
+-- сестра только в 3 из 10; новые цели героя: месть за отца (revenge), защита дома от чудовища (slay).
+-- Третий аргумент old — прежние 10 замыслов (контрольная выборка v2/v3).
+if arg[3]~='old' then PREM={
+ {'crown','cure','witness','exile'},{'dead','cure','trade','feud'},{'crown','expose','debt'},{'dead','stop','exile'},
+ {'crown','revenge','confidant'},{'dead','revenge','exile'},{'crown','slay','debt'},{'dead','slay','confidant'},
+ {'crown','cure','rival','feud'},{'dead','stop','confidant'},
+} end
 local CRE={30,50,70,90,50} local CHR={50,70,90,30,70}
 local KEYS={'hero','agency','relevance','spine','payoff','compression','economy','closure'}
 local KN={hero='участие героя',agency='влияние героя',relevance='вес замысла',spine='сквозная причинность',payoff='окупаемость завязки',compression='сжатость',economy='экономность',closure='завершённость'}

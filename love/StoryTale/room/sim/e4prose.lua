@@ -488,6 +488,44 @@ T.clock=function(X) local W,t=X.R.W,X.e.text local H=W.byRole.hero
   return {s='Срок долга вышел, и '..X.S(X.a,'nom')..' '..G(X.a,'донёс','донесла')..', что '..X.S(X.y,'nom')..' '..G(X.y,'запустил','запустила')..' руку в казну.',subj=X.a} end
  return nil
 end
+--------------------------------------------------------------------------------
+-- Блок 5: чудовище и магия. Чудовище (W.monster) — не агент: имя с титулом при первом упоминании
+-- («Змей Горгул»), дальше только титул. R.mSaid — уже назван.
+--------------------------------------------------------------------------------
+local function mref(R,c)
+ local m=R.W.monster
+ -- ins уже с предлогом: «со змеем», «с драконом» (P.monsters)
+ if R.mSaid then return c=='gen' and m.gen or c=='ins' and m.ins or m.title end
+ R.mSaid=true
+ if c=='gen' then return m.gen..' '..U.decl(m.name,'m','g') end
+ if c=='ins' then return m.ins..' '..U.decl(m.name,'m','i') end
+ return m.title..' '..m.name
+end
+T.raid=function(X) local W=X.R.W local m=W.monster local t=X.e.text
+ if X.y then return {s=cap(mref(X.R))..' ранил '..X.S(X.y,'acc')..' у своего логова.',fail=true} end
+ local where=t:match('налетел на (.-)%.$')
+ if where then
+  if X.v(2)==1 then return {s=cap(mref(X.R))..' налетел на '..where..', и люди прятались по погребам.'} end
+  return {s=cap(mref(X.R))..' снова вылетел из логова и обрушился на '..where..'.'} end
+ local burnt=t:match('спалил (.-) дотла')
+ if burnt then return {s='В третий раз '..mref(X.R)..' не пощадил никого: '..burnt..' сгорел'..(burnt:find('^деревн') and 'а' or burnt:find('^мельниц') and 'а' or burnt:find('^пасек') and 'а' or burnt:find('^лесопил') and 'а' or '')..' дотла.',fail=true} end
+ return nil
+end
+T.slay=function(X) local a=X.a
+ return {p=G(a,'сразил','сразила')..' '..mref(X.R,'gen')..' '..X.I(X.it,'ins')..(X.inn and (' '..X.inn) or '')}
+end
+T.slayfail=function(X) local a=X.a local m=X.R.W.monster local t=X.e.text
+ local fight=G(a,'вступил','вступила')..' в схватку '..mref(X.R,'ins')
+ if t:find('сильнее',1,true) then return {p=fight..(X.inn and (' '..X.inn) or '')..', но чудовище оказалось сильнее',fail=true} end
+ return {p=fight..(X.inn and (' '..X.inn) or '')..', но, '..G(a,'израненный','израненная')..', '..G(a,'отступил','отступила'),fail=true}
+end
+T.scry=function(X) local a,y=X.a,X.y
+ local ans=X.e.text:match('«(.-)»')
+ local seen=ans and (X.I(X.it,'nom')..' '..freeText(X.R,ans)) or (X.I(X.it,'nom')..' больше нет на свете')
+ if y then return {p=G(a,'заглянул','заглянула')..' для '..X.S(y,'gen')..' в зеркало воды и '..G(a,'увидел','увидела')..', что '..seen..'; колдовство стоило '..G(a,'ему','ей')..' сил'} end
+ return {p=G(a,'заглянул','заглянула')..' в зеркало воды и '..G(a,'увидел','увидела')..', что '..seen}
+end
+
 T.learn=function(X) local W=X.R.W local H=W.byRole.hero
  local f=X.e.text:match('что видела: (.-)%.$')
  if f then return {s='Сестра '..X.S(H,'gen')..' очнулась и рассказала, что видела: '..freeText(X.R,f)..'.'} end
@@ -505,18 +543,21 @@ T.goal=function(X) local a,W=X.a,X.R.W
   local V0,H0=W.byRole.villain,W.byRole.hero
   local gk=U.main(a).kind
   if a==V0 and gk=='rite' then return {s='Замысел '..X.S(a,'gen')..' свершился: мёртвые поднимались из могил.',subj=a} end
+  if a==H0 and gk=='remove' and U.main(a).motive=='revenge_father' then return own and {p=G(a,'отомстил','отомстила')..' за отца'} or {s=W.byRole.villain.name..' '..G(W.byRole.villain,'получил','получила')..' по заслугам — но не от руки '..X.S(a,'gen')..'.',subj=nil} end
   if a==H0 and gk=='remove' then return {s=W.byRole.villain.name..' '..G(W.byRole.villain,'был остановлен','была остановлена')..(own and '' or ' — но не руками '..X.S(a,'gen'))..'.',subj=nil} end
   if a==H0 and gk=='expose' then return {s='Заговор был раскрыт'..(own and '' or ', хоть и не руками '..X.S(a,'gen'))..'.',subj=nil} end
   if g:find('трон',1,true) and a==W.byRole.villain then return {s='Замысел удался: '..X.S(a,'nom')..' '..G(a,'стал','стала')..' '..G(a,'королём','королевой')..'.',subj=a} end
   if g:find('мёртвых',1,true) or g:find('ритуал',1,true) then return {s='Замысел '..X.S(a,'gen')..' свершился: мёртвые поднимались из могил.',subj=a} end
   if g:find('сестр',1,true) then return {s=own and ('Сестра '..X.S(a,'gen')..' была спасена.') or ('Сестра '..X.S(a,'gen')..' была спасена — но не '..G(a,'его','её')..' руками.'),subj=nil} end
   if g:find('разоблачить',1,true) then return {s='Заговор был раскрыт'..(own and '' or ', хоть и не руками '..X.S(a,'gen'))..'.',subj=nil} end
+  if g:find('чудовищ',1,true) then return {s='Округа вздохнула свободно: чудовища больше не было.',subj=nil} end
   if g:find('отомстить',1,true) or g:find('поквитаться',1,true) then return {p=G(a,'отомстил','отомстила')} end
   if g:find('остановить',1,true) then return {s='Некромант был остановлен'..(own and '' or ' — но не руками '..X.S(a,'gen'))..'.',subj=nil} end
   return {p=G(a,'добился','добилась')..' своего'}
  end
  if lost then
   if g:find('сестр',1,true) then return {s='Надежды '..X.S(a,'gen')..' рухнули: эликсира больше не было.',fail=true} end
+  if g:find('чудовищ',1,true) then return {s='Защищать было уже нечего: родные места '..X.S(a,'gen')..' лежали в пепле.',fail=true} end
   if (g:find('ритуал',1,true) or g:find('мёртвых',1,true)) and W.link=='rival' and W.byKey.cure and W.byKey.cure.gone then
    return {s='Эликсир был выпит, а без него ритуалу не бывать: замысел '..X.S(a,'gen')..' рухнул.',fail=true} end
   if g:find('ритуал',1,true) or g:find('мёртвых',1,true) then return {s='Ритуалу уже не бывать: замысел '..X.S(a,'gen')..' рухнул.',fail=true} end
@@ -537,9 +578,13 @@ local DEED={take=true,find=true,steal=true,buy=true,press=true,promise=true,swap
 -- Значение: список вариантов-префиксов; функция — префикс зависит от мира (кого спасает, о ком молчат).
 local MOTIVE={
  save_sister={'Ради сестры ','Думая только о сестре, '},
+ protect_home={'Чтобы спасти родные места, ','Думая о сожжённых домах, '},
+ revenge_father={'Помня об отце, ','Ради памяти отца '},
  save_self={'Спасая собственную жизнь, '},
  silence_witness=function(W,e,a)
-  local y=e.whom and W.agents[e.whom]
+  -- кого заставить замолчать — цель поступка (e.gtarget), а не тот, с кем идёт сделка (e.whom):
+  -- «выкупил у короля печать», чтобы подделать письмо против свидетеля-героя
+  local y=(e.gtarget and W.agents[e.gtarget]) or (e.whom and W.agents[e.whom])
   if W.link=='witness' and e.item and W.items[e.item].key=='cure' then return 'Чтобы сестра '..U.decl(W.byRole.hero.name,W.byRole.hero.sex,'g')..' не заговорила, ' end
   if y then return 'Чтобы '..y.name..' '..G(y,'замолчал','замолчала')..' навсегда, ' end
   return 'Заметая следы, ' end,
@@ -818,6 +863,29 @@ local function exposition(R,opts)
   say(H.name..' — '..G(H,job.m,job.f)..'. '..cap(he)..' '..G(H,job.lm,job.lf)..', '..G(H,'жил','жила')..' вдвоём с младшей сестрой, и дни '..G(H,'его','её')..' текли тихо и размеренно.')
   say('Но тихой жизнь оставалась недолго: девочка слегла, и лекари сказали, что спасти её может только эликсир живой воды, а времени у неё немного.')
   R.items[W.byKey.cure.id]=true
+ elseif W.heroStake=='overheard' then
+  -- Блок 5: разоблачитель — человек двора (писарь канцелярии), а не рыбачка; повод личный.
+  local court=W.locs[V.home] and W.locs[V.home].inn or 'в замке'
+  say(H.name..' — '..G(H,'писарь','писарица')..' замковой канцелярии. '..cap(he)..' '..G(H,'переписывал','переписывала')..' указы и грамоты '..court..', и дни '..G(H,'его','её')..' текли тихо и размеренно.')
+  say('Но тихой жизнь оставалась недолго: однажды '..he..' '..G(H,'услышал','услышала')..' разговор, который не '..'предназначался для чужих ушей.')
+ elseif W.heroStake=='graves' then
+  say(H.name..' — '..G(H,'сторож','сторожиха')..' старого кладбища. '..cap(he)..' '..G(H,'подметал','подметала')..' дорожки и '..G(H,'поправлял','поправляла')..' покосившиеся надгробия, и дни '..G(H,'его','её')..' текли тихо и размеренно.')
+  say('Но тихой жизнь оставалась недолго: на '..G(H,'его','её')..' кладбище стали находить разрытые могилы.')
+ elseif W.heroStake=='father' then
+  say(H.name..' — '..G(H,job.m,job.f)..'. '..cap(he)..' '..G(H,job.lm,job.lf)..', но покоя в '..G(H,'его','её')..' жизни не было.')
+  -- злодей назван с ролью здесь же; следующая фраза о злодее — короткая (см. ветку father ниже)
+  local who=villainRole(W,V)..((vg=='usurp' and Rl) and (' '..ref(R,Rl,'gen')) or '')
+  R.intro[V.id]=true
+  say('Отца '..U.decl(H.name,H.sex,'g')..' погубил'..G(V,'','а')..' '..who..' '..V.name..', и '..H.name..' '..G(H,'поклялся','поклялась')..' отомстить.')
+ elseif W.heroStake=='home' then
+  local m=W.monster
+  say(H.name..' — '..G(H,job.m,job.f)..'. '..cap(he)..' '..G(H,job.lm,job.lf)..', и дни '..G(H,'его','её')..' текли тихо и размеренно.')
+  R.mSaid=true
+  say('Но тихой жизнь оставалась недолго: '..W.locs[m.lair].inn..' завёлся '..m.title..' '..m.name..' и стал разорять округу.')
+  local sw=W.byKey.sword
+  -- где меч лежал в начале (e4world пишет W.swordAt): к моменту рендера его уже могли унести
+  say('Ранить '..m.gen..' можно было только Мечом Рассвета, а меч '..(W.swordAt or 'был спрятан неведомо где')..'.')
+  R.items[sw.id]=true
  else
   say(H.name..' — '..G(H,job.m,job.f)..'. '..cap(he)..' '..G(H,job.lm,job.lf)..', и дни '..G(H,'его','её')..' текли тихо и размеренно.')
   if vg=='usurp' then say('Но тихой жизнь оставалась недолго: до '..G(H,'него','неё')..' дошёл слух о заговоре при дворе.')
@@ -828,18 +896,22 @@ local function exposition(R,opts)
   local ruler=Rl and ref(R,Rl,'gen') or 'правителя'
   R.intro[V.id]=true
   local place=W.locs[V.home] and W.locs[V.home].inn
-  if hg=='expose' then say('Слух не лгал: '..villainRole(W,V)..' '..ruler..' '..V.name..' втайне '..G(V,'метил','метила')..' на трон.')
+  if hg=='expose' and W.heroStake=='overheard' then say('Говорил'..G(V,'','а')..' '..villainRole(W,V)..' '..ruler..' '..V.name..': '..G(V,'он','она')..' втайне '..G(V,'метил','метила')..' на трон.')
+  elseif hg=='expose' then say('Слух не лгал: '..villainRole(W,V)..' '..ruler..' '..V.name..' втайне '..G(V,'метил','метила')..' на трон.')
+  elseif W.heroStake=='father' then say('А теперь '..V.name..' втайне '..G(V,'метил','метила')..' на трон.')
   else say('А '..(place and (place..' ') or '')..villainRole(W,V)..' '..ruler..' '..V.name..' втайне '..G(V,'метил','метила')..' на трон.') end
  else
   R.intro[V.id]=true
   local lair=W.locs[V.home] and W.locs[V.home].inn
   local lead=(hg=='remove') and 'Это был' or 'А'
-  if hg=='remove' then say('Это '..G(V,'был','была')..' '..villainRole(W,V)..' '..V.name..': '..G(V,'он','она')..' '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета, чтобы поднять мёртвых.')
+  if W.heroStake=='father' then say('А теперь '..V.name..' '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета, чтобы поднять мёртвых.')
+  elseif hg=='remove' then say('Это '..G(V,'был','была')..' '..villainRole(W,V)..' '..V.name..': '..G(V,'он','она')..' '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета, чтобы поднять мёртвых.')
   else say('А '..(lair and (lair..' ') or '')..villainRole(W,V)..' '..V.name..' '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета, чтобы поднять мёртвых.') end
   R.items[W.byKey.scroll.id]=true R.items[W.byKey.relic.id]=true
  end
- if hg=='expose' then say(H.name..' '..G(H,'решил','решила')..' вывести заговорщика на чистую воду, хотя доказательств у '..G(H,'него','неё')..' не было.') end
- if hg=='remove' then say(H.name..' '..G(H,'понял','поняла')..', что затевается, и '..G(H,'решил','решила')..' помешать, хотя в одиночку с '..G(V,'ним','ней')..' не совладать.') end
+ if hg=='expose' and W.heroStake=='overheard' then say(H.name..' '..G(H,'понял','поняла')..', что '..G(V,'заговорщик','заговорщица')..' не оставит свидетеля в живых, и '..G(H,'решил','решила')..' разоблачить '..G(V,'его','её')..' первым, хотя доказательств не было.')
+ elseif hg=='expose' then say(H.name..' '..G(H,'решил','решила')..' вывести заговорщика на чистую воду, хотя доказательств у '..G(H,'него','неё')..' не было.') end
+ if hg=='remove' and W.heroStake~='father' then say(H.name..' '..G(H,'понял','поняла')..', что затевается, и '..G(H,'решил','решила')..' помешать, хотя в одиночку с '..G(V,'ним','ней')..' не совладать.') end
  -- (3) связь судеб (вопрос замысла link, e4world M.applyLink)
  local L=W.link
  local vn=G(V,'он','она')
@@ -910,6 +982,8 @@ local function epilogue(R,lastE)
  elseif H.jailed then hs=HN..' '..G(H,'остался','осталась')..' в темнице, и заступиться за '..G(H,'него','неё')..' было некому.'
  elseif hk=='place' and (W.sisterSaved or hgS=='achieved') then hs='К зиме сестра '..U.decl(H.name,H.sex,'g')..' встала на ноги.'
  elseif hk=='place' and sisterDead then hs=HN..' '..G(H,'вернулся','вернулась')..' в опустевший дом.'
+ elseif hk=='slay' and W.monster and W.monster.ruined then hs=HN..' '..G(H,'вернулся','вернулась')..' на пепелище и долго '..G(H,'стоял','стояла')..' среди обгоревших брёвен.'
+ elseif hk=='slay' and W.monster and not W.monster.alive then hs=W.monster.slainBy==H.id and ('Песни о том, как '..H.name..' '..G(H,'сразил','сразила')..' чудовище, пели по всей округе ещё долго.') or ('Округа зажила спокойно, хоть '..HN..' и не '..G(H,'успел','успела')..' к развязке.')
  elseif hgS=='achieved' then hs=HN..' '..G(H,'вернулся','вернулась')..' к прежней жизни — только '..G(H,'сам','сама')..' '..G(H,'стал другим','стала другой')..'.'
  else hs=HN..' '..G(H,'вернулся','вернулась')..' домой ни с чем.' end
  local vs

@@ -409,6 +409,7 @@ function M.clocks(W)
    end
   end
  end
+ M.raid(W)
  if C.sick then
   local cure=W.byKey.cure
   local saved=W.sisterSaved or (cure and cure.loc==H.home and not cure.holder)
@@ -420,6 +421,53 @@ function M.clocks(W)
    Act.ev(W,'clock','Сестра '..N(H,'g')..' умерла, не дождавшись Эликсира.',{who=H.id,cause=U.list(W.clockEv and W.clockEv.sick),tags={'финал'}})
    if H.alive then fail(W,H,'place') end
   end
+ end
+end
+
+--------------------------------------------------------------------------------
+-- Набеги чудовища (блок 5). W.monster (e4world блок д2) — не агент, а сила мира. Первый набег —
+-- W.monster.next (P.clocks.raid), дальше раз в 10–14 тактов, если герой защищает дом (чудовище —
+-- его история), и раз в 16–24 в остальных мирах (чудовище — фон, не должно заслонять сюжет).
+-- Цель набега: дом героя с шансом 0,5 (защитник дома) или 0,3, иначе случайное жильё (тип home).
+-- Каждого живого там ранит с шансом 0,35 (M.hurt: у людей 3 здоровья). Четвёртый набег на дом
+-- героя — деревня сожжена (m.ruined): цель «защитить дом» проваливается; при интервале 10–14 это
+-- около 60–90-го такта — у героя есть время добыть меч. Логово опасно и без набегов: кто стоит в
+-- логове, с шансом 0,1 за такт получает рану (ищущий меч в логове рискует).
+-- Вызов: M.clocks каждый такт. Броски — U.roll по зерну прогона (детерминизм, --check).
+--------------------------------------------------------------------------------
+function M.raid(W)
+ local m=W.monster
+ if not m or not m.alive or m.ruined then return end
+ local t=W.tick local H=W.byRole.hero
+ -- логово
+ for _,a in ipairs(W.agents) do
+  if a.alive and not a.jailed and a.loc==m.lair and U.roll(W.simSeed,t,'lair',a.id)<.1 then
+   local id=Act.ev(W,'raid',m.Title..' '..m.name..' настиг '..N(a,'a')..' у своего логова и ранил.',{whom=a.id,loc=a.loc,tags={'конфликт'}})
+   Act.hurt(W,a,id,nil)
+  end
+ end
+ if t~=m.next then return end
+ local slay=U.main(H).kind=='slay'
+ m.next=t+(slay and 10+math.floor(U.roll(W.simSeed,t,'raidN')*5) or 16+math.floor(U.roll(W.simSeed,t,'raidN')*9))
+ local homes={} for _,l in ipairs(W.locs) do if l.type=='home' and l.id~=H.home then homes[#homes+1]=l.id end end
+ local L=H.home
+ if #homes>0 and U.roll(W.simSeed,t,'raidH')>=(slay and .5 or .3) then L=homes[1+math.floor(U.roll(W.simSeed,t,'raidL')*#homes)] end
+ m.raids=m.raids+1
+ local atHome=(L==H.home)
+ if atHome then m.homeRaids=m.homeRaids+1 end
+ local loc=W.locs[L]
+ local acc=loc.to:gsub('^%S+ ','') -- «в деревню Ольховка» → «деревню Ольховка» (винительный без предлога)
+ local burnt=atHome and m.homeRaids>=4
+ local id=Act.ev(W,'raid',m.Title..' '..m.name..' '..(burnt and 'спалил '..acc..' дотла' or 'налетел на '..acc)..'.',{loc=L,tags=atHome and {'конфликт','дом'} or {'конфликт'},cause=U.list(W.lastRaid)})
+ W.lastRaid=id
+ for _,a in ipairs(W.agents) do
+  if a.alive and not a.jailed and a.loc==L and U.roll(W.simSeed,t,'raidW',a.id)<.35 then Act.hurt(W,a,id,nil) end
+ end
+ -- все, кто живёт в округе, узнают о набеге (для мотивов: «чудовище разоряет дома»)
+ for _,a in ipairs(W.agents) do if a.alive then Act.learn(W,a,'raid:'..L,t,id,nil) end end
+ if burnt then
+  m.ruined=true
+  if H.alive then fail(W,H,'slay') end
  end
 end
 
