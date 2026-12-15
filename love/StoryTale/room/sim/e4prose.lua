@@ -233,7 +233,18 @@ local function freeText(R,s)
   out[#out+1]=s:sub(i,h.p-1)
   -- в чужой речи анафора («тот») неуместна: только имя/роль
   local keep=R.cur[h.a.id] R.cur[h.a.id]=nil
-  out[#out+1]=ref(R,h.a,h.c)
+  -- говорящий о себе в пересказе: «шепнул, что Эдвин напал на него», а не «на советника»
+  if R.curSubj==h.a.id and h.c~='nom' and PRON[h.a.sex=='f' and 'f' or 'm'][h.c] then
+   local pr=PRON[h.a.sex=='f' and 'f' or 'm'][h.c]
+   -- после предлога — н-форма: «на него», «у неё», «с ним»
+   local before=s:sub(math.max(1,h.p-12),h.p-1)
+   for _,w in ipairs({'на','у','к','с','от','о','за','про','для','против','при','без','перед'}) do
+    if before:sub(-(#w+1))==w..' ' and (#before==#w+1 or before:sub(-(#w+2),-(#w+2))==' ') then pr='н'..pr break end end
+   -- родительный без предлога — притяжательное: ставим перед словом («погубил его отца», не «отца его»)
+   local pre,wd=(out[#out] or ''):match('^(.-)(%S+) $')
+   if h.c=='gen' and pr:sub(1,1)~='н' and wd then out[#out]=pre..pr..' '..wd
+   else out[#out+1]=pr end
+  else out[#out+1]=ref(R,h.a,h.c) end
   if keep then R.cur[h.a.id]=true end
   i=h.q+1 end end
  out[#out+1]=s:sub(i)
@@ -545,7 +556,21 @@ T.goal=function(X) local a,W=X.a,X.R.W
   local V0,H0=W.byRole.villain,W.byRole.hero
   local gk=U.main(a).kind
   if a==V0 and gk=='rite' then return {s='Замысел '..X.S(a,'gen')..' свершился: мёртвые поднимались из могил.',subj=a} end
-  if a==H0 and gk=='remove' and U.main(a).motive=='revenge_father' then return own and {p=G(a,'отомстил','отомстила')..' за отца'} or {s=W.byRole.villain.name..' '..G(W.byRole.villain,'получил','получила')..' по заслугам — но не от руки '..X.S(a,'gen')..'.',subj=nil} end
+  if a==H0 and gk=='remove' and U.main(a).motive=='revenge_father' then
+   -- «отомстил своими руками» — только если поступок героя есть среди причин гибели/ареста злодея
+   -- (до 6 шагов назад), а не если злодея схватили по чужому доносу (ревью PV, книга 5)
+   local V0=W.byRole.villain local fate
+   for _,x in ipairs(W.events) do if x.id<X.e.id and ((x.kind=='death' and x.who==V0.id) or (x.kind=='arrest' and x.whom==V0.id)) then fate=x end end
+   own=false
+   if fate then
+    local front,seen={fate.id},{}
+    for d=1,6 do local nf={}
+     for _,id in ipairs(front) do local x=W.events[id]
+      if x and x.who==a.id and x.kind~='contra' and x.kind~='plan' and x.kind~='goal' then own=true end
+      for _,c in ipairs(x and x.cause or {}) do if not seen[c] then seen[c]=true nf[#nf+1]=c end end end
+     front=nf end
+   end
+   return own and {p=G(a,'отомстил','отомстила')..' за отца'} or {s=W.byRole.villain.name..' '..G(W.byRole.villain,'получил','получила')..' по заслугам — но не от руки '..X.S(a,'gen')..'.',subj=nil} end
   if a==H0 and gk=='remove' then return {s=W.byRole.villain.name..' '..G(W.byRole.villain,'был остановлен','была остановлена')..(own and '' or ' — но не руками '..X.S(a,'gen'))..'.',subj=nil} end
   if a==H0 and gk=='expose' then return {s='Заговор был раскрыт'..(own and '' or ', хоть и не руками '..X.S(a,'gen'))..'.',subj=nil} end
   if g:find('трон',1,true) and a==W.byRole.villain then return {s='Замысел удался: '..X.S(a,'nom')..' '..G(a,'стал','стала')..' '..G(a,'королём','королевой')..'.',subj=a} end
@@ -844,7 +869,7 @@ end
 --------------------------------------------------------------------------------
 local HOMEJOB={
  ['Деревня Ольховка']={m='кузнец из деревни Ольховка',f='травница из деревни Ольховка',lm='ковал подковы и серпы для соседей',lf='собирала травы и лечила соседей'},
- ['Мельница у запруды']={m='мельник с мельницы у запруды',f='мельничиха с мельницы у запруды',lm='молол зерно для всей округи',lf='молола зерно для всей округи'},
+ ['Мельница у запруды']={m='мельник у запруды',f='мельничиха у запруды',lm='молол зерно для всей округи',lf='молола зерно для всей округи'},
  ['Хутор Горелый']={m='хуторянин с Горелого',f='хуторянка с Горелого',lm='пахал землю и растил ячмень',lf='пахала землю и растила ячмень'},
  ['Рыбацкий посёлок']={m='рыбак из прибрежного посёлка',f='рыбачка из прибрежного посёлка',lm='чинил сети и ходил на лодке в море',lf='чинила сети и ходила на лодке в море'},
  ['Пасека у леса']={m='пасечник с пасеки у леса',f='пасечница с пасеки у леса',lm='держал пчёл и возил мёд на ярмарку',lf='держала пчёл и возила мёд на ярмарку'},
@@ -1046,9 +1071,20 @@ local function epilogue(R,lastE)
   elseif V.jailed then vs=nil
   elseif vgS=='achieved' and vk=='usurp' then R.epiV=true vs='А на троне теперь '..G(V,'сидел','сидела')..' '..V.name..'.'
   elseif vgS=='achieved' and vk=='rite' then R.epiV=true vs='А по ночам над землёй стелился мёртвый туман.'
-  else vs=({V.name..' '..G(V,'затаил','затаила')..' злобу, но время '..G(V,'его','её')..' ушло.',
-   V.name..' '..G(V,'остался','осталась')..' ни с чем и '..G(V,'затаился','затаилась')..'.',
-   'А '..V.name..' '..G(V,'исчез','исчезла')..', и больше о '..G(V,'нём','ней')..' не слышали.'})[pick(W,'epiV',3)] end
+  else
+   -- Итог цели злодея называется всегда (ревью: «почему остался ни с чем, если героя посадили?»):
+   -- провал — что именно не вышло; цель не закрыта — открытый финал, но сказанный: он ещё ждёт часа;
+   -- если он при этом убрал героя (тот в темнице или мёртв из-за него) — так и сказать.
+   R.epiV=true
+   local what=(vk=='usurp') and 'трон' or 'ритуал'
+   local gotHero=(H.jailed or not H.alive)
+   if vgS=='failed' then
+    vs=(vk=='usurp') and ({'Трона '..V.name..' так и не '..G(V,'получил','получила')..'.','Корона так и не досталась '..U.decl(V.name,V.sex,'d')..'.'})[pick(W,'epiVf',2)]
+     or ({'Ритуала '..V.name..' так и не '..G(V,'провёл','провела')..'.','Мёртвые так и остались в могилах: '..V.name..' '..G(V,'опоздал','опоздала')..'.'})[pick(W,'epiVf',2)]
+   elseif vgS=='obsolete' then vs='Замысел '..U.decl(V.name,V.sex,'g')..' потерял смысл.'
+   elseif gotHero then vs='Избавившись от '..U.decl(H.name,H.sex,'g')..', '..V.name..' '..(vk=='usurp' and ('по-прежнему '..G(V,'метил','метила')..' на трон') or ('по-прежнему '..G(V,'искал','искала')..' Свиток Пепла и Чашу Рассвета'))..'.'
+   else vs=V.name..' '..(vk=='usurp' and ('по-прежнему '..G(V,'метил','метила')..' на трон и '..G(V,'ждал','ждала')..' своего часа') or ('не '..G(V,'отступился','отступилась')..' от ритуала и '..G(V,'ждал','ждала')..' следующей Ночи Пепла'))..'.' end
+  end
  end
  return cap(hs)..(vs and (' '..cap(vs)) or '')
 end
@@ -1088,7 +1124,7 @@ local LIGHT={ask=true,listen=true,inquire=true,chat=true,arrive=true,depart=true
 -- чтобы событие случилось. Вход: событие. Выход: holdAfter(e) → {[вещь]=агент|false}, needs(e) →
 -- {вещь, агент}|nil. Зовут M.spine (вставить, как вещь попала в руки) и M.metrics (continuity).
 --------------------------------------------------------------------------------
-local GETS={take=true,find=true,steal=true,buy=true,press=true,promise=true,rob=true}
+local GETS={take=true,find=true,steal=true,buy=true,press=true,promise=true,rob=true,forge=true} -- forge: подложное письмо появляется в руках подделавшего
 local function holdAfter(e)
  local h={}
  if not e.item and not e.give then return h end
@@ -1122,6 +1158,29 @@ M.needs=needs
 -- 4) ЗНАНИЕ: находку (find) объясняет сведение, по которому искали (ask/listen/scry среди причин).
 -- Зовёт M.render (синопсис). Бюджет и добор интересным — там же.
 --------------------------------------------------------------------------------
+-- Достроить набор событий памятью о вещах и знании (до неподвижной точки: добавленное событие само
+-- может требовать вещь). Вход: мир, множество {id=true}, множество обязательных (пополняется).
+-- Зовут M.spine и M.render (после добора: добранное событие тоже не должно брать вещь из ниоткуда).
+function M.closeSet(W,inSp,must)
+ local E=W.events
+ local function add(e,m) if e and e.kind~='contra' and not e.routine then inSp[e.id]=true if m then must[e.id]=true end end end
+ local changed=true local guard=0
+ while changed and guard<6 do changed=false guard=guard+1
+  local list={} for id in pairs(inSp) do list[#list+1]=id end table.sort(list)
+  for _,id in ipairs(list) do local e=E[id]
+   local it,a=needs(e)
+   if it and a and W.items[it].owner~=a then
+    local got
+    for j=id-1,1,-1 do local x=E[j] local h=holdAfter(x) if h[it]~=nil then if h[it]==a then got=x end break end end
+    if got and not inSp[got.id] then add(got,true) changed=true end
+   end
+   if e.kind=='find' or e.kind=='take' then
+    for _,c in ipairs(e.cause or {}) do local x=E[c] if x and (x.kind=='ask' or x.kind=='listen' or x.kind=='scry') and x.who==e.who and not inSp[x.id] and not x.routine then inSp[x.id]=true changed=true break end end
+   end
+  end
+ end
+ return inSp
+end
 local SPKW={crown=10,rite=10,slay=10,death=9,poison=8,swap=8,sellout=8,arrest=7,goal=7,decree=6,forge=6,burn=6,show=6,denounce=6,
  steal=5,take=5,buy=5,press=5,promise=4,raid=6,clock=6,fight=5,hire=5,find=4,give=4,sell=4,gift=4,extort=4,unmask=4,plan=3}
 function M.spine(W,C,FATE)
@@ -1169,22 +1228,7 @@ function M.spine(W,C,FATE)
    x=c k=k+1
   end
  end
- -- вещи и знание: до неподвижной точки (добавленное событие само может требовать вещь)
- local changed=true local guard=0
- while changed and guard<6 do changed=false guard=guard+1
-  local list={} for id in pairs(inSp) do list[#list+1]=id end table.sort(list)
-  for _,id in ipairs(list) do local e=E[id]
-   local it,a=needs(e)
-   if it and a and W.items[it].owner~=a then
-    local got
-    for j=id-1,1,-1 do local x=E[j] local h=holdAfter(x) if h[it]~=nil then if h[it]==a then got=x end break end end
-    if got and not inSp[got.id] then add(got,true) changed=true end
-   end
-   if e.kind=='find' or e.kind=='take' then
-    for _,c in ipairs(e.cause or {}) do local x=E[c] if x and (x.kind=='ask' or x.kind=='listen' or x.kind=='scry') and x.who==e.who and not inSp[x.id] and not x.routine then inSp[x.id]=true changed=true break end end
-   end
-  end
- end
+ M.closeSet(W,inSp,must)
  local out={} for id in pairs(inSp) do out[#out+1]=id end table.sort(out)
  return out,must
 end
@@ -1300,6 +1344,13 @@ function M.render(W,b,opt)
    if nAct[act]<LIM[act] and spN<T-4 and not kinds[c.kind] and tied(c) then chosen[c.key]=true kinds[c.kind]=true nAct[act]=nAct[act]+1 spN=spN+1 end
   end
  end
+ -- добранные события тоже должны быть понятны: как вещь попала в руки, откуда сведения
+ M.closeSet(W,chosen,MUST)
+ -- повтор (тот же вид, те же лица, та же вещь: «вынудила отдать меч» дважды) — оставляем первый,
+ -- если второй не обязателен (метрика redundancy)
+ do local seenK={} local list={} for id in pairs(chosen) do list[#list+1]=id end table.sort(list)
+  for _,id in ipairs(list) do local e=E[id] local k=e.kind..':'..tostring(e.who)..':'..tostring(e.whom)..':'..tostring(e.item)
+   if seenK[k] and not MUST[id] and e.kind~='clock' then chosen[id]=nil else seenK[k]=true end end end
  local picks={{},{},{}}
  local ids={} for id in pairs(chosen) do ids[#ids+1]=id end table.sort(ids)
  for _,id in ipairs(ids) do local a=evAct(id) picks[a][#picks[a]+1]={key=id,n=id} end
@@ -1399,7 +1450,7 @@ function M.metrics(W,R,FATE)
  local itemViol=0
  for _,t in ipairs(tr) do local e=t.e
   local it,a=needs(e)
-  if it and a and held[it]~=a and W.items[it].owner~=a then itemViol=itemViol+1 end
+  if it and a and held[it]~=a and W.items[it].owner~=a then itemViol=itemViol+1 m.itemEx=m.itemEx or {} m.itemEx[#m.itemEx+1]=e.id..' '..e.kind..': '..e.text end
   for k,v in pairs(holdAfter(e)) do held[k]=v end
  end
  m.continuity=acts>0 and math.max(0,1-(R.contViol+itemViol)/acts) or 1
