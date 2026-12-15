@@ -384,7 +384,7 @@ function M.clocks(W)
   if k and k.alive and g and not g.paid and g.to then
    local cr=W.agents[g.to] local R=W.rulerId and W.agents[W.rulerId]
    if cr.alive and R and R.alive and R~=k then
-    local id=Act.ev(W,'clock','Срок долга вышел: '..N(cr)..' '..U.g(cr,'донёс','донесла')..' '..N(R,'d')..', что '..N(k)..' '..U.g(k,'запустил','запустила')..' руку в казну.',{cause=U.list(W.clockEv and W.clockEv.debt),who=cr.id,whom=k.id,tags={'конфликт','интрига'}})
+    local id=Act.ev(W,'clock','Срок долга вышел: '..(cr==R and (N(cr)..' '..U.g(cr,'объявил','объявила')..' во всеуслышание') or (N(cr)..' '..U.g(cr,'донёс','донесла')..' '..N(R,'d')))..', что '..N(k)..' '..U.g(k,'запустил','запустила')..' руку в казну.',{cause=U.list(W.clockEv and W.clockEv.debt),who=cr.id,whom=k.id,tags={'конфликт','интрига'}})
     R.accuse=R.accuse or {} R.accuse[k.id]='растрата'
     g.done=true g.failed=true g.status="failed" g.doneAt=W.tick
    end

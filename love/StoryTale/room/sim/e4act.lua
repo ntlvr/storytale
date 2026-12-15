@@ -473,7 +473,7 @@ end
 -- Ложный след раскрыт: вещи там, куда указали, нет. Если указавший солгал — a может это понять.
 function M.falseTrail(W,a,it,b)
  a.bel['it:'..it]=nil
- local src=b.src and W.agents[b.src]
+ local src=b.src and b.src~=a.id and W.agents[b.src] -- «сам себе солгал» не бывает: своё старое знание просто устарело
  local item=W.items[it]
  if src then
   if b.lie then
