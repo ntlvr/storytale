@@ -392,7 +392,7 @@ function M.clocks(W)
  end
  if C.sick then
   local cure=W.byKey.cure
-  local saved=cure and cure.loc==H.home and not cure.holder
+  local saved=W.sisterSaved or (cure and cure.loc==H.home and not cure.holder)
   if t==C.sick-20 and not saved and H.alive then
    H.t.honesty=math.max(.3,H.t.honesty-.35)
    Act.ev(W,'clock','Сестре '..N(H,'g')..' хуже. В отчаянии '..N(H)..' готов'..U.g(H,'','а')..' на то, о чём раньше не думал'..U.g(H,'','а')..'.',{cause=U.list(W.clockEv and W.clockEv.sick),who=H.id,tags={'конфликт'},note='честность героя падает'})
@@ -512,6 +512,12 @@ function M.run(W,simSeed,interventions,ticks)
  -- опального рыцаря стража хватает при появлении (изгнан под страхом темницы)
  if W.byRole.exile then local x=W.byRole.exile x.wanted='изгнание' x.bel['wanted:'..x.id]={v=true,t=0,ev=0} end
  W.goalDone=function(W,a,g)
+  -- Эликсир донесён домой — сестра сразу его выпивает: спасение окончательно, вещь исчезает из мира
+  -- (раньше Эликсир лежал дома, его могли украсть, и «спасённая» сестра умирала в срок — противоречие).
+  if a.role=='hero' and g.kind=='place' and W.byKey.cure and g.item==W.byKey.cure.id then
+   W.sisterSaved=true
+   Act.destroy(W,g.item,'выпит: сестра '..N(a,'g')..' спасена',Act.lastEvId)
+  end
   -- Причины достижения: последний значимый поступок самого персонажа (W.lastBy) и то, откуда цель взялась (g.ev).
   Act.ev(W,'goal',N(a)..': цель достигнута — '..(g.text or g.kind)..'.',{who=a.id,tags=(g.main or g.main2) and {'финал'} or {},cause=U.list(W.lastBy and W.lastBy[a.id],g.ev)})
   if g.main or g.main2 then Act.nextGoal(W,a,g,'done') end
