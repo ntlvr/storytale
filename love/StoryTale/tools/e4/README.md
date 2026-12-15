@@ -83,3 +83,21 @@ E3 заморожен. E4 проверяет другую идею (PV + «Ре�
   ритуал ← Свиток и Чаша, отравление ← яд, шантаж/давление ← источник рычага (`M.levEv`), часы ← завязка.
 - `--check`: причина есть у 85% значимых событий, 98% кульминаций доходят по причинам до завязки
   (пороги 75% / 80%).
+
+## Замысел v0 (2026-12-15)
+
+`room/sim/e4premise.lua` — конструктор замысла без UI (UI — зона Codex). Вопросы и ответы — данные жанра
+(`e4fantasy.lua P.premise`): 3 вопроса Фэнтези (чего жаждет злодей → чего хочет герой → обстоятельство),
+следующий вопрос видит прошлые ответы (`requires`). Ответ = список эффектов-условий (`villain`, `hero`,
+`role`, `confidant`, `creditor`, `tie`), никаких будущих событий.
+
+```lua
+local Pm=require 'sim.e4premise'
+local st=Pm.new(Pack)            -- Pack = require 'sim.e4fantasy'
+local q=Pm.next(st)              -- {id, ask, options={{id,text}...}}
+Pm.answer(st,'crown')            -- … и так до Pm.next(st)==nil
+local C=Pm.compile(st)
+local W=E4.world(seed,nil,{premise=C,creativity=50,characters=50})
+assert(#Pm.check(W,C)==0)        -- обязательные условия выполнены до 1-го такта
+```
+`--check` перебирает все 14 сочетаний ответов × 10 зёрен: 0 нарушений условий и инвариантов.

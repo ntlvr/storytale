@@ -190,7 +190,11 @@ function M.build(seed,pack,opts)
   homes[ty]=(homes[ty] or 0)+1
   return locOf(W,ty,homes[ty]) or locOf(W,ty,1)
  end
+ -- Замысел игрока (opts.premise, sim/e4premise.lua): обязательные условия впечатываются здесь.
+ local PR=opts.premise or {}
+ W.premise=opts.premise
  local vg=r.pick(pack.villainGoals)
+ if PR.villain then for _,x in ipairs(pack.villainGoals) do if x.id==PR.villain then vg=x end end end
  local hero=mkAgent(W,r,'hero',homeFor('home'))
  -- Злодей ритуала живёт в опасном месте (некромант), заговорщик — при дворе (советник).
  local villain=mkAgent(W,r,'villain',vg.id=='rite' and locOf(W,'danger',2) or locOf(W,'power'))
@@ -203,7 +207,9 @@ function M.build(seed,pack,opts)
  local must=vg.id=='usurp' and 'keeper' or 'priest'
  sides[#sides+1]=must
  -- Персонажи автора → сколько побочных лиц на карте (pack.characters): 3..7 из 7 ролей.
- for _,ro in ipairs(pool) do if #sides<W.chr.sides and ro~=must then sides[#sides+1]=ro end end
+ -- роли, которых требует замысел, — тоже обязательно (число лиц тогда может превысить норму Персонажей)
+ for _,ro in ipairs(PR.roles or {}) do local has=false for _,x in ipairs(sides) do if x==ro then has=true end end if not has then sides[#sides+1]=ro end end
+ for _,ro in ipairs(pool) do local has=false for _,x in ipairs(sides) do if x==ro then has=true end end if #sides<W.chr.sides and not has then sides[#sides+1]=ro end end
  table.sort(sides)
  for _,ro in ipairs(sides) do mkAgent(W,r,ro,homeFor(pack.roles[ro].home)) end
 
@@ -244,6 +250,7 @@ function M.build(seed,pack,opts)
   villain.goals={{kind='rite',items={I.scroll.id,I.relic.id},loc=dz2.id,text=vg.text,secret=true}}
  end
  local hg=r.pick(pack.heroGoals[vg.id])
+ if PR.hero then for _,x in ipairs(pack.heroGoals[vg.id]) do if x.id==PR.hero then hg=x end end end
  if hg.id=='expose' then hero.goals={{kind='expose',target=villain.id,text=hg.text}}
  elseif hg.id=='cure' then hero.goals={{kind='place',item=I.cure.id,loc=hero.home,text=hg.text}}
  else hero.goals={{kind='remove',target=villain.id,text=hg.text}} end
@@ -330,6 +337,7 @@ function M.contradictions(W,r)
  if A.keeper then
   local k=A.keeper
   local cred=isUsurp and villain or (A.merchant or villain)
+  if W.premise and W.premise.creditor=='villain' then cred=villain end -- замысел: должен именно злодею
   k.goals[1].to=cred.id
   M.know(k,'debt:'..k.id,cred.id,0) M.know(cred,'debt:'..k.id,cred.id,0)
   rel(ruler,k,.5) rel(k,ruler,.5)
@@ -407,7 +415,8 @@ function M.contradictions(W,r)
  end
  -- Наперсник злодея (Персонажи ≥ 30): самый бесчестный из побочных знает замысел и дружит со
  -- злодеем. Тот, кто охотится на злодея, может его перекупить (e4sim sellout) — двойная верность.
- if W.chr.confidant and #side>0 then
+ local PR=W.premise or {}
+ if (W.chr.confidant or PR.confidant) and #side>0 then
   local c=side[1] for _,x in ipairs(side) do if x.t.honesty<c.t.honesty then c=x end end
   rel(c,villain,.6) rel(villain,c,.5) c.accomplice=villain.id
   M.know(c,'goal:'..villain.id,villain.goals[1].kind,0)
@@ -423,6 +432,12 @@ function M.contradictions(W,r)
   if (x==hero and y==villain) or (x==villain and y==hero) then v=-.6 end
   rel(x,y,v) rel(y,x,v)
   say(x.name..' и '..y.name..(v>0 and ' — старые друзья.' or ' — давние враги.'))
+ end
+ -- Связи из замысла (поверх случайных): обязательны, их никто не перезапишет.
+ for _,t in ipairs(PR.ties or {}) do
+  local x,y=A[t[1]],A[t[2]]
+  if x and y then rel(x,y,t[3]) rel(y,x,t[3])
+   say(x.name..' и '..y.name..(t[3]>0 and ' — старые друзья.' or ' — давние враги.')) end
  end
 
  -- (з) Часы мира: сроки, после которых бездействие становится поражением (pack.clocks).
