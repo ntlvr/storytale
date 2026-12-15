@@ -72,9 +72,12 @@ for i,path in ipairs(PREM) do
   -- контроль P0: тот же мир, отбор синопсиса v3 (лучшие карточки) — метрики рядом с хребтом
   local PL=Prose.render(r.best.W,b,{legacy=true})
   local P=Prose.render(r.best.W,b)
+  if os.getenv('E4_DEBUG') then for _,x in ipairs(P.metrics.synopsis.itemEx or {}) do print('ВЕЩЬ №'..i..': '..x)
+   local eid=tonumber(x:match('^(%d+)')) local it=r.best.W.events[eid].item
+   for _,e in ipairs(r.best.W.events) do if e.item==it and e.id<=eid then print('   ',e.id,e.kind,e.routine and 'R' or '',e.text) end end end end
   PM=PM or {old={},new={}}
   for _,pair in ipairs({{PM.old,PL},{PM.new,P}}) do local t,m=pair[1],pair[2].metrics.synopsis
-   for k,v in pairs(m) do t[k]=(t[k] or 0)+v end t.n=(t.n or 0)+1
+   for k,v in pairs(m) do if type(v)=='number' then t[k]=(t[k] or 0)+v end end t.n=(t.n or 0)+1
    local sn=0 for _,x in ipairs(pair[2].synopsis) do for _ in x:gmatch('[%.!?] ') do sn=sn+1 end sn=sn+1 end t.sent=(t.sent or 0)+sn end
  -- линтер на ходу: причинные связки сверяются с причинами событий (prose.links)
  do local nm={} for _,a in ipairs(r.best.W.agents) do nm[#nm+1]=a.name end

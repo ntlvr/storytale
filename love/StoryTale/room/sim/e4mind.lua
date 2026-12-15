@@ -254,6 +254,9 @@ local function solveHave(W,a,it,d)
    add(way(W,a,d,L,{{'have',g.id}},2,{act='swap',who=x.id,item=it,give=g.id,why='выменять '..item.acc..' на '..g.acc,cause=cause}))
   end
  end
+ -- Правитель не продаёт и не даёт в долг королевскую печать и регалии (ревью PV: «выкупил у
+ -- короля печать» — так не бывает): у него их можно только украсть или выманить подлогом.
+ if x.id==W.rulerId and (item.kind=='seal' or item.kind=='regalia') then need=true end
  if not need then
   -- 2) Купить.
   local p=M.price(W,x,item)

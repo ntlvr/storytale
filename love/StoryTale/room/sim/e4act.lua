@@ -581,7 +581,7 @@ ACT.buy=function(W,a,s)
  if it.holder~=x.id then -- вещи у него уже нет: знание устарело
   local b=a.bel['it:'..it.id] if b then M.falseTrail(W,a,it.id,b) end return end
  local p=Mind.price(W,x,it)
- if Mind.needs(W,x,it.id) or a.gold<p then
+ if Mind.needs(W,x,it.id) or a.gold<p or (x.id==W.rulerId and (it.kind=='seal' or it.kind=='regalia')) then
   M.ev(W,'refuse',N(x)..' '..G(x,'отказался','отказалась')..' продать '..N(a,'d')..' '..it.acc..'.',{who=x.id,whom=a.id,item=it.id,loc=a.loc,tags={'сделка'}})
   if x.hold then x.hold[it.id]=true end
   M.learn(W,x,'seeks:'..a.id..':'..it.id,true,nil,a)
@@ -1162,7 +1162,10 @@ function M.factText(W,key,v)
  if kind=='it' then return W.items[tonumber(rest)].nom..' — '..M.placeText(W,v) end
  if kind=='goal' then local x=W.agents[tonumber(rest)]
   return x.name..' '..(v=='usurp' and 'метит на трон' or v=='rite' and 'затевает ритуал Пепла' or 'что-то затевает') end
- if kind=='killer' then local x=W.agents[tonumber(rest)] local y=W.agents[v] return x.name..' '..G(x,'убил','убила')..' '..(y and N(y,'a') or 'кого-то') end
+ if kind=='killer' then local x=W.agents[tonumber(rest)] local y=W.agents[v]
+  -- замысел «месть» (e4world): факт «злодей убил героя» означает давнюю гибель отца героя
+  if y and y.role=='hero' and y.alive and W.heroStake=='father' then return x.name..' '..G(x,'погубил','погубила')..' отца '..N(y,'g') end
+  return x.name..' '..G(x,'убил','убила')..' '..(y and N(y,'a') or 'кого-то') end
  if kind=='thief' then local x=W.agents[tonumber(rest)] return x.name..' — вор' end
  if kind=='assault' then local x=W.agents[tonumber(rest)] local y=W.agents[v] return x.name..' '..G(x,'напал','напала')..' на '..(y and N(y,'a') or 'кого-то') end
  if kind=='dead' then local x=W.agents[tonumber(rest)] return x.name..' мёртв'..G(x,'','а') end
