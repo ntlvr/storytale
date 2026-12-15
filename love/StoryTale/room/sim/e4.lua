@@ -22,9 +22,9 @@ local Sim=require 'sim.e4sim'
 local Pack=require 'sim.e4fantasy'
 local M={}
 
-function M.world(seed,pack) return World.build(seed,pack or Pack) end
+function M.world(seed,pack,opts) return World.build(seed,pack or Pack,opts) end
 function M.simulate(W,simSeed,iv,ticks) return Sim.run(W,simSeed,iv,ticks) end
-function M.run(seed,simSeed,iv,ticks) return Sim.run(World.build(seed,Pack),simSeed or seed,iv,ticks) end
+function M.run(seed,simSeed,iv,ticks,opts) return Sim.run(World.build(seed,Pack,opts),simSeed or seed,iv,ticks) end
 M.fingerprint=Sim.fingerprint
 
 return M

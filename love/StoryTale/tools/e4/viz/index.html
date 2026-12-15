@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E4 · мир живёт сам</title>
-<meta name="claude:search" content="Просмотрщик симуляции мира E4 для игры «Чернила»: гекс-карта фэнтезийного королевства 7×7 с локациями, персонажами и предметами, ползунок тактов и журнал событий. Можно листать 20 миров, смотреть, кто куда идёт, что знает и где ошибается, читать ложь, кражи, доносы и предательства. Тёмная карта как на столе редактора.">
+<meta name="claude:search" content="Просмотрщик симуляции мира E4 для игры «Чернила»: гекс-карта фэнтезийного королевства (6×6…9×9 по Креативности автора) с локациями, персонажами и предметами, ползунок тактов и журнал событий. Можно листать 20 миров, смотреть, кто куда идёт, что знает и где ошибается, читать ложь, кражи, доносы и предательства. Тёмная карта как на столе редактора.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -59,13 +59,15 @@ aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;di
 #legend{font-size:13px;color:var(--dim);margin-top:6px}
 .lbl{font:12px "PT Serif",serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none}
 .tok{cursor:pointer}
+.ev.routine{color:#8a7f6a;font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
  <div><h1>E4 · мир живёт сам</h1>
- <p>Фэнтези, 20 миров по 100 тактов. Никакого сюжета: у восьми персонажей свои цели, знания и характер, остальное получилось само. Нажми на фишку — увидишь, что персонаж думает о вещах (красным — где он ошибается).</p></div>
+ <p>Фэнтези, 20 миров по 100 тактов, итерация 2: часы мира, верность и перекупка, сжатый журнал. Креативность автора задаёт размер карты и число локаций, Персонажи — число лиц, их тайны и связи. Нажми на фишку — увидишь, что персонаж думает о вещах (красным — где он ошибается).</p>
+ <p id="wmeta" class="meta"></p></div>
  <div id="worlds" aria-label="Мир"></div>
 </header>
 <main>
@@ -99,16 +101,19 @@ const TER={plain:'#8c8a5a',forest:'#3f5a3a',hills:'#7b6a4a',mount:'#4b4743',wate
 const LOCICON={power:'♜',info:'☕',danger:'☠',trade:'⚖',research:'✦',refuge:'✚',home:'⌂'};
 const COL=['#e5534b','#6c8cd5','#e0b450','#b07cc6','#5fb38a','#d98b4b','#c9c0a8','#62b6c9','#d46fa0','#8fae4a'];
 const TAGS=['интрига','обман','предательство','конфликт','расследование','сделка','финал'];
-let D=[],W=null,wi=0,t=0,sel=0,tab='log',filt=null,timer=null,hl=0;
+let D=[],W=null,wi=0,t=0,sel=0,tab='log',filt=null,timer=null,hl=0,raw=false;
 const R=40,SQ=Math.sqrt(3);
-const cxy=id=>{const i=id-1,c=i%7,r=Math.floor(i/7);return [R*SQ*(c+.5*(r&1))+R*SQ/2+8,R*1.5*r+R+8]};
+// Сторона карты N приходит из мира (W.N: 6…9 от Креативности, см. room/sim/e4fantasy.lua P.creativity).
+const NN=()=>W&&W.N||7;
+const cxy=id=>{const n=NN(),i=id-1,c=i%n,r=Math.floor(i/n);return [R*SQ*(c+.5*(r&1))+R*SQ/2+8,R*1.5*r+R+8]};
 const hexPts=(x,y)=>[0,1,2,3,4,5].map(k=>{const a=Math.PI/180*(60*k-30);return (x+R*Math.cos(a)).toFixed(1)+','+(y+R*Math.sin(a)).toFixed(1)}).join(' ');
 function frame(){return W.frames[Math.min(t,W.frames.length-1)]}
 function where(v){if(!v)return null;const n=+v.slice(1);return v[0]=='a'?{a:n}:{l:n}}
 function placeText(v){const p=where(v);if(!p)return 'не знает';if(p.a)return 'у '+W.agents[p.a-1].name;const l=W.locs[p.l-1];return l?l.nom:'?'}
 function itemTruth(f,i){const x=f[1][i];if(x[2]&4)return 'gone';return x[0]?'a'+x[0]:'l'+x[1]}
 function drawMap(){
- const f=frame(),svg=$('#map');let s='';
+ const f=frame(),svg=$('#map');let s='';const n=NN();
+ svg.setAttribute('viewBox',`-34 0 ${Math.round(R*SQ*(n+.5)+16+68)} ${Math.round(R*1.5*(n-1)+2*R+26)}`);
  W.cells.forEach((c,i)=>{const [x,y]=cxy(i+1);s+=`<polygon points="${hexPts(x,y)}" fill="${TER[c[0]]}" stroke="#0004" stroke-width="1"/>`});
  W.cells.forEach((c,i)=>{if(!c[1])return;const [x,y]=cxy(i+1);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#d8c79a" opacity=".55"/>`});
  W.locs.forEach((l,i)=>{const [x,y]=cxy(l.cell);s+=`<circle cx="${x}" cy="${y}" r="17" fill="#1b1712" stroke="#d8c79a" stroke-width="1.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#efe2c2">${LOCICON[l.type]||'•'}</text><text class="lbl" x="${x}" y="${y+R-6}" text-anchor="middle">${esc(l.nom.replace(/^(Таверна|Постоялый двор|Корчма) /,''))}</text>`});
@@ -143,8 +148,17 @@ function render(){
  const f=frame();$('#tick').textContent='т.'+t;$('#slider').value=t;drawMap();
  const pane=$('#pane');
  if(tab=='log'){
-  const ev=W.events.map((e,i)=>[e,i]).filter(([e])=>e[1]!='arrive'&&(filt?e[4].includes(filt):(e[1]!='chat'||e[4].length)));
-  pane.innerHTML=ev.map(([e,i])=>evHtml(e,i,f)).join('')||'<p class="meta">Событий нет.</p>';
+  // Сжатый журнал: рутина (e[8]==0 — переходы, пустые обыски, «не знает», отказы; флаг ставит
+  // tools/e4/run.lua sig()) схлопнута в серую строку «… N шагов рутины». Кнопка показывает всё.
+  const ev=W.events.map((e,i)=>[e,i]).filter(([e])=>e[1]!='arrive'&&(!filt||e[4].includes(filt)));
+  let out=[],k=0;
+  for(const [e,i] of ev){
+   if(!raw&&!filt&&e[8]===0&&hl!=i+1){k++;continue}
+   if(k){out.push(`<div class="ev routine${e[0]>t?' future':''}">… ${k} ${k%10==1&&k%100!=11?'шаг':(k%10>=2&&k%10<=4&&(k%100<10||k%100>=20))?'шага':'шагов'} рутины</div>`);k=0}
+   out.push(evHtml(e,i,f));
+  }
+  const bar=`<div class="meta" style="margin:0 0 6px"><button id="raw" aria-pressed="${raw}">${raw?'Сжать рутину':'Показать рутину'}</button></div>`;
+  pane.innerHTML=bar+(out.join('')||'<p class="meta">Событий нет.</p>');
   const cur=pane.querySelector('.ev.now')||[...pane.querySelectorAll('.ev:not(.future)')].pop();
   if(cur&&!hl)cur.scrollIntoView({block:'center'});
  }else if(tab=='cast'){
@@ -162,6 +176,8 @@ function render(){
  }
 }
 function loadWorld(i){wi=i;W=D[i];t=0;sel=0;hl=0;$('#slider').max=W.frames.length-1;
+ const m=W.metrics||{};
+ $('#wmeta').textContent=`Мир ${W.seed}: карта ${W.N}×${W.N}, ${W.locs.length} локаций, ${W.agents.length} лиц · Креативность ${W.creativity}, Персонажи ${W.characters} · значимых строк ${Math.round((m.share||0)*100)}% · предательств ${m.betray||0} · значимое по четвертям тактов ${(m.q||[]).join(' / ')}`;
  document.querySelectorAll('#worlds button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
  $('#tags').innerHTML=TAGS.map(g=>`<button data-tag="${g}" aria-pressed="${filt==g}">${g}<b>${W.tags[g]||0}</b></button>`).join('');
  try{localStorage.setItem('e4w',i)}catch(e){}
@@ -177,7 +193,8 @@ $('#map').addEventListener('keydown',e=>{const g=e.target.closest('.tok');if(g&&
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));hl=0;render()};
 $('#tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=filt==b.dataset.tag?null:b.dataset.tag;tab='log';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab=='log'));loadTags();render()};
 function loadTags(){document.querySelectorAll('#tags button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag==filt))}
-$('#pane').onclick=e=>{const c=e.target.closest('.cz');if(c){hl=+c.dataset.c;const ev=W.events[hl-1];if(ev&&ev[0]>t)t=ev[0];render();const el=$('#e'+hl);if(el)el.scrollIntoView({block:'center'});return}
+$('#pane').onclick=e=>{if(e.target.id=='raw'){raw=!raw;render();return}
+ const c=e.target.closest('.cz');if(c){hl=+c.dataset.c;const ev=W.events[hl-1];if(ev&&ev[0]>t)t=ev[0];render();const el=$('#e'+hl);if(el)el.scrollIntoView({block:'center'});return}
  const b=e.target.closest('button[data-a]');if(b){sel=+b.dataset.a;render()}};
 fetch('worlds.json').then(async r=>{
  const total=+r.headers.get('Content-Length')||0;const rd=r.body.getReader();let got=0,parts=[];

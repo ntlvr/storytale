@@ -61,11 +61,15 @@ end
 -- (первые попытки только среди клеток на расстоянии ≤2 от центра 25).
 -- Имена жанра берём без повторов внутри типа.
 --------------------------------------------------------------------------------
-local function placeLocs(r,pack,map)
+local function placeLocs(r,pack,map,want)
  local types={} for _,t in ipairs(pack.layout) do types[#types+1]=t end
- types[#types+1]=r.pick(pack.extra)
+ -- дополнительные локации (их число — от Креативности): по кругу из pack.extra со случайного места
+ local k0=r.int(1,#pack.extra)
+ local i=0
+ while #types<want do types[#types+1]=pack.extra[(k0+i-1)%#pack.extra+1] i=i+1 end
  local used,locs,taken={}, {}, {}
- local centre=U.id(3,3)
+ local h=math.floor(U.N/2)
+ local centre=U.id(h,h)
  for i,ty in ipairs(types) do
   local cand={}
   for id=1,U.N*U.N do
@@ -83,6 +87,7 @@ local function placeLocs(r,pack,map)
   local def=pack.loctypes[ty]
   -- вариант имени без повторов
   local vs={} for k,v in ipairs(def.variants) do if not used[ty..k] then vs[#vs+1]=k end end
+  if #vs==0 then for k in ipairs(def.variants) do vs[#vs+1]=k end end -- имена кончились: повтор
   local k=r.pick(vs) used[ty..k]=true
   local v=def.variants[k]
   locs[i]={id=i,type=ty,label=def.label,nom=v.nom,inn=v.inn,to=v.to,cell=cell,
@@ -139,7 +144,9 @@ local function mkAgent(W,r,role,homeLoc)
  local a={id=#W.agents+1,role=role,title=def.title,name=nm[1],sex=nm[2],
   t={},str=def.str,hp=MAXHP,gold=def.gold,home=homeLoc.id,loc=homeLoc.id,cell=homeLoc.cell,
   alive=true,goals={},bel={},rel={},seen={},asked={},log={}}
- for k,v in pairs(def.t) do a.t[k]=r.near(v,.2) end
+ -- Порядок ключей важен: pairs по строкам в LuaJIT 2.1 зависит от случайной соли хэша процесса,
+ -- а бросок r.near расходует общий генератор — поэтому обходим по отсортированным ключам.
+ for _,k in ipairs(U.keys(def.t)) do a.t[k]=r.near(def.t[k],.2) end
  W.agents[a.id]=a W.byRole[role]=a
  return a
 end
@@ -158,14 +165,22 @@ M.knowItem=knowItem
 --------------------------------------------------------------------------------
 -- Главная функция. Вход: seed, pack. Выход: мир W (см. шапку).
 --------------------------------------------------------------------------------
-function M.build(seed,pack)
+function M.build(seed,pack,opts)
+ opts=opts or {}
  local r=U.rng(seed*7919+13)
+ -- Креативность автора → размер карты, число локаций, мелкие ценности (pack.creativity).
+ local cre=opts.creativity or 50
+ local cfg=pack.creativity(cre)
+ U.N=cfg.N
  local W={seed=seed,pack=pack,map={},locs={},items={},agents={},byRole={},byKey={},
-  gossip={},contra={},events={},tick=0}
+  gossip={},contra={},events={},tick=0,N=cfg.N,creativity=cre,clock={}}
+ -- Персонажи автора → число побочных лиц и их глубина (тайны прошлого, дружбы/вражды).
+ W.characters=opts.characters or 50
+ W.chr=pack.characters(W.characters)
 
  -- Этап 1. Карта.
  W.map.cells=terrain(r,pack)
- W.locs=placeLocs(r,pack,W.map)
+ W.locs=placeLocs(r,pack,W.map,cfg.locs)
  connect(W.map,W.locs,pack)
 
  -- Этапы 3–4. Персонажи: герой, злодей, правитель + 5 побочных из 7.
@@ -186,7 +201,8 @@ function M.build(seed,pack)
  -- (заговор — казначей с ключом; ритуал — настоятельница с Чашей).
  local must=vg.id=='usurp' and 'keeper' or 'priest'
  sides[#sides+1]=must
- for _,ro in ipairs(pool) do if #sides<5 and ro~=must then sides[#sides+1]=ro end end
+ -- Персонажи автора → сколько побочных лиц на карте (pack.characters): 3..7 из 7 ролей.
+ for _,ro in ipairs(pool) do if #sides<W.chr.sides and ro~=must then sides[#sides+1]=ro end end
  table.sort(sides)
  for _,ro in ipairs(sides) do mkAgent(W,r,ro,homeFor(pack.roles[ro].home)) end
 
@@ -203,6 +219,19 @@ function M.build(seed,pack)
    it.loc=l.id it.vault=d.start.vault and l.vault or nil it.hidden=d.start.hide and true or nil
   end
   W.items[i]=it W.byKey[d.id]=it
+ end
+ -- Мелкие ценности: половина спрятана в тайниках, половина в карманах побочных.
+ local pool=U.copy(pack.trinkets) r.shuffle(pool)
+ for k=1,cfg.trinkets do
+  local d=pool[k]
+  local it={id=#W.items+1,key=d.id,kind=d.kind,g=d.g,nom=d.nom,acc=d.acc,gen=d.gen,value=d.value,authentic=true,maker=d.maker,story={}}
+  local sides={} for _,a in ipairs(W.agents) do if a.role~='hero' and a.role~='villain' then sides[#sides+1]=a end end
+  if r.chance(.5) then it.holder=r.pick(sides).id
+  else
+   local hides={} for _,l in ipairs(W.locs) do if l.hide then hides[#hides+1]=l end end
+   local l=r.pick(hides) it.loc=l.id it.hidden=true
+  end
+  W.items[it.id]=it W.byKey[d.id]=it
  end
  local I=W.byKey
 
@@ -316,7 +345,7 @@ function M.contradictions(W,r)
   if g.items then for _,x in ipairs(g.items) do addw(x,a) end end
  end end
  local shared=0
- for it,as in pairs(want) do if #as>=2 then
+ for _,it in ipairs(U.keys(want)) do local as=want[it] if #as>=2 then
   shared=shared+1
   local names={} for _,a in ipairs(as) do names[#names+1]=a.name end
   say(W.items[it].nom..' '..U.gi(W.items[it],'нужен','нужна','нужно')..' сразу нескольким: '..table.concat(names,', ')..'.')
@@ -358,6 +387,52 @@ function M.contradictions(W,r)
   knowItem(hero,I.relic)
   say(hero.name..' знает, что '..villain.name..' затевает недоброе, но в одиночку '..U.g(villain,'его','её')..' не одолеть.')
  end
+
+ -- (и) Глубина лиц (навык Персонажи, pack.characters → W.chr): тайны прошлого и личные связи.
+ -- Тайна: у побочного X есть давний грех; знает о нём другой побочный Y. Y может этим давить
+ -- (e4mind M.leverage → 'знает тайну прошлого'), X — бояться Y. Связи: пары побочных с
+ -- отношением +0,6 (дружба: охотнее верят, дают в долг) или −0,6 (вражда: охотнее доносят).
+ local side={} for _,a in ipairs(W.agents) do if a.role~='hero' and a.role~='villain' and a.role~='ruler' then side[#side+1]=a end end
+ for k=1,W.chr.secrets do
+  if #side<2 then break end
+  local x=side[r.int(1,#side)] local y
+  repeat y=side[r.int(1,#side)] until y~=x
+  if not x.secret then
+   x.secret=r.pick(W.pack.secrets)
+   M.know(y,'secret:'..x.id,x.secret,0)
+   rel(y,x,-.2)
+   say(y.name..' знает тайну '..U.decl(x.name,x.sex,'g')..': '..x.secret..'.')
+  end
+ end
+ -- Наперсник злодея (Персонажи ≥ 30): самый бесчестный из побочных знает замысел и дружит со
+ -- злодеем. Тот, кто охотится на злодея, может его перекупить (e4sim sellout) — двойная верность.
+ if W.chr.confidant and #side>0 then
+  local c=side[1] for _,x in ipairs(side) do if x.t.honesty<c.t.honesty then c=x end end
+  rel(c,villain,.6) rel(villain,c,.5) c.accomplice=villain.id
+  M.know(c,'goal:'..villain.id,villain.goals[1].kind,0)
+  say(c.name..' ('..c.title..') — '..U.g(c,'наперсник','наперсница')..' '..U.decl(villain.name,villain.sex,'g')..' и знает '..U.g(villain,'его','её')..' замысел.')
+ end
+ -- Связи берутся между всеми, кроме правителя: герой и злодей тоже могут с кем-то дружить/враждовать.
+ local tie={} for _,a in ipairs(W.agents) do if a.role~='ruler' then tie[#tie+1]=a end end
+ for k=1,W.chr.ties do
+  if #side<2 then break end
+  local x=tie[r.int(1,#tie)] local y
+  repeat y=tie[r.int(1,#tie)] until y~=x
+  local v=r.chance(.5) and .6 or -.6
+  if (x==hero and y==villain) or (x==villain and y==hero) then v=-.6 end
+  rel(x,y,v) rel(y,x,v)
+  say(x.name..' и '..y.name..(v>0 and ' — старые друзья.' or ' — давние враги.'))
+ end
+
+ -- (з) Часы мира: сроки, после которых бездействие становится поражением (pack.clocks).
+ local C=W.pack.clocks
+ if isUsurp then W.clock.feast=r.int(C.feast[1],C.feast[2])
+  say('Т.'..W.clock.feast..': праздник, где '..ruler.name..' назовёт наследника. После него переворот невозможен.')
+ else W.clock.rite=r.int(C.rite[1],C.rite[2])
+  say('Т.'..W.clock.rite..'–'..(W.clock.rite+W.pack.riteWindow)..': Ночь Пепла — только тогда возможен ритуал.') end
+ if A.keeper then W.clock.debt=r.int(C.debt[1],C.debt[2]) say('Т.'..W.clock.debt..': срок долга казначея.') end
+ if hero.goals[#hero.goals].kind=='place' and hero.goals[#hero.goals].item==I.cure.id then
+  W.clock.sick=r.int(C.sick[1],C.sick[2]) say('Т.'..W.clock.sick..': без Эликсира сестра героя умрёт.') end
 
  -- (ж) Слухи в местах сведений: один правдивый (о замысле злодея, без доказательств),
  -- один ложный (на опального рыцаря или купца), один о спрятанном предмете (правда).

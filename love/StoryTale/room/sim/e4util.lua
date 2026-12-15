@@ -101,7 +101,8 @@ function U.path(map,from,to)
  dist[from]=0
  while true do
   local best,bd=nil,1e9
-  for id,d in pairs(dist) do if not done[id] and d<bd then best,bd=id,d end end
+  -- при равной дистанции берём меньший id: результат не зависит от порядка обхода таблицы
+  for id,d in pairs(dist) do if not done[id] and (d<bd or (d==bd and best and id<best)) then best,bd=id,d end end
   if not best or best==to then break end
   done[best]=true
   for _,n in ipairs(U.nbr(best)) do
@@ -154,7 +155,7 @@ function U.decl(name,sex,case)
  if last=='й' or last=='ь' then
   local e={g='я',d='ю',a='я',i='ем',p='е'} return stem..e[case]
  end
- local e={g='а',d='у',a='а',i=(HUSH[last] and last~='г' and last~='к' and last~='х') and 'ем' or 'ом'}
+ local e={g='а',d='у',a='а',p='е',i=(HUSH[last] and last~='г' and last~='к' and last~='х') and 'ем' or 'ом'}
  return name..e[case]
 end
 

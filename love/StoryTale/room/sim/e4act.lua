@@ -35,8 +35,13 @@ local function G(a,m,f) return U.g(a,m,f) end
 --------------------------------------------------------------------------------
 function M.ev(W,kind,text,o)
  o=o or {}
+ -- routine — будничное (переходы, пустые обыски, «не знаю»): в сжатом журнале схлопывается.
  local e={id=#W.events+1,t=W.tick,kind=kind,text=text,who=o.who,whom=o.whom,item=o.item,
-  loc=o.loc,tags=o.tags or {},cause=o.cause,note=o.note}
+  loc=o.loc,tags=o.tags or {},cause=o.cause,note=o.note,routine=o.routine}
+ -- Повтор слово в слово за последние 10 тактов (второй отказ, вторая поимка) — тоже рутина.
+ W.seenText=W.seenText or {}
+ if W.seenText[text] and W.seenText[text]>W.tick-10 then e.routine=true end
+ W.seenText[text]=W.tick
  W.events[e.id]=e
  return e.id
 end
@@ -159,14 +164,62 @@ function M.react(W,a,key,v,ev,src)
   if x==a then return end
   if a==R and x then
    a.accuse=a.accuse or {}
-   a.accuse[x.id]=a.accuse[x.id] or ((kind=='killer' and 'убийство' or kind=='assault' and 'нападение' or 'кража')..(src and (', донёс'..G(src,'','ла')..' '..N(src)) or ''))
+   a.accuse[x.id]=a.accuse[x.id] or ((kind=='killer' and 'убийство' or kind=='assault' and 'нападение' or 'кража')..(src and (', '..G(src,'донёс','донесла')..' '..N(src)) or ''))
   elseif R and R~=x and R.alive and a.t.honesty>.4 and (a.rel[x.id] or 0)<.5 then
    -- Честный свидетель идёт к правителю (донос).
    pushGoal(a,{kind='report',target=x.id,crime=kind,text='рассказать правителю про '..N(x,'a'),react=ev},1)
   end
  elseif kind=='wanted' then
   local x=W.agents[tonumber(rest)]
-  if x==a then a.goals.fled=W.tick end
+  -- Сам в розыске: искать укрытия (кроме злодея — тот обходит стражу и гнёт своё).
+  if x==a and a.role~='villain' then pushGoal(a,{kind='hide',till=W.tick+25,text='укрыться от стражи',react=ev},1) end
+  -- Сообщник узнаёт, что его покровителя ищут: неверный сдаёт его, чтобы спасти себя.
+  if x~=a and a.accomplice==x.id and a.turned~=x.id and R and R~=x and R.alive and U.roll(W.simSeed,W.tick,'defect',a.id)<(1-a.t.loyalty)+.2 then
+   pushGoal(a,{kind='report',target=x.id,crime='goal',insider=true,text='сдать '..N(x,'a')..' правителю, пока не поздно',react=ev},1)
+   a.bel['goal:'..x.id]=a.bel['goal:'..x.id] or {v=x.goals[1] and x.goals[1].kind or 'usurp',t=W.tick,ev=ev}
+   M.ev(W,'plan',N(a)..', сообщни'..G(a,'к','ца')..' '..N(x,'g')..', решает спасти свою шкуру и сдать '..G(x,'его','её')..'.',{who=a.id,whom=x.id,tags={'предательство','интрига'},cause={ev}})
+  end
+ end
+end
+
+--------------------------------------------------------------------------------
+-- Новая цель после успеха или провала главной (итерация 2: мир не замирает, когда цель закрыта).
+-- Вход: мир, агент, цель, исход 'done'/'fail'. Вызывают: e4sim (W.goalDone, часы мира).
+--------------------------------------------------------------------------------
+function M.nextGoal(W,a,g,out)
+ local V=W.byRole.villain local I=W.byKey
+ if a.role=='villain' and out=='fail' then
+  -- Месть тому, кто знает тайну и ближе всех к врагам (меньше всего rel), иначе герою.
+  local t,tr
+  for _,x in ipairs(W.agents) do
+   if x~=a and x.alive and not x.jailed and x.bel['goal:'..a.id] and (not tr or (a.rel[x.id] or 0)<tr) then t,tr=x,(a.rel[x.id] or 0) end
+  end
+  t=t or (W.byRole.hero.alive and W.byRole.hero)
+  if t then
+   a.rel[t.id]=-1
+   pushGoal(a,{kind='remove',target=t.id,text='отомстить '..N(t,'d'),main2=true},1)
+   M.ev(W,'plan',N(a)..' в бешенстве: замысел сорван. Теперь '..G(a,'он','она')..' хочет отомстить '..N(t,'d')..'.',{who=a.id,whom=t.id,tags={'интрига'}})
+  end
+ elseif a.role=='hero' and out=='fail' then
+  -- Горе: виноват тот, кто держал Эликсир и не отдал.
+  local cure=I.cure local h=cure and cure.holder and W.agents[cure.holder]
+  local t=(h and h~=a and h.alive) and h or (V.alive and V)
+  if t then
+   a.rel[t.id]=-.9
+   pushGoal(a,{kind='remove',target=t.id,text='поквитаться с '..N(t,'i'),main2=true},1)
+   M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..' смерти сестры.',{who=a.id,whom=t.id,tags={'конфликт'}})
+  end
+ elseif a.role=='hero' and out=='done' then
+  -- Своё дело сделано — теперь злодей (если герой знает о замысле).
+  if V.alive and not V.jailed and a.bel['goal:'..V.id] then
+   a.rel[V.id]=math.min(a.rel[V.id] or 0,-.7)
+   if a.bel['goal:'..V.id].v=='usurp' and not V.wanted then pushGoal(a,{kind='expose',target=V.id,text='разоблачить '..N(V,'a')},1)
+   else pushGoal(a,{kind='remove',target=V.id,text='остановить '..N(V,'a')},1) end
+  end
+ elseif g.kind=='wealth' and out=='done' then
+  table.insert(a.goals,{kind='wealth',n=g.n*2,text='разбогатеть ещё больше ('..(g.n*2)..' мон.)'})
+ elseif a.role=='mage' and g.kind=='own' and out=='done' and I.relic and not I.relic.gone and I.relic.holder~=a.id then
+  table.insert(a.goals,{kind='own',item=I.relic.id,text='изучить Чашу Рассвета, хоть бы и против воли обители',public=true})
  end
 end
 
@@ -178,7 +231,7 @@ function M.refuge(W) for _,l in ipairs(W.locs) do if l.type=='refuge' then retur
 -- Это может быть невиновный — так рождаются ложные обвинения.
 function M.suspect(W,a,victimId,ev,what,crime,val)
  local best,br
- for id,t in pairs(a.seen) do
+ for _,id in ipairs(U.keys(a.seen)) do local t=a.seen[id]
   local x=W.agents[id]
   if id~=victimId and x~=a and x.alive and W.tick-t<=4 then
    local r=a.rel[id] or 0
@@ -271,7 +324,7 @@ ACT.go=function(W,a,s)
  local L=W.locs[s.loc]
  if a.trip~=s.loc then
   a.trip=s.loc
-  M.ev(W,'depart',N(a)..' '..G(a,'отправился','отправилась')..' '..L.to..' — '..(s.why or '')..'.',{who=a.id,loc=s.loc,tags={'путь'},cause=s.cause})
+  M.ev(W,'depart',N(a)..' '..G(a,'отправился','отправилась')..' '..L.to..' — '..(s.why or '')..'.',{routine=true,who=a.id,loc=s.loc,tags={'путь'},cause=s.cause})
  end
  local p=U.path(W.map,a.cell,L.cell)
  if not p or #p==0 then return end
@@ -279,7 +332,7 @@ ACT.go=function(W,a,s)
  a.prog=(a.prog or 0)+1
  if a.prog>=W.map.cells[nxt].cost then
   a.prog=0 a.cell=nxt a.loc=W.map.cells[nxt].loc
-  if a.loc==s.loc then a.trip=nil M.ev(W,'arrive',N(a)..' '..G(a,'прибыл','прибыла')..' '..L.to..'.',{who=a.id,loc=a.loc,tags={'путь'}}) end
+  if a.loc==s.loc then a.trip=nil M.ev(W,'arrive',N(a)..' '..G(a,'прибыл','прибыла')..' '..L.to..'.',{routine=true,who=a.id,loc=a.loc,tags={'путь'}}) end
  end
 end
 
@@ -318,7 +371,12 @@ ACT.search=function(W,a,s)
   end
   if (y.home==a.loc or guard) and (y.rel[a.id] or 0)<.4 and U.roll(W.simSeed,W.tick,'guardsearch',y.id,a.id)<.6 then
    y.rel[a.id]=(y.rel[a.id] or 0)-.3
-   local id=M.ev(W,'caught',N(y)..' '..G(y,'застал','застала')..' '..N(a,'a')..', когда '..G(a,'тот','та')..' рыл'..G(a,'ся','ась')..' '..L.inn..', и '..G(y,'выпроводил','выпроводила')..' '..G(a,'его','её')..'.',{who=y.id,whom=a.id,loc=a.loc,tags={'конфликт'},cause=s.cause})
+   -- Выгнанный не лезет сюда снова 10 тактов (e4mind: поиск пропускает L, пока a.shoo свежий);
+   -- повторная поимка той же парой за 10 тактов — рутина (сжатый журнал её прячет).
+   a.shoo=a.shoo or {}
+   local again=a.shoo[L.id] and a.shoo[L.id]>W.tick-10
+   a.shoo[L.id]=W.tick
+   local id=M.ev(W,'caught',N(y)..' '..G(y,'застал','застала')..' '..N(a,'a')..', когда '..G(a,'тот','та')..' рыл'..G(a,'ся','ась')..' '..L.inn..', и '..G(y,'выпроводил','выпроводила')..' '..G(a,'его','её')..'.',{who=y.id,whom=a.id,loc=a.loc,tags={'конфликт'},cause=s.cause,routine=again})
    if s.item then M.learn(W,y,'seeks:'..a.id..':'..s.item,true,id,a) end
    return
   end
@@ -344,7 +402,7 @@ ACT.search=function(W,a,s)
    a.miss=(a.miss or 0)+1
    if a.miss>=2 then a.miss=0 M.falseTrail(W,a,s.item,b) end
   end
-  M.ev(W,'search',N(a)..' '..G(a,'обшарил','обшарила')..' всё '..L.inn..', но ничего не '..G(a,'нашёл','нашла')..'.',{who=a.id,loc=a.loc,tags={'расследование'},cause=cause})
+  M.ev(W,'search',N(a)..' '..G(a,'обшарил','обшарила')..' всё '..L.inn..', но ничего не '..G(a,'нашёл','нашла')..'.',{routine=true,who=a.id,loc=a.loc,tags={'расследование'},cause=cause})
  end
  if L.danger and U.roll(W.simSeed,W.tick,'danger',a.id)<.25*(1.2-a.t.courage) then
   local id=M.ev(W,'wound',N(a)..' '..G(a,'ранен','ранена')..' — '..L.nom..' не прощает чужаков.',{who=a.id,loc=a.loc,tags={'конфликт'}})
@@ -380,7 +438,7 @@ ACT.ask=function(W,a,s)
  local v,lie,hid=answer(W,a,x,it.id)
  local id
  if not v then
-  id=M.ev(W,'ask',N(a)..' '..G(a,'спросил','спросила')..' '..N(x,'a')..' про '..it.acc..'. '..N(x)..' не знает.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'расследование'},cause=s.cause})
+  id=M.ev(W,'ask',N(a)..' '..G(a,'спросил','спросила')..' '..N(x,'a')..' про '..it.acc..'. '..N(x)..' не знает.',{routine=true,who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'расследование'},cause=s.cause})
  else
   id=M.ev(W,'ask',N(a)..' '..G(a,'спросил','спросила')..' '..N(x,'a')..' про '..it.acc..(fee>0 and (' (за '..fee..' мон.)') or '')..'. Ответ: «'..M.placeText(W,v)..'».',
    {who=a.id,whom=x.id,item=it.id,loc=a.loc,tags=lie and {'обман','расследование'} or {'расследование'},cause=s.cause,
@@ -427,7 +485,7 @@ ACT.listen=function(W,a,s)
   heard[#heard+1]=f.text
   M.learn(W,a,f.key,f.v,f.ev>0 and f.ev or id,f.by and W.agents[f.by] or nil,{lie=not f.truth,hidden=f.hidden})
  end
- if #heard>0 then W.events[id].text=W.events[id].text..' Слухи: '..table.concat(heard,'; ')..'.' end
+ if #heard>0 then W.events[id].text=W.events[id].text..' Слухи: '..table.concat(heard,'; ')..'.' else W.events[id].routine=true end
  if s.item then M.addGossip(W,a.loc,{key='seeks:'..a.id..':'..s.item,v=true,ev=id,truth=true,text=N(a)..' выспрашивает про '..W.items[s.item].acc}) end
  if #got==0 then a.searched['listen'..a.loc..':'..(s.item or 0)]=true end
 end
@@ -510,29 +568,139 @@ ACT.beg=function(W,a,s)
  end
 end
 
--- Шантаж долгом: должник отдаёт вещь с шансом 35% + (1 − верность)·50% − смелость·20%.
+-- Шантаж (рычаг s.lev: долг, известное преступление, тайна; см. e4mind M.leverage).
+-- x уступает с шансом 35% + (1 − верность)·50% − смелость·20% (+ до 30% у должника перед сроком долга).
+-- Уступил — становится сообщником (x.accomplice): знает замысел и может потом сдать (e4act react 'wanted').
+-- Не уступил — обида, и верный x идёт предупредить правителя.
+function M.debtPressure(W,x)
+ if not W.clock.debt or x.role~='keeper' then return 0 end
+ local paid=false for _,g in ipairs(x.goals) do if g.kind=='debt' and g.paid then paid=true end end
+ if paid then return 0 end
+ return U.clamp(1-(W.clock.debt-W.tick)/W.clock.debt,0,1)*.3
+end
 ACT.press=function(W,a,s)
  local x=here(W,a,s.who) if not x then return end
  local it=W.items[s.item] if it.holder~=x.id then return end
- local p=.35+(1-x.t.loyalty)*.5-x.t.courage*.2
+ local lev=s.lev or 'долг'
+ a.asked['press'..x.id]=W.tick
+ local p=.35+(1-x.t.loyalty)*.5-x.t.courage*.2+M.debtPressure(W,x)
  if U.roll(W.simSeed,W.tick,'press',a.id,x.id)<p then
-  local id=M.ev(W,'press',N(a)..' '..G(a,'надавил','надавила')..' на '..N(x,'a')..' долгом, и '..N(x)..' '..G(x,'отдал','отдала')..' '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига'},cause=s.cause})
+  local id=M.ev(W,'press',N(a)..' '..G(a,'надавил','надавила')..' на '..N(x,'a')..' ('..lev..'), и '..N(x)..' '..G(x,'отдал','отдала')..' '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига'},cause=s.cause})
   M.move(W,it.id,a,nil,N(x)..' '..G(x,'отдал','отдала')..' под давлением '..N(a,'g'),id)
-  -- Казначей, отдавший ключ, предаёт правителя.
-  local R=W.rulerId and W.agents[W.rulerId]
   M.duty(W,id,x,it)
-  for _,g in ipairs(x.goals) do if g.kind=='debt' then g.paid=true g.done=true end end
-  a.bel['debt:'..x.id]=nil
+  if lev=='долг' then for _,g in ipairs(x.goals) do if g.kind=='debt' then g.paid=true g.done=true end end a.bel['debt:'..x.id]=nil end
+  -- сообщник: знает, зачем это нужно a (если у a тайная цель)
+  x.accomplice=a.id
+  if a.goals[1] and a.goals[1].secret then x.bel['goal:'..a.id]={v=a.goals[1].kind,t=W.tick,ev=id} end
  else
   x.rel[a.id]=(x.rel[a.id] or 0)-.4
-  local id=M.ev(W,'press',N(a)..' '..G(a,'пытался','пыталась')..' давить на '..N(x,'a')..' из-за долга, но '..N(x)..' не '..G(x,'отдал','отдала')..' '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига','конфликт'}})
+  local id=M.ev(W,'press',N(a)..' '..G(a,'пытался','пыталась')..' давить на '..N(x,'a')..' ('..lev..'), но '..N(x)..' не '..G(x,'уступил','уступила')..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига','конфликт'}})
   M.learn(W,x,'seeks:'..a.id..':'..it.id,true,id,a)
-  if x.t.loyalty>.5 and it.kind=='key' then
-   pushGoal(x,{kind='report',target=a.id,crime='goal',text='предупредить правителя о '..N(a,'d'),react=id},1)
-   x.bel['goal:'..a.id]={v=W.agents[a.id].goals[1] and W.agents[a.id].goals[1].kind or 'usurp',t=W.tick,ev=id}
+  if x.t.loyalty>.5 and (it.kind=='key' or it.kind=='seal' or it.kind=='regalia') then
+   x.bel['goal:'..a.id]={v=a.goals[1] and a.goals[1].kind or 'usurp',t=W.tick,ev=id}
+   pushGoal(x,{kind='report',target=a.id,crime='goal',text='предупредить правителя о '..U.decl(a.name,a.sex,'p'),react=id},1)
   end
-  a.bel['debt:'..x.id]=nil -- второй раз не прокатит
+  if lev=='долг' then a.bel['debt:'..x.id]=nil end -- второй раз не прокатит
  end
+end
+
+-- Подкуп хранителя (вещь по долгу службы). Согласие: бросок < жадность − 0,6·верность + 0,3
+-- (+ давление срока долга). Согласился — предал хозяина вещи (M.duty) и стал сообщником.
+ACT.bribe=function(W,a,s)
+ local x=here(W,a,s.who) if not x then return end
+ local it=W.items[s.item] if it.holder~=x.id or a.gold<s.price then return end
+ local p=x.t.greed-.6*x.t.loyalty+.3+M.debtPressure(W,x)
+ if U.roll(W.simSeed,W.tick,'bribe',a.id,x.id)<p then
+  a.gold=a.gold-s.price x.gold=x.gold+s.price
+  local id=M.ev(W,'bribe',N(a)..' '..G(a,'подкупил','подкупила')..' '..N(x,'a')..': '..s.price..' мон. за '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'интрига'},cause=s.cause,note='тайная сделка'})
+  M.move(W,it.id,a,nil,N(x)..' '..G(x,'продал','продала')..' '..N(a,'d')..' за взятку',id)
+  M.duty(W,id,x,it)
+  x.accomplice=a.id
+  if a.goals[1] and a.goals[1].secret then x.bel['goal:'..a.id]={v=a.goals[1].kind,t=W.tick,ev=id} end
+ else
+  x.rel[a.id]=(x.rel[a.id] or 0)-.3
+  local id=M.ev(W,'bribe',N(x)..' '..G(x,'отверг','отвергла')..' взятку '..N(a,'g')..' за '..it.acc..'.',{who=x.id,whom=a.id,item=it.id,loc=a.loc,tags={'интрига'}})
+  if x.hold then x.hold[it.id]=true end
+  a.asked['bribe'..x.id..':'..it.id]=true
+  M.learn(W,x,'seeks:'..a.id..':'..it.id,true,id,a)
+ end
+end
+
+-- Обещание: x отдаёт вещь сейчас, a обещает заплатить s.price через 15 тактов (e4sim promises).
+-- x соглашается с шансом 50% + 40%·жадность, если не враг a.
+ACT.promise=function(W,a,s)
+ local x=here(W,a,s.who) if not x then return end
+ local it=W.items[s.item] if it.holder~=x.id or Mind.needs(W,x,it.id) then return end
+ a.promises=a.promises or {}
+ if U.roll(W.simSeed,W.tick,'promise',a.id,x.id)<.5+.4*x.t.greed-((x.rel[a.id] or 0)<.2 and .2 or 0) then
+  local id=M.ev(W,'promise',N(a)..' '..G(a,'уговорил','уговорила')..' '..N(x,'a')..' отдать '..it.acc..' в долг: обещал'..G(a,'','а')..' '..s.price..' мон. через 15 тактов.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'сделка'},cause=s.cause})
+  M.move(W,it.id,a,nil,N(x)..' '..G(x,'отдал','отдала')..' в долг '..N(a,'d'),id)
+  a.promises[x.id]={item=it.id,price=s.price,due=W.tick+15,ev=id}
+  x.rel[a.id]=math.max(x.rel[a.id] or 0,.3) -- поверил на слово
+ else
+  a.promises[x.id]={refused=true}
+  M.ev(W,'refuse',N(x)..' не '..G(x,'поверил','поверила')..' '..N(a,'d')..' на слово.',{who=x.id,whom=a.id,item=it.id,loc=a.loc,tags={},routine=true})
+ end
+end
+
+-- Угроза: x отдаёт вещь с шансом 35% + 12%·перевес силы − 30%·смелость; иначе даёт отпор
+-- (смелый — драка) и запоминает угрозу (донесёт).
+ACT.threaten=function(W,a,s)
+ local x=here(W,a,s.who) if not x then return end
+ local it=W.items[s.item] if it.holder~=x.id then return end
+ local edge=Mind.power(W,a)-Mind.power(W,x)
+ if U.roll(W.simSeed,W.tick,'threat',a.id,x.id)<.35+.12*edge-.3*x.t.courage then
+  local id=M.ev(W,'threaten',N(a)..' '..G(a,'запугал','запугала')..' '..N(x,'a')..', и '..N(x)..' '..G(x,'отдал','отдала')..' '..it.acc..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'конфликт','интрига'},cause=s.cause})
+  betray(W,id,a,x)
+  M.move(W,it.id,a,nil,'отдан'..U.gi(it,'','а','о')..' '..N(a,'d')..' под угрозой',id)
+  x.rel[a.id]=-.8
+  M.learn(W,x,'assault:'..a.id,x.id,id,nil)
+ else
+  local id=M.ev(W,'threaten',N(a)..' '..G(a,'угрожал','угрожала')..' '..N(x,'d')..', но '..N(x)..' не '..G(x,'испугался','испугалась')..'.',{who=a.id,whom=x.id,item=it.id,loc=a.loc,tags={'конфликт'},cause=s.cause})
+  x.rel[a.id]=-.8
+  M.learn(W,x,'assault:'..a.id,x.id,id,nil)
+  a.fails=a.fails or {} a.fails[x.id]=(a.fails[x.id] or 0)+1
+  if x.t.courage>.6 then local w,l=duel(W,x,a,'thr') M.hurt(W,l,id,w)
+   W.events[id].text=W.events[id].text..' Дошло до драки: '..N(l)..' '..G(l,'ранен','ранена')..'.' end
+ end
+end
+
+-- Вымогательство: «плати 8 монет, или все узнают». x платит с шансом 50% + 30%·(1 − смелость).
+-- Бесчестный x, которого шантажируют, решает убрать шантажиста.
+ACT.extort=function(W,a,s)
+ local x=here(W,a,s.who) if not x or x.gold<8 then return end
+ a.asked['ext'..x.id]=W.tick
+ local lev=Mind.leverage(W,a,x) or 'знает тайну'
+ if U.roll(W.simSeed,W.tick,'extort',a.id,x.id)<.5+.3*(1-x.t.courage) then
+  x.gold=x.gold-8 a.gold=a.gold+8
+  local id=M.ev(W,'extort',N(a)..' '..G(a,'вытряс','вытрясла')..' из '..N(x,'g')..' 8 мон. за молчание ('..lev..').',{who=a.id,whom=x.id,loc=a.loc,tags={'интрига'},note='шантаж'})
+  x.rel[a.id]=-.7
+  if x.t.honesty<.35 then
+   pushGoal(x,{kind='remove',target=a.id,text='избавиться от шантажиста '..N(a,'g'),react=id},2)
+   M.ev(W,'plan',N(x)..' решает избавиться от шантажиста '..N(a,'g')..'.',{who=x.id,whom=a.id,tags={'интрига'},cause={id}})
+  end
+ else
+  x.rel[a.id]=-.8
+  M.ev(W,'extort',N(x)..' '..G(x,'отказался','отказалась')..' платить '..N(a,'d')..' за молчание.',{who=x.id,whom=a.id,loc=a.loc,tags={'интрига','конфликт'}})
+  -- отказ — шантажист выполняет угрозу: рассказывает правителю (если тот не сам x)
+  local R=W.rulerId and W.agents[W.rulerId]
+  if R and R~=x and R~=a then pushGoal(a,{kind='report',target=x.id,crime='secret',text='выдать тайну '..N(x,'g')..' правителю',react=true},1) end
+ end
+end
+
+-- Укрывательство: разыскиваемый просит убежища у хозяина убежища (настоятельница).
+-- Хозяин пускает, если не враг (rel ≥ −0,2) и не знает за просителем убийства. Без хозяина — прячется сам.
+ACT.shelter=function(W,a,s)
+ a.asked['shelter'..a.loc]=true
+ local host=s.who and here(W,a,s.who)
+ if host and ((host.rel[a.id] or 0)<-.2 or host.bel['killer:'..a.id]) then
+  M.ev(W,'refuse',N(host)..' не '..G(host,'пустил','пустила')..' '..N(a,'a')..' под свой кров.',{who=host.id,whom=a.id,loc=a.loc,tags={'конфликт'}})
+  return
+ end
+ a.sheltered=a.loc
+ local id=M.ev(W,'shelter',(host and (N(host)..' '..G(host,'укрыл','укрыла')..' '..N(a,'a')) or (N(a)..' '..G(a,'спрятался','спряталась')))..' '..W.locs[a.loc].inn..' от стражи.',{who=host and host.id or a.id,whom=a.id,loc=a.loc,tags={'интрига'}})
+ if host then host.rel[a.id]=(host.rel[a.id] or 0)+.2 a.rel[host.id]=(a.rel[host.id] or 0)+.4 end
+ for _,l in ipairs(W.locs) do if l.type=='info' then M.addGossip(W,l.id,{key='pos:'..a.id,v=a.loc,ev=id,truth=true,text=N(a)..' прячется '..W.locs[a.loc].inn}) end end
 end
 
 -- Кража. Шанс: 50% (+25% вору, +10% если жертва в пути), −20%·смелость жертвы.
@@ -649,6 +817,7 @@ ACT.hire=function(W,a,s)
  end
  a.gold=a.gold-half t.gold=t.gold+half
  t.job={kind=s.kind,item=s.item,victim=victim.id,by=a.id,rest=s.pay-half,t=W.tick}
+ t.employers=t.employers or {} t.employers[a.id]=s.kind
  local what=s.kind=='kill' and ('убить '..N(victim,'a')) or ('добыть '..W.items[s.item].acc..' у '..N(victim,'g'))
  local id=M.ev(W,'hire',N(a)..' '..G(a,'нанял','наняла')..' '..N(t,'a')..' '..what..' за '..s.pay..' мон. (половина вперёд).',{who=a.id,whom=t.id,item=s.item,loc=a.loc,tags={'интрига'},cause=s.cause,note='сделка тайная'})
  t.job.ev=id
@@ -710,8 +879,11 @@ ACT.denounce=function(W,a,s)
  local R=here(W,a,s.who) if not R or R.id~=W.rulerId then return end
  local x=W.agents[s.target]
  a.told[R.id..':'..x.id]=true
- local what=a.bel['killer:'..x.id] and 'убийство' or a.bel['assault:'..x.id] and 'нападение' or a.bel['thief:'..x.id] and 'кражу' or 'заговор'
+ local what=a.bel['killer:'..x.id] and 'убийство' or a.bel['assault:'..x.id] and 'нападение' or a.bel['thief:'..x.id] and 'кражу' or (a.bel['goal:'..x.id] and 'заговор') or 'тёмные дела'
  local trust=(R.rel[a.id] or 0)-(R.rel[x.id] or 0)
+ -- Сообщник знает подробности: ему верят заметно больше (+0,5).
+ local insider=a.accomplice==x.id
+ if insider then trust=trust+.5 end
  local ok=trust>.15 or (R.accuse and R.accuse[x.id]) or (trust>-.3 and U.roll(W.simSeed,W.tick,'den',a.id)<.35)
  local id=M.ev(W,'denounce',N(a)..' '..G(a,'донёс','донесла')..' '..N(R,'d')..' на '..N(x,'a')..' за '..what..'. '..(ok and (N(R)..' '..G(R,'поверил','поверила')..'.') or (N(R)..' не '..G(R,'поверил','поверила')..'.')),{who=a.id,whom=R.id,loc=a.loc,tags={'интрига'},cause=a.bel['killer:'..x.id] and {a.bel['killer:'..x.id].ev} or nil})
  -- Ложный донос: доносчик ошибается (или лжёт) — обвиняемый на деле невиновен.
@@ -719,7 +891,9 @@ ACT.denounce=function(W,a,s)
  if what=='убийство' then local b=a.bel['killer:'..x.id] guilty=b and M.reallyKilled(W,x.id,b.v) end
  if what=='заговор' then guilty=x.role=='villain' end
  if not guilty then W.events[id].note='обвинение ложное' tag(W,id,'обман') end
- if ok then R.accuse=R.accuse or {} R.accuse[x.id]=what..', донёс'..G(a,'','ла')..' '..N(a) end
+ -- перекупленный (e4sim sellout) уже посчитан как предательство там — второй раз не метим
+ if insider and a.turned~=x.id then tag(W,id,'предательство') W.events[id].note=(W.events[id].note and W.events[id].note..'; ' or '')..'сдаёт сообщника' end
+ if ok then R.accuse=R.accuse or {} R.accuse[x.id]=what..', '..G(a,'донёс','донесла')..' '..N(a) end
  for _,g in ipairs(a.goals) do if g.kind=='report' and g.target==x.id then g.done=true end end
 end
 function M.reallyKilled(W,killer,victim)
@@ -835,6 +1009,7 @@ ACT.inquire=function(W,a,s)
   end
  end
  W.events[id].text=W.events[id].text..' '..(#told>0 and table.concat(told,'; ') or (N(x)..' ничего не знает'))..'.'
+ if #told==0 then W.events[id].routine=true end
  -- Расспросы не тайна: x теперь знает, что a копает под t (и может передать дальше).
  for _,it in ipairs(W.items) do
   if it.kind=='proof' and it.content and it.content.about==t.id then M.learn(W,x,'seeks:'..a.id..':'..it.id,true,id,a) end
@@ -865,6 +1040,7 @@ function M.factText(W,key,v)
  if kind=='pos' then local x=W.agents[tonumber(rest)] return x.name..' '..(W.locs[v] and W.locs[v].inn or 'неизвестно где') end
  if kind=='seeks' then local xid,it=rest:match('^(%d+):(%d+)$') local x=W.agents[tonumber(xid)] return x.name..' ищет '..W.items[tonumber(it)].acc end
  if kind=='liar' then local x=W.agents[tonumber(rest)] return x.name..' — лжец' end
+ if kind=='secret' then local x=W.agents[tonumber(rest)] return x.name..' '..v end
  return key
 end
 

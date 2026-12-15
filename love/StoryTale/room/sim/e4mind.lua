@@ -63,6 +63,31 @@ function M.needs(W,x,it)
  return false
 end
 
+-- Нужна ли вещь x для его собственной цели (а не «храню по долгу»). Для подкупа.
+function M.goalNeeds(x,it)
+ for _,g in ipairs(x.goals) do
+  if not g.done and (g.item==it) then return true end
+  if not g.done and g.items then for _,y in ipairs(g.items) do if y==it then return true end end end
+ end
+ return x.job and x.job.item==it
+end
+
+-- Рычаг давления a на x: долг x перед a, известное a преступление x, тайный замысел x.
+-- Выход: строка для журнала («долг», «знает о краже», …) или nil.
+function M.leverage(W,a,x)
+ local d=a.bel['debt:'..x.id]
+ if d and d.v==a.id then return 'долг' end
+ if a.bel['killer:'..x.id] then return 'знает об убийстве' end
+ if a.bel['assault:'..x.id] then return 'знает о нападении' end
+ if a.bel['thief:'..x.id] then return 'знает о краже' end
+ if a.bel['secret:'..x.id] then return 'знает тайну прошлого' end -- e4world (и): глубина лиц
+ local g=a.bel['goal:'..x.id]
+ if g and x.goals[1] and x.goals[1].secret and x.goals[1].kind==g.v then return 'знает тайну' end
+end
+
+-- Выгнали ли a из локации l за последние 10 тактов (ставит e4act ACT.search, a.shoo).
+function M.shooed(W,a,l) return a.shoo and a.shoo[l] and a.shoo[l]>W.tick-10 end
+
 -- Цена, за которую x продаст предмет: стоимость × (0,6 + жадность) → от 60% до 160%.
 function M.price(W,x,item) return math.ceil(item.value*(.6+x.t.greed)) end
 -- Плата наёмнику: 40% стоимости вещи + 4 (кража) или 15 (убийство).
@@ -151,7 +176,7 @@ local function solveHave(W,a,it,d)
    if L.type=='info' and (a.heard[L.id] or -99)<W.tick-12 then
     add(way(W,a,d,L.id,nil,1+UNKNOWN,{act='listen',loc=L.id,item=it,why='разузнать, где '..item.nom}))
    end
-   if L.hide and not a.searched[L.id..':'..it] and (T.courage>.4 or not L.danger) then
+   if L.hide and not a.searched[L.id..':'..it] and (T.courage>.4 or not L.danger) and not M.shooed(W,a,L.id) then
     add(way(W,a,d,L.id,nil,3+UNKNOWN+(L.danger and 3 or 0),{act='search',loc=L.id,item=it,why='поискать '..item.acc..' наугад'}))
    end
   end
@@ -170,6 +195,8 @@ local function solveHave(W,a,it,d)
      add(way(W,a,d,l,{{'have',key.id}},2,{act='take',item=it,loc=l,why='открыть сокровищницу и взять '..item.acc,cause=cause}))
     end
    end
+  elseif (b and b.hidden or (item.hidden and item.loc==l)) and M.shooed(W,a,l) then
+   -- Отсюда только что выгнали: ждём (или ищем другой путь — кража у владельца и т.п.).
   elseif b and b.hidden or (item.hidden and item.loc==l) then
    add(way(W,a,d,l,nil,3+(L.danger and 3 or 0),{act='search',loc=l,item=it,why='найти '..item.acc,cause=cause}))
   else
@@ -211,13 +238,27 @@ local function solveHave(W,a,it,d)
   -- 2) Купить.
   local p=M.price(W,x,item)
   add(way(W,a,d,L,{{'gold',p}},1+p/8,{act='buy',who=x.id,item=it,price=p,why='купить '..item.acc,cause=cause}))
+  -- 2б) Взять в долг под обещание (денег нет, но x хоть немного доверяет): заплатить через 15 тактов.
+  -- Бесчестный обещает легко и часто не платит — так рождается предательство доверия (e4sim promises).
+  if a.gold<p and (x.rel[a.id] or 0)>=0 and not (a.promises and a.promises[x.id]) then
+   add(way(W,a,d,L,nil,3+T.honesty*3,{act='promise',who=x.id,item=it,price=p+3,why='выпросить '..item.acc..' под обещание заплатить',cause=cause}))
+  end
   -- 3) Попросить по дружбе.
   if mine>=.4 then add(way(W,a,d,L,nil,2,{act='beg',who=x.id,item=it,why='попросить '..item.acc,cause=cause})) end
+ elseif x.hold and x.hold[it] and not M.goalNeeds(x,it) then
+  -- 2в) Подкуп: вещь x хранит по долгу (ключ, печать), а не для своей цели. Плата — стоимость ×
+  -- (1 + 2·верность): верного купить дорого. Согласие решает жадность против верности (e4act bribe).
+  local p=math.ceil(item.value*(1+2*x.t.loyalty))
+  if T.honesty<.6 then add(way(W,a,d,L,{{'gold',p}},3+p/8,{act='bribe',who=x.id,item=it,price=p,why='подкупить '..U.decl(x.name,x.sex,'a')..' ради '..item.gen,cause=cause})) end
  end
- -- 4) Надавить долгом (шантаж): a — кредитор x.
- local debt=a.bel['debt:'..x.id]
- if debt and debt.v==a.id and T.honesty<.6 then
-  add(way(W,a,d,L,nil,2+T.honesty*4,{act='press',who=x.id,item=it,why='надавить долгом и забрать '..item.acc,cause=cause}))
+ -- 4) Шантаж: долг x передо мной или известное мне преступление/тайна x (рычаг M.leverage).
+ local lev=M.leverage(W,a,x)
+ if lev and T.honesty<.6 then
+  add(way(W,a,d,L,nil,2+T.honesty*4,{act='press',who=x.id,item=it,lev=lev,why='надавить на '..U.decl(x.name,x.sex,'a')..' ('..lev..') и забрать '..item.acc,cause=cause}))
+ end
+ -- 4б) Угроза: сильный и бесчестный запугивает слабого без драки (не там, где стража).
+ if T.honesty<.5 and M.power(W,a)-M.power(W,x)>=1 and not W.locs[L].guards then
+  add(way(W,a,d,L,nil,3+T.honesty*6+(1-T.courage)*3,{act='threaten',who=x.id,item=it,why='запугать '..U.decl(x.name,x.sex,'a')..' и забрать '..item.acc,cause=cause}))
  end
  -- 5) Украсть (совесть: честность < 0,5). Цена растёт с честностью и под стражей.
  if T.honesty<.5 then
@@ -260,6 +301,15 @@ local function solveGold(W,a,n,d)
   for _,it in ipairs(W.items) do
    if it.holder==a.id and not M.needs(W,a,it.id) and math.floor(it.value/2)>=math.min(short,4) then
     add(way(W,a,d,M.posOf(a,m),nil,1,{act='sell',who=m.id,item=it.id,why='продать '..it.acc..' ради денег'}))
+   end
+  end
+ end
+ -- Вымогательство: знаю чужую тайну/преступление — требую 8 монет за молчание.
+ if a.t.honesty<.5 then
+  for _,x in ipairs(W.agents) do
+   if x~=a and x.alive and not x.jailed and x.gold>=8 and M.leverage(W,a,x) and W.tick-(a.asked['ext'..x.id] or -99)>=15 then
+    local L=M.posOf(a,x)
+    if L then add(way(W,a,d,L,nil,3+a.t.honesty*6,{act='extort',who=x.id,why='вытрясти из '..U.decl(x.name,x.sex,'g')..' плату за молчание'})) end
    end
   end
  end
@@ -332,7 +382,7 @@ local function solveRemoved(W,a,x,d)
    end
   end
   -- Подлог: бесчестный с печатью пишет подложное письмо против x и показывает правителю.
-  if T.honesty<.3 and W.byKey.seal then
+  if T.honesty<.3 and W.byKey.seal and not a.told[R.id..':'..x.id] then -- один подлог на пару (ACT.forge ставит told)
    add(way(W,a,d,M.posOf(a,R),{{'have',W.byKey.seal.id}},4,{act='forge',who=R.id,target=x.id,why='подделать письмо против '..U.decl(x.name,x.sex,'g')}))
   end
  end
@@ -392,7 +442,10 @@ local function goalStep(W,a,g)
    c=c+ci s=s or si
   end
   if not s then
-   if a.loc~=g.loc then s={act='go',loc=g.loc,why='нести всё к месту ритуала'} else s={act='rite',why='провести ритуал'} end
+   -- Ритуал возможен только в Ночь Пепла (часы мира W.clock.rite, e4sim M.clocks): ждать на месте.
+   if a.loc~=g.loc then s={act='go',loc=g.loc,why='нести всё к месту ритуала'}
+   elseif W.clock.rite and W.tick<W.clock.rite then s={act='wait',why='ждёт Ночи Пепла'}
+   else s={act='rite',why='провести ритуал'} end
   end
   return false,c,s
  elseif k=='place' then
@@ -466,6 +519,17 @@ local function goalStep(W,a,g)
   local s={act='denounce',who=R.id,target=x.id,why='рассказать правителю про '..U.decl(x.name,x.sex,'a')}
   if a.loc~=L then s={act='go',loc=L,why=s.why,next=s} end
   return false,M.reach(W,a,L)+1,s
+ elseif k=='hide' then
+  -- Разыскиваемый ищет укрытия: в убежище (настоятельница пустит) — дальше от стражи.
+  if not a.wanted or W.tick>=(g.till or 0) then return true end
+  if a.sheltered then return false,0,{act='wait',why='прячется '..W.locs[a.loc].inn} end
+  local L,ld
+  for _,l in ipairs(W.locs) do if l.type=='refuge' and not a.asked['shelter'..l.id] then local dd=M.reach(W,a,l.id) if not ld or dd<ld then L,ld=l.id,dd end end end
+  if not L then return true end
+  local host
+  for _,y in ipairs(W.agents) do if y.home==L and y.alive and not y.jailed and y~=a then host=y end end
+  if a.loc~=L then return false,ld,{act='go',loc=L,why='укрыться от стражи'} end
+  return false,1,{act='shelter',who=host and host.id,loc=L,why='просить укрытия'}
  elseif k=='guard' then
   -- Сторожить вещь на месте (герой у святыни). Пока вещь там — быть рядом и ждать.
   local it=W.items[g.item]
