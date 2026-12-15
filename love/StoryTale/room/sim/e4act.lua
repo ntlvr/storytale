@@ -57,6 +57,9 @@ function M.ev(W,kind,text,o)
  -- routine — будничное (переходы, пустые обыски, «не знаю»): в сжатом журнале схлопывается.
  local e={id=#W.events+1,t=W.tick,kind=kind,text=text,who=o.who,whom=o.whom,item=o.item,
   loc=o.loc,tags=o.tags or {},cause=o.cause,ctype=ctype,note=o.note,routine=o.routine}
+ -- мотив исполнителя (текст цели и её вид) — для литературного слоя sim/e4prose.lua; на ход мира не влияет
+ if W.actor and W.goalNow and o.who==W.actor.id then e.goal=W.goalNow.text e.gkind=W.goalNow.kind
+  e.gmain=(W.goalNow.main or W.goalNow.main2 or W.goalNow==W.linkGoal) and true or nil end
  -- Повтор слово в слово за последние 10 тактов (второй отказ, вторая поимка) — тоже рутина.
  W.seenText=W.seenText or {}
  if W.seenText[text] and W.seenText[text]>W.tick-10 then e.routine=true end
@@ -242,7 +245,7 @@ function M.nextGoal(W,a,g,out)
   if t then
    a.rel[t.id]=-.9
    pushGoal(a,{kind='remove',target=t.id,text='поквитаться с '..N(t,'i'),main2=true},1)
-   M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..' смерти сестры.',{who=a.id,whom=t.id,tags={'конфликт'},cause=U.list(M.lastEvId)})
+   M.ev(W,'plan',N(a)..' не '..G(a,'простил','простила')..' '..N(t,'d')..((W.clock.sick and W.tick<W.clock.sick) and ' того, что сестра теперь обречена.' or ' смерти сестры.'),{who=a.id,whom=t.id,tags={'конфликт'},cause=U.list(M.lastEvId)})
   end
  elseif a.role=='hero' and out=='done' then
   -- E4.4 witness: выздоровевшая сестра рассказывает, что видела, — герой узнаёт тайный замысел злодея
@@ -1146,9 +1149,10 @@ function M.run(W,a,s)
  -- Исполнитель и его мотив для автоматических причин в M.ev (см. шапку M.ev).
  local g=gi and a.goals[gi]
  W.actor=a W.motive=g and g.ev W.stepCause=s.cause or stepCause
+ W.goalNow=g -- цель, ради которой сделан шаг: компрессор (e4prose) пишет из неё мотив «Чтобы …,»
  if type(W.stepCause)~='table' then W.stepCause=nil end
  if f then f(W,a,s) end
- W.actor=nil W.motive=nil W.stepCause=nil
+ W.actor=nil W.motive=nil W.stepCause=nil W.goalNow=nil
  a.doing=s.why or s.act
  a.lastAct=s.act
 end

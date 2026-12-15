@@ -13,6 +13,7 @@ local Pack=require 'sim.e4fantasy'
 local Cmp=require 'sim.e4compose'
 local Muse=require 'sim.e4muse'
 local CF=require 'sim.e4cf'
+local Prose=require 'sim.e4prose'
 
 local n=tonumber(arg[1]) or 8
 local out=arg[2] or 'dist/e4muse'
@@ -33,6 +34,8 @@ local function add(t,m) for _,k in ipairs(KEYS) do t[k]=(t[k] or 0)+(m[k] or 0) 
 local md={'# E4.6–E4.8: 10 книг Музы','',
  'Каждый замысел Муза прогнала '..n..' раз с разными мелочами мира (география, побочные лица, их тайны и связи) и выбрала лучшую книгу по влиянию героя, сквозной причинности, окупаемости завязки и сжатости, без учёта того, победил ли герой. Под каждой книгой — проверка «что было бы, если бы герой этого не сделал»: тот же мир и те же кубики, запрещён один поступок героя.',''}
 local decisive,tested=0,0
+-- те же книги литературным слоем (компрессор sim/e4prose.lua) — для сравнения рядом со «сухими»
+local pr={'# 10 книг Музы — литературный слой (компрессор)','','Те же 10 книг, что в knigi.md, только текст собран компрессором: мотивы, связки по причинам, эпизодические лица по роли, без денег и служебных скобок.',''}
 for i,path in ipairs(PREM) do
  local st=Pm.new(Pack) local ptext={}
  for _,a in ipairs(path) do local q=Pm.next(st) for _,o in ipairs(q.options) do if o.id==a then ptext[#ptext+1]=q.ask:gsub('…$','')..' '..o.text end end assert(Pm.answer(st,a)) end
@@ -58,6 +61,13 @@ for i,path in ipairs(PREM) do
  if #cf.tests==0 then md[#md+1]='- у героя нет поступков против кого-то, проверять нечего.' end
  for _,t in ipairs(cf.tests) do md[#md+1]=string.format('- т.%d «%s» → %s', t.t, t.text, t.changed and ('**исход другой:** '..t.after) or 'исход тот же') end
  md[#md+1]=''
+  local P=Prose.render(r.best.W,b)
+ pr[#pr+1]=string.format('## %d. %s',i,table.concat(ptext,'; ')..'.') pr[#pr+1]=''
+ pr[#pr+1]='### Синопсис' pr[#pr+1]=''
+ for a=1,3 do pr[#pr+1]='**Акт '..a..'.** '..P.synopsis[a] pr[#pr+1]='' end
+ pr[#pr+1]='### Карточки' pr[#pr+1]=''
+ for _,c in ipairs(P.cards) do pr[#pr+1]=string.format('%d. **%s** (акт %d). %s',c.n,c.title,c.act,c.linked) end
+ pr[#pr+1]=''
  io.write(string.format('%2d  принято %d/%d  влияние %.2f  вес %.2f  решающих %d/%d  %s\n',i,r.accepted,r.attempted,m.agency,m.relevance,cf.decisive,#cf.tests,r.best.profile))
 end
 local L={string.format('%-28s','')..' '..table.concat((function() local t={} for _,k in ipairs(KEYS) do t[#t+1]=KN[k] end return t end)(),' | ')}
@@ -68,4 +78,5 @@ L[#L+1]=string.format('контрфакты: поступок героя изм�
 local txt=table.concat(L,'\n') print(txt)
 local f=io.open(out..'/summary.txt','w') f:write(txt..'\n') f:close()
 md[#md+1]='## Сводка' md[#md+1]='' md[#md+1]='```' md[#md+1]=txt md[#md+1]='```'
+local f2=io.open(out..'/knigi-proza.md','w') f2:write(table.concat(pr,'\n')..'\n') f2:close()
 f=io.open(out..'/knigi.md','w') f:write(table.concat(md,'\n')..'\n') f:close()
