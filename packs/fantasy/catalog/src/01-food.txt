@@ -1,0 +1,95 @@
+# food | Еда и питьё
+## fruit | Фрукты
+apple | яблоко | c | б | edible,sweet,throwable | Красное, с червоточиной у черенка.
+pear | груша | c | б | edible,sweet,soft | Мягкая, течёт по подбородку.
+plum | слива | c | б | edible,sweet | Сизая, с пыльцой на боку.
+cherry | вишня | c | б | edible,sour,small | Горсть кислой вишни с косточками.
+quince | айва | u | б | edible,hard,sour | Твёрдая, как камень, пахнет мёдом.
+orange | апельсин | u | о | edible,sweet,exotic | Заморский, кожура пахнет на всю комнату.
+lemon | лимон | u | б | edible,sour,exotic | Такой кислый, что сводит скулы.
+fig | инжир | u | б | edible,sweet,exotic | Лопнувший от спелости, внутри мелкие зёрнышки.
+pomegranate | гранат | r | о | edible,exotic,red | Зёрна как капли крови в белых перегородках.
+mango | манго | r | о | edible,sweet,exotic | Южный плод, о котором на севере только слышали.
+grapes | виноград | c | б | edible,sweet | Тяжёлая гроздь, осы вьются вокруг.
+melon | дыня | u | б | edible,sweet,heavy | Пахнет так, что слышно из-за забора.
+dragonfruit | драконий плод | r | э | edible,exotic,magic | Колючий, огненно-розовый, внутри белый с чёрными точками.
+golden_apple | молодильное яблоко | e | э | edible,magic,youth | Кто откусит, сбросит десяток лет.
+glass_apple | стеклянное яблоко | e | э | magic,fragile,shiny | Звенит, если постучать. Есть нельзя, смотреть — можно.
+moon_pear | лунная груша | r | э | edible,magic,glow | Светится в темноте, зреет только при полной луне.
+## vegetable | Овощи и коренья
+turnip | репа | c | б | edible,heavy | Круглая, жёлтая, тянуть всей семьёй.
+cabbage | капуста | c | б | edible | Кочан с двумя дырками от гусеницы.
+carrot | морковь | c | б | edible,orange | Кривая, зато сладкая.
+onion | лук | c | б | edible,smelly | От него плачут даже стражники.
+garlic | чеснок | c | б | edible,smelly,ward | Говорят, нечисть его не выносит.
+beet | свёкла | c | б | edible,red,stains | Красит руки на три дня.
+pumpkin | тыква | u | б | edible,heavy,hollow | Огромная, можно вырезать голову или карету.
+potato | картошка | c | б | edible | Мешок картошки, половина проросла.
+pea | горох | c | б | edible,small | Сухой горох, рассыпается по полу.
+mandrake | мандрагора | r | э | magic,screams,ingredient | Корень-человечек, кричит, когда тянут.
+## berry_nut | Ягоды, орехи, грибы
+strawberry | земляника | c | б | edible,sweet,small | Пригоршня с лесной поляны.
+raspberry | малина | c | б | edible,sweet | Колючие кусты, медведь рядом.
+blueberry | черника | c | б | edible,stains | Синит губы и пальцы.
+cranberry | клюква | c | б | edible,sour | С болота, кислая до слёз.
+hazelnut | лесные орехи | c | б | edible,hard | Полный карман, белка смотрит обиженно.
+walnut | грецкий орех | u | б | edible,hard | Половинки похожи на мозг.
+acorn | жёлудь | c | б | small,animal_food | Для свиней, но в голод и людям.
+mushroom | белый гриб | c | б | edible | Крепкий, с бурой шляпкой.
+fly_agaric | мухомор | u | о | poison,red,magic | Красный в белых точках. Знахари знают, зачем.
+glow_mushroom | светящийся гриб | r | э | magic,glow,ingredient | Растёт в пещерах, светит зелёным.
+wolfberry | волчья ягода | u | б | poison,red | Красивая и смертельная.
+## bread | Хлеб и выпечка
+bread | краюха хлеба | c | б | edible | Свежая, корка хрустит.
+stale_bread | чёрствый сухарь | c | б | edible,hard | Им можно гвозди забивать.
+pie | пирог с капустой | c | б | edible,warm | Ещё тёплый, завёрнут в полотенце.
+pie_meat | пирог с мясом | u | б | edible,warm | Пахнет так, что собаки идут следом.
+pretzel | крендель | c | б | edible,sweet | С маком, на верёвочке.
+honeycake | медовый пряник | u | б | edible,sweet | С оттиском королевского герба.
+wedding_loaf | свадебный каравай | r | б | edible,ritual,big | Высокий, с колосьями из теста.
+pancake | блин | c | б | edible | Первый комом, как положено.
+endless_loaf | неубывающая краюха | e | э | edible,magic,endless | Сколько ни отламывай, меньше не становится.
+## meat_fish | Мясо и рыба
+ham | окорок | u | б | edible,heavy | Копчёный, висел в трубе всю зиму.
+sausage | кольцо колбасы | c | б | edible | Пахнет чесноком, псы теряют голову.
+roast_chicken | жареная курица | u | б | edible,warm | Румяная, только с вертела.
+lard | сало | c | б | edible | Солёное, с прослойкой.
+dried_fish | вобла | c | б | edible,salty | Сушёная, стучит о стол.
+pike | щука | c | б | edible,fish | Зубастая, ещё бьёт хвостом.
+salmon | лосось | u | б | edible,fish | Серебряный, тяжёлый.
+dragon_steak | драконий окорок | l | э | edible,magic,huge | Мясо дракона: кто съест, не боится огня.
+## dairy | Молочное и яйца
+milk | кувшин молока | c | б | drink | Парное, с пенкой.
+sour_milk | простокваша | c | б | drink,sour | Скисла как раз вовремя.
+cheese | головка сыра | c | б | edible,heavy | С дырками и коркой.
+butter | масло | c | б | edible,soft | Жёлтое, в лопухе.
+egg | куриное яйцо | c | б | edible,fragile | Ещё тёплое.
+egg_golden | золотое яичко | e | э | gold,fragile,magic | Снесла курица, теперь все спорят, чьё.
+sleep_milk | сонное молоко | r | э | drink,magic,sleep | Кто глотнёт, проспит до утра, хоть гром.
+## sweets | Сладости
+honey | горшок мёда | c | б | edible,sweet,sticky | Липкий, пчёлы ещё не смирились.
+jam | малиновое варенье | c | б | edible,sweet,sticky | Для гостей, не для детей.
+candy | леденец | c | б | edible,sweet,small | Петушок на палочке.
+gingerbread_house | пряничный домик | e | э | edible,magic,trap | Съедобный дом в лесу. Хозяйка тоже голодна.
+sugar | голова сахара | u | б | edible,sweet,valuable | Дорогая, хранят под замком.
+## drink | Напитки
+water | кружка воды | c | б | drink | Колодезная, ледяная.
+beer | кружка пива | c | б | drink,alcohol | Пенное, из трактира.
+kvass | квас | c | б | drink | Шипит и бьёт в нос.
+wine | бутыль вина | u | о | drink,alcohol | Тёмное, с королевских виноградников.
+mead | медовуха | u | б | drink,alcohol,sweet | Пьётся легко, встаётся тяжело.
+cider | сидр | c | б | drink,alcohol | Яблочный, мутный.
+herbal_tea | травяной отвар | c | б | drink,healing | Горький, но от простуды.
+moonshine | самогон | c | б | drink,alcohol,flammable | Горит синим, если поджечь.
+dwarf_ale | гномий эль | r | э | drink,alcohol,strong | Гномы пьют его на завтрак. Люди — один раз.
+nectar | нектар Зевса | l | э | drink,magic,immortal | Напиток богов. Один глоток — и ты уже не совсем человек.
+ambrosia | амброзия | l | э | edible,magic,immortal | Пища бессмертных, пахнет всем любимым сразу.
+living_water | живая вода | e | э | drink,magic,healing | Срастит любую рану, даже смертельную.
+dead_water | мёртвая вода | e | э | drink,magic,healing | Склеивает разрубленное. Без живой воды — бесполезна.
+## feast | Блюда и угощения
+porridge | горшок каши | c | б | edible,warm | Пшённая, с маслом.
+soup | похлёбка | c | б | edible,warm | Из того, что нашлось.
+stew | рагу из кролика | u | б | edible,warm | Тушилось полдня.
+feast_table | пиршественный стол | r | э | edible,big,ritual | Ломится так, что ножки трещат.
+poisoned_dish | отравленное блюдо | r | о | edible,poison | Выглядит как все, пахнет миндалем.
+witch_soup | ведьмин суп | r | э | edible,magic | Что-то в нём плавает и смотрит.
