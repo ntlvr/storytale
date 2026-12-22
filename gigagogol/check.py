@@ -4,8 +4,10 @@
   1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
   2 второй пакет   — то же ядро собирает книги другого жанра;
   3 every_choice   — любой вариант, который можно предложить игроку, даёт книгу; вопросов всегда хватает;
+  9 one_life       — полка из 50 книг при разной Креативности: повторы сочетаний;
   6 memory         — похожи ли соседние книги глазами читателя;  7 one_skill — короткие книги новичка и середняка;
   4 shelves        — полки по 10 книг подряд: повторы, лимиты слов, судьбы лиц, пустые подстановки."""
+import json
 import re
 import sys
 from collections import Counter
@@ -40,17 +42,24 @@ def gaps():
     """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
     out, obj = [], FANTASY.objects
     for h, o in obj['герой'].items():
-        miss = [k for k in ('имя', 'род', 'ярлык', 'начало', 'предвестие', 'праздник', 'катастрофа', 'просьба', 'кратко.начало', 'кратко.беда', 'мечта.да', 'мечта.нет') if k not in o]
+        miss = [k for k in ('имя', 'род', 'ярлык', 'предвестие', 'праздник', 'катастрофа', 'просьба', 'кратко.беда') if k not in o]
         miss += ['с_вещью'] if 'с_вещью' not in o and 'бесстрашный' not in o.get('факты', '') else []
-        miss += [f'конец.{k}' for k in obj['конец'] if f'конец.{k}' not in o]
+        miss += ['мечты'] if not any(h in d['чья'].split() for d in obj['мечта'].values()) else []
         miss += [f'сцена.{k} или ход.{c["тип"]}' for k, c in obj['сцена'].items()
                  if f'сцена.{k}' not in o and not (c['тип'] and f'ход.{c["тип"]}' in o)]
         miss += [f'{part}: {n}, нужно {least}' for part, least in (('беда', 6), ('отказ', 3))
                  if (n := sum(f'{part}.{k}' in o for k in obj[part])) < least]
-        # финал обязан ответить на желание из пункта 1: ищем корни из поля «желание» в каждом конце
-        miss += ['желание'] if 'желание' not in o else [f'конец.{k} не отвечает на желание' for k in obj['конец']
-                                                        if not re.search(o['желание'], o.get(f'конец.{k}', '').lower())]
         out += [f'{h}: {m}' for m in miss]
+    for name, o in obj['мечта'].items():
+        miss = [k for k in ('редкость', 'начало', 'кратко.начало', 'мечта.да', 'мечта.нет') if k not in o]
+        for k in obj['конец']:                           # у каждого конца есть готовый финал, ответ на мечту или запрет
+            answers = [i for i in obj['исход'] if k in o.get(f'концы.{i}', '').split() and f'ответ.{i}' in o]
+            if f'конец.{k}' not in o and not answers and f'конец:{k}' not in o.get('кроме', '').split():
+                miss.append(f'конец.{k}')
+            # готовый финал обязан ответить на желание из карточки 1: ищем корни из поля «желание»
+            if f'конец.{k}' in o and not re.search(o.get('желание', '$^'), o[f'конец.{k}'].lower()):
+                miss.append(f'конец.{k} не отвечает на желание')
+        out += [f'мечта {name}: {m}' for m in miss]
     return out
 
 
@@ -158,6 +167,33 @@ def things(books):
     return bad
 
 
+def one_life(job):
+    """Полка из 50 книг одного игрока. job = (Креативность, seed). -> числа о повторах (пункт 9)."""
+    spark, seed = job
+    s = Shelf(FANTASY, seed, 100, 100, spark)
+    books = [s.auto() for _ in range(50)]
+    s = Shelf(FANTASY, seed, 100, 100, spark, json.loads(json.dumps(s.past)))    # память пережила сохранение игры
+    combos = Counter(tuple(b['ids'].get(c) for c in FANTASY.conf['не_повторять'].split()) for b in s.past)
+    seen = [looks(b[1]) for b in books]
+    near = [len(a & b) for a, b in zip(seen, seen[1:])]
+    far = [max(len(a & b) for b in seen[:i]) for i, a in enumerate(seen) if i]
+    rare = Counter(FANTASY.objects['мечта'][b['ids']['мечта']]['редкость'] for b in s.past)
+    bad = [e for p, c, _ in books for e in (replay(c, []) + from_nowhere(c) if c else [f'не собралась {p}'])]
+    return spark, sum(v - 1 for v in combos.values()), near, far, rare, len(json.dumps(s.past)), bad
+
+
+def lives(rows):
+    """Печатает пункт 9 по Креативности. -> ошибки"""
+    for spark in sorted({r[0] for r in rows}):
+        mine = [r for r in rows if r[0] == spark]
+        near, far = [x for r in mine for x in r[2]], [x for r in mine for x in r[3]]
+        rare = sum((r[4] for r in mine), Counter())
+        print(f'9. 50 книг подряд, Креативность {spark}: повторов сочетания {sum(r[1] for r in mine)} на {50 * len(mine)} книг,'
+              f' похожих карточек с прошлой книгой {sum(near) / len(near):.2f} (макс. {max(near)}), с самой похожей на полке {sum(far) / len(far):.1f} (макс. {max(far)}) из 11,'
+              f' мечты по редкости {dict(sorted(rare.items()))}, память {max(r[5] for r in mine) // 1024} КБ')
+    return [e for r in rows for e in r[6]]
+
+
 def looks(cards):
     """Карточки глазами читателя -> {(ячейка, чем она похожа на другие)}. Имя помощника и место не спасают от
     ощущения повтора, поэтому сравниваем вид хода и беду, отказ, сцену, врага, конец. Ячейку 1 не берём: героя выбирает игрок."""
@@ -211,6 +247,7 @@ def main():
     with Pool() as pool:
         res = pool.map(one_hero, FANTASY.objects['герой'], 1)
         shelves = pool.map(one_shelf, range(SHELVES), 1)
+        long_shelves = pool.map(one_life, [(p, s) for p in (0, 50, 100) for s in range(3)], 1)
         skills = pool.map(one_skill, [(p, s) for p in (10, 50) for s in range(12)], 1)
     print('3. Проверено выборов:', sum(r[0] for r in res))
     print('   не сходятся в одиночку (игроку не предлагаются):', [' '.join(d) for r in res for d in r[1]])
@@ -245,6 +282,11 @@ def main():
     lost += len(things(books))
     share = sum('отказ' in ids_of(FANTASY, b[1]) for b in books) * 100 // len(books)
     print(f'   отказ героя в {share} % книг')
+    dream = Counter(ids_of(FANTASY, b[1])['мечта'] for b in books)
+    print('   мечты, которые не выпали:', [d for d in FANTASY.objects['мечта'] if d not in dream] or 'нет', '| эпизод мечты в', sum(b[1][5]['id'] == 'эпизод_мечты' for b in books) * 100 // len(books), '% книг')
+    errs = lives(long_shelves)
+    print('   ошибки:', Counter(errs).most_common(9) or 'нет')
+    lost += len(errs)
     print('   характеры:', dict(Counter(FANTASY.reveal('герой', ids_of(FANTASY, b[1])['герой']) for b in books if FANTASY.objects['герой'][ids_of(FANTASY, b[1])['герой']].get('характер'))))
     for plot in (10, 50):
         mine = [r for r in skills if r[0] == plot]
