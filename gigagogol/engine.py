@@ -279,12 +279,17 @@ def render(pack, text, ids, facts):
 
     text = text.replace(MARK, '')
 
+    def fork(m):                                         # буква-развилка без форм -> её текст (регистр не трогаем)
+        conf = pack.letters[m[1]]
+        return (conf['да'] if conf['если'] in facts else conf['нет']) if 'если' in conf else m[0]
+
+    text = re.sub(r'\{(\w)\}', fork, text)
+
     def slot(m):
         after, letter, case, full, forms = m[1] or '', m[2], m[3] or ' ', m[4], m[5]
         conf = pack.letters[letter]
         if 'если' in conf:                               # буква-развилка по факту
-            yes = conf['если'] in facts
-            word = forms[1:].split('|')[0 if yes else 1] if forms else render(pack, conf['да' if yes else 'нет'], ids, facts)
+            word = forms[1:].split('|')[0 if conf['если'] in facts else 1]
         else:
             obj = pack.objects[conf['категория']][ids[letter]]
             if forms:
