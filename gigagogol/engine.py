@@ -401,8 +401,28 @@ def cast_items(pack, cards, price):
         if not good:
             return None
         best = min(good, key=lambda i: price(cat, i))
-        cards = [pack.grant(settle(x, cat, letter, best), {**x['bind'], letter: best}) for x in cards]
+        # «до» = карточка, какой она была до подбора: по ней Shelf.swap() подставляет другой объект
+        cards = [{**pack.grant(settle(x, cat, letter, best), {**x['bind'], letter: best}), 'до': x.get('до', x)} for x in cards]
     return cards
+
+
+def recast(pack, cards, only=None):
+    """Чем можно заменить объект, который подобрало ядро (cast_items()), не меняя ни одной карточки. only = id: поставить именно его.
+    Вход: карточки готовой книги. Выход: {id: карточки той же книги с этим объектом}; пусто, если в книге такого объекта нет или его выбрал игрок.
+    Каждая замена проверена так же, как сама книга: replay(). Зовут Shelf.others() и Shelf.swap()."""
+    was = [x.get('до', x) for x in cards]
+    asks, out = [a for x in was for a in x['asks']], {}
+    facts, texts = set().union(*(x['give'] for x in was)), [x['text'] for x in was]
+    for letter in sorted({a[0] for a in asks})[:1]:      # такой объект в книге один
+        cat = pack.letters[letter]['категория']
+        if not any(x['cats'].get(cat) == letter for x in was):
+            continue
+        for ident in [only] if only else pack.objects[cat]:
+            if pack.suits(letter, ident, asks, facts, texts):
+                new = cast_items(pack, was, lambda c, i, want=ident: i != want)
+                if new and not replay(new, []):
+                    out[ident] = new
+    return out
 
 
 def unanswered(gives):
@@ -1072,7 +1092,30 @@ class Shelf:
         extra = asides(self.pack, cards, self.style, self.rnd, last, self.adult, self.pack.volume(self.plot)[0])
         if extra:
             self.past[-1]['вставки'] = [ident for ident, _ in extra.values()]
-        return cards, tell(self.pack, cards, self.style, len(self.past), skills=self.skills, extra=extra)
+        self.last = {'cards': cards, 'how': (self.style, len(self.past)), 'more': {'skills': self.skills, 'extra': extra}}    # для swap()
+        return cards, tell(self.pack, cards, *self.last['how'], **self.last['more'])
+
+    def others(self, most=3):
+        """Чем игрок может заменить подобранный объект в книге, которую только что получил от write(). -> (категория, id сейчас, [id замен]) или None.
+        Замены берём разные по жребию, без тех, что были в последних книгах. Зовёт proto/bridge.py."""
+        able = recast(self.pack, self.last['cards'])
+        if len(able) < 2:
+            return None
+        ids = ids_of(self.pack, self.last['cards'])
+        cat, now = next((c, i) for c, i in ids.items() if i in able)
+        tired = {b['ids'].get(cat) for b in self.past[-self.rest:]}
+        free = [i for i in able if i not in tired] or [i for i in able if i != now]
+        return cat, now, self.rnd.sample(free, min(most, len(free)))
+
+    def swap(self, ident):
+        """Игрок заменил подобранный объект в последней книге: ход истории тот же, меняются объект и фразы про него. -> (карточки, строки) или (None, None).
+        Память полки тоже узнаёт замену."""
+        cards = recast(self.pack, self.last['cards'], ident).get(ident)
+        if not cards:
+            return None, None
+        self.last['cards'] = cards
+        self.past[-1]['ids'] = ids_of(self.pack, cards)
+        return cards, tell(self.pack, cards, *self.last['how'], **self.last['more'])
 
     def kind(self, picks):
         """Какого рода объект нужен этой книге, чтобы на полке держались доли из «доля_родов» в [пакет]:
