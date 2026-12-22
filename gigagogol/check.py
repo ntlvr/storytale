@@ -42,19 +42,19 @@ def gaps():
     """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
     out, obj = [], FANTASY.objects
     for h, o in obj['герой'].items():
-        miss = [k for k in ('имя', 'род', 'ярлык', 'предвестие', 'праздник', 'катастрофа', 'просьба', 'кратко.беда') if k not in o]
+        miss = [k for k in ('имя', 'род', 'ярлык', 'кратко.беда', 'реакция') if k not in o]
         miss += ['с_вещью'] if 'с_вещью' not in o and 'бесстрашный' not in o.get('факты', '') else []
         miss += ['мечты'] if not any(h in d['чья'].split() for d in obj['мечта'].values()) else []
-        miss += [f'сцена.{k} или ход.{c["тип"]}' for k, c in obj['сцена'].items()
-                 if f'сцена.{k}' not in o and not (c['тип'] and f'ход.{c["тип"]}' in o)]
-        miss += [f'{part}: {n}, нужно {least}' for part, least in (('беда', 6), ('отказ', 3))
+        miss += [f'сцена.{k} или ход.{c["тип"]}' for k, c in obj['сцена'].items()    # сцена без типа (сон, загадка) просто не выпадет
+                 if f'сцена.{k}' not in o and c['тип'] and f'ход.{c["тип"]}' not in o]
+        miss += [f'{part}: {n}, нужно {least}' for part, least in (('отказ', 3),)
                  if (n := sum(f'{part}.{k}' in o for k in obj[part])) < least]
         out += [f'{h}: {m}' for m in miss]
     for name, o in obj['мечта'].items():
-        miss = [k for k in ('редкость', 'начало', 'кратко.начало', 'мечта.да', 'мечта.нет') if k not in o]
+        miss = [k for k in ('редкость', 'начало', 'кратко.начало') if k not in o]
         for k in obj['конец']:                           # у каждого конца есть готовый финал, ответ на мечту или запрет
             answers = [i for i in obj['исход'] if k in o.get(f'концы.{i}', '').split() and f'ответ.{i}' in o]
-            if f'конец.{k}' not in o and not answers and f'конец:{k}' not in o.get('кроме', '').split():
+            if f'конец.{k}' not in o and not answers and 'финал' not in obj['конец'][k] and f'конец:{k}' not in o.get('кроме', '').split():
                 miss.append(f'конец.{k}')
             # готовый финал обязан ответить на желание из карточки 1: ищем корни из поля «желание»
             if f'конец.{k}' in o and not re.search(o.get('желание', '$^'), o[f'конец.{k}'].lower()):
@@ -280,7 +280,7 @@ def main():
     long, bad, steps, names = Counter(), Counter(), Counter(), Counter()
     for picks, cards, lines in books:
         for e in replay(cards, [f'{c}:{v}' for c, v in picks]) + from_nowhere(cards) + props(cards, lines) + (
-                ['12: длиннее трёх фраз'] if '|1' in cards[-1]['text'] and len(re.findall(r'[.!?](?=\s|$)', lines[-1])) > 3 else []):
+                ['12: длиннее трёх фраз'] if f"конец.{ids_of(FANTASY, cards)['конец']}" not in FANTASY.objects['мечта'][ids_of(FANTASY, cards)['мечта']] and ids_of(FANTASY, cards)['конец'] != 'все_умерли' and len(re.findall(r'[.!?](?=\s|$)', lines[-1])) > 3 else []):
             bad[e] += 1
         for i, (x, line) in enumerate(zip(cards, lines)):
             if len(re.findall(r'[\w-]+', line)) > (MAX_EDGE if i in (0, STEPS - 1) else MAX_WORDS):

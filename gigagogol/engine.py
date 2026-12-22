@@ -24,6 +24,7 @@ from style import spoil
 STEPS = 12          # ячеек в полной книге (решение PV: строгий потолок 12)
 CLIMAX = 8          # ячейка кульминации
 DEBT = 'долг:'      # факт-обязательство: кто-то обязан его закрыть (поле «снимает»)
+REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаблоне, что внутри: Pack.phrase()
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
 ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё один персонаж; предел на книгу — «предел_лиц» в [пакет]
@@ -142,7 +143,8 @@ class Pack:
             lazy = [w for w in f.get('даёт', '').split() if w[0] == '<' and w[1] not in bind]
             for (cat, _), obj in zip(pairs, combo):     # ограничения самих объектов
                 ban |= set(self.objects[cat][obj].get('кроме', '').split())
-                need |= set(self.objects[cat][obj].get('только', '').split())
+                if cat != self.conf.get('слой', '').partition(' ')[0]:    # условие слоя относится ко всей книге, см. wanted в assemble()
+                    need |= set(self.objects[cat][obj].get('только', '').split())
             cats = {}
             for fact in need | give:
                 c, _, v = fact.partition(':')
@@ -170,7 +172,7 @@ class Pack:
         o = self.objects[self.letters[letter]['категория']][ident]
         return (all(v & set(o.get(f, '').split()) for l, f, v in asks if l == letter) and not facts & set(o.get('кроме', '').split())
                 and set(o.get('только', '').split()) <= facts
-                and all(p in o for t in texts for l, p in re.findall(r'<(\w)\.([^>|]+)[^>]*>', t) if l == letter))
+                and all(p in o for t in texts for l, p in re.findall(r'<(\w)\.([^>|?]+)[^>]*>', t) if l == letter))
 
     def _facts(self, line, bind):
         out = set()
@@ -184,6 +186,26 @@ class Pack:
                 a, sep, b = w.partition(':')
                 out.add(a + sep + bind.get(b, b))
         return out
+
+    def phrase(self, ref, ids, short=False):
+        """Содержимое ссылки <…> -> фраза-шаблон или None. Зовут available() (есть ли у объекта фраза) и render().
+        «Г.поле» = поле объекта; «…|1» = только первая фраза; «…|Б.список» = вариант «поле.<слово>» под слово из списка объекта Б,
+        иначе общий; «своё?запасное» = нет первого -> берём второе (ссылка на поле или просто готовый текст).
+        short = сначала искать рубленый вариант «кратко.<поле>»."""
+        for part in ref.split('?'):
+            m = re.match(r'(\w)\.([^|]+)\|?(.*)$', part)
+            if not m or m[1] not in self.letters:
+                return part
+            letter, path, how = m.groups()
+            if letter not in ids:
+                continue
+            if how[1:2] == '.' and how[0] in ids:
+                words = (self.field(how[0], how[2:], ids) or '').split()
+                path = next((f'{path}.{w}' for w in words if self.field(letter, f'{path}.{w}', ids)), path)
+            got = short and self.field(letter, 'кратко.' + path, ids) or self.field(letter, path, ids)
+            if got is not None:
+                return re.split(r'(?<=[.!?])\s', got)[0] if how == '1' else got
+        return None
 
     def grant(self, x, ids):
         """Факты «даёт: <Б.поле>», которые зависят от объекта, выбранного после разворота события (персонаж, подобранный предмет).
@@ -268,9 +290,9 @@ def available(pack, fixed, plot=100):
             b, path = ref.split('.', 1)
             if b in ids0 and ids[a] not in (pack.field(b, path, ids) or '').split():
                 continue
-        refs = re.findall(r'<(\w)\.([^>|]+)[^>]*>', x['text'])
-        if all(l not in ids or pack.field(l, p, ids) is not None for l, p in refs):
-            full = ' '.join([x['text']] + [pack.field(l, p, ids) for l, p in refs if l in ids])
+        got = [pack.phrase(r, ids) for r in re.findall(REF, x['text']) if r[0] in ids]    # буквы ещё нет -> проверять рано
+        if None not in got:
+            full = ' '.join([x['text']] + got)
             dom[x['step']].append({**x, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
     return dom
 
@@ -491,18 +513,12 @@ def ids_of(pack, cards):
 def render(pack, text, ids, facts, short=False):
     """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
     short = брать рубленый вариант фразы (поле «кратко.X»), если он есть."""
-    def phrase(m):                                       # список падежей (без скобок) -> именительный; «поле|1» = только первая фраза
-        path, _, how = m[2].partition('|')               # «поле|Б.список» = вариант «поле.<слово>» под слово из списка объекта Б, иначе общий
-        if how[1:2] == '.' and how[0] in ids:
-            words = (pack.field(how[0], how[2:], ids) or '').split()
-            path = next((f'{path}.{w}' for w in words if pack.field(m[1], f'{path}.{w}', ids)), path)
-        got = short and pack.field(m[1], 'кратко.' + path, ids) or pack.field(m[1], path, ids)
-        if how == '1':
-            got = re.split(r'(?<=[.!?])\s', got)[0]
-        return got if '{' in got else got.split('|')[0]
+    def phrase(m):                                       # список падежей (без скобок) -> именительный
+        got = pack.phrase(m[1], ids, short)
+        return got if '{' in got or '<' in got else got.split('|')[0]
 
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
-        text = re.sub(r'<(\w)\.([^>]+)>', phrase, text)
+        text = re.sub(REF, phrase, text)
 
     text = re.sub(ACTOR, '', text.replace(MARK, ''))
 
