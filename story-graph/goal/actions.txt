@@ -1,0 +1,56 @@
+# Универсальные ДЕЙСТВИЯ. Одна таблица и для героя, и для всех, кому он помешал. Читает story.py load.
+# id | чего добивается | когда возможно | что нужно сначала (рекурсия) | что появится | что исчезнет | метки | строка | зачем нужна подцель
+# Заглавные латинские — переменные. A = кто действует, разные буквы = разные лица и вещи. !факт = такого быть не должно.
+# Факты: has(кто,что) trust(Z,A) Z верит A · out(Z) Z не следит за своим · gone(Y) Y больше не помеха · know(A,тайна) · rank(A,звание)
+# Обиды (из них у задетого рождается своя цель, см. story.py answer): robbed(Z,X,A) lent(Z,X,A) deceived(Z,A) grudge(Z,A)
+# Метки: hero = только герой, npc = только остальные, slow = занимает день, last = крайняя мера, только когда прошлый способ сорвался.
+
+## забрать X у Z
+win       | has(A,X) | has(Z,X) fond(Z,азарт) !grudge(Z,A) | has(A,краплёные карты) | has(A,X) robbed(Z,X,A) | has(Z,X) | hero | {A} краплёными картами выигрывает у {Z.r} {X.v} | {Z} азартен, а краплёной колодой его можно обыграть
+steal     | has(A,X) | has(Z,X) item(X) | out(Z) | has(A,X) robbed(Z,X,A) | has(Z,X) | | {A} пробирается {Z.k} и крадёт {X.v} | пока {Z} не следит, можно украсть {X.v}
+flee      | has(A,X) | has(Z,X) person(X) | out(Z) | has(A,X) robbed(Z,X,A) | has(Z,X) | hero | {A} увозит {X.v} тайком от {Z.r} | пока {Z} не следит, можно увезти {X.v}
+trade     | has(A,X) | has(Z,X) likes(Z,W) !dear(W) !grudge(Z,A) | has(A,W) | has(A,X) has(Z,W) deal(Z,X,W,A) | has(Z,X) has(A,W) | | {A} отдаёт {Z.d} {W.v} и получает {X.v} | {Z} отдаст {X.v} за {W.v}
+sacrifice | has(A,X) | has(Z,X) likes(Z,W) dear(W) has(A,W) !item(X) !grudge(Z,A) | | has(A,X) has(Z,W) paid(A,W) | has(Z,X) has(A,W) | hero last | {A} отдаёт {Z.d} {W.v} за {X.v} |
+coerce    | has(A,X) | has(Z,X) secret(Z,S) | know(A,S) | has(A,X) grudge(Z,A) | has(Z,X) | hero | {A} грозит рассказать всем, что {S}, и {Z} отдаёт {X.v} | зная тайну, можно заставить {Z.v} отдать {X.v}
+order     | has(A,X) | has(Z,X) obeys(Z,K) !has(K,X) | trust(K,A) | has(A,X) grudge(Z,A) ordered(K,Z) | has(Z,X) | | {K} по просьбе {A.r} велит {Z.d} отдать {X.v} | {Z} подчиняется {K.d}, а {K} может приказать
+borrow    | has(A,X) | has(Z,X) item(X) | trust(Z,A) | has(A,X) lent(Z,X,A) | has(Z,X) | hero | {A} берёт у {Z.r} {X.v} на время | {Z} одолжит {X.v}, если будет доверять
+persuade  | has(A,X) | has(Z,X) honest(Z) | trust(Z,A) | has(A,X) | has(Z,X) | hero | {A} просит, и {Z} отдаёт {X.v} по-хорошему | {Z} отдаст {X.v} тому, кому доверяет
+pickup    | has(A,X) | has(Z,X) | gone(Z) | has(A,X) | has(Z,X) | hero | {A} забирает {X.v}: держать больше некому | если {Z.r} не будет, {X.v} никто не удержит
+seize     | has(A,X) | has(Z,X) strong(A) !strong(Z) | | has(A,X) | has(Z,X) | npc | {A} приходит к {Z.d} и силой забирает {X.v} |
+
+## отвлечь Z
+drunk     | out(Z) | fond(Z,вино) !grudge(Z,A) | has(A,вино) | out(Z) deceived(Z,A) | has(A,вино) | hero | {A} поит {Z.v} вином, и {Z} засыпает | {Z} пьёт всё, что нальют
+sleep     | out(Z) | alive(Z) | has(A,сонный отвар) | out(Z) deceived(Z,A) | has(A,сонный отвар) | hero | {A} подливает {Z.d} сонный отвар | от сонного отвара {Z} уснёт
+lure      | out(Z) | loves(Z,Y) !grudge(Z,A) | | out(Z) deceived(Z,A) | | hero | {A} врёт, что {Y} в беде, и {Z} убегает |
+frame     | out(Z) | obeys(Z,K) owns(K,X) | has(A,X) | out(Z) jailed(Z) has(K,X) grudge(Z,A) | has(A,X) robbed(K,X,A) | hero | {A} подбрасывает {Z.d} {X.v}, и {K} сажает {Z.v} под замок | если найти {X.v} у {Z.r}, {K} посадит {Z.v}
+
+## чтобы Z доверял
+gift      | trust(Z,A) | likes(Z,W) !dear(W) !grudge(Z,A) | has(A,W) | trust(Z,A) has(Z,W) present(Z,W,A) | has(A,W) | hero | {A} дарит {Z.d} {W.v}, и {Z} теперь доверяет | {Z} давно мечтает получить {W.v}
+serve     | trust(Z,A) | hires(Z,J) !grudge(Z,A) | | trust(Z,A) | | hero slow | {A} нанимается к {Z.d} {J} и заслуживает доверие |
+flatter   | trust(Z,A) | fond(Z,лесть) !grudge(Z,A) | | trust(Z,A) | | hero | {A} расхваливает {Z.v} в глаза, и {Z} тает от лести |
+rescue    | trust(Z,A) | enemy(Z,Y) !grudge(Z,A) | gone(Y) | trust(Z,A) | | hero | {Z} благодарит за избавление от {Y.r} и теперь доверяет герою | {Z} мечтает избавиться от {Y.r}
+confess   | trust(Z,A) | deceived(Z,A) honest(Z) | | trust(Z,A) shame(A) | deceived(Z,A) grudge(Z,A) | hero | {A} сознаётся {Z.d} в обмане, и {Z} прощает за честность |
+
+## узнать тайну
+overhear  | know(A,S) | secret(Z,S) | out(Z) | know(A,S) | | hero | {A} роется в вещах {Z.r} и узнаёт: {S} | пока {Z} не следит, можно узнать его тайну
+ask       | know(A,S) | know(V,S) secret(Z,S) !secret(V,S) | trust(V,A) | know(A,S) | | hero | {V} по секрету рассказывает: {S} | {V} знает тайну {Z.r}
+
+## получить звание
+grant     | rank(A,R) | grants(K,R) | trust(K,A) | rank(A,R) | | hero | {K} даёт герою звание: {R} | звание даёт только {K}, и только тому, кому доверяет
+extort    | rank(A,R) | grants(K,R) secret(K,S) | know(A,S) | rank(A,R) grudge(K,A) | | hero | {A} грозит рассказать всем, что {S}, и {K} даёт звание: {R} | зная тайну, можно заставить {K.v} дать звание
+pose      | rank(A,R) | sign(X,R) grants(K,R) !exposed(A) | has(A,X) | rank(A,R) fake(A,R) deceived(K,A) | | hero | {A} надевает {X.v}, и все верят, что это {R} | кто носит {X.v}, того считают за своего: он {R}
+command   | has(A,X) | has(Z,X) respects(Z,R) | rank(A,R) | has(A,X) grudge(Z,A) | has(Z,X) | hero | {A} приказывает как {R}, и {Z} отдаёт {X.v} | {Z} не посмеет спорить, если перед ним {R}
+
+## избавиться от Y
+scare     | gone(Y) | fears(Y,X) | has(A,X) | gone(Y) grudge(Y,A) | | hero | {A} достаёт {X.v}, и {Y} в ужасе убегает | {Y} до смерти боится {X.r}
+duel      | gone(Y) | hurts(X,Y) | has(A,X) | gone(Y) grudge(Y,A) | | hero | {A} выходит против {Y.r} и побеждает: в руках {X} | {Y.v} можно победить, но нужен {X}
+champion  | gone(Y) | fighter(Q) enemy(Q,Y) | trust(Q,A) | gone(Y) grudge(Y,A) | | hero | {Q} по просьбе {A.r} прогоняет {Y.v} | {Q} умеет драться и ненавидит {Y.v}
+
+## навредить герою (сюда ведут обиды). Судья сначала отбирает дом, а в темницу сажает того, у кого брать уже нечего
+expose    | hurt(H) | fake(H,R) | | hurt(H) exposed(H) | rank(H,R) fake(H,R) | npc | {A} кричит при всех, что {H} на самом деле никакой не {R} |
+tell      | hurt(H) | lie(H,S) !judge(A) | | hurt(H) exposed(H) | lie(H,S) | npc | {A} рассказывает всем: {S} |
+jail      | hurt(H) | judge(A) !has(H,дом) | | hurt(H) jailed(H) | | npc | {A} велит бросить героя в темницу |
+fine      | hurt(H) | judge(A) dear(W) estate(W) has(H,W) | | hurt(H) paid(H,W) | has(H,W) | npc | {A} в наказание отбирает у героя {W.v} |
+revoke    | hurt(H) | grants(A,R) rank(H,R) | | hurt(H) exposed(H) | rank(H,R) fake(H,R) | npc | {A} при всех лишает героя звания: больше не {R} |
+curse     | hurt(H) | magic(A) dear(W) has(H,W) | | hurt(H) has(A,W) paid(H,W) | has(H,W) | npc | {A} отнимает у героя {W.v} |
+turn      | hurt(H) | trust(K,H) talks(A,K) !ordered(K,A) | | hurt(H) | trust(K,H) | npc | {A} жалуется {K.d}, и {K} больше герою не верит |
