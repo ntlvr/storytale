@@ -40,6 +40,9 @@ ol li::before{content:counter(n);color:#a3202e;font-weight:700}
 .marks b{display:block;margin-bottom:8px}
 .marks div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .marks button{background:#f3eeee;border-radius:4px;padding:0}
+.marks label{display:block;margin-top:16px;font-weight:700}
+.marks textarea{display:block;width:100%;box-sizing:border-box;min-height:88px;margin-top:8px;padding:10px 12px;font-family:inherit;font-weight:400;font-size:17px;line-height:1.4;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:4px;resize:vertical}
+.shelf small{display:block;opacity:.8;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shelf div{min-width:0}
 .marks [aria-pressed=true]{background:var(--go);font-weight:700}
 .shelf button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;background:var(--deep);border-radius:4px;padding:12px 16px;margin-bottom:6px;align-items:center}
 .shelf span{font-weight:700;color:var(--go)}
@@ -55,7 +58,9 @@ progress{width:100%;height:12px;accent-color:var(--go)}
 <script>
 {
 /* Страница прототипа. Сама ничего не сочиняет: спрашивает worker.js (там движок) и рисует ответ.
-   Состояние S целиком лежит в localStorage: полка движка (memory), книги с оценками, текущие выборы. */
+   Состояние S целиком лежит в localStorage: полка движка (memory), книги с оценкой (mark) и заметкой (note),
+   текущие выборы, open = номер открытой книги (после обновления страницы читатель вернётся к ней). Новые поля только добавляем:
+   старое сохранение читается как есть, ключ KEY не менять, иначе полка PV пропадёт. */
 const KEY='chernila-fantasy-1';
 let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,seed:Date.now()%1e6};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
@@ -99,7 +104,7 @@ const slider=(k,name)=>`<label>${name} <input type="range" id="${k}" min="0" max
 /* Вопросы: герой, потом два разных. Ответы копятся в S.picks, после третьего пишем книгу */
 let turn=0;                                  // чтобы запоздавший ответ не перерисовал уже другой экран
 async function ask(){
-  tab('new'); const me=++turn; busy(loaded<1?'Точу перо':'Думаю');
+  tab('new'); S.open=null;save(); const me=++turn; busy(loaded<1?'Точу перо':'Думаю');
   try{
     if(S.picks.length>2)return await write(me);
     const q=await call('ask',S.picks,S.plot); if(me!==turn)return;
@@ -123,20 +128,21 @@ async function write(me){
   if(me===turn)show(S.books.length-1); else tab('shelf');
 }
 function show(i){
-  turn++; tab(i===S.books.length-1?'new':'shelf'); const b=S.books[i];
+  turn++; tab(i===S.books.length-1?'new':'shelf'); const b=S.books[i]; S.open=i;save();
   main.innerHTML=`<article><header>${face(b.face)}<div><h2>${esc(b.title)}</h2><p>Книга ${i+1}. ${esc((b.hero?b.hero[0].toUpperCase()+b.hero.slice(1)+'. ':'')+'Злодей: '+b.enemy+'.'+(b.friend?' Помощник: '+b.friend+'.':''))}</p></div></header>
     <ol>${b.lines.map(l=>`<li><span>${esc(l)}</span></li>`).join('')}</ol>
-    <div class="marks"><b>Твоя оценка</b><div>${[...Array(10)].map((_,k)=>`<button data-m="${k+1}" aria-pressed="${b.mark===k+1}">${k+1}</button>`).join('')}</div></div></article>
+    <div class="marks"><b>Твоя оценка</b><div>${[...Array(10)].map((_,k)=>`<button data-m="${k+1}" aria-pressed="${b.mark===k+1}">${k+1}</button>`).join('')}</div><label>Заметка<textarea id="note" placeholder="Что понравилось, где споткнулся">${esc(b.note||'')}</textarea></label></div></article>
     <div class="row"><button class="go" id="next">Ещё книгу</button><button class="ghost" id="copy">Скопировать книгу</button></div>`;
   main.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{b.mark=+x.dataset.m;save();main.querySelectorAll('[data-m]').forEach(y=>y.setAttribute('aria-pressed',y===x))});
+  $('note').oninput=e=>{b.note=e.target.value;save()};          // сохраняем каждую букву: кнопки «Сохранить» нет
   $('next').onclick=ask; copy('copy',()=>text(b,i)); scrollTo(0,0);
 }
-const text=(b,i)=>`Книга ${i+1}. ${b.title}${b.mark?` (${b.mark}/10)`:''}\n`+b.lines.map((l,k)=>`${k+1}. ${l}`).join('\n');
+const text=(b,i)=>`Книга ${i+1}. ${b.title}${b.mark?` (${b.mark}/10)`:''}\n`+b.lines.map((l,k)=>`${k+1}. ${l}`).join('\n')+(b.note&&b.note.trim()?`\nЗаметка: ${b.note.trim()}`:'');
 const copy=(id,make)=>{$(id).onclick=async e=>{const t=e.target,old=t.textContent;try{await navigator.clipboard.writeText(make());t.textContent='Скопировано'}catch{t.textContent='Не вышло, выдели текст руками'}setTimeout(()=>t.textContent=old,1500)}};
 function shelf(){
-  turn++; tab('shelf');
-  main.innerHTML=`<h2>Полка</h2>${S.books.length?`<div class="shelf">${S.books.map((b,i)=>`<button data-b="${i}"><div>${i+1}. ${esc(b.title)}</div><span>${b.mark?b.mark+'/10':''}</span></button>`).reverse().join('')}</div>
-    <div class="row"><button class="ghost" id="all">Скопировать все книги с оценками</button><button class="ghost" id="wipe">Очистить полку</button></div>`:'<p>Пока пусто. Первая книга появится здесь.</p>'}`;
+  turn++; tab('shelf'); S.open=null;save();
+  main.innerHTML=`<h2>Полка</h2>${S.books.length?`<div class="shelf">${S.books.map((b,i)=>`<button data-b="${i}"><div>${i+1}. ${esc(b.title)}${b.note&&b.note.trim()?`<small>${esc(b.note)}</small>`:''}</div><span>${b.mark?b.mark+'/10':''}</span></button>`).reverse().join('')}</div>
+    <div class="row"><button class="ghost" id="all">Скопировать всё с заметками</button><button class="ghost" id="wipe">Очистить полку</button></div>`:'<p>Пока пусто. Первая книга появится здесь.</p>'}`;
   main.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>show(+x.dataset.b));
   if($('all'))copy('all',()=>S.books.map(text).join('\n\n'));
   if($('wipe'))$('wipe').onclick=e=>{const t=e.target;if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно? Все книги пропадут';return}
@@ -144,6 +150,6 @@ function shelf(){
 }
 $('tab-new').onclick=ask; $('tab-shelf').onclick=shelf;
 call('start',(S.seed+S.books.length)%1e6,S.memory,S.style,S.plot).catch(e=>fail(e.message));
-ask();
+S.books[S.open]?show(S.open):ask();
 }
 </script></body></html>
