@@ -16,13 +16,9 @@ def words(line):
     return sum(any(c.isalpha() for c in x) for x in line.split())
 
 
-def stem(name):
-    """Основа имени, по которой его видно в любом падеже: «водяного» и «водяной» -> «водян»."""
-    return name.lower()[:max(3, len(name) - 2)]
-
-
 bad, n, means, forms = Counter(), 0, [], Counter()
-names = {i: stem(w.ent[i][1][0]) for k in ('beast', 'helper', 'thing', 'hero') for i in w.kind[k]}
+# все падежи имени целиком: по основе «варя» путалась с «варежками»
+names = {i: {f.lower() for f in w.ent[i][1]} for k in ('beast', 'helper', 'thing', 'hero') for i in w.kind[k]}
 for h in w.kind['hero']:
     for z in w.kind['goal']:
         for p in plans(w, h, z):
@@ -43,8 +39,8 @@ for h in w.kind['hero']:
                     if set('{}[]|') & set(line) or '  ' in line:
                         bad['дыра', line] += 1
                     low = [t.strip('«».,!?:—') for t in line.lower().split()]
-                    for i2, st in names.items():
-                        if i2 not in people | things and any(t.startswith(st) for t in low):
+                    for i2, all_forms in names.items():
+                        if i2 not in people | things and all_forms & set(low):
                             bad['чужой', i2, line] += 1
 print('историй', n, dict(forms), 'слов на пункт: в среднем', round(sum(means) / n, 1), 'максимум по книге', round(max(means), 1))
 for k, v in bad.most_common(40):
