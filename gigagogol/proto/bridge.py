@@ -35,6 +35,7 @@ def plot_for(plot, sad):
 def ask(picks, plot, sad=False, skills={}):
     """picks = [[категория, id, выпало ли само], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, и показываем всех.
     phrase = фраза-синопсис с пропуском: [[категория, слова перед куском, кусок или null], …] (engine.premise()); piece = чем вариант заполнит пропуск."""
+    turn = len(SHELF.past)                               # формулировки фразы свои у каждой книги; в write() книга уже на полке, там минус один
     talents(skills)                                      # от Креативности зависит, что предлагают
     chosen, SHELF.plot, auto = {p[0]: p[1] for p in picks}, plot_for(plot, sad), None               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
     if not picks:
@@ -42,8 +43,8 @@ def ask(picks, plot, sad=False, skills={}):
     else:
         cat, ids, auto = SHELF.ask(picks)              # черту, про которую не спросили, движок вписывает сам (PV: фраза живая с первого ответа)
         chosen = PACK.settle({**chosen, **dict([auto] if auto else [])})
-    piece = lambda i: next((p for c, _, p in engine.premise(PACK, [*chosen.items(), (cat, i)]) if c == cat), None) or PACK.label(cat, i)
-    return {'cat': cat, 'auto': auto, 'phrase': engine.premise(PACK, list(chosen.items()), cat), 'options': [
+    piece = lambda i: next((p for c, _, p in engine.premise(PACK, [*chosen.items(), (cat, i)], turn=turn) if c == cat), None) or PACK.label(cat, i)
+    return {'cat': cat, 'auto': auto, 'phrase': engine.premise(PACK, list(chosen.items()), cat, turn), 'options': [
         {'id': i, 'piece': piece(i), 'label': PACK.label(cat, i), 'name': PACK.objects[cat][i].get('имя', '').split('|')[0], 'face': PACK.objects[cat][i].get('основа', '').split(' ')[-1]}
         for i in ids]}
 
@@ -61,7 +62,7 @@ def write(picks, style, plot, adult=True, sad=False, skills={}):
     return {'title': f"{hero['ярлык'].capitalize()} {hero['имя'].split('|')[0]}: {get('беда')['ярлык']}",
             'hero': hero.get('характер', ''), 'face': hero.get('основа', '').split(' ')[-1],
             'enemy': get('враг')['полное'].split('|')[0], 'friend': get('помощник')['полное'].split('|')[0] if 'помощник' in ids else '',
-            'phrase': engine.synopsis(PACK, [tuple(p[:2]) for p in picks], ids), 'key': ids['мечта'], **page(cards, lines), 'swap': others()}
+            'phrase': engine.synopsis(PACK, [tuple(p[:2]) for p in picks], ids, len(SHELF.past) - 1), 'key': ids['мечта'], **page(cards, lines), 'swap': others()}
 
 
 def thing(ident):

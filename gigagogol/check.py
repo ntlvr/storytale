@@ -141,7 +141,7 @@ def one_hero(hero):
             thin.append((hero, q2, len(good)))
         for _, _, a in good:
             sizes = []
-            for q3 in conf['дальше'].split():
+            for q3 in p.then(q2):
                 n += len(twins(q3))
                 sizes.append(sum(bool(build(p, {'герой': hero, q2: a, q3: b})) for b in twins(q3)))
             if sum(s >= 3 for s in sizes) < 2:          # нужно два полных вопроса: один может быть занят прошлой книгой
