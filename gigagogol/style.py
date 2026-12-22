@@ -48,8 +48,8 @@ def misspell(word, rnd):
     return word
 
 
-def spoil_line(line, force, names, rnd):
-    """Одна карточка -> она же в пересказе автора с силой порчи force (0..1)."""
+def spoil_line(line, force, names, rnd, start=False):
+    """Одна карточка -> она же в пересказе автора с силой порчи force (0..1). start = это первая карточка."""
     known = lambda w: any(w.lower().startswith(n) for n in names)
 
     def word(m):
@@ -70,10 +70,10 @@ def spoil_line(line, force, names, rnd):
         if spots:
             at = rnd.choice(spots).start()
             line = line[:at] + 'типа ' + line[at:]
-    if force > LOUD and rnd.random() < force * 0.45:
+    if force > LOUD and rnd.random() < force * (0.9 if start else 0.45):
         first = re.match(r'[А-ЯЁа-яё]+', line)
         if first:
-            line = rnd.choice(OPENERS) + ' ' + (line if known(first[0]) else line[0].lower() + line[1:])
+            line = (OPENERS[0] if start else rnd.choice(OPENERS)) + ' ' + (line if known(first[0]) else line[0].lower() + line[1:])
     if force > LOUD and rnd.random() < force * 0.4:
         line = line.upper()
         if line.endswith('.') and rnd.random() < 0.5:
@@ -87,4 +87,4 @@ def spoil(lines, skill, seed=0):
     if not force:
         return lines
     rnd, names = random.Random(f'стиль {seed}'), names_of(lines)
-    return [spoil_line(l, force, names, rnd) for l in lines]
+    return [spoil_line(l, force, names, rnd, i == 0) for i, l in enumerate(lines)]

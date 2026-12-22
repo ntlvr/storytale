@@ -1,4 +1,5 @@
-"""Проверка GigaGogol. Запуск: python3 check.py (около минуты). Ничего не меняет, только печатает отчёт.
+"""Проверка GigaGogol. Запуск: python3 check.py [папка пакета] (около минуты). Ничего не меняет, только печатает отчёт.
+Папка нужна, чтобы проверить копию пакета с новыми данными, не трогая репозиторий.
 Что проверяет:
   1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
   2 второй пакет   — то же ядро собирает книги другого жанра;
@@ -14,7 +15,7 @@ from pathlib import Path
 from engine import Pack, Shelf, available, build, ids_of, replay, tell, STEPS
 
 ROOT = Path(__file__).parent
-FANTASY = Pack(ROOT / 'packs' / 'fantasy')
+FANTASY = Pack(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'packs' / 'fantasy')
 MAX_WORDS, MAX_EDGE = 21, 30        # слов в карточке; во вступлении и эпилоге больше (просьба PV)
 SHELVES, BOOKS = 40, 10
 
@@ -32,6 +33,20 @@ def core_is_clean():
                 words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
         words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
     return sorted((core & words) - {'долг', 'ружьё'})   # эти два префикса — часть языка ядра
+
+
+def gaps():
+    """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
+    out, obj = [], FANTASY.objects
+    for h, o in obj['герой'].items():
+        miss = [k for k in ('имя', 'род', 'ярлык', 'манера', 'начало', 'катастрофа', 'кратко.начало', 'кратко.беда', 'мечта.да', 'мечта.нет') if k not in o]
+        miss += [f'конец.{k}' for k in obj['конец'] if f'конец.{k}' not in o]
+        miss += [f'сцена.{k} или ход.{c["тип"]}' for k, c in obj['сцена'].items()
+                 if f'сцена.{k}' not in o and not (c['тип'] and f'ход.{c["тип"]}' in o)]
+        miss += [f'{part}: {n}, нужно {least}' for part, least in (('беда', 6), ('отказ', 3))
+                 if (n := sum(f'{part}.{k}' in o for k in obj[part])) < least]
+        out += [f'{h}: {m}' for m in miss]
+    return out
 
 
 def one_hero(hero):
@@ -71,6 +86,7 @@ def one_skill(job):
             continue
         bad += replay(cards, [f'{c}:{v}' for c, v in picks])
         clean = tell(FANTASY, cards)
+        bad += [l for l in tell(FANTASY, cards, 0) if re.search(r'[{}<>|]', l)]
         bad += [l for l in clean if re.search(r'[{}<>|]', l)]
         ids = ids_of(FANTASY, cards)
         if 'помощник' in ids and ids['конец'] != 'все_умерли' and FANTASY.objects['помощник'][ids['помощник']]['имя'][:2] not in clean[-1] + clean[-2]:
@@ -110,7 +126,7 @@ def memory(shelves):
 def control():
     """Собирает контрольные книги (packs/fantasy/control.txt) по тем же событиям, что видел PV.
     -> {книга: [(номер, было, стало)] изменённых карточек + ошибки сборки}."""
-    text, out = (ROOT / 'packs/fantasy/control.txt').read_text(encoding='utf-8'), {}
+    text, out = (FANTASY.folder / 'control.txt').read_text(encoding='utf-8'), {}
     for block in text.split('\nкнига: ')[1:]:
         rows = [l for l in block.splitlines() if l]
         head = dict(r.split(': ', 1) for r in rows[1:3])
@@ -128,6 +144,7 @@ def main():
     books = [s.auto() for _ in range(6)]
     print('2. Второй пакет: книг', sum(b[1] is not None and not replay(b[1], []) for b in books), 'из 6')
 
+    print('   не хватает фраз:', gaps() or 'всё на месте')
     with Pool() as pool:
         res = pool.map(one_hero, FANTASY.objects['герой'], 1)
         shelves = pool.map(one_shelf, range(SHELVES), 1)
@@ -161,6 +178,7 @@ def main():
     print('   действующих лиц:', dict(sorted(cast.items())))
     print('5. Контрольные книги, что изменилось:', *[f'\n   {k}: {v or "ничего"}' for k, v in control().items()])
     memory(shelves)
+    print('   характеры:', dict(Counter(FANTASY.reveal('герой', ids_of(FANTASY, b[1])['герой']) for b in books if FANTASY.objects['герой'][ids_of(FANTASY, b[1])['герой']].get('характер'))))
     for plot in (10, 50):
         mine = [r for r in skills if r[0] == plot]
         sizes = Counter(len(b[1]) for r in mine for b in r[1])
