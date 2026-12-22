@@ -1,0 +1,54 @@
+# ОТВЕТЫ МИРА и выборы героя. Читает story.py load. Здесь тоже нет сюжетов: вид обиды -> что делает задетый; выбор героя -> исход.
+# T = задетый, X = вещь, A = герой, Q = помощник героя.
+
+# испытание (шаг 6): вид | когда | появится | исчезнет | фраза.  W = то, что герой добыл на шаге 5, Z = у кого, B = кто стоит у цели
+trial: takeback | wrong(Z,stolen,W) has(A,W) strong(Z) | has(Z,W) | has(A,W) | {Z} находит {A.в} и отбирает {W.в}
+trial: complain | wrong(Z,stolen,W) has(A,W) !strong(Z) trust(король,Z) | has(Z,W) | has(A,W) | {Z} жалуется королю, и {W.в} приходится вернуть
+trial: grab     | wrong(Z,revenge,W) has(A,W) strong(Z) | has(Z,W) | has(A,W) | {Z} посылает слуг, и они отбирают у {A.р} {W.в}
+trial: warn     | wrong(Z,revenge,W) talks(Z,B) blocks(B,G) goalis(G) | warned(B) | | {Z} со злости предупреждает {B.в}
+trial: warn     | wrong(Z,stolen,W) talks(Z,B) blocks(B,G) goalis(G) | warned(B) | | {Z} догадывается о краже и предупреждает {B.в}
+trial: wake     | wrong(Z,cheat,W) out(Z) | warned(Z) | out(Z) | {Z} приходит в себя раньше времени и ставит охрану
+trial: spy      | wrong(Z,cheat,W) talks(Z,B) blocks(B,G) goalis(G) | warned(B) | | {Z} раскрывает обман и предупреждает {B.в}
+trial: friend   | trust(Q,A) wrong(Z,stolen,W) obeys(Q,король) !strong(Z) | jailed(Q) | trust(Q,A) | За кражу по ошибке хватают {Q.в} и сажают в темницу
+trial: friend   | trust(Q,A) wrong(Z,revenge,W) obeys(Q,Z) | jailed(Q) | trust(Q,A) | {Z} в отместку сажает {Q.в} в темницу
+trial: fake     | bought(A,Z,W) sly(Z) has(A,W) | | has(A,W) bought(A,Z,W) wrong(Z,owed,W) | {Z} обманывает {A.в}: вместо {W.р} в мешке лежит хлам
+trial: burnt    | wrong(Z,cheat,S) know(A,S) | warned(Z) | know(A,S) | {Z} сжигает эти письма, и доказать тайну больше нечем
+
+# слабость героя (тоже испытание): черта | когда | появится | исчезнет | фраза
+weak: азартный    | has(A,W) item(W) fond(Q,азарт) !blocks(Q,G) goalis(G) | has(Q,W) | has(A,W) | {A} не может удержаться и проигрывает {W.в} {Q.д}
+weak: гордая      | blocks(B,G) goalis(G) chatty(V) | warned(B) | | {A} хвастается {V.д}, и скоро {B} знает обо всём
+weak: трусливый   | has(A,W) item(W) blocks(B,G) goalis(G) | | has(A,W) | {A} слышит {B.р} за спиной, бросает {W.в} и убегает
+weak: доверчивый  | has(A,W) item(W) sly(Q) !blocks(Q,G) goalis(G) !wrong(Q,stolen,W) | has(Q,W) | has(A,W) | {A} отдаёт {W.в} {Q.д} на хранение, и {Q} не возвращает
+weak: совестливый | wrong(Z,stolen,W) has(A,W) | has(Z,W) | has(A,W) wrong(Z,stolen,W) | {A} мучается совестью и возвращает {W.в} {Z.д}
+
+# дорога назад (шаг 10): вид обиды | фраза, если T стоял у цели | фраза, если T — кто-то другой
+back: cheat   | {T} понимает, что {A} всё подстроил{а}, и приходит за {G.т} | {T} узнаёт об обмане и требует наказать {A.в}
+back: chase   | {T} замечает пропажу и бросается в погоню | {T} замечает пропажу и бросается в погоню
+back: revenge | {T} не прощает унижения и приходит за {G.т} | {T} не прощает угроз и приходит мстить
+back: driven  | {T} возвращается, чтобы отомстить | {T} возвращается, чтобы отомстить
+back: stolen  | {T} узнаёт, кто украл {X.в}, и приходит с расплатой | {T} узнаёт, кто украл {X.в}, и приводит стражу
+back: lent    | {T} требует назад {X.в}, а {X.р} уже нет | {T} требует назад {X.в}, а {X.р} уже нет
+back: owed    | {T} приходит за обещанной платой | {T} приходит за обещанной платой
+back: duped   | {T} сбегает и находит обманщик{а2} | {T} сбегает и находит обманщик{а2}
+
+# развязка (шаг 11): выбор | когда | для каких обид (* = любых) | итог: won lost quit | фраза | цена для финала | отказ (шаг 3), который этим выбором аукнется
+choice: pay    | covets(T,W) has(A,W) | * | won | {A} отдаёт {T.д} {W.в}, лишь бы {keep} | {W.loss} | {A} боится потерять {W.в} и сначала никуда не идёт
+choice: run    | estate(W) has(A,W) | * | won | {A} бросает {W.в} и убегает {with} | дорога домой закрыта навсегда | {A} не хочет оставлять {W.в} и отмахивается от этой мысли
+choice: yield  | alive(T) holds(T) | * | quit | {A} не хочет новых жертв и {yield} | {T} больше не держит зла | {A} знает, что по-честному не выйдет, и ничего не делает
+choice: betray | trust(Q,A) | cheat stolen revenge lent | won | {A} сваливает всю вину на {Q.в} | {Q} сидит за это в темнице | {A} боится, что отвечать придётся своей головой
+choice: cover  | trust(Q,A) enemy(Q,T) | * | won | {Q} заслоняет {A.в} и уводит {T.в} за собой | {Q} так и не возвращается | {A} считает, что в одиночку не справится
+choice: shield | has(A,W) fears(T,W) | * | won | {A} снова достаёт {W.в}, и {T} отступает | теперь {A} не расстаётся с {W.т} даже во сне | {A} не умеет драться и надеется, что всё решится само
+choice: sword  | has(A,W) hurts(W,T) | * | won | {A} встречает {T.в} с {W.т} в руках и побеждает | {W} сломан, а раны болят к дождю | {A} понимает, что без драки не обойдётся, и боится
+choice: fists  | strong(T) holds(T) | cheat chase revenge driven stolen owed | lost | {A} выходит против {T.р} с голыми руками и проигрывает | {T} празднует победу | {A} не умеет драться и надеется, что всё решится само
+choice: truth  | trust(король,T) holds(T) | cheat stolen revenge | quit | {A} рассказывает всю правду при народе и {yield} | люди уважают {A.в} за честность | {A} стыдится рассказать о беде даже соседям
+choice: confess| alive(T) !holds(T) | cheat stolen lent | won | {A} сам{а} признаётся {T.д} в обмане и просит прощения | вором {A.в} будут звать до старости | {A} стыдится просить о помощи даже соседей
+choice: caught | alive(T) !holds(T) | stolen revenge cheat | won | {A} пытается сбежать, но попадается | сидеть теперь приходится в темнице | {A} боится, что кончится всё темницей
+choice: work   | hires(T,J) | lent owed stolen | won | {A} соглашается целый год {J} у {T.р} | платить за это придётся целый год | {A} не хочет ни от кого зависеть
+choice: freeze | strong(T) holds(T) | * | lost | {A} не решается ни драться, ни платить, и {T} забирает своё | второго случая не будет | {A} не верит, что из этого что-то выйдет
+
+# характер: черта | что герою по душе (в 3 раза чаще) | что ему противно (в 4 раза реже)
+temper: азартный    | win pact shield fists steal caught | serve beseech yield truth
+temper: гордая      | duel coerce blackmail sword fists save champion truth caught | serve flatter beseech peace swap run
+temper: трусливый   | flatter swap lure run peace betray freeze distract snoop | duel scare sword fists champion coerce
+temper: доверчивый  | pact ask trade borrow save cover petition pay confess | snoop blackmail swap betray abuse coerce
+temper: совестливый | save serve gift beseech yield truth pay work confess sell petition | steal abuse swap betray lure blackmail
