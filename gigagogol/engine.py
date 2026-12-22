@@ -30,6 +30,7 @@ GUN = 'ружьё:'      # чеховское ружьё: кто-то позже
 ASK = 'вопрос:'     # вопрос читателя: любой факт может его открыть, но в книге обязан быть факт ANSWER с тем же именем
 ANSWER = 'ответ:'   # ...где угодно, раньше или позже. Какие вопросы бывают, ядро не знает: их называет пакет. См. unanswered()
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
+TRACE = 0xE000       # невидимые метки имён (render() ставит, vary() снимает): номер падежа, у полного имени ещё + число падежей
 ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё один персонаж; предел на книгу — «предел_лиц» в [пакет]
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
 FIRST = '{*}'       # сюда встаёт «зачин»: чем начать карточку, полка выбирает по кругу из «зачины» в [пакет], см. tell()
@@ -256,11 +257,12 @@ class Pack:
 
     def chance(self, o, spark):
         """Вес выпадения объекта по его «редкость» (1..5) при навыке Креативность spark 0..100.
-        В [пакет] два ряда весов: «редкость_0» для навыка 0 и «редкость_100» для 100, между ними по прямой. Нет рядов — 1."""
+        В [пакет] два ряда весов: «редкость_0» для навыка 0 и «редкость_100» для 100, между ними по прямой. Нет рядов — 1.
+        Поле «вес» у объекта умножает вес редкости при любом навыке: 3 = втрое охотнее, 0.5 = вдвое реже."""
         if 'редкость_0' not in self.conf:
             return 1.0
         low, high = (float(self.conf[k].split()[int(o.get('редкость', 1)) - 1]) for k in ('редкость_0', 'редкость_100'))
-        return low + (high - low) * spark / 100
+        return (low + (high - low) * spark / 100) * float(o.get('вес', 1))
 
     def whim(self, cat, ident, spark, roll):
         """Жребий roll 0..1 с учётом редкости для категорий из «по_редкости»: чем реже объект при этой Креативности, тем больше (хуже) число, до 9.
@@ -542,6 +544,8 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
         never = set(o.get('кроме', '').split())
         wanted += o.get(f'только.{pack.volume(plot)[0]}', o.get('только', '')).split()    # «только.<объём>» = в короткой книге просим меньше
         dom = {s: [x for x in xs if not never & ({f'{c}:{v}' for c, v in x['cats'].items()} | x['give'])] for s, xs in dom.items()}
+    # «не_вместе: факт а б» у слоя: первый факт не уживается ни с одним из остальных (фраза держится на том, чего у этих нет)
+    apart = pack.objects[cat][chosen[cat]].get('не_вместе', '').split() if cat in chosen else []
     window = int(pack.objects[cat][chosen[cat]].get('сцепка', 0)) if cat in chosen else 0    # слой просит, чтобы карточки вытекали одна из другой
     plans = [dom]
     for rule in filter(None, pack.conf.get('доля', '').split(',')):
@@ -571,13 +575,15 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
 
     hero = chosen.get(pack.first)                        # без выбора игрока главный объект ещё неизвестен, тон не учитываем
 
+    tired = set(pack.conf.get('отдых_фактов', '').split())    # повороты, которые отдыхают на полке, в какой бы карточке ни встретились
+
     def score(x):
         # чем меньше, тем раньше пробуем: штраф из пакета + износ события и его объектов + жребий
         # вид считаем всегда, где он назван в пакете: одинаковый ход читается как повтор, даже если имена другие
         # (износ id считаем только у одиночных событий: размноженное каждый раз другое за счёт объекта)
         keys = ([] if x['bind'] else [x['id']]) + [k for k in [x['kind']] if k] + [f for f in x['give'] | x['need'] if f.partition(':')[0] in pack.objects]
         odd = sorted(k for k in keys if k.partition(':')[0] in rare)     # редкость не разбавляем: иначе Креативность не видна
-        return x['dear'] + wear.get(tag(x), 0) + pack.clash(hero, x['give'] | x['need']) + crowd_cost * len(x['actors']) - pull * x['marks'] + sum(wear.get(k, 0) for k in keys) + sum(luck(k) for k in sorted(keys) if k not in odd) / max(1, len(keys) - len(odd)) + sum(map(luck, odd)) \
+        return x['dear'] + wear.get(tag(x), 0) + pack.clash(hero, x['give'] | x['need']) + crowd_cost * len(x['actors']) - pull * x['marks'] + sum(wear.get(k, 0) for k in keys + sorted(tired & (x['give'] | x['need']))) + sum(luck(k) for k in sorted(keys) if k not in odd) / max(1, len(keys) - len(odd)) + sum(map(luck, odd)) \
             + (luck(x['id']) * 0.3 if x['bind'] else 0)      # два события с одинаковыми объектами (два варианта одного хода): иначе ничья, и всегда берётся первое
 
     def price(cat, ident):
@@ -588,8 +594,11 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
         nonlocal tries
         if not propagate(dom, wanted, limit, crowd, lambda x, before: support(pack, x, before), window):
             return None
-        if seen:                                         # сочетание уже сложилось и на полке такое есть -> откат
+        if seen or apart:                                # сочетание уже сложилось и на полке такое есть (или оно «не_вместе») -> откат
             fixed = {c: v for xs in dom.values() if len(xs) == 1 for c, v in xs[0]['cats'].items()}
+            known = {f'{c}:{v}' for c, v in fixed.items()}
+            if apart and apart[0] in known and known & set(apart[1:]):
+                return None
             if any(tuple(trait(pack, c, fixed) for c in g) in seen for g in unique):
                 return None
         if not order:
@@ -625,9 +634,10 @@ def ids_of(pack, cards):
     return out
 
 
-def render(pack, text, ids, facts, form='', plainer=None):
+def render(pack, text, ids, facts, form='', plainer=None, trace=None):
     """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
-    form = подача: брать вариант фразы «<form>.X», если он есть (см. Pack.phrase)."""
+    form = подача: брать вариант фразы «<form>.X», если он есть (см. Pack.phrase).
+    trace = категория: за каждым её именем поставить невидимую метку с падежом, её снимает vary()."""
     def phrase(m):                                       # список падежей (без скобок) -> именительный
         key = re.split(r'[?|]', m[1])[0]                  # слабый навык: простой текст вместо фразы, см. tell()
         simple = (plainer or {}).get(key)
@@ -660,6 +670,8 @@ def render(pack, text, ids, facts, form='', plainer=None):
                 word = variants[g if g < len(variants) else 0]
             else:
                 word = obj['полное' if full else 'имя'].split('|')[CASES.index(case)]
+                if conf['категория'] == trace:
+                    word += chr(TRACE + CASES.index(case) + (len(CASES) if full else 0))
         return after + (word[:1].upper() + word[1:] if after else word)
 
     # after: ячейка объекта сразу за закрытой репликой («…!» {X}) тоже начинает предложение
@@ -740,6 +752,45 @@ def asides(pack, cards, style, rnd, last, adult=True, volume=''):
     return out
 
 
+def vary(pack, cat, ident, lines):
+    """Имя не звучит в двух предложениях подряд: во втором вместо него прозвище, то есть «полное» без имени (в том же падеже).
+    Местоимение не ставим: рядом бывает другой персонаж того же рода, и станет неясно, кто «он».
+    Сразу после знакомства («полное» имя) короткое имя оставляем: читатель его ещё запоминает.
+    Вход: строки из render(trace=cat) с метками, на выходе меток нет. Зовёт tell() по полю «без_повтора» в [пакет]."""
+    o, before, out = pack.objects[cat][ident], '', []
+    names, fulls = o['имя'].split('|'), o['полное'].split('|')
+    nick = [f[:-len(n)].strip() if f.endswith(' ' + n) else '' for f, n in zip(fulls, names)]
+    forms = '|'.join(sorted(map(re.escape, set(names)), key=len, reverse=True))
+    word = re.compile(rf'\b({forms})(?:([{chr(TRACE)}-{chr(TRACE + 2 * len(CASES) - 1)}])|\b)')
+
+    def look(m):
+        """Имя в тексте -> (названо ли полностью, прозвище в том же падеже или ''). В части фраз имя вписано словом, без метки:
+        тогда падеж узнаём по форме, а если у подходящих падежей прозвища разные, не гадаем."""
+        if m[2]:
+            n = ord(m[2]) - TRACE
+            return n >= len(CASES), nick[n % len(CASES)]
+        fit = {k for k, x in zip(nick, names) if x == m[1]}
+        full = any(k and m.string[:m.start()].rstrip().lower().endswith(k.lower()) for k in fit)
+        return full, fit.pop() if len(fit) == 1 else ''
+
+    for line in lines:
+        parts = re.split(r'(?<=[.!?:])(\s+)', line)      # нечётные куски = пробелы между предложениями
+        for i in range(0, len(parts), 2):
+            found = [(m, *look(m)) for m in word.finditer(parts[i])]
+            swap = before == 'имя' and found and not found[0][1] and found[0][2]
+            rest = word.sub('', parts[i]).lower()        # прозвище спорит со словом рядом -> оставляем имя
+            if swap and any(w[:4] in rest for w in re.findall(r'\w{4,}', swap.lower())):
+                swap = ''
+            now = '' if len(found) <= bool(swap) else 'полное' if found[-1][1] else 'имя'
+            text = parts[i]
+            if swap:
+                m = found[0][0]
+                text = text[:m.start()] + (swap if text[:m.start()].strip() else swap[:1].upper() + swap[1:]) + text[m.end():]
+            parts[i], before = word.sub(r'\1', text), now
+        out.append(''.join(parts))
+    return out
+
+
 def tell(pack, cards, style=100, seed=0, forms=True, skills=None, extra=None):
     """Книга -> строки текста. Готовый текст выходит только отсюда. style = навык Стиль (см. style.py).
     forms=False = не смотреть на поле «подача» (так check.py сверяет контрольные книги). extra = вставки рассказчика из asides()."""
@@ -753,12 +804,17 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None, extra=None):
     # зачин: seed растёт с каждой книгой полки, поэтому у соседних книг он разный
     starts = [t.strip() for t in pack.conf.get('зачины', '').split('|')]
     lines, facts = [], set()
+    trace, _, least = pack.conf.get('без_повтора', '').partition(' ')     # «категория навык»: с какого Стиля автор следит за повторами
+    trace = trace if trace in ids and style >= int(least or 0) else None
+    whom = ids.get(trace)
     for x in cards:
         facts = (facts - x['take']) | x['give']
         ids, text = {**by_letter, **x['bind']}, x['raw'].get(form) or x['text']
         if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
-        lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer))
+        lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer, trace))
+    if trace:
+        lines = vary(pack, trace, whom, lines)
     lines = spoil(lines, style, seed, pack.sounds, calm=bool(extra))
     for n, (ident, front) in (extra or {}).items():
         joke = murmur(pack.objects['вставка'][ident]['текст'], style, f'{seed} {n}', pack.sounds, lines[n].isupper())
