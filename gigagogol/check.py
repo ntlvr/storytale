@@ -114,7 +114,7 @@ def props(cards, lines):
 
 def speech():
     """Прямой речи в карточках нет (PV 2026-12-22): ни одной кавычки в данных жанра, кроме комментариев и вставок слабого автора (ему можно). -> список строк."""
-    return [f'{f.name}:{n}' for f in sorted((ROOT / 'packs' / 'fantasy').glob('*.txt')) if f.name not in ('control.txt', 'asides.txt')
+    return [f'{f.name}:{n}' for f in sorted((ROOT / 'packs' / 'fantasy').glob('*.txt')) if f.name not in ('control.txt', 'etalon.txt', 'asides.txt')
             for n, l in enumerate(f.read_text(encoding='utf-8').split('\n'), 1) if l[:1] != '#' and re.search('[«»]', l)]
 
 
