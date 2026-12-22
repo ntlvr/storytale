@@ -39,13 +39,35 @@ def gaps():
     """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
     out, obj = [], FANTASY.objects
     for h, o in obj['герой'].items():
-        miss = [k for k in ('имя', 'род', 'ярлык', 'манера', 'начало', 'катастрофа', 'кратко.начало', 'кратко.беда', 'мечта.да', 'мечта.нет') if k not in o]
+        miss = [k for k in ('имя', 'род', 'ярлык', 'манера', 'начало', 'предвестие', 'праздник', 'катастрофа', 'просьба', 'кратко.начало', 'кратко.беда', 'мечта.да', 'мечта.нет') if k not in o]
         miss += [f'конец.{k}' for k in obj['конец'] if f'конец.{k}' not in o]
         miss += [f'сцена.{k} или ход.{c["тип"]}' for k, c in obj['сцена'].items()
                  if f'сцена.{k}' not in o and not (c['тип'] and f'ход.{c["тип"]}' in o)]
         miss += [f'{part}: {n}, нужно {least}' for part, least in (('беда', 6), ('отказ', 3))
                  if (n := sum(f'{part}.{k}' in o for k in obj[part])) < least]
+        # финал обязан ответить на желание из пункта 1: ищем корни из поля «желание» в каждом конце
+        miss += ['желание'] if 'желание' not in o else [f'конец.{k} не отвечает на желание' for k in obj['конец']
+                                                        if not re.search(o['желание'], o.get(f'конец.{k}', '').lower())]
         out += [f'{h}: {m}' for m in miss]
+    return out
+
+
+def from_nowhere(cards):
+    """После кульминации (ячейка 8) в книге не должно быть ничего нового. Смотрим на условия, а не на слова:
+    объект, лицо или основание поворота («откуда») обязаны появиться в ячейках 1–8. -> список нарушений.
+    Лицо @x знакомо и тогда, когда о нём говорил факт вида «категория:x» (беда:принцесса -> @принцесса).
+    Зовут main и one_skill (кроме книг новичка: у него ячеек для подготовки нет, концы простые)."""
+    known, faces, out = set(), set(), []
+    for x in cards:
+        if x['step'] <= 8:
+            known |= x['give']
+            faces |= x['actors'] | {f.partition(':')[2] for f in x['give']}
+        elif x['step'] < STEPS:
+            new = {f'{c}:{v}' for c, v in x['cats'].items() if c in FANTASY.objects} - known
+            new |= {'@' + a for a in x['actors'] - faces} | (x['origin'] - known)
+            if x['step'] == 10 and not x['origin']:
+                new.add('нет поля «откуда»')
+            out += [f"{x['step']} {x['id']}: из ниоткуда {n}" for n in new]
     return out
 
 
@@ -85,6 +107,7 @@ def one_skill(job):
             bad.append(f'не собралась {picks}')
             continue
         bad += replay(cards, [f'{c}:{v}' for c, v in picks])
+        bad += from_nowhere(cards) if len(cards) > 6 else []
         clean = tell(FANTASY, cards)
         bad += [l for l in tell(FANTASY, cards, 0) if re.search(r'[{}<>|]', l)]
         bad += [l for l in clean if re.search(r'[{}<>|]', l)]
@@ -156,13 +179,14 @@ def main():
     books = [b for sh in shelves for b in sh]
     lost = sum(b[1] is None for b in books)
     print(f'4. Книг {len(books)}, не собралось {lost}, вариантов меньше 3 —', 'см. выше')
-    long, bad, same, names = Counter(), Counter(), Counter(), Counter()
+    long, bad, steps, names = Counter(), Counter(), Counter(), Counter()
     for picks, cards, lines in books:
-        for e in replay(cards, [f'{c}:{v}' for c, v in picks]):
+        for e in replay(cards, [f'{c}:{v}' for c, v in picks]) + from_nowhere(cards):
             bad[e] += 1
         for i, (x, line) in enumerate(zip(cards, lines)):
             if len(re.findall(r'[\w-]+', line)) > (MAX_EDGE if i in (0, STEPS - 1) else MAX_WORDS):
                 long[line] += 1
+                steps[i + 1] += 1
             if re.search(r'[{}<>|]', line):
                 bad[line] += 1
         o = FANTASY.objects['помощник'][ids_of(FANTASY, cards)['помощник']]['имя'][:2]
@@ -170,7 +194,7 @@ def main():
         if o not in lines[-1] and ends != 'все_умерли' and o not in ' '.join(lines[9:]):
             names['помощник пропал'] += 1
     print('   ошибки:', dict(bad) or 'нет', '| судьбы:', dict(names) or 'никто не пропал')
-    print('   длинные карточки:', sum(long.values()), *[f'\n     {n}× {l}' for l, n in long.most_common(25)])
+    print('   длинные карточки:', sum(long.values()), 'по номерам:', dict(sorted(steps.items())), *[f'\n     {n}× {l}' for l, n in long.most_common(25)])
     print('   вещь решает в кульминации:', sum(b[1][7]['id'] == 'ход_вещью' for b in books) * 100 // len(books), '%')
     jokes = Counter(sum(x['marks'] for x in b[1]) for b in books)
     print('   шуток на книгу:', dict(sorted(jokes.items())))
