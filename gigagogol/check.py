@@ -38,7 +38,7 @@ def core_is_clean():
                 words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
         words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
     # долг, ружьё, вопрос и ответ — префиксы языка ядра, вид — поле события, кроме — поле запрета (и падеж имени Кром); ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
-    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'кроме', 'проще', 'вместо', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
+    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'кроме', 'проще', 'вместо', 'вставка', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу', 'книгой'})
 
 
 def gaps():
@@ -62,6 +62,8 @@ def gaps():
             free = o.get('за_награду', '').split()        # у этих концов повод (карточка 10) общий, своя фраза не нужна
             miss += [f'{p}.{k}' for k in obj['конец'] if f'просьба.{k}' in o for p in ('награда', 'судьба') if f'{p}.{k}' not in o and not (p == 'награда' and k in free)]
             miss += [f'просьба.{k}' for k in free if f'просьба.{k}' not in o]
+            # у новичка помощника в книге нет, а конец «за_награду» он получить может: помощника (буква П) в нём не называем, иначе книга не допишется
+            miss += [f'{p}.{k} называет помощника' for k in free for p in ('просьба', 'судьба') if '{П' in o.get(f'{p}.{k}', '')]
             out += [f'стержень {name}: {m}' for m in miss]
             continue
         miss = [k for k in ('редкость', 'начало', 'кратко.начало') if k not in o]
@@ -111,8 +113,8 @@ def props(cards, lines):
 
 
 def speech():
-    """Прямой речи в карточках нет (PV 2026-12-22): ни одной кавычки в данных жанра, кроме комментариев. -> список строк."""
-    return [f'{f.name}:{n}' for f in sorted((ROOT / 'packs' / 'fantasy').glob('*.txt')) if f.name != 'control.txt'
+    """Прямой речи в карточках нет (PV 2026-12-22): ни одной кавычки в данных жанра, кроме комментариев и вставок слабого автора (ему можно). -> список строк."""
+    return [f'{f.name}:{n}' for f in sorted((ROOT / 'packs' / 'fantasy').glob('*.txt')) if f.name not in ('control.txt', 'asides.txt')
             for n, l in enumerate(f.read_text(encoding='utf-8').split('\n'), 1) if l[:1] != '#' and re.search('[«»]', l)]
 
 
