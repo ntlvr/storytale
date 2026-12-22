@@ -23,6 +23,7 @@ CLIMAX = 8          # ячейка кульминации
 DEBT = 'долг:'      # факт-обязательство: кто-то обязан его закрыть (поле «снимает»)
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
+ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё одно лицо; предел на книгу — «предел_лиц» в [пакет]
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
 GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 MEMORY = 8          # сколько последних книг помнит полка, когда штрафует повторы
@@ -140,14 +141,14 @@ def available(pack, fixed):
         ids = {**ids0, **x['bind']}
         refs = re.findall(r'<(\w)\.([^>]+)>', x['text'])
         if all(l not in ids or pack.field(l, p, ids) is not None for l, p in refs):
-            marks = MARK in x['text'] or any(l in ids and MARK in pack.field(l, p, ids) for l, p in refs)
-            dom[x['step']].append({**x, 'marks': int(marks)})
+            full = ' '.join([x['text']] + [pack.field(l, p, ids) for l, p in refs if l in ids])
+            dom[x['step']].append({**x, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
     return dom
 
 
-def propagate(dom, wanted, limit):
+def propagate(dom, wanted, limit, crowd):
     """Сужает списки кандидатов, пока есть что сужать. wanted = факты, которые обязаны появиться в книге,
-    limit = сколько карточек с меткой MARK можно на книгу.
+    limit = сколько карточек с меткой MARK можно на книгу, crowd = сколько лиц @имя.
     Возвращает False, если какую-то ячейку уже нечем заполнить (тогда build откатывается)."""
     while True:
         size = sum(map(len, dom.values()))
@@ -164,6 +165,12 @@ def propagate(dom, wanted, limit):
             return False
         for s in dom:
             dom[s] = [x for x in dom[s] if x['marks'] - least[s] <= spare]
+        # лица, которые уже точно есть в книге: общие для всех кандидатов какой-нибудь ячейки
+        cast = set().union(*(set.intersection(*(x['actors'] for x in xs)) for xs in dom.values() if xs))
+        if len(cast) > crowd:
+            return False
+        for s in dom:
+            dom[s] = [x for x in dom[s] if len(cast | x['actors']) <= crowd]
         facts = {f'{c}:{v}' for c, v in fixed.items()}
         possible = set()
         for s in range(1, STEPS + 1):                    # вперёд: что вообще может быть готово к шагу s
@@ -224,6 +231,7 @@ def build(pack, chosen, seed=0, wear=None):
     wanted = [f'{c}:{v}' for c, v in chosen.items()]
     dom = available(pack, chosen)
     limit = int(pack.conf.get('предел_меток', STEPS))
+    crowd = int(pack.conf.get('предел_лиц', 99)) - len(pack.conf.get('лица', '').split())
     pull = float(pack.conf.get('тяга_к_меткам', 0))
     tries = 0
 
@@ -242,7 +250,7 @@ def build(pack, chosen, seed=0, wear=None):
 
     def fill(dom, order):
         nonlocal tries
-        if not propagate(dom, wanted, limit):
+        if not propagate(dom, wanted, limit, crowd):
             return None
         if not order:
             cards = [dom[s][0] for s in range(1, STEPS + 1)]
@@ -277,7 +285,7 @@ def render(pack, text, ids, facts):
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
         text = re.sub(r'<(\w)\.([^>]+)>', phrase, text)
 
-    text = text.replace(MARK, '')
+    text = re.sub(ACTOR, '', text.replace(MARK, ''))
 
     def fork(m):                                         # буква-развилка без форм -> её текст (регистр не трогаем)
         conf = pack.letters[m[1]]

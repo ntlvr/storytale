@@ -10,7 +10,7 @@ from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 
-from engine import Pack, Shelf, build, ids_of, replay, tell, STEPS
+from engine import Pack, Shelf, available, build, ids_of, replay, tell, STEPS
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(ROOT / 'packs' / 'fantasy')
@@ -59,6 +59,16 @@ def one_shelf(seed):
     return [s.auto() for _ in range(BOOKS)]
 
 
+def control():
+    """Собирает контрольную книгу (packs/fantasy/control.txt) по тем же событиям. -> [(номер, было, стало)] изменённых."""
+    rows = [l for l in (ROOT / 'packs/fantasy/control.txt').read_text(encoding='utf-8').splitlines() if l and l[0] != '#']
+    head = dict(r.split(': ', 1) for r in rows[:2])
+    dom = available(FANTASY, dict(f.split(':') for f in head['выбор'].split()))
+    cards = [next(x for x in dom[i] if x['id'] == e) for i, e in enumerate(head['события'].split(), 1)]
+    old = [r.split('. ', 1)[1] for r in rows[2:]]
+    return [(i, a, b) for i, (a, b) in enumerate(zip(old, tell(FANTASY, cards)), 1) if a != b] + replay(cards, [])
+
+
 def main():
     print('1. Слова пакетов в ядре:', core_is_clean() or 'нет')
     noir = Pack(ROOT / 'packs' / 'test_noir')
@@ -94,6 +104,9 @@ def main():
     print('   вещь решает в кульминации:', sum(b[1][7]['id'] == 'ход_вещью' for b in books) * 100 // len(books), '%')
     jokes = Counter(sum(x['marks'] for x in b[1]) for b in books)
     print('   шуток на книгу:', dict(sorted(jokes.items())))
+    cast = Counter(3 + len(set().union(*(x['actors'] for x in b[1]))) for b in books)
+    print('   действующих лиц:', dict(sorted(cast.items())))
+    print('5. Контрольная книга, изменилось:', control() or 'ничего')
     # повтор = та же фраза с точностью до имён: событие + его объекты + герой там, где фраза от героя
     pair, ten, worst = [], [], Counter()
     for sh in shelves:
