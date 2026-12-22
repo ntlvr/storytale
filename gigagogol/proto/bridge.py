@@ -61,10 +61,39 @@ def write(picks, style, plot, adult=True, sad=False, skills={}):
     return {'title': f"{hero['ярлык'].capitalize()} {hero['имя'].split('|')[0]}: {get('беда')['ярлык']}",
             'hero': hero.get('характер', ''), 'face': hero.get('основа', '').split(' ')[-1],
             'enemy': get('враг')['полное'].split('|')[0], 'friend': get('помощник')['полное'].split('|')[0] if 'помощник' in ids else '',
-            'phrase': engine.synopsis(PACK, [tuple(p[:2]) for p in picks], ids), 'lines': lines, 'key': ids['мечта'], 'memory': SHELF.past}
+            'phrase': engine.synopsis(PACK, [tuple(p[:2]) for p in picks], ids), 'key': ids['мечта'], **page(cards, lines), 'swap': others()}
+
+
+def thing(ident):
+    """Вещь для страницы: [id, название, сноска]. Сноску из редкости и свойств собирает engine.note()."""
+    return [ident, PACK.objects['вещь'][ident]['полное'].split('|')[0], engine.note(PACK, 'вещь', ident)]
+
+
+def page(cards, lines):
+    """То, что меняется и при замене вещи: строки, пометки для сносок и память полки.
+    marks = на каждую строку [[с какой буквы, по какую], …], где названа вещь; thing = сама вещь или None. Сноски к героям появятся,
+    когда у них будет поле «сноска»: пока подсвечиваем только вещи."""
+    ident = engine.ids_of(PACK, cards).get('вещь')
+    marks = [[[a, b] for a, b, c, _ in row if c == 'вещь'] for row in engine.annotate(PACK, cards, lines)] if ident else []
+    return {'lines': lines, 'marks': marks, 'thing': thing(ident) if ident else None, 'memory': SHELF.past}
+
+
+def others():
+    """На что можно заменить вещь в только что написанной книге: до трёх [id, название, сноска] (Shelf.others())."""
+    got = SHELF.others()
+    return [thing(i) for i in got[2]] if got else []
+
+
+def swap(ident):
+    """Игрок заменил вещь в последней книге. -> те же поля, что меняются в write(); предлагаем и прежнюю вещь, чтобы можно было вернуть."""
+    before = engine.ids_of(PACK, SHELF.last['cards'])['вещь']
+    cards, lines = SHELF.swap(ident)
+    if not cards:
+        return {'error': 'Эта вещь сюда не подходит.'}
+    return {**page(cards, lines), 'swap': [thing(before), *[t for t in others() if t[0] != before][:2]]}
 
 
 def call(message):
     """Единственный вход для worker.js: {"do": имя, "args": […]} -> JSON с ответом."""
     m = json.loads(message)
-    return json.dumps({'start': start, 'ask': ask, 'write': write}[m['do']](*m['args']), ensure_ascii=False)
+    return json.dumps({'start': start, 'ask': ask, 'write': write, 'swap': swap}[m['do']](*m['args']), ensure_ascii=False)
