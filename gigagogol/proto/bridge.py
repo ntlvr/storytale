@@ -10,6 +10,7 @@ import engine
 PACK = engine.Pack('/g/pack')
 SHELF = None                                             # создаёт start()
 WHO = ('герой', 'враг', 'помощник')                      # к чьим именам показываем сноску, кроме вещи; см. page()
+AHEAD = {}                                               # вопросы, посчитанные заранее: {ответы и навыки: (вопрос, жребий после него)}, см. guess()
 CLIMAX = 8                                               # шаг развязки: движок ставит её на восьмой из двенадцати шагов при любой длине книги
 
 
@@ -34,7 +35,27 @@ def plot_for(plot, sad):
     return max(plot, min(int(dict(PACK.volumes)[v]['от']) for v in able)) if sad else plot
 
 
-def ask(picks, plot, sad=False, skills={}):
+def guess(*args):
+    """Считает вопрос заранее, пока игрок читает прошлый: worker.js зовёт для каждого варианта ответа. args = те же, что у ask().
+    Жребий полки возвращаем на место, а то, что вышло, лежит в AHEAD до ask(): игрок получит ровно тот же вопрос, что и без подсказки, только сразу."""
+    key = json.dumps(args, ensure_ascii=False)
+    if key not in AHEAD:
+        was = SHELF.rnd.getstate()
+        AHEAD[key] = question(*args), SHELF.rnd.getstate()
+        SHELF.rnd.setstate(was)
+
+
+def ask(*args):
+    """Следующий вопрос: готовый из AHEAD или посчитанный сейчас. Прочие заготовки были для других ответов, их выбрасываем. -> см. question()"""
+    ahead = AHEAD.pop(json.dumps(args, ensure_ascii=False), None)
+    AHEAD.clear()
+    if ahead:
+        SHELF.rnd.setstate(ahead[1])
+        return ahead[0]
+    return question(*args)
+
+
+def question(picks, plot, sad=False, skills={}):
     """picks = [[категория, id, выпало ли само], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, и показываем всех.
     phrase = фраза-синопсис с пропуском: [[категория, слова перед куском, кусок или null], …] (engine.premise()); piece = чем вариант заполнит пропуск."""
     turn = len(SHELF.past)                               # формулировки фразы свои у каждой книги; в write() книга уже на полке, там минус один
@@ -53,6 +74,7 @@ def ask(picks, plot, sad=False, skills={}):
 
 def write(picks, style, plot, adult=True, sad=False, skills={}):
     """adult = галочка «без цензуры», sad = «без хороших концовок» (plot_for). Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
+    AHEAD.clear()
     talents(skills)
     SHELF.style, SHELF.plot, SHELF.adult = style, plot_for(plot, sad), adult
     cards, lines = SHELF.write([tuple(p) for p in picks])
@@ -94,6 +116,7 @@ def others():
 
 def swap(ident):
     """Игрок заменил вещь в последней книге. -> те же поля, что меняются в write(); предлагаем и прежнюю вещь, чтобы можно было вернуть."""
+    AHEAD.clear()                                        # память полки изменилась
     before = engine.ids_of(PACK, SHELF.last['cards'])['вещь']
     cards, lines = SHELF.swap(ident)
     if not cards:
@@ -104,4 +127,4 @@ def swap(ident):
 def call(message):
     """Единственный вход для worker.js: {"do": имя, "args": […]} -> JSON с ответом."""
     m = json.loads(message)
-    return json.dumps({'start': start, 'ask': ask, 'write': write, 'swap': swap}[m['do']](*m['args']), ensure_ascii=False)
+    return json.dumps({'start': start, 'ask': ask, 'guess': guess, 'write': write, 'swap': swap}[m['do']](*m['args']), ensure_ascii=False)

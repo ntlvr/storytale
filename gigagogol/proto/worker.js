@@ -23,7 +23,26 @@ const ready = (async () => {
 })();
 ready.catch(e => postMessage({ fatal: String(e.message || e) }));
 
+// Пока игрок выбирает ответ, считаем следующий вопрос для каждого варианта (bridge.py guess()), а после книги — экран героев.
+// jobs = очередь таких заготовок. Между ними поток отпускаем (setTimeout), поэтому нажатие ждёт не больше одной; новое сообщение очередь сбрасывает.
+let jobs = [], timer = 0;
+const pump = call => { clearTimeout(timer); timer = setTimeout(() => {
+  if (!jobs.length) return;
+  try { call(JSON.stringify({ do: 'guess', args: jobs.shift() })); } catch { /* не вышло заранее — посчитаем по нажатию */ }
+  pump(call); }, 0); };
+
+function plan(m, got) {                          // m = сообщение страницы, got = ответ на него -> какие вопросы могут понадобиться следующими
+  if (m.do === 'write' && !got.error) { const [, , plot, , sad, skills] = m.args; return [[[], plot, sad, skills]]; }
+  if (m.do !== 'ask' || m.args[0].filter(p => !p[2]).length > 1) return [];    // после третьего ответа вопросов нет, там пишется книга
+  const [picks, ...rest] = m.args, own = got.auto ? [[...got.auto, 1]] : [];
+  return got.options.map(o => [[...picks, ...own, [got.cat, o.id]], ...rest]);
+}
+
 self.onmessage = async ({ data: { n, ...m } }) => {
-  try { postMessage({ n, ok: JSON.parse((await ready)(JSON.stringify(m))) }); }
-  catch (e) { postMessage({ n, error: String(e.message || e).split('\n').filter(Boolean).pop() }); }
+  jobs = [];
+  try {
+    const call = await ready, ok = JSON.parse(call(JSON.stringify(m)));
+    postMessage({ n, ok });
+    jobs = plan(m, ok); pump(call);
+  } catch (e) { postMessage({ n, error: String(e.message || e).split('\n').filter(Boolean).pop() }); }
 };
