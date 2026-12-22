@@ -25,7 +25,9 @@ h1{font-size:28px}h2{font-size:34px;margin-bottom:20px}
 .grid svg{display:block;width:min(100%,120px);margin:0 auto 10px}
 .grid.plain{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.plain button{min-height:96px}
-.picked{margin:0 0 18px;opacity:.85}
+/* растущая фраза: выбранные куски жёлтые, пропуск = мигающая черта */
+.phrase{font-size:34px;line-height:1.35;margin-bottom:24px;text-wrap:pretty}.phrase b{font-weight:400;color:var(--go)}
+.gap{display:inline-block;width:3.2em;border-bottom:3px solid var(--go);animation:gap 1.1s ease-in-out infinite alternate}@keyframes gap{to{opacity:.25}}
 .go{background:var(--go);color:var(--ink);font-weight:700;padding:0 22px;border-radius:6px}
 .ghost{background:var(--deep);padding:0 18px;border-radius:6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
@@ -33,6 +35,7 @@ article{background:var(--paper);color:var(--ink);padding:clamp(20px,5vw,48px);bo
 article header{padding:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;justify-content:start;margin:0 0 20px}
 article h2{margin:0;font-size:30px}
 article p{margin:4px 0 0;color:var(--soft)}
+article .about{font-size:18px;margin:0 0 14px;color:var(--ink);font-style:italic}
 ol{margin:0;padding:0;list-style:none;counter-reset:n}
 ol li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);padding:9px 0;font-size:18px}
 ol li::before{content:counter(n);color:#a3202e;font-weight:700}
@@ -50,8 +53,8 @@ label{display:flex;gap:10px;align-items:center}input[type=range]{accent-color:va
 progress{width:100%;height:12px;accent-color:var(--go)}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 [hidden]{display:none!important}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.plain{grid-template-columns:1fr}.grid.plain button{min-height:64px}h2{font-size:28px}article h2{font-size:24px}ol li{grid-template-columns:28px minmax(0,1fr);font-size:17px}article header{grid-template-columns:56px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.plain{grid-template-columns:1fr}.grid.plain button{min-height:64px}h2{font-size:28px}.phrase{font-size:25px}article h2{font-size:24px}ol li{grid-template-columns:28px minmax(0,1fr);font-size:17px}article header{grid-template-columns:56px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header><h1>Чернила: фэнтези</h1>
 <div class="tabs"><button id="tab-new">Новая книга</button><button id="tab-shelf">Полка</button></div></header>
@@ -102,18 +105,32 @@ const tab=name=>{for(const t of['new','shelf'])$('tab-'+t).setAttribute('aria-pr
 const level=k=>S[k]+(k==='plot'?`: ${S.plot<31?6:S.plot<70?9:12} карточек`:'');
 const slider=(k,name)=>`<label>${name} <input type="range" id="${k}" min="0" max="100" step="10" value="${S[k]}"><span id="${k}-v">${level(k)}</span></label>`;
 
-/* Вопросы: герой, потом два разных. Ответы копятся в S.picks, после третьего пишем книгу */
+/* Вопросы: герой, потом два разных. Ответы копятся в S.picks, после третьего пишем книгу.
+   Вопрос = растущая фраза «Это история про …» с пропуском. phrase приходит из bridge.py ask(): [[категория, слова перед куском, кусок|null], …].
+   grow() рисует её; fresh = категория, чьи слова печатаем по буквам (новый хвост фразы). Выбранный кусок встаёт в пропуск сразу, до ответа движка. */
+let phrase=[];
+function grow(fresh){
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const html=phrase.map(([c,lead,piece])=>`<span${c===fresh&&!still?' data-type':''}>${esc(lead)}</span> ${piece?`<b>${esc(piece)}</b>`:'<span class="gap" role="img" aria-label="пропуск"></span>'}`).join('');
+  return `<h2 class="phrase">${html}${S.picks.length>2?'.':''}</h2>`;
+}
+function typing(){                             // печатает новый хвост; если экран сменился, узел отцеплен и печать молча кончается
+  const el=main.querySelector('[data-type]'); if(!el)return; const t=el.textContent; let k=0;
+  const step=()=>{el.textContent=t.slice(0,k+=1); if(k<t.length&&el.isConnected)setTimeout(step,28)}; step();
+}
 let turn=0;                                  // чтобы запоздавший ответ не перерисовал уже другой экран
 async function ask(){
-  tab('new'); S.open=null;save(); const me=++turn; busy(loaded<1?'Точу перо':'Думаю');
+  tab('new'); S.open=null;save(); const me=++turn; if(loaded<1||!S.picks.length)busy(loaded<1?'Точу перо':'Думаю');
   try{
     if(S.picks.length>2)return await write(me);
     const q=await call('ask',S.picks,S.plot); if(me!==turn)return;
     if(!q.options.length)return await write(me);
-    main.innerHTML=`${S.labels.length?`<p class="picked">${esc(S.labels.join(', '))}</p>`:''}<h2>${esc(q.title)}</h2>
-      <div class="grid ${S.picks.length?'plain':''}">${q.options.map((o,i)=>`<button data-i="${i}">${S.picks.length?'':face(o.face)}${esc(S.picks.length?o.label[0].toUpperCase()+o.label.slice(1):o.label[0].toUpperCase()+o.label.slice(1)+' '+o.name)}</button>`).join('')}</div>
+    phrase=q.phrase;
+    main.innerHTML=`${grow(q.cat)}
+      <div class="grid ${S.picks.length?'plain':''}">${q.options.map((o,i)=>`<button data-i="${i}">${S.picks.length?'':face(o.face)}${esc(S.picks.length?o.piece:o.label[0].toUpperCase()+o.label.slice(1)+' '+o.name)}</button>`).join('')}</div>
       <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')+`<label id="adult-row"${S.style<25?'':' hidden'}><input type="checkbox" id="adult"${S.adult?' checked':''}>Без цензуры, 18+</label>`}</div>`;
-    const pick=o=>{S.picks.push([q.cat,o.id]);S.labels.push(S.picks.length>1?o.label:o.label+' '+o.name);save();ask()};
+    const pick=o=>{S.picks.push([q.cat,o.id]);S.labels.push(S.picks.length>1?o.label:o.label+' '+o.name);save();
+      phrase=phrase.map(p=>p[0]===q.cat?[p[0],p[1],o.piece]:p); main.innerHTML=grow(); ask()};
     main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(q.options[b.dataset.i]));
     $('any').onclick=()=>pick(q.options[Math.random()*q.options.length|0]);
     if($('back'))$('back').onclick=()=>{S.picks=[];S.labels=[];save();ask()};
@@ -122,8 +139,8 @@ async function ask(){
   }catch(e){if(me===turn)fail(e.message)}
 }
 async function write(me){
-  busy('Пишу книгу');
-  const b=await call('write',S.picks,S.style,S.plot,S.adult);
+  if(phrase.length&&loaded>=1)main.innerHTML=grow()+'<p>Пишу книгу</p>'; else busy('Пишу книгу');
+  const [b]=await Promise.all([call('write',S.picks,S.style,S.plot,S.adult),new Promise(r=>setTimeout(r,1200))]);   // пауза, чтобы игрок успел прочесть готовую фразу
   S.picks=[];S.labels=[];
   if(b.error){save();return fail(b.error)}
   S.memory=b.memory;delete b.memory;S.books.push(b);save();
@@ -131,7 +148,7 @@ async function write(me){
 }
 function show(i){
   turn++; tab(i===S.books.length-1?'new':'shelf'); const b=S.books[i]; S.open=i;save();
-  main.innerHTML=`<article><header>${face(b.face)}<div><h2>${esc(b.title)}</h2><p>Книга ${i+1}. ${esc((b.hero?b.hero[0].toUpperCase()+b.hero.slice(1)+'. ':'')+'Злодей: '+b.enemy+'.'+(b.friend?' Помощник: '+b.friend+'.':''))}</p></div></header>
+  main.innerHTML=`<article><header>${face(b.face)}<div><h2>${esc(b.title)}</h2><p>Книга ${i+1}. ${esc((b.hero?b.hero[0].toUpperCase()+b.hero.slice(1)+'. ':'')+'Злодей: '+b.enemy+'.'+(b.friend?' Помощник: '+b.friend+'.':''))}</p></div></header>${b.phrase?`<p class="about">${esc(b.phrase)}</p>`:''}
     <ol>${b.lines.map(l=>`<li><span>${esc(l)}</span></li>`).join('')}</ol>
     <div class="marks"><b>Твоя оценка</b><div>${[...Array(10)].map((_,k)=>`<button data-m="${k+1}" aria-pressed="${b.mark===k+1}">${k+1}</button>`).join('')}</div><label>Заметка<textarea id="note" placeholder="Что понравилось, где споткнулся">${esc(b.note||'')}</textarea></label></div></article>
     <div class="row"><button class="go" id="next">Ещё книгу</button><button class="ghost" id="copy">Скопировать книгу</button></div>`;
@@ -139,7 +156,7 @@ function show(i){
   $('note').oninput=e=>{b.note=e.target.value;save()};          // сохраняем каждую букву: кнопки «Сохранить» нет
   $('next').onclick=ask; copy('copy',()=>text(b,i)); scrollTo(0,0);
 }
-const text=(b,i)=>`Книга ${i+1}. ${b.title}${b.mark?` (${b.mark}/10)`:''}\n`+b.lines.map((l,k)=>`${k+1}. ${l}`).join('\n')+(b.note&&b.note.trim()?`\nЗаметка: ${b.note.trim()}`:'');
+const text=(b,i)=>`Книга ${i+1}. ${b.title}${b.mark?` (${b.mark}/10)`:''}\n`+(b.phrase?b.phrase+'\n':'')+b.lines.map((l,k)=>`${k+1}. ${l}`).join('\n')+(b.note&&b.note.trim()?`\nЗаметка: ${b.note.trim()}`:'');
 const copy=(id,make)=>{$(id).onclick=async e=>{const t=e.target,old=t.textContent;try{await navigator.clipboard.writeText(make());t.textContent='Скопировано'}catch{t.textContent='Не вышло, выдели текст руками'}setTimeout(()=>t.textContent=old,1500)}};
 function shelf(){
   turn++; tab('shelf'); S.open=null;save();

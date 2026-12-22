@@ -283,6 +283,20 @@ class Pack:
                 rank.append((w <= 0, uses.get(ident, 0), rnd.expovariate(w or 1), ident))
         return [{**chosen, cat: r[-1]} for r in sorted(rank)] or [chosen]
 
+    def settle(self, chosen):
+        """Игрок выбрал слой сам (вопрос про категорию из «слой»): объект слоя принадлежит, может быть, другому варианту того же
+        первого объекта (той же «основы»). Меняем первый на владельца. {категория: id} -> такой же словарь, порядок сохранён.
+        Зовут Shelf.options(), next_question() и write()."""
+        cat, owner = self.conf.get('слой', ' ').split(' ')
+        if cat not in chosen or self.first not in chosen:
+            return dict(chosen)
+        owners, heroes = self.objects[cat][chosen[cat]][owner].split(), self.objects[self.first]
+        if chosen[self.first] in owners:
+            return dict(chosen)
+        base = heroes[chosen[self.first]].get('основа')
+        same = [h for h in owners if base and h in heroes and heroes[h].get('основа') == base]
+        return {**chosen, self.first: same[0]} if same else None    # None = этот объект слоя первому не принадлежит
+
     def label(self, cat, ident):
         """Как объект называется в вопросе игроку. Выпавший вариант (характер) показывает reveal()."""
         o = self.objects[cat][ident]
@@ -654,6 +668,38 @@ def render(pack, text, ids, facts, form='', plainer=None):
     return re.sub(r'(^|[.!?]\s+)([а-яё])', lambda m: m[1] + m[2].upper(), text.strip())
 
 
+def premise(pack, picks, gap=None):
+    """Выборы игрока -> куски одной растущей фразы-синопсиса. picks = [(категория, id)], gap = категория, про которую сейчас спрашиваем.
+    -> [(категория, слова перед куском, кусок или None на месте пропуска)]; склеенные подряд через пробел, они и есть фраза (без точки).
+    Порядок кусков задаёт «фраза» в [пакет], а не порядок ответов: поэтому пропуск бывает и посередине. Зовёт proto/bridge.py."""
+    chosen, parts, before = dict(picks), [], None
+    for cat in pack.conf.get('фраза', '').split():
+        if cat not in chosen and cat != gap:
+            continue
+        q = pack.questions.get(cat, {})
+        lead = pack.conf['фраза_начало'] if cat == pack.first else q.get(f'связка.{before}', q.get('связка', ''))
+        piece = '' if cat not in chosen else pack.objects[cat][chosen[cat]].get('фраза') or q.get('фраза', '')
+        parts.append((cat, lead, piece))
+        before = cat
+    if not parts:
+        return []
+    cut = '\x01'                                         # рендерим всё разом, чтобы заглавные буквы встали только в начале предложений
+    known = {letter: chosen[o['категория']] for letter, o in pack.letters.items() if o.get('категория') in chosen}
+    text = render(pack, cut.join(x for _, lead, piece in parts for x in (lead, ' ' + piece)), known, frozenset()).split(cut)
+    return [(cat, text[2 * i], text[2 * i + 1].strip() or None) for i, (cat, _, _) in enumerate(parts)]
+
+
+def synopsis(pack, picks, ids):
+    """Готовая фраза над книгой, одной строкой. picks = выборы игрока, ids = кто на самом деле попал в книгу (ids_of()).
+    К выборам добавляет то, что требует «фраза_итог» в [пакет]: черта выпала сама, а во фразе она всё равно есть."""
+    have = {c: ids.get(c, i) for c, i in picks}
+    for group in filter(None, pack.conf.get('фраза_итог', '').split(',')):
+        cats = group.strip().split('|')
+        if not set(cats) & set(have) and cats[0] in ids:
+            have[cats[0]] = ids[cats[0]]
+    return ''.join(lead + ' ' + piece for _, lead, piece in premise(pack, list(have.items()))) + '.'
+
+
 def form_of(pack, ids):
     """Какую подачу («подача: сжато») просит слой книги. ids = {категория: id}. Зовут tell() и faces()."""
     layer = pack.conf.get('слой', '').partition(' ')[0]
@@ -821,6 +867,8 @@ class Shelf:
     def options(self, cat, chosen, count=3):
         """До count вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
         wear, out, table = self.wear(), [], self.pack.objects[cat]
+        volume = self.pack.volume(self.plot)[0]
+        table = {i: o for i, o in table.items() if volume in o.get('объём', volume).split() or not volume}
         table = {i: o for i, o in table.items() if all(k in o for k in self.pack.questions.get(cat, {}).get('нужно', '').split())}
         groups = {}                                      # варианты с общей «основой» — один ответ, какой именно, решает «вес»
         for ident, o in table.items():
@@ -829,7 +877,8 @@ class Shelf:
         pool = sorted(names, key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2
                       + self.pack.whim(cat, i, self.spark, self.rnd.random()) + self.pack.clash(chosen.get(self.pack.first), [f'{cat}:{i}']))
         for ident in pool:
-            if build(self.pack, {**chosen, cat: ident}, plot=self.plot, spark=self.spark, skills=self.skills):
+            full = self.pack.settle({**chosen, cat: ident})
+            if full and build(self.pack, full, plot=self.plot, spark=self.spark, skills=self.skills):
                 out.append(ident)
                 if len(out) == count:
                     break
@@ -840,7 +889,7 @@ class Shelf:
         Третий вопрос берётся из «дальше» второго; пара вопросов не повторяет пару прошлой книги."""
         if not asked:
             return self.pack.first, self.options(self.pack.first, chosen)
-        volume = self.pack.volume(self.plot)[0]
+        volume, chosen = self.pack.volume(self.plot)[0], self.pack.settle(chosen)
         fits = lambda n: volume in self.pack.questions[n].get('объём', volume).split() or not volume
         names = [n for n in self.pack.questions if fits(n)]
         if len(asked) == 2:
@@ -870,6 +919,7 @@ class Shelf:
         """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку.
         Книгу, у которой с одной из последних больше «предел_общих» одинаковых карточек, собираем заново (до AGAIN раз) и берём
         самую непохожую. Если предел так и не взят, что именно повторилось, лежит в self.tight: этого наполнения в пакете мало."""
+        picks = list(self.pack.settle(dict(picks)).items())    # ответ про слой уточняет, чей он
         limit, best, push = int(self.pack.conf.get('предел_общих', f'{STEPS} 0').split()[0]), None, {}
         seen = self.seen()                               # список общий на все пробы: ослабленный один раз заново не перебираем
         for _ in range(AGAIN):
