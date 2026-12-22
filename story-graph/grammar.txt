@@ -1,0 +1,135 @@
+# Универсальная грамматика истории: 20 стартов, ходы, 20 концовок. Жанровых слов здесь нет.
+# Читает engine.py load_moves. Жанр даёт слова к этим же id в packs/<жанр>.txt.
+#
+# id | шаг мономифа 1..12 | нужно | даёт | смысл хода
+#   нужно: факты через пробел; a/b — подойдёт любой; -a — ход невозможен, если факт a уже есть;
+#          ~a/b — не обязательно, но если такой крючок открыт, ход на него отвечает.
+#   даёт:  *a — КРЮЧОК (долг, тайна, обещание, вина…): какой-то более поздний ход обязан его использовать.
+# Роли: Г — герой; Д — другой, чьё дело под угрозой; С — сила, которая держит героя; В — вещь для дела Д.
+# Черты стартов (чем старты отличаются для алгоритма, по 1–3 на старт):
+#   hidden есть что скрывать; famed о Г думают лучше, чем он есть; victim кто-то уже пострадал от Г;
+#   hunted Г ищут; held Г держат за горло; clock срок; oath данное слово; wish чего-то не хватает; kin есть близкий.
+
+## 1. Обычный мир — 20 стартов
+s_boast    | 1 | | *hook hidden famed        | Г соврал о подвиге
+s_credit   | 1 | | *hook hidden victim       | Г присвоил чужую заслугу
+s_past     | 1 | | *hook hidden hunted       | Г скрывает прошлое
+s_name     | 1 | | *hook hidden famed hunted | Г живёт под чужим именем
+s_hide     | 1 | | *hook hidden kin hunted   | Г прячет того, кого ищут
+s_debt     | 1 | | *hook held clock          | Г в долгу
+s_deathbed | 1 | | *hook oath kin            | Г дал обещание умирающему
+s_bet      | 1 | | *hook held famed          | Г проспорил
+s_ban      | 1 | | *hook oath hidden         | Г связан запретом, причину которого не знает
+s_twolords | 1 | | *hook held hidden oath    | Г служит двум хозяевам
+s_dream    | 1 | | *hook wish                | Г хочет стать тем, кем его не берут
+s_love     | 1 | | *hook wish kin            | Г любит того, кто его не замечает
+s_loss     | 1 | | *hook wish kin oath       | Г потерял близкого и не смирился
+s_ill      | 1 | | *hook wish clock          | Г скоро умрёт
+s_envy     | 1 | | *hook wish victim         | Г завидует другу
+s_accused  | 1 | | *hook hunted held         | Г обвинён в том, чего не делал
+s_feud     | 1 | | *hook hunted oath         | Г достался по наследству враг
+s_exile    | 1 | | *hook hunted wish         | Г изгнан и хочет вернуться
+s_captive  | 1 | | *hook kin held            | близкий Г в чужих руках
+s_heir     | 1 | | *hook hunted famed        | Г получил то, за чем охотятся
+
+## 2. Зов: из-за крючка Г берётся доставить В для дела Д
+c_deal   | 2 | hook held         | task *hold        | С предлагает: выполни поручение, и мы в расчёте
+c_black  | 2 | hook hidden       | task *hold *spy   | С знает тайну Г и требует выполнить поручение
+c_price  | 2 | hook wish/kin/held | task *prize      | за поручение обещают именно то, чего Г не хватает
+c_wrong  | 2 | hook famed/hidden | task *mask        | Г принимают за надёжного человека, он не спорит
+c_plea   | 2 | hook              | task met          | Д сам просит Г о помощи
+c_flee   | 2 | hook hunted       | task *chase       | поручение — повод исчезнуть, пока Г ищут
+c_clock  | 2 | hook clock        | task *late        | срок подходит, Г хватается за первое попавшееся поручение
+c_amend  | 2 | hook victim/oath  | task *guilt       | Г берётся за поручение, чтобы заглушить совесть
+
+## 3. Отказ от зова: Г пробует обойтись без риска
+r_fore   | 3 | task       | *forepaid   | Г берёт плату вперёд и сразу тратит
+r_sub    | 3 | task -met  | met *guilt  | Г посылает вместо себя Д, тот возвращается побитым
+r_run    | 3 | task -met  | met         | Г сбегает и натыкается на Д
+r_fake   | 3 | task       | *cheat      | Г решает только сделать вид, что выполняет
+r_drag   | 3 | task       | *late       | Г тянет, и времени остаётся в обрез
+
+## 4. Наставник: Г получает В
+i_warn   | 4 | task       | item *warn  | даритель предупреждает, чего с В делать нельзя
+i_mute   | 4 | task       | item *mute  | даритель нервничает, но о свойстве В молчит
+i_pledge | 4 | task       | item *pledge | в залог за В Г оставляет самое дорогое
+i_theft  | 4 | task       | item *stolen | В приходится взять без спроса
+i_trust  | 4 | task met   | item *trust | Д сам отдаёт В: «тебе верю»
+
+## 5. Порог: назад дороги нет
+t_vow    | 5 | item met   | way *vow    | Г даёт Д слово
+t_meet   | 5 | item -met  | way met *stakes | Г встречает Д и узнаёт, что для Д эта В — всё
+t_short  | 5 | item late  | way         | Г срезает путь опасной дорогой
+t_noback | 5 | item hold/chase/mask | way *noback | Г отрезает себе дорогу назад
+t_saved  | 5 | item met   | way *owes   | Д выручает Г из беды
+
+## 6. Испытание: появляется соблазн
+q_proud  | 6 | way        | tempt *proud | первый успех кружит голову
+q_tired  | 6 | way        | tempt        | силы кончаются, терпение тоже
+q_warned | 6 | way warn   | tempt        | запрет не выходит из головы
+q_why    | 6 | way mute   | tempt        | Г замечает за В странность
+q_rival  | 6 | way        | tempt *rival | соперник предлагает продать В
+q_alone  | 6 | way met    | tempt *trust | Д оставляет Г наедине с В
+
+## 7. ПОДВОХ: слабость Г запускает свойство В. Отсюда рекурсия идёт в обе стороны
+TWIST    | 7 | item tempt met | *sin | слабость Г запускает свойство В
+
+## 8. Главное испытание: удар по делу Д
+h_break  | 8 | sin met    | fall *hurt    | дело Д рушится, Д не знает почему
+h_blame  | 8 | sin met    | fall *blamed  | в беде обвиняют Д
+h_take   | 8 | sin hold/rival | fall *awins | выгоду от беды получает С или соперник
+h_seen   | 8 | sin trust/vow/owes/cheat | fall *broken | Д видит, что сделал Г
+h_dear   | 8 | sin pledge/stolen | fall *hurt | и вдобавок с Г спрашивают за саму В
+
+## 9. Горькая награда
+g_wish   | 9 | fall prize/forepaid/hold -broken | after *gain | Г получает, что хотел, и никто ничего не знает
+g_praise | 9 | fall mask/proud/cheat/famed -broken | after *praise | Г хвалят за то, чего он не делал
+g_cure   | 9 | fall warn/mute/stolen | after *cure | Г узнаёт, как всё исправить и какой ценой
+g_lever  | 9 | fall spy/rival/awins | after *lever | Г узнаёт слабое место С
+g_kind   | 9 | fall owes/vow/trust/stakes/guilt -broken | after *kind | Д, ничего не зная, делает Г добро
+
+## 10. Обратный путь: крючки догоняют
+b_due     | 10 | after hook hold/chase/noback/pledge | back *due | С приходит за тем, что должен Г
+b_hunt    | 10 | after hook hunted    | back *due     | Г находят те, кто его искал
+b_clock   | 10 | after hook clock/late | back *due    | срок вышел
+b_truth   | 10 | after gain/praise/kind/forepaid/cheat | back *known | правда всплывает
+b_victim  | 10 | after hook victim/guilt | back *known | тот, кто пострадал от Г раньше, рассказывает правду
+b_verdict | 10 | after blamed/hurt met | back *verdict | Д назначают наказание
+b_again   | 10 | after praise/gain/proud | back *again | от Г ждут, что он сделает это снова
+b_chance  | 10 | after cure           | back *offer   | остаётся одна попытка всё исправить
+b_kin     | 10 | after hook kin       | back *chance  | близкий Г просит его поступить правильно
+
+## 11. Воскрешение: выбор и цена. Каждый выбор отвечает на беду из карточки 8 (hurt/blamed/awins/broken)
+x_confess | 11 | back hurt/blamed/awins/broken verdict/kind/praise/gain/due -known ~vow/owes/trust/stakes | confessed | Г сам признаётся
+x_inplace | 11 | back hurt/blamed/awins/broken verdict kind/gain/praise/cure/lever met | inplace | Г встаёт на место Д
+x_cure    | 11 | back hurt/blamed/awins/broken offer            | fixed  | Г исправляет беду и платит собой
+x_strike  | 11 | back hurt/blamed/awins/broken lever chance/due/known | adown | Г бьёт С в слабое место
+x_deal    | 11 | back hurt/blamed/awins/broken due/lever/chance/verdict | sold   | Г договаривается с С
+x_silent  | 11 | back hurt/blamed/awins gain/praise/kind verdict/due/again/chance -known -broken ~vow/owes/trust/stakes | silent | Г мог бы сказать правду и молчит
+x_giveup  | 11 | back hurt/blamed/awins/broken gain/praise/prize known/due/verdict/again/chance | gaveup | Г отдаёт всё, что получил
+x_run     | 11 | back hurt/blamed/awins/broken due/known/verdict/again ~vow/owes/trust/stakes | ran | Г бежит
+x_stand   | 11 | back hurt/blamed/awins/broken again/known/due/chance | stood | Г делает то, чего всегда боялся
+x_ask     | 11 | back hurt/blamed/awins/broken known/kind/chance ~vow/owes/trust/stakes | asked | Г просит у Д прощения
+
+## 12. Возвращение — 20 концовок. «Даёт» = чем кончился крючок старта:
+##     paid закрыт, stays так и висит, turned перевернулся. По этому жанр берёт фразу-эхо первой карточки.
+e_free     | 12 | hook gaveup          | paid   | Г свободен и нищ
+e_death    | 12 | hook inplace         | paid   | Г погиб, Д жив
+e_throne   | 12 | hook adown           | turned | Г занял место того, кого победил
+e_empty    | 12 | hook silent gain     | stays  | Г получил всё, и радости в этом нет
+e_happy    | 12 | hook fixed           | paid   | всё хорошо, и крючок закрыт честно
+e_exile    | 12 | hook confessed/ran   | stays  | Г изгнан
+e_became   | 12 | hook stood           | turned | Г стал тем, кем и не надеялся стать
+e_scape    | 12 | hook silent/ran | stays  | за Г заплатил Д
+e_unknown  | 12 | hook fixed/stood -known -praise -broken | paid   | Г всех спас, и никто об этом не узнал
+e_forgiven | 12 | hook confessed/asked | paid   | Г простили
+e_punished | 12 | hook confessed       | paid   | Г наказан, и ему легче
+e_power    | 12 | hook stood/adown     | turned | Г получил власть, которой не хотел
+e_awins    | 12 | hook sold/ran        | stays  | победила С
+e_ally     | 12 | hook sold            | turned | враг стал своим
+e_late     | 12 | hook adown           | stays  | Г победил, но поздно
+e_friend   | 12 | hook gaveup/asked    | paid   | Г потерял всё, кроме Д
+e_circle   | 12 | hook sold/silent     | stays  | крючок перешёл к следующему, круг замкнулся
+e_changed  | 12 | hook fixed/inplace   | paid   | Г выжил, но он уже не он
+e_left     | 12 | hook asked/confessed | stays  | правда сказана, Д уходит
+e_ruin     | 12 | hook ran/sold/adown  | stays  | проиграли все
