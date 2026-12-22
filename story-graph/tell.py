@@ -8,7 +8,9 @@
   python3 tell.py noir --books 4 --seed 2                несколько случайных книг, ходы между книгами не повторяются
 
 Premise = герой (слабость) + вещь (скрытое свойство) + событие (чужое дело). Подвох есть, если
-  weakness_trigger[слабость] содержит trigger свойства, а harm свойства входит в broken_by события."""
+  weakness_trigger[слабость] содержит trigger свойства, harm свойства входит в broken_by события,
+  и вещь этому событию нужна: fits вещи пересекается с ролями из needs события. Общая роль решает, какие фразы
+  брать (words.txt, строки «ход@роль»), а её why идёт в просьбу владельца дела. Списки ролей знает только пакет."""
 import argparse, itertools, json, os, random, re
 from collections import Counter
 from engine import HERE, Graph, load_moves, why
@@ -18,7 +20,8 @@ MAX_WORDS = 24            # потолок карточки: PV просит к�
 
 
 class Pack:
-    """Пакет жанра с диска. words: {ход: [поля строки]}; graph — граф только из ходов, к которым есть слова."""
+    """Пакет жанра с диска. words: {ход или ход@роль: [поля строки]}; graph(роль) — граф только из ходов,
+    к которым у жанра есть слова для этой роли вещи."""
     def __init__(self, name):
         d = os.path.join(HERE, 'packs', name)
         self.e = json.load(open(os.path.join(d, 'entities.json'), encoding='utf-8'))
@@ -27,9 +30,22 @@ class Pack:
             if line.strip() and line[0] != '#':
                 k, *v = self.split(line)
                 self.words[k] = v
-        moves = load_moves()
-        assert not set(self.words) - set(moves), set(self.words) - set(moves)
-        self.graph = Graph({k: m for k, m in moves.items() if k in self.words})
+        self.roles = set(self.words.pop('@роли')[0].split())     # роли, которым подходят фразы без «@»
+        self.moves, self.graphs = load_moves(), {}
+        extra = {k.split('@')[0] for k in self.words} - set(self.moves)
+        assert not extra, f'в words.txt ходы, которых нет в грамматике: {extra}'
+
+    def phrase(self, mid, role):
+        """Поля строки words.txt для хода и роли вещи; None — слов нет. Своя строка роли важнее общей.
+        Старты и концовки о вещи не говорят, поэтому их общие строки годятся любой роли."""
+        common = role in self.roles or self.moves[mid].step in (1, 12)
+        return self.words.get(f'{mid}@{role}') or (self.words.get(mid) if common else None)
+
+    def graph(self, role):
+        """Граф ходов для роли, строится один раз. Зовут book и проверки."""
+        if role not in self.graphs:
+            self.graphs[role] = Graph({k: m for k, m in self.moves.items() if self.phrase(k, role)})
+        return self.graphs[role]
 
     @staticmethod
     def split(line):
@@ -41,7 +57,11 @@ class Pack:
 
 
 def twist(pack, hero, thing, event):
-    """Складывается ли premise. Выход: (свойство, None) или (None, причина отказа словами для игрока)."""
+    """Складывается ли premise. Выход: ((свойство, нужда), None) или (None, причина отказа словами для игрока).
+    нужда — первая запись needs события {role, why}, которую закрывает вещь. Зовут book, main, проверки."""
+    need = next((n for n in event['needs'] if n['role'] in thing['fits']), None)
+    if not need:
+        return None, f"делу «{event['name']}» не нужна такая вещь, как {thing['name']}"
     reasons = []
     for p in thing['properties']:
         if not p['hidden']:
@@ -51,16 +71,17 @@ def twist(pack, hero, thing, event):
         elif p['harm'] not in event['broken_by']:
             reasons.append(f"«{p['harm']}» не сорвёт дело «{event['name']}»")
         else:
-            return p, None
+            return (p, need), None
     return None, '; '.join(reasons)
 
 
-def render(pack, path, hero, thing, event, prop):
+def render(pack, path, hero, thing, event, fit):
     """Маршрут -> 12 строк. Подставляет сущности в слоты, другого изменения текста нет."""
-    power, _, gain, *echo = pack.words[path[0].id]
+    prop, need = fit                            # из twist
+    power, _, gain, *echo = pack.phrase(path[0].id, need['role'])
     echo = dict(zip(('paid', 'stays', 'turned'), echo))
     who = {'Г': hero, 'Д': pack.person(event['who_needs']), 'С': pack.person(power), 'В': thing}
-    part = {'ремесло': hero['craft'], 'дело': event['ask'], 'намёк': prop['hint'], 'отговорка': hero['excuse'],
+    part = {'ремесло': hero['craft'], 'дело': event['ask'] + '. ' + need['why'], 'намёк': prop['hint'], 'отговорка': hero['excuse'],
             'спасение': event['saved'],
             # имя только что прозвучало в отговорке, поэтому дальше местоимение
             'срабатывание': re.sub(r'^\{Г\} ', '{Г?Он|Она} ', prop['fires']), 'срыв': event['fail'][prop['harm']], 'добыча': gain,
@@ -80,7 +101,7 @@ def render(pack, path, hero, thing, event, prop):
 
     out = []
     for m in path:
-        t = pack.words[m.id][1 if m.step == 1 else 0]
+        t = pack.phrase(m.id, need['role'])[1 if m.step == 1 else 0]
         for _ in range(2):                      # второй проход — слоты внутри подставленных фраз
             t = re.sub(r'\{([^{}.?|]+)(?:\.(.))?(?:\?([^|{}]*)\|([^{}]*))?\}', slot, t)
         out.append(re.sub(r'(^|[.!?»] )([«]?)([а-яё])', lambda k: k[1] + k[2] + k[3].upper()
@@ -90,16 +111,17 @@ def render(pack, path, hero, thing, event, prop):
 
 def book(pack, start, end, hero, thing, event, rnd, fresh, ids=False):
     """Собрать и напечатать одну книгу. fresh — счётчик ходов прошлых книг (см. Graph.sample)."""
-    prop, no = twist(pack, hero, thing, event)
+    fit, no = twist(pack, hero, thing, event)
     if no:
         return print('Premise не складывается:', no)
-    path = pack.graph.sample(start, end, rnd, fresh)
+    prop, graph = fit[0], pack.graph(fit[1]['role'])
+    path = graph.sample(start, end, rnd, fresh)
     if not path:
         return print(f'Пара {start} -> {end} не сходится на словах этого жанра')
     fresh.update(m.id for m in path[1:11])
     print(f"\n### {hero['name']} ({hero['weakness']}) + {thing['name']} ({prop['effect']}) + {event['name']}"
-          f" | {path[0].gloss} -> {path[-1].gloss} | маршрутов {pack.graph.count(start, end)}")
-    for i, (m, t) in enumerate(zip(path, render(pack, path, hero, thing, event, prop)), 1):
+          f" | {path[0].gloss} -> {path[-1].gloss} | маршрутов {graph.count(start, end)}")
+    for i, (m, t) in enumerate(zip(path, render(pack, path, hero, thing, event, fit)), 1):
         n = len(re.findall(r'[\w-]+', t))
         print(f'{i}. {t}' + (f'  [{m.id}]' if ids else '') + (f'  !!{n}' if n > MAX_WORDS else ''))
     if ids:
@@ -125,8 +147,8 @@ def main():
         return
     if len(trios) > 1:
         trios = [t for t in trios if twist(pack, *t)[0]]
-    starts = [a.start] if a.start else [m.id for m in pack.graph.by[1]]
-    ends = [a.end] if a.end else [m.id for m in pack.graph.by[12]]
+    starts = [a.start] if a.start else [k for k, m in pack.moves.items() if m.step == 1 and k in pack.words]
+    ends = [a.end] if a.end else [k for k, m in pack.moves.items() if m.step == 12 and k in pack.words]
     rnd.shuffle(trios); rnd.shuffle(starts); rnd.shuffle(ends)
     for i in range(a.books):
         book(pack, starts[i % len(starts)], ends[i % len(ends)], *trios[i % len(trios)], rnd, fresh, a.ids)
