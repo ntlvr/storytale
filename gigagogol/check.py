@@ -1,5 +1,7 @@
-"""Проверка GigaGogol. Запуск: python3 check.py [папка пакета] (около трёх минут на 4 ядрах). Ничего не меняет, только печатает отчёт.
-Папка нужна, чтобы проверить копию пакета с новыми данными, не трогая репозиторий.
+"""Проверка GigaGogol. Ничего не меняет, только печатает отчёт. Запуск:
+  python3 check.py стержни   — только книги на стержне (их показывает прототип), около двух минут: функция cores();
+  python3 check.py           — всё; перебор — ещё и полный перебор выборов игрока (очень долго).
+Если добавить путь к папке пакета, проверим её: удобно для копии с новыми данными.
 Что проверяет:
   1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
   2 второй пакет   — то же ядро собирает книги другого жанра;
@@ -8,6 +10,7 @@
   6 memory         — похожи ли соседние книги глазами читателя;  7 one_skill — короткие книги новичка и середняка;
   4 shelves        — полки по 10 книг подряд: повторы, лимиты слов, судьбы лиц, пустые подстановки."""
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -17,7 +20,7 @@ from pathlib import Path
 from engine import annotate, Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS, loose
 
 ROOT = Path(__file__).parent
-FANTASY = Pack(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'packs' / 'fantasy')
+FANTASY = Pack(next((a for a in sys.argv[1:] if Path(a).is_dir()), ROOT / 'packs' / 'fantasy'))
 MAX_WORDS, MAX_EDGE = 21, 30        # слов в карточке; во вступлении и эпилоге больше (просьба PV)
 SHELVES, BOOKS = 40, 10
 
@@ -34,14 +37,17 @@ def core_is_clean():
             for ident, o in table.items():
                 words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
         words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
-    # долг, ружьё, вопрос и ответ — префиксы языка ядра, вид — поле события; ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
-    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'проще', 'вместо', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
+    # долг, ружьё, вопрос и ответ — префиксы языка ядра, вид — поле события, кроме — поле запрета (и падеж имени Кром); ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
+    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'кроме', 'проще', 'вместо', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
 
 
 def gaps():
     """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
     out, obj = [], FANTASY.objects
     for h, o in obj['герой'].items():
+        own = [d for d in obj['мечта'].values() if h in d['чья'].split()]
+        if own and all('сцепка' in d for d in own):      # у характера только стержни: фразы обычных книг ему не нужны
+            continue
         miss = [k for k in ('имя', 'род', 'ярлык', 'кратко.беда', 'реакция') if k not in o]
         miss += ['с_вещью'] if 'с_вещью' not in o and 'бесстрашный' not in o.get('факты', '') else []
         miss += ['мечты'] if not any(h in d['чья'].split() for d in obj['мечта'].values()) else []
@@ -218,7 +224,7 @@ def one_life(job):
     s = Shelf(FANTASY, seed, 100, 100, spark)
     books = [s.auto() for _ in range(50)]
     s = Shelf(FANTASY, seed, 100, 100, spark, json.loads(json.dumps(s.past)))    # память пережила сохранение игры
-    combos = Counter(tuple(b['ids'].get(c) for c in FANTASY.conf['не_повторять'].split()) for b in s.past)
+    combos = Counter(tuple(b['ids'].get(c) for c in FANTASY.conf['не_повторять'].split(',')[0].split()) for b in s.past)
     seen = [looks(b[1]) for b in books]
     near = [len(a & b) for a, b in zip(seen, seen[1:])]
     far = [max(len(a & b) for b in seen[:i]) for i, a in enumerate(seen) if i]
@@ -267,6 +273,49 @@ def memory(shelves):
     print('   по ячейкам, % соседних пар:', {s: v * 100 // n for s, v in sorted(spots.items())})
 
 
+def rooted():
+    """Растёт ли победа стержня из черты (PV, книга на 9/10: чем герой навредил себе, тем же и спасся).
+    Грубо, но без пропусков: в каждой «победа.<сцена>» должно быть хоть одно значимое слово из черты, клятвы или помехи, иначе герой
+    побеждает тем, чего читатель ещё не видел. -> список «мечта сцена» для глаз человека."""
+    import pymorphy3
+    morph, out = pymorphy3.MorphAnalyzer(), []
+    words = lambda t: {p.normal_form for w in re.findall(r'[а-яё]{3,}', re.sub(r'[{<].*?[}>]', ' ', t).lower())
+                       for p in [morph.parse(w)[0]] if p.tag.POS in ('NOUN', 'VERB', 'INFN', 'ADJF', 'GRND')}
+    names = {w.lower() for o in FANTASY.objects['герой'].values() for w in re.findall(r'[а-яё]{3,}', o.get('имя', '').lower())}
+    for name, o in FANTASY.objects['мечта'].items():
+        if 'за_награду' in o:
+            known = set().union(*(words(v) for k, v in o.items() if k.startswith(('черта', 'клятва', 'помеха')))) - {morph.parse(n)[0].normal_form for n in names}
+            out += [f'{name} {k[7:]}' for k, v in o.items() if k.startswith('победа.') and not words(v) & known]
+    return out
+
+
+def cores():
+    """Книги на стержне: каждая черта × каждая беда × 3 жребия. Печатает ошибки и то, что не выпало ни разу. -> число ошибок."""
+    obj, rnd, bad, seen, count = FANTASY.objects, random.Random(1), Counter(), Counter(), 0
+    alone, helpers = Counter(), [k for k, o in obj['помощник'].items() if 'идёт' in o]
+    for name, o in obj['мечта'].items():
+        for trouble in obj['беда'] if 'сцепка' in o else ():
+            if 'цель_врага' not in obj['беда'][trouble]:         # беда только для обычных книг
+                continue
+            for _ in range(3):
+                cards = build(FANTASY, {'герой': o['чья'], 'мечта': name, 'беда': trouble, 'помощник': rnd.choice(helpers)}, rnd.random())
+                if not cards:
+                    alone[f'{name} {trouble}'] += 1
+                    continue
+                count += 1
+                ids, lines = ids_of(FANTASY, cards), tell(FANTASY, cards)
+                seen.update([x['id'] for x in cards] + ['враг ' + ids['враг']])
+                friend = obj['помощник'][ids['помощник']]['имя'].split('|')
+                bad.update(map(str, props(cards, lines) + from_nowhere(cards) + replay(cards, []) + [f"без опоры {x['id']}" for x in loose(FANTASY, cards)]
+                               + ([] if any(f in ' '.join(lines[8:]) for f in friend) else ['помощник пропал: ' + cards[9]['id']])
+                               + (['пустая подстановка'] if re.search(r'[{}<>|]', ' '.join(lines)) else [])))
+    print(f'Стержни: книг {count}, врагов {sum(k.startswith("враг ") for k in seen)}, ошибки:', dict(bad) or 'нет')
+    print('   не собралось:', dict(alone) or 'всё собралось')
+    print('   ни разу не выпало:', [k for k, x in FANTASY.events.items() if k.startswith(('путь_', 'награда_', 'враг_участь')) and 'новичок' not in x.get('объём', '') and k not in seen] or 'всё выпадает')
+    print('   победа не из черты (посмотреть глазами):', rooted() or 'нет')
+    return sum(bad.values())
+
+
 def control():
     """Собирает контрольные книги (packs/fantasy/control.txt) по тем же событиям, что видел PV.
     -> {книга: [(номер, было, стало)] изменённых карточек + ошибки сборки}."""
@@ -282,6 +331,8 @@ def control():
 
 
 def main():
+    if 'стержни' in sys.argv:
+        return bool(cores())
     print('1. Слова пакетов в ядре:', core_is_clean() or 'нет')
     noir = Pack(ROOT / 'packs' / 'test_noir')
     s = Shelf(noir, 1)
@@ -290,7 +341,9 @@ def main():
 
     print('   не хватает фраз:', gaps() or 'всё на месте', '| прямая речь в пакете:', speech() or 'нет')
     with Pool() as pool:
-        res = pool.map(one_hero, FANTASY.objects['герой'], 1)
+        # полный перебор «герой × вопрос × вопрос» растёт вместе с числом врагов и помощников (на 21 × 24 больше 20 минут), поэтому только
+        # по просьбе: check.py перебор. Игрока и без него защищает Shelf.options(): вариант предлагают, если книга с ним собралась
+        res = pool.map(one_hero, FANTASY.objects['герой'], 1) if 'перебор' in sys.argv else [(0, [], [])]
         shelves = pool.map(one_shelf, range(SHELVES), 1)
         long_shelves = pool.map(one_life, [(p, s) for p in (0, 50, 100) for s in range(3)], 1)
         authors = pool.map(one_author, [(n, v, p) for n in ('персонажи', 'диалоги') for v in (10, 50, 90) for p in (10, 50, 90)], 1)

@@ -1,0 +1,53 @@
+"""Мост между страницей прототипа и движком. Живёт в Pyodide внутри worker.js, сам ничего не придумывает: только зовёт engine.Shelf.
+
+ЦИКЛ: index.html -> worker.js -> call(строка JSON) -> Shelf.next_question() / Shelf.write() -> строка JSON -> index.html.
+Память полки (shelf.past) каждый раз уходит странице, та хранит её в localStorage и отдаёт обратно в start().
+"""
+import json
+
+import engine
+
+PACK = engine.Pack('/g/pack')
+SHELF = None                                             # создаёт start()
+# вопрос над вариантами: категория из [вопрос …] пакета -> как её спросить у игрока
+ASK = {'герой': 'О ком книга?', 'беда': 'Что случилось?', 'враг': 'Кто злодей?', 'помощник': 'Кто пойдёт с героем?', 'сцена': 'Чем всё решится?'}
+
+
+def start(seed, memory, style, plot):
+    """Новая полка или полка из сохранения. memory = Shelf.past прошлого раза."""
+    global SHELF
+    SHELF = engine.Shelf(PACK, seed, style=style, plot=plot, memory=memory)
+    return {'heroes': len(PACK.objects['герой'])}
+
+
+def ask(picks, plot):
+    """picks = [[категория, id], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, вариантов шесть."""
+    chosen, SHELF.plot = dict(picks), plot               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
+    if not picks:
+        cat, ids = PACK.first, SHELF.options(PACK.first, {}, 6)
+    else:
+        cat, ids = SHELF.next_question([c for c, _ in picks], chosen)
+    return {'cat': cat, 'title': ASK.get(cat, cat), 'options': [
+        {'id': i, 'label': PACK.label(cat, i), 'name': PACK.objects[cat][i].get('имя', '').split('|')[0], 'face': PACK.objects[cat][i].get('основа', '').split(' ')[-1]}
+        for i in ids]}
+
+
+def write(picks, style, plot):
+    """Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
+    SHELF.style, SHELF.plot = style, plot
+    cards, lines = SHELF.write([tuple(p) for p in picks])
+    if cards is None:
+        return {'error': 'Из таких выборов книга не собралась. Выбери что-нибудь другое.'}
+    ids = engine.ids_of(PACK, cards)
+    get = lambda c: PACK.objects[c][ids[c]]
+    hero = get('герой')
+    return {'title': f"{hero['ярлык'].capitalize()} {hero['имя'].split('|')[0]}: {get('беда')['ярлык']}",
+            'hero': hero.get('характер', ''), 'face': hero.get('основа', '').split(' ')[-1],
+            'enemy': get('враг')['полное'].split('|')[0], 'friend': get('помощник')['полное'].split('|')[0] if 'помощник' in ids else '',
+            'lines': lines, 'key': ids['мечта'], 'memory': SHELF.past}
+
+
+def call(message):
+    """Единственный вход для worker.js: {"do": имя, "args": […]} -> JSON с ответом."""
+    m = json.loads(message)
+    return json.dumps({'start': start, 'ask': ask, 'write': write}[m['do']](*m['args']), ensure_ascii=False)
