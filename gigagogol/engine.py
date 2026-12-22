@@ -677,8 +677,9 @@ def asides(pack, cards, style, rnd, last, adult=True, volume=''):
         facts = facts | x['give'] | x['need'] | {f'{c}:{v}' for c, v in x['cats'].items()}
         for ident, a in pack.objects['вставка'].items():
             cells = places.get(a['о_чём'], [str(x['step'])])     # такого нет в списке -> подходит любая карточка
-            front = f"<{x['step']}" in cells and not have & set(cells)
-            if (front or str(x['step']) in cells and a.get('карточка', '') in x['give'] | {''}) and volume in a.get('объём', volume).split() + [''] * (not volume) \
+            alone = not have & set(cells)                # своих ячеек в книге нет -> работают запасные: «<» перед карточкой, «>» после неё
+            front = alone and f"<{x['step']}" in cells
+            if (front or (str(x['step']) in cells or alone and f">{x['step']}" in cells) and a.get('карточка', '') in x['give'] | {''}) and volume in a.get('объём', volume).split() + [''] * (not volume) \
                     and (adult or 'взрослое' not in a) and not facts & set(a.get('нельзя', '').split()) \
                     and ('одно_из' not in a or facts & set(a['одно_из'].split())):
                 spots.setdefault(ident, []).append((n, front or 'спереди' in a))
