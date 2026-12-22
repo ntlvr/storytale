@@ -14,7 +14,7 @@ from engine import Pack, Shelf, build, ids_of, replay, tell, STEPS
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(ROOT / 'packs' / 'fantasy')
-MAX_WORDS, MAX_FINAL = 20, 24       # слов в карточке; в финале больше, там ещё итог помощника
+MAX_WORDS, MAX_EDGE = 21, 30        # слов в карточке; во вступлении и эпилоге больше (просьба PV)
 SHELVES, BOOKS = 40, 10
 
 
@@ -81,7 +81,7 @@ def main():
         for e in replay(cards, [f'{c}:{v}' for c, v in picks]):
             bad[e] += 1
         for i, (x, line) in enumerate(zip(cards, lines)):
-            if len(re.findall(r'[\w-]+', line)) > (MAX_FINAL if i == STEPS - 1 else MAX_WORDS):
+            if len(re.findall(r'[\w-]+', line)) > (MAX_EDGE if i in (0, STEPS - 1) else MAX_WORDS):
                 long[line] += 1
             if re.search(r'[{}<>|]', line):
                 bad[line] += 1
@@ -91,6 +91,9 @@ def main():
             names['помощник пропал'] += 1
     print('   ошибки:', dict(bad) or 'нет', '| судьбы:', dict(names) or 'никто не пропал')
     print('   длинные карточки:', sum(long.values()), *[f'\n     {n}× {l}' for l, n in long.most_common(25)])
+    print('   вещь решает в кульминации:', sum(b[1][7]['id'] == 'ход_вещью' for b in books) * 100 // len(books), '%')
+    jokes = Counter(sum(x['marks'] for x in b[1]) for b in books)
+    print('   шуток на книгу:', dict(sorted(jokes.items())))
     # повтор = та же фраза с точностью до имён: событие + его объекты + герой там, где фраза от героя
     pair, ten, worst = [], [], Counter()
     for sh in shelves:
