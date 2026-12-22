@@ -119,7 +119,7 @@ class Pack:
             f['имя'] = '|'.join(o['names'][c] for c in 'ngdaip')
             f.setdefault('полное', f['имя'])
             f['род'] = GENDERS['mfn'.index(o.get('gender', 'm'))]
-            f['свойства'] = ' '.join(k for k, v in props.items() if v is True)
+            f['свойства'] = ' '.join(k if v is True else f'{k}={v}' for k, v in props.items() if v is True or type(v) is int)
             out.append((cat, o['id'], f))
         return out
 
@@ -139,6 +139,7 @@ class Pack:
             if any(not v & set(self.field(l, k, bind).split() if self.field(l, k, bind) else ()) for l, k, v in asks if l in bind):
                 continue                                 # буква из «каждый» тоже может просить поле
             need, give, take, ban = (self._facts(f.get(k, ''), bind) for k in ('надо', 'даёт', 'снимает', 'нельзя'))
+            lazy = [w for w in f.get('даёт', '').split() if w[0] == '<' and w[1] not in bind]
             for (cat, _), obj in zip(pairs, combo):     # ограничения самих объектов
                 ban |= set(self.objects[cat][obj].get('кроме', '').split())
                 need |= set(self.objects[cat][obj].get('только', '').split())
@@ -150,7 +151,7 @@ class Pack:
             for step in map(int, f['шаги'].split()):
                 yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
                            bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
-                           late=f.get('где'),
+                           late=f.get('где'), lazy=lazy,
                            origin=self._facts(f.get('откуда', ''), bind),
                            asks=[a for a in asks if a[0] not in bind],
                            idle=set(self.conf.get('служебные', '').split()),
@@ -169,18 +170,26 @@ class Pack:
         o = self.objects[self.letters[letter]['категория']][ident]
         return (all(v & set(o.get(f, '').split()) for l, f, v in asks if l == letter) and not facts & set(o.get('кроме', '').split())
                 and set(o.get('только', '').split()) <= facts
-                and all(p in o for t in texts for l, p in re.findall(r'<(\w)\.([^>]+)>', t) if l == letter))
+                and all(p in o for t in texts for l, p in re.findall(r'<(\w)\.([^>|]+)[^>]*>', t) if l == letter))
 
     def _facts(self, line, bind):
         out = set()
         for w in line.split():
             if w[0] == '<':
                 letter, field = w.strip('<>').split('.', 1)
+                if letter not in bind:                   # объект ещё не выбран -> факт добавит grant()
+                    continue
                 out |= set((self.field(letter, field, bind) or '').split())
             else:
                 a, sep, b = w.partition(':')
                 out.add(a + sep + bind.get(b, b))
         return out
+
+    def grant(self, x, ids):
+        """Факты «даёт: <Б.поле>», которые зависят от объекта, выбранного после разворота события (персонаж, подобранный предмет).
+        ids = {буква: id}. Зовут available() и cast_items(). -> экземпляр события с этими фактами."""
+        got = self._facts(' '.join(w for w in x['lazy'] if w[1] in ids), ids)
+        return {**x, 'give': x['give'] | got} if got else x
 
     def reveal(self, cat, ident):
         """Подпись сразу после выбора: «кто, какой». Поле с названием варианта задаёт пакет («вариант» в [пакет])."""
@@ -253,12 +262,13 @@ def available(pack, fixed, plot=100):
         if any(fixed.get(c, v) != v for c, v in x['cats'].items()):
             continue
         ids = {**ids0, **x['bind']}
+        x = pack.grant(x, ids)
         if x['late']:                                    # «где: A в B.поле», где B — уже выбранный объект
             a, _, ref = x['late'].split()
             b, path = ref.split('.', 1)
             if b in ids0 and ids[a] not in (pack.field(b, path, ids) or '').split():
                 continue
-        refs = re.findall(r'<(\w)\.([^>]+)>', x['text'])
+        refs = re.findall(r'<(\w)\.([^>|]+)[^>]*>', x['text'])
         if all(l not in ids or pack.field(l, p, ids) is not None for l, p in refs):
             full = ' '.join([x['text']] + [pack.field(l, p, ids) for l, p in refs if l in ids])
             dom[x['step']].append({**x, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
@@ -285,7 +295,7 @@ def cast_items(pack, cards, price):
         if not good:
             return None
         best = min(good, key=lambda i: price(cat, i))
-        cards = [settle(x, cat, letter, best) for x in cards]
+        cards = [pack.grant(settle(x, cat, letter, best), {**x['bind'], letter: best}) for x in cards]
     return cards
 
 
@@ -481,8 +491,14 @@ def ids_of(pack, cards):
 def render(pack, text, ids, facts, short=False):
     """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
     short = брать рубленый вариант фразы (поле «кратко.X»), если он есть."""
-    def phrase(m):                                       # список падежей (без скобок) -> именительный
-        got = short and pack.field(m[1], 'кратко.' + m[2], ids) or pack.field(m[1], m[2], ids)
+    def phrase(m):                                       # список падежей (без скобок) -> именительный; «поле|1» = только первая фраза
+        path, _, how = m[2].partition('|')               # «поле|Б.список» = вариант «поле.<слово>» под слово из списка объекта Б, иначе общий
+        if how[1:2] == '.' and how[0] in ids:
+            words = (pack.field(how[0], how[2:], ids) or '').split()
+            path = next((f'{path}.{w}' for w in words if pack.field(m[1], f'{path}.{w}', ids)), path)
+        got = short and pack.field(m[1], 'кратко.' + path, ids) or pack.field(m[1], path, ids)
+        if how == '1':
+            got = re.split(r'(?<=[.!?])\s', got)[0]
         return got if '{' in got else got.split('|')[0]
 
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
