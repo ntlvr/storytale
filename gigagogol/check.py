@@ -53,11 +53,13 @@ def gaps():
     for name, o in obj['мечта'].items():
         if 'сцепка' in o:                                # стержень: на каждый конец нужна вся тройка фраз
             miss = [k for k in ['черта', 'клятва', 'согласие'] + [f'согласие.{b}' for b in obj['беда'] if 'о_герое' in obj['беда'][b]] if k not in o]
-            miss += [f'{p}.{k}' for k in obj['конец'] if f'просьба.{k}' in o for p in ('награда', 'судьба') if f'{p}.{k}' not in o]
+            free = o.get('за_награду', '').split()        # у этих концов повод (карточка 10) общий, своя фраза не нужна
+            miss += [f'{p}.{k}' for k in obj['конец'] if f'просьба.{k}' in o for p in ('награда', 'судьба') if f'{p}.{k}' not in o and not (p == 'награда' and k in free)]
+            miss += [f'просьба.{k}' for k in free if f'просьба.{k}' not in o]
             out += [f'стержень {name}: {m}' for m in miss]
             continue
         miss = [k for k in ('редкость', 'начало', 'кратко.начало') if k not in o]
-        for k in obj['конец']:                           # у каждого конца есть готовый финал, ответ на мечту или запрет
+        for k in (k for k, c in obj['конец'].items() if 'только' not in c):    # у каждого конца есть готовый финал, ответ на мечту или запрет
             answers = [i for i in obj['исход'] if k in o.get(f'концы.{i}', '').split() and f'ответ.{i}' in o]
             if f'конец.{k}' not in o and not answers and 'финал' not in obj['конец'][k] and f'конец:{k}' not in o.get('кроме', '').split():
                 miss.append(f'конец.{k}')
