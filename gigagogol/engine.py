@@ -26,6 +26,8 @@ CLIMAX = 8          # ячейка кульминации
 DEBT = 'долг:'      # факт-обязательство: кто-то обязан его закрыть (поле «снимает»)
 REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаблоне, что внутри: Pack.phrase()
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
+ASK = 'вопрос:'     # вопрос читателя: любой факт может его открыть, но в книге обязан быть факт ANSWER с тем же именем
+ANSWER = 'ответ:'   # ...где угодно, раньше или позже. Какие вопросы бывают, ядро не знает: их называет пакет. См. unanswered()
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
 ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё один персонаж; предел на книгу — «предел_лиц» в [пакет]
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
@@ -152,7 +154,7 @@ class Pack:
                     cats[c] = v
             for step in map(int, f['шаги'].split()):
                 yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
-                           bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
+                           bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), raw=f, volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
                            late=f.get('где'), lazy=lazy,
                            origin=self._facts(f.get('откуда', ''), bind),
                            asks=[a for a in asks if a[0] not in bind],
@@ -321,6 +323,12 @@ def cast_items(pack, cards, price):
     return cards
 
 
+def unanswered(gives):
+    """Вопросы читателя, на которые в книге нет ответа. gives = факты книги (или всё, что ещё может в неё попасть).
+    Отличие от долга и ружья: порядок не важен, ответ может стоять и до вопроса. Зовут propagate() и replay()."""
+    return {f for f in gives if f.startswith(ASK) and ANSWER + f[len(ASK):] not in gives}
+
+
 def propagate(dom, wanted, limit, crowd):
     """Сужает списки кандидатов, пока есть что сужать. wanted = факты, которые обязаны появиться в книге,
     limit = сколько карточек с меткой MARK можно на книгу, crowd = сколько лиц @имя.
@@ -346,6 +354,9 @@ def propagate(dom, wanted, limit, crowd):
             return False
         for s in dom:
             dom[s] = [x for x in dom[s] if len(cast | x['actors']) <= crowd]
+        hopeless = unanswered({f for xs in dom.values() for x in xs for f in x['give']})
+        for s in dom:                                    # вопрос, на который уже никто не ответит, открывать нельзя
+            dom[s] = [x for x in dom[s] if not x['give'] & hopeless]
         facts = {f'{c}:{v}' for c, v in fixed.items()}
         taken = {f for xs in dom.values() for x in xs for f in x['take']}
         possible = set()
@@ -357,7 +368,7 @@ def propagate(dom, wanted, limit, crowd):
                 facts |= dom[s][0]['give'] - taken
         for s, xs in dom.items():                        # решённая ячейка уже дала свои факты: второй раз их давать нельзя (см. replay)
             if len(xs) == 1:
-                fresh = xs[0]['give'] - xs[0]['need']
+                fresh = {f for f in xs[0]['give'] - xs[0]['need'] if not f.startswith((ASK, ANSWER))}
                 for t in dom:
                     if t != s:
                         dom[t] = [y for y in dom[t] if not (y['give'] - y['need']) & fresh]
@@ -376,6 +387,7 @@ def propagate(dom, wanted, limit, crowd):
                 demands += [(f, s, 'give', -1) for f in xs[0]['need']]
                 demands += [(f, s, 'take', 1) for f in xs[0]['give'] if f.startswith(DEBT)]
                 demands += [(f, s, 'need', 1) for f in xs[0]['give'] if f.startswith(GUN)]
+                demands += [(f, -1, 'give', 1) for f in {ANSWER + q[len(ASK):] for q in xs[0]['give'] if q.startswith(ASK)}]
         for fact, at, key, side in demands:              # требование может закрыть только одна ячейка -> сузить его
             spots = [s for s in dom if (s - at) * side > 0 and any(fact in x[key] for x in dom[s])]
             if not spots:
@@ -394,9 +406,11 @@ def replay(cards, wanted):
             errors.append(f"{i + 1} {x['id']}: нет {x['need'] - have}")
         if x['ban'] & have:
             errors.append(f"{i + 1} {x['id']}: нельзя {x['ban'] & have}")
-        if (x['give'] - x['need']) & seen:
-            errors.append(f"{i + 1} {x['id']}: повторно {x['give'] & seen}")
-        if 0 < i < len(cards) - 1 and not any((x['give'] - x['idle']) & (y['need'] | y['take']) for y in cards[i + 1:]):
+        twice = {f for f in (x['give'] - x['need']) & seen if not f.startswith((ASK, ANSWER))}
+        if twice:
+            errors.append(f"{i + 1} {x['id']}: повторно {twice}")
+        closes = any(ASK + f[len(ANSWER):] in y['give'] for f in x['give'] if f.startswith(ANSWER) for y in cards)
+        if 0 < i < len(cards) - 1 and not closes and not any((x['give'] - x['idle']) & (y['need'] | y['take']) for y in cards[i + 1:]):
             errors.append(f"{i + 1} {x['id']}: карточка ни на что не влияет")
         for f in x['give']:
             if f.startswith(GUN) and not any(f in y['need'] for y in cards[i + 1:]):
@@ -404,6 +418,7 @@ def replay(cards, wanted):
         have = (have - x['take']) | x['give']
         seen |= x['give']
     errors += [f'не закрыто {f}' for f in have if f.startswith(DEBT)]
+    errors += [f'нет ответа на {f}' for f in unanswered(seen)]
     errors += [f'выбор пропал: {f}' for f in wanted if f not in seen]
     return errors
 
@@ -554,9 +569,15 @@ def tell(pack, cards, style=100, seed=0):
     ids = ids_of(pack, cards)
     by_letter = {l: ids[c['категория']] for l, c in pack.letters.items() if c.get('категория') in ids}
     lines, facts, short = [], set(), style <= int(pack.conf.get('кратко_до', -1))
+    form, _, mark = pack.conf.get('подача', '').partition(' ')      # «подача: поле факт»: есть в книге факт -> берём у событий текст из поля
+    tight = mark and any(mark in x['give'] for x in cards)
     for x in cards:
         facts = (facts - x['take']) | x['give']
-        lines.append(render(pack, short and x['short'] or x['text'], {**by_letter, **x['bind']}, facts, short))
+        ids, text = {**by_letter, **x['bind']}, x['text']
+        other = x['raw'].get(form) if tight else None
+        if other and all(pack.phrase(r, ids) is not None for r in re.findall(REF, other)):
+            text = other                                 # каких-то фраз в этой подаче ещё нет -> остаётся обычный текст
+        lines.append(render(pack, short and x['short'] or text, ids, facts, short))
     return spoil(lines, style, seed)
 
 
