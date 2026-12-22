@@ -16,4 +16,7 @@ python3 tell.py fantasy --premises
 python3 tell.py fantasy --hero Фома --thing пирог --event свадьба --start s_debt --end e_death
 python3 tell.py noir --books 4 --seed 2 --ids
 ```
+Подвох складывается, если совпали три вещи: слабость → `trigger`, `harm` → `broken_by`, `fits` вещи → `needs` события (`{role, why}`).
+Роли вроде «гость» или «место» требуют своих строк `ход@роль` в `words.txt`: общие фразы написаны про вещь, которую везут.
+
 Наборы `fantasy` и `noir` крошечные, только для проверки: 3 героя, 3 вещи, 2 события, 3 старта из 20.
