@@ -41,6 +41,7 @@ GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 AGAIN = 16          # сколько раз Shelf.write() пересобирает слишком похожую книгу
 STALE = 5           # ...и сколько таких проб подряд без улучшения терпит: дальше обычно только время
 QUICK = 5           # сколько заходов из TRIES даём сборке «только с объектами нужного рода», см. assemble()
+PAIRS = 4           # вопросы скольких последних книг Shelf.next_question() старается не повторять
 MEMORY = 8          # сколько книг «отдыхают» события и объекты, если пакет не задал «отдых»
 TRIES = (30, 30, 40, 40, 60, 80)   # сколько проб в каждом заходе перебора; обычно хватает двух десятков (длиннее — только ждать дольше). Не вышло —
                     # новый заход с новым жребием: неудачный первый выбор дешевле бросить, чем перебирать под ним всё
@@ -303,6 +304,14 @@ class Pack:
         base = heroes[chosen[self.first]].get('основа')
         same = [h for h in owners if base and h in heroes and heroes[h].get('основа') == base]
         return {**chosen, self.first: same[0]} if same else None    # None = этот объект слоя первому не принадлежит
+
+    def then(self, cat):
+        """О чём можно спросить после вопроса cat: его «дальше» без того, что во фразе-синопсисе («фраза» в [пакет]) стоит раньше.
+        Так игрок рассказывает историю подряд: кто, какой он, что случилось, кто против, что в пути, где всё решится, чем кончится.
+        -> список категорий. Зовут Shelf.next_question() и check.py."""
+        order = self.conf.get('фраза', '').split()
+        place = lambda c: order.index(c) if c in order else len(order)
+        return [n for n in self.questions[cat].get('дальше', '').split() if n in self.questions and place(n) > place(cat)]
 
     def label(self, cat, ident):
         """Как объект называется в вопросе игроку. Выпавший вариант (характер) показывает reveal()."""
@@ -739,16 +748,19 @@ def render(pack, text, ids, facts, form='', plainer=None, trace=None):
     return re.sub(r'(^|[.!?]\s+)([а-яё])', lambda m: m[1] + m[2].upper(), text.strip())
 
 
-def premise(pack, picks, gap=None):
+def premise(pack, picks, gap=None, turn=0):
     """Выборы игрока -> куски одной растущей фразы-синопсиса. picks = [(категория, id)], gap = категория, про которую сейчас спрашиваем.
     -> [(категория, слова перед куском, кусок или None на месте пропуска)]; склеенные подряд через пробел, они и есть фраза (без точки).
-    Порядок кусков задаёт «фраза» в [пакет], а не порядок ответов: поэтому пропуск бывает и посередине. Зовёт proto/bridge.py."""
+    Порядок кусков задаёт «фраза» в [пакет]; вопросы идут в том же порядке (Shelf.then()), поэтому пропуск всегда последний.
+    Слова перед куском бывают в нескольких вариантах через « | »; turn = номер книги на полке: пока она пишется, вариант один и тот же, у следующей
+    другой. Зовёт proto/bridge.py."""
     chosen, parts, before = dict(picks), [], None
     for cat in pack.conf.get('фраза', '').split():
         if cat not in chosen and cat != gap:
             continue
         q = pack.questions.get(cat, {})
         lead = pack.conf['фраза_начало'] if cat == pack.first else q.get(f'связка.{before}', q.get('связка', ''))
+        lead = random.Random(f'{turn}:{cat}').choice(lead.split(' | '))    # пробелы вокруг черты обязательны: {X:он|она} — не варианты
         piece = '' if cat not in chosen else pack.objects[cat][chosen[cat]].get('фраза') or q.get('фраза', '')
         parts.append((cat, lead, piece))
         before = cat
@@ -760,7 +772,7 @@ def premise(pack, picks, gap=None):
     return [(cat, text[2 * i], text[2 * i + 1].strip() or None) for i, (cat, _, _) in enumerate(parts)]
 
 
-def synopsis(pack, picks, ids):
+def synopsis(pack, picks, ids, turn=0):
     """Готовая фраза над книгой, одной строкой. picks = выборы игрока, ids = кто на самом деле попал в книгу (ids_of()).
     К выборам добавляет то, что требует «фраза_итог» в [пакет]: черта выпала сама, а во фразе она всё равно есть."""
     have = {c: ids.get(c, i) for c, i in picks}
@@ -768,7 +780,7 @@ def synopsis(pack, picks, ids):
         cats = group.strip().split('|')
         if not set(cats) & set(have) and cats[0] in ids:
             have[cats[0]] = ids[cats[0]]
-    return ''.join(lead + ' ' + piece for _, lead, piece in premise(pack, list(have.items()))) + '.'
+    return ''.join(lead + ' ' + piece for _, lead, piece in premise(pack, list(have.items()), turn=turn)) + '.'
 
 
 def form_of(pack, ids):
@@ -953,7 +965,6 @@ class Shelf:
         self.plot, self.style, self.spark = plot, style, spark   # навыки автора, игра меняет их между книгами
         self.pack, self.rnd, self.past = pack, random.Random(seed), memory if memory is not None else []
         self.rest = int(pack.conf.get('отдых', MEMORY))
-        self.last_pair = set(list(self.past[-1]['picks'])[1:]) if self.past else None
 
     def wear(self):
         """Износ: 4 за прошлую книгу, дальше плавно до нуля через rest книг."""
@@ -980,9 +991,9 @@ class Shelf:
         # чего в той книге не было (у новичка нет помощника), то и запрещать нечего
         return list(dict.fromkeys(row for _, row in sorted(rows, key=lambda r: r[0]) if None not in row))[::-1]
 
-    def options(self, cat, chosen, count=3):
-        """До count вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
-        wear, out, table = self.wear(), [], self.pack.objects[cat]
+    def options(self, cat, chosen, count=None):
+        """До count (если не сказано, «вариантов» в [пакет]) вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
+        wear, out, table, count = self.wear(), [], self.pack.objects[cat], count or int(self.pack.conf.get('вариантов', 3))
         volume = self.pack.volume(self.plot)[0]
         table = {i: o for i, o in table.items() if volume in o.get('объём', volume).split() or not volume}
         table = {i: o for i, o in table.items() if all(k in o for k in self.pack.questions.get(cat, {}).get('нужно', '').split())}
@@ -1005,17 +1016,20 @@ class Shelf:
 
     def next_question(self, asked, chosen, need=3):
         """Какой вопрос задать следующим и варианты к нему. asked = уже заданные категории.
-        Третий вопрос берётся из «дальше» второго; пара вопросов не повторяет пару прошлой книги."""
+        Третий вопрос берётся из then() второго, поэтому вопросы идут в порядке самой истории. О чём спрашивали в последних PAIRS книгах,
+        спрашиваем реже, а ту же пару вопросов не повторяем, пока есть другие."""
         if not asked:
             return self.pack.first, self.options(self.pack.first, chosen)
         volume, chosen = self.pack.volume(self.plot)[0], self.pack.settle(chosen)
         fits = lambda n: volume in self.pack.questions[n].get('объём', volume).split() or not volume
-        names = [n for n in self.pack.questions if fits(n)]
         if len(asked) == 2:
-            names = [n for n in self.pack.questions[asked[1]]['дальше'].split() if fits(n) and n not in chosen and {asked[1], n} != self.last_pair]
+            names = [n for n in self.pack.then(asked[1]) if fits(n) and n not in chosen]
+        else:                                            # вторым не бывает вопрос, за которым спросить уже нечего
+            names = [n for n in self.pack.questions if fits(n) and any(map(fits, self.pack.then(n)))]
         # «вес» у [вопрос …]: во сколько раз охотнее он выпадает (взвешенная перетасовка)
-        names.sort(key=lambda n: self.rnd.expovariate(float(self.pack.questions[n].get('вес', 1))))
-        names.sort(key=lambda n: bool(self.last_pair and len(asked) == 1 and n in self.last_pair))
+        pairs = [list(b['picks'])[1:] for b in self.past[-PAIRS:]]
+        names.sort(key=lambda n: self.rnd.expovariate(float(self.pack.questions[n].get('вес', 1)) / (1 + sum(n in p for p in pairs))))
+        names.sort(key=lambda n: [*asked[1:], n] in pairs or len(asked) == 1 and [n] == pairs[-1][:1] if pairs else 0)
         best = (None, [])
         for n in names:
             opts = self.options(n, chosen)
@@ -1084,7 +1098,6 @@ class Shelf:
         for key, age in (('keys', self.rest), ('faces', near)):    # отдохнувшим книгам следы не нужны: сохранение не растёт
             if len(self.past) > age:
                 self.past[-age - 1][key] = []
-        self.last_pair = {c for c, _ in picks[1:] if c in asked}
         last = {}                                        # вставки помним всю полку: это десяток букв на книгу
         for number, book in enumerate(self.past, 1):
             for ident in book.get('вставки', []):
