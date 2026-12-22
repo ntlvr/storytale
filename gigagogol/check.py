@@ -13,6 +13,7 @@ import json
 import random
 import re
 import sys
+import tempfile
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -311,6 +312,21 @@ def cores():
                 bad.update(map(str, props(cards, lines) + from_nowhere(cards) + replay(cards, []) + [f"без опоры {x['id']}" for x in loose(FANTASY, cards)]
                                + ([] if any(f in ' '.join(lines[8:]) for f in friend) else ['помощник пропал: ' + cards[9]['id']])
                                + (['пустая подстановка'] if re.search(r'[{}<>|]', ' '.join(lines)) else [])))
+    # Короткие и средние книги при сильных Диалогах, из того же урезанного пакета, что и прототип (tools/proto_pack.py): фраза черты может
+    # назвать помощника, а у новичка его в книге нет, тогда tell() падает с KeyError и книга в прототипе не пишется
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import proto_pack
+    with tempfile.TemporaryDirectory() as folder:
+        proto_pack.write(folder)
+        pack = Pack(folder)
+    for name, o in pack.objects['мечта'].items():
+        for i in range(12):
+            plot = (10, 50)[i % 2]
+            cards = build(pack, {'герой': rnd.choice(o['чья'].split()), 'мечта': name}, rnd.random(), plot=plot, skills={'персонажи': 50, 'диалоги': 95})
+            try:
+                bad.update(['пустая подстановка'] if cards and re.search(r'[{}<>|]', ' '.join(tell(pack, cards))) else [])
+            except KeyError as e:
+                bad[f'{name}: при Сюжете {plot} в книге нет {e}'] += 1
     print(f'Стержни: книг {count}, врагов {sum(k.startswith("враг ") for k in seen)}, ошибки:', dict(bad) or 'нет')
     print('   не собралось:', dict(alone) or 'всё собралось')
     print('   ни разу не выпало:', [k for k, x in FANTASY.events.items() if k.startswith(('путь_', 'награда_', 'враг_участь')) and 'новичок' not in x.get('объём', '') and k not in seen] or 'всё выпадает')
