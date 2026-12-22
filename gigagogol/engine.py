@@ -29,6 +29,7 @@ REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаб
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 ASK = 'вопрос:'     # вопрос читателя: любой факт может его открыть, но в книге обязан быть факт ANSWER с тем же именем
 KINDS = 9        # по скольким последним книгам Shelf.kind() считает доли: с новой книгой выходит десять
+BAN = math.inf   # объекту книга запрещена совсем: ни с каким откатом такой не берём (Shelf.only, assemble())
 FAR = 50         # штраф объекту «не того рода»: больше любого износа (4 за книгу); assemble() сначала собирает книгу совсем без таких
 ANSWER = 'ответ:'   # ...где угодно, раньше или позже. Какие вопросы бывают, ядро не знает: их называет пакет. См. unanswered()
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
@@ -548,6 +549,10 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
         never = set(o.get('кроме', '').split())
         wanted += o.get(f'только.{pack.volume(plot)[0]}', o.get('только', '')).split()    # «только.<объём>» = в короткой книге просим меньше
         dom = {s: [x for x in xs if not never & ({f'{c}:{v}' for c, v in x['cats'].items()} | x['give'])] for s, xs in dom.items()}
+    bad = {k for k, v in wear.items() if v == BAN}       # запрещённые объекты: «категория:id» нет ни в одной карточке ни одной попытки
+    if bad:
+        dom = {s: [x for x in xs if not bad & ({f'{c}:{v}' for c, v in x['cats'].items()} | x['give'] | x['need'])] for s, xs in dom.items()}
+        wear = {k: v for k, v in wear.items() if v != BAN}
     # «не_вместе: факт а б» у слоя: первый факт не уживается ни с одним из остальных (фраза держится на том, чего у этих нет)
     apart = pack.objects[cat][chosen[cat]].get('не_вместе', '').split() if cat in chosen else []
     window = int(pack.objects[cat][chosen[cat]].get('сцепка', 0)) if cat in chosen else 0    # слой просит, чтобы карточки вытекали одна из другой
@@ -899,7 +904,8 @@ class Shelf:
     отдай её из сохранения в memory=, а после write() забери обратно. Книга в памяти: picks = ответы игрока,
     ids = какие объекты в ней были, keys = события, виды ходов и факты (нужны, пока они «отдыхают»)."""
 
-    def __init__(self, pack, seed=0, plot=100, style=100, spark=50, memory=None, skills=None, adult=True):
+    def __init__(self, pack, seed=0, plot=100, style=100, spark=50, memory=None, skills=None, adult=True, only=None):
+        self.only = only                                 # игрок хочет только такой род объектов из «доля_родов» (None = обычные доли), см. bans()
         self.adult = adult                               # можно ли вставки 18+, см. asides()
         self.skills = skills                             # прочие навыки: {имя из «навыки» пакета: уровень}
         self.plot, self.style, self.spark = plot, style, spark   # навыки автора, игра меняет их между книгами
@@ -946,7 +952,7 @@ class Shelf:
                       + self.pack.whim(cat, i, self.spark, self.rnd.random()) + self.pack.clash(chosen.get(self.pack.first), [f'{cat}:{i}']))
         for ident in pool:
             full = self.pack.settle({**chosen, cat: ident})
-            if full and build(self.pack, full, plot=self.plot, spark=self.spark, skills=self.skills):
+            if full and build(self.pack, full, wear=self.bans(), plot=self.plot, spark=self.spark, skills=self.skills):
                 out.append(ident)
                 if len(out) == count:
                     break
@@ -1050,7 +1056,7 @@ class Shelf:
         head, *rows = [r.strip() for r in self.pack.conf.get('доля_родов', '').split('|')]
         cat, _, field = head.partition(' ')
         volume = self.pack.volume(self.plot)[0]
-        row = next((r.partition(':')[2].split() for r in rows if r.partition(':')[0] == volume), None)
+        row = [self.only, '1'] if self.only else next((r.partition(':')[2].split() for r in rows if r.partition(':')[0] == volume), None)
         if not row or cat in dict(picks):
             return {}
         table, share = self.pack.objects[cat], dict(zip(row[::2], map(float, row[1::2])))
@@ -1071,18 +1077,25 @@ class Shelf:
         near = set(free(min(rest, 1)))                   # то, что стояло в прошлой книге, отталкиваем вдвое сильнее: рядом оно хуже, чем лишний объект другого рода
         return {f'{cat}:{i}': FAR if i in near else 2 * FAR for i in table if i not in fit}
 
+    def bans(self):
+        """Что запрещает self.only: {«категория:id»: BAN} для каждого объекта другого рода (категория и поле — из «доля_родов» в [пакет]).
+        В отличие от kind() это запрет, а не штраф: книга с другим родом не соберётся вовсе. Поэтому тот же запрет стоит и в options():
+        игроку предлагают только ответы, с которыми нужная книга есть. Объём, где такого рода не бывает, выбирать нельзя (proto/bridge.py plot_for())."""
+        cat, _, field = self.pack.conf.get('доля_родов', '').partition('|')[0].strip().partition(' ')
+        return {f'{cat}:{i}': BAN for i, o in self.pack.objects.get(cat, {}).items() if o.get(field) != self.only} if self.only else {}
+
     def _write(self, picks, push, seen):
         """Одна сборка книги с учётом полки, на полку не ставит. push = {tag(карточка): добавочный износ} от прошлых проб.
         seen = Shelf.seen(); если с ним книга не сходится, укорачивается прямо здесь, и следующая проба начинает с короткого. -> карточки или None."""
         chosen, cards = dict(picks), None
         while cards is None:                             # новых сочетаний нет -> разрешаем сначала самые давние
-            cards = build(self.pack, chosen, self.rnd.random(), {**self.wear(), **push}, self.plot, self.spark, self.uses(), set(seen), self.skills)
+            cards = build(self.pack, chosen, self.rnd.random(), {**self.wear(), **push, **self.bans()}, self.plot, self.spark, self.uses(), set(seen), self.skills)
             if not seen:
                 break
             del seen[:len(seen) // 2 + 1]
         # износ полки меняет порядок перебора, и лимит попыток изредка кончается раньше. Тогда берём ту же сборку,
         # которой options() проверил ответ игрока: предложенный выбор обязан дать книгу
-        return cards or build(self.pack, chosen, plot=self.plot, spark=self.spark, skills=self.skills)
+        return cards or build(self.pack, chosen, wear=self.bans(), plot=self.plot, spark=self.spark, skills=self.skills)
 
     def auto(self):
         """Книга с игроком-наугад: три вопроса, случайные ответы. -> (picks, карточки, строки)"""

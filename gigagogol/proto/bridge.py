@@ -18,10 +18,18 @@ def start(seed, memory, style, plot):
     return {'heroes': len(PACK.objects['герой'])}
 
 
-def ask(picks, plot):
+def plot_for(plot, sad):
+    """Галочка «Без хороших концовок» (sad): полка берёт только концы рода «цена». У новичка (6 карточек) таких нет, поэтому книга
+    вырастает до самого короткого объёма, где они есть: границы из [объём …], рода из «доля_родов» в pack.txt. -> навык Сюжет для движка."""
+    SHELF.only = 'цена' if sad else None
+    able = [r.partition(':')[0].strip() for r in PACK.conf['доля_родов'].split('|')[1:] if 'цена' in r.split()]
+    return max(plot, min(int(dict(PACK.volumes)[v]['от']) for v in able)) if sad else plot
+
+
+def ask(picks, plot, sad=False):
     """picks = [[категория, id, выпало ли само], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, и показываем всех.
     phrase = фраза-синопсис с пропуском: [[категория, слова перед куском, кусок или null], …] (engine.premise()); piece = чем вариант заполнит пропуск."""
-    chosen, SHELF.plot, auto = {p[0]: p[1] for p in picks}, plot, None               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
+    chosen, SHELF.plot, auto = {p[0]: p[1] for p in picks}, plot_for(plot, sad), None               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
     if not picks:
         cat, ids = PACK.first, SHELF.options(PACK.first, {}, len(PACK.objects[PACK.first]))   # все герои сразу
     else:
@@ -33,9 +41,9 @@ def ask(picks, plot):
         for i in ids]}
 
 
-def write(picks, style, plot, adult=True):
-    """adult = галочка «без цензуры». Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
-    SHELF.style, SHELF.plot, SHELF.adult = style, plot, adult
+def write(picks, style, plot, adult=True, sad=False):
+    """adult = галочка «без цензуры», sad = «без хороших концовок» (plot_for). Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
+    SHELF.style, SHELF.plot, SHELF.adult = style, plot_for(plot, sad), adult
     cards, lines = SHELF.write([tuple(p) for p in picks])
     if cards is None:
         return {'error': 'Из таких выборов книга не собралась. Выбери что-нибудь другое.'}

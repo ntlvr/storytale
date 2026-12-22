@@ -66,7 +66,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
    текущие выборы, open = номер открытой книги (после обновления страницы читатель вернётся к ней). Новые поля только добавляем:
    старое сохранение читается как есть, ключ KEY не менять, иначе полка PV пропадёт. */
 const KEY='chernila-fantasy-1';
-let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,adult:true,seed:Date.now()%1e6};
+let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,adult:true,sad:false,seed:Date.now()%1e6};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const $=id=>document.getElementById(id), main=$('main');
@@ -101,8 +101,9 @@ const fail=t=>{main.innerHTML=`<h2>Не получилось</h2><p>${esc(t)}</p
 const busy=t=>{main.innerHTML=`<h2>${t}</h2>${loaded<1?`<progress max="1" value="${loaded}"></progress><p>Первый раз загружается около 12 МБ, дальше быстрее.</p>`:''}`};
 const tab=name=>{for(const t of['new','shelf'])$('tab-'+t).setAttribute('aria-pressed',t===name);$('tab-shelf').textContent=`Полка: ${S.books.length}`};
 
-/* Навыки автора. Сюжет решает, сколько карточек в книге (границы 31 и 70 = [объём] в pack.txt), Стиль = как она написана */
-const level=k=>S[k]+(k==='plot'?`: ${S.plot<31?6:S.plot<70?9:12} карточек`:'');
+/* Навыки автора. Сюжет решает, сколько карточек в книге (границы 31 и 70 = [объём] в pack.txt), Стиль = как она написана.
+   S.sad = «Без хороших концовок»: движок берёт только концы с ценой. В книге на 6 карточек их не бывает, поэтому тогда их не меньше 9 (bridge.py plot_for()) */
+const level=k=>S[k]+(k==='plot'?`: ${S.plot<31&&!S.sad?6:S.plot<70?9:12} карточек`:'');
 const slider=(k,name)=>`<label>${name} <input type="range" id="${k}" min="0" max="100" step="10" value="${S[k]}"><span id="${k}-v">${level(k)}</span></label>`;
 
 /* Вопросы: герой, потом два разных. Ответы копятся в S.picks, после третьего пишем книгу.
@@ -124,12 +125,12 @@ async function ask(){
   tab('new'); S.open=null;save(); const me=++turn; if(loaded<1||!S.picks.length)busy(loaded<1?'Точу перо':'Думаю');
   try{
     if(asked()>2)return await write(me);
-    const q=await call('ask',S.picks,S.plot); if(me!==turn)return;
+    const q=await call('ask',S.picks,S.plot,S.sad); if(me!==turn)return;
     if(!q.options.length)return await write(me);
     phrase=q.phrase;
     main.innerHTML=`${grow(q.cat)}
       <div class="grid ${S.picks.length?'plain':''}">${q.options.map((o,i)=>`<button data-i="${i}">${S.picks.length?'':face(o.face)}${esc(S.picks.length?o.piece:o.label[0].toUpperCase()+o.label.slice(1)+' '+o.name)}</button>`).join('')}</div>
-      <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')+`<label id="adult-row"${S.style<25?'':' hidden'}><input type="checkbox" id="adult"${S.adult?' checked':''}>Без цензуры, 18+</label>`}</div>`;
+      <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')+`<label id="adult-row"${S.style<25?'':' hidden'}><input type="checkbox" id="adult"${S.adult?' checked':''}>Без цензуры, 18+</label><label><input type="checkbox" id="sad"${S.sad?' checked':''}>Без хороших концовок</label>`}</div>${S.picks.length?'':`<p id="sad-note"${S.sad?'':' hidden'}>Хороших концов не будет. В книге станет не меньше 9 карточек: в короткой плохих концов нет.</p>`}`;
     const pick=o=>{if(q.auto)S.picks.push([...q.auto,1]);S.picks.push([q.cat,o.id]);S.labels.push(o.label);save();
       phrase=phrase.map(p=>p[0]===q.cat?[p[0],p[1],o.piece]:p); main.innerHTML=grow(); ask()};
     main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(q.options[b.dataset.i]));
@@ -137,11 +138,12 @@ async function ask(){
     if($('back'))$('back').onclick=()=>{S.picks=[];S.labels=[];save();ask()};
     for(const k of['plot','style'])if($(k))$(k).oninput=e=>{S[k]=+e.target.value;$(k+'-v').textContent=level(k);save();$('adult-row').hidden=S.style>24};    // шутки 18+ бывают только у слабого Стиля (вставки в pack.txt)
     if($('adult'))$('adult').onchange=e=>{S.adult=e.target.checked;save()};
+    if($('sad'))$('sad').onchange=e=>{S.sad=e.target.checked;save();$('plot-v').textContent=level('plot');$('sad-note').hidden=!S.sad};
   }catch(e){if(me===turn)fail(e.message)}
 }
 async function write(me){
   if(phrase.length&&loaded>=1)main.innerHTML=grow()+'<p>Пишу книгу</p>'; else busy('Пишу книгу');
-  const [b]=await Promise.all([call('write',S.picks,S.style,S.plot,S.adult),new Promise(r=>setTimeout(r,1200))]);   // пауза, чтобы игрок успел прочесть готовую фразу
+  const [b]=await Promise.all([call('write',S.picks,S.style,S.plot,S.adult,S.sad),new Promise(r=>setTimeout(r,1200))]);   // пауза, чтобы игрок успел прочесть готовую фразу
   S.picks=[];S.labels=[];
   if(b.error){save();return fail(b.error)}
   S.memory=b.memory;delete b.memory;S.books.push(b);save();
