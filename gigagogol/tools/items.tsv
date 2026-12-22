@@ -1,0 +1,255 @@
+# Источник библиотеки вещей эпического Фэнтези. Сборка: python3 tools/build_items.py -> packs/fantasy/items.txt
+# Поля через «|»: id | имя | полное | род | категория | редкость | решающая | главное | свойства | надпись | тон | было
+# свойства — ключи словаря без «pr_» (packs/fantasy/properties.txt), главное входит в них само.
+# было: it_* = вещь пакета v4.5 (FantasyV31-Lab), gg:* = вещь из objects.txt GigaGogol, пусто = новая.
+#
+# ===== РЕШАЮЩИЕ: усыпляет (sedative) =====
+artifact.sleep_pillow|подушка|пыльная подушка|ж|артефакт|3|да|sedative|portable magic enchanted affects_first_touch absorbent flammable scented|Кто меня коснётся, тот уснёт.|смешной|it_sleep_pillow gg:подушка
+artifact.drowsy_harp|арфа|сонная арфа|ж|артефакт|3|да|sedative|portable magic musical audible affects_all_near flammable repairable|Кто услышит мою песню, тот уснёт до утра.|обычный|it_drowsy_harp
+potion.sleep_dust|порошок|сонный порошок|м|зелье|2|да|sedative|portable magic affects_all_near scented hidden absorbent|Сдуй меня в лицо врагу, и он уснёт.|обычный|it_z_sleepy_dust
+weapon.sleep_needle|игла|сонная игла|ж|оружие|3|да|sedative|portable magic sharp shiny sinks hidden affects_target|Кого я уколю, тот уснёт на сутки.|обычный|it_z_sleep_pin
+potion.sleepy_milk|молоко|сонное молоко|с|зелье|2|да|sedative|portable drinkable liquid affects_drinker scented hidden|Кто меня выпьет, проспит до утра.|смешной|it_milk
+artifact.lullaby_box|шкатулка|музыкальная шкатулка|ж|артефакт|3|да|sedative|portable magic musical audible affects_all_near container lockable fragile|Открой меня, и вся стража уснёт под мою песенку.|обычный|it_coffer
+# ===== невидимость (invisible) =====
+relic.shadow_ring|кольцо|кольцо тени|с|реликвия|4|да|invisible|portable magic enchanted wearable affects_user shiny sinks|Кто меня наденет, станет невидимым.|обычный|gg:кольцо it_ring
+potion.unseen_brew|зелье|зелье невидимости|с|зелье|3|да|invisible|portable magic drinkable liquid affects_drinker fragile hidden|Кто меня выпьет, исчезнет из виду на час.|обычный|it_unseen_brew
+armor.night_cloak|плащ|ночной плащ|м|доспехи|4|да|invisible|portable magic enchanted wearable affects_user absorbent flammable|В темноте меня не видит ни один глаз.|обычный|it_z_night_shroud
+armor.elven_cloak|плащ|эльфийский плащ|м|доспехи|3|да|invisible|portable magic wearable affects_user absorbent cuttable repairable|Кто меня наденет, станет как лес вокруг.|обычный|
+gear.smoke_flask|склянка|дымовая склянка|ж|снаряжение|2|да|invisible|portable fragile affects_all_near scented hidden|Разбей меня, и в дыму тебя никто не найдёт.|обычный|
+# ===== лечит (healing) =====
+potion.healing_balm|бальзам|целебный бальзам|м|зелье|2|да|healing|portable sticky fragile scented affects_target container|Помажь мной рану, и она затянется.|обычный|it_shell_balm
+potion.elven_elixir|эликсир|эльфийский эликсир|м|зелье|3|да|healing|portable magic drinkable liquid affects_drinker fragile shiny|Кто меня выпьет, встанет даже со смертного одра.|обычный|
+find.phoenix_feather|перо|перо феникса|с|находка|5|да|healing|portable magic burning warm light_source flammable affects_target|Тот, кого я коснусь, оживёт.|обычный|
+relic.healer_cup|чаша|чаша целителя|ж|реликвия|4|да|healing|portable magic container watertight golden shiny sinks affects_drinker|Вода из меня лечит любую рану.|обычный|
+find.unicorn_tear|слеза|слеза единорога|ж|находка|5|да|healing|portable magic liquid drinkable fragile shiny affects_drinker hidden|Одна капля меня снимает любую хворь.|обычный|
+find.troll_root|корень|корень тролля|м|находка|2|да|healing|portable edible scented flammable cuttable affects_drinker|Кто меня сгрызёт, у того отрастёт что угодно, хоть палец.|смешной|
+# ===== светит (light_source) =====
+relic.sun_cup|чаша|солнечная чаша|ж|реликвия|4|да|light_source|portable magic enchanted reflective warm golden container watertight|Налей в меня воды, и я засияю, как полдень.|обычный|it_sun_plate
+artifact.bright_rune|руна|сияющая руна|ж|артефакт|3|да|light_source|portable magic written sinks shiny affects_all_near|Скажи моё имя, и тьма отступит.|обычный|it_z_bright_rune
+artifact.star_lantern|фонарь|звёздный фонарь|м|артефакт|3|да|light_source|portable magic warm fragile shiny hidden|Мой свет видит то, что прячется во тьме.|обычный|it_cat_lantern
+find.star_crystal|кристалл|звёздный кристалл|м|находка|4|да|light_source|portable magic shiny reflective fragile sinks|Во мне живёт кусочек звезды.|обычный|
+gear.firefly_jar|банка|банка со светлячками|ж|снаряжение|1|да|light_source|portable fragile container shiny hidden|Открой меня, и мы осветим пещеру.|смешной|
+# ===== связывает (binding) =====
+weapon.serpent_whip|плеть|змеиная плеть|ж|оружие|3|да|binding|portable magic enchanted affects_target repairable cuttable|Кого я обовью, тот не вырвется.|обычный|it_snake_whip
+gear.dwarf_chain|цепь|гномья цепь|ж|снаряжение|3|да|binding|portable sinks rings audible repairable shiny|Меня не порвёт даже дракон.|обычный|it_chain
+gear.elven_rope|верёвка|эльфийская верёвка|ж|снаряжение|2|да|binding|portable magic cuttable shiny repairable|Я сама развязываюсь, когда меня просят, и сама вяжу, когда надо.|обычный|
+find.spider_web|сеть|паучья сеть|ж|находка|2|да|binding|portable sticky flammable cuttable hidden|Кто в меня попадёт, тот прилипнет навсегда.|обычный|it_net
+gear.rune_collar|ошейник|рунный ошейник|м|снаряжение|4|да|binding|portable magic sinks rings protects_from_magic lockable|В меня закованный маг не сотворит ни одного заклятия.|обычный|
+# ===== снимает чары (dispels) =====
+relic.stone_ward|оберег|каменный оберег|м|реликвия|2|да|dispels|portable magic wearable protects_from_magic affects_user sinks|Рядом со мной любое колдовство рассыпается.|обычный|it_millstone
+relic.silver_amulet|амулет|серебряный амулет|м|реликвия|3|да|dispels|portable magic wearable protects_from_magic shiny sinks affects_user|Кто меня носит, того не околдуешь.|обычный|
+artifact.cleansing_scroll|свиток|свиток очищения|м|артефакт|3|да|dispels|portable magic written flammable cuttable affects_all_near|Прочти меня вслух, и все чары вокруг спадут.|обычный|
+relic.iron_ring|кольцо|железное кольцо|с|реликвия|2|да|dispels|portable wearable sinks protects_from_magic affects_target|Коснись мной заклятого, и заклятие сойдёт.|обычный|
+artifact.wizard_mirror|зеркало|зеркало чародея|с|артефакт|4|да|dispels|portable magic reflective fragile shiny protects_from_magic|Любое заклинание я верну тому, кто его послал.|обычный|
+# ===== меняет облик (shapechanger) =====
+potion.shrink_potion|зелье|зелье уменьшения|с|зелье|2|да|shapechanger|portable magic drinkable liquid affects_drinker fragile reversible|Кто меня выпьет, станет ростом с мышь.|смешной|it_shrinking_dew
+potion.guise_potion|зелье|зелье облика|с|зелье|3|да|shapechanger|portable magic drinkable liquid affects_drinker fragile hidden|Выпей меня с волосом врага, и станешь его копией.|обычный|
+find.wolf_pelt|шкура|волчья шкура|ж|находка|3|да|shapechanger|portable magic wearable warm absorbent affects_user|Надень меня, и станешь волком до рассвета.|обычный|
+artifact.twin_mask|маска|маска двойника|ж|артефакт|4|да|shapechanger|portable magic enchanted wearable affects_user fragile|Кто меня наденет, примет любое лицо.|обычный|
+potion.beauty_elixir|эликсир|эликсир красоты|м|зелье|2|да|shapechanger|portable magic drinkable liquid scented affects_drinker for_sale|Выпей меня, и даже орк станет красавцем. Ненадолго.|смешной|it_beauty_potion
+potion.giant_potion|зелье|зелье великана|с|зелье|3|да|shapechanger|portable magic drinkable liquid affects_drinker fragile|Кто меня выпьет, вырастет выше башни.|обычный|
+# ===== исполняет желание (grants_wish) =====
+relic.fate_quill|перо|перо судьбы|с|реликвия|5|да|grants_wish|portable magic written flammable affects_named hidden|Что мной напишут, то сбудется. Но только один раз.|обычный|gg:перо
+relic.djinn_lamp|лампа|лампа джинна|ж|реликвия|5|да|grants_wish|portable magic golden shiny container affects_named rings|Потри меня, и я исполню одно желание.|обычный|
+find.wish_star|звезда|упавшая звезда|ж|находка|5|да|grants_wish|portable magic light_source warm shiny fragile|Загадай желание, пока я горю.|обычный|
+find.wishbone|косточка|косточка желаний|ж|находка|4|да|grants_wish|portable magic fragile affects_named hidden|Сломай меня пополам, и желание сбудется у того, кому достался больший кусок.|смешной|
+relic.book_of_fates|книга|книга судеб|ж|реликвия|5|да|grants_wish|portable magic written flammable affects_named hidden|Что в меня впишут, то и случится.|обычный|
+# ===== режет что угодно (sharp) =====
+weapon.moon_claw|коготь|лунный коготь|м|оружие|4|да|sharp|portable magic shiny sinks hidden affects_target|Я режу даже то, чего нет: тень, туман, чары.|обычный|it_z_moon_claw
+weapon.dawn_sword|меч|меч зари|м|оружие|5|да|sharp|portable magic rings audible shiny sinks light_source|Я рассекаю камень, как масло.|обычный|
+weapon.elven_blade|клинок|эльфийский клинок|м|оружие|3|да|sharp|portable magic shiny sinks light_source rings|Я светлею, когда рядом орки, и режу любую броню.|обычный|
+weapon.dwarf_axe|секира|гномья секира|ж|оружие|3|да|sharp|portable sinks rings audible repairable shiny|Я перерублю любую цепь с одного удара.|обычный|
+weapon.void_dagger|кинжал|кинжал пустоты|м|оружие|4|да|sharp|portable magic enchanted hidden sinks affects_target|Я режу саму магию.|обычный|
+weapon.diamond_axe|топор|алмазный топор|м|оружие|4|да|sharp|portable shiny reflective sinks rings|Для меня нет крепких ворот.|обычный|
+# ===== яд (poisonous) =====
+potion.basilisk_venom|яд|яд василиска|м|зелье|4|да|poisonous|portable liquid drinkable fragile hidden affects_drinker|Одной капли меня хватит на великана.|обычный|it_venom
+weapon.poison_dagger|кинжал|отравленный кинжал|м|оружие|2|да|poisonous|portable sharp sinks shiny hidden affects_target|Кого я царапну, тот ослабнет и упадёт.|обычный|
+relic.fever_cup|чаша|чаша лихорадки|ж|реликвия|3|да|poisonous|portable magic container watertight golden affects_drinker sinks|Кто из меня отопьёт, сляжет в жару.|обычный|it_z_fever_chalice
+find.witch_apple|яблоко|ведьмино яблоко|с|находка|2|да|poisonous|portable edible scented shiny affects_drinker for_sale|Кто меня надкусит, уснёт мёртвым сном.|обычный|
+weapon.wyvern_arrow|стрела|стрела с жалом виверны|ж|оружие|3|да|poisonous|portable sharp flammable cuttable affects_target|Кого я задену, у того отнимутся лапы.|обычный|
+# ===== подчиняет (commands) =====
+relic.dominion_crown|корона|корона подчинения|ж|реликвия|5|да|commands|portable magic wearable golden shiny sinks affects_all_near|Кто меня наденет, тому подчинятся.|обычный|gg:корона
+relic.royal_circlet|обруч|королевский обруч|м|реликвия|4|да|commands|portable magic wearable golden shiny affects_named|Кто меня носит, тому верит любой солдат.|обычный|it_z_royal_circlet
+artifact.command_horn|рог|рог приказа|м|артефакт|3|да|commands|portable magic audible rings affects_all_near repeats_words|Что крикнешь в меня, то и сделают.|обычный|it_speaking_horn
+artifact.dance_fiddle|скрипка|плясовая скрипка|ж|артефакт|3|да|commands|portable magic musical audible affects_all_near flammable repairable|Пока я играю, все вокруг пляшут, даже враги.|смешной|it_dance_violin
+artifact.necro_staff|посох|посох некроманта|м|артефакт|4|да|commands|portable magic enchanted sinks affects_all_near hidden|Мёртвые слушают того, кто меня держит.|обычный|
+relic.serpent_eye|глаз|глаз змея|м|реликвия|4|да|commands|portable magic shiny reflective fragile affects_target|Кто в меня посмотрит, станет послушным.|обычный|
+# ===== не берёт оружие (wards_weapons) =====
+armor.mithril_mail|кольчуга|мифриловая кольчуга|ж|доспехи|5|да|wards_weapons|portable wearable shiny sinks rings repairable affects_user|Меня не пробьёт ни одна стрела.|обычный|
+armor.dragon_shield|щит|драконий щит|м|доспехи|4|да|wards_weapons|portable wearable reflective warm sinks affects_user|За мной не страшен ни меч, ни огонь.|обычный|
+gear.wooden_spoon|ложка|деревянная ложка|ж|снаряжение|2|да|wards_weapons|portable magic flammable affects_user container|Кто меня держит, того не ранит никакое оружие.|смешной|gg:ложка
+armor.paladin_plate|кираса|кираса паладина|ж|доспехи|4|да|wards_weapons|portable wearable shiny sinks rings golden affects_user|Кто меня носит с честью, того не ранить.|обычный|it_armour
+relic.ward_amulet|амулет|амулет неуязвимости|м|реликвия|4|да|wards_weapons|portable magic wearable shiny sinks affects_user|До заката тебя не берёт ни сталь, ни зуб.|обычный|
+# ===== быстрота (haste) =====
+armor.left_boot|сапог|левый сапог|м|доспехи|3|да|haste|portable magic wearable affects_user repairable|Кто меня наденет, станет быстрее ветра.|смешной|gg:сапог
+potion.swift_potion|зелье|зелье быстроты|с|зелье|2|да|haste|portable magic drinkable liquid affects_drinker fragile|Выпей меня, и стрелы будут лететь к тебе медленно.|обычный|
+armor.wind_belt|пояс|пояс ветра|м|доспехи|3|да|haste|portable magic wearable affects_user cuttable|Кто меня застегнёт, обгонит коня.|обычный|it_belt
+find.lightning_shoe|подкова|подкова молнии|ж|находка|3|да|haste|portable magic sinks rings shiny affects_target|Прибей меня к копыту, и конь полетит, как молния.|обычный|
+artifact.hourglass|склянка|песочная склянка|ж|артефакт|4|да|haste|portable magic fragile reflective affects_all_near|Переверни меня, и время вокруг почти встанет.|обычный|
+# ===== ослабляет (weakens) =====
+artifact.fear_drum|барабан|барабан страха|м|артефакт|3|да|weakens|portable magic musical audible affects_all_near repairable cuttable|Под мой бой у врагов трясутся колени.|обычный|it_fear_drum
+artifact.copper_bell|колокольчик|медный колокольчик|м|артефакт|2|да|weakens|portable magic rings audible shiny sinks affects_all_near|Мой звон отнимает у врага силу.|обычный|gg:колокольчик it_bell
+artifact.black_candle|свеча|чёрная свеча|ж|артефакт|3|да|weakens|portable magic burning flammable scented affects_all_near hidden|Пока я горю, чужая магия слабеет.|обычный|
+relic.cursed_signet|перстень|проклятый перстень|м|реликвия|3|да|weakens|portable magic wearable golden shiny affects_user hidden|Подари меня врагу, и он ослабнет за неделю.|обычный|
+artifact.wither_staff|посох|иссушающий посох|м|артефакт|4|да|weakens|portable magic enchanted flammable affects_target|Кого я коснусь, тот станет слаб, как старик.|обычный|
+# ===== показывает правду (shows_truth) =====
+artifact.truth_mirror|зеркало|зеркало правды|с|артефакт|3|да|shows_truth|portable magic reflective fragile shiny affects_first_touch|Кто посмотрит в меня, увидит всё зло, которое сделал.|обычный|gg:зеркало it_mirror
+relic.truth_coin|монета|монета правды|ж|реликвия|3|да|shows_truth|portable magic golden shiny sinks affects_first_touch|Подбрось меня, и я покажу, лжёт ли собеседник.|обычный|it_truth_coin
+relic.oath_cup|кубок|кубок клятвы|м|реликвия|4|да|shows_truth|portable magic container watertight golden sinks affects_drinker|Кто солжёт над моим вином, тот поперхнётся.|смешной|it_oath_cup
+artifact.owl_lens|линза|совиная линза|ж|артефакт|3|да|shows_truth|portable magic reflective fragile shiny hidden|Сквозь меня видно чары, обман и личины.|обычный|it_owl_lens
+relic.bone_oracle|оракул|костяной оракул|м|реликвия|4|да|shows_truth|portable magic speaks understands_common fragile hidden|Спроси меня, и я отвечу правду. Один раз в день.|обычный|it_z_bone_oracle
+artifact.crystal_ball|шар|хрустальный шар|м|артефакт|3|да|shows_truth|portable magic reflective fragile shiny sinks|Во мне видно, где сейчас враг и что он задумал.|обычный|
+# ===== подсказывает, куда бить (guides_strike) =====
+weapon.hint_sword|меч|старый меч|м|оружие|3|да|guides_strike|portable magic sharp rings audible sinks speaks|Я подскажу, куда бить.|смешной|gg:меч it_sword
+find.monster_book|книга|книга о чудовищах|ж|находка|2|да|guides_strike|portable written flammable cuttable hidden|Во мне записано, где у каждого чудища слабое место.|обычный|
+gear.hunter_compass|компас|охотничий компас|м|снаряжение|3|да|guides_strike|portable magic shiny fragile sinks|Моя стрелка смотрит на сердце зверя.|обычный|
+artifact.aim_rune|руна|руна меткости|ж|артефакт|3|да|guides_strike|portable magic written sinks affects_user|Кто меня начертит на стреле, тот не промахнётся.|обычный|
+find.dragon_eye|глаз|глаз дракона|м|находка|4|да|guides_strike|portable magic shiny reflective fragile hidden|Посмотри сквозь меня, и увидишь у любого врага трещину в броне.|обычный|
+# ===== открывает любой замок (opens_any) =====
+relic.midnight_key|ключ|полуночный ключ|м|реликвия|4|да|opens_any|portable magic key sinks shiny hidden|В полночь я открываю любую дверь.|обычный|it_z_midnight_key
+weapon.giant_hammer|молот|молот великана|м|оружие|3|да|opens_any|portable magic rings audible sinks repairable|Для меня нет запертых ворот, есть только неразбитые.|смешной|it_giant_hammer
+gear.thief_pick|отмычка|воровская отмычка|ж|снаряжение|2|да|opens_any|portable key sinks hidden shiny|Я открою любой замок, кроме волшебного.|обычный|
+artifact.gate_rune|руна|руна врат|ж|артефакт|3|да|opens_any|portable magic written sinks affects_all_near|Начерти меня на стене, и в ней появится дверь.|обычный|
+gear.acid_flask|склянка|склянка с кислотой|ж|снаряжение|2|да|opens_any|portable liquid fragile hidden scented|Я проем любую решётку за минуту.|обычный|
+# ===== взрывается (explodes) =====
+gear.powder_keg|бочонок|бочонок пороха|м|снаряжение|3|да|explodes|portable flammable container audible buoyant|Поднеси ко мне огонь и беги.|смешной|it_barrel
+find.thunder_stone|камень|громовой камень|м|находка|3|да|explodes|portable magic sinks audible affects_all_near|Брось меня об стену, и стены не станет.|обычный|
+artifact.blast_rune|руна|взрывная руна|ж|артефакт|3|да|explodes|portable magic written sinks hidden affects_first_touch|Кто на меня наступит, улетит до облаков.|обычный|
+artifact.storm_staff|посох|посох бури|м|артефакт|4|да|explodes|portable magic audible light_source affects_target|Я бью молнией в того, на кого укажут.|обычный|it_z_storm_staff
+find.star_shard|осколок|звёздный осколок|м|находка|4|да|explodes|portable magic shiny warm fragile light_source|Разбей меня, и вспыхнет новое солнце. На миг.|обычный|
+# ===== поджигает (sets_fire) =====
+find.eternal_ember|уголь|вечный уголь|м|находка|3|да|sets_fire|portable magic burning warm light_source hidden|Я не гасну ни в воде, ни в снегу.|обычный|it_z_curse_ember
+weapon.flame_sword|меч|огненный меч|м|оружие|4|да|sets_fire|portable magic burning sharp light_source warm sinks|Чего я коснусь, то вспыхнет.|обычный|
+potion.dragonfire_flask|склянка|склянка драконьего огня|ж|зелье|3|да|sets_fire|portable magic liquid fragile warm burning|Разбей меня, и всё вокруг займётся огнём.|обычный|
+weapon.fire_arrow|стрела|огненная стрела|ж|оружие|2|да|sets_fire|portable burning sharp flammable light_source|Я лечу далеко и поджигаю, куда попаду.|обычный|
+relic.flame_ring|кольцо|кольцо пламени|с|реликвия|4|да|sets_fire|portable magic wearable golden warm affects_target|Щёлкни пальцами в кольце, и вспыхнет огонь.|обычный|
+# ===== замораживает (freezes) =====
+artifact.ice_fork|камертон|ледяной камертон|м|артефакт|3|да|freezes|portable magic musical rings audible fragile affects_all_near|Ударь мной о камень, и всё вокруг покроется льдом.|обычный|it_ice_fork
+artifact.frost_staff|посох|ледяной посох|м|артефакт|4|да|freezes|portable magic shiny reflective affects_target|На кого я укажу, тот застынет ледяной статуей.|обычный|
+potion.frost_potion|зелье|зелье стужи|с|зелье|2|да|freezes|portable magic liquid fragile affects_target|Плесни мной на реку, и по ней можно идти.|обычный|
+find.glacier_heart|сердце|сердце ледника|с|находка|5|да|freezes|portable magic shiny reflective sinks fragile|Где я лежу, там лёд не тает даже в огне.|обычный|
+weapon.frost_blade|клинок|морозный клинок|м|оружие|3|да|freezes|portable magic sharp shiny sinks rings affects_target|Кого я раню, тот примерзает к месту.|обычный|
+# ===== превращает другого (transforms) =====
+artifact.toad_wand|палочка|жабья палочка|ж|артефакт|3|да|transforms|portable magic fragile flammable affects_target|Кого я коснусь, тот станет жабой.|смешной|
+relic.gorgon_eye|глаз|глаз горгоны|м|реликвия|5|да|transforms|portable magic reflective fragile hidden affects_target|Кто посмотрит на меня, станет камнем.|обычный|
+armor.gold_glove|перчатка|золотая перчатка|ж|доспехи|4|да|transforms|portable magic wearable golden shiny affects_first_touch|Что я трону, станет золотом. Осторожно со своим носом.|смешной|
+potion.pig_potion|зелье|свиное зелье|с|зелье|2|да|transforms|portable magic drinkable liquid scented affects_drinker|Кто меня выпьет, захрюкает и станет свиньёй.|смешной|
+artifact.change_staff|посох|посох превращений|м|артефакт|4|да|transforms|portable magic enchanted flammable affects_target|Я превращаю врага в то, что ты назовёшь.|обычный|
+# ===== переносит (teleports) =====
+relic.return_ring|кольцо|кольцо возврата|с|реликвия|4|да|teleports|portable magic wearable shiny sinks affects_user|Поверни меня на пальце, и окажешься дома.|обычный|
+artifact.passage_scroll|свиток|свиток перехода|м|артефакт|3|да|teleports|portable magic written flammable cuttable affects_all_near|Прочти меня, и перенесёшься туда, где был вчера.|обычный|
+find.portal_stone|камень|камень портала|м|находка|4|да|teleports|portable magic sinks shiny affects_all_near|Положи меня на землю, и откроется проход к моему близнецу.|обычный|
+gear.travel_mirror|зеркальце|дорожное зеркальце|с|снаряжение|3|да|teleports|portable magic reflective fragile shiny affects_user|Шагни в меня, и выйдешь из любого другого зеркала.|обычный|
+artifact.magic_chalk|мелок|волшебный мелок|м|артефакт|3|да|teleports|portable magic written fragile affects_user|Нарисуй мной дверь, и она приведёт куда скажешь.|смешной|
+# ===== призывает (summons) =====
+artifact.forest_pipe|свирель|лесная свирель|ж|артефакт|3|да|summons|portable magic musical audible flammable affects_all_near|На мою песню сбегутся все звери леса.|обычный|it_z_forest_pipe
+relic.heroes_horn|рог|рог героев|м|реликвия|5|да|summons|portable magic audible rings golden shiny affects_all_near|Протруби в меня, и придут павшие герои.|обычный|it_horn
+gear.dragon_whistle|свисток|драконий свисток|м|снаряжение|4|да|summons|portable magic audible sinks hidden|Свистни в меня, и прилетит дракон. Но не обязательно добрый.|смешной|it_whistle
+artifact.summon_scroll|свиток|свиток призыва|м|артефакт|3|да|summons|portable magic written flammable cuttable|Прочти меня, и рядом встанет каменный страж.|обычный|
+find.necro_bone|кость|кость некроманта|ж|находка|3|да|summons|portable magic enchanted hidden sinks|Воткни меня в землю, и из неё полезут скелеты.|обычный|
+# ===== полёт (grants_flight) =====
+gear.flying_broom|метла|летучая метла|ж|снаряжение|3|да|grants_flight|portable magic flammable cuttable affects_user|Садись на меня, и полетим.|смешной|it_roof_broom
+potion.flight_potion|зелье|зелье полёта|с|зелье|3|да|grants_flight|portable magic drinkable liquid affects_drinker fragile|Кто меня выпьет, взлетит над крышами.|обычный|
+armor.griffin_cloak|плащ|плащ грифона|м|доспехи|4|да|grants_flight|portable magic wearable warm absorbent affects_user|Расправь меня, и я понесу тебя, как крылья.|обычный|
+gear.flying_carpet|ковёр|летающий ковёр|м|снаряжение|4|да|grants_flight|portable magic flammable absorbent cuttable affects_all_near|Я подниму троих и сундук в придачу.|обычный|
+relic.float_ring|кольцо|кольцо парения|с|реликвия|3|да|grants_flight|portable magic wearable shiny sinks affects_user|Кто меня наденет, не упадёт ни с какой башни.|обычный|
+# ===== изгоняет нежить (turns_undead) =====
+relic.dawn_mask|маска|маска рассвета|ж|реликвия|4|да|turns_undead|portable magic wearable light_source golden affects_all_near|Мёртвые не выносят моего взгляда.|обычный|it_z_dawn_mask
+potion.holy_water|вода|святая вода|ж|зелье|2|да|turns_undead|portable liquid drinkable fragile affects_target shiny|Плесни мной на мертвеца, и он упокоится.|обычный|
+weapon.silver_dagger|кинжал|серебряный кинжал|м|оружие|2|да|turns_undead|portable sharp shiny sinks reflective affects_target|Я раню тех, кого не берёт сталь.|обычный|
+artifact.dawn_bell|колокол|колокол рассвета|м|артефакт|4|да|turns_undead|portable magic rings audible sinks affects_all_near|На мой звон мёртвые ложатся обратно в могилы.|обычный|
+relic.holy_symbol|знак|священный знак|м|реликвия|3|да|turns_undead|portable magic wearable shiny golden light_source|Подними меня, и нежить отступит.|обычный|
+# ===== прочие решающие =====
+potion.tongues_potion|зелье|зелье языков|с|зелье|3|да|understands_beasts|portable magic drinkable liquid affects_drinker fragile|Кто меня выпьет, поймёт язык зверей и драконов.|обычный|it_interpreter_milk
+#
+# ===== МЕЛОЧИ: оружие =====
+weapon.steel_sword|меч|стальной меч|м|оружие|2|нет||portable sharp shiny sinks rings audible repairable||обычный|
+weapon.rusty_sword|меч|ржавый меч|м|оружие|1|нет||portable sharp sinks broken repairable evidence||смешной|
+weapon.wooden_sword|меч|деревянный меч|м|оружие|1|нет||portable flammable buoyant cuttable repairable||смешной|
+weapon.battle_axe|топор|боевой топор|м|оружие|2|нет||portable sharp sinks rings repairable||обычный|it_axe
+weapon.hunting_knife|нож|охотничий нож|м|оружие|1|нет||portable sharp sinks shiny repairable||обычный|it_knife
+weapon.dagger|кинжал|кинжал|м|оружие|1|нет||portable sharp sinks shiny hidden||обычный|
+weapon.spear|копьё|длинное копьё|с|оружие|1|нет||portable sharp flammable repairable cuttable||обычный|
+weapon.longbow|лук|длинный лук|м|оружие|2|нет||portable flammable repairable cuttable musical||обычный|
+weapon.crossbow|арбалет|гномий арбалет|м|оружие|2|нет||portable sharp repairable sinks audible||обычный|
+weapon.mace|булава|тяжёлая булава|ж|оружие|2|нет||portable sinks rings audible repairable||обычный|
+weapon.morningstar|моргенштерн|ржавый моргенштерн|м|оружие|2|нет||portable sharp sinks rings audible||обычный|
+weapon.sling|праща|кожаная праща|ж|оружие|1|нет||portable cuttable binding flammable hidden||обычный|
+weapon.orc_club|дубина|орочья дубина|ж|оружие|1|нет||portable flammable buoyant repairable scented||смешной|
+weapon.halberd|алебарда|стражницкая алебарда|ж|оружие|2|нет||portable sharp sinks shiny official||обычный|
+weapon.throwing_knives|нож|метательный нож|м|оружие|1|нет||portable sharp sinks shiny hidden||обычный|
+# ===== МЕЛОЧИ: доспехи =====
+armor.helmet|шлем|рыцарский шлем|м|доспехи|2|нет||portable wearable sinks shiny rings||обычный|
+armor.rusty_helmet|шлем|ржавый шлем|м|доспехи|1|нет||portable wearable sinks broken audible||смешной|
+armor.pot_helmet|котелок|котелок вместо шлема|м|доспехи|1|нет||portable wearable sinks container rings||смешной|it_pot
+armor.chainmail|кольчуга|старая кольчуга|ж|доспехи|2|нет||portable wearable sinks rings repairable||обычный|
+armor.leather_jacket|куртка|кожаная куртка|ж|доспехи|1|нет||portable wearable cuttable repairable absorbent||обычный|
+armor.gauntlet|перчатка|латная перчатка|ж|доспехи|2|нет||portable wearable sinks shiny rings||обычный|
+armor.knight_shield|щит|рыцарский щит|м|доспехи|2|нет||portable wearable sinks shiny reflective||обычный|
+armor.holed_shield|щит|щит с пробоиной|м|доспехи|1|нет||portable wearable broken repairable evidence||смешной|it_shield
+armor.travel_cloak|плащ|дорожный плащ|м|доспехи|1|нет||portable wearable absorbent flammable cuttable repairable||обычный|it_cloak
+armor.leather_belt|пояс|кожаный пояс|м|доспехи|1|нет||portable wearable binding cuttable repairable||обычный|
+# ===== МЕЛОЧИ: снаряжение =====
+gear.rope|верёвка|длинная верёвка|ж|снаряжение|1|нет||portable binding cuttable flammable repairable||обычный|it_rope
+gear.lantern|фонарь|масляный фонарь|м|снаряжение|1|нет||portable light_source fragile warm burning||обычный|it_lantern
+gear.torch|факел|смоляной факел|м|снаряжение|1|нет||portable burning light_source flammable warm scented||обычный|it_torch
+gear.candle|свеча|сальная свеча|ж|снаряжение|1|нет||portable burning light_source flammable scented||обычный|it_splint
+gear.flask|фляга|походная фляга|ж|снаряжение|1|нет||portable container watertight wearable repairable||обычный|it_flask
+gear.backpack|мешок|заплечный мешок|м|снаряжение|1|нет||portable container wearable absorbent cuttable repairable||обычный|
+gear.kingdom_map|карта|карта королевства|ж|снаряжение|2|нет||portable written flammable cuttable absorbent||обычный|
+gear.compass|компас|медный компас|м|снаряжение|2|нет||portable shiny fragile sinks hidden||обычный|
+gear.spyglass|труба|подзорная труба|ж|снаряжение|2|нет||portable reflective fragile shiny sinks||обычный|
+gear.flint|огниво|походное огниво|с|снаряжение|1|нет||portable sinks hidden warm evidence||обычный|
+gear.pickaxe|кирка|гномья кирка|ж|снаряжение|1|нет||portable sharp sinks rings repairable||обычный|it_shovel
+gear.rope_ladder|лестница|верёвочная лестница|ж|снаряжение|1|нет||portable binding flammable cuttable repairable||обычный|
+gear.grapnel|кошка|крюк-кошка|ж|снаряжение|1|нет||portable sharp sinks binding repairable||обычный|it_boat_hook
+gear.tent|палатка|походная палатка|ж|снаряжение|1|нет||portable flammable cuttable absorbent repairable||обычный|
+gear.saddle|седло|старое седло|с|снаряжение|1|нет||portable repairable cuttable absorbent scented||обычный|
+gear.whetstone|брусок|точильный брусок|м|снаряжение|1|нет||portable sinks hidden rings evidence||обычный|
+gear.trap|капкан|охотничий капкан|м|снаряжение|1|нет||portable sharp sinks rings hidden repairable||обычный|it_trap
+gear.net|сеть|рыбацкая сеть|ж|снаряжение|1|нет||portable binding cuttable repairable flammable||обычный|
+gear.blanket|одеяло|шерстяное одеяло|с|снаряжение|1|нет||portable warm absorbent flammable cuttable||обычный|
+gear.boat|лодка|старая лодка|ж|снаряжение|2|нет||buoyant flammable repairable watertight container||обычный|it_boat
+gear.chest|сундук|дубовый сундук|м|снаряжение|2|нет||portable container lockable locked repairable flammable||обычный|it_chest
+gear.casket|ларец|резной ларец|м|снаряжение|2|нет||portable container lockable locked shiny hidden||обычный|it_casket
+gear.rusty_key|ключ|ржавый ключ|м|снаряжение|1|нет||portable key sinks evidence hidden||обычный|it_key
+gear.bandage|бинт|льняной бинт|м|снаряжение|1|нет||portable healing binding absorbent cuttable flammable||обычный|it_wormwood_bandage
+gear.spellbook|учебник|учебник магии|м|снаряжение|2|нет||portable written flammable cuttable magic||смешной|
+gear.lute|лютня|старая лютня|ж|снаряжение|1|нет||portable musical audible repairable flammable||обычный|it_lute
+gear.drum|барабан|походный барабан|м|снаряжение|1|нет||portable musical audible repairable cuttable||обычный|it_tambourine
+gear.hunting_horn|рог|охотничий рог|м|снаряжение|1|нет||portable audible rings wearable musical||обычный|
+gear.cauldron|котёл|ведьмин котёл|м|снаряжение|2|нет||container watertight sinks warm scented||обычный|
+gear.mug|кружка|глиняная кружка|ж|снаряжение|1|нет||portable container watertight fragile sinks||обычный|it_jug
+gear.copper_cup|чаша|медная чаша|ж|снаряжение|1|нет||portable container watertight sinks reflective shiny||обычный|it_bowl
+gear.seal_ring|перстень|перстень с гербом|м|снаряжение|2|нет||portable wearable official evidence sinks shiny||обычный|it_stamped_seal
+gear.gold_ring|кольцо|золотое кольцо|с|снаряжение|2|нет||portable wearable shiny golden sinks transferable||обычный|
+gear.banner|знамя|знамя королевства|с|снаряжение|2|нет||portable flammable cuttable official shiny||обычный|
+gear.medal|медаль|медаль за отвагу|ж|снаряжение|2|нет||portable wearable shiny golden sinks official||смешной|
+# ===== МЕЛОЧИ: еда =====
+food.bread|хлеб|чёрный хлеб|м|еда|1|нет||portable edible cuttable scented warm||обычный|
+food.apple|яблоко|красное яблоко|с|еда|1|нет||portable edible cuttable scented buoyant||обычный|
+food.jerky|мясо|вяленое мясо|с|еда|1|нет||portable edible scented cuttable hidden||обычный|
+food.ham|окорок|жареный окорок|м|еда|1|нет||portable edible scented warm cuttable||обычный|
+food.cheese|сыр|головка сыра|ж|еда|1|нет||portable edible scented cuttable for_sale||обычный|it_cheese
+food.elven_bread|хлебец|эльфийский хлебец|м|еда|2|нет||portable edible cuttable scented magic||обычный|
+food.honey|мёд|горшочек мёда|м|еда|1|нет||portable edible sticky scented container||обычный|it_gingerbread
+food.pie|пирог|мясной пирог|м|еда|1|нет||portable edible scented warm cuttable||обычный|it_onion_pie
+food.ale|кружка|кружка эля|ж|еда|1|нет||portable drinkable liquid scented container||обычный|it_mead
+food.dwarf_beer|бочонок|бочонок гномьего пива|м|еда|2|нет||portable drinkable liquid container buoyant scented||смешной|
+food.dried_fish|рыба|сушёная рыба|ж|еда|1|нет||portable edible scented shiny cuttable||обычный|it_herring
+food.toadstool|поганка|бледная поганка|ж|еда|1|нет||portable edible poisonous fragile hidden||обычный|it_toadstool_cap
+# ===== МЕЛОЧИ: находки =====
+find.gold_pouch|мешочек|мешочек с золотом|м|находка|2|нет||portable container golden rings audible transferable||обычный|
+find.coin|монета|старая монета|ж|находка|1|нет||portable golden shiny sinks transferable||обычный|it_court_coin
+find.treasure_map|карта|карта сокровищ|ж|находка|2|нет||portable written flammable cuttable hidden||обычный|
+find.dragon_tooth|зуб|драконий зуб|м|находка|3|нет||portable sharp shiny sinks evidence||обычный|
+find.dragon_scale|чешуйка|драконья чешуйка|ж|находка|3|нет||portable shiny reflective sinks warm||обычный|
+find.orc_fang|клык|орочий клык|м|находка|1|нет||portable sharp evidence wearable sinks||смешной|
+find.goblin_skull|череп|гоблинский череп|м|находка|1|нет||portable fragile evidence container hidden||смешной|
+find.elven_brooch|брошь|эльфийская брошь|ж|находка|2|нет||portable wearable shiny golden sinks||обычный|
+find.broken_blade|обломок|обломок меча|м|находка|1|нет||portable sharp sinks broken evidence||обычный|
+find.griffin_feather|перо|перо грифона|с|находка|2|нет||portable buoyant flammable shiny hidden||обычный|
+find.gold_tooth|зуб|золотой зуб|м|находка|2|нет||portable golden shiny sinks evidence hidden||смешной|it_gold_tooth
+find.gem|камень|драгоценный камень|м|находка|3|нет||portable shiny reflective sinks transferable||обычный|
+find.old_letter|письмо|старое письмо|с|находка|1|нет||portable written flammable cuttable evidence||обычный|it_letter
+find.giant_button|пуговица|пуговица великана|ж|находка|2|нет||sinks shiny evidence rings golden||смешной|
