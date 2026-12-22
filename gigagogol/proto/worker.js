@@ -1,6 +1,6 @@
 // Рабочий поток прототипа: держит Python (Pyodide) и настоящий движок gigagogol/engine.py, чтобы страница не замирала.
 // Вход: сообщения {n, do, args} от index.html. Выход: {n, ok} | {n, error}; пока грузится — {load: 0..1}.
-// Файлы engine.txt, style.txt, bridge.txt, pack.txt, data.txt кладёт рядом build.py (это .py и .txt из репозитория под именами .txt).
+// Файлы engine.txt, style.txt, bridge.txt, pack.txt, data.txt, sounds.txt кладёт рядом build.py (это .py и .txt из репозитория под именами .txt).
 import { loadPyodide } from './py/pyodide.mjs';
 
 const ready = (async () => {
@@ -12,7 +12,7 @@ const ready = (async () => {
   const py = await loadPyodide({ indexURL: new URL('./py/', self.location.href).href, stdLibURL: URL.createObjectURL(new Blob([zip])) });
   postMessage({ load: 0.8 });
   py.FS.mkdirTree('/g/pack');
-  for (const [from, to] of [['engine', 'engine.py'], ['style', 'style.py'], ['bridge', 'bridge.py'], ['pack', 'pack/pack.txt'], ['data', 'pack/data.txt']]) {
+  for (const [from, to] of [['engine', 'engine.py'], ['style', 'style.py'], ['bridge', 'bridge.py'], ['pack', 'pack/pack.txt'], ['data', 'pack/data.txt'], ['sounds', 'pack/sounds.txt']]) {
     const r = await fetch(new URL(`./${from}.txt`, self.location.href));
     if (!r.ok) throw new Error(`нет файла ${from}`);
     py.FS.writeFile('/g/' + to, await r.text());

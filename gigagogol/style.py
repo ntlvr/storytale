@@ -9,18 +9,17 @@ import random
 import re
 
 CLEAN = 60          # с этого навыка текст не трогаем совсем
-RATE = 0.45         # доля слов с ошибкой при навыке 0 (больше — уже трудно читать)
+RATE = 0.28         # доля слов с ошибкой при навыке 0 (PV: ошибки «к месту», поэтому меньше трети)
 LOUD = 0.6          # сила порчи, с которой появляются капслок и склеенные предложения (навык примерно ниже 25)
-VOWELS = 'аеёиоуыэюя'
 
-# Ошибки «как слышится». Пара (что ищем, на что меняем); берём первую подошедшую к слову.
-SOUNDS = [(r'^что$', 'што'), (r'^чтобы$', 'штоб'), (r'^его$', 'ево'), (r'^сейчас$', 'щас'), (r'^очень$', 'ваще'),
-          (r'^теперь$', 'типерь'), (r'^никого$', 'никаво'), (r'^говорит$', 'грит'), (r'^вообще$', 'ваще'),
-          (r'ться$|тся$', 'ца'), (r'(?<=[а-яё]{2})ого$', 'ова'), (r'(?<=[а-яё]{2})его$', 'ево'), (r'жи', 'жы'), (r'ши', 'шы'),
-          (r'сч', 'щ'), (r'стн', 'сн'), (r'вств', 'ств'), (r'дц', 'ц'), (r'(?<=[а-яё]{2})ает$', 'аит'), (r'(?<=[а-яё])нн', 'н')]
+# Ошибки «как слышится» (PV 2026-12-22: «ВЕДРО спокойно станет ВИДРОМ, а СТИНУ никто не напишет»). Здесь только те, что верны
+# для любого слова; безударные гласные берём из словаря пакета sounds.txt (его считает tools/build_sounds.py по ударениям).
+SOUNDS = [(r'^что$', 'што'), (r'^чтобы$', 'штобы'), (r'^его$', 'ево'), (r'^него$', 'нево'), (r'^сейчас$', 'щас'), (r'^ничего$', 'ничево'),
+          (r'^никого$', 'никово'), (r'^конечно$', 'канешно'), (r'^вообще$', 'ваще'), (r'ться$|тся$', 'ца'), (r'(?<=[а-яё]{2})ого$', 'ова'),
+          (r'^сч', 'щ'), (r'стн', 'сн'), (r'вств', 'ств'), (r'дцат', 'цат')]
 VERB = r'(?:[аяуюеи]ет|[бвглмнрстчшжщ]ит|ёт|[уюая]т)$'   # похоже на глагол «он делает»: перед ним встаёт «типа»
 OPENERS = ['Ну кароч', 'Кароч', 'И тут', 'Ну и вот', 'Кароче']
-GLUE = [' и ', ' а ', ' и кароч ', ' ну и ']
+GLUE = [' и ', ' и кароч ', ' ну и ']
 
 
 def power(skill):
@@ -34,21 +33,15 @@ def names_of(lines):
     return {w.lower()[:max(3, len(w) - 2)] for w in found}
 
 
-def misspell(word, rnd):
-    """Одна ошибка в слове: сначала правила SOUNDS, иначе путаница гласной в первом слоге (цветы -> цвиты)."""
+def misspell(word, sounds):
+    """Одна ошибка в слове: сначала правила SOUNDS, потом словарь безударных гласных пакета. Незнакомое слово остаётся верным."""
     for pattern, wrong in SOUNDS:
         if re.search(pattern, word):
             return re.sub(pattern, wrong, word, count=1)
-    spots = [i for i, c in enumerate(word) if c in VOWELS]
-    # трогаем только слова от двух слогов и не последний слог: по окончаниям видно, кто кому что сделал
-    if len(spots) > 1 and len(word) > 4 and spots[0] > 0:
-        swap = {'о': 'а', 'е': 'и', 'я': 'и'}.get(word[spots[0]])
-        if swap:
-            return word[:spots[0]] + swap + word[spots[0] + 1:]
-    return word
+    return sounds.get(word, word)
 
 
-def spoil_line(line, force, names, rnd, start=False):
+def spoil_line(line, force, names, rnd, sounds, start=False):
     """Одна карточка -> она же в пересказе автора с силой порчи force (0..1). start = это первая карточка."""
     known = lambda w: any(w.lower().startswith(n) for n in names)
 
@@ -56,7 +49,7 @@ def spoil_line(line, force, names, rnd, start=False):
         w = m[0]
         if len(w) < 3 or known(w) or rnd.random() > RATE * force:
             return w
-        bad = misspell(w.lower(), rnd)
+        bad = misspell(w.lower(), sounds)
         return bad[:1].upper() + bad[1:] if w[0].isupper() else bad
 
     line = re.sub(r'[А-Яа-яЁё]+', word, line)
@@ -72,7 +65,7 @@ def spoil_line(line, force, names, rnd, start=False):
             line = line[:at] + 'типа ' + line[at:]
     if force > LOUD and rnd.random() < force * (0.9 if start else 0.45):
         first = re.match(r'[А-ЯЁа-яё]+', line)
-        if first:
+        if first and first[0].lower() not in ('но', 'и', 'а', 'ну', 'теперь', 'тут'):     # «Ну и вот но вот» никто не скажет
             line = (OPENERS[0] if start else rnd.choice(OPENERS)) + ' ' + (line if known(first[0]) else line[0].lower() + line[1:])
     if force > LOUD and rnd.random() < force * 0.4:
         line = line.upper()
@@ -81,10 +74,11 @@ def spoil_line(line, force, names, rnd, start=False):
     return line
 
 
-def spoil(lines, skill, seed=0):
-    """Вся книга. lines = чистые карточки, skill = навык Стиль 0..100, seed = чтобы книга всегда выходила одинаковой."""
+def spoil(lines, skill, seed=0, sounds={}):
+    """Вся книга. lines = чистые карточки, skill = навык Стиль 0..100, seed = чтобы книга всегда выходила одинаковой,
+    sounds = словарь ошибок пакета {слово: как слышится}."""
     force = power(skill)
     if not force:
         return lines
     rnd, names = random.Random(f'стиль {seed}'), names_of(lines)
-    return [spoil_line(l, force, names, rnd, i == 0) for i, l in enumerate(lines)]
+    return [spoil_line(l, force, names, rnd, sounds, i == 0) for i, l in enumerate(lines)]

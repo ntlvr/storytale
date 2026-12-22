@@ -13,16 +13,16 @@ SHELF = None                                             # создаёт start(
 ASK = {'герой': 'О ком книга?', 'беда': 'Что случилось?', 'враг': 'Кто злодей?', 'помощник': 'Кто пойдёт с героем?', 'сцена': 'Чем всё решится?'}
 
 
-def start(seed, memory, style):
+def start(seed, memory, style, plot):
     """Новая полка или полка из сохранения. memory = Shelf.past прошлого раза."""
     global SHELF
-    SHELF = engine.Shelf(PACK, seed, style=style, memory=memory)
+    SHELF = engine.Shelf(PACK, seed, style=style, plot=plot, memory=memory)
     return {'heroes': len(PACK.objects['герой'])}
 
 
-def ask(picks):
+def ask(picks, plot):
     """picks = [[категория, id], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, вариантов шесть."""
-    chosen = dict(picks)
+    chosen, SHELF.plot = dict(picks), plot               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
     if not picks:
         cat, ids = PACK.first, SHELF.options(PACK.first, {}, 6)
     else:
@@ -32,9 +32,9 @@ def ask(picks):
         for i in ids]}
 
 
-def write(picks, style):
+def write(picks, style, plot):
     """Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
-    SHELF.style = style
+    SHELF.style, SHELF.plot = style, plot
     cards, lines = SHELF.write([tuple(p) for p in picks])
     if cards is None:
         return {'error': 'Из таких выборов книга не собралась. Выбери что-нибудь другое.'}
@@ -43,7 +43,7 @@ def write(picks, style):
     hero = get('герой')
     return {'title': f"{hero['ярлык'].capitalize()} {hero['имя'].split('|')[0]}: {get('беда')['ярлык']}",
             'hero': hero.get('характер', ''), 'face': hero.get('основа', '').split(' ')[-1],
-            'enemy': get('враг')['полное'].split('|')[0], 'friend': get('помощник')['полное'].split('|')[0],
+            'enemy': get('враг')['полное'].split('|')[0], 'friend': get('помощник')['полное'].split('|')[0] if 'помощник' in ids else '',
             'lines': lines, 'key': ids['мечта'], 'memory': SHELF.past}
 
 

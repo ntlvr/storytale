@@ -64,6 +64,8 @@ class Pack:
         self.conf = next(f for c, _, f in sections if c == 'пакет')
         for name in self.conf.get('файлы', '').split():
             sections += (self._read_json if name.endswith('.json') else self._read)(self.folder / name)
+        ear = self.conf.get('слух')                      # словарь ошибок для низкого Стиля: пары «слово=как слышится» (style.py)
+        self.sounds = dict(p.split('=') for p in (self.folder / ear).read_text(encoding='utf-8').split()) if ear else {}
         self.letters, self.questions, self.events, self.objects = {}, {}, {}, {}
         special = {'буква': self.letters, 'вопрос': self.questions, 'событие': self.events, 'пакет': {}, 'объём': {}}
         for cat, ident, fields in sections:
@@ -654,8 +656,8 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None):
     ids = ids_of(pack, cards)
     by_letter = {l: ids[c['категория']] for l, c in pack.letters.items() if c.get('категория') in ids}
     form = form_of(pack, ids) if forms else ''
-    if style <= int(pack.conf.get('кратко_до', -1)):
-        form = 'кратко'                                  # слабый Стиль главнее
+    if not form and style <= int(pack.conf.get('кратко_до', -1)):
+        form = 'кратко'                                  # у книги со своей подачей фразы и так короткие, рубить нечего
     # секции [проще …] в пакете: слабый навык печатает вместо фразы объекта («вместо: Б.поле») простой «текст»
     plainer = {o['вместо']: o.get('текст', '') for o in pack.objects.get('проще', {}).values() if allowed(pack, o, skills)}
     lines, facts = [], set()
@@ -665,7 +667,7 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None):
         if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
         lines.append(render(pack, text, ids, facts, form, plainer))
-    return spoil(lines, style, seed)
+    return spoil(lines, style, seed, pack.sounds)
 
 
 def faces(pack, cards):
@@ -690,7 +692,7 @@ def annotate(pack, cards, lines):
     (с какой буквы, по какую, категория, id) по порядку, куски не пересекаются. Местоимения не помечаются.
     Ищем по падежам «полное» и «имя» прямо в готовой строке, а не при подстановке: в части фраз имя вписано словом, без буквы.
     Зовёт игра после Shelf.write(); текст самой сноски отдаёт note()."""
-    forms, rnd = {}, random.Random(0)
+    forms = {}
     for cat, ident in ids_of(pack, cards).items():
         o = pack.objects[cat][ident]
         for form in (o.get('полное', '') + '|' + o.get('имя', '')).split('|'):
@@ -698,7 +700,7 @@ def annotate(pack, cards, lines):
                 forms.setdefault(form.lower(), (cat, ident))
     rows = []
     for form in sorted(forms, key=len, reverse=True):    # длинные раньше: «имя с титулом» целиком, а не только имя
-        words = [{w, misspell(w, rnd)} for w in form.split()]     # слово могло быть испорчено Стилем (style.py)
+        words = [{w, misspell(w, pack.sounds)} for w in form.split()]     # слово могло быть испорчено Стилем (style.py)
         rows.append((re.compile(r'\b' + r'\s+'.join('(?:' + '|'.join(map(re.escape, sorted(w))) + ')' for w in words) + r'\b', re.I), forms[form]))
     out = []
     for line in lines:

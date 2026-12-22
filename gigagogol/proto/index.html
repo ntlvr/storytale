@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Чернила: фэнтези</title>
-<meta name="claude:search" content="Прототип генератора фэнтези-историй на русском. Игрок выбирает героя и отвечает на два вопроса, движок пишет книгу из 12 коротких карточек. Полка помнит прошлые книги, книгам можно ставить оценки. Белый лист бумаги на бордовом столе.">
+<meta name="claude:search" content="Прототип генератора фэнтези-историй на русском. Игрок выбирает героя и отвечает на два вопроса, движок пишет книгу из 6, 9 или 12 коротких карточек. Полка помнит прошлые книги, книгам можно ставить оценки. Белый лист бумаги на бордовом столе.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=PT+Sans:wght@400;700&display=swap">
 <style>
 /* Стол бордовый, лист белый, действие жёлтое. Тема одна на оба режима: это стол писателя, а не панель. */
@@ -56,13 +56,13 @@ progress{width:100%;height:12px;accent-color:var(--go)}
 /* Страница прототипа. Сама ничего не сочиняет: спрашивает worker.js (там движок) и рисует ответ.
    Состояние S целиком лежит в localStorage: полка движка (memory), книги с оценками, текущие выборы. */
 const KEY='chernila-fantasy-1';
-let S={memory:[],books:[],picks:[],labels:[],style:100,seed:Date.now()%1e6};
+let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,seed:Date.now()%1e6};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const $=id=>document.getElementById(id), main=$('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
-/* Портреты шести лиц: ключ = «основа: лицо …» героя в пакете */
+/* Портреты: ключ = «основа: лицо …» героя в пакете. Последние четыре ждут своих героев (heroes.txt) */
 const eyes=(y=52,a=38,b=62)=>`<circle cx="${a}" cy="${y}" r="4"/><circle cx="${b}" cy="${y}" r="4"/>`;
 const FACE={
 курт:`<path fill="#e8b04a" d="M10 38h80l-14-10Q50 4 24 28z"/><circle cx="50" cy="54" r="26" fill="#f2c9a5"/><path fill="#e8b04a" d="M10 38h80v6H10z"/>${eyes(54)}<ellipse cx="78" cy="82" rx="18" ry="14" fill="#f39aa8"/><ellipse cx="78" cy="85" rx="7" ry="5" fill="#d9707f"/><path d="M40 67q10 7 20 0" fill="none" stroke="#1d1416" stroke-width="3"/>`,
@@ -70,7 +70,11 @@ const FACE={
 финн:`<path fill="#3f4fb5" d="M50 2 22 40h56z"/><path fill="#2c3a91" d="M12 38h76v8H12z"/><circle cx="50" cy="60" r="24" fill="#f2c9a5"/><path fill="#ffc928" d="m50 16 3 7 7 .5-5.500 4.500 2 7-6.500-4-6.500 4 2-7-5.500-4.500 7-.5z"/>${eyes(58)}<path d="M42 72h16" stroke="#1d1416" stroke-width="3"/>`,
 грета:`<path fill="#a3202e" d="M20 50Q18 16 50 16t30 34v34H20z"/><circle cx="50" cy="54" r="25" fill="#f0c3a0"/><path fill="#8a97a3" d="M22 46Q24 14 50 14t28 32H56l-6 18-6-18z"/>${eyes(56)}<path d="M42 72q8 3 16 0" fill="none" stroke="#1d1416" stroke-width="3"/>`,
 зикка:`<path fill="#7fae3f" d="M28 50 0 34l26 34zM72 50l28-16-26 34z"/><circle cx="50" cy="56" r="27" fill="#93c24c"/><path fill="#3a2350" d="M22 50Q24 20 50 18t28 32q-28-14-56 0z"/><path d="M36 54h12M52 54h12" stroke="#fff" stroke-width="9" stroke-linecap="round"/>${eyes(55,42,58)}<path d="M38 71q12 9 24 0" fill="none" stroke="#1d1416" stroke-width="3"/>`,
-ург:`<circle cx="50" cy="50" r="36" fill="#5f8f4a"/><path d="M28 40l16 5M72 40l-16 5" stroke="#1d1416" stroke-width="5"/>${eyes(52)}<path fill="#4b7539" d="M28 64h44v14Q50 92 28 78z"/><path fill="#fff" d="m32 68 5-16 5 16zM58 68l5-16 5 16z"/>`};
+ург:`<circle cx="50" cy="50" r="36" fill="#5f8f4a"/><path d="M28 40l16 5M72 40l-16 5" stroke="#1d1416" stroke-width="5"/>${eyes(52)}<path fill="#4b7539" d="M28 64h44v14Q50 92 28 78z"/><path fill="#fff" d="m32 68 5-16 5 16zM58 68l5-16 5 16z"/>`,
+лиана:`<path fill="#f3e3a1" d="M22 96Q14 14 50 12t28 84z"/><path fill="#f4d3b4" d="M28 52 6 34l20 32zM72 52l22-18-20 32z"/><circle cx="50" cy="52" r="24" fill="#f4d3b4"/><path fill="#f3e3a1" d="M26 48Q30 22 50 22t24 26Q56 40 50 28 44 40 26 48z"/><path fill="none" stroke="#2f8f5b" stroke-width="4" d="M27 38q23-10 46 0"/>${eyes(54)}<path d="M36 47h10M54 47h10M42 68h16" stroke="#1d1416" stroke-width="3"/>`,
+гык:`<path fill="#8d99a6" d="M4 30Q50-14 96 30v12H80Q50 14 20 42H4z"/><path stroke="#5f6b76" stroke-width="3" d="M30 12v14M50 7v14M70 12v14"/><circle cx="50" cy="62" r="32" fill="#7d8f6a"/><path fill="#66774f" d="M40 58h20v14q-10 8-20 0z"/><circle cx="36" cy="54" r="7" fill="#fff"/><circle cx="66" cy="54" r="7" fill="#fff"/><circle cx="39" cy="55" r="3"/><circle cx="63" cy="52" r="3"/><path d="M34 80q16 8 32 0" fill="none" stroke="#1d1416" stroke-width="3"/>`,
+люциан:`<circle cx="50" cy="54" r="26" fill="#f2c9a5"/><path fill="#7a4a21" d="M22 56Q20 26 50 26t28 30q-8-16-28-16T22 56z"/><path fill="#8a2c7c" d="M16 34Q46 6 86 26L74 38Q46 26 22 42z"/><path fill="#ffc928" d="M76 28Q90 2 98 6 96 20 82 32z"/><path d="M34 53q5-5 10 0M56 53q5-5 10 0" fill="none" stroke="#1d1416" stroke-width="3"/><ellipse cx="50" cy="70" rx="8" ry="7" fill="#7d1f2a"/>`,
+годрик:`<path fill="#a3202e" d="M46 14Q50-6 78 4 62 8 56 20z"/><path fill="#9aa7b3" d="M18 90V48Q18 12 50 12t32 36v42z"/><path fill="#6d7a86" d="M46 12h8v78h-8z"/><path fill="#1d1416" d="M24 44h52v14H24z"/><circle cx="38" cy="51" r="4" fill="#fff"/><circle cx="62" cy="51" r="4" fill="#fff"/><path d="M30 70v10M38 70v10M62 70v10M70 70v10" stroke="#1d1416" stroke-width="4"/>`};
 const face=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${FACE[k]||''}</svg>`;
 
 /* Связь с движком: каждому вопросу номер, ответ приходит с тем же номером */
@@ -87,27 +91,31 @@ const fail=t=>{main.innerHTML=`<h2>Не получилось</h2><p>${esc(t)}</p
 const busy=t=>{main.innerHTML=`<h2>${t}</h2>${loaded<1?`<progress max="1" value="${loaded}"></progress><p>Первый раз загружается около 12 МБ, дальше быстрее.</p>`:''}`};
 const tab=name=>{for(const t of['new','shelf'])$('tab-'+t).setAttribute('aria-pressed',t===name);$('tab-shelf').textContent=`Полка: ${S.books.length}`};
 
+/* Навыки автора. Сюжет решает, сколько карточек в книге (границы 31 и 70 = [объём] в pack.txt), Стиль = как она написана */
+const level=k=>S[k]+(k==='plot'?`: ${S.plot<31?6:S.plot<70?9:12} карточек`:'');
+const slider=(k,name)=>`<label>${name} <input type="range" id="${k}" min="0" max="100" step="10" value="${S[k]}"><span id="${k}-v">${level(k)}</span></label>`;
+
 /* Вопросы: герой, потом два разных. Ответы копятся в S.picks, после третьего пишем книгу */
 let turn=0;                                  // чтобы запоздавший ответ не перерисовал уже другой экран
 async function ask(){
   tab('new'); const me=++turn; busy(loaded<1?'Точу перо':'Думаю');
   try{
     if(S.picks.length>2)return await write(me);
-    const q=await call('ask',S.picks); if(me!==turn)return;
+    const q=await call('ask',S.picks,S.plot); if(me!==turn)return;
     if(!q.options.length)return await write(me);
     main.innerHTML=`${S.labels.length?`<p class="picked">${esc(S.labels.join(', '))}</p>`:''}<h2>${esc(q.title)}</h2>
       <div class="grid ${S.picks.length?'plain':''}">${q.options.map((o,i)=>`<button data-i="${i}">${S.picks.length?'':face(o.face)}${esc(S.picks.length?o.label[0].toUpperCase()+o.label.slice(1):o.label[0].toUpperCase()+o.label.slice(1)+' '+o.name)}</button>`).join('')}</div>
-      <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':`<label>Стиль автора <input type="range" id="style" min="0" max="100" step="10" value="${S.style}"><span id="style-v">${S.style}</span></label>`}</div>`;
+      <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')}</div>`;
     const pick=o=>{S.picks.push([q.cat,o.id]);S.labels.push(S.picks.length>1?o.label:o.label+' '+o.name);save();ask()};
     main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(q.options[b.dataset.i]));
     $('any').onclick=()=>pick(q.options[Math.random()*q.options.length|0]);
     if($('back'))$('back').onclick=()=>{S.picks=[];S.labels=[];save();ask()};
-    if($('style'))$('style').oninput=e=>{S.style=+e.target.value;$('style-v').textContent=S.style;save()};
+    for(const k of['plot','style'])if($(k))$(k).oninput=e=>{S[k]=+e.target.value;$(k+'-v').textContent=level(k);save()};
   }catch(e){if(me===turn)fail(e.message)}
 }
 async function write(me){
   busy('Пишу книгу');
-  const b=await call('write',S.picks,S.style);
+  const b=await call('write',S.picks,S.style,S.plot);
   S.picks=[];S.labels=[];
   if(b.error){save();return fail(b.error)}
   S.memory=b.memory;delete b.memory;S.books.push(b);save();
@@ -115,7 +123,7 @@ async function write(me){
 }
 function show(i){
   turn++; tab(i===S.books.length-1?'new':'shelf'); const b=S.books[i];
-  main.innerHTML=`<article><header>${face(b.face)}<div><h2>${esc(b.title)}</h2><p>Книга ${i+1}. ${esc((b.hero?b.hero[0].toUpperCase()+b.hero.slice(1)+'. ':'')+'Злодей: '+b.enemy+'. Помощник: '+b.friend+'.')}</p></div></header>
+  main.innerHTML=`<article><header>${face(b.face)}<div><h2>${esc(b.title)}</h2><p>Книга ${i+1}. ${esc((b.hero?b.hero[0].toUpperCase()+b.hero.slice(1)+'. ':'')+'Злодей: '+b.enemy+'.'+(b.friend?' Помощник: '+b.friend+'.':''))}</p></div></header>
     <ol>${b.lines.map(l=>`<li><span>${esc(l)}</span></li>`).join('')}</ol>
     <div class="marks"><b>Твоя оценка</b><div>${[...Array(10)].map((_,k)=>`<button data-m="${k+1}" aria-pressed="${b.mark===k+1}">${k+1}</button>`).join('')}</div></div></article>
     <div class="row"><button class="go" id="next">Ещё книгу</button><button class="ghost" id="copy">Скопировать книгу</button></div>`;
@@ -131,10 +139,10 @@ function shelf(){
   main.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>show(+x.dataset.b));
   if($('all'))copy('all',()=>S.books.map(text).join('\n\n'));
   if($('wipe'))$('wipe').onclick=e=>{const t=e.target;if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно? Все книги пропадут';return}
-    S={...S,memory:[],books:[],picks:[],labels:[],seed:Date.now()%1e6};save();call('start',S.seed,[],S.style);shelf()};
+    S={...S,memory:[],books:[],picks:[],labels:[],seed:Date.now()%1e6};save();call('start',S.seed,[],S.style,S.plot);shelf()};
 }
 $('tab-new').onclick=ask; $('tab-shelf').onclick=shelf;
-call('start',(S.seed+S.books.length)%1e6,S.memory,S.style).catch(e=>fail(e.message));
+call('start',(S.seed+S.books.length)%1e6,S.memory,S.style,S.plot).catch(e=>fail(e.message));
 ask();
 }
 </script></body></html>

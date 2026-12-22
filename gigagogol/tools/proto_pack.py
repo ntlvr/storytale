@@ -8,6 +8,7 @@
   беда      — без «кроме: стержень» и с целью врага;   враг — со «слугами»;   помощник — с полем «идёт»;   вещи, облики, отказы не нужны.
 """
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -67,6 +68,7 @@ def write(folder):
     text += '[вопрос беда]\nдальше: помощник сцена\n[вопрос враг]\nдальше: помощник сцена\n[вопрос помощник]\nобъём: середняк мастер\nдальше: беда враг сцена\n[вопрос сцена]\nдальше: помощник враг беда\n'
     (folder / 'pack.txt').write_text(text, encoding='utf-8')
     (folder / 'data.txt').write_text(''.join(s[2] for s in rows), encoding='utf-8')
+    shutil.copy(SRC / 'sounds.txt', folder / 'sounds.txt')
     return count
 
 

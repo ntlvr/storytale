@@ -1,5 +1,7 @@
-"""Проверка GigaGogol. Запуск: python3 check.py [папка пакета] (около трёх минут на 4 ядрах). Ничего не меняет, только печатает отчёт.
-Папка нужна, чтобы проверить копию пакета с новыми данными, не трогая репозиторий.
+"""Проверка GigaGogol. Ничего не меняет, только печатает отчёт. Запуск:
+  python3 check.py стержни   — только книги на стержне (их показывает прототип), около двух минут: функция cores();
+  python3 check.py           — всё; перебор — ещё и полный перебор выборов игрока (очень долго).
+Если добавить путь к папке пакета, проверим её: удобно для копии с новыми данными.
 Что проверяет:
   1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
   2 второй пакет   — то же ядро собирает книги другого жанра;
@@ -8,6 +10,7 @@
   6 memory         — похожи ли соседние книги глазами читателя;  7 one_skill — короткие книги новичка и середняка;
   4 shelves        — полки по 10 книг подряд: повторы, лимиты слов, судьбы лиц, пустые подстановки."""
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -17,7 +20,7 @@ from pathlib import Path
 from engine import annotate, Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS, loose
 
 ROOT = Path(__file__).parent
-FANTASY = Pack(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'packs' / 'fantasy')
+FANTASY = Pack(next((a for a in sys.argv[1:] if Path(a).is_dir()), ROOT / 'packs' / 'fantasy'))
 MAX_WORDS, MAX_EDGE = 21, 30        # слов в карточке; во вступлении и эпилоге больше (просьба PV)
 SHELVES, BOOKS = 40, 10
 
@@ -270,6 +273,49 @@ def memory(shelves):
     print('   по ячейкам, % соседних пар:', {s: v * 100 // n for s, v in sorted(spots.items())})
 
 
+def rooted():
+    """Растёт ли победа стержня из черты (PV, книга на 9/10: чем герой навредил себе, тем же и спасся).
+    Грубо, но без пропусков: в каждой «победа.<сцена>» должно быть хоть одно значимое слово из черты, клятвы или помехи, иначе герой
+    побеждает тем, чего читатель ещё не видел. -> список «мечта сцена» для глаз человека."""
+    import pymorphy3
+    morph, out = pymorphy3.MorphAnalyzer(), []
+    words = lambda t: {p.normal_form for w in re.findall(r'[а-яё]{3,}', re.sub(r'[{<].*?[}>]', ' ', t).lower())
+                       for p in [morph.parse(w)[0]] if p.tag.POS in ('NOUN', 'VERB', 'INFN', 'ADJF', 'GRND')}
+    names = {w.lower() for o in FANTASY.objects['герой'].values() for w in re.findall(r'[а-яё]{3,}', o.get('имя', '').lower())}
+    for name, o in FANTASY.objects['мечта'].items():
+        if 'за_награду' in o:
+            known = set().union(*(words(v) for k, v in o.items() if k.startswith(('черта', 'клятва', 'помеха')))) - {morph.parse(n)[0].normal_form for n in names}
+            out += [f'{name} {k[7:]}' for k, v in o.items() if k.startswith('победа.') and not words(v) & known]
+    return out
+
+
+def cores():
+    """Книги на стержне: каждая черта × каждая беда × 3 жребия. Печатает ошибки и то, что не выпало ни разу. -> число ошибок."""
+    obj, rnd, bad, seen, count = FANTASY.objects, random.Random(1), Counter(), Counter(), 0
+    alone, helpers = Counter(), [k for k, o in obj['помощник'].items() if 'идёт' in o]
+    for name, o in obj['мечта'].items():
+        for trouble in obj['беда'] if 'сцепка' in o else ():
+            if 'цель_врага' not in obj['беда'][trouble]:         # беда только для обычных книг
+                continue
+            for _ in range(3):
+                cards = build(FANTASY, {'герой': o['чья'], 'мечта': name, 'беда': trouble, 'помощник': rnd.choice(helpers)}, rnd.random())
+                if not cards:
+                    alone[f'{name} {trouble}'] += 1
+                    continue
+                count += 1
+                ids, lines = ids_of(FANTASY, cards), tell(FANTASY, cards)
+                seen.update([x['id'] for x in cards] + ['враг ' + ids['враг']])
+                friend = obj['помощник'][ids['помощник']]['имя'].split('|')
+                bad.update(map(str, props(cards, lines) + from_nowhere(cards) + replay(cards, []) + [f"без опоры {x['id']}" for x in loose(FANTASY, cards)]
+                               + ([] if any(f in ' '.join(lines[8:]) for f in friend) else ['помощник пропал: ' + cards[9]['id']])
+                               + (['пустая подстановка'] if re.search(r'[{}<>|]', ' '.join(lines)) else [])))
+    print(f'Стержни: книг {count}, врагов {sum(k.startswith("враг ") for k in seen)}, ошибки:', dict(bad) or 'нет')
+    print('   не собралось:', dict(alone) or 'всё собралось')
+    print('   ни разу не выпало:', [k for k, x in FANTASY.events.items() if k.startswith(('путь_', 'награда_', 'враг_участь')) and 'новичок' not in x.get('объём', '') and k not in seen] or 'всё выпадает')
+    print('   победа не из черты (посмотреть глазами):', rooted() or 'нет')
+    return sum(bad.values())
+
+
 def control():
     """Собирает контрольные книги (packs/fantasy/control.txt) по тем же событиям, что видел PV.
     -> {книга: [(номер, было, стало)] изменённых карточек + ошибки сборки}."""
@@ -285,6 +331,8 @@ def control():
 
 
 def main():
+    if 'стержни' in sys.argv:
+        return bool(cores())
     print('1. Слова пакетов в ядре:', core_is_clean() or 'нет')
     noir = Pack(ROOT / 'packs' / 'test_noir')
     s = Shelf(noir, 1)
