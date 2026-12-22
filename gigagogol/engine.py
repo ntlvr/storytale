@@ -334,6 +334,14 @@ def allowed(pack, fields, skills):
     return low <= pack.skill(name, skills) <= high
 
 
+def eager(pack, raw, skills):
+    """Поле события «охотно: имя от-до число»: при таком уровне навыка автора событие берут охотнее на столько (вычитается из «штраф»).
+    В отличие от «навык» это не запрет: если без события книга не сходится или у объекта своя особая фраза, пройдёт и другое.
+    -> число (0, если поля нет или уровень не тот). Зовёт available()."""
+    span, _, much = raw.get('охотно', '').rpartition(' ')
+    return float(much) if span and allowed(pack, {'навык': span}, skills) else 0
+
+
 def available(pack, fixed, plot=100, skills=None):
     """Кандидаты на каждую ячейку при уже выбранных объектах fixed={категория: id} и навыке Сюжет plot.
     Поле события «объём» = в книгах какого объёма оно бывает (нет поля = в любых).
@@ -369,7 +377,7 @@ def available(pack, fixed, plot=100, skills=None):
         if None not in got:
             full = ' '.join([x['text']] + got)
             opens = re.sub(ACTOR, '', re.sub(REF, lambda m: pack.phrase(m[1], ids) or '' if m[1][0] in ids else '', x['text'])).strip().lower()
-            dom[x['step']].append({**x, 'opens': opens, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
+            dom[x['step']].append({**x, 'dear': x['dear'] - eager(pack, x['raw'], skills), 'opens': opens, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
     return dom
 
 
@@ -1020,6 +1028,8 @@ class Shelf:
             if cards is None:
                 break
             same = self.common(cards)
+            if any(push.get(f'{c}:{i}', 0) >= 2 * FAR for c, i in ids_of(self.pack, cards).items()):
+                same = (same[0] + STEPS, same[1])        # объект прошлой книги (kind()) всё-таки пролез: такая книга хуже любой другой, пробуем ещё
             stale += 1
             if best is None or same[0] < best[0][0]:
                 best, stale = (same, cards), 0

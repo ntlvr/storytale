@@ -18,6 +18,12 @@ def start(seed, memory, style, plot):
     return {'heroes': len(PACK.objects['герой'])}
 
 
+def talents(skills):
+    """Навыки с ползунков страницы -> полка. skills = {'spark': Креативность, 'people': Персонажи}, оба 0..100. Имя «персонажи» знает
+    только пакет (pack.txt «навыки»). Диалогов здесь нет, пока в книгах на стержне им нечего менять."""
+    SHELF.spark, SHELF.skills = skills.get('spark', 50), {'персонажи': skills.get('people', 50)}
+
+
 def plot_for(plot, sad):
     """Галочка «Без хороших концовок» (sad): полка берёт только концы рода «цена». У новичка (6 карточек) таких нет, поэтому книга
     вырастает до самого короткого объёма, где они есть: границы из [объём …], рода из «доля_родов» в pack.txt. -> навык Сюжет для движка."""
@@ -26,9 +32,10 @@ def plot_for(plot, sad):
     return max(plot, min(int(dict(PACK.volumes)[v]['от']) for v in able)) if sad else plot
 
 
-def ask(picks, plot, sad=False):
+def ask(picks, plot, sad=False, skills={}):
     """picks = [[категория, id, выпало ли само], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, и показываем всех.
     phrase = фраза-синопсис с пропуском: [[категория, слова перед куском, кусок или null], …] (engine.premise()); piece = чем вариант заполнит пропуск."""
+    talents(skills)                                      # от Креативности зависит, что предлагают
     chosen, SHELF.plot, auto = {p[0]: p[1] for p in picks}, plot_for(plot, sad), None               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
     if not picks:
         cat, ids = PACK.first, SHELF.options(PACK.first, {}, len(PACK.objects[PACK.first]))   # все герои сразу
@@ -41,8 +48,9 @@ def ask(picks, plot, sad=False):
         for i in ids]}
 
 
-def write(picks, style, plot, adult=True, sad=False):
+def write(picks, style, plot, adult=True, sad=False, skills={}):
     """adult = галочка «без цензуры», sad = «без хороших концовок» (plot_for). Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
+    talents(skills)
     SHELF.style, SHELF.plot, SHELF.adult = style, plot_for(plot, sad), adult
     cards, lines = SHELF.write([tuple(p) for p in picks])
     if cards is None:
