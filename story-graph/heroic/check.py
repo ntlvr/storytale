@@ -1,45 +1,57 @@
 #!/usr/bin/env python3
-"""Проверка пакета и ядра. Берёт World, plans, play, tell, shelf из engine.py, печатает цифры.
+"""Проверка пакета и ядра. Перебирает ВСЕ истории, какие возможны, и требует бюджет PV (шапка pack.txt).
 
-1. Полнота: у каждого существа есть умение каждого героя и последствие, у каждого слуха есть исход.
-2. Все истории, какие вообще возможны, собираются в 12 строк без дыр и лишних скобок.
-3. Полки по 5 книг: сколько общих фраз у соседних книг и какие формы выпадают.
-Запуск: python3 check.py"""
+Берёт из engine.py World, plans, play, tell, cast, shelf. Бюджет меряется по готовому тексту, а не по плану:
+лишнее существо или вещь в самой фразе тоже считается нарушением. Запуск: python3 check.py"""
 from collections import Counter
-from itertools import combinations
 
-from engine import World, plans, play, shape, shelf, tell
+from engine import World, cast, plans, play, shelf, tell
 
+MAX_WORDS, MAX_MEAN, MAX_CAST = 18, 14, 5  # бюджет: слов в пункте, слов в среднем, действующих лиц
 w = World()
-for b in w.kind['beast']:
-    for h in w.kind['hero']:
-        assert f'skill.{b}.{h}' in w.txt and f'after.{b}.{h}' in w.txt, (b, h)
-    for x in w.under(f'rumor.{b}'):
-        assert w.sign.get(f'use.{b}.{x}') in ('+', '-'), (b, x)
-    assert f'back.{b}' in w.txt and f'arrive.{b}' in w.txt, b
 
-total, forms, long, fixes = Counter(), Counter(), Counter(), Counter()
+
+def words(line):
+    """Число слов: тире и прочие знаки отдельно не считаются."""
+    return sum(any(c.isalpha() for c in x) for x in line.split())
+
+
+def stem(name):
+    """Основа имени, по которой его видно в любом падеже: «водяного» и «водяной» -> «водян»."""
+    return name.lower()[:max(3, len(name) - 2)]
+
+
+bad, n, means, forms = Counter(), 0, [], Counter()
+names = {i: stem(w.ent[i][1][0]) for k in ('beast', 'helper', 'thing', 'hero') for i in w.kind[k]}
 for h in w.kind['hero']:
-    for g in w.kind['goal']:
-        for p in plans(w, h, g):
+    for z in w.kind['goal']:
+        for p in plans(w, h, z):
             for s in play(w, p):
                 out = tell(w, s)
-                assert len(out) == 12
+                n += 1
+                forms[s['kind']] += 1
+                people, things = cast(s)
+                if len(people) > MAX_CAST or len(things) > 1 or len(out) != 12:
+                    bad['состав', h] += 1
+                size = [words(x) for x in out]
+                means.append(sum(size) / 12)
+                if means[-1] > MAX_MEAN:
+                    bad['среднее', h] += 1
                 for i, line in enumerate(out, 1):
-                    assert not set('{}[]|') & set(line) and '  ' not in line, line
-                    long[i] = max(long[i], len(line.split()))
-                total[h, g] += 1
-                forms[shape(s)] += 1
-                fixes[s['helper']] += 1
-print('историй всего', sum(total.values()), 'на пару герой+цель от', min(total.values()), 'до', max(total.values()))
-print('формы', dict(forms), '\nпомощники', dict(fixes), '\nсамая длинная карточка, слов', dict(long))
-
-same, pairs, seen = Counter(), 0, Counter()
-for seed in range(200):
-    books = shelf(w, seed, 5)
-    seen.update(shape(s) for s in books)
-    for a, b in combinations([tell(w, s) for s in books], 2):
-        same[len(set(a) & set(b))] += 1
-        pairs += 1
-print('одинаковых карточек у двух книг одной полки', {k: f'{v / pairs:.0%}' for k, v in sorted(same.items())})
-print('формы на полках', dict(seen))
+                    if size[i - 1] > MAX_WORDS:
+                        bad['длинно', line] += 1
+                    if set('{}[]|') & set(line) or '  ' in line:
+                        bad['дыра', line] += 1
+                    low = [t.strip('«».,!?:—') for t in line.lower().split()]
+                    for i2, st in names.items():
+                        if i2 not in people | things and any(t.startswith(st) for t in low):
+                            bad['чужой', i2, line] += 1
+print('историй', n, dict(forms), 'слов на пункт: в среднем', round(sum(means) / n, 1), 'максимум по книге', round(max(means), 1))
+for k, v in bad.most_common(40):
+    print('НАРУШЕНИЕ', v, *k)
+rep = Counter()
+for seed in range(20):
+    b = shelf(w, seed, 5)
+    rep[len({s['foe'] for s in b})] += 1
+print('разных главных противников на 5 книг', dict(rep))
+raise SystemExit(bool(bad))
