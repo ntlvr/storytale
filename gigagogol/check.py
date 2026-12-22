@@ -34,14 +34,17 @@ def core_is_clean():
             for ident, o in table.items():
                 words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
         words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
-    # долг, ружьё, вопрос и ответ — префиксы языка ядра, вид — поле события; ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
-    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'проще', 'вместо', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
+    # долг, ружьё, вопрос и ответ — префиксы языка ядра, вид — поле события, кроме — поле запрета (и падеж имени Кром); ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
+    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'кроме', 'проще', 'вместо', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
 
 
 def gaps():
     """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
     out, obj = [], FANTASY.objects
     for h, o in obj['герой'].items():
+        own = [d for d in obj['мечта'].values() if h in d['чья'].split()]
+        if own and all('сцепка' in d for d in own):      # у характера только стержни: фразы обычных книг ему не нужны
+            continue
         miss = [k for k in ('имя', 'род', 'ярлык', 'кратко.беда', 'реакция') if k not in o]
         miss += ['с_вещью'] if 'с_вещью' not in o and 'бесстрашный' not in o.get('факты', '') else []
         miss += ['мечты'] if not any(h in d['чья'].split() for d in obj['мечта'].values()) else []
@@ -218,7 +221,7 @@ def one_life(job):
     s = Shelf(FANTASY, seed, 100, 100, spark)
     books = [s.auto() for _ in range(50)]
     s = Shelf(FANTASY, seed, 100, 100, spark, json.loads(json.dumps(s.past)))    # память пережила сохранение игры
-    combos = Counter(tuple(b['ids'].get(c) for c in FANTASY.conf['не_повторять'].split()) for b in s.past)
+    combos = Counter(tuple(b['ids'].get(c) for c in FANTASY.conf['не_повторять'].split(',')[0].split()) for b in s.past)
     seen = [looks(b[1]) for b in books]
     near = [len(a & b) for a, b in zip(seen, seen[1:])]
     far = [max(len(a & b) for b in seen[:i]) for i, a in enumerate(seen) if i]
@@ -290,7 +293,9 @@ def main():
 
     print('   не хватает фраз:', gaps() or 'всё на месте', '| прямая речь в пакете:', speech() or 'нет')
     with Pool() as pool:
-        res = pool.map(one_hero, FANTASY.objects['герой'], 1)
+        # полный перебор «герой × вопрос × вопрос» растёт вместе с числом врагов и помощников (на 21 × 24 больше 20 минут), поэтому только
+        # по просьбе: check.py перебор. Игрока и без него защищает Shelf.options(): вариант предлагают, если книга с ним собралась
+        res = pool.map(one_hero, FANTASY.objects['герой'], 1) if 'перебор' in sys.argv else [(0, [], [])]
         shelves = pool.map(one_shelf, range(SHELVES), 1)
         long_shelves = pool.map(one_life, [(p, s) for p in (0, 50, 100) for s in range(3)], 1)
         authors = pool.map(one_author, [(n, v, p) for n in ('персонажи', 'диалоги') for v in (10, 50, 90) for p in (10, 50, 90)], 1)
