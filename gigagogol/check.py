@@ -14,7 +14,7 @@ from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 
-from engine import Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS
+from engine import annotate, Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'packs' / 'fantasy')
@@ -151,6 +151,9 @@ def one_skill(job):
         bad += replay(cards, [f'{c}:{v}' for c, v in picks])
         bad += from_nowhere(cards) + props(cards, tell(FANTASY, cards)) if len(cards) > 6 else []
         clean = tell(FANTASY, cards)
+        for style in (0, 30, 100):                       # сноски: каждый названный по имени объект книги помечен хотя бы раз
+            marked = {c for row in annotate(FANTASY, cards, tell(FANTASY, cards, style)) for *_, c, _ in row}
+            bad += [f'сноска: {c} не помечен(а) при Стиле {style}' for c in ('герой', 'враг', 'помощник', 'вещь', 'форма') if c in ids_of(FANTASY, cards) and c not in marked]
         bad += [l for l in tell(FANTASY, cards, 0) if re.search(r'[{}<>|]', l)]
         bad += [l for l in clean if re.search(r'[{}<>|]', l)]
         ids = ids_of(FANTASY, cards)
@@ -253,7 +256,7 @@ def control():
         dom = available(FANTASY, dict(f.split(':') for f in head['выбор'].split()))
         cards = [next(x for x in dom[i] if x['id'] == e) for i, e in enumerate(head['события'].split(), 1)]
         old = [r.split('. ', 1)[1] for r in rows[3:]]
-        out[rows[0]] = [(i, a, b) for i, (a, b) in enumerate(zip(old, tell(FANTASY, cards)), 1) if a != b] + replay(cards, [])
+        out[rows[0]] = [(i, a, b) for i, (a, b) in enumerate(zip(old, tell(FANTASY, cards, forms=False)), 1) if a != b] + replay(cards, [])
     return out
 
 
