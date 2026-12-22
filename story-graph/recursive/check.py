@@ -9,7 +9,7 @@ import engine as E
 
 pack, shelves = E.load(), int(sys.argv[1]) if len(sys.argv) > 1 else 30
 pairs = [(s, e) for s in pack['начало'] for e in pack['конец']]
-fail, long, crowd, same, kinds, seen, books, t0 = Counter(), Counter(), Counter(), [], Counter(), set(), 0, time.time()
+fail, long, crowd, same, kinds, seen, books, faces, t0 = Counter(), Counter(), Counter(), [], Counter(), set(), 0, Counter(), time.time()
 
 
 def make(seed):
@@ -35,6 +35,7 @@ for seed, books_of in enumerate(done, 1):
             n = len([w for w in t.split() if any(c.isalpha() for c in w)])
             if n > 18:
                 long[k, st['line'][k]['id'], n] += 1
+        faces.update({w for k in range(2, E.LAST) for w in st['line'][k]['кто']})
         who = {w for x in st['line'].values() for w in x['кто']}
         if len(who) > 5:
             crowd[tuple(sorted(who))] += 1
@@ -46,5 +47,6 @@ first = [x[0] for x in same if x[1] == 1]
 print('общих событий из 10 у двух книг полки: первая полка в среднем %.1f, максимум %d; все полки в среднем %.1f, максимум %d'
       % (sum(first) / len(first), max(first), sum(x[0] for x in same) / len(same), max(x[0] for x in same)))
 print('тип хода, в какой доле книг:', ', '.join(f'{k} {v * 100 // books}%' for k, v in kinds.most_common()))
+print('лицо, в какой доле книг:', ', '.join(f'{k} {v * 100 // books}%' for k, v in faces.most_common()))
 print('длиннее 18 слов:', dict(long) or 'нет')
 print('больше 5 лиц:', dict(crowd) or 'нет')

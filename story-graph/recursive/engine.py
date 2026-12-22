@@ -106,16 +106,13 @@ def replay(line):
 
 
 def build(pack, start, end, seed=1, used=None):
-    """Строит историю. Вход: id начала и конца, кубик, used = {событие или тип хода: сколько раз было раньше}.
+    """Строит историю. Вход: id начала и конца, кубик, used = {событие, тип хода или лицо: сколько раз было раньше}.
     Выход: {'line': {шаг: событие}, 'links': причины, 'order': порядок сборки, 'tries': откатов} или None."""
     rnd, used = random.Random(f'{seed}/{start}/{end}'), used if used is not None else {}
     events = list(pack['событие'].values())
     line = {1: pack['начало'][start], LAST: pack['конец'][end]}
     plan, stat = split_order(), {'tries': 0}
-    givers = {}                      # факт -> на каких шагах его вообще может дать какое-то событие
-    for e in events:
-        for g in e['даёт']:
-            givers.setdefault(g, set()).update(e['шаги'])
+    at = {k: [e for e in events if k in e['шаги']] for k in range(2, LAST)}   # кто годится на шаг
 
     memo = {}
 
@@ -132,12 +129,20 @@ def build(pack, start, end, seed=1, used=None):
                 if not any(j < k and n in line[j]['даёт'] for j in line)}
 
     def possible():
-        """Быстрый отсев: каждую нехватку ещё может закрыть какой-то пустой шаг левее."""
-        for k, e in line.items():
-            for n in e['надо']:
-                if not any(j < k and n in line[j]['даёт'] for j in line) and \
-                   not any(j < k and j not in line for j in givers.get(n, ())):
+        """Быстрый отсев до отката. Идём слева направо и копим всё, что МОГЛО случиться к каждому шагу:
+        у занятого шага одно событие, у пустого любые, чьи условия уже достижимы. Если занятому шагу
+        чего-то не хватает или пустой шаг нечем занять, эта ветка мертва."""
+        can = set()
+        for k in range(1, LAST + 1):
+            if k in line:
+                if not all(n in can for n in line[k]['надо']):
                     return False
+                can.update(line[k]['даёт'])
+            else:
+                fit = [x for x in at[k] if all(n in can for n in x['надо'])]
+                if not fit:
+                    return False
+                can.update(*[x['даёт'] for x in fit])
         # Обещания: ружьё и долг с уже поставленной карточки ещё можно закрыть правее.
         for k, e in line.items():
             for g in e['даёт']:
@@ -150,20 +155,21 @@ def build(pack, start, end, seed=1, used=None):
     def cost(e, m, left):
         """Насколько событие далеко от обоих краёв промежутка: слева до его условий, справа от его
         следствий до нехватки. Чем меньше, тем лучше. К этому 6 за каждый повтор события
-        и 1 за повтор типа хода в прошлых книгах (чтобы книги не были одинаковыми) и кубик 0..2, который решает между близкими вариантами."""
+        1 за повтор типа хода и 2 за каждое лицо, которое уже было, в прошлых книгах (чтобы книги не были одинаковыми) и кубик 0..2, который решает между близкими вариантами."""
         have = {f for k, x in line.items() if k <= left for f in x['даёт']}
         a = dist(have)
         b = dist(have | set(e['даёт']))
         lft = max([a.get(n, FAR) for n in e['надо']] or [0])
         rgt = max([b.get(n, FAR) for n in open_needs(m)] or [0])
-        return lft + rgt + 6 * used.get(e['id'], 0) + used.get(e['вид'], 0) + 2 * rnd.random()
+        return lft + rgt + 6 * used.get(e['id'], 0) + used.get(e['вид'], 0) + \
+            2 * sum(used.get('лицо ' + w, 0) for w in e['кто']) + 2 * rnd.random()
 
     def fill(i):
         """Ставит i-ю по порядку сборки карточку; не вышло дальше = откат к следующему кандидату."""
         if i == len(plan):
             return replay(line)
         m, left, _ = plan[i]
-        here = [e for e in events if m in e['шаги'] and all(x is not e for x in line.values())]
+        here = [e for e in at[m] if all(x is not e for x in line.values())]
         for _, _, e in sorted((cost(e, m, left), e['id'], e) for e in here):
             line[m] = e
             got = fill(i + 1) if possible() else None
@@ -179,6 +185,8 @@ def build(pack, start, end, seed=1, used=None):
     for k in range(2, LAST):
         for key in (line[k]['id'], line[k]['вид']):
             used[key] = used.get(key, 0) + 1
+    for w in {w for k in range(2, LAST) for w in line[k]['кто']}:
+        used['лицо ' + w] = used.get('лицо ' + w, 0) + 1
     return {'line': line, 'links': links, 'order': plan, 'tries': stat['tries']}
 
 
@@ -192,20 +200,22 @@ def say(pack, line, text):
                 cast['С'] = pack['лицо'][w]
 
     def sub(m):
+        if m[1] == 'Т':              # титул из конца: король|королева по роду героя
+            forms = line[LAST]['титулом' if m[2] else 'титул'].split('|')
+            return forms[-1 if cast['Г']['род'] == 'ж' else 0]
         who, case, forms = cast[m[1]], m[2], m[3]
         if forms is not None:
             return forms.split('|')[who['род'] == 'ж']
         return who['имя'].split()['_рдвт'.index(case or '_')]
-    text = re.sub(r'\{([ГС])([рдвт]?)(?::([^}]*))?\}', sub, text)
+    text = re.sub(r'\{([ГСТ])([рдвт]?)(?::([^}]*))?\}', sub, text)
     return re.sub(r'(^|[.!?…»] )([а-яё])', lambda m: m[1] + m[2].upper(), text)
 
 
 def tell(pack, story):
-    """12 строк для читателя. К последней добавляется «эхо» начала: чем кончилась черта героя."""
+    """12 строк для читателя. Пункт 12 = «финал» начала (чем кончилась черта героя) с титулом из конца."""
     line = story['line']
-    out = [say(pack, line, line[k]['текст']) for k in range(1, LAST + 1)]
-    out[-1] += ' ' + say(pack, line, line[1]['эхо'])
-    return out
+    out = [say(pack, line, line[k]['текст']) for k in range(1, LAST)]
+    return out + [say(pack, line, line[1]['финал'])]
 
 
 def main():
