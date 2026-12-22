@@ -21,10 +21,10 @@ def start(seed, memory, style, plot):
 
 
 def ask(picks, plot):
-    """picks = [[категория, id], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, вариантов шесть."""
+    """picks = [[категория, id], …] уже сделанных выборов -> следующий вопрос и варианты; первый вопрос всегда герой, и показываем всех."""
     chosen, SHELF.plot = dict(picks), plot               # от Сюжета зависят и длина книги, и вопросы: у новичка помощника нет
     if not picks:
-        cat, ids = PACK.first, SHELF.options(PACK.first, {}, 6)
+        cat, ids = PACK.first, SHELF.options(PACK.first, {}, len(PACK.objects[PACK.first]))   # все герои сразу
     else:
         cat, ids = SHELF.next_question([c for c, _ in picks], chosen)
     return {'cat': cat, 'title': ASK.get(cat, cat), 'options': [
