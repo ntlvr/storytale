@@ -19,8 +19,7 @@ packs/fantasy/properties.txt.
 
 Запуск: python3 tools/build_items.py          (из папки gigagogol/)
 Выход:  packs/fantasy/items.txt, packs/fantasy/properties.txt
-items.txt НЕ вписан в pack.txt (поле «файлы:»): события «каждый: вещь Ж» размножились бы
-на 200+ вещей. Подбор вещи по свойству подключает ядро (тред движка GigaGogol).
+Вещь к событию подбирает ядро: engine.py cast_items() по полю «просит», ходы и жесты лежат в packs/fantasy/item_moves.txt.
 """
 import os
 import sys
@@ -172,7 +171,7 @@ def build():
             out.append('главное: ' + r['главное'])
         out.append('свойства: ' + ' '.join(r['свойства']))
         if r['надпись']:
-            out.append('надпись: «' + r['надпись'] + '»')
+            out.append('надпись: «' + r['надпись'] + '».')      # точка после кавычек: дальше в карточке идёт новая фраза
         out.append('тон: ' + r['тон'])
         if r['было']:
             out.append('было: ' + r['было'])

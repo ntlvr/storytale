@@ -13,6 +13,7 @@
 Запуск: python3 engine.py [пакет] [seed] [сколько книг] [Сюжет] [Стиль]
 """
 import itertools
+import json
 import random
 import re
 import sys
@@ -29,7 +30,8 @@ ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке дейст
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
 GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 MEMORY = 8          # сколько последних книг помнит полка, когда штрафует повторы
-MAX_TRIES = 4000    # предохранитель перебора; обычно хватает пары десятков проб
+TRIES = (40, 40, 40, 40, 80, 80, 80, 80, 150, 150, 300, 300)   # сколько проб в каждом заходе перебора; обычно хватает двух десятков. Не вышло —
+                    # новый заход с новым жребием: неудачный первый выбор дешевле бросить, чем перебирать под ним всё
 
 
 def split_order(steps):
@@ -56,7 +58,7 @@ class Pack:
         sections = self._read(self.folder / 'pack.txt')
         self.conf = next(f for c, _, f in sections if c == 'пакет')
         for name in self.conf.get('файлы', '').split():
-            sections += self._read(self.folder / name)
+            sections += (self._read_json if name.endswith('.json') else self._read)(self.folder / name)
         self.letters, self.questions, self.events, self.objects = {}, {}, {}, {}
         special = {'буква': self.letters, 'вопрос': self.questions, 'событие': self.events, 'пакет': {}, 'объём': {}}
         for cat, ident, fields in sections:
@@ -71,6 +73,12 @@ class Pack:
                 if 'основа' in o:
                     c, base = o['основа'].split()
                     table[ident] = {**self.objects[c][base], **o}
+        for rule in filter(None, self.conf.get('общие_поля', '').split(',')):   # «A поле B»: объект A берёт недостающие поля у B[A.поле]
+            a, key, b = rule.split()                     # поле «id» = объект B с тем же id, что у A
+            for ident, o in self.objects[a].items():
+                extra = self.objects[b].get(ident if key == 'id' else o.get(key), {})
+                bans = ' '.join(filter(None, (extra.get('кроме'), o.get('кроме'))))   # запреты складываются
+                self.objects[a][ident] = {**extra, **o, **({'кроме': bans} if bans else {})}
         self.templates = [x for ident, f in self.events.items() for x in self._expand(ident, f)]
 
     def volume(self, skill=100):
@@ -94,6 +102,25 @@ class Pack:
                 if not sep or key in out[-1][2]:
                     raise ValueError(f'{path.name}:{n}: плохая строка «{line}»')
                 out[-1][2][key] = val.strip()
+        return out
+
+    def _read_json(self, path):
+        """Файл объектов прежнего формата (v3.1–v4.2: {"items": [...]}) -> те же секции, что у _read().
+        names {n,g,d,a,i,p} -> имя, gender m|f|n -> род, props со значением true -> «свойства» одним списком,
+        props с числом или строкой -> отдельные поля, прочие строки и числа -> поля под своими именами.
+        Какая категория у типа, говорит «типы_json» в [пакет], например «it=<категория>»; остальные типы пропускаем."""
+        kinds, out = dict(k.split('=') for k in self.conf.get('типы_json', '').split()), []
+        for o in json.loads(path.read_text(encoding='utf-8'))['items']:
+            cat = kinds.get(o.get('type') or o['id'].partition('_')[0])
+            if not cat:
+                continue
+            props = o.get('props', {})
+            f = {k: str(v) for k, v in [*o.items(), *props.items()] if isinstance(v, (str, int, float)) and not isinstance(v, bool)}
+            f['имя'] = '|'.join(o['names'][c] for c in 'ngdaip')
+            f.setdefault('полное', f['имя'])
+            f['род'] = GENDERS['mfn'.index(o.get('gender', 'm'))]
+            f['свойства'] = ' '.join(k for k, v in props.items() if v is True)
+            out.append((cat, o['id'], f))
         return out
 
     def _expand(self, ident, f):
@@ -121,8 +148,24 @@ class Pack:
                 yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
                            bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
                            origin=self._facts(f.get('откуда', ''), bind),
+                           asks=[self._ask(a, bind) for a in f.get('просит', '').split()],
                            idle=set(self.conf.get('служебные', '').split()),
                            dear=float(f.get('штраф', 0)))
+
+    @staticmethod
+    def _ask(line, bind):
+        """«Ж.поле=а|б» -> (буква, поле, {а, б}). Событие просит, чтобы в поле объекта было хоть одно из значений,
+        и не называет его id; значение может быть буквой из «каждый»."""
+        left, _, value = line.partition('=')
+        letter, _, field = left.partition('.')
+        return letter, field, {bind.get(v, v) for v in value.split('|')}
+
+    def suits(self, letter, ident, asks, facts=frozenset(), texts=()):
+        """Годится ли объект на роль буквы: есть всё, что просят события, нет запрета («кроме») и есть нужные фразы."""
+        o = self.objects[self.letters[letter]['категория']][ident]
+        return (all(v & set(o.get(f, '').split()) for l, f, v in asks if l == letter) and not facts & set(o.get('кроме', '').split())
+                and set(o.get('только', '').split()) <= facts
+                and all(p in o for t in texts for l, p in re.findall(r'<(\w)\.([^>]+)>', t) if l == letter))
 
     def _facts(self, line, bind):
         out = set()
@@ -168,6 +211,15 @@ def available(pack, fixed, plot=100):
     for x in pack.templates:
         if x['step'] not in dom or x['volumes'] and volume not in x['volumes']:
             continue
+        for l in {a[0] for a in x['asks']}:              # подбираемый объект уже выбрал игрок: ставим его id сразу
+            if l in ids0:
+                o = pack.objects[pack.letters[l]['категория']][ids0[l]]
+                only, never = (set(o.get(k, '').split()) for k in ('только', 'кроме'))
+                x = settle(x, pack.letters[l]['категория'], l, ids0[l]) if pack.suits(l, ids0[l], x['asks'], x['give'] | x['need'] | only, [x['text']]) else None
+                x = x and {**x, 'need': x['need'] | only, 'ban': x['ban'] | never}
+                break
+        if x is None:
+            continue
         if any(fixed.get(c, v) != v for c, v in x['cats'].items()):
             continue
         ids = {**ids0, **x['bind']}
@@ -176,6 +228,30 @@ def available(pack, fixed, plot=100):
             full = ' '.join([x['text']] + [pack.field(l, p, ids) for l, p in refs if l in ids])
             dom[x['step']].append({**x, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
     return dom
+
+
+def settle(x, cat, letter, ident):
+    """Ставит в экземпляр события id на роль буквы, которую подбирают по свойствам («категория:Ж» -> «категория:<id>»)."""
+    swap = lambda facts: {f'{cat}:{ident}' if f == f'{cat}:{letter}' else f for f in facts}
+    return {**x, 'need': swap(x['need']), 'give': swap(x['give']), 'cats': {**x['cats'], cat: ident} if cat in x['cats'] else x['cats']}
+
+
+def cast_items(pack, cards, price):
+    """Последний шаг сборки: каждой букве, у которой события просили свойства («просит»), подбирает объект по id.
+    Просьбы всех карточек складываются, поэтому объект, введённый раньше, подходит и там, где его пускают в ход.
+    price(категория, id) = насколько нежелателен объект. -> карточки или None, если подходящего объекта нет."""
+    asks = [a for x in cards for a in x['asks']]
+    facts, texts = set().union(*(x['give'] for x in cards)), [x['text'] for x in cards]
+    for letter in sorted({a[0] for a in asks}):
+        cat = pack.letters[letter]['категория']
+        if not any(x['cats'].get(cat) == letter for x in cards):
+            continue                                     # объект выбрал игрок, он уже стоит
+        good = [i for i in pack.objects[cat] if pack.suits(letter, i, asks, facts, texts)]
+        if not good:
+            return None
+        best = min(good, key=lambda i: price(cat, i))
+        cards = [settle(x, cat, letter, best) for x in cards]
+    return cards
 
 
 def propagate(dom, wanted, limit, crowd):
@@ -212,6 +288,12 @@ def propagate(dom, wanted, limit, crowd):
             possible |= {f for x in dom[s] for f in x['give']}
             if len(dom[s]) == 1:                         # ячейка решена, её факты никто не снимет -> дальше они точно есть
                 facts |= dom[s][0]['give'] - taken
+        for s, xs in dom.items():                        # решённая ячейка уже дала свои факты: второй раз их давать нельзя (см. replay)
+            if len(xs) == 1:
+                fresh = xs[0]['give'] - xs[0]['need']
+                for t in dom:
+                    if t != s:
+                        dom[t] = [y for y in dom[t] if not (y['give'] - y['need']) & fresh]
         later_need, later_take = set(), set()
         for s in sorted(dom, reverse=True):              # назад: долгам и ружьям нужен тот, кто их закроет
             dom[s] = [x for x in dom[s] if all(
@@ -265,6 +347,12 @@ def build(pack, chosen, seed=0, wear=None, plot=100):
     rnd, wear = random.Random(seed), wear or {}
     wanted = [f'{c}:{v}' for c, v in chosen.items()]
     dom = available(pack, chosen, plot)
+    plans = [dom]
+    for rule in filter(None, pack.conf.get('доля', '').split(',')):
+        cat, share = rule.split()                        # «категория 0.5»: в остальных книгах событий с ней нет
+        if cat not in chosen and rnd.random() >= float(share):
+            less = {s: [x for x in xs if cat not in x['cats']] for s, xs in dom.items()}
+            plans = [less, dom]                          # не вышло без неё — собираем как обычно: выбор игрока важнее доли
     limit = int(pack.conf.get('предел_меток', STEPS))
     crowd = int(pack.conf.get('предел_лиц', 99)) - len(pack.conf.get('лица', '').split())
     pull = float(pack.conf.get('тяга_к_меткам', 0))
@@ -274,37 +362,50 @@ def build(pack, chosen, seed=0, wear=None, plot=100):
     noise = {}
 
     def luck(key):
-        """Случайность 0..1.5 на событие и на каждый объект (а не на экземпляр: иначе событие,
+        """Случайность 0..spread на событие и на каждый объект (а не на экземпляр: иначе событие,
         размноженное на 9 объектов, выигрывало бы жребий чаще одиночного)."""
-        return noise.setdefault(key, rnd.random() * 1.5)
+        return noise.setdefault(key, rnd.random() * spread)
 
     hero = chosen.get(pack.first)                        # без выбора игрока главный объект ещё неизвестен, тон не учитываем
 
     def score(x):
         # чем меньше, тем раньше пробуем: штраф из пакета + износ события и его объектов + жребий
-        # # вид считаем всегда, где он назван в пакете: одинаковый ход читается как повтор, даже если имена другие
+        # вид считаем всегда, где он назван в пакете: одинаковый ход читается как повтор, даже если имена другие
         # (износ id считаем только у одиночных событий: размноженное каждый раз другое за счёт объекта)
         keys = ([] if x['bind'] else [x['id']]) + [k for k in [x['kind']] if k] + [f for f in x['give'] | x['need'] if f.partition(':')[0] in pack.objects]
         return x['dear'] + pack.clash(hero, x['give'] | x['need']) + crowd_cost * len(x['actors']) - pull * x['marks'] + sum(wear.get(k, 0) for k in keys) + sum(map(luck, sorted(keys))) / max(1, len(keys))
+
+    def price(cat, ident):
+        """Штраф объекта при подборе по свойству: износ полки + неподходящий тон + жребий."""
+        return wear.get(f'{cat}:{ident}', 0) + pack.clash(hero, [f'{cat}:{ident}']) + luck(f'{cat}:{ident}') * 2
 
     def fill(dom, order):
         nonlocal tries
         if not propagate(dom, wanted, limit, crowd):
             return None
         if not order:
-            cards = [dom[s][0] for s in sorted(dom)]
-            return None if replay(cards, wanted) else cards
+            cards = cast_items(pack, [dom[s][0] for s in sorted(dom)], price)
+            return None if cards is None or replay(cards, wanted) else cards
         s = order[0]
         for x in sorted(dom[s], key=score):
             tries += 1
-            if tries > MAX_TRIES:
+            if tries > cap:
                 return None
             got = fill({**dom, s: [x]}, order[1:])
             if got:
                 return got
         return None
 
-    return fill(dom, split_order(sorted(dom)))
+    for dom in plans:
+        for n, cap in enumerate(TRIES):
+            tries, spread = 0, 1.5 + n                   # чем дольше не выходит, тем смелее отходим от любимых ходов
+            noise.clear()
+            got = fill(dict(dom), split_order(sorted(dom)))
+            if got:
+                return got
+            if tries <= cap:                             # перебрано всё: такой книги нет
+                break
+    return None
 
 
 def ids_of(pack, cards):
@@ -385,6 +486,7 @@ class Shelf:
     def options(self, cat, chosen, count=3):
         """До count вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
         wear, out, table = self.wear(), [], self.pack.objects[cat]
+        table = {i: o for i, o in table.items() if all(k in o for k in self.pack.questions.get(cat, {}).get('нужно', '').split())}
         groups = {}                                      # варианты с общей «основой» — один ответ, какой именно, решает «вес»
         for ident, o in table.items():
             groups.setdefault(o.get('основа', ident), []).append(ident)
