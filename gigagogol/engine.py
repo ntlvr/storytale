@@ -32,6 +32,7 @@ ANSWER = 'ответ:'   # ...где угодно, раньше или позж�
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
 ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё один персонаж; предел на книгу — «предел_лиц» в [пакет]
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
+FIRST = '{*}'       # место «зачина»: чем начать карточку, полка выбирает по кругу из «зачины» в [пакет], см. tell()
 GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 AGAIN = 16          # сколько раз Shelf.write() пересобирает слишком похожую книгу
 MEMORY = 8          # сколько книг «отдыхают» события и объекты, если пакет не задал «отдых»
@@ -286,6 +287,15 @@ class Pack:
         """Как объект называется в вопросе игроку. Выпавший вариант (характер) показывает reveal()."""
         o = self.objects[cat][ident]
         return o.get('ярлык') or o.get('полное', o.get('имя', ident)).split('|')[0]
+
+
+def trait(pack, key, ids):
+    """Чем книга занимает место в «не_повторять». key = «категория» (сам объект) или «категория.поле» (значение его поля: так
+    отдыхает не только мечта, но и всё, что в этом поле с ней совпадает). ids = {категория: id}. -> слово или None, если ещё неизвестно.
+    Зовут Shelf.seen() (прошлые книги) и assemble() (та, что собирается)."""
+    cat, _, field = key.partition('.')
+    ident = ids.get(cat)
+    return pack.objects[cat].get(ident, {}).get(field) if field and ident else ident
 
 
 def tag(x):
@@ -566,7 +576,7 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
             return None
         if seen:                                         # сочетание уже сложилось и на полке такое есть -> откат
             fixed = {c: v for xs in dom.values() if len(xs) == 1 for c, v in xs[0]['cats'].items()}
-            if any(tuple(fixed.get(c) for c in g) in seen for g in unique):
+            if any(tuple(trait(pack, c, fixed) for c in g) in seen for g in unique):
                 return None
         if not order:
             cards = cast_items(pack, [dom[s][0] for s in sorted(dom)], price)
@@ -660,13 +670,15 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None):
         form = 'кратко'                                  # у книги со своей подачей фразы и так короткие, рубить нечего
     # секции [проще …] в пакете: слабый навык печатает вместо фразы объекта («вместо: Б.поле») простой «текст»
     plainer = {o['вместо']: o.get('текст', '') for o in pack.objects.get('проще', {}).values() if allowed(pack, o, skills)}
+    # зачин: seed растёт с каждой книгой полки, поэтому у соседних книг он разный
+    starts = [t.strip() for t in pack.conf.get('зачины', '').split('|')]
     lines, facts = [], set()
     for x in cards:
         facts = (facts - x['take']) | x['give']
         ids, text = {**by_letter, **x['bind']}, x['raw'].get(form) or x['text']
         if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
-        lines.append(render(pack, text, ids, facts, form, plainer))
+        lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer))
     return spoil(lines, style, seed, pack.sounds)
 
 
@@ -682,7 +694,7 @@ def faces(pack, cards):
         text = x['raw'].get(form) or x['text']
         for _ in range(2):                               # во фразе объекта бывает своя ссылка
             text = re.sub(REF, lambda m: pack.phrase(m[1], own, form) or '', text)
-        out.append(x['kind'] or text.strip())
+        out.append(x['kind'] or text.replace(FIRST, '').strip())
     return out
 
 
@@ -763,8 +775,9 @@ class Shelf:
         rows = []
         for g in filter(None, map(str.split, self.pack.conf.get('не_повторять', '').split(','))):
             near = int(g.pop()) if g[-1].isdigit() else len(self.past)
-            rows += [(n, tuple(b['ids'].get(c) for c in g)) for n, b in enumerate(reversed(self.past[-near:] if near else []))]
-        return list(dict.fromkeys(row for _, row in sorted(rows, key=lambda r: r[0])))[::-1]
+            rows += [(n, tuple(trait(self.pack, c, b['ids']) for c in g)) for n, b in enumerate(reversed(self.past[-near:] if near else []))]
+        # чего в той книге не было (у новичка нет помощника), то и запрещать нечего
+        return list(dict.fromkeys(row for _, row in sorted(rows, key=lambda r: r[0]) if None not in row))[::-1]
 
     def options(self, cat, chosen, count=3):
         """До count вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
