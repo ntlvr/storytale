@@ -329,7 +329,8 @@ def available(pack, fixed, plot=100, skills=None):
         got = [pack.phrase(r, ids) for r in re.findall(REF, x['text']) if r[0] in ids]    # буквы ещё нет -> проверять рано
         if None not in got:
             full = ' '.join([x['text']] + got)
-            dom[x['step']].append({**x, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
+            opens = re.sub(ACTOR, '', re.sub(REF, lambda m: pack.phrase(m[1], ids) or '' if m[1][0] in ids else '', x['text'])).strip().lower()
+            dom[x['step']].append({**x, 'opens': opens, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
     return dom
 
 
@@ -363,9 +364,10 @@ def unanswered(gives):
     return {f for f in gives if f.startswith(ASK) and ANSWER + f[len(ASK):] not in gives}
 
 
-def propagate(dom, wanted, limit, crowd):
+def propagate(dom, wanted, limit, crowd, linked=lambda x, before: True, window=0):
     """Сужает списки кандидатов, пока есть что сужать. wanted = факты, которые обязаны появиться в книге,
     limit = сколько карточек с меткой MARK можно на книгу, crowd = сколько лиц @имя.
+    window > 0 = сцепка: linked(карточка, факты window прошлых ячеек) обязана найти опору, см. support().
     Возвращает False, если какую-то ячейку уже нечем заполнить (тогда build откатывается)."""
     while True:
         size = sum(map(len, dom.values()))
@@ -406,6 +408,10 @@ def propagate(dom, wanted, limit, crowd):
                 for t in dom:
                     if t != s:
                         dom[t] = [y for y in dom[t] if not (y['give'] - y['need']) & fresh]
+        row = sorted(dom)
+        for i, s in enumerate(row[1:] if window else [], 1):
+            before = {f for p in row[max(0, i - window):i] for x in dom[p] for f in x['give']}
+            dom[s] = [x for x in dom[s] if linked(x, before)]
         later_need, later_take = set(), set()
         for s in sorted(dom, reverse=True):              # назад: долгам и ружьям нужен тот, кто их закроет
             dom[s] = [x for x in dom[s] if all(
@@ -430,6 +436,28 @@ def propagate(dom, wanted, limit, crowd):
                 dom[spots[0]] = [x for x in dom[spots[0]] if fact in x[key]]
         if sum(map(len, dom.values())) == size:
             return True
+
+
+def support(pack, x, before):
+    """Сцепка «поэтому / но»: на какие факты прошлых карточек опирается карточка x. before = факты, которые дали соседние карточки
+    перед ней (одна-две). Не считаются факты из «не_опора» и категории из «не_опора_категории» в [пакет]: они есть почти всегда
+    и причины не называют. Карточка с фактом «извне» опоры не просит. -> множество фактов, пустое = подходит только «а потом».
+    Зовут propagate() (книги со сцепкой) и loose()."""
+    free = set(pack.conf.get('извне', '').split()) & x['give']
+    dull, cats = pack.conf.get('не_опора', '').split(), pack.conf.get('не_опора_категории', '').split()
+    return free or {f for f in x['need'] & before if f not in dull and f.partition(':')[0] not in cats}
+
+
+def loose(pack, cards, window=2):
+    """Карточки готовой книги без опоры на window предыдущих (первая не в счёт). Зовёт check.py."""
+    return [x for i, x in enumerate(cards) if i and not support(pack, x, set().union(*(y['give'] for y in cards[max(0, i - window):i])))]
+
+
+def echo(pack, cards):
+    """Одинаковая связка рассказчика в начале двух карточек подряд («связки» в [пакет]). -> True, если такая пара есть."""
+    ties = [t.replace('|', ' ') for t in pack.conf.get('связки', '').split()]
+    first = [next((t for t in ties if x['opens'].startswith(t + ' ')), None) for x in cards]
+    return any(a and a == b for a, b in zip(first, first[1:]))
 
 
 def replay(cards, wanted):
@@ -482,6 +510,7 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
         never = set(o.get('кроме', '').split())
         wanted += o.get('только', '').split()
         dom = {s: [x for x in xs if not never & ({f'{c}:{v}' for c, v in x['cats'].items()} | x['give'])] for s, xs in dom.items()}
+    window = int(pack.objects[cat][chosen[cat]].get('сцепка', 0)) if cat in chosen else 0    # слой просит, чтобы карточки вытекали одна из другой
     plans = [dom]
     for rule in filter(None, pack.conf.get('доля', '').split(',')):
         cat, share = rule.split()                        # «категория 0.5»: в остальных книгах событий с ней нет
@@ -524,7 +553,7 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
 
     def fill(dom, order):
         nonlocal tries
-        if not propagate(dom, wanted, limit, crowd):
+        if not propagate(dom, wanted, limit, crowd, lambda x, before: support(pack, x, before), window):
             return None
         if seen:                                         # сочетание уже сложилось и на полке такое есть -> откат
             fixed = {c: v for xs in dom.values() if len(xs) == 1 for c, v in xs[0]['cats'].items()}
@@ -532,7 +561,7 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
                 return None
         if not order:
             cards = cast_items(pack, [dom[s][0] for s in sorted(dom)], price)
-            return None if cards is None or replay(cards, wanted) else cards
+            return None if cards is None or replay(cards, wanted) or window and echo(pack, cards) else cards
         s = order[0]
         for x in sorted(dom[s], key=score):
             tries += 1
