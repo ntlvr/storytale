@@ -48,6 +48,7 @@ ol li::before{content:counter(n);color:#a3202e;font-weight:700}
 .shelf span{font-weight:700;color:var(--go)}
 label{display:flex;gap:10px;align-items:center}input[type=range]{accent-color:var(--go);width:130px;min-height:44px}
 progress{width:100%;height:12px;accent-color:var(--go)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 [hidden]{display:none!important}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.plain{grid-template-columns:1fr}.grid.plain button{min-height:64px}h2{font-size:28px}article h2{font-size:24px}ol li{grid-template-columns:28px minmax(0,1fr);font-size:17px}article header{grid-template-columns:56px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -62,7 +63,7 @@ progress{width:100%;height:12px;accent-color:var(--go)}
    текущие выборы, open = номер открытой книги (после обновления страницы читатель вернётся к ней). Новые поля только добавляем:
    старое сохранение читается как есть, ключ KEY не менять, иначе полка PV пропадёт. */
 const KEY='chernila-fantasy-1';
-let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,seed:Date.now()%1e6};
+let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,adult:true,seed:Date.now()%1e6};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const $=id=>document.getElementById(id), main=$('main');
@@ -111,17 +112,18 @@ async function ask(){
     if(!q.options.length)return await write(me);
     main.innerHTML=`${S.labels.length?`<p class="picked">${esc(S.labels.join(', '))}</p>`:''}<h2>${esc(q.title)}</h2>
       <div class="grid ${S.picks.length?'plain':''}">${q.options.map((o,i)=>`<button data-i="${i}">${S.picks.length?'':face(o.face)}${esc(S.picks.length?o.label[0].toUpperCase()+o.label.slice(1):o.label[0].toUpperCase()+o.label.slice(1)+' '+o.name)}</button>`).join('')}</div>
-      <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')}</div>`;
+      <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')+`<label id="adult-row"${S.style<25?'':' hidden'}><input type="checkbox" id="adult"${S.adult?' checked':''}>Без цензуры, 18+</label>`}</div>`;
     const pick=o=>{S.picks.push([q.cat,o.id]);S.labels.push(S.picks.length>1?o.label:o.label+' '+o.name);save();ask()};
     main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(q.options[b.dataset.i]));
     $('any').onclick=()=>pick(q.options[Math.random()*q.options.length|0]);
     if($('back'))$('back').onclick=()=>{S.picks=[];S.labels=[];save();ask()};
-    for(const k of['plot','style'])if($(k))$(k).oninput=e=>{S[k]=+e.target.value;$(k+'-v').textContent=level(k);save()};
+    for(const k of['plot','style'])if($(k))$(k).oninput=e=>{S[k]=+e.target.value;$(k+'-v').textContent=level(k);save();$('adult-row').hidden=S.style>24};    // шутки 18+ бывают только у слабого Стиля (вставки в pack.txt)
+    if($('adult'))$('adult').onchange=e=>{S.adult=e.target.checked;save()};
   }catch(e){if(me===turn)fail(e.message)}
 }
 async function write(me){
   busy('Пишу книгу');
-  const b=await call('write',S.picks,S.style,S.plot);
+  const b=await call('write',S.picks,S.style,S.plot,S.adult);
   S.picks=[];S.labels=[];
   if(b.error){save();return fail(b.error)}
   S.memory=b.memory;delete b.memory;S.books.push(b);save();

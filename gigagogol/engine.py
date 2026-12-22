@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-from style import misspell, spoil
+from style import misspell, murmur, spoil
 
 STEPS = 12          # ячеек в полной книге (решение PV: строгий потолок 12)
 CLIMAX = 8          # ячейка кульминации
@@ -32,7 +32,7 @@ ANSWER = 'ответ:'   # ...где угодно, раньше или позж�
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
 ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё один персонаж; предел на книгу — «предел_лиц» в [пакет]
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
-FIRST = '{*}'       # место «зачина»: чем начать карточку, полка выбирает по кругу из «зачины» в [пакет], см. tell()
+FIRST = '{*}'       # сюда встаёт «зачин»: чем начать карточку, полка выбирает по кругу из «зачины» в [пакет], см. tell()
 GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 AGAIN = 16          # сколько раз Shelf.write() пересобирает слишком похожую книгу
 MEMORY = 8          # сколько книг «отдыхают» события и объекты, если пакет не задал «отдых»
@@ -290,8 +290,8 @@ class Pack:
 
 
 def trait(pack, key, ids):
-    """Чем книга занимает место в «не_повторять». key = «категория» (сам объект) или «категория.поле» (значение его поля: так
-    отдыхает не только мечта, но и всё, что в этом поле с ней совпадает). ids = {категория: id}. -> слово или None, если ещё неизвестно.
+    """Что от книги попадает в «не_повторять». key = «категория» (сам объект) или «категория.поле» (значение его поля: так
+    отдыхает не только сам объект, но и всё, что в этом поле с ним совпадает). ids = {категория: id}. -> слово или None, если ещё неизвестно.
     Зовут Shelf.seen() (прошлые книги) и assemble() (та, что собирается)."""
     cat, _, field = key.partition('.')
     ident = ids.get(cat)
@@ -660,9 +660,42 @@ def form_of(pack, ids):
     return pack.objects[layer][ids[layer]].get('подача', '') if layer in ids else ''
 
 
-def tell(pack, cards, style=100, seed=0, forms=True, skills=None):
+def asides(pack, cards, style, rnd, last, adult=True, volume=''):
+    """Вставки рассказчика для слабого автора: шутка не о событии, а о том, как он пишет. Тексты и условия лежат в пакете (секции [вставка …],
+    «вставки» и «места_вставок» в [пакет]), здесь только выбор. last = {id: в какой по счёту книге полки была в последний раз}: сначала
+    берём те, каких ещё не было, потом самые давние, поэтому вставка не вернётся, пока годятся другие. adult = можно ли 18+. -> {номер карточки с нуля: (id, встаёт ли спереди)}.
+    На карточку не больше одной, манеры в книге разные. Зовёт Shelf.write(), печатает tell()."""
+    top, least, most = map(int, pack.conf.get('вставки', '-1 0 0').split())
+    if style > top:
+        return {}
+    have = {str(x['step']) for x in cards}               # какие ячейки в этой книге есть
+    places, facts, spots = {}, set(), {}                 # spots: id -> [(карточка, спереди)]
+    for rule in pack.conf['места_вставок'].split(','):
+        name, *cells = rule.split()
+        places[name] = cells
+    for n, x in enumerate(cards):
+        facts = facts | x['give'] | x['need'] | {f'{c}:{v}' for c, v in x['cats'].items()}
+        for ident, a in pack.objects['вставка'].items():
+            cells = places.get(a['о_чём'], [str(x['step'])])     # такого нет в списке -> подходит любая карточка
+            front = f"<{x['step']}" in cells and not have & set(cells)
+            if (front or str(x['step']) in cells and a.get('карточка', '') in x['give'] | {''}) and volume in a.get('объём', volume).split() + [''] * (not volume) \
+                    and (adult or 'взрослое' not in a) and not facts & set(a.get('нельзя', '').split()) \
+                    and ('одно_из' not in a or facts & set(a['одно_из'].split())):
+                spots.setdefault(ident, []).append((n, front or 'спереди' in a))
+    out, manners = {}, set()
+    want = rnd.randint(least, most) + max(0, len(cards) - 6) // 3
+    for ident in sorted(spots, key=lambda i: (last.get(i, 0), rnd.random())):
+        free, manner = [s for s in spots[ident] if s[0] not in out], pack.objects['вставка'][ident]['манера']
+        if len(out) < want and free and manner not in manners:
+            n, front = rnd.choice(free)
+            out[n] = ident, front
+            manners.add(manner)
+    return out
+
+
+def tell(pack, cards, style=100, seed=0, forms=True, skills=None, extra=None):
     """Книга -> строки текста. Готовый текст выходит только отсюда. style = навык Стиль (см. style.py).
-    forms=False = не смотреть на поле «подача» (так check.py сверяет контрольные книги)."""
+    forms=False = не смотреть на поле «подача» (так check.py сверяет контрольные книги). extra = вставки рассказчика из asides()."""
     ids = ids_of(pack, cards)
     by_letter = {l: ids[c['категория']] for l, c in pack.letters.items() if c.get('категория') in ids}
     form = form_of(pack, ids) if forms else ''
@@ -679,7 +712,11 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None):
         if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
         lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer))
-    return spoil(lines, style, seed, pack.sounds)
+    lines = spoil(lines, style, seed, pack.sounds, calm=bool(extra))
+    for n, (ident, front) in (extra or {}).items():
+        joke = murmur(pack.objects['вставка'][ident]['текст'], style, f'{seed} {n}', pack.sounds, lines[n].isupper())
+        lines[n] = f'{joke} {lines[n]}' if front else f'{lines[n]} {joke}'
+    return lines
 
 
 def faces(pack, cards):
@@ -747,7 +784,8 @@ class Shelf:
     отдай её из сохранения в memory=, а после write() забери обратно. Книга в памяти: picks = ответы игрока,
     ids = какие объекты в ней были, keys = события, виды ходов и факты (нужны, пока они «отдыхают»)."""
 
-    def __init__(self, pack, seed=0, plot=100, style=100, spark=50, memory=None, skills=None):
+    def __init__(self, pack, seed=0, plot=100, style=100, spark=50, memory=None, skills=None, adult=True):
+        self.adult = adult                               # можно ли вставки 18+, см. asides()
         self.skills = skills                             # прочие навыки: {имя из «навыки» пакета: уровень}
         self.plot, self.style, self.spark = plot, style, spark   # навыки автора, игра меняет их между книгами
         self.pack, self.rnd, self.past = pack, random.Random(seed), memory if memory is not None else []
@@ -855,7 +893,14 @@ class Shelf:
             if len(self.past) > age:
                 self.past[-age - 1][key] = []
         self.last_pair = {c for c, _ in picks[1:]}
-        return cards, tell(self.pack, cards, self.style, len(self.past), skills=self.skills)
+        last = {}                                        # вставки помним всю полку: это десяток букв на книгу
+        for number, book in enumerate(self.past, 1):
+            for ident in book.get('вставки', []):
+                last[ident] = number
+        extra = asides(self.pack, cards, self.style, self.rnd, last, self.adult, self.pack.volume(self.plot)[0])
+        if extra:
+            self.past[-1]['вставки'] = [ident for ident, _ in extra.values()]
+        return cards, tell(self.pack, cards, self.style, len(self.past), skills=self.skills, extra=extra)
 
     def _write(self, picks, push, seen):
         """Одна сборка книги с учётом полки, на полку не ставит. push = {tag(карточка): добавочный износ} от прошлых проб.

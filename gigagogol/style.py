@@ -41,8 +41,18 @@ def misspell(word, sounds):
     return sounds.get(word, word)
 
 
-def spoil_line(line, force, names, rnd, sounds, start=False):
-    """Одна карточка -> она же в пересказе автора с силой порчи force (0..1). start = это первая карточка."""
+def murmur(text, skill, seed, sounds, loud=False):
+    """Вставка рассказчика (engine.py asides()) в речи слабого автора: редкие ошибки «на слух», и всё. «Типа» и склейка сломали бы шутку.
+    loud = карточка, к которой она приписана, набрана капслоком, значит, и вставка тоже. Зовёт engine.py tell()."""
+    rnd, force = random.Random(f'вставка {seed}'), power(skill)
+    text = re.sub(r'[а-яё]{3,}', lambda m: misspell(m[0], sounds) if rnd.random() < RATE * force * 0.7 else m[0], text)
+    return text.upper() if loud else text
+
+
+def spoil_line(line, force, names, rnd, sounds, start=False, calm=False):
+    """Одна карточка -> она же в пересказе автора с силой порчи force (0..1). start = это первая карточка,
+    calm = в книге есть вставки рассказчика, поэтому «кароч» и «типа» нужны вдвое реже."""
+    often = 0.5 if calm else 1
     known = lambda w: any(w.lower().startswith(n) for n in names)
 
     def word(m):
@@ -54,16 +64,16 @@ def spoil_line(line, force, names, rnd, sounds, start=False):
 
     line = re.sub(r'[А-Яа-яЁё]+', word, line)
     line = re.sub(r',(?= )', lambda m: '' if rnd.random() < force * 0.9 else ',', line)
-    if force > LOUD:                                     # новичок клеит предложения и вставляет слова-паразиты
+    if force > LOUD:                                     # новичок клеит предложения и вставляет слова-паразиты; «ну и но» не говорят, там просто «но»
         line = re.sub(r'(?<=[а-яё])\. ([А-ЯЁ])([а-яё]*)', lambda m: m[0] if rnd.random() > force * 0.4 else
-                      rnd.choice(GLUE) + (m[1] if known(m[1] + m[2]) else m[1].lower()) + m[2], line)
-    if rnd.random() < force * 0.75:
+                      (' ' if (m[1] + m[2]).lower() in ('но', 'а', 'и') else rnd.choice(GLUE)) + (m[1] if known(m[1] + m[2]) else m[1].lower()) + m[2], line)
+    if rnd.random() < force * 0.75 * often:
         spots = [m for m in re.finditer(r'(?<=[а-яё] )[а-яё]{4,}', line)
                  if re.search(VERB, m[0]) and not re.search(r'\b(?:не|ни) $', line[:m.start()]) and line[:m.start()].count('«') == line[:m.start()].count('»')]
         if spots:
             at = rnd.choice(spots).start()
             line = line[:at] + 'типа ' + line[at:]
-    if force > LOUD and rnd.random() < force * (0.9 if start else 0.45):
+    if force > LOUD and rnd.random() < force * (0.9 if start else 0.45 * often):
         first = re.match(r'[А-ЯЁа-яё]+', line)
         if first and first[0].lower() not in ('но', 'и', 'а', 'ну', 'теперь', 'тут'):     # «Ну и вот но вот» никто не скажет
             line = (OPENERS[0] if start else rnd.choice(OPENERS)) + ' ' + (line if known(first[0]) else line[0].lower() + line[1:])
@@ -74,11 +84,11 @@ def spoil_line(line, force, names, rnd, sounds, start=False):
     return line
 
 
-def spoil(lines, skill, seed=0, sounds={}):
+def spoil(lines, skill, seed=0, sounds={}, calm=False):
     """Вся книга. lines = чистые карточки, skill = навык Стиль 0..100, seed = чтобы книга всегда выходила одинаковой,
-    sounds = словарь ошибок пакета {слово: как слышится}."""
+    sounds = словарь ошибок пакета {слово: как слышится}, calm см. spoil_line()."""
     force = power(skill)
     if not force:
         return lines
     rnd, names = random.Random(f'стиль {seed}'), names_of(lines)
-    return [spoil_line(l, force, names, rnd, sounds, i == 0) for i, l in enumerate(lines)]
+    return [spoil_line(l, force, names, rnd, sounds, i == 0, calm) for i, l in enumerate(lines)]

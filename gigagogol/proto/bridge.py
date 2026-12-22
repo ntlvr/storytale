@@ -32,9 +32,9 @@ def ask(picks, plot):
         for i in ids]}
 
 
-def write(picks, style, plot):
-    """Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
-    SHELF.style, SHELF.plot = style, plot
+def write(picks, style, plot, adult=True):
+    """adult = галочка «без цензуры». Собирает книгу по выборам игрока -> название, кто внутри, строки, новая память полки."""
+    SHELF.style, SHELF.plot, SHELF.adult = style, plot, adult
     cards, lines = SHELF.write([tuple(p) for p in picks])
     if cards is None:
         return {'error': 'Из таких выборов книга не собралась. Выбери что-нибудь другое.'}
