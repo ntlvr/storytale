@@ -571,6 +571,13 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
             less = {s: [x for x in xs if cat not in x['cats']] for s, xs in dom.items()}
             plans = [less, dom]                          # не вышло без неё — собираем как обычно: выбор игрока важнее доли
     quick = 0
+    # «иногда: факт 0.35»: в такой доле книг сначала пробуем обязательно взять событие с этим фактом (в его ячейке остаются только такие),
+    # не сошлось — собираем как обычно. Нужно там, где одним «штраф» редкое событие не вытащить: его путь решает соседняя ячейка.
+    for rule in filter(None, pack.conf.get('иногда', '').split(',')):
+        fact, share = rule.split()
+        if rnd.random() < float(share) and any(fact in x['give'] for xs in dom.values() for x in xs):
+            plans = [{s: [x for x in xs if fact in x['give']] or xs for s, xs in plans[0].items()}, *plans]
+            quick = 1
     # объекты «не того рода» (Shelf.kind()): сначала собираем совсем без них, чтобы перебор на них не тратился; не вышло — как обычно
     far = {k for k, v in wear.items() if v >= FAR}
     if far:
@@ -952,6 +959,9 @@ class Shelf:
         volume = self.pack.volume(self.plot)[0]
         table = {i: o for i, o in table.items() if volume in o.get('объём', volume).split() or not volume}
         table = {i: o for i, o in table.items() if all(k in o for k in self.pack.questions.get(cat, {}).get('нужно', '').split())}
+        if self.past and cat == self.pack.conf.get('доля_родов', '').partition(' ')[0]:                    # семья объекта из прошлой книги отдыхает и в вопросе: рядом на полке не повторяем (см. kind())
+            last = self.past[-1]['ids'].get(cat)
+            table = {i: o for i, o in table.items() if o.get('семья', i) != self.pack.objects[cat].get(last, {}).get('семья', last)}
         groups = {}                                      # варианты с общей «основой» — один ответ, какой именно, решает «вес»
         for ident, o in table.items():
             groups.setdefault(o.get('основа', ident), []).append(ident)

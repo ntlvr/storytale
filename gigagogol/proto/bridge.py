@@ -19,9 +19,9 @@ def start(seed, memory, style, plot):
 
 
 def talents(skills):
-    """Навыки с ползунков страницы -> полка. skills = {'spark': Креативность, 'people': Персонажи}, оба 0..100. Имя «персонажи» знает
-    только пакет (pack.txt «навыки»). Диалогов здесь нет, пока в книгах на стержне им нечего менять."""
-    SHELF.spark, SHELF.skills = skills.get('spark', 50), {'персонажи': skills.get('people', 50)}
+    """Навыки с ползунков страницы -> полка. skills = {'spark': Креативность, 'people': Персонажи, 'talk': Диалоги}, все 0..100. Имена «персонажи» и
+    «диалоги» знает только пакет (pack.txt «навыки»). Диалоги с 65 ставят вперёд победу разговором (events.txt стержень_победа_словом)."""
+    SHELF.spark, SHELF.skills = skills.get('spark', 50), {'персонажи': skills.get('people', 50), 'диалоги': skills.get('talk', 50)}
 
 
 def plot_for(plot, sad):
