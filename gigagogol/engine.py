@@ -666,6 +666,12 @@ def ids_of(pack, cards):
     return out
 
 
+def ease(text):
+    """«с» -> «со» перед словом на с, з, ш, ж и ещё одну согласную: «со сложным», «со шляпой». Вход и выход: готовая фраза.
+    Зовут render() (обычные имена) и tell() (после vary(), когда вместо имени встало прозвище)."""
+    return re.sub(r'\b([Сс]) (?=[сзшж][бвгджзклмнпрстфхцчшщ])', r'\1о ', text, flags=re.I)
+
+
 def render(pack, text, ids, facts, form='', plainer=None, trace=None):
     """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
     form = подача: брать вариант фразы «<form>.X», если он есть (см. Pack.phrase).
@@ -709,6 +715,7 @@ def render(pack, text, ids, facts, form='', plainer=None, trace=None):
     # after: ячейка объекта сразу за закрытой репликой («…!» {X}) тоже начинает предложение
     text = re.sub(r'([.!?]»\s+)?\{(\w)([рдвтп])?(!)?(:[^}]*)?\}', slot, text)
     text = re.sub(r'\b([Оо]) (?=[«]?[аиоуэАИОУЭ])', r'\1б ', text)   # «о» перед гласной -> «об»
+    text = text if trace else ease(text)                 # с trace имена ещё сменит vary(), предлог правит tell() после него
     return re.sub(r'(^|[.!?]\s+)([а-яё])', lambda m: m[1] + m[2].upper(), text.strip())
 
 
@@ -846,7 +853,7 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None, extra=None):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
         lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer, trace))
     if trace:
-        lines = vary(pack, trace, whom, lines)
+        lines = [ease(l) for l in vary(pack, trace, whom, lines)]
     lines = spoil(lines, style, seed, pack.sounds, calm=bool(extra))
     for n, (ident, front) in (extra or {}).items():
         joke = murmur(pack.objects['вставка'][ident]['текст'], style, f'{seed} {n}', pack.sounds, lines[n].isupper())
