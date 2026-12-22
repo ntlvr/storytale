@@ -28,6 +28,8 @@ DEBT = 'долг:'      # факт-обязательство: кто-то об�
 REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаблоне, что внутри: Pack.phrase()
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 ASK = 'вопрос:'     # вопрос читателя: любой факт может его открыть, но в книге обязан быть факт ANSWER с тем же именем
+KINDS = 9        # по скольким последним книгам Shelf.kind() считает доли: с новой книгой выходит десять
+FAR = 50         # штраф объекту «не того рода»: больше любого износа (4 за книгу); assemble() сначала собирает книгу совсем без таких
 ANSWER = 'ответ:'   # ...где угодно, раньше или позже. Какие вопросы бывают, ядро не знает: их называет пакет. См. unanswered()
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
 TRACE = 0xE000       # невидимые метки имён (render() ставит, vary() снимает): номер падежа, у полного имени ещё + число падежей
@@ -36,6 +38,8 @@ CASES = ' рдвтп'    # буква падежа после буквы объ�
 FIRST = '{*}'       # сюда встаёт «зачин»: чем начать карточку, полка выбирает по кругу из «зачины» в [пакет], см. tell()
 GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 AGAIN = 16          # сколько раз Shelf.write() пересобирает слишком похожую книгу
+STALE = 5           # ...и сколько таких проб подряд без улучшения терпит: дальше обычно только время
+QUICK = 5           # сколько заходов из TRIES даём сборке «только с объектами нужного рода», см. assemble()
 MEMORY = 8          # сколько книг «отдыхают» события и объекты, если пакет не задал «отдых»
 TRIES = (40, 40, 40, 40, 80, 80, 80, 80, 150, 150, 300, 300)   # сколько проб в каждом заходе перебора; обычно хватает двух десятков. Не вышло —
                     # новый заход с новым жребием: неудачный первый выбор дешевле бросить, чем перебирать под ним всё
@@ -553,6 +557,14 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
         if cat not in chosen and rnd.random() >= float(share):
             less = {s: [x for x in xs if cat not in x['cats']] for s, xs in dom.items()}
             plans = [less, dom]                          # не вышло без неё — собираем как обычно: выбор игрока важнее доли
+    quick = 0
+    # объекты «не того рода» (Shelf.kind()): сначала собираем совсем без них, чтобы перебор на них не тратился; не вышло — как обычно
+    far = {k for k, v in wear.items() if v >= FAR}
+    if far:
+        without = lambda p, bad: {s: [x for x in xs if not any(f"{pack.letters[l]['категория']}:{i}" in bad for l, i in x['bind'].items())] for s, xs in p.items()}
+        worst = {k for k in far if wear[k] >= 2 * FAR}   # этих избегаем и на второй заход
+        plans = [without(p, far) for p in plans] + ([without(plans[-1], worst)] if worst else []) + plans[-1:]
+        quick = len(plans) - 1                           # на такие заходы тратим только первые QUICK проб из TRIES
     limit = int(pack.conf.get('предел_меток', STEPS))
     crowd = int(pack.conf.get('предел_лиц', 99)) - len(pack.conf.get('лица', '').split())
     pull = float(pack.conf.get('тяга_к_меткам', 0))
@@ -614,8 +626,8 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
                 return got
         return None
 
-    for dom in plans:
-        for n, cap in enumerate(TRIES):
+    for turn, dom in enumerate(plans):
+        for n, cap in enumerate(TRIES[:QUICK] if turn < quick else TRIES):
             tries, spread = 0, 1.5 + n                   # чем дольше не выходит, тем смелее отходим от любимых ходов
             noise.clear()
             got = fill(dict(dom), split_order(sorted(dom)))
@@ -994,16 +1006,18 @@ class Shelf:
         самую непохожую. Если предел так и не взят, что именно повторилось, лежит в self.tight: этого наполнения в пакете мало."""
         asked = {c for c, _, *own in picks if not any(own)}
         picks = list(self.pack.settle({c: i for c, i, *_ in picks}).items())    # ответ про слой уточняет, чей он
-        limit, best, push = int(self.pack.conf.get('предел_общих', f'{STEPS} 0').split()[0]), None, {}
+        limit, best, push = int(self.pack.conf.get('предел_общих', f'{STEPS} 0').split()[0]), None, self.kind(picks)
         seen = self.seen()                               # список общий на все пробы: ослабленный один раз заново не перебираем
+        stale = 0
         for _ in range(AGAIN):
             cards = self._write(picks, push, seen)
             if cards is None:
                 break
             same = self.common(cards)
+            stale += 1
             if best is None or same[0] < best[0][0]:
-                best = same, cards
-            if same[0] <= limit:
+                best, stale = (same, cards), 0
+            if same[0] <= limit or stale == STALE:
                 break
             for x, face in zip(cards, faces(self.pack, cards)):    # следующая проба идёт другим путём: повторившиеся карточки берём
                 push[tag(x)] = push.get(tag(x), 0) + (4 if face in same[1] else 1.5)    # намного неохотнее, остальные немного
@@ -1012,7 +1026,7 @@ class Shelf:
         (count, what), cards = best
         self.tight = what if count > limit else []
         keys = {k for x in cards for k in (x['id'], x['kind']) if k} | {f for x in cards for f in x['give']}
-        self.past.append({'picks': {c: i for c, i in picks if c in asked}, 'ids': ids_of(self.pack, cards), 'keys': sorted(keys), 'faces': faces(self.pack, cards)})
+        self.past.append({'объём': self.pack.volume(self.plot)[0], 'picks': {c: i for c, i in picks if c in asked}, 'ids': ids_of(self.pack, cards), 'keys': sorted(keys), 'faces': faces(self.pack, cards)})
         near = int(self.pack.conf.get('предел_общих', '0 0').split()[1])
         for key, age in (('keys', self.rest), ('faces', near)):    # отдохнувшим книгам следы не нужны: сохранение не растёт
             if len(self.past) > age:
@@ -1026,6 +1040,36 @@ class Shelf:
         if extra:
             self.past[-1]['вставки'] = [ident for ident, _ in extra.values()]
         return cards, tell(self.pack, cards, self.style, len(self.past), skills=self.skills, extra=extra)
+
+    def kind(self, picks):
+        """Какого рода объект нужен этой книге, чтобы на полке держались доли из «доля_родов» в [пакет]:
+        «категория поле | объём: значение число значение число | …» (например, грустных концов 4 из 10 в самых длинных книгах).
+        Жребий с поправкой: чего за последние KINDS книг того же объёма не хватает, то и вероятнее; чего уже с избытком, не выпадает.
+        Вход: picks — выбор книги (список пар). Выход: {«категория:id»: штраф} для всех объектов другого рода, это стартовый износ в write().
+        Штраф, а не запрет: если с выбором игрока книга такого рода не сходится, соберётся другая. Объект выбрал сам игрок — пусто."""
+        head, *rows = [r.strip() for r in self.pack.conf.get('доля_родов', '').split('|')]
+        cat, _, field = head.partition(' ')
+        volume = self.pack.volume(self.plot)[0]
+        row = next((r.partition(':')[2].split() for r in rows if r.partition(':')[0] == volume), None)
+        if not row or cat in dict(picks):
+            return {}
+        table, share = self.pack.objects[cat], dict(zip(row[::2], map(float, row[1::2])))
+        past = [table.get(b['ids'].get(cat), {}).get(field) for b in self.past if b.get('объём') == volume][-KINDS:]
+        whole = sum(share.values())
+        lack = {k: max(0.0, v / whole * (len(past) + 1) - past.count(k)) for k, v in share.items()}
+        # «не_подряд: объём число …»: семьи объектов из стольких последних книг полки отдыхают (нет поля «семья» = сам себе семья).
+        # Род, где свободных нет, жребия не тянет; если нужному роду не хватает свободных, срок отдыха короче, но не меньше одной книги.
+        words = self.pack.conf.get('не_подряд', '').split()
+        rest = int(dict(zip(words[::2], words[1::2])).get(volume, 0))
+        family = lambda i: table.get(i, {}).get('семья', i)
+        last = [family(b['ids'].get(cat)) for b in self.past]
+        free = lambda n: [i for i in table if not n or family(i) not in last[-n:]]
+        able = {table[i].get(field) for i in free(min(rest, 1))}
+        lack = {k: v for k, v in lack.items() if k in able} or lack
+        want = self.rnd.choices(list(lack), [v or 0.01 for v in lack.values()])[0]
+        fit = next((x for n in range(rest, -1, -1) if (x := {i for i in free(n) if table[i].get(field) == want})), set())
+        near = set(free(min(rest, 1)))                   # то, что стояло в прошлой книге, отталкиваем вдвое сильнее: рядом оно хуже, чем лишний объект другого рода
+        return {f'{cat}:{i}': FAR if i in near else 2 * FAR for i in table if i not in fit}
 
     def _write(self, picks, push, seen):
         """Одна сборка книги с учётом полки, на полку не ставит. push = {tag(карточка): добавочный износ} от прошлых проб.
