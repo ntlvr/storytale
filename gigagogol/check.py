@@ -82,6 +82,27 @@ def from_nowhere(cards):
     return out
 
 
+def props(cards, lines):
+    """Предмет в ходе героя (карточка 8) не берётся из ниоткуда: он назван в 1–7, стоит на месте сцены или положен герою
+    (поля «реквизит» сцены и героя, список корней «предметы» в [пакет]). Книга мастера и середняка. -> список нарушений."""
+    ids = ids_of(FANTASY, cards)
+    n = next(i for i, x in enumerate(cards) if x['step'] == 8)
+    before, now = ' '.join(lines[:n]).lower(), lines[n].lower()
+    ok = set(FANTASY.objects['сцена'][ids['сцена']].get('реквизит', '').split())
+    for pair in FANTASY.objects['герой'][ids['герой']].get('реквизит', '').split():
+        root, _, clues = pair.partition('=')
+        if re.search(r'\b(' + clues + ')', before + ' ' + FANTASY.label('герой', ids['герой']).lower()):
+            ok.add(root)
+    return [f"8 {ids['герой']} {ids['сцена']}: «{r}…» раньше не назван" for r in FANTASY.conf['предметы'].split()
+            if r not in ok and re.search(r'\b' + r, now) and not re.search(r'\b' + r, before)]
+
+
+def speech():
+    """Прямой речи в карточках нет (PV 2026-12-22): ни одной кавычки в данных жанра, кроме комментариев. -> список строк."""
+    return [f'{f.name}:{n}' for f in sorted((ROOT / 'packs' / 'fantasy').glob('*.txt')) if f.name != 'control.txt'
+            for n, l in enumerate(f.read_text(encoding='utf-8').split('\n'), 1) if l[:1] != '#' and re.search('[«»]', l)]
+
+
 def twins(cat):
     """Объекты, которые для сборки неотличимы (вещи с одинаковыми возможностями, запретами и тоном) -> по одному из каждой группы.
     Сами вещи проверяет things(). Нужен one_hero, чтобы не перебирать сотни вещей в парах."""
@@ -128,7 +149,7 @@ def one_skill(job):
             bad.append(f'не собралась {picks}')
             continue
         bad += replay(cards, [f'{c}:{v}' for c, v in picks])
-        bad += from_nowhere(cards) if len(cards) > 6 else []
+        bad += from_nowhere(cards) + props(cards, tell(FANTASY, cards)) if len(cards) > 6 else []
         clean = tell(FANTASY, cards)
         bad += [l for l in tell(FANTASY, cards, 0) if re.search(r'[{}<>|]', l)]
         bad += [l for l in clean if re.search(r'[{}<>|]', l)]
@@ -178,7 +199,7 @@ def one_life(job):
     near = [len(a & b) for a, b in zip(seen, seen[1:])]
     far = [max(len(a & b) for b in seen[:i]) for i, a in enumerate(seen) if i]
     rare = Counter(FANTASY.objects['мечта'][b['ids']['мечта']]['редкость'] for b in s.past)
-    bad = [e for p, c, _ in books for e in (replay(c, []) + from_nowhere(c) if c else [f'не собралась {p}'])]
+    bad = [e for p, c, _ in books for e in (replay(c, []) + from_nowhere(c) + props(c, tell(FANTASY, c)) if c else [f'не собралась {p}'])]
     return spark, sum(v - 1 for v in combos.values()), near, far, rare, len(json.dumps(s.past)), bad
 
 
@@ -243,7 +264,7 @@ def main():
     books = [s.auto() for _ in range(6)]
     print('2. Второй пакет: книг', sum(b[1] is not None and not replay(b[1], []) for b in books), 'из 6')
 
-    print('   не хватает фраз:', gaps() or 'всё на месте')
+    print('   не хватает фраз:', gaps() or 'всё на месте', '| прямая речь в пакете:', speech() or 'нет')
     with Pool() as pool:
         res = pool.map(one_hero, FANTASY.objects['герой'], 1)
         shelves = pool.map(one_shelf, range(SHELVES), 1)
@@ -258,13 +279,14 @@ def main():
     print(f'4. Книг {len(books)}, не собралось {lost}, вариантов меньше 3 —', 'см. выше')
     long, bad, steps, names = Counter(), Counter(), Counter(), Counter()
     for picks, cards, lines in books:
-        for e in replay(cards, [f'{c}:{v}' for c, v in picks]) + from_nowhere(cards):
+        for e in replay(cards, [f'{c}:{v}' for c, v in picks]) + from_nowhere(cards) + props(cards, lines) + (
+                ['12: длиннее трёх фраз'] if '|1' in cards[-1]['text'] and len(re.findall(r'[.!?](?=\s|$)', lines[-1])) > 3 else []):
             bad[e] += 1
         for i, (x, line) in enumerate(zip(cards, lines)):
             if len(re.findall(r'[\w-]+', line)) > (MAX_EDGE if i in (0, STEPS - 1) else MAX_WORDS):
                 long[line] += 1
                 steps[i + 1] += 1
-            if re.search(r'[{}<>|]', line):
+            if re.search(r'[{}<>|«»]', line):        # кавычки = прямая речь, PV её запретил
                 bad[line] += 1
         o = FANTASY.objects['помощник'][ids_of(FANTASY, cards)['помощник']]['имя'][:2]
         ends = ids_of(FANTASY, cards)['конец']
