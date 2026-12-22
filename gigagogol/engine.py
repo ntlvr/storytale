@@ -561,8 +561,9 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
     # объекты «не того рода» (Shelf.kind()): сначала собираем совсем без них, чтобы перебор на них не тратился; не вышло — как обычно
     far = {k for k, v in wear.items() if v >= FAR}
     if far:
-        alien = lambda x: any(f"{pack.letters[l]['категория']}:{i}" in far for l, i in x['bind'].items())
-        plans = [{s: [x for x in xs if not alien(x)] for s, xs in p.items()} for p in plans] + plans[-1:]
+        without = lambda p, bad: {s: [x for x in xs if not any(f"{pack.letters[l]['категория']}:{i}" in bad for l, i in x['bind'].items())] for s, xs in p.items()}
+        worst = {k for k in far if wear[k] >= 2 * FAR}   # этих избегаем и на второй заход
+        plans = [without(p, far) for p in plans] + ([without(plans[-1], worst)] if worst else []) + plans[-1:]
         quick = len(plans) - 1                           # на такие заходы тратим только первые QUICK проб из TRIES
     limit = int(pack.conf.get('предел_меток', STEPS))
     crowd = int(pack.conf.get('предел_лиц', 99)) - len(pack.conf.get('лица', '').split())
@@ -1056,8 +1057,19 @@ class Shelf:
         past = [table.get(b['ids'].get(cat), {}).get(field) for b in self.past if b.get('объём') == volume][-KINDS:]
         whole = sum(share.values())
         lack = {k: max(0.0, v / whole * (len(past) + 1) - past.count(k)) for k, v in share.items()}
-        want = self.rnd.choices(list(lack), list(lack.values()))[0]
-        return {f'{cat}:{i}': FAR for i, o in table.items() if o.get(field) != want}
+        # «не_подряд: объём число …»: семьи объектов из стольких последних книг полки отдыхают (нет поля «семья» = сам себе семья).
+        # Род, где свободных нет, жребия не тянет; если нужному роду не хватает свободных, срок отдыха короче, но не меньше одной книги.
+        words = self.pack.conf.get('не_подряд', '').split()
+        rest = int(dict(zip(words[::2], words[1::2])).get(volume, 0))
+        family = lambda i: table.get(i, {}).get('семья', i)
+        last = [family(b['ids'].get(cat)) for b in self.past]
+        free = lambda n: [i for i in table if not n or family(i) not in last[-n:]]
+        able = {table[i].get(field) for i in free(min(rest, 1))}
+        lack = {k: v for k, v in lack.items() if k in able} or lack
+        want = self.rnd.choices(list(lack), [v or 0.01 for v in lack.values()])[0]
+        fit = next((x for n in range(rest, -1, -1) if (x := {i for i in free(n) if table[i].get(field) == want})), set())
+        near = set(free(min(rest, 1)))                   # то, что стояло в прошлой книге, отталкиваем вдвое сильнее: рядом оно хуже, чем лишний объект другого рода
+        return {f'{cat}:{i}': FAR if i in near else 2 * FAR for i in table if i not in fit}
 
     def _write(self, picks, push, seen):
         """Одна сборка книги с учётом полки, на полку не ставит. push = {tag(карточка): добавочный износ} от прошлых проб.
