@@ -109,10 +109,11 @@ const slider=(k,name)=>`<label>${name} <input type="range" id="${k}" min="0" max
    Вопрос = растущая фраза «Это история про …» с пропуском. phrase приходит из bridge.py ask(): [[категория, слова перед куском, кусок|null], …].
    grow() рисует её; fresh = категория, чьи слова печатаем по буквам (новый хвост фразы). Выбранный кусок встаёт в пропуск сразу, до ответа движка. */
 let phrase=[];
+const asked=()=>S.picks.filter(p=>!p[2]).length;    // третье поле = кусок выпал сам, ответом не считается
 function grow(fresh){
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const html=phrase.map(([c,lead,piece])=>`<span${c===fresh&&!still?' data-type':''}>${esc(lead)}</span> ${piece?`<b>${esc(piece)}</b>`:'<span class="gap" role="img" aria-label="пропуск"></span>'}`).join('');
-  return `<h2 class="phrase">${html}${S.picks.length>2?'.':''}</h2>`;
+  return `<h2 class="phrase">${html}${asked()>2?'.':''}</h2>`;
 }
 function typing(){                             // печатает новый хвост; если экран сменился, узел отцеплен и печать молча кончается
   const el=main.querySelector('[data-type]'); if(!el)return; const t=el.textContent; let k=0;
@@ -122,14 +123,14 @@ let turn=0;                                  // чтобы запоздавши�
 async function ask(){
   tab('new'); S.open=null;save(); const me=++turn; if(loaded<1||!S.picks.length)busy(loaded<1?'Точу перо':'Думаю');
   try{
-    if(S.picks.length>2)return await write(me);
+    if(asked()>2)return await write(me);
     const q=await call('ask',S.picks,S.plot); if(me!==turn)return;
     if(!q.options.length)return await write(me);
     phrase=q.phrase;
     main.innerHTML=`${grow(q.cat)}
       <div class="grid ${S.picks.length?'plain':''}">${q.options.map((o,i)=>`<button data-i="${i}">${S.picks.length?'':face(o.face)}${esc(S.picks.length?o.piece:o.label[0].toUpperCase()+o.label.slice(1)+' '+o.name)}</button>`).join('')}</div>
       <div class="row"><button class="ghost" id="any">Наугад</button>${S.picks.length?'<button class="ghost" id="back">Сначала</button>':slider('plot','Сюжет')+slider('style','Стиль')+`<label id="adult-row"${S.style<25?'':' hidden'}><input type="checkbox" id="adult"${S.adult?' checked':''}>Без цензуры, 18+</label>`}</div>`;
-    const pick=o=>{S.picks.push([q.cat,o.id]);S.labels.push(S.picks.length>1?o.label:o.label+' '+o.name);save();
+    const pick=o=>{if(q.auto)S.picks.push([...q.auto,1]);S.picks.push([q.cat,o.id]);S.labels.push(o.label);save();
       phrase=phrase.map(p=>p[0]===q.cat?[p[0],p[1],o.piece]:p); main.innerHTML=grow(); ask()};
     main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(q.options[b.dataset.i]));
     $('any').onclick=()=>pick(q.options[Math.random()*q.options.length|0]);

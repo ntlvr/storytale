@@ -893,8 +893,9 @@ class Shelf:
         fits = lambda n: volume in self.pack.questions[n].get('объём', volume).split() or not volume
         names = [n for n in self.pack.questions if fits(n)]
         if len(asked) == 2:
-            names = [n for n in self.pack.questions[asked[1]]['дальше'].split() if fits(n) and {asked[1], n} != self.last_pair]
-        self.rnd.shuffle(names)
+            names = [n for n in self.pack.questions[asked[1]]['дальше'].split() if fits(n) and n not in chosen and {asked[1], n} != self.last_pair]
+        # «вес» у [вопрос …]: во сколько раз охотнее он выпадает (взвешенная перетасовка)
+        names.sort(key=lambda n: self.rnd.expovariate(float(self.pack.questions[n].get('вес', 1))))
         names.sort(key=lambda n: bool(self.last_pair and len(asked) == 1 and n in self.last_pair))
         best = (None, [])
         for n in names:
@@ -904,6 +905,21 @@ class Shelf:
             if len(opts) > len(best[1]):
                 best = (n, opts)
         return best
+
+    def ask(self, picks):
+        """Вопрос с учётом слоя: про слой не спросили сразу после первого ответа -> он выпадает сам, и дальше варианты считаются
+        уже под него. picks = [(категория, id)] ответов игрока. auto = то же, что выпало само раньше, лежит там же, третьим полем True.
+        -> (категория, варианты, что выпало сейчас: (категория, id) или None). Зовёт proto/bridge.py."""
+        chosen, asked = {c: i for c, i, *_ in picks}, [c for c, _, *own in picks if not any(own)]
+        cat, opts = self.next_question(asked, chosen)
+        layer = self.pack.conf.get('слой', '').partition(' ')[0]
+        if len(asked) != 1 or layer in chosen or cat == layer or layer not in self.pack.questions:
+            return cat, opts, None
+        for ident in self.options(layer, chosen):
+            fresh = self.options(cat, self.pack.settle({**chosen, layer: ident}))
+            if len(fresh) >= min(3, len(opts)):
+                return cat, fresh, (layer, ident)
+        return cat, opts, None
 
     def common(self, cards):
         """Сколько карточек книги уже было в одной из последних книг полки: наибольшее число и сами карточки (faces()).
@@ -916,10 +932,12 @@ class Shelf:
         return best
 
     def write(self, picks):
-        """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку.
+        """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку. Третье поле True = выпало само (ask()):
+        в книгу идёт, но ответом игрока не считается.
         Книгу, у которой с одной из последних больше «предел_общих» одинаковых карточек, собираем заново (до AGAIN раз) и берём
         самую непохожую. Если предел так и не взят, что именно повторилось, лежит в self.tight: этого наполнения в пакете мало."""
-        picks = list(self.pack.settle(dict(picks)).items())    # ответ про слой уточняет, чей он
+        asked = {c for c, _, *own in picks if not any(own)}
+        picks = list(self.pack.settle({c: i for c, i, *_ in picks}).items())    # ответ про слой уточняет, чей он
         limit, best, push = int(self.pack.conf.get('предел_общих', f'{STEPS} 0').split()[0]), None, {}
         seen = self.seen()                               # список общий на все пробы: ослабленный один раз заново не перебираем
         for _ in range(AGAIN):
@@ -938,12 +956,12 @@ class Shelf:
         (count, what), cards = best
         self.tight = what if count > limit else []
         keys = {k for x in cards for k in (x['id'], x['kind']) if k} | {f for x in cards for f in x['give']}
-        self.past.append({'picks': dict(picks), 'ids': ids_of(self.pack, cards), 'keys': sorted(keys), 'faces': faces(self.pack, cards)})
+        self.past.append({'picks': {c: i for c, i in picks if c in asked}, 'ids': ids_of(self.pack, cards), 'keys': sorted(keys), 'faces': faces(self.pack, cards)})
         near = int(self.pack.conf.get('предел_общих', '0 0').split()[1])
         for key, age in (('keys', self.rest), ('faces', near)):    # отдохнувшим книгам следы не нужны: сохранение не растёт
             if len(self.past) > age:
                 self.past[-age - 1][key] = []
-        self.last_pair = {c for c, _ in picks[1:]}
+        self.last_pair = {c for c, _ in picks[1:] if c in asked}
         last = {}                                        # вставки помним всю полку: это десяток букв на книгу
         for number, book in enumerate(self.past, 1):
             for ident in book.get('вставки', []):
