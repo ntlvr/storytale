@@ -1,0 +1,380 @@
+"""GigaGogol: ядро генератора историй (алгоритм PV: старт + концовка -> недостающие этапы).
+
+ЗАЧЕМ. Собирает книгу из 12 карточек (12 шагов мономифа, мягко). Порядок сборки:
+  1) СТАРТ (карточка 1) и КОНЦОВКА (12);  2) КУЛЬМИНАЦИЯ (8), которая их соединяет;
+  3) событие между стартом и кульминацией (5) и между кульминацией и концовкой (10);
+  4) дальше так же делятся оставшиеся промежутки, пока не заполнены 12 ячеек.
+
+ЖАНРА ЗДЕСЬ НЕТ. Имена категорий, объекты, события, фразы и вопросы игроку лежат в packs/<жанр>/.
+Это проверяет check.py (функция core_is_clean) и второй, тестовый пакет.
+
+ЦИКЛ ДАННЫХ: Pack(папка) -> instances(выбор) -> build(...) -> tell(book) -> 12 строк.
+  Shelf.ask() даёт игроку варианты, Shelf.write() собирает книгу и помнит прошлые, чтобы не повторяться.
+Запуск: python3 engine.py [пакет] [seed] [сколько книг]
+"""
+import itertools
+import random
+import re
+import sys
+from pathlib import Path
+
+STEPS = 12          # карточек в книге (решение PV: всегда 12)
+CLIMAX = 8          # ячейка кульминации
+DEBT = 'долг:'      # факт-обязательство: кто-то обязан его закрыть (поле «снимает»)
+GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
+CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
+GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
+MEMORY = 8          # сколько последних книг помнит полка, когда штрафует повторы
+MAX_TRIES = 4000    # предохранитель перебора; обычно хватает пары десятков проб
+
+
+def split_order(lo=1, hi=STEPS, mid=CLIMAX):
+    """Порядок заполнения ячеек: края, кульминация, потом середины промежутков. -> [1,12,8,4..]"""
+    order, gaps = [lo, hi, mid], [(lo, mid), (mid, hi)]
+    while gaps:
+        nxt = []
+        for a, b in gaps:
+            if b - a > 1:
+                m = (a + b + 1) // 2
+                order.append(m)
+                nxt += [(a, m), (m, b)]
+        gaps = nxt
+    return order
+
+
+class Pack:
+    """Пакет жанра. Вход: папка с pack.txt. Выход: objects[категория][id], events, letters, questions."""
+
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        sections = self._read(self.folder / 'pack.txt')
+        self.conf = next(f for c, _, f in sections if c == 'пакет')
+        for name in self.conf.get('файлы', '').split():
+            sections += self._read(self.folder / name)
+        self.letters, self.questions, self.events, self.objects = {}, {}, {}, {}
+        special = {'буква': self.letters, 'вопрос': self.questions, 'событие': self.events, 'пакет': {}}
+        for cat, ident, fields in sections:
+            table = special[cat] if cat in special else self.objects.setdefault(cat, {})
+            if ident in table:
+                raise ValueError(f'дважды описан [{cat} {ident}]')
+            table[ident] = fields
+        self.first, self.last = self.conf['первый'], self.conf['последний']
+        self.templates = [x for ident, f in self.events.items() for x in self._expand(ident, f)]
+
+    @staticmethod
+    def _read(path):
+        """Файл -> [(категория, id, поля)]. Формат: [категория id], дальше «ключ: значение»."""
+        out = []
+        for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            line = line.strip()
+            if not line or line[0] == '#':
+                continue
+            if line[0] == '[':
+                cat, ident = line.strip('[]').split()
+                out.append((cat, ident, {}))
+            else:
+                key, sep, val = line.partition(':')
+                if not sep or key in out[-1][2]:
+                    raise ValueError(f'{path.name}:{n}: плохая строка «{line}»')
+                out[-1][2][key] = val.strip()
+        return out
+
+    def _expand(self, ident, f):
+        """Событие-шаблон -> экземпляры на каждый подходящий набор объектов («каждый: категория Буква»)."""
+        pairs = [p.split() for p in f.get('каждый', '').split(',') if p.strip()]
+        for combo in itertools.product(*(self.objects[c] for c, _ in pairs)):
+            bind = {letter: obj for (_, letter), obj in zip(pairs, combo)}
+            if any(bind.get(k) == v for k, v in (x.split('=') for x in f.get('кроме', '').split())):
+                continue
+            if 'где' in f:                              # «A в B.поле»: id из A перечислен в поле объекта B
+                a, _, ref = f['где'].split()
+                b, field = ref.split('.')
+                if bind[a] not in self.field(b, field, bind).split():
+                    continue
+            need, give, take, ban = (self._facts(f.get(k, ''), bind) for k in ('надо', 'даёт', 'снимает', 'нельзя'))
+            for (cat, _), obj in zip(pairs, combo):     # ограничения самих объектов
+                ban |= set(self.objects[cat][obj].get('кроме', '').split())
+                need |= set(self.objects[cat][obj].get('только', '').split())
+            cats = {}
+            for fact in need | give:
+                c, _, v = fact.partition(':')
+                if c in self.objects:
+                    cats[c] = v
+            for step in map(int, f['шаги'].split()):
+                yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
+                           bind=bind, cats=cats, text=f['текст'],
+                           dear=float(f.get('штраф', 0)))
+
+    def _facts(self, line, bind):
+        out = set()
+        for w in line.split():
+            if w[0] == '<':
+                letter, field = w.strip('<>').split('.')
+                out |= set(self.field(letter, field, bind).split())
+            else:
+                a, sep, b = w.partition(':')
+                out.add(a + sep + bind.get(b, b))
+        return out
+
+    def field(self, letter, path, ids):
+        """Поле объекта, на который сейчас указывает буква. Части пути, равные буквам, заменяются на id."""
+        parts = [ids.get(p, p) for p in path.split('.')]
+        return self.objects[self.letters[letter]['категория']][ids[letter]].get('.'.join(parts))
+
+    def label(self, cat, ident):
+        """Как объект называется в вопросе игроку."""
+        o = self.objects[cat][ident]
+        return o.get('ярлык') or o.get('полное', o.get('имя', ident)).split('|')[0]
+
+
+def available(pack, fixed):
+    """Кандидаты на каждый шаг при уже выбранных объектах fixed={категория: id}.
+    Отбрасывает то, что спорит с выбором, и то, для чего у объекта нет нужной фразы."""
+    by_cat = {v['категория']: k for k, v in pack.letters.items() if 'категория' in v}
+    ids0 = {by_cat[c]: v for c, v in fixed.items()}
+    dom = {s: [] for s in range(1, STEPS + 1)}
+    for x in pack.templates:
+        if any(fixed.get(c, v) != v for c, v in x['cats'].items()):
+            continue
+        ids = {**ids0, **x['bind']}
+        refs = re.findall(r'<(\w)\.([^>]+)>', x['text'])
+        if all(l not in ids or pack.field(l, p, ids) is not None for l, p in refs):
+            dom[x['step']].append(x)
+    return dom
+
+
+def propagate(dom, wanted):
+    """Сужает списки кандидатов, пока есть что сужать. wanted = факты, которые обязаны появиться в книге.
+    Возвращает False, если какую-то ячейку уже нечем заполнить (тогда build откатывается)."""
+    while True:
+        size = sum(map(len, dom.values()))
+        fixed = {}
+        for s, xs in dom.items():
+            if len(xs) == 1:
+                for c, v in xs[0]['cats'].items():
+                    if fixed.setdefault(c, v) != v:
+                        return False
+        facts = {f'{c}:{v}' for c, v in fixed.items()}
+        possible = set()
+        for s in range(1, STEPS + 1):                    # вперёд: что вообще может быть готово к шагу s
+            dom[s] = [x for x in dom[s] if x['need'] <= possible and not x['ban'] & facts
+                      and all(fixed.get(c, v) == v for c, v in x['cats'].items())]
+            possible |= {f for x in dom[s] for f in x['give']}
+        later_need, later_take = set(), set()
+        for s in range(STEPS, 0, -1):                    # назад: долгам и ружьям нужен тот, кто их закроет
+            dom[s] = [x for x in dom[s] if all(
+                (not f.startswith(DEBT) or f in later_take) and (not f.startswith(GUN) or f in later_need)
+                for f in x['give'])]
+            later_need |= {f for x in dom[s] for f in x['need']}
+            later_take |= {f for x in dom[s] for f in x['take']}
+        demands = [(f, STEPS + 1, 'give', -1) for f in wanted]
+        for s, xs in dom.items():
+            if not xs:
+                return False
+            if len(xs) == 1:
+                demands += [(f, s, 'give', -1) for f in xs[0]['need']]
+                demands += [(f, s, 'take', 1) for f in xs[0]['give'] if f.startswith(DEBT)]
+                demands += [(f, s, 'need', 1) for f in xs[0]['give'] if f.startswith(GUN)]
+        for fact, at, key, side in demands:              # требование может закрыть только одна ячейка -> сузить его
+            spots = [s for s in dom if (s - at) * side > 0 and any(fact in x[key] for x in dom[s])]
+            if not spots:
+                return False
+            if len(spots) == 1:
+                dom[spots[0]] = [x for x in dom[spots[0]] if fact in x[key]]
+        if sum(map(len, dom.values())) == size:
+            return True
+
+
+def replay(cards, wanted):
+    """Строгая проверка готовой книги по порядку чтения. -> список ошибок (пусто = всё сошлось)."""
+    have, seen, errors = set(), set(), []
+    for i, x in enumerate(cards):
+        if not x['need'] <= have:
+            errors.append(f"{i + 1} {x['id']}: нет {x['need'] - have}")
+        if x['ban'] & have:
+            errors.append(f"{i + 1} {x['id']}: нельзя {x['ban'] & have}")
+        if (x['give'] - x['need']) & seen:
+            errors.append(f"{i + 1} {x['id']}: повторно {x['give'] & seen}")
+        if 0 < i < STEPS - 1 and not any(x['give'] & (y['need'] | y['take']) for y in cards[i + 1:]):
+            errors.append(f"{i + 1} {x['id']}: карточка ни на что не влияет")
+        for f in x['give']:
+            if f.startswith(GUN) and not any(f in y['need'] for y in cards[i + 1:]):
+                errors.append(f'не выстрелило {f}')
+        have = (have - x['take']) | x['give']
+        seen |= x['give']
+    errors += [f'не закрыто {f}' for f in have if f.startswith(DEBT)]
+    errors += [f'выбор пропал: {f}' for f in wanted if f not in seen]
+    return errors
+
+
+def build(pack, chosen, seed=0, wear=None):
+    """Собирает книгу. chosen = выбор игрока {категория: id}; wear = износ {событие или факт: штраф} с полки.
+    -> список из 12 экземпляров событий или None, если с таким выбором история не сходится."""
+    rnd, wear = random.Random(seed), wear or {}
+    wanted = [f'{c}:{v}' for c, v in chosen.items()]
+    dom = available(pack, chosen)
+    tries = 0
+
+    noise = {}
+
+    def luck(key):
+        """Случайность 0..1.5 на событие и на каждый объект (а не на экземпляр: иначе событие,
+        размноженное на 9 объектов, выигрывало бы жребий чаще одиночного)."""
+        return noise.setdefault(key, rnd.random() * 1.5)
+
+    def score(x):
+        # чем меньше, тем раньше пробуем: штраф из пакета + износ события и его объектов + жребий
+        # (износ id считаем только у одиночных событий: размноженное каждый раз другое за счёт объекта)
+        keys = ([] if x['bind'] else [x['id']]) + [f for f in x['give'] | x['need'] if f.partition(':')[0] in pack.objects]
+        return x['dear'] + sum(wear.get(k, 0) for k in keys) + sum(map(luck, sorted(keys))) / max(1, len(keys))
+
+    def fill(dom, order):
+        nonlocal tries
+        if not propagate(dom, wanted):
+            return None
+        if not order:
+            cards = [dom[s][0] for s in range(1, STEPS + 1)]
+            return None if replay(cards, wanted) else cards
+        s = order[0]
+        for x in sorted(dom[s], key=score):
+            tries += 1
+            if tries > MAX_TRIES:
+                return None
+            got = fill({**dom, s: [x]}, order[1:])
+            if got:
+                return got
+        return None
+
+    return fill(dom, split_order())
+
+
+def ids_of(pack, cards):
+    """Книга -> какой объект стоит в каждой ячейке: {категория: id}."""
+    out = {}
+    for x in cards:
+        out.update(x['cats'])
+    return out
+
+
+def render(pack, text, ids, facts):
+    """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род."""
+    def phrase(m):                                       # список падежей (без скобок) -> именительный
+        got = pack.field(m[1], m[2], ids)
+        return got if '{' in got else got.split('|')[0]
+
+    for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
+        text = re.sub(r'<(\w)\.([^>]+)>', phrase, text)
+
+    def slot(m):
+        after, letter, case, full, forms = m[1] or '', m[2], m[3] or ' ', m[4], m[5]
+        conf = pack.letters[letter]
+        if 'если' in conf:                               # буква-развилка по факту
+            yes = conf['если'] in facts
+            word = forms[1:].split('|')[0 if yes else 1] if forms else render(pack, conf['да' if yes else 'нет'], ids, facts)
+        else:
+            obj = pack.objects[conf['категория']][ids[letter]]
+            if forms:
+                variants = forms[1:].split('|')
+                g = GENDERS.index(obj['род'])
+                word = variants[g if g < len(variants) else 0]
+            else:
+                word = obj['полное' if full else 'имя'].split('|')[CASES.index(case)]
+        return after + (word[:1].upper() + word[1:] if after else word)
+
+    # after: ячейка объекта сразу за закрытой репликой («…!» {X}) тоже начинает предложение
+    text = re.sub(r'([.!?]»\s+)?\{(\w)([рдвтп])?(!)?(:[^}]*)?\}', slot, text)
+    text = re.sub(r'\b([Оо]) (?=[«]?[аиоуэАИОУЭ])', r'\1б ', text)   # «о» перед гласной -> «об»
+    return re.sub(r'(^|[.!?]\s+)([а-яё])', lambda m: m[1] + m[2].upper(), text)
+
+
+def tell(pack, cards):
+    """Книга -> 12 строк текста."""
+    ids = ids_of(pack, cards)
+    by_letter = {l: ids[c['категория']] for l, c in pack.letters.items() if c.get('категория') in ids}
+    lines, facts = [], set()
+    for x in cards:
+        facts = (facts - x['take']) | x['give']
+        lines.append(render(pack, x['text'], {**by_letter, **x['bind']}, facts))
+    return lines
+
+
+class Shelf:
+    """Полка: книги подряд. Помнит последние MEMORY книг, чтобы новые на них не походили.
+    Используется игрой так: ask() -> игрок выбрал -> ask() ... -> write()."""
+
+    def __init__(self, pack, seed=0):
+        self.pack, self.rnd, self.past, self.last_pair = pack, random.Random(seed), [], None
+
+    def wear(self):
+        """Износ: 4 за прошлую книгу, дальше плавно до 0.5 за восьмую с конца."""
+        out = {}
+        for age, (cards, _) in enumerate(reversed(self.past[-MEMORY:])):
+            w = 4 * (1 - age / MEMORY)
+            for key in {x['id'] for x in cards} | {f for x in cards for f in x['give']}:
+                out[key] = out.get(key, 0) + w
+        return out
+
+    def options(self, cat, chosen, count=3):
+        """До count вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
+        wear, out = self.wear(), []
+        pool = sorted(self.pack.objects[cat], key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2)
+        for ident in pool:
+            if build(self.pack, {**chosen, cat: ident}):
+                out.append(ident)
+                if len(out) == count:
+                    break
+        return out
+
+    def next_question(self, asked, chosen, need=3):
+        """Какой вопрос задать следующим и варианты к нему. asked = уже заданные категории.
+        Третий вопрос берётся из «дальше» второго; пара вопросов не повторяет пару прошлой книги."""
+        if not asked:
+            return self.pack.first, self.options(self.pack.first, chosen)
+        names = list(self.pack.questions)
+        if len(asked) == 2:
+            names = [n for n in self.pack.questions[asked[1]]['дальше'].split() if {asked[1], n} != self.last_pair]
+        self.rnd.shuffle(names)
+        names.sort(key=lambda n: bool(self.last_pair and len(asked) == 1 and n in self.last_pair))
+        best = (None, [])
+        for n in names:
+            opts = self.options(n, chosen)
+            if len(opts) >= need:
+                return n, opts
+            if len(opts) > len(best[1]):
+                best = (n, opts)
+        return best
+
+    def write(self, picks):
+        """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку."""
+        cards = build(self.pack, dict(picks), self.rnd.random(), self.wear())
+        if cards is None:
+            return None, None
+        self.past.append((cards, picks))
+        self.last_pair = {c for c, _ in picks[1:]}
+        return cards, tell(self.pack, cards)
+
+    def auto(self):
+        """Книга с игроком-наугад: три вопроса, случайные ответы. -> (picks, карточки, строки)"""
+        picks, asked = [], []
+        for _ in range(3):
+            cat, opts = self.next_question(asked, dict(picks))
+            picks.append((cat, self.rnd.choice(opts)))
+            asked.append(cat)
+        return (picks, *self.write(picks))
+
+
+def main():
+    name = sys.argv[1] if len(sys.argv) > 1 else 'fantasy'
+    seed, count = (int(a) for a in (sys.argv[2:4] + ['1', '3'][len(sys.argv[2:4]):]))
+    pack = Pack(Path(__file__).parent / 'packs' / name)
+    shelf = Shelf(pack, seed)
+    for _ in range(count):
+        picks, cards, lines = shelf.auto()
+        print('===', ' → '.join(f'{c}: {pack.label(c, i)}' for c, i in picks), '| концовка:', ids_of(pack, cards)[pack.last])
+        for n, line in enumerate(lines, 1):
+            print(f'{n}. {line}')
+        print()
+
+
+if __name__ == '__main__':
+    main()

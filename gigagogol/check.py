@@ -1,0 +1,114 @@
+"""Проверка GigaGogol. Запуск: python3 check.py (около минуты). Ничего не меняет, только печатает отчёт.
+Что проверяет:
+  1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
+  2 второй пакет   — то же ядро собирает книги другого жанра;
+  3 every_choice   — любой вариант, который можно предложить игроку, даёт книгу; вопросов всегда хватает;
+  4 shelves        — полки по 10 книг подряд: повторы, лимиты слов, судьбы лиц, пустые подстановки."""
+import re
+import sys
+from collections import Counter
+from multiprocessing import Pool
+from pathlib import Path
+
+from engine import Pack, Shelf, build, ids_of, replay, tell, STEPS
+
+ROOT = Path(__file__).parent
+FANTASY = Pack(ROOT / 'packs' / 'fantasy')
+MAX_WORDS, MAX_FINAL = 20, 24       # слов в карточке; в финале больше, там ещё итог помощника
+SHELVES, BOOKS = 40, 10
+
+
+def core_is_clean():
+    """Слова ядра (с комментариями) против id, категорий и имён всех пакетов. -> найденные совпадения."""
+    core = set(re.findall(r'[а-яё_]+', (ROOT / 'engine.py').read_text(encoding='utf-8').lower()))
+    words = set()
+    for folder in (ROOT / 'packs').iterdir():
+        p = Pack(folder)
+        words |= set(p.events) | set(p.questions)
+        for cat, table in p.objects.items():
+            words.add(cat)
+            for ident, o in table.items():
+                words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
+        words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
+    return sorted((core & words) - {'долг', 'ружьё'})   # эти два префикса — часть языка ядра
+
+
+def one_hero(hero):
+    """Все пары ответов для одного героя. -> (проверено, несходящиеся одиночные, вопросы, где меньше 3 вариантов)"""
+    p, n, dead, thin = FANTASY, 0, [], []
+    for q2, conf in p.questions.items():
+        good = []
+        for a in p.objects[q2]:
+            n += 1
+            (good if build(p, {'герой': hero, q2: a}) else dead).append(a if False else (hero, q2, a))
+        if len(good) < 3:
+            thin.append((hero, q2, len(good)))
+        for _, _, a in good:
+            sizes = []
+            for q3 in conf['дальше'].split():
+                n += len(p.objects[q3])
+                sizes.append(sum(bool(build(p, {'герой': hero, q2: a, q3: b})) for b in p.objects[q3]))
+            if sum(s >= 3 for s in sizes) < 2:          # нужно два полных вопроса: один может быть занят прошлой книгой
+                thin.append((hero, q2, a, sizes))
+    return n, dead, thin
+
+
+def one_shelf(seed):
+    """Полка из BOOKS книг. -> список (выбор, карточки, строки)"""
+    s = Shelf(FANTASY, seed)
+    return [s.auto() for _ in range(BOOKS)]
+
+
+def main():
+    print('1. Слова пакетов в ядре:', core_is_clean() or 'нет')
+    noir = Pack(ROOT / 'packs' / 'test_noir')
+    s = Shelf(noir, 1)
+    books = [s.auto() for _ in range(6)]
+    print('2. Второй пакет: книг', sum(b[1] is not None and not replay(b[1], []) for b in books), 'из 6')
+
+    with Pool() as pool:
+        res = pool.map(one_hero, FANTASY.objects['герой'], 1)
+        shelves = pool.map(one_shelf, range(SHELVES), 1)
+    print('3. Проверено выборов:', sum(r[0] for r in res))
+    print('   не сходятся в одиночку (игроку не предлагаются):', [' '.join(d) for r in res for d in r[1]])
+    print('   мало вариантов третьего вопроса:', [t for r in res for t in r[2]] or 'нет')
+
+    books = [b for sh in shelves for b in sh]
+    lost = sum(b[1] is None for b in books)
+    print(f'4. Книг {len(books)}, не собралось {lost}, вариантов меньше 3 —', 'см. выше')
+    long, bad, same, names = Counter(), Counter(), Counter(), Counter()
+    for picks, cards, lines in books:
+        for e in replay(cards, [f'{c}:{v}' for c, v in picks]):
+            bad[e] += 1
+        for i, (x, line) in enumerate(zip(cards, lines)):
+            if len(re.findall(r'[\w-]+', line)) > (MAX_FINAL if i == STEPS - 1 else MAX_WORDS):
+                long[line] += 1
+            if re.search(r'[{}<>|]', line):
+                bad[line] += 1
+        o = FANTASY.objects['помощник'][ids_of(FANTASY, cards)['помощник']]['имя'][:2]
+        ends = ids_of(FANTASY, cards)['конец']
+        if o not in lines[-1] and ends != 'все_умерли' and o not in ' '.join(lines[9:]):
+            names['помощник пропал'] += 1
+    print('   ошибки:', dict(bad) or 'нет', '| судьбы:', dict(names) or 'никто не пропал')
+    print('   длинные карточки:', sum(long.values()), *[f'\n     {n}× {l}' for l, n in long.most_common(25)])
+    # повтор = та же фраза с точностью до имён: событие + его объекты + герой там, где фраза от героя
+    pair, ten, worst = [], [], Counter()
+    for sh in shelves:
+        keys = [[(x['id'], tuple(x['bind'].values()), ids_of(FANTASY, c)['герой'] if '<Г' in x['text'] else '')
+                 for x in c[1:-1]] for _, c, _ in sh]
+        pair += [len(set(a) & set(b)) for a, b in zip(keys, keys[1:])]
+        cnt = Counter(k for ks in keys for k in ks)
+        ten.append(sum(v - 1 for v in cnt.values()))
+        worst.update(k[0] for k, v in cnt.items() if v > 2)
+    print(f'   общих карточек у соседних книг: в среднем {sum(pair) / len(pair):.2f}, максимум {max(pair)} из 10')
+    print(f'   повторных карточек на полку из 10 книг (100 карточек): в среднем {sum(ten) / len(ten):.1f}, максимум {max(ten)}')
+    print('   чаще двух раз на полку:', worst.most_common(12))
+    for cat in ('герой', 'беда', 'конец', 'враг', 'помощник', 'сцена', 'отказ'):
+        c = Counter(ids_of(FANTASY, b[1])[cat] for b in books)
+        print(f'   {cat}:', ' '.join(f'{k} {v * 100 // len(books)}%' for k, v in c.most_common()))
+    print('   разных книг (без текста):', len({tuple((x['id'], *x['bind'].values()) for x in b[1]) for b in books}))
+    return bool(lost or bad)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
