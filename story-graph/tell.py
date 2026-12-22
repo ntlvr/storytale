@@ -17,6 +17,7 @@ from engine import HERE, Graph, load_moves, why
 
 CASE = {'р': 'род', 'д': 'дат', 'в': 'вин', 'т': 'тв', 'п': 'пр', None: 'им'}
 MAX_WORDS = 24            # потолок карточки: PV просит короче; длиннее — печатаем пометку для правки
+MAX_ASK = 16              # потолок реплики-просьбы: вокруг неё в карточке есть ещё слова хода
 
 
 class Pack:
@@ -75,13 +76,21 @@ def twist(pack, hero, thing, event):
     return None, '; '.join(reasons)
 
 
+def request(event, need):
+    """Просьба владельца дела: ask, затем why. Точку на концах срезаем (в пакетах бывает и так, и так).
+    Вместе длиннее MAX_ASK слов — остаётся только ask. Зовёт render, результат идёт в слот {дело}."""
+    ask, why = event['ask'].rstrip('. '), need['why'].rstrip('. ')
+    both = ask + (' ' if ask[-1] in '!?…' else '. ') + why
+    return both if len(re.findall(r'[\w-]+', both)) <= MAX_ASK else ask
+
+
 def render(pack, path, hero, thing, event, fit):
     """Маршрут -> 12 строк. Подставляет сущности в слоты, другого изменения текста нет."""
     prop, need = fit                            # из twist
     power, _, gain, *echo = pack.phrase(path[0].id, need['role'])
     echo = dict(zip(('paid', 'stays', 'turned'), echo))
     who = {'Г': hero, 'Д': pack.person(event['who_needs']), 'С': pack.person(power), 'В': thing}
-    part = {'ремесло': hero['craft'], 'дело': event['ask'] + '. ' + need['why'], 'намёк': prop['hint'], 'отговорка': hero['excuse'],
+    part = {'ремесло': hero['craft'], 'дело': request(event, need), 'намёк': prop['hint'], 'отговорка': hero['excuse'],
             'спасение': event['saved'],
             # имя только что прозвучало в отговорке, поэтому дальше местоимение
             'срабатывание': re.sub(r'^\{Г\} ', '{Г?Он|Она} ', prop['fires']), 'срыв': event['fail'][prop['harm']], 'добыча': gain,
