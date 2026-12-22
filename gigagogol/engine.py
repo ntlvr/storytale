@@ -120,6 +120,8 @@ class Pack:
             for step in map(int, f['шаги'].split()):
                 yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
                            bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
+                           origin=self._facts(f.get('откуда', ''), bind),
+                           idle=set(self.conf.get('служебные', '').split()),
                            dear=float(f.get('штраф', 0)))
 
     def _facts(self, line, bind):
@@ -142,6 +144,12 @@ class Pack:
         """Поле объекта, на который сейчас указывает буква. Части пути, равные буквам, заменяются на id."""
         parts = [ids.get(p, p) for p in path.split('.')]
         return self.objects[self.letters[letter]['категория']][ids[letter]].get('.'.join(parts))
+
+    def clash(self, hero, facts):
+        """Штраф за объекты, чей «тон» главный объект книги (hero, id из первого вопроса) «избегает». facts = «категория:id»."""
+        shun = self.objects[self.first].get(hero, {}).get('избегает')
+        tones = [self.objects[c].get(i, {}).get('тон') for c, _, i in (f.partition(':') for f in facts) if c in self.objects]
+        return float(self.conf.get('штраф_за_тон', 0)) if shun and shun in tones else 0
 
     def label(self, cat, ident):
         """Как объект называется в вопросе игроку. Выпавший вариант (характер) показывает reveal()."""
@@ -239,7 +247,7 @@ def replay(cards, wanted):
             errors.append(f"{i + 1} {x['id']}: нельзя {x['ban'] & have}")
         if (x['give'] - x['need']) & seen:
             errors.append(f"{i + 1} {x['id']}: повторно {x['give'] & seen}")
-        if 0 < i < len(cards) - 1 and not any(x['give'] & (y['need'] | y['take']) for y in cards[i + 1:]):
+        if 0 < i < len(cards) - 1 and not any((x['give'] - x['idle']) & (y['need'] | y['take']) for y in cards[i + 1:]):
             errors.append(f"{i + 1} {x['id']}: карточка ни на что не влияет")
         for f in x['give']:
             if f.startswith(GUN) and not any(f in y['need'] for y in cards[i + 1:]):
@@ -260,6 +268,7 @@ def build(pack, chosen, seed=0, wear=None, plot=100):
     limit = int(pack.conf.get('предел_меток', STEPS))
     crowd = int(pack.conf.get('предел_лиц', 99)) - len(pack.conf.get('лица', '').split())
     pull = float(pack.conf.get('тяга_к_меткам', 0))
+    crowd_cost = float(pack.conf.get('штраф_за_лицо', 0))
     tries = 0
 
     noise = {}
@@ -269,12 +278,14 @@ def build(pack, chosen, seed=0, wear=None, plot=100):
         размноженное на 9 объектов, выигрывало бы жребий чаще одиночного)."""
         return noise.setdefault(key, rnd.random() * 1.5)
 
+    hero = chosen.get(pack.first)                        # без выбора игрока главный объект ещё неизвестен, тон не учитываем
+
     def score(x):
         # чем меньше, тем раньше пробуем: штраф из пакета + износ события и его объектов + жребий
         # # вид считаем всегда, где он назван в пакете: одинаковый ход читается как повтор, даже если имена другие
         # (износ id считаем только у одиночных событий: размноженное каждый раз другое за счёт объекта)
         keys = ([] if x['bind'] else [x['id']]) + [k for k in [x['kind']] if k] + [f for f in x['give'] | x['need'] if f.partition(':')[0] in pack.objects]
-        return x['dear'] - pull * x['marks'] + sum(wear.get(k, 0) for k in keys) + sum(map(luck, sorted(keys))) / max(1, len(keys))
+        return x['dear'] + pack.clash(hero, x['give'] | x['need']) + crowd_cost * len(x['actors']) - pull * x['marks'] + sum(wear.get(k, 0) for k in keys) + sum(map(luck, sorted(keys))) / max(1, len(keys))
 
     def fill(dom, order):
         nonlocal tries
@@ -378,7 +389,8 @@ class Shelf:
         for ident, o in table.items():
             groups.setdefault(o.get('основа', ident), []).append(ident)
         names = [self.rnd.choices(g, [float(table[i].get('вес', 1)) for i in g])[0] if len(g) > 1 else g[0] for g in groups.values()]
-        pool = sorted(names, key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2)
+        pool = sorted(names, key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2
+                      + self.pack.clash(chosen.get(self.pack.first), [f'{cat}:{i}']))
         for ident in pool:
             if build(self.pack, {**chosen, cat: ident}, plot=self.plot):
                 out.append(ident)
@@ -410,6 +422,9 @@ class Shelf:
     def write(self, picks):
         """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку."""
         cards = build(self.pack, dict(picks), self.rnd.random(), self.wear(), self.plot)
+        # износ полки меняет порядок перебора, и лимит попыток изредка кончается раньше. Тогда берём ту же сборку,
+        # которой options() проверил ответ игрока: предложенный выбор обязан дать книгу
+        cards = cards or build(self.pack, dict(picks), plot=self.plot)
         if cards is None:
             return None, None
         self.past.append((cards, picks))
