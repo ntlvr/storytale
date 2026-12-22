@@ -14,7 +14,7 @@ from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 
-from engine import annotate, Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS
+from engine import annotate, Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS, loose
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'packs' / 'fantasy')
@@ -51,6 +51,11 @@ def gaps():
                  if (n := sum(f'{part}.{k}' in o for k in obj[part])) < least]
         out += [f'{h}: {m}' for m in miss]
     for name, o in obj['мечта'].items():
+        if 'сцепка' in o:                                # стержень: на каждый конец нужна вся тройка фраз
+            miss = [k for k in ['черта', 'клятва', 'согласие'] + [f'согласие.{b}' for b in obj['беда'] if 'о_герое' in obj['беда'][b]] if k not in o]
+            miss += [f'{p}.{k}' for k in obj['конец'] if f'просьба.{k}' in o for p in ('награда', 'судьба') if f'{p}.{k}' not in o]
+            out += [f'стержень {name}: {m}' for m in miss]
+            continue
         miss = [k for k in ('редкость', 'начало', 'кратко.начало') if k not in o]
         for k in obj['конец']:                           # у каждого конца есть готовый финал, ответ на мечту или запрет
             answers = [i for i in obj['исход'] if k in o.get(f'концы.{i}', '').split() and f'ответ.{i}' in o]
@@ -296,6 +301,9 @@ def main():
     books = [b for sh in shelves for b in sh]
     lost = sum(b[1] is None for b in books)
     print(f'4. Книг {len(books)}, не собралось {lost}, вариантов меньше 3 —', 'см. выше')
+    free = [len(loose(FANTASY, b[1])) for b in books if b[1]]
+    core = [b[1] for b in books if b[1] and 'сцепка' in FANTASY.objects['мечта'][ids_of(FANTASY, b[1])['мечта']]]
+    print(f'   сцепка: карточек без опоры в среднем {sum(free) / len(free):.2f} на книгу | книг со стержнем {len(core)}, из них с дырами:', sum(bool(loose(FANTASY, x)) for x in core))
     long, bad, steps, names = Counter(), Counter(), Counter(), Counter()
     for picks, cards, lines in books:
         for e in replay(cards, [f'{c}:{v}' for c, v in picks]) + from_nowhere(cards) + props(cards, lines) + (
