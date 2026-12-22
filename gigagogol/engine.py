@@ -25,7 +25,7 @@ CLIMAX = 8          # ячейка кульминации
 DEBT = 'долг:'      # факт-обязательство: кто-то обязан его закрыть (поле «снимает»)
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 MARK = '~'          # метка в начале фразы (что она значит, решает пакет); предел на книгу — «предел_меток» в [пакет]
-ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё одно лицо; предел на книгу — «предел_лиц» в [пакет]
+ACTOR = r'@(\w+)\s?'  # @имя в тексте = в карточке действует ещё один персонаж; предел на книгу — «предел_лиц» в [пакет]
 CASES = ' рдвтп'    # буква падежа после буквы объекта; пробел = именительный
 GENDERS = 'мжс'     # порядок форм в {X:он|она|оно}
 MEMORY = 8          # сколько последних книг помнит полка, когда штрафует повторы
@@ -66,6 +66,11 @@ class Pack:
             table[ident] = fields
         self.volumes = sorted(special['объём'].items(), key=lambda v: int(v[1]['от'])) or [('', {'от': '0'})]
         self.first, self.last = self.conf['первый'], self.conf['последний']
+        for table in self.objects.values():              # «основа: категория id» — общие поля нескольких объектов
+            for ident, o in table.items():
+                if 'основа' in o:
+                    c, base = o['основа'].split()
+                    table[ident] = {**self.objects[c][base], **o}
         self.templates = [x for ident, f in self.events.items() for x in self._expand(ident, f)]
 
     def volume(self, skill=100):
@@ -114,7 +119,7 @@ class Pack:
                     cats[c] = v
             for step in map(int, f['шаги'].split()):
                 yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
-                           bind=bind, cats=cats, text=f['текст'], volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
+                           bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
                            dear=float(f.get('штраф', 0)))
 
     def _facts(self, line, bind):
@@ -122,11 +127,16 @@ class Pack:
         for w in line.split():
             if w[0] == '<':
                 letter, field = w.strip('<>').split('.', 1)
-                out |= set(self.field(letter, field, bind).split())
+                out |= set((self.field(letter, field, bind) or '').split())
             else:
                 a, sep, b = w.partition(':')
                 out.add(a + sep + bind.get(b, b))
         return out
+
+    def reveal(self, cat, ident):
+        """Подпись сразу после выбора: «кто, какой». Поле с названием варианта задаёт пакет («вариант» в [пакет])."""
+        extra = self.objects[cat][ident].get(self.conf.get('вариант'))
+        return self.label(cat, ident) + (f', {extra}' if extra else '')
 
     def field(self, letter, path, ids):
         """Поле объекта, на который сейчас указывает буква. Части пути, равные буквам, заменяются на id."""
@@ -134,7 +144,7 @@ class Pack:
         return self.objects[self.letters[letter]['категория']][ids[letter]].get('.'.join(parts))
 
     def label(self, cat, ident):
-        """Как объект называется в вопросе игроку."""
+        """Как объект называется в вопросе игроку. Выпавший вариант (характер) показывает reveal()."""
         o = self.objects[cat][ident]
         return o.get('ярлык') or o.get('полное', o.get('имя', ident)).split('|')[0]
 
@@ -179,18 +189,21 @@ def propagate(dom, wanted, limit, crowd):
             return False
         for s in dom:
             dom[s] = [x for x in dom[s] if x['marks'] - least[s] <= spare]
-        # лица, которые уже точно есть в книге: общие для всех кандидатов какой-нибудь ячейки
+        # персонажи, которые уже точно есть в книге: общие для всех кандидатов какой-нибудь ячейки
         cast = set().union(*(set.intersection(*(x['actors'] for x in xs)) for xs in dom.values() if xs))
         if len(cast) > crowd:
             return False
         for s in dom:
             dom[s] = [x for x in dom[s] if len(cast | x['actors']) <= crowd]
         facts = {f'{c}:{v}' for c, v in fixed.items()}
+        taken = {f for xs in dom.values() for x in xs for f in x['take']}
         possible = set()
         for s in sorted(dom):                            # вперёд: что вообще может быть готово к шагу s
             dom[s] = [x for x in dom[s] if x['need'] <= possible and not x['ban'] & facts
                       and all(fixed.get(c, v) == v for c, v in x['cats'].items())]
             possible |= {f for x in dom[s] for f in x['give']}
+            if len(dom[s]) == 1:                         # ячейка решена, её факты никто не снимет -> дальше они точно есть
+                facts |= dom[s][0]['give'] - taken
         later_need, later_take = set(), set()
         for s in sorted(dom, reverse=True):              # назад: долгам и ружьям нужен тот, кто их закроет
             dom[s] = [x for x in dom[s] if all(
@@ -291,10 +304,11 @@ def ids_of(pack, cards):
     return out
 
 
-def render(pack, text, ids, facts):
-    """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род."""
+def render(pack, text, ids, facts, short=False):
+    """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
+    short = брать рубленый вариант фразы (поле «кратко.X»), если он есть."""
     def phrase(m):                                       # список падежей (без скобок) -> именительный
-        got = pack.field(m[1], m[2], ids)
+        got = short and pack.field(m[1], 'кратко.' + m[2], ids) or pack.field(m[1], m[2], ids)
         return got if '{' in got else got.split('|')[0]
 
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
@@ -333,10 +347,10 @@ def tell(pack, cards, style=100, seed=0):
     """Книга -> строки текста. Готовый текст выходит только отсюда. style = навык Стиль (см. style.py)."""
     ids = ids_of(pack, cards)
     by_letter = {l: ids[c['категория']] for l, c in pack.letters.items() if c.get('категория') in ids}
-    lines, facts = [], set()
+    lines, facts, short = [], set(), style <= int(pack.conf.get('кратко_до', -1))
     for x in cards:
         facts = (facts - x['take']) | x['give']
-        lines.append(render(pack, x['text'], {**by_letter, **x['bind']}, facts))
+        lines.append(render(pack, short and x['short'] or x['text'], {**by_letter, **x['bind']}, facts, short))
     return spoil(lines, style, seed)
 
 
@@ -359,8 +373,12 @@ class Shelf:
 
     def options(self, cat, chosen, count=3):
         """До count вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается."""
-        wear, out = self.wear(), []
-        pool = sorted(self.pack.objects[cat], key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2)
+        wear, out, table = self.wear(), [], self.pack.objects[cat]
+        groups = {}                                      # варианты с общей «основой» — один ответ, какой именно, решает «вес»
+        for ident, o in table.items():
+            groups.setdefault(o.get('основа', ident), []).append(ident)
+        names = [self.rnd.choices(g, [float(table[i].get('вес', 1)) for i in g])[0] if len(g) > 1 else g[0] for g in groups.values()]
+        pool = sorted(names, key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2)
         for ident in pool:
             if build(self.pack, {**chosen, cat: ident}, plot=self.plot):
                 out.append(ident)
@@ -415,7 +433,7 @@ def main():
     shelf = Shelf(pack, seed, plot, style)
     for _ in range(count):
         picks, cards, lines = shelf.auto()
-        print('===', ' → '.join(f'{c}: {pack.label(c, i)}' for c, i in picks), '| концовка:', ids_of(pack, cards)[pack.last])
+        print('===', ' → '.join(f'{c}: {pack.reveal(c, i)}' for c, i in picks), '| концовка:', ids_of(pack, cards)[pack.last])
         for n, line in enumerate(lines, 1):
             print(f'{n}. {line}')
         print()
