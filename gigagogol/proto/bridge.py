@@ -9,6 +9,8 @@ import engine
 
 PACK = engine.Pack('/g/pack')
 SHELF = None                                             # создаёт start()
+WHO = ('герой', 'враг', 'помощник')                      # к чьим именам показываем сноску, кроме вещи; см. page()
+CLIMAX = 8                                               # шаг развязки: движок ставит её на восьмой из двенадцати шагов при любой длине книги
 
 
 def start(seed, memory, style, plot):
@@ -71,12 +73,17 @@ def thing(ident):
 
 
 def page(cards, lines):
-    """То, что меняется и при замене вещи: строки, пометки для сносок и память полки.
-    marks = на каждую строку [[с какой буквы, по какую], …], где названа вещь; thing = сама вещь или None. Сноски к героям появятся,
-    когда у них будет поле «сноска»: пока подсвечиваем только вещи."""
-    ident = engine.ids_of(PACK, cards).get('вещь')
-    marks = [[[a, b] for a, b, c, _ in row if c == 'вещь'] for row in engine.annotate(PACK, cards, lines)] if ident else []
-    return {'lines': lines, 'marks': marks, 'thing': thing(ident) if ident else None, 'memory': SHELF.past}
+    """То, что меняется и при замене вещи: строки, пометки для сносок и память полки. Зовут write() и swap(), читает index.html marked().
+    marks = на каждую строку [[с какой буквы, по какую], …] для вещи и [[с, по, категория], …] для персонажа (WHO);
+    thing = сама вещь или None; who = {категория: [имя, сноска]} для тех, кого можно нажать.
+    Персонажей помечаем только до развязки (карточка с шагом CLIMAX): после неё герой или спутник могли погибнуть либо превратиться,
+    и сноска о привычках звучала бы нелепо. Вещь помечаем везде, как раньше."""
+    ids = engine.ids_of(PACK, cards)
+    who = {c: [PACK.objects[c][ids[c]]['имя'].split('|')[0], engine.note(PACK, c, ids[c])] for c in WHO if c in ids and 'сноска' in PACK.objects[c][ids[c]]}
+    before = [card['step'] < CLIMAX for card in cards]
+    marks = [[[a, b] if c == 'вещь' else [a, b, c] for a, b, c, _ in row if c == 'вещь' or c in who and before[k]]
+             for k, row in enumerate(engine.annotate(PACK, cards, lines))]
+    return {'lines': lines, 'marks': marks, 'thing': thing(ids['вещь']) if 'вещь' in ids else None, 'who': who, 'memory': SHELF.past}
 
 
 def others():
