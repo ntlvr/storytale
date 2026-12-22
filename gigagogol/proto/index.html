@@ -40,6 +40,7 @@ ol{margin:0;padding:0;list-style:none;counter-reset:n}
 ol li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);padding:9px 0;font-size:18px}
 ol li::before{content:counter(n);color:#a3202e;font-weight:700}
 .it{all:unset;cursor:pointer;border-bottom:2px dotted #a3202e}.it:hover{background:#ffe9a8}.it:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.it.who{border-bottom:1px dotted #9a8d8d}.it.more{border-bottom:0}
 .foot{grid-column:2;background:#f3eeee;border-radius:4px;padding:12px 14px;margin-top:8px;font-size:16px}.foot p{margin:0 0 8px;color:var(--ink)}.foot p:last-child{margin:0}
 .foot button:not(.it){background:var(--go);color:var(--ink);border-radius:4px;padding:8px 12px;margin:0 6px 6px 0;min-height:44px}
 .marks{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
@@ -154,23 +155,33 @@ async function write(me){
   S.memory=b.memory;delete b.memory;S.books.push(b);fresh={i:S.books.length-1,swap:b.swap};delete b.swap;save();
   if(me===turn)show(S.books.length-1); else tab('shelf');
 }
-/* Сноска к вещи: в тексте вещь подчёркнута (b.marks и b.thing из bridge.py page()), нажатие открывает под карточкой строку с её свойствами.
-   Заменить вещь можно только в только что написанной книге: fresh = {i: номер книги, swap: замены}, карточки последней книги держит движок в worker.js.
-   В старых книгах на полке пометок нет, они показываются как раньше. */
+/* Сноски: вещь (b.thing) и персонажи (b.who = {категория: [имя, сноска]}), места в тексте = b.marks, всё из bridge.py page().
+   Метка [с, по] = вещь, [с, по, категория] = персонаж. Нажатие открывает строку под карточкой, повторное нажатие закрывает.
+   Чтобы подчёркивания не мешали читать, у персонажа подчёркнуто только первое упоминание в книге (класс more = остальные: нажать можно, линии нет,
+   и клавишей Tab по ним не ходим). Заменить вещь можно только в только что написанной книге: fresh = {i: номер книги, swap: замены},
+   карточки последней книги держит движок в worker.js. В старых книгах на полке пометок нет или есть только у вещи, они показываются как раньше. */
 let fresh=null;
-const marked=(b,k)=>{let at=0,out='';for(const[a,z]of(b.marks&&b.marks[k])||[]){out+=esc(b.lines[k].slice(at,a))+`<button class="it" data-it="${k}" aria-expanded="false">${esc(b.lines[k].slice(a,z))}</button>`;at=z}return out+esc(b.lines[k].slice(at))};
+function marked(b,k){
+  const before=c=>b.marks.slice(0,k).some(m=>m.some(x=>x[2]===c)), here=new Set(); let at=0,out='';
+  for(const[a,z,c]of(b.marks&&b.marks[k])||[]){
+    const more=c&&(here.has(c)||before(c)); here.add(c);
+    out+=esc(b.lines[k].slice(at,a))+`<button class="it${c?' who':''}${more?' more':''}"${more?' tabindex="-1"':''} data-it="${k}" data-c="${c||''}" aria-expanded="false">${esc(b.lines[k].slice(a,z))}</button>`; at=z}
+  return out+esc(b.lines[k].slice(at))}
 const cap=t=>t[0].toUpperCase()+t.slice(1);
-function foot(b,i,k){
-  const li=main.querySelectorAll('ol li')[k], open=li.querySelector('.foot'); main.querySelectorAll('.foot').forEach(x=>x.remove());
-  main.querySelectorAll('.it').forEach(x=>x.setAttribute('aria-expanded',!open&&+x.dataset.it===k)); if(open)return;
-  const can=fresh&&fresh.i===i&&fresh.swap.length?fresh.swap:[], d=document.createElement('div'); d.className='foot';
+/* Открыть сноску под карточкой k. c = категория персонажа, пусто = вещь (у неё ещё и замены). Зовут show() и сам foot() после замены вещи. */
+function foot(b,i,k,c=''){
+  const li=main.querySelectorAll('ol li')[k], was=li.querySelector('.foot'), open=was&&was.dataset.c===c; main.querySelectorAll('.foot').forEach(x=>x.remove());
+  main.querySelectorAll('.it').forEach(x=>x.setAttribute('aria-expanded',!open&&+x.dataset.it===k&&x.dataset.c===c)); if(open)return;
+  const can=fresh&&fresh.i===i&&fresh.swap.length?fresh.swap:[], d=document.createElement('div'); d.className='foot'; d.dataset.c=c;
+  if(c){const[name,about]=b.who[c];                          // имя отдельно ставим, только если в самой сноске его нет: «Люциан. Люциан бережёт…» читается криво
+    d.innerHTML=`<p>${about.includes(name.slice(0,-1))?'':`<b>${esc(name)}.</b> `}${esc(about)}</p>`; li.append(d); return}
   d.innerHTML=`<p><b>${esc(cap(b.thing[1]))}</b>${b.thing[2]?': '+esc(b.thing[2]):''}.</p>${can.length?`<p>Заменить вещь:</p>${can.map((t,j)=>`<button data-s="${j}">${esc(cap(t[1]))}</button>`).join('')}`:''}`;
   li.append(d);
   d.querySelectorAll('[data-s]').forEach(x=>x.onclick=async()=>{
     d.querySelectorAll('button').forEach(y=>y.disabled=true); const me=turn;
     try{const r=await call('swap',can[x.dataset.s][0]); if(r.error)throw new Error(r.error);
-      S.memory=r.memory; Object.assign(b,{lines:r.lines,marks:r.marks,thing:r.thing}); fresh={i,swap:r.swap}; save();
-      if(me===turn){const y=scrollY; show(i); scrollTo(0,y); foot(b,i,k<b.marks.length&&b.marks[k].length?k:b.marks.findIndex(m=>m.length))}
+      S.memory=r.memory; Object.assign(b,{lines:r.lines,marks:r.marks,thing:r.thing,who:r.who}); fresh={i,swap:r.swap}; save();
+      if(me===turn){const y=scrollY; show(i); scrollTo(0,y); const has=m=>m&&m.some(x=>!x[2]); foot(b,i,has(b.marks[k])?k:b.marks.findIndex(has))}
     }catch(e){d.innerHTML=`<p>${esc(e.message)}</p>`}});
 }
 function show(i){
@@ -180,7 +191,7 @@ function show(i){
     <div class="marks"><b>Твоя оценка</b><div>${[...Array(10)].map((_,k)=>`<button data-m="${k+1}" aria-pressed="${b.mark===k+1}">${k+1}</button>`).join('')}</div><label>Заметка<textarea id="note" placeholder="Что понравилось, где споткнулся">${esc(b.note||'')}</textarea></label></div></article>
     <div class="row"><button class="go" id="next">Ещё книгу</button><button class="ghost" id="copy">Скопировать книгу</button></div>`;
   main.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{b.mark=+x.dataset.m;save();main.querySelectorAll('[data-m]').forEach(y=>y.setAttribute('aria-pressed',y===x))});
-  main.querySelectorAll('[data-it]').forEach(x=>x.onclick=()=>foot(b,i,+x.dataset.it));
+  main.querySelectorAll('[data-it]').forEach(x=>x.onclick=()=>foot(b,i,+x.dataset.it,x.dataset.c));
   $('note').oninput=e=>{b.note=e.target.value;save()};          // сохраняем каждую букву: кнопки «Сохранить» нет
   $('next').onclick=ask; copy('copy',()=>text(b,i)); scrollTo(0,0);
 }
