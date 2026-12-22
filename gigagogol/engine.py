@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-from style import spoil
+from style import misspell, spoil
 
 STEPS = 12          # ячеек в полной книге (решение PV: строгий потолок 12)
 CLIMAX = 8          # ячейка кульминации
@@ -154,7 +154,7 @@ class Pack:
                     cats[c] = v
             for step in map(int, f['шаги'].split()):
                 yield dict(id=ident, step=step, need=need, give=give, take=take, ban=ban,
-                           bind=bind, cats=cats, text=f['текст'], short=f.get('кратко'), raw=f, volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
+                           bind=bind, cats=cats, text=f['текст'], raw=f, volumes=f.get('объём', '').split(), kind=f.get('вид') and 'вид:' + f['вид'],
                            late=f.get('где'), lazy=lazy,
                            origin=self._facts(f.get('откуда', ''), bind),
                            asks=[a for a in asks if a[0] not in bind],
@@ -189,22 +189,31 @@ class Pack:
                 out.add(a + sep + bind.get(b, b))
         return out
 
-    def phrase(self, ref, ids, short=False):
+    def phrase(self, ref, ids, form=''):
         """Содержимое ссылки <…> -> фраза-шаблон или None. Зовут available() (есть ли у объекта фраза) и render().
         «Г.поле» = поле объекта; «…|1» = только первая фраза; «…|Б.список» = вариант «поле.<слово>» под слово из списка объекта Б,
         иначе общий; «своё?запасное» = нет первого -> берём второе (ссылка на поле или просто готовый текст).
-        short = сначала искать рубленый вариант «кратко.<поле>»."""
+        form = подача («кратко», «сжато»…): сначала ищем «<form>.<поле>» у всех частей ссылки, и только потом обычные поля.
+        Поэтому общая короткая фраза побеждает собственную обычную."""
+        if form and (got := self._phrase(ref, ids, form + '.')) is not None:
+            return got
+        return self._phrase(ref, ids, '')
+
+    def _phrase(self, ref, ids, prefix):
+        """Один проход phrase(): поля только с этим началом имени («» = обычные; готовый текст после «?» годится лишь в обычном проходе)."""
         for part in ref.split('?'):
             m = re.match(r'(\w)\.([^|]+)\|?(.*)$', part)
             if not m or m[1] not in self.letters:
+                if prefix:
+                    continue
                 return part
             letter, path, how = m.groups()
             if letter not in ids:
                 continue
             if how[1:2] == '.' and how[0] in ids:
                 words = (self.field(how[0], how[2:], ids) or '').split()
-                path = next((f'{path}.{w}' for w in words if self.field(letter, f'{path}.{w}', ids)), path)
-            got = short and self.field(letter, 'кратко.' + path, ids) or self.field(letter, path, ids)
+                path = next((f'{path}.{w}' for w in words if self.field(letter, f'{prefix}{path}.{w}', ids)), path)
+            got = self.field(letter, prefix + path, ids)
             if got is not None:
                 return re.split(r'(?<=[.!?])\s', got)[0] if how == '1' else got
         return None
@@ -525,11 +534,11 @@ def ids_of(pack, cards):
     return out
 
 
-def render(pack, text, ids, facts, short=False):
+def render(pack, text, ids, facts, form=''):
     """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
-    short = брать рубленый вариант фразы (поле «кратко.X»), если он есть."""
+    form = подача: брать вариант фразы «<form>.X», если он есть (см. Pack.phrase)."""
     def phrase(m):                                       # список падежей (без скобок) -> именительный
-        got = pack.phrase(m[1], ids, short)
+        got = pack.phrase(m[1], ids, form)
         return got if '{' in got or '<' in got else got.split('|')[0]
 
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
@@ -564,21 +573,66 @@ def render(pack, text, ids, facts, short=False):
     return re.sub(r'(^|[.!?]\s+)([а-яё])', lambda m: m[1] + m[2].upper(), text.strip())
 
 
-def tell(pack, cards, style=100, seed=0):
-    """Книга -> строки текста. Готовый текст выходит только отсюда. style = навык Стиль (см. style.py)."""
+def tell(pack, cards, style=100, seed=0, forms=True):
+    """Книга -> строки текста. Готовый текст выходит только отсюда. style = навык Стиль (см. style.py).
+    forms=False = не смотреть на поле «подача» (так check.py сверяет контрольные книги)."""
     ids = ids_of(pack, cards)
     by_letter = {l: ids[c['категория']] for l, c in pack.letters.items() if c.get('категория') in ids}
-    lines, facts, short = [], set(), style <= int(pack.conf.get('кратко_до', -1))
-    form, _, mark = pack.conf.get('подача', '').partition(' ')      # «подача: поле факт»: есть в книге факт -> берём у событий текст из поля
-    tight = mark and any(mark in x['give'] for x in cards)
+    layer = pack.conf.get('слой', '').partition(' ')[0]
+    form = pack.objects[layer][ids[layer]].get('подача', '') if forms and layer in ids else ''    # какую подачу просит слой книги
+    if style <= int(pack.conf.get('кратко_до', -1)):
+        form = 'кратко'                                  # слабый Стиль главнее
+    lines, facts = [], set()
     for x in cards:
         facts = (facts - x['take']) | x['give']
-        ids, text = {**by_letter, **x['bind']}, x['text']
-        other = x['raw'].get(form) if tight else None
-        if other and all(pack.phrase(r, ids) is not None for r in re.findall(REF, other)):
-            text = other                                 # каких-то фраз в этой подаче ещё нет -> остаётся обычный текст
-        lines.append(render(pack, short and x['short'] or text, ids, facts, short))
+        ids, text = {**by_letter, **x['bind']}, x['raw'].get(form) or x['text']
+        if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
+            text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
+        lines.append(render(pack, text, ids, facts, form))
     return spoil(lines, style, seed)
+
+
+def annotate(pack, cards, lines):
+    """Пометки для сносок в игре: какой кусок готового текста какой объект называет.
+    Вход: карточки книги и её строки из tell() (уже с ошибками навыка Стиль). Выход: на каждую строку список
+    (с какого знака, по какой, категория, id) по порядку, куски не пересекаются. Местоимения не помечаются.
+    Ищем по падежам «полное» и «имя» прямо в готовой строке, а не при подстановке: в части фраз имя вписано словом, без буквы.
+    Зовёт игра после Shelf.write(); текст самой сноски отдаёт note()."""
+    forms, rnd = {}, random.Random(0)
+    for cat, ident in ids_of(pack, cards).items():
+        o = pack.objects[cat][ident]
+        for form in (o.get('полное', '') + '|' + o.get('имя', '')).split('|'):
+            if form:
+                forms.setdefault(form.lower(), (cat, ident))
+    rows = []
+    for form in sorted(forms, key=len, reverse=True):    # длинные раньше: «имя с титулом» целиком, а не только имя
+        words = [{w, misspell(w, rnd)} for w in form.split()]     # слово могло быть испорчено Стилем (style.py)
+        rows.append((re.compile(r'\b' + r'\s+'.join('(?:' + '|'.join(map(re.escape, sorted(w))) + ')' for w in words) + r'\b', re.I), forms[form]))
+    out = []
+    for line in lines:
+        got = []
+        for pattern, owner in rows:
+            for m in pattern.finditer(line):
+                if all(m.end() <= a or m.start() >= b for a, b, *_ in got):
+                    got.append((m.start(), m.end(), *owner))
+        out.append(sorted(got))
+    return out
+
+
+def note(pack, cat, ident):
+    """Сноска объекта: одна короткая строка или None, если пакет её не написал. Поле «сноска» у объекта главнее всего.
+    Иначе собирается по правилу «сноски» в [пакет]: «категория поле_ступени поле_списка категория_списка поле_слова сколько»:
+    слово ступени (ряд «ступени» в [пакет]) + слова из списка. «главное» пропускаем: чем объект поможет, читатель узнаёт из книги."""
+    o = pack.objects[cat][ident]
+    if 'сноска' in o:
+        return o['сноска']
+    for rule in filter(None, pack.conf.get('сноски', '').split(',')):
+        kind, level, field, table, word, most = rule.split()
+        if kind == cat:
+            step = pack.conf['ступени'].split('|')[int(o.get(level, 1)) - 1]
+            words = [pack.objects[table][k][word] for k in o.get(field, '').split() if k not in {o.get('главное'), *pack.conf.get('сноски_без', '').split()} and k in pack.objects[table]]
+            return ', '.join([step] + words[:int(most)])
+    return None
 
 
 class Shelf:
