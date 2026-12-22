@@ -3,6 +3,7 @@
   1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
   2 второй пакет   — то же ядро собирает книги другого жанра;
   3 every_choice   — любой вариант, который можно предложить игроку, даёт книгу; вопросов всегда хватает;
+  6 memory         — похожи ли соседние книги глазами читателя;  7 one_skill — короткие книги новичка и середняка;
   4 shelves        — полки по 10 книг подряд: повторы, лимиты слов, судьбы лиц, пустые подстановки."""
 import re
 import sys
@@ -59,14 +60,65 @@ def one_shelf(seed):
     return [s.auto() for _ in range(BOOKS)]
 
 
+def one_skill(job):
+    """Полка автора с навыком Сюжет. job = (навык, seed). -> (карточки, строки) по книгам + ошибки."""
+    plot, seed = job
+    s, out, bad = Shelf(FANTASY, seed, plot, plot), [], []
+    for _ in range(BOOKS):
+        picks, cards, lines = s.auto()
+        if cards is None:
+            bad.append(f'не собралась {picks}')
+            continue
+        bad += replay(cards, [f'{c}:{v}' for c, v in picks])
+        clean = tell(FANTASY, cards)
+        bad += [l for l in clean if re.search(r'[{}<>|]', l)]
+        ids = ids_of(FANTASY, cards)
+        if 'помощник' in ids and ids['конец'] != 'все_умерли' and FANTASY.objects['помощник'][ids['помощник']]['имя'][:2] not in clean[-1] + clean[-2]:
+            bad.append('помощник пропал: ' + clean[-1])
+        out.append((cards, clean, lines))
+    return plot, out, bad
+
+
+def looks(cards):
+    """Карточки глазами читателя -> {(ячейка, чем она похожа на другие)}. Имя помощника и место не спасают от
+    ощущения повтора, поэтому сравниваем вид хода и беду, отказ, сцену, врага, конец. Ячейку 1 не берём: героя выбирает игрок."""
+    ids = ids_of(FANTASY, cards)
+    out = set()
+    for x in cards[1:]:
+        s = x['step']
+        what = {2: ids['беда'], 3: ids.get('отказ'), 5: ids.get('место'), 7: ids['сцена'], 8: (ids['сцена'], ids['герой'], x['id']),
+                9: ids['враг'], 12: ids['конец']}.get(s, x['kind'] or x['id'])
+        out.add((s, what))
+    return out
+
+
+def memory(shelves):
+    """Насколько похожи соседние книги и какие ячейки повторяются чаще других."""
+    near, second, spots = [], [], Counter()
+    for sh in shelves:
+        seen = [looks(b[1]) for b in sh]
+        for a, b in zip(seen, seen[1:]):
+            near.append(len(a & b))
+            spots.update(s for s, _ in a & b)
+        second += [len(a & b) for a, b in zip(seen, seen[2:])]
+    n = len(near)
+    print(f'6. Похожих карточек у соседних книг: в среднем {sum(near) / n:.2f}, максимум {max(near)} из 11,', dict(sorted(Counter(near).items())))
+    print(f'   через одну книгу: в среднем {sum(second) / len(second):.2f}, максимум {max(second)}')
+    print('   по ячейкам, % соседних пар:', {s: v * 100 // n for s, v in sorted(spots.items())})
+
+
 def control():
-    """Собирает контрольную книгу (packs/fantasy/control.txt) по тем же событиям. -> [(номер, было, стало)] изменённых."""
-    rows = [l for l in (ROOT / 'packs/fantasy/control.txt').read_text(encoding='utf-8').splitlines() if l and l[0] != '#']
-    head = dict(r.split(': ', 1) for r in rows[:2])
-    dom = available(FANTASY, dict(f.split(':') for f in head['выбор'].split()))
-    cards = [next(x for x in dom[i] if x['id'] == e) for i, e in enumerate(head['события'].split(), 1)]
-    old = [r.split('. ', 1)[1] for r in rows[2:]]
-    return [(i, a, b) for i, (a, b) in enumerate(zip(old, tell(FANTASY, cards)), 1) if a != b] + replay(cards, [])
+    """Собирает контрольные книги (packs/fantasy/control.txt) по тем же событиям, что видел PV.
+    -> {книга: [(номер, было, стало)] изменённых карточек + ошибки сборки}."""
+    text, out = (ROOT / 'packs/fantasy/control.txt').read_text(encoding='utf-8'), {}
+    for block in text.split('\nкнига: ')[1:]:
+        rows = [l for l in block.splitlines() if l]
+        head = dict(r.split(': ', 1) for r in rows[1:3])
+        dom = available(FANTASY, dict(f.split(':') for f in head['выбор'].split()))
+        cards = [next(x for x in dom[i] if x['id'] == e) for i, e in enumerate(head['события'].split(), 1)]
+        old = [r.split('. ', 1)[1] for r in rows[3:]]
+        out[rows[0]] = [(i, a, b) for i, (a, b) in enumerate(zip(old, tell(FANTASY, cards)), 1) if a != b] + replay(cards, [])
+    return out
 
 
 def main():
@@ -79,6 +131,7 @@ def main():
     with Pool() as pool:
         res = pool.map(one_hero, FANTASY.objects['герой'], 1)
         shelves = pool.map(one_shelf, range(SHELVES), 1)
+        skills = pool.map(one_skill, [(p, s) for p in (10, 50) for s in range(12)], 1)
     print('3. Проверено выборов:', sum(r[0] for r in res))
     print('   не сходятся в одиночку (игроку не предлагаются):', [' '.join(d) for r in res for d in r[1]])
     print('   мало вариантов третьего вопроса:', [t for r in res for t in r[2]] or 'нет')
@@ -106,7 +159,15 @@ def main():
     print('   шуток на книгу:', dict(sorted(jokes.items())))
     cast = Counter(3 + len(set().union(*(x['actors'] for x in b[1]))) for b in books)
     print('   действующих лиц:', dict(sorted(cast.items())))
-    print('5. Контрольная книга, изменилось:', control() or 'ничего')
+    print('5. Контрольные книги, что изменилось:', *[f'\n   {k}: {v or "ничего"}' for k, v in control().items()])
+    memory(shelves)
+    for plot in (10, 50):
+        mine = [r for r in skills if r[0] == plot]
+        sizes = Counter(len(b[1]) for r in mine for b in r[1])
+        errs = Counter(e for r in mine for e in r[2])
+        wide = Counter(l for r in mine for b in r[1] for l in b[1][1:-1] if len(re.findall(r'[\w-]+', l)) > MAX_WORDS + 6)
+        print(f'7. Сюжет {plot}: книг {sum(sizes.values())}, карточек {dict(sizes)}, ошибки:', dict(errs) or 'нет', '| длинных', sum(wide.values()))
+        lost += len(errs)
     # повтор = та же фраза с точностью до имён: событие + его объекты + герой там, где фраза от героя
     pair, ten, worst = [], [], Counter()
     for sh in shelves:
