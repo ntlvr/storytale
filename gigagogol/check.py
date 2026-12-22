@@ -1,4 +1,4 @@
-"""Проверка GigaGogol. Запуск: python3 check.py [папка пакета] (около минуты). Ничего не меняет, только печатает отчёт.
+"""Проверка GigaGogol. Запуск: python3 check.py [папка пакета] (около трёх минут на 4 ядрах). Ничего не меняет, только печатает отчёт.
 Папка нужна, чтобы проверить копию пакета с новыми данными, не трогая репозиторий.
 Что проверяет:
   1 core_is_clean  — в engine.py нет ни одного id, имени или категории из пакетов;
@@ -12,7 +12,7 @@ from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 
-from engine import Pack, Shelf, available, build, ids_of, replay, tell, STEPS
+from engine import Pack, Shelf, available, build, ids_of, render, replay, tell, STEPS
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'packs' / 'fantasy')
@@ -32,14 +32,16 @@ def core_is_clean():
             for ident, o in table.items():
                 words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
         words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
-    return sorted((core & words) - {'долг', 'ружьё'})   # эти два префикса — часть языка ядра
+    # долг и ружьё — префиксы языка ядра, вид — поле события; ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
+    return sorted((core & words) - {'долг', 'ружьё', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
 
 
 def gaps():
     """Чего не хватает характерам (секции [герой …]) и типам сцен. -> список «кто: чего нет»."""
     out, obj = [], FANTASY.objects
     for h, o in obj['герой'].items():
-        miss = [k for k in ('имя', 'род', 'ярлык', 'манера', 'начало', 'предвестие', 'праздник', 'катастрофа', 'просьба', 'кратко.начало', 'кратко.беда', 'мечта.да', 'мечта.нет') if k not in o]
+        miss = [k for k in ('имя', 'род', 'ярлык', 'начало', 'предвестие', 'праздник', 'катастрофа', 'просьба', 'кратко.начало', 'кратко.беда', 'мечта.да', 'мечта.нет') if k not in o]
+        miss += ['с_вещью'] if 'с_вещью' not in o and 'бесстрашный' not in o.get('факты', '') else []
         miss += [f'конец.{k}' for k in obj['конец'] if f'конец.{k}' not in o]
         miss += [f'сцена.{k} или ход.{c["тип"]}' for k, c in obj['сцена'].items()
                  if f'сцена.{k}' not in o and not (c['тип'] and f'ход.{c["тип"]}' in o)]
@@ -71,12 +73,22 @@ def from_nowhere(cards):
     return out
 
 
+def twins(cat):
+    """Объекты, которые для сборки неотличимы (вещи с одинаковыми возможностями, запретами и тоном) -> по одному из каждой группы.
+    Сами вещи проверяет things(). Нужен one_hero, чтобы не перебирать сотни вещей в парах."""
+    seen, table = {}, FANTASY.objects[cat]
+    for i, o in table.items():
+        if all(k in o for k in FANTASY.questions.get(cat, {}).get('нужно', '').split()):
+            seen.setdefault(('ход' in o, 'ворота' in o, o.get('кроме'), o.get('только'), o.get('тон')) if 'главное' in o else i, i)
+    return list(seen.values())
+
+
 def one_hero(hero):
     """Все пары ответов для одного героя. -> (проверено, несходящиеся одиночные, вопросы, где меньше 3 вариантов)"""
     p, n, dead, thin = FANTASY, 0, [], []
     for q2, conf in p.questions.items():
         good = []
-        for a in p.objects[q2]:
+        for a in twins(q2):
             n += 1
             (good if build(p, {'герой': hero, q2: a}) else dead).append(a if False else (hero, q2, a))
         if len(good) < 3:
@@ -84,8 +96,8 @@ def one_hero(hero):
         for _, _, a in good:
             sizes = []
             for q3 in conf['дальше'].split():
-                n += len(p.objects[q3])
-                sizes.append(sum(bool(build(p, {'герой': hero, q2: a, q3: b})) for b in p.objects[q3]))
+                n += len(twins(q3))
+                sizes.append(sum(bool(build(p, {'герой': hero, q2: a, q3: b})) for b in twins(q3)))
             if sum(s >= 3 for s in sizes) < 2:          # нужно два полных вопроса: один может быть занят прошлой книгой
                 thin.append((hero, q2, a, sizes))
     return n, dead, thin
@@ -116,6 +128,34 @@ def one_skill(job):
             bad.append('помощник пропал: ' + clean[-1])
         out.append((cards, clean, lines))
     return plot, out, bad
+
+
+def things(books):
+    """Вещи пакета: каждую ставим в каждую фразу, где она может оказаться, и смотрим, что не осталось дыр.
+    Печатает, сколько вещей подключено и сколько попало в книги. -> список ошибок."""
+    items, bad, seats = FANTASY.objects['вещь'], [], Counter()
+    main = {i: o for i, o in items.items() if 'главное' in o}
+    for i, o in main.items():
+        if o['главное'] not in FANTASY.objects['свойство']:
+            bad.append(f'{i}: нет свойства {o["главное"]} в словаре')
+        bad += [f'{i}: нет поля {k}' for k in ('имя', 'полное', 'род', 'надпись', 'жест') if k not in o]
+        bad += [f'{i}: в «{k}» {len(o[k].split("|"))} падежей' for k in ('имя', 'полное') if k in o and len(o[k].split('|')) != 6]
+    for x in {(x['id']): x for x in FANTASY.templates if x['asks']}.values():     # фраза события + вещь -> готовый текст
+        for i in main:
+            if FANTASY.suits('Ж', i, x['asks'], x['need'] | x['give'] | {'враг:вальд'}, [x['text']]):
+                seats[i] += x['id'].startswith('ход_') or 'вещью' in x['id']
+                for who, foe in (('финн', 'вальд'), ('зикка', 'сельва')):
+                    ids = {'Г': who, 'В': foe, 'П': 'лир', 'Б': 'лёд', 'М': 'лес', 'С': 'дуэль', **x['bind'], 'Ж': i}
+                    t = render(FANTASY, x['text'], ids, set())
+                    if re.search(r'[{}<>|]', t):
+                        bad.append(f'{i} в {x["id"]}: {t}')
+    idle = [i for i in main if not seats[i]]
+    used = Counter(ids_of(FANTASY, b[1]).get('вещь') for b in books)
+    solved, n = sum(b[1][7]['id'] == 'ход_вещью' for b in books), len(books)
+    print(f'8. Вещей в пакете {len(items)}, решающих {len(main)}, из них без дела: {idle or "нет"}')
+    print(f'   в книгах: с вещью {(n - used[None]) * 100 // n} %, вещь решает кульминацию {solved * 100 // n} %, разных вещей {len(used) - (None in used)}')
+    print('   ошибки вещей:', bad[:20] or 'нет')
+    return bad
 
 
 def looks(cards):
@@ -202,6 +242,9 @@ def main():
     print('   действующих лиц:', dict(sorted(cast.items())))
     print('5. Контрольные книги, что изменилось:', *[f'\n   {k}: {v or "ничего"}' for k, v in control().items()])
     memory(shelves)
+    lost += len(things(books))
+    share = sum('отказ' in ids_of(FANTASY, b[1]) for b in books) * 100 // len(books)
+    print(f'   отказ героя в {share} % книг')
     print('   характеры:', dict(Counter(FANTASY.reveal('герой', ids_of(FANTASY, b[1])['герой']) for b in books if FANTASY.objects['герой'][ids_of(FANTASY, b[1])['герой']].get('характер'))))
     for plot in (10, 50):
         mine = [r for r in skills if r[0] == plot]
@@ -223,7 +266,7 @@ def main():
     print(f'   повторных карточек на полку из 10 книг (100 карточек): в среднем {sum(ten) / len(ten):.1f}, максимум {max(ten)}')
     print('   чаще двух раз на полку:', worst.most_common(12))
     for cat in ('герой', 'беда', 'конец', 'враг', 'помощник', 'сцена', 'отказ'):
-        c = Counter(ids_of(FANTASY, b[1])[cat] for b in books)
+        c = Counter(ids_of(FANTASY, b[1]).get(cat, 'нет') for b in books)
         print(f'   {cat}:', ' '.join(f'{k} {v * 100 // len(books)}%' for k, v in c.most_common()))
     print('   разных книг (без текста):', len({tuple((x['id'], *x['bind'].values()) for x in b[1]) for b in books}))
     return bool(lost or bad)

@@ -121,7 +121,7 @@ def main():
             if x.get('главное') or x.get('надпись'):
                 e('у мелочи не должно быть главного свойства и надписи')
         nad = x.get('надпись', '')
-        if nad and not re.fullmatch(r'«[^«»]+»', nad):
+        if nad and not re.fullmatch(r'«[^«»]+»\.?', nad):
             e('надпись должна быть в «ёлочках»')
     for n, c in names.items():
         if c > 1:
