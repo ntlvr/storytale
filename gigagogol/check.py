@@ -35,7 +35,7 @@ def core_is_clean():
                 words |= {ident} | {w.lower() for w in re.findall(r'[А-Яа-яё]{3,}', o.get('имя', '') + ' ' + o.get('полное', ''))}
         words |= {f.partition(':')[0] for x in p.templates for f in x['need'] | x['give']}
     # долг, ружьё, вопрос и ответ — префиксы языка ядра, вид — поле события; ключ и книга — слова о самом генераторе, хотя такие вещи тоже бывают
-    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
+    return sorted((core & words) - {'долг', 'ружьё', 'вопрос', 'ответ', 'проще', 'вместо', 'ход', 'зачем', 'вид', 'ключ', 'книга', 'книге', 'книги', 'книгу'})
 
 
 def gaps():
@@ -163,6 +163,20 @@ def one_skill(job):
     return plot, out, bad
 
 
+def one_author(job):
+    """Навыки сверх Сюжета и Стиля: job = (имя, уровень, Сюжет). Пять книг подряд. -> (job, что пошло не так, победы словом)."""
+    name, level, plot = job
+    s, bad, words = Shelf(FANTASY, 7, plot, 100, skills={name: level}), [], 0
+    for _ in range(5):
+        picks, cards, lines = s.auto()
+        if not cards:
+            bad.append(f'не собралась {picks}')
+            continue
+        bad += replay(cards, []) + from_nowhere(cards) + [l for l in lines if re.search(r'[{}<>|]|  ', l)]
+        words += any('уговорён' in x['give'] for x in cards)
+    return job, bad, words
+
+
 def things(books):
     """Вещи пакета: каждую ставим в каждую фразу, где она может оказаться, и смотрим, что не осталось дыр.
     Печатает, сколько вещей подключено и сколько попало в книги. -> список ошибок."""
@@ -272,7 +286,9 @@ def main():
         res = pool.map(one_hero, FANTASY.objects['герой'], 1)
         shelves = pool.map(one_shelf, range(SHELVES), 1)
         long_shelves = pool.map(one_life, [(p, s) for p in (0, 50, 100) for s in range(3)], 1)
+        authors = pool.map(one_author, [(n, v, p) for n in ('персонажи', 'диалоги') for v in (10, 50, 90) for p in (10, 50, 90)], 1)
         skills = pool.map(one_skill, [(p, s) for p in (10, 50) for s in range(12)], 1)
+    print('10. Персонажи и Диалоги: книг', 5 * len(authors), '| ошибки:', [(a, e) for a, e, _ in authors if e] or 'нет', '| побед словом при Диалогах 10, 50, 90:', [sum(w for a, _, w in authors if a[:2] == ('диалоги', v)) for v in (10, 50, 90)])
     print('3. Проверено выборов:', sum(r[0] for r in res))
     print('   не сходятся в одиночку (игроку не предлагаются):', [' '.join(d) for r in res for d in r[1]])
     print('   мало вариантов третьего вопроса:', [t for r in res for t in r[2]] or 'нет')

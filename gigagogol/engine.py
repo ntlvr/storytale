@@ -14,6 +14,7 @@
 """
 import itertools
 import json
+import math
 import random
 import re
 import sys
@@ -83,6 +84,11 @@ class Pack:
                 bans = ' '.join(filter(None, (extra.get('кроме'), o.get('кроме'))))   # запреты складываются
                 self.objects[a][ident] = {**extra, **o, **({'кроме': bans} if bans else {})}
         self.templates = [x for ident, f in self.events.items() for x in self._expand(ident, f)]
+
+    def skill(self, name, skills=None):
+        """Уровень навыка автора: из skills или по умолчанию из «навыки: имя уровень …» в [пакет]."""
+        words = self.conf.get('навыки', '').split()
+        return (skills or {}).get(name, int(dict(zip(words[::2], words[1::2])).get(name, 100)))
 
     def volume(self, skill=100):
         """Навык Сюжет 0..100 -> (id объёма, список ячеек книги). Границы и ячейки лежат в секциях [объём] пакета."""
@@ -252,6 +258,13 @@ class Pack:
         low, high = (float(self.conf[k].split()[int(o.get('редкость', 1)) - 1]) for k in ('редкость_0', 'редкость_100'))
         return low + (high - low) * spark / 100
 
+    def whim(self, cat, ident, spark, roll):
+        """Жребий roll 0..1 с учётом редкости для категорий из «по_редкости»: чем реже объект при этой Креативности, тем больше (хуже) число, до 9.
+        Прочие категории -> 0. Зовут luck() в assemble() и Shelf.options()."""
+        if cat not in self.conf.get('по_редкости', '').split():
+            return 0
+        return min(9, -math.log(1 - roll) * 20 / max(self.chance(self.objects[cat].get(ident, {}), spark), 1))
+
     def layer(self, chosen, spark, rnd, uses, volume):
         """Слой главного объекта: то, что ядро подбирает само сразу после выбора («слой: категория поле_владельца» в [пакет]).
         -> [выбор с добавленным слоем], в порядке, в каком пробовать. uses = {id: сколько раз уже был}: сначала те,
@@ -272,7 +285,17 @@ class Pack:
         return o.get('ярлык') or o.get('полное', o.get('имя', ident)).split('|')[0]
 
 
-def available(pack, fixed, plot=100):
+def allowed(pack, fields, skills):
+    """Поле «навык: имя от-до» у события или объекта: бывает только при таком уровне навыка автора.
+    skills = {имя: 0..100}; чего в нём нет, берётся из «навыки» в [пакет]. Какие это навыки, знает только пакет."""
+    if 'навык' not in fields:
+        return True
+    name, _, span = fields['навык'].partition(' ')
+    low, high = map(int, span.split('-'))
+    return low <= pack.skill(name, skills) <= high
+
+
+def available(pack, fixed, plot=100, skills=None):
     """Кандидаты на каждую ячейку при уже выбранных объектах fixed={категория: id} и навыке Сюжет plot.
     Поле события «объём» = в книгах какого объёма оно бывает (нет поля = в любых).
     Отбрасывает то, что спорит с выбором, и то, для чего у объекта нет нужной фразы."""
@@ -281,7 +304,9 @@ def available(pack, fixed, plot=100):
     volume, steps = pack.volume(plot)
     dom = {s: [] for s in steps}
     for x in pack.templates:
-        if x['step'] not in dom or x['volumes'] and volume not in x['volumes']:
+        if x['step'] not in dom or x['volumes'] and volume not in x['volumes'] or not allowed(pack, x['raw'], skills):
+            continue
+        if not all(allowed(pack, pack.objects[c].get(v, {}), skills) for c, v in x['cats'].items()):
             continue
         for l in {a[0] for a in x['asks']}:              # подбираемый объект уже выбрал игрок: ставим его id сразу
             if l in ids0:
@@ -432,23 +457,24 @@ def replay(cards, wanted):
     return errors
 
 
-def build(pack, chosen, seed=0, wear=None, plot=100, spark=50, uses=None, seen=()):
+def build(pack, chosen, seed=0, wear=None, plot=100, spark=50, uses=None, seen=(), skills=None):
     """Собирает книгу. chosen = выбор игрока {категория: id}; wear = износ {событие или факт: штраф} с полки,
     plot = навык Сюжет: сколько ячеек в книге; spark = Креативность: редкость слоя (Pack.layer); uses = как часто слой уже был;
     seen = сочетания («не_повторять» в [пакет]), которые брать нельзя.
+    skills = остальные навыки автора {имя: уровень} (allowed()).
     -> список экземпляров событий или None, если с таким выбором история не сходится."""
     rnd = random.Random(seed)
     for full in pack.layer(chosen, spark, rnd, uses or {}, pack.volume(plot)[0]):
-        cards = assemble(pack, full, rnd, wear or {}, plot, seen, spark)
+        cards = assemble(pack, full, rnd, wear or {}, plot, seen, spark, skills)
         if cards:
             return cards
     return None
 
 
-def assemble(pack, chosen, rnd, wear, plot, seen, spark=50):
+def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None):
     """Одна сборка при уже подобранном слое: перебор с откатом (см. build)."""
     wanted = [f'{c}:{v}' for c, v in chosen.items()]
-    dom = available(pack, chosen, plot)
+    dom = available(pack, chosen, plot, skills)
     unique = pack.conf.get('не_повторять', '').split()
     cat = pack.conf.get('слой', '').partition(' ')[0]
     if cat in chosen:                                    # условия слоя действуют на всю книгу
@@ -468,16 +494,18 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50):
     crowd_cost = float(pack.conf.get('штраф_за_лицо', 0))
     tries = 0
 
-    noise, rare = {}, pack.conf.get('по_редкости', '').split()
+    noise, salt, rare = {}, rnd.random(), pack.conf.get('по_редкости', '').split()
 
     def luck(key):
         """Случайность 0..spread на событие и на каждый объект (а не на экземпляр: иначе событие,
         размноженное на 9 объектов, выигрывало бы жребий чаще одиночного)."""
         if key not in noise:
             c, _, v = key.partition(':')
-            noise[key] = rnd.random() * spread
-            if c in rare:                                # «по_редкости»: чем реже объект при этой Креативности, тем хуже жребий
-                noise[key] = min(9, rnd.expovariate(1) * 20 / max(pack.chance(pack.objects[c].get(v, {}), spark), 1)) * spread / 2
+            # свой жребий у каждого события и объекта: от навыка меняется только то, на что он влияет, остальная книга та же
+            roll = random.Random(f'{salt}:{spread}:{key}').random()
+            noise[key] = roll * spread
+            if c in rare:                                # см. Pack.whim()
+                noise[key] = pack.whim(c, v, spark, roll) * spread / 2
         return noise[key]
 
     hero = chosen.get(pack.first)                        # без выбора игрока главный объект ещё неизвестен, тон не учитываем
@@ -487,7 +515,8 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50):
         # вид считаем всегда, где он назван в пакете: одинаковый ход читается как повтор, даже если имена другие
         # (износ id считаем только у одиночных событий: размноженное каждый раз другое за счёт объекта)
         keys = ([] if x['bind'] else [x['id']]) + [k for k in [x['kind']] if k] + [f for f in x['give'] | x['need'] if f.partition(':')[0] in pack.objects]
-        return x['dear'] + pack.clash(hero, x['give'] | x['need']) + crowd_cost * len(x['actors']) - pull * x['marks'] + sum(wear.get(k, 0) for k in keys) + sum(map(luck, sorted(keys))) / max(1, len(keys))
+        odd = sorted(k for k in keys if k.partition(':')[0] in rare)     # редкость не разбавляем: иначе Креативность не видна
+        return x['dear'] + pack.clash(hero, x['give'] | x['need']) + crowd_cost * len(x['actors']) - pull * x['marks'] + sum(wear.get(k, 0) for k in keys) + sum(luck(k) for k in sorted(keys) if k not in odd) / max(1, len(keys) - len(odd)) + sum(map(luck, odd))
 
     def price(cat, ident):
         """Штраф объекта при подборе по свойству: износ полки + неподходящий тон + жребий."""
@@ -534,17 +563,21 @@ def ids_of(pack, cards):
     return out
 
 
-def render(pack, text, ids, facts, form=''):
+def render(pack, text, ids, facts, form='', plainer=None):
     """Шаблон -> готовая фраза. <X.поле> = фраза объекта, {Xр} = падеж, {X!} = полное имя, {X:он|она} = род.
     form = подача: брать вариант фразы «<form>.X», если он есть (см. Pack.phrase)."""
     def phrase(m):                                       # список падежей (без скобок) -> именительный
-        got = pack.phrase(m[1], ids, form)
+        key = re.split(r'[?|]', m[1])[0]                  # слабый навык: простой текст вместо фразы, см. tell()
+        simple = (plainer or {}).get(key)
+        if simple is not None and None in [pack.phrase(r, ids, form) for r in re.findall(REF, simple)]:
+            simple = None                                 # у этого объекта простой фразы нет -> остаётся своя
+        got = simple if simple is not None else pack.phrase(m[1], ids, form)
         return got if '{' in got or '<' in got else got.split('|')[0]
 
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
         text = re.sub(REF, phrase, text)
 
-    text = re.sub(ACTOR, '', text.replace(MARK, ''))
+    text = re.sub(r' {2,}', ' ', re.sub(ACTOR, '', text.replace(MARK, '')))
 
     def fork(m):                                         # буква-развилка без форм -> её текст (регистр не трогаем)
         conf = pack.letters[m[1]]
@@ -573,7 +606,7 @@ def render(pack, text, ids, facts, form=''):
     return re.sub(r'(^|[.!?]\s+)([а-яё])', lambda m: m[1] + m[2].upper(), text.strip())
 
 
-def tell(pack, cards, style=100, seed=0, forms=True):
+def tell(pack, cards, style=100, seed=0, forms=True, skills=None):
     """Книга -> строки текста. Готовый текст выходит только отсюда. style = навык Стиль (см. style.py).
     forms=False = не смотреть на поле «подача» (так check.py сверяет контрольные книги)."""
     ids = ids_of(pack, cards)
@@ -582,20 +615,22 @@ def tell(pack, cards, style=100, seed=0, forms=True):
     form = pack.objects[layer][ids[layer]].get('подача', '') if forms and layer in ids else ''    # какую подачу просит слой книги
     if style <= int(pack.conf.get('кратко_до', -1)):
         form = 'кратко'                                  # слабый Стиль главнее
+    # секции [проще …] в пакете: слабый навык печатает вместо фразы объекта («вместо: Б.поле») простой «текст»
+    plainer = {o['вместо']: o.get('текст', '') for o in pack.objects.get('проще', {}).values() if allowed(pack, o, skills)}
     lines, facts = [], set()
     for x in cards:
         facts = (facts - x['take']) | x['give']
         ids, text = {**by_letter, **x['bind']}, x['raw'].get(form) or x['text']
         if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
-        lines.append(render(pack, text, ids, facts, form))
+        lines.append(render(pack, text, ids, facts, form, plainer))
     return spoil(lines, style, seed)
 
 
 def annotate(pack, cards, lines):
     """Пометки для сносок в игре: какой кусок готового текста какой объект называет.
     Вход: карточки книги и её строки из tell() (уже с ошибками навыка Стиль). Выход: на каждую строку список
-    (с какого знака, по какой, категория, id) по порядку, куски не пересекаются. Местоимения не помечаются.
+    (с какой буквы, по какую, категория, id) по порядку, куски не пересекаются. Местоимения не помечаются.
     Ищем по падежам «полное» и «имя» прямо в готовой строке, а не при подстановке: в части фраз имя вписано словом, без буквы.
     Зовёт игра после Shelf.write(); текст самой сноски отдаёт note()."""
     forms, rnd = {}, random.Random(0)
@@ -641,7 +676,8 @@ class Shelf:
     отдай её из сохранения в memory=, а после write() забери обратно. Книга в памяти: picks = ответы игрока,
     ids = какие объекты в ней были, keys = события, виды ходов и факты (нужны, пока они «отдыхают»)."""
 
-    def __init__(self, pack, seed=0, plot=100, style=100, spark=50, memory=None):
+    def __init__(self, pack, seed=0, plot=100, style=100, spark=50, memory=None, skills=None):
+        self.skills = skills                             # прочие навыки: {имя из «навыки» пакета: уровень}
         self.plot, self.style, self.spark = plot, style, spark   # навыки автора, игра меняет их между книгами
         self.pack, self.rnd, self.past = pack, random.Random(seed), memory if memory is not None else []
         self.rest = int(pack.conf.get('отдых', MEMORY))
@@ -677,9 +713,9 @@ class Shelf:
             groups.setdefault(o.get('основа', ident), []).append(ident)
         names = [self.rnd.choices(g, [float(table[i].get('вес', 1)) for i in g])[0] if len(g) > 1 else g[0] for g in groups.values()]
         pool = sorted(names, key=lambda i: wear.get(f'{cat}:{i}', 0) + self.rnd.random() * 2
-                      + self.pack.clash(chosen.get(self.pack.first), [f'{cat}:{i}']))
+                      + self.pack.whim(cat, i, self.spark, self.rnd.random()) + self.pack.clash(chosen.get(self.pack.first), [f'{cat}:{i}']))
         for ident in pool:
-            if build(self.pack, {**chosen, cat: ident}, plot=self.plot, spark=self.spark):
+            if build(self.pack, {**chosen, cat: ident}, plot=self.plot, spark=self.spark, skills=self.skills):
                 out.append(ident)
                 if len(out) == count:
                     break
@@ -710,13 +746,13 @@ class Shelf:
         """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку."""
         chosen, seen, cards = dict(picks), self.seen(), None
         while cards is None:                             # новых сочетаний нет -> разрешаем сначала самые давние
-            cards = build(self.pack, chosen, self.rnd.random(), self.wear(), self.plot, self.spark, self.uses(), set(seen))
+            cards = build(self.pack, chosen, self.rnd.random(), self.wear(), self.plot, self.spark, self.uses(), set(seen), self.skills)
             if not seen:
                 break
             seen = seen[len(seen) // 2 + 1:]
         # износ полки меняет порядок перебора, и лимит попыток изредка кончается раньше. Тогда берём ту же сборку,
         # которой options() проверил ответ игрока: предложенный выбор обязан дать книгу
-        cards = cards or build(self.pack, chosen, plot=self.plot, spark=self.spark)
+        cards = cards or build(self.pack, chosen, plot=self.plot, spark=self.spark, skills=self.skills)
         if cards is None:
             return None, None
         keys = {k for x in cards for k in (x['id'], x['kind']) if k} | {f for x in cards for f in x['give']}
@@ -724,7 +760,7 @@ class Shelf:
         if len(self.past) > self.rest:                   # отдохнувшим книгам следы не нужны: сохранение не растёт
             self.past[-self.rest - 1]['keys'] = []
         self.last_pair = {c for c, _ in picks[1:]}
-        return cards, tell(self.pack, cards, self.style, len(self.past))
+        return cards, tell(self.pack, cards, self.style, len(self.past), skills=self.skills)
 
     def auto(self):
         """Книга с игроком-наугад: три вопроса, случайные ответы. -> (picks, карточки, строки)"""
