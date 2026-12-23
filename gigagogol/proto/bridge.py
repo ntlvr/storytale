@@ -13,6 +13,9 @@ WHO = ('герой', 'враг', 'помощник')                      # к �
 AHEAD = {}                                               # вопросы, посчитанные заранее: {ответы и навыки: (вопрос, жребий после него)}, см. guess()
 
 
+HURRY = 0.5                                              # сколько секунд полка ищет ответы на вопрос, если он не готов заранее: игрок ждёт не больше секунды, см. ask()
+
+
 def start(seed, memory, style, plot):
     """Новая полка или полка из сохранения. memory = Shelf.past прошлого раза."""
     global SHELF
@@ -36,11 +39,20 @@ def plot_for(plot, sad):
 
 def guess(*args):
     """Считает вопрос заранее, пока игрок читает прошлый: worker.js зовёт для каждого варианта ответа. args = те же, что у ask().
-    Жребий полки возвращаем на место, а то, что вышло, лежит в AHEAD до ask(): игрок получит ровно тот же вопрос, что и без подсказки, только сразу."""
+    За один вызов — не больше одной новой сборки (engine.Pause), чтобы нажатие игрока её не ждало. -> True, если вопрос готов; False — позвать ещё раз:
+    собранное раньше полка помнит, и счёт дойдёт на шаг дальше. Жребий полки возвращаем на место, а то, что вышло, лежит в AHEAD до ask():
+    игрок получит ровно тот же вопрос, что и без подсказки, только сразу."""
     key = json.dumps(args, ensure_ascii=False)
-    if key not in AHEAD:
-        was = SHELF.rnd.getstate()
+    if key in AHEAD:
+        return True
+    was, SHELF.pause = SHELF.rnd.getstate(), 1
+    try:
         AHEAD[key] = question(*args), SHELF.rnd.getstate()
+        return True
+    except engine.Pause:
+        return False
+    finally:
+        SHELF.pause = None
         SHELF.rnd.setstate(was)
 
 
@@ -51,7 +63,21 @@ def ask(*args):
     if ahead:
         SHELF.rnd.setstate(ahead[1])
         return ahead[0]
-    return question(*args)
+    SHELF.hurry = HURRY                                  # часы только здесь: заготовке guess() спешить некуда
+    try:
+        return question(*args)
+    finally:
+        SHELF.hurry = None
+
+
+def warm(turn, plot, sad=False, skills={}):
+    """Готовит карточки одной черты героя, пока игрок читает: turn = номер черты в пакете. Дальше их помнит PACK.pools (engine.available()),
+    и любой вопрос с этой чертой сразу в разы короче. Зовёт worker.js в самом конце очереди заготовок. -> сколько черт всего."""
+    talents(skills)
+    traits = list(PACK.objects['мечта'].items())
+    ident, own = traits[turn]
+    engine.available(PACK, {'герой': own['чья'].split()[0], 'мечта': ident}, plot_for(plot, sad), SHELF.skills)
+    return len(traits)
 
 
 def question(picks, plot, sad=False, skills={}):
@@ -127,4 +153,4 @@ def swap(ident):
 def call(message):
     """Единственный вход для worker.js: {"do": имя, "args": […]} -> JSON с ответом."""
     m = json.loads(message)
-    return json.dumps({'start': start, 'ask': ask, 'guess': guess, 'write': write, 'swap': swap}[m['do']](*m['args']), ensure_ascii=False)
+    return json.dumps({'start': start, 'ask': ask, 'guess': guess, 'warm': warm, 'write': write, 'swap': swap}[m['do']](*m['args']), ensure_ascii=False)

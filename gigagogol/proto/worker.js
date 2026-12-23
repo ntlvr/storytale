@@ -24,11 +24,20 @@ const ready = (async () => {
 ready.catch(e => postMessage({ fatal: String(e.message || e) }));
 
 // Пока игрок выбирает ответ, считаем следующий вопрос для каждого варианта (bridge.py guess()), а после книги — экран героев.
-// jobs = очередь таких заготовок. Между ними поток отпускаем (setTimeout), поэтому нажатие ждёт не больше одной; новое сообщение очередь сбрасывает.
+// jobs = очередь таких заготовок. Каждая считается по одной сборке за раз (guess() вернул false = ещё не готова), и между
+// сборками поток отпускаем (setTimeout), поэтому нажатие ждёт не больше одной сборки; новое сообщение очередь сбрасывает.
 let jobs = [], timer = 0;
+// jobs пуста — готовим карточки черт про запас (bridge.py warm()): cold = {настройки, какая черта следующая}; сменились настройки — начинаем заново.
+let cold = { key: '', next: 0, all: 1 };
+const chill = args => { const key = JSON.stringify(args); if (key !== cold.key) cold = { key, args, next: 0, all: 1 }; };
 const pump = call => { clearTimeout(timer); timer = setTimeout(() => {
-  if (!jobs.length) return;
-  try { call(JSON.stringify({ do: 'guess', args: jobs.shift() })); } catch { /* не вышло заранее — посчитаем по нажатию */ }
+  if (!jobs.length) {
+    if (!cold.key || cold.next >= cold.all) return;
+    try { cold.all = +call(JSON.stringify({ do: 'warm', args: [cold.next, ...cold.args] })); } catch { cold.all = 0; }
+    cold.next++;
+    return pump(call);
+  }
+  try { call(JSON.stringify({ do: 'guess', args: jobs[0] })) !== 'false' && jobs.shift(); } catch { jobs.shift(); /* не вышло заранее — посчитаем по нажатию */ }
   pump(call); }, 0); };
 
 function plan(m, got) {                          // m = сообщение страницы, got = ответ на него -> какие вопросы могут понадобиться следующими
@@ -43,6 +52,7 @@ self.onmessage = async ({ data: { n, ...m } }) => {
   try {
     const call = await ready, ok = JSON.parse(call(JSON.stringify(m)));
     postMessage({ n, ok });
+    if (m.do === 'ask') chill(m.args.slice(1));
     jobs = plan(m, ok); pump(call);
   } catch (e) { postMessage({ n, error: String(e.message || e).split('\n').filter(Boolean).pop() }); }
 };
