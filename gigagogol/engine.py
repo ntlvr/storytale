@@ -29,6 +29,7 @@ DEBT = 'долг:'      # факт-обязательство: кто-то об�
 REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаблоне, разбор: Pack.phrase()
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 ASK = 'вопрос:'     # вопрос читателя: любой факт может его открыть, но в книге обязан быть факт ANSWER с тем же именем
+LONG = 25          # сколько последних книг тот же самый объект из «доля_родов» уступает другим объектам своей семьи, см. Shelf.idle()
 KINDS = 9        # по скольким последним книгам Shelf.kind() считает доли: с новой книгой выходит десять
 BAN = math.inf   # объекту книга запрещена совсем: ни с каким откатом такой не берём (Shelf.only, assemble())
 FAR = 50         # штраф объекту «не того рода»: больше любого износа (4 за книгу); assemble() сначала собирает книгу совсем без таких
@@ -1457,9 +1458,8 @@ class Shelf:
         volume = self.pack.volume(self.plot)[0]
         table = {i: o for i, o in table.items() if volume in o.get('объём', volume).split() or not volume}
         table = {i: o for i, o in table.items() if all(k in o for k in self.pack.questions.get(cat, {}).get('нужно', '').split())}
-        if self.past and cat == self.pack.conf.get('доля_родов', '').partition(' ')[0]:                    # семья объекта из прошлой книги отдыхает и в вопросе: рядом на полке не повторяем (см. kind())
-            last = self.past[-1]['ids'].get(cat)
-            table = {i: o for i, o in table.items() if o.get('семья', i) != self.pack.objects[cat].get(last, {}).get('семья', last)}
+        if self.past and cat == self.pack.conf.get('доля_родов', '').partition(' ')[0]:                    # семья отдыхает и в вопросе, не только в kind()
+            table = self.resting(cat, table, count)
         tired = self.recent(cat, NEAR)                   # что было в самых последних книгах, не предлагаем, пока хватает другого
         fresh = {i: o for i, o in table.items() if i not in tired}
         table = fresh if len(fresh) >= count else table
@@ -1497,6 +1497,30 @@ class Shelf:
             self.proof[self.under(full[ident])] = next(b for b in self.known if all(b[0].get(c) == i for c, i in full[ident].items()))
         return sorted(out, key=pool.index)
 
+    def resting(self, cat, table, count):
+        """Убирает из ответов семьи объектов, которые ещё отдыхают («не_подряд» в [пакет]): те же карточки на одной полке не нужны и тогда, когда объект
+        выбирает игрок. Объект с полем «свой_текст» (его фразы каждый раз даёт слой) отдыхает только одну книгу.
+        Вход: table = {id: объект}, count = сколько ответов нужно. Если свободных меньше, отдых короче, но не меньше одной книги. Зовёт options()."""
+        words, every = self.pack.conf.get('не_подряд', '').split(), self.pack.objects[cat]
+        rest = int(dict(zip(words[::2], words[1::2])).get(self.pack.volume(self.plot)[0], 1))
+        family = lambda i: every.get(i, {}).get('семья', i)
+        past = [b['ids'].get(cat) for b in self.past]
+        for n in range(max(rest, 1), 0, -1):
+            tired = {family(i) for back, i in enumerate(reversed(past[-n:])) if not back or not every.get(i, {}).get('свой_текст')}
+            free = {i: o for i, o in table.items() if family(i) not in tired}
+            if len(free) >= count:
+                break
+        return free
+
+    def idle(self):
+        """Штраф объектам, которые отдыхают: {«категория:id»: FAR}. Штраф, а не запрет: если с ответами игрока другого нет, книга всё равно выйдет.
+        Зовёт fits(): без этого готовые книги, собранные ради вопроса, приносили бы на полку одно и то же."""
+        cat = self.pack.conf.get('доля_родов', '').partition(' ')[0]
+        table = self.pack.objects.get(cat, {})
+        free = self.resting(cat, table, 1) if self.past and cat else table
+        same = {i for i in (b['ids'].get(cat) for b in self.past[-LONG:]) if not table.get(i, {}).get('свой_текст')}    # сам объект отдыхает дольше, чем его семья
+        return {f'{cat}:{i}': FAR if i not in free else FAR / 2 for i in table if i not in free or i in same}
+
     def late(self):
         """Вышел ли срок вопроса. Срок ставит ask() (hurry), продлевает surely(). После него новых книг не собираем: отдаём, что нашли.
         Зовут options(), fits(), next_question(), ask()."""
@@ -1518,11 +1542,12 @@ class Shelf:
 
     def fits(self, chosen, about=None, push={}, turn=0):
         """Есть ли хоть одна книга с такими ответами. Проверка — настоящая сборка, на неё уходит почти всё время вопросов, поэтому ответ помним:
-        сборка идёт с постоянным зерном и без износа полки, значит, от прошлых книг он не зависит, только от навыков и галочек.
+        сборка идёт с постоянным зерном и без износа полки, значит, от прошлых книг он почти не зависит (только от того, какие объекты отдыхают, idle()).
         Даём перебору только первые ASKED заходов: тугой ответ проще не предлагать, чем ждать его проверки, у write() заходов больше.
         Вход: {категория: id}; about, push и turn — для hint(): какая категория обязана быть в книге, штрафы объектам и зерно. Выход: (собирается ли, какие id категории about
         вообще возможны при таких ответах; None = любые, пусто = перебрали всё, таких книг больше нет).
         Каждая сборка, и новая и вспомненная, вычитается из self.left: поэтому вопрос, начатый заранее по кускам (Pause), выйдет таким же. Зовут options() и hint()."""
+        push = {**self.idle(), **push}                   # эта книга часто и становится готовой (proof), поэтому отдых нужен уже здесь
         key = self.under(chosen), self.spark, about, tuple(push.items()), turn
         if key not in self.able:
             if self.pause == 0:
@@ -1758,6 +1783,7 @@ class Shelf:
         rest = int(dict(zip(words[::2], words[1::2])).get(volume, 0))
         family = lambda i: table.get(i, {}).get('семья', i)
         last = [family(b['ids'].get(cat)) for b in self.past]
+        last = [f if n >= len(last) - 1 or not table.get(f, {}).get('свой_текст') else None for n, f in enumerate(last)]    # см. resting()
         free = lambda n: [i for i in table if not n or family(i) not in last[-n:]]
         able = {table[i].get(field) for i in free(min(rest, 1))}
         lack = {k: v for k, v in lack.items() if k in able} or lack
