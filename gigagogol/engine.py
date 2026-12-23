@@ -1519,7 +1519,16 @@ class Shelf:
         table = self.pack.objects.get(cat, {})
         free = self.resting(cat, table, 1) if self.past and cat else table
         same = {i for i in (b['ids'].get(cat) for b in self.past[-LONG:]) if not table.get(i, {}).get('свой_текст')}    # сам объект отдыхает дольше, чем его семья
-        return {f'{cat}:{i}': FAR if i not in free else FAR / 2 for i in table if i not in free or i in same}
+        # то же для прочих отдыхающих категорий («категория число» в «не_повторять»): recent() отдаёт только книги не дальше NEAR
+        names = [g[0] for g in map(str.split, self.pack.conf.get('не_повторять', '').split(',')) if len(g) == 2 and g[1].isdigit()]
+        out = {f'{c}:{i}': FAR / 2 for c in names if c in self.pack.objects for i in sorted(self.recent(c, NEAR), key=str)}
+        out.update({f'{cat}:{i}': FAR if i not in free else FAR / 2 for i in table if i not in free or i in same})
+        # род, которого на полке уже хватает, тоже уступает: иначе доли из kind() держались бы только у книг, собранных после вопросов
+        _, field, lack = self.lack()
+        for i, o in table.items() if self.past and any(lack.values()) else ():
+            if not lack.get(o.get(field)):
+                out[f'{cat}:{i}'] = out.get(f'{cat}:{i}', 0) + FAR / 2
+        return out
 
     def late(self):
         """Вышел ли срок вопроса. Срок ставит ask() (hurry), продлевает surely(). После него новых книг не собираем: отдаём, что нашли.
@@ -1761,22 +1770,30 @@ class Shelf:
         self.past[-1].update(self.trace(cards))
         return cards, lines
 
+    def lack(self):
+        """Каких родов («доля_родов» в [пакет]) на полке не хватает. Выход: (категория, поле рода, {род: скольких книг не хватает за последние KINDS;
+        0 = хватает}); последнее пусто, если для этого объёма долей нет. Зовут kind() (жребий для новой книги) и idle() (книги ради вопросов)."""
+        head, *rows = [r.strip() for r in self.pack.conf.get('доля_родов', '').split('|')]
+        cat, _, field = head.partition(' ')
+        volume = self.pack.volume(self.plot)[0]
+        row = [self.only, '1'] if self.only else next((r.partition(':')[2].split() for r in rows if r.partition(':')[0] == volume), None)
+        if not row:
+            return cat, field, {}
+        table, share = self.pack.objects[cat], dict(zip(row[::2], map(float, row[1::2])))
+        past = [table.get(b['ids'].get(cat), {}).get(field) for b in self.past if b.get('объём') == volume][-KINDS:]
+        whole = sum(share.values())
+        return cat, field, {k: max(0.0, v / whole * (len(past) + 1) - past.count(k)) for k, v in share.items()}
+
     def kind(self, picks):
         """Какого рода объект нужен этой книге, чтобы на полке держались доли из «доля_родов» в [пакет]:
         «категория поле | объём: значение число значение число | …» (например, грустных концов 4 из 10 в самых длинных книгах).
         Жребий с поправкой: чего за последние KINDS книг того же объёма не хватает, то и вероятнее; чего уже с избытком, не выпадает.
         Вход: picks — выбор книги (список пар). Выход: {«категория:id»: штраф} для всех объектов другого рода, это стартовый износ в write().
         Штраф, а не запрет: если с выбором игрока книга такого рода не сходится, соберётся другая. Объект выбрал сам игрок — пусто."""
-        head, *rows = [r.strip() for r in self.pack.conf.get('доля_родов', '').split('|')]
-        cat, _, field = head.partition(' ')
-        volume = self.pack.volume(self.plot)[0]
-        row = [self.only, '1'] if self.only else next((r.partition(':')[2].split() for r in rows if r.partition(':')[0] == volume), None)
-        if not row or cat in dict(picks):
+        cat, field, lack = self.lack()
+        if not lack or cat in dict(picks):
             return {}
-        table, share = self.pack.objects[cat], dict(zip(row[::2], map(float, row[1::2])))
-        past = [table.get(b['ids'].get(cat), {}).get(field) for b in self.past if b.get('объём') == volume][-KINDS:]
-        whole = sum(share.values())
-        lack = {k: max(0.0, v / whole * (len(past) + 1) - past.count(k)) for k, v in share.items()}
+        table, volume = self.pack.objects[cat], self.pack.volume(self.plot)[0]
         # «не_подряд: объём число …»: семьи объектов из стольких последних книг полки отдыхают (нет поля «семья» = сам себе семья).
         # Род, где свободных нет, жребия не тянет; если нужному роду не хватает свободных, срок отдыха короче, но не меньше одной книги.
         words = self.pack.conf.get('не_подряд', '').split()
