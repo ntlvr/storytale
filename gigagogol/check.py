@@ -60,6 +60,7 @@ def gaps():
     for name, o in obj['мечта'].items():
         if 'сцепка' in o:                                # стержень: на каждый конец нужна вся тройка фраз
             miss = [k for k in ['черта', 'клятва', 'согласие'] + [f'согласие.{b}' for b in obj['беда'] if 'о_герое' in obj['беда'][b]] if k not in o]
+            miss += ['согласие.отказ'] if 'отказ' in o and 'согласие.отказ' not in o else []    # отказ назвал причину: согласие обязано на неё ответить
             free = o.get('за_награду', '').split()        # у этих концов повод (карточка 10) общий, своя фраза не нужна
             miss += [f'{p}.{k}' for k in obj['конец'] if f'просьба.{k}' in o for p in ('награда', 'судьба') if f'{p}.{k}' not in o and not (p == 'награда' and k in free)]
             miss += [f'просьба.{k}' for k in free if f'просьба.{k}' not in o]

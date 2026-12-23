@@ -48,6 +48,8 @@ SPARE = 45          # ...и сколько сверх того, если без 
 HINTS = 6           # сколько книг «с любым ответом» собрать ради вариантов одного вопроса, см. Shelf.hint()
 RANK = 0.5          # на сколько каждый следующий по желанию ответ дороже для такой книги (жребий события 1,5, износ прошлой книги 4)
 ENOUGH = 3          # ...и сколько ответов считаем достаточным, см. Shelf.options()
+NEAR = 4            # сколько последних книг отдыхающий объект («категория число» в «не_повторять») не предлагаем и ради другого пересобираем книгу
+OVER = 10           # за сколько лишних слов книге даётся одно очко перегрузки, см. Shelf.heavy()
 PATIENCE = 250      # сколько проб можно потратить на пересборку похожей книги, когда одна уже готова, см. Shelf.write()
 HURRY = 120         # сколько проб на всю запись, если готовая книга с такими ответами есть про запас: игроку ждать не дольше пары секунд, см. Shelf.write()
 PROVEN = 2          # сколько заходов из TRIES даём сборке, если готовая книга с такими ответами уже есть про запас, см. Shelf._write()
@@ -1321,6 +1323,18 @@ class Shelf:
         # чего в той книге не было (у новичка нет помощника), то и запрещать нечего
         return list(dict.fromkeys(row for _, row in sorted(rows, key=lambda r: r[0]) if None not in row))[::-1]
 
+    def recent(self, cat, most=STEPS):
+        """Объекты категории cat, которые «отдыхают»: группа «категория число» из «не_повторять», книги не дальше числа (и не дальше most) назад.
+        -> множество id, пустое, если такой группы нет. Зовут options() (не предлагать) и echoes() (не повторять)."""
+        groups = [g.split() for g in self.pack.conf.get('не_повторять', '').split(',')]
+        near = max([int(g[1]) for g in groups if len(g) == 2 and g[0] == cat and g[1].isdigit()] or [0])
+        return {b['ids'].get(cat) for b in self.past[-min(near, most):]} - {None} if near else set()
+
+    def echoes(self, cards, asked):
+        """Сколько отдыхающих объектов всё-таки попало в книгу: build() снимает запреты, когда с ними не сходится, а write() с этим числом поищет ещё.
+        asked = категории, которые выбрал игрок: их не считаем. Вход: карточки. Зовёт write()."""
+        return sum(ident in self.recent(cat, NEAR) for cat, ident in ids_of(self.pack, cards).items() if cat not in asked)
+
     def options(self, cat, chosen, count=None, hard=True, dice=None):
         """До count (если не сказано, «вариантов» в [пакет]) вариантов ответа на вопрос cat. Каждый вариант проверен: книга с ним точно собирается.
         Порядок желания — износ, редкость, жребий. Раньше брали ответы по этому порядку и под каждый искали книгу: упрямые (чаще всего предмет, для которого
@@ -1335,6 +1349,9 @@ class Shelf:
         if self.past and cat == self.pack.conf.get('доля_родов', '').partition(' ')[0]:                    # семья объекта из прошлой книги отдыхает и в вопросе: рядом на полке не повторяем (см. kind())
             last = self.past[-1]['ids'].get(cat)
             table = {i: o for i, o in table.items() if o.get('семья', i) != self.pack.objects[cat].get(last, {}).get('семья', last)}
+        tired = self.recent(cat, NEAR)                   # что было в самых последних книгах, не предлагаем, пока хватает другого
+        fresh = {i: o for i, o in table.items() if i not in tired}
+        table = fresh if len(fresh) >= count else table
         groups = {}                                      # варианты с общей «основой» — один ответ, какой именно, решает «вес»
         for ident, o in table.items():
             groups.setdefault(o.get('основа', ident), []).append(ident)
@@ -1504,6 +1521,18 @@ class Shelf:
             best = max(best, (len(same) * (heavy if cat in ids and b['ids'].get(cat) == ids[cat] else 1), same))
         return best
 
+    def heavy(self, cards):
+        """Насколько книга перегружена: 0, если слов не больше «предел_слов» из [пакет] («объём число …»), иначе больше «предел_общих»: такую книгу write() не берёт
+        сразу, а ищет другую. Каждые начатые OVER лишних слов = ещё единица.
+        Меряем текст без ошибок и вставок рассказчика: они зависят от Стиля, а не от того, сколько в книге событий.
+        Вход: карточки книги. Зовёт write(): складывает с числом повторов, поэтому перегруженная проигрывает простой с теми же повторами."""
+        limits = self.pack.conf.get('предел_слов', '').split()
+        most = dict(zip(limits[::2], map(int, limits[1::2]))).get(self.pack.volume(self.plot)[0])
+        if not most:
+            return 0
+        extra = sum(len(line.split()) for line in tell(self.pack, cards, 100, skills=self.skills)) - most
+        return 0 if extra <= 0 else int(self.pack.conf.get('предел_общих', '0').split()[0]) + (extra - 1) // OVER + 1
+
     def write(self, picks):
         """picks = [(категория, id), ...] -> (карточки, строки). Книга встаёт на полку. Третье поле True = выпало само (ask()):
         в книгу идёт, но ответом игрока не считается.
@@ -1522,6 +1551,7 @@ class Shelf:
             same = self.common(cards)
             if any(push.get(f'{c}:{i}', 0) >= 2 * FAR for c, i in ids_of(self.pack, cards).items()):
                 same = (same[0] + STEPS, same[1])        # объект прошлой книги (kind()) всё-таки пролез: такая книга хуже любой другой, пробуем ещё
+            same = (same[0] + self.heavy(cards) + (limit + 1) * self.echoes(cards, asked), same[1])
             stale += 1
             if best is None or same[0] < best[0][0]:
                 best, stale = (same, cards), 0
