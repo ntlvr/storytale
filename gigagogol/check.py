@@ -22,6 +22,7 @@ from engine import annotate, Pack, Shelf, available, build, ids_of, render, repl
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(next((a for a in sys.argv[1:] if Path(a).is_dir()), ROOT / 'packs' / 'fantasy'))
+CARD, MEAN = 30, 15.5            # книги на стержне (cores()): потолок слов в одной карточке и в среднем по всем
 MAX_WORDS, MAX_EDGE = 21, 30        # слов в карточке; во вступлении и эпилоге больше (просьба PV)
 SHELVES, BOOKS = 40, 10
 
@@ -303,6 +304,7 @@ def unmarked():
 def cores():
     """Книги на стержне: каждая черта × каждая беда × 3 жребия. Печатает ошибки и то, что не выпало ни разу. -> число ошибок."""
     obj, rnd, bad, seen, count = FANTASY.objects, random.Random(1), Counter(), Counter(), 0
+    total = []                                           # слов в каждой карточке всех книг
     alone, helpers = Counter(), [k for k, o in obj['помощник'].items() if 'идёт' in o]
     for name, o in obj['мечта'].items():
         for trouble in obj['беда'] if 'сцепка' in o else ():
@@ -316,6 +318,9 @@ def cores():
                 count += 1
                 ids, lines = ids_of(FANTASY, cards), tell(FANTASY, cards)
                 seen.update([x['id'] for x in cards] + ['враг ' + ids['враг']])
+                words = [len(l.split()) for l in lines]      # карточка короткая (PV 2026-12-23: «слишком массивные», образец 11–12 слов)
+                total.extend(words)
+                bad.update(f"длиннее {CARD} слов: {x['id']}" for x, w in zip(cards, words) if w > CARD)
                 friend = obj['помощник'][ids['помощник']]['имя'].split('|')
                 bad.update(map(str, props(cards, lines) + from_nowhere(cards) + replay(cards, []) + [f"без опоры {x['id']}" for x in loose(FANTASY, cards)]
                                + ([] if any(f in ' '.join(lines[8:]) for f in friend) else ['помощник пропал: ' + cards[9]['id']])
@@ -339,6 +344,10 @@ def cores():
             except KeyError as e:
                 bad[f'{name}: при Сюжете {plot} в книге нет {e}'] += 1
     bad.update('победа без разметки: ' + x for x in unmarked())
+    mean = sum(total) / max(1, len(total))
+    if mean > MEAN:
+        bad[f'карточки длинные: в среднем {mean:.1f} слов, предел {MEAN}'] += 1
+    print(f'Слов на карточку: в среднем {mean:.1f}, самая длинная {max(total, default=0)}')
     print(f'Стержни: книг {count}, врагов {sum(k.startswith("враг ") for k in seen)}, ошибки:', dict(bad) or 'нет')
     print('   не собралось:', dict(alone) or 'всё собралось')
     print('   ни разу не выпало:', [k for k, x in FANTASY.events.items() if k.startswith(('путь_', 'награда_', 'враг_участь')) and 'новичок' not in x.get('объём', '') and k not in seen] or 'всё выпадает')

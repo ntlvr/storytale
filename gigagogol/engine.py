@@ -872,6 +872,11 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         wear = {k: v for k, v in wear.items() if v != BAN}
     # «не_вместе: факт а б» у слоя: первый факт не уживается ни с одним из остальных (фраза держится на том, чего у этих нет)
     apart = pack.objects[cat][chosen[cat]].get('не_вместе', '').split() if cat in chosen else []
+    # «одно_из: а б в»: на книгу одно дополнительное (категория объекта или факт, «факт:что-то» тоже считается), чтобы читатель не следил за всем
+    # сразу. Каждый выбор игрока из этого списка разрешает ещё одно: его ответ в книге будет. Последний план (ниже) правило отпускает.
+    # Когда только проверяем, есть ли книга с таким ответом (Shelf.fits(): about или меньше PROVEN заходов), правила нет: оно отсекло бы годные ответы.
+    single = [] if about or rounds and rounds < PROVEN else pack.conf.get('одно_из', '').split()
+    room, loose, free = max(1, sum(c in single for c in chosen)), False, set()       # free = номера планов без этого правила
     plans = [dom]
     for rule in filter(None, pack.conf.get('доля', '').split(',')):
         cat, share = rule.split()                        # «категория 0.5»: в остальных книгах событий с ней нет
@@ -893,6 +898,8 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         worst = {k for k in far if wear[k] >= 2 * FAR}   # этих избегаем и на второй заход
         plans = [without(p, far) for p in plans] + ([without(plans[-1], worst)] if worst else []) + plans[-1:]
         quick = len(plans) - 1                           # на такие заходы тратим только первые QUICK проб из TRIES
+        if single:                                       # нужный род объекта важнее правила «одно_из»: сразу пробуем и без него
+            plans, free, quick = [plans[0], *plans], {1}, quick + 1
     pack.reach = None
     if about:                                            # ищем книги с объектом этой категории: по плану на каждую ячейку, которая может его принести
         base = dict(plans[-1])
@@ -906,6 +913,9 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         plans = [{**base, s: having[s]} for s in sorted(share, key=lambda s: -share[s])]
         plans = plans[:1] if share and max(share.values()) == 1 else plans       # без него эту ячейку не заполнить: остальные планы — часть первого
         quick = 0
+    if single:
+        free.add(len(plans))
+        plans = [*plans, plans[-1]]                      # не сошлось с одним дополнительным: собираем без этого правила
     pull = float(pack.conf.get('тяга_к_меткам', 0))
     crowd_cost = float(pack.conf.get('штраф_за_лицо', 0))
     tries = 0
@@ -946,6 +956,11 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         nonlocal tries, late
         if late or narrow and not propagate(pack, dom, wanted, limit, crowd, window) or squeezed(pack, dom, wanted):
             return None
+        if single and not loose:
+            extra = {g for xs in dom.values() if len(xs) == 1 for g in single
+                     if g in xs[0]['brings'] or any(f == g or f.startswith(g + ':') for f in xs[0]['give'])}
+            if len(extra) > room:
+                return None
         if seen or apart:                                # сочетание уже сложилось и на полке такое есть (или оно «не_вместе») -> откат
             fixed = {c: v for xs in dom.values() if len(xs) == 1 for c, v in xs[0]['cats'].items()}
             known = {f'{c}:{v}' for c, v in fixed.items()}
@@ -977,7 +992,7 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
 
     cut = late = False                                   # cut = бросали ли какой-нибудь перебор на полдороге, late = вышел ли срок вопроса (pack.until)
     for turn, dom in enumerate(plans):
-        dom = dict(dom)
+        dom, loose = dict(dom), turn in free
         if dom != pack.roots[key] and not propagate(pack, dom, wanted, limit, crowd, window):    # общее для всех заходов сужение делаем один раз
             continue
         for n, cap in enumerate([GLANCE] if about else (TRIES[:QUICK] if turn < quick else TRIES)[:rounds]):
@@ -1198,12 +1213,16 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None, extra=None):
     trace, _, least = pack.conf.get('без_повтора', '').partition(' ')     # «категория навык»: с какого Стиля автор следит за повторами
     trace = trace if trace in ids and style >= int(least or 0) else None
     whom = ids.get(trace)
+    brief = int(pack.conf.get('зачин_до', 999))          # фраза длиннее стольких слов начинается сразу с дела, без зачина
     for x in cards:
         facts = (facts - x['take']) | x['give']
         ids, text = {**by_letter, **x['bind']}, x['raw'].get(form) or x['text']
         if any(pack.phrase(r, ids, form) is None for r in re.findall(REF, text)):
             text = x['text']                             # какой-то фразы для этой подачи нет -> обычный текст карточки
-        lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer, trace))
+        line = render(pack, text.replace(FIRST, '').strip(), ids, facts, form, plainer, trace)
+        if FIRST in text and len(line.split()) <= brief:
+            line = render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer, trace)
+        lines.append(line)
     if trace:
         lines = [ease(l) for l in vary(pack, trace, whom, lines)]
     lines = follow(pack, ids_of(pack, cards), lines)
