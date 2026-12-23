@@ -26,7 +26,7 @@ from style import misspell, murmur, spoil
 STEPS = 12          # ячеек в полной книге (решение PV: строгий потолок 12)
 CLIMAX = 8          # ячейка кульминации
 DEBT = 'долг:'      # факт-обязательство: кто-то обязан его закрыть (поле «снимает»)
-REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаблоне, что внутри: Pack.phrase()
+REF = r'<(\w\.[^>]+)>'   # ссылка на фразу объекта в шаблоне, разбор: Pack.phrase()
 GUN = 'ружьё:'      # чеховское ружьё: кто-то позже обязан им воспользоваться (поле «надо»)
 ASK = 'вопрос:'     # вопрос читателя: любой факт может его открыть, но в книге обязан быть факт ANSWER с тем же именем
 KINDS = 9        # по скольким последним книгам Shelf.kind() считает доли: с новой книгой выходит десять
@@ -133,7 +133,7 @@ class Pack:
         return any(all((w[1:] not in facts) if w[0] == '-' else w in facts for w in way.split()) for way in rule.split('|'))
 
     def fork(self, text, facts):
-        """Раскрывает буквы-развилки {X:есть|нет} по фактам книги. Внутри вариантов могут быть ячейки и ссылки: {X:|{Yд} <Y.поле>}, поэтому ищем
+        """Раскрывает буквы-развилки {X:есть|нет} по фактам книги. Сами варианты могут содержать ячейки и ссылки: {X:|{Yд} <Y.поле>}, поэтому ищем
         парную скобку, а не ближайшую. Вход и выход: шаблон. Зовёт render() до и после каждой подстановки фраз."""
         out, at = '', 0
         for m in re.finditer(r'\{(\w):', text):
@@ -151,6 +151,53 @@ class Pack:
             out += text[at:m.start()] + self.fork(parts[0 if self.holds(self.letters[m[1]]['если'], facts) else 1], facts)
             at = i
         return out + text[at:]
+
+    def longest(self, text, sure, never):
+        """То же, что fork(), но книги ещё нет: где факты уже решают развилку, берём верный вариант, иначе тот, в котором больше слов.
+        Вход: шаблон, факты, которые в карточке точно есть (sure) и которых точно нет (never). Выход: шаблон без развилок. Зовёт size()."""
+        out, at = '', 0
+        for m in re.finditer(r'\{(\w):', text):
+            if m.start() < at or 'если' not in self.letters.get(m[1], {}):
+                continue
+            parts, depth, i = [''], 0, m.end()
+            while depth >= 0:
+                ch = text[i]
+                depth += (ch in '{<') - (ch in '}>')
+                if ch == '|' and not depth:
+                    parts.append('')
+                elif depth >= 0:
+                    parts[-1] += ch
+                i += 1
+            rule = self.letters[m[1]]['если']
+            atoms = {w.lstrip('-') for w in rule.split()} - {'|'}
+            ways = [self.longest(q, sure, never) for q in parts]
+            if atoms <= sure | never:
+                got = ways[0 if self.holds(rule, sure) else 1]
+            else:
+                got = max(ways, key=lambda q: len(q.split()))
+            out, at = out + text[at:m.start()] + got, i
+        return out + text[at:]
+
+    def size(self, words, ids, sure=frozenset(), never=frozenset()):
+        """Сколько слов выйдет из шаблона, когда вместо ячеек встанут имена. words = текст из unfold(), ids = {буква: id} (чьё имя ещё неизвестно,
+        считаем за одно слово, а полное за три), sure и never — см. longest(). Число не меньше настоящего. Зовёт bulky()."""
+        def slot(m):
+            obj = self.objects.get(self.letters.get(m[1], {}).get('категория'), {}).get(ids.get(m[1]), {}) if m[1] in ids else {}
+            if m[2].startswith(':'):                     # слово по роду: «{X:он|она}», бывает и окончание «начал{X:|а}»
+                return max(m[2][1:].split('|'), key=lambda w: len(w.split()))
+            if '!' in m[2]:
+                return 'х ' * max(1, len(obj['полное'].split('|')[0].split()) if 'полное' in obj else 3)
+            return 'х ' * max(1, len(obj.get('имя', 'х').split('|')[0].split()))
+        text = re.sub(ACTOR, '', self.longest(words, sure, never).replace(MARK, '').replace(FIRST, ''))
+        return len(re.findall(r'[\w-]+', re.sub(r'\{(\w)([^}]*)\}', slot, text)))
+
+    def ceiling(self, volume, step):
+        """Предел слов на готовую карточку: «предел_карточки: объём число ячейка:число …, объём …» в [пакет]. Нет правила — 0. Зовут bulky() и check.py."""
+        for rule in self.conf.get('предел_карточки', '').split(','):
+            name, most, *own = rule.split() or [None, 0]
+            if name == volume:
+                return int(dict(w.split(':') for w in own).get(str(step), most))
+        return 0
 
     def skill(self, name, skills=None):
         """Уровень навыка автора: из skills или по умолчанию из «навыки: имя уровень …» в [пакет]."""
@@ -370,7 +417,7 @@ class Pack:
     def layer(self, chosen, spark, rnd, uses, volume):
         """Слой главного объекта: то, что ядро подбирает само сразу после выбора («слой: категория поле_владельца» в [пакет]).
         -> [выбор с добавленным слоем], в порядке, в каком пробовать. uses = {id: сколько раз уже был}: сначала те,
-        что были реже; внутри круга решают редкость и жребий; с нулевым весом — в самом конце."""
+        что были реже; в одном круге решают редкость и жребий; с нулевым весом — в самом конце."""
         cat, owner = self.conf.get('слой', ' ').split(' ')
         if not cat or cat in chosen or self.first not in chosen:
             return [chosen]
@@ -548,6 +595,8 @@ def prepare(pack, x, ids0, by_cat, form, volume, skills):
         return None
     ids = Watch({**ids0, **x['bind']}, ids0.log, pack.letters, x['bind'])
     x = pack.grant(x, ids)
+    if bulky(pack, x, ids, form, volume):
+        return None
     if x['late']:                                        # «где: A в B.поле», где B — уже выбранный объект
         a, _, ref = x['late'].split()
         b, path = ref.split('.', 1)
@@ -565,6 +614,15 @@ def prepare(pack, x, ids0, by_cat, form, volume, skills):
     return ready(pack, {**x, 'dear': x['dear'] - eager(pack, x['raw'], skills), 'opens': opens, 'marks': int(MARK in full), 'actors': set(re.findall(ACTOR, full))})
 
 
+def bulky(pack, x, ids, form, volume):
+    """Не лезет ли карточка в предел слов (Pack.ceiling()). Меряем её целиком, со всеми фразами объектов: читатель видит готовый текст, а не поля.
+    Кусок «<…?>» не выкидываем, даже если без него влезло бы: на нём часто держится следующая карточка. Не лезет — значит, этой пары в книге не будет.
+    Вход: экземпляр события, известные объекты, подача и объём книги. Выход: True или False. Зовёт prepare()."""
+    most = pack.ceiling(volume, x['step'])
+    words = pack.unfold(x['text'], ids, form) if most else None
+    return words is not None and pack.size(words, ids, x['need'] | x['give'], x['ban']) > most
+
+
 def ready(pack, x):
     """Готовит карточку к перебору: то, что propagate() спрашивал бы у неё десятки тысяч раз, считаем один раз и кладём рядом.
     Вход: экземпляр события, у которого «need» и «give» до конца сборки уже не меняются. Выход: он же с полями
@@ -580,6 +638,9 @@ def ready(pack, x):
             'debts': {f for f in x['give'] if f.startswith(DEBT)}, 'guns': {f for f in x['give'] if f.startswith(GUN)},
             'asked': {f: ANSWER + f[len(ASK):] for f in x['give'] if f.startswith(ASK)},
             'free': bool(pack.outside & x['give']), 'hold': {f for f in x['need'] if f not in pack.dull and f.partition(':')[0] not in pack.dull_cats}}
+    # «одно_из» (см. assemble()): какие дополнительные есть в карточке. «категория:x» и другие факты с объектом считаются сами по себе
+    single = pack.conf.get('одно_из', '').split()
+    x['extra'] = frozenset(g for g in single if g in x['brings'] or any(f == g or f.startswith(g + ':') for f in x['give']))
     return {**x, **{'_' + k: pack.mask(x[k]) for k in ('need', 'give', 'ban', 'take', 'new', 'once', 'debts', 'guns', 'hold', 'actors', 'brings', 'roles')},
             '_answers': pack.mask(x['asked'].values()), '_ids': pack.mask(f'{c}:{i}' for c, i in x['cats'].items()),
             '_same': pack.mask(f'{c}:{i}' for c in x['cats'] for i in pack.objects.get(c, ()))}
@@ -839,6 +900,25 @@ def build(pack, chosen, seed=0, wear=None, plot=100, spark=50, uses=None, seen=(
     return None
 
 
+def alone(dom, must=frozenset()):
+    """Правило «одно_из: а б в» в [пакет]: на книгу одно дополнительное (категория объекта или факт), чтобы читатель не следил за всем сразу.
+    Как только в какой-то ячейке без него уже никак, карточки с любым другим дополнительным отпадают. Исключений нет: ответы игрока, которым нужны
+    два, просто не предлагаются сразу оба, потому что варианты проверяет та же сборка (Shelf.fits()).
+    Вход: {ячейка: карточки}; must = дополнительные, которых требуют сами ответы (см. assemble()). Выход: такой же словарь или None, если книги с этим правилом нет. Зовёт assemble()."""
+    while True:
+        fixed = set(must)
+        for xs in dom.values():
+            fixed |= frozenset.intersection(*[x['extra'] for x in xs])
+        if len(fixed) > 1:
+            return None
+        less = {s: [x for x in xs if x['extra'] <= fixed] if fixed else xs for s, xs in dom.items()}
+        if not all(less.values()):
+            return None
+        if all(len(less[s]) == len(dom[s]) for s in dom):
+            return less
+        dom = less
+
+
 def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=None, about=None):
     """Одна сборка при уже подобранном слое: перебор с откатом (см. build)."""
     wanted = [f'{c}:{v}' for c, v in chosen.items()]
@@ -859,9 +939,13 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
     if key not in pack.roots:
         dom = available(pack, chosen, plot, skills)
         dom = {s: [x for x in xs if not never & ({f'{c}:{v}' for c, v in x['cats'].items()} | x['give'])] for s, xs in dom.items()}
+        dom = {s: [x for x in xs if len(x['extra']) < 2] for s, xs in dom.items()}      # сразу два дополнительных в одной карточке
         while len(pack.roots) >= ROOTS:
             del pack.roots[next(iter(pack.roots))]
-        pack.roots[key] = dom if propagate(pack, dom, wanted, limit, crowd, window) else False
+        extra = pack.conf.get('одно_из', '').split()     # ответ игрока из этого списка сам и есть то единственное дополнительное
+        must = {c for c in chosen if c in extra} | {f'{c}:{v}' for c, v in chosen.items() if f'{c}:{v}' in extra}
+        dom = all(dom.values()) and alone(dom, must)
+        pack.roots[key] = dom if dom and propagate(pack, dom, wanted, limit, crowd, window) else False
     pack.reach = set()
     dom = pack.roots[key]
     if not dom:
@@ -872,11 +956,6 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         wear = {k: v for k, v in wear.items() if v != BAN}
     # «не_вместе: факт а б» у слоя: первый факт не уживается ни с одним из остальных (фраза держится на том, чего у этих нет)
     apart = pack.objects[cat][chosen[cat]].get('не_вместе', '').split() if cat in chosen else []
-    # «одно_из: а б в»: на книгу одно дополнительное (категория объекта или факт, «факт:что-то» тоже считается), чтобы читатель не следил за всем
-    # сразу. Каждый выбор игрока из этого списка разрешает ещё одно: его ответ в книге будет. Последний план (ниже) правило отпускает.
-    # Когда только проверяем, есть ли книга с таким ответом (Shelf.fits(): about или меньше PROVEN заходов), правила нет: оно отсекло бы годные ответы.
-    single = [] if about or rounds and rounds < PROVEN else pack.conf.get('одно_из', '').split()
-    room, loose, free = max(1, sum(c in single for c in chosen)), False, set()       # free = номера планов без этого правила
     plans = [dom]
     for rule in filter(None, pack.conf.get('доля', '').split(',')):
         cat, share = rule.split()                        # «категория 0.5»: в остальных книгах событий с ней нет
@@ -898,8 +977,6 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         worst = {k for k in far if wear[k] >= 2 * FAR}   # этих избегаем и на второй заход
         plans = [without(p, far) for p in plans] + ([without(plans[-1], worst)] if worst else []) + plans[-1:]
         quick = len(plans) - 1                           # на такие заходы тратим только первые QUICK проб из TRIES
-        if single:                                       # нужный род объекта важнее правила «одно_из»: сразу пробуем и без него
-            plans, free, quick = [plans[0], *plans], {1}, quick + 1
     pack.reach = None
     if about:                                            # ищем книги с объектом этой категории: по плану на каждую ячейку, которая может его принести
         base = dict(plans[-1])
@@ -913,15 +990,12 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
         plans = [{**base, s: having[s]} for s in sorted(share, key=lambda s: -share[s])]
         plans = plans[:1] if share and max(share.values()) == 1 else plans       # без него эту ячейку не заполнить: остальные планы — часть первого
         quick = 0
-    if single:
-        free.add(len(plans))
-        plans = [*plans, plans[-1]]                      # не сошлось с одним дополнительным: собираем без этого правила
     pull = float(pack.conf.get('тяга_к_меткам', 0))
     crowd_cost = float(pack.conf.get('штраф_за_лицо', 0))
     tries = 0
 
     noise, salt, rare = {}, rnd.random(), pack.conf.get('по_редкости', '').split()
-    marks = {}                                           # id(карточки) -> score(): внутри одного захода он не меняется
+    marks = {}                                           # id(карточки) -> score(): за один заход он не меняется
 
     def luck(key):
         """Случайность 0..spread на событие и на каждый объект (а не на экземпляр: иначе событие,
@@ -954,13 +1028,11 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
 
     def fill(dom, order, narrow=True):                   # narrow=False: списки только что сужены
         nonlocal tries, late
+        dom = alone(dom)
+        if dom is None:
+            return None
         if late or narrow and not propagate(pack, dom, wanted, limit, crowd, window) or squeezed(pack, dom, wanted):
             return None
-        if single and not loose:
-            extra = {g for xs in dom.values() if len(xs) == 1 for g in single
-                     if g in xs[0]['brings'] or any(f == g or f.startswith(g + ':') for f in xs[0]['give'])}
-            if len(extra) > room:
-                return None
         if seen or apart:                                # сочетание уже сложилось и на полке такое есть (или оно «не_вместе») -> откат
             fixed = {c: v for xs in dom.values() if len(xs) == 1 for c, v in xs[0]['cats'].items()}
             known = {f'{c}:{v}' for c, v in fixed.items()}
@@ -992,7 +1064,7 @@ def assemble(pack, chosen, rnd, wear, plot, seen, spark=50, skills=None, rounds=
 
     cut = late = False                                   # cut = бросали ли какой-нибудь перебор на полдороге, late = вышел ли срок вопроса (pack.until)
     for turn, dom in enumerate(plans):
-        dom, loose = dict(dom), turn in free
+        dom = dict(dom)
         if dom != pack.roots[key] and not propagate(pack, dom, wanted, limit, crowd, window):    # общее для всех заходов сужение делаем один раз
             continue
         for n, cap in enumerate([GLANCE] if about else (TRIES[:QUICK] if turn < quick else TRIES)[:rounds]):
@@ -1493,7 +1565,19 @@ class Shelf:
                     best = (n, opts)
                 if self.late() and len(best[1]) > 1:     # двух ответов хватает для выбора, ждать третьего некогда
                     return best
-        return best
+        return best if len(best[1]) > 1 else max([best, *((n, self.gleaned(n, chosen)) for n in names)], key=lambda b: len(b[1]))
+
+    def gleaned(self, cat, chosen):
+        """Варианты ответа на вопрос cat из книг, которые уже собраны ради других вопросов: ничего нового не строим, поэтому даром. Нужны, когда запас
+        кончился, а выбирать не из чего. Вход: категория и ответы игрока. Выход: id, не больше «вариантов». Зовёт next_question()."""
+        need, out = self.pack.questions.get(cat, {}).get('нужно', '').split(), []
+        for b, _ in self.known:
+            i = b.get(cat)
+            full = i and i not in out and all(k in self.pack.objects[cat][i] for k in need) and self.pack.settle({**chosen, cat: i})
+            if full and self.proven(full):
+                out.append(i)
+                self.proof[self.under(full)] = next(k for k in self.known if all(k[0].get(c) == v for c, v in full.items()))
+        return out[:int(self.pack.conf.get('вариантов', 3))]
 
     def surely(self, asked, chosen, names=None):
         """next_question(), но без пустого ответа: запас кончился, а вариантов ни одного — лучше подождать, чем остаться без вопроса. Зовут ask() и auto()."""
@@ -1504,6 +1588,11 @@ class Shelf:
         if not opts:
             self.left, self.pack.until = math.inf, None
             cat, opts = self.next_question(asked, chosen, 1, names)
+        if len(opts) < 2 and asked and names is None:    # выбирать не из чего: спрашиваем о том, что идёт в истории не сразу следом (then() это не предлагает)
+            volume, known = self.pack.volume(self.plot)[0], self.pack.settle(chosen)
+            self.left = max(self.left, BUDGET // 2)          # запас к этому месту обычно весь потрачен
+            rest = [n for n, q in self.pack.questions.items() if n not in known and n not in asked and volume in q.get('объём', volume).split()]
+            cat, opts = max((cat, opts), *((n, self.options(n, known) or []) for n in rest), key=lambda q: len(q[1]))
         return cat, opts
 
     def order(self, asked, chosen):
