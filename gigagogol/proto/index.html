@@ -59,9 +59,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 [hidden]{display:none!important}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.plain{grid-template-columns:1fr}.grid.plain button{min-height:64px}h2{font-size:28px}.phrase{font-size:25px}article h2{font-size:24px}ol li{grid-template-columns:28px minmax(0,1fr);font-size:17px}article header{grid-template-columns:56px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#lost{position:sticky;top:0;z-index:5;margin:0 0 12px;padding:10px 14px;border-radius:4px;background:var(--go);color:#2a1200}   /* видно и у оценки внизу длинной книги */
 </style></head><body>
 <header><h1>Чернила: фэнтези</h1>
 <div class="tabs"><button id="tab-new">Новая книга</button><button id="tab-shelf">Полка</button></div></header>
+<p id="lost" role="alert" hidden>Не сохраняется: в браузере кончилось место. Скопируй книги с полки, иначе новые записи пропадут.</p>
 <main id="main" aria-live="polite"></main>
 <script>
 {
@@ -72,7 +74,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 const KEY='chernila-fantasy-1';
 let S={memory:[],books:[],picks:[],labels:[],style:100,plot:100,spark:50,people:50,talk:50,adult:true,sad:false,seed:Date.now()%1e6};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* Записать состояние. Не вышло (в браузере кончилось место) -> строка #lost под шапкой, чтобы игрок не думал, что оценка и заметка сохранились */
+const save=()=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}document.getElementById('lost').hidden=ok};
 const $=id=>document.getElementById(id), main=$('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
@@ -126,9 +129,13 @@ function typing(){                             // печатает новый х
   const el=main.querySelector('[data-type]'); if(!el)return; const t=el.textContent; let k=0;
   const step=()=>{el.textContent=t.slice(0,k+=1); if(k<t.length&&el.isConnected)setTimeout(step,28)}; step();
 }
+/* Книга пишется не меньше 1,2 секунды, и за это время можно нажать что угодно. writing = номер экрана, который её ждёт (0 = не пишем): второй раз
+   тот же черновик не отправляем, а возвращаем игрока к ожиданию. era растёт, когда полку очистили: книга, начатая до этого, на полку уже не встаёт. */
+let writing=0,era=0;
+const waiting=()=>{if(phrase.length&&loaded>=1)main.innerHTML=grow()+'<p>Пишу книгу</p>'; else busy('Пишу книгу')};
 let turn=0;                                  // чтобы запоздавший ответ не перерисовал уже другой экран
 async function ask(){
-  tab('new'); S.open=null;save(); const me=++turn; if(loaded<1||!S.picks.length)busy(loaded<1?'Точу перо':'Думаю');
+  tab('new'); S.open=null;save(); if(writing){turn=writing;return waiting()} const me=++turn; if(loaded<1||!S.picks.length)busy(loaded<1?'Точу перо':'Думаю');
   try{
     if(asked()>2)return await write(me);
     const q=await call('ask',S.picks,S.plot,S.sad,talents()); if(me!==turn)return;
@@ -148,8 +155,9 @@ async function ask(){
   }catch(e){if(me===turn)fail(e.message)}
 }
 async function write(me){
-  if(phrase.length&&loaded>=1)main.innerHTML=grow()+'<p>Пишу книгу</p>'; else busy('Пишу книгу');
-  const [b]=await Promise.all([call('write',S.picks,S.style,S.plot,S.adult,S.sad,talents()),new Promise(r=>setTimeout(r,1200))]);   // пауза, чтобы игрок успел прочесть готовую фразу
+  waiting(); writing=me; const mine=era; let b;
+  try{[b]=await Promise.all([call('write',S.picks,S.style,S.plot,S.adult,S.sad,talents()),new Promise(r=>setTimeout(r,1200))])}finally{if(mine===era)writing=0}   // пауза, чтобы игрок успел прочесть готовую фразу
+  if(mine!==era)return;                      // полку очистили, пока книга писалась
   S.picks=[];S.labels=[];
   if(b.error){save();return fail(b.error)}
   S.memory=b.memory;delete b.memory;S.books.push(b);fresh={i:S.books.length-1,swap:b.swap};delete b.swap;save();
@@ -179,7 +187,7 @@ function foot(b,i,k,c=''){
   li.append(d);
   d.querySelectorAll('[data-s]').forEach(x=>x.onclick=async()=>{
     d.querySelectorAll('button').forEach(y=>y.disabled=true); const me=turn;
-    try{const r=await call('swap',can[x.dataset.s][0]); if(r.error)throw new Error(r.error);
+    try{const r=await call('swap',can[x.dataset.s][0]); if(r.error)throw new Error(r.error); if(S.books[i]!==b)return;   // полку очистили раньше ответа
       S.memory=r.memory; Object.assign(b,{lines:r.lines,marks:r.marks,thing:r.thing,who:r.who}); fresh={i,swap:r.swap}; save();
       if(me===turn){const y=scrollY; show(i); scrollTo(0,y); const has=m=>m&&m.some(x=>!x[2]); foot(b,i,has(b.marks[k])?k:b.marks.findIndex(has))}
     }catch(e){d.innerHTML=`<p>${esc(e.message)}</p>`}});
@@ -204,7 +212,7 @@ function shelf(){
   main.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>show(+x.dataset.b));
   if($('all'))copy('all',()=>S.books.map(text).join('\n\n'));
   if($('wipe'))$('wipe').onclick=e=>{const t=e.target;if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно? Все книги пропадут';return}
-    fresh=null;S={...S,memory:[],books:[],picks:[],labels:[],seed:Date.now()%1e6};save();call('start',S.seed,[],S.style,S.plot);shelf()};
+    era++;writing=0;fresh=null;S={...S,memory:[],books:[],picks:[],labels:[],seed:Date.now()%1e6};save();call('start',S.seed,[],S.style,S.plot);shelf()};
 }
 $('tab-new').onclick=ask; $('tab-shelf').onclick=shelf;
 call('start',(S.seed+S.books.length)%1e6,S.memory,S.style,S.plot).catch(e=>fail(e.message));
