@@ -1206,11 +1206,31 @@ def tell(pack, cards, style=100, seed=0, forms=True, skills=None, extra=None):
         lines.append(render(pack, text.replace(FIRST, starts[seed % len(starts)]).strip(), ids, facts, form, plainer, trace))
     if trace:
         lines = [ease(l) for l in vary(pack, trace, whom, lines)]
+    lines = follow(pack, ids_of(pack, cards), lines)
     lines = spoil(lines, style, seed, pack.sounds, calm=bool(extra))
     for n, (ident, front) in (extra or {}).items():
         joke = murmur(pack.objects['вставка'][ident]['текст'], style, f'{seed} {n}', pack.sounds, lines[n].isupper())
         lines[n] = f'{joke} {lines[n]}' if front else f'{lines[n]} {joke}'
     return lines
+
+
+def follow(pack, ids, lines):
+    """Карточка продолжает прошлую: имя в самом её начале становится местоимением, если последняя фраза перед ней была о нём же.
+    Правило «подхват: категория он она оно» в [пакет] (слова по родам GENDERS); нет правила — строки не меняются.
+    Меняем, только когда «он» понятен: в последней фразе это имя стоит в именительном падеже, а других лиц (категории «лица») нет.
+    Дважды подряд не меняем: через карточку имя звучит снова. Вход и выход: готовые строки книги. Зовёт tell()."""
+    cat, *words = pack.conf.get('подхват', '').split() or ['']
+    if cat not in ids:
+        return lines
+    o, out, done = pack.objects[cat][ids[cat]], lines[:1], False
+    name = o['имя'].split('|')[0]
+    others = {f for c in pack.conf.get('лица', '').split() if c != cat and c in ids for f in pack.objects[c][ids[c]]['имя'].split('|')}
+    for before, line in zip(lines, lines[1:]):
+        last = re.split(r'(?<=[.!?])\s+', before.strip())[-1]
+        said = set(re.findall(r'\w+', last))
+        done = not done and name in said and not said & others and re.match(rf'{name}\b', line) is not None
+        out.append(words[GENDERS.index(o['род'])].capitalize() + line[len(name):] if done else line)
+    return out
 
 
 def faces(pack, cards):
