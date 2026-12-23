@@ -292,6 +292,13 @@ def rooted():
     return out
 
 
+def unmarked():
+    """Размеченный пакет: каждая победа стержня обязана сказать, чем она кончилась для врага («>> враг_взят» или «>> враг_на_ногах», README
+    «Состояние после победы»). Без этого карточка 9 не знает, что досказать, и книга снова теряет врага или его войско. -> список [поле]."""
+    return [f'{name}.{key}' for name, o in FANTASY.objects['мечта'].items() if 'сцепка' in o for key in o
+            if key.startswith('победа.') and len({'враг_взят', 'враг_на_ногах'} & set(o.get('даёт.' + key, '').split())) != 1]
+
+
 def cores():
     """Книги на стержне: каждая черта × каждая беда × 3 жребия. Печатает ошибки и то, что не выпало ни разу. -> число ошибок."""
     obj, rnd, bad, seen, count = FANTASY.objects, random.Random(1), Counter(), Counter(), 0
@@ -330,6 +337,7 @@ def cores():
                 bad.update(['пустая подстановка'] if cards and re.search(r'[{}<>|]', ' '.join(tell(pack, cards))) else [])
             except KeyError as e:
                 bad[f'{name}: при Сюжете {plot} в книге нет {e}'] += 1
+    bad.update('победа без разметки: ' + x for x in unmarked())
     print(f'Стержни: книг {count}, врагов {sum(k.startswith("враг ") for k in seen)}, ошибки:', dict(bad) or 'нет')
     print('   не собралось:', dict(alone) or 'всё собралось')
     print('   ни разу не выпало:', [k for k, x in FANTASY.events.items() if k.startswith(('путь_', 'награда_', 'враг_участь')) and 'новичок' not in x.get('объём', '') and k not in seen] or 'всё выпадает')
