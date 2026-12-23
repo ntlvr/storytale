@@ -189,7 +189,7 @@ def one_author(job):
             bad.append(f'не собралась {picks}')
             continue
         bad += replay(cards, []) + from_nowhere(cards) + [l for l in lines if re.search(r'[{}<>|]|  ', l)]
-        words += any('уговорён' in x['give'] for x in cards)
+        words += any(x['raw'].get('навык', '').startswith('диалоги') for x in cards)
     return job, bad, words
 
 
@@ -402,7 +402,7 @@ def main():
     print('5. Контрольные книги, что изменилось:', *[f'\n   {k}: {v or "ничего"}' for k, v in control().items()])
     memory(shelves)
     lost += len(things(books))
-    share = sum('отказ' in ids_of(FANTASY, b[1]) for b in books) * 100 // len(books)
+    share = sum(any('отказ' in x['give'] or 'отказ' in x['cats'] for x in b[1]) for b in books) * 100 // len(books)
     print(f'   отказ героя в {share} % книг')
     dream = Counter(ids_of(FANTASY, b[1])['мечта'] for b in books)
     print('   мечты, которые не выпали:', [d for d in FANTASY.objects['мечта'] if d not in dream] or 'нет', '| эпизод мечты в', sum(b[1][5]['id'] == 'эпизод_мечты' for b in books) * 100 // len(books), '% книг')

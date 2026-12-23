@@ -11,7 +11,6 @@ PACK = engine.Pack('/g/pack')
 SHELF = None                                             # создаёт start()
 WHO = ('герой', 'враг', 'помощник')                      # к чьим именам показываем сноску, кроме вещи; см. page()
 AHEAD = {}                                               # вопросы, посчитанные заранее: {ответы и навыки: (вопрос, жребий после него)}, см. guess()
-CLIMAX = 8                                               # шаг развязки: движок ставит её на восьмой из двенадцати шагов при любой длине книги
 
 
 def start(seed, memory, style, plot):
@@ -98,12 +97,13 @@ def page(cards, lines):
     """То, что меняется и при замене вещи: строки, пометки для сносок и память полки. Зовут write() и swap(), читает index.html marked().
     marks = на каждую строку [[с какой буквы, по какую], …] для вещи и [[с, по, категория], …] для персонажа (WHO);
     thing = сама вещь или None; who = {категория: [имя, сноска]} для тех, кого можно нажать.
-    Персонажей помечаем только до развязки (карточка с шагом CLIMAX): после неё герой или спутник могли погибнуть либо превратиться,
-    и сноска о привычках звучала бы нелепо. Вещь помечаем везде, как раньше."""
+    Персонажей помечаем до конца книги (PV 2026-12-23), но погибшего или превращённого уже нет: сноска о привычках звучала бы нелепо.
+    С какого шага, говорит поле «сноски_до: категория шаг, …» у [конец …] пакета. Вещь помечаем везде."""
     ids = engine.ids_of(PACK, cards)
     who = {c: [PACK.objects[c][ids[c]]['имя'].split('|')[0], engine.note(PACK, c, ids[c])] for c in WHO if c in ids and 'сноска' in PACK.objects[c][ids[c]]}
-    before = [card['step'] < CLIMAX for card in cards]
-    marks = [[[a, b] if c == 'вещь' else [a, b, c] for a, b, c, _ in row if c == 'вещь' or c in who and before[k]]
+    gone = PACK.objects['конец'].get(ids.get('конец'), {}).get('сноски_до', '')
+    gone = {c: int(step) for c, step in (g.split() for g in gone.split(',') if g.strip())}
+    marks = [[[a, b] if c == 'вещь' else [a, b, c] for a, b, c, _ in row if c == 'вещь' or c in who and cards[k]['step'] < gone.get(c, 99)]
              for k, row in enumerate(engine.annotate(PACK, cards, lines))]
     return {'lines': lines, 'marks': marks, 'thing': thing(ids['вещь']) if 'вещь' in ids else None, 'who': who, 'memory': SHELF.past}
 
