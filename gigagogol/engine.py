@@ -87,6 +87,11 @@ class Pack:
         self.conf = next(f for c, _, f in sections if c == 'пакет')
         for name in self.conf.get('файлы', '').split():
             sections += (self._read_json if name.endswith('.json') else self._read)(self.folder / name)
+        # Следствие фразы: «поле: текст >> факт факт» = что эта фраза меняет в мире книги. Текст остаётся в «поле», факты уходят в «даёт.поле»,
+        # и событие берёт их сразу с фразой: «даёт: <X.даёт.поле>». Состояние мира записано там же, где о нём рассказано, а не в отдельном списке.
+        for _, _, f in sections:
+            for key in [k for k, v in f.items() if ' >>' in v]:
+                f[key], _, f['даёт.' + key] = map(str.strip, f[key].partition(' >>'))
         ear = self.conf.get('слух')                      # словарь ошибок для низкого Стиля: пары «слово=как слышится» (style.py)
         self.sounds = dict(p.split('=') for p in (self.folder / ear).read_text(encoding='utf-8').split()) if ear else {}
         self.letters, self.questions, self.events, self.objects = {}, {}, {}, {}
@@ -120,6 +125,30 @@ class Pack:
         # сцепка: какие факты опорой не считаются и какие освобождают от неё, см. support(); здесь множествами, для ready()
         self.outside, self.dull, self.dull_cats = (set(self.conf.get(k, '').split()) for k in ('извне', 'не_опора', 'не_опора_категории'))
         self.templates = [x for ident, f in self.events.items() for x in self._expand(ident, f)]
+
+    def holds(self, rule, facts):
+        """Выполнено ли условие «если» у буквы-развилки: «а -б | в» = (есть а и нет б) или есть в. facts = все факты книги. Зовёт fork()."""
+        return any(all((w[1:] not in facts) if w[0] == '-' else w in facts for w in way.split()) for way in rule.split('|'))
+
+    def fork(self, text, facts):
+        """Раскрывает буквы-развилки {X:есть|нет} по фактам книги. Внутри вариантов могут быть ячейки и ссылки: {X:|{Yд} <Y.поле>}, поэтому ищем
+        парную скобку, а не ближайшую. Вход и выход: шаблон. Зовёт render() до и после каждой подстановки фраз."""
+        out, at = '', 0
+        for m in re.finditer(r'\{(\w):', text):
+            if m.start() < at or 'если' not in self.letters.get(m[1], {}):
+                continue
+            parts, depth, i = [''], 0, m.end()
+            while depth >= 0:                            # до своей закрывающей скобки; «|» считаем только на верхнем уровне
+                ch = text[i]
+                depth += (ch in '{<') - (ch in '}>')
+                if ch == '|' and not depth:
+                    parts.append('')
+                elif depth >= 0:
+                    parts[-1] += ch
+                i += 1
+            out += text[at:m.start()] + self.fork(parts[0 if self.holds(self.letters[m[1]]['если'], facts) else 1], facts)
+            at = i
+        return out + text[at:]
 
     def skill(self, name, skills=None):
         """Уровень навыка автора: из skills или по умолчанию из «навыки: имя уровень …» в [пакет]."""
@@ -1004,32 +1033,30 @@ def render(pack, text, ids, facts, form='', plainer=None, trace=None):
         got = simple if simple is not None else pack.phrase(m[1], ids, form)
         return got if '{' in got or '<' in got else got.split('|')[0]
 
+    text = pack.fork(text, facts)
     for _ in range(4):                                   # фраза объекта может ссылаться на другую фразу
-        text = re.sub(REF, phrase, text)
+        text = pack.fork(re.sub(REF, phrase, text), facts)
 
     text = re.sub(r' {2,}', ' ', re.sub(ACTOR, '', text.replace(MARK, '')))
 
     def fork(m):                                         # буква-развилка без форм -> её текст (регистр не трогаем)
         conf = pack.letters[m[1]]
-        return (conf['да'] if conf['если'] in facts else conf['нет']) if 'если' in conf else m[0]
+        return (conf['да'] if pack.holds(conf['если'], facts) else conf['нет']) if 'если' in conf else m[0]
 
     text = re.sub(r'\{(\w)\}', fork, text)
 
     def slot(m):
         after, letter, case, full, forms = m[1] or '', m[2], m[3] or ' ', m[4], m[5]
         conf = pack.letters[letter]
-        if 'если' in conf:                               # буква-развилка по факту
-            word = forms[1:].split('|')[0 if conf['если'] in facts else 1]
+        obj = pack.objects[conf['категория']][ids[letter]]
+        if forms:
+            variants = forms[1:].split('|')
+            g = GENDERS.index(obj['род'])
+            word = variants[g if g < len(variants) else 0]
         else:
-            obj = pack.objects[conf['категория']][ids[letter]]
-            if forms:
-                variants = forms[1:].split('|')
-                g = GENDERS.index(obj['род'])
-                word = variants[g if g < len(variants) else 0]
-            else:
-                word = obj['полное' if full else 'имя'].split('|')[CASES.index(case)]
-                if conf['категория'] == trace:
-                    word += chr(TRACE + CASES.index(case) + (len(CASES) if full else 0))
+            word = obj['полное' if full else 'имя'].split('|')[CASES.index(case)]
+            if conf['категория'] == trace:
+                word += chr(TRACE + CASES.index(case) + (len(CASES) if full else 0))
         return after + (word[:1].upper() + word[1:] if after else word)
 
     # after: ячейка объекта сразу за закрытой репликой («…!» {X}) тоже начинает предложение
