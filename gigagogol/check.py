@@ -320,6 +320,9 @@ def cores():
         proto_pack.write(folder)
         pack = Pack(folder)
     for name, o in pack.objects['мечта'].items():
+        for plot, volume in ((10, 'новичок'), (50, 'середняк'), (100, 'мастер')):     # черту игроку предлагают без проверки (Shelf.options()): книга обязана быть
+            if volume in o.get('объём', volume).split() and not all(build(pack, {'герой': h, 'мечта': name}, 1, plot=plot) for h in o['чья'].split()):
+                bad[f'{name}: нет ни одной книги в объёме {volume}'] += 1
         for i in range(12):
             plot = (10, 50)[i % 2]
             cards = build(pack, {'герой': rnd.choice(o['чья'].split()), 'мечта': name}, rnd.random(), plot=plot, skills={'персонажи': 50, 'диалоги': 95})
