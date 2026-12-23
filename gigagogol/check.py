@@ -1,5 +1,6 @@
 """Проверка GigaGogol. Ничего не меняет, только печатает отчёт. Запуск:
   python3 check.py стержни   — только книги на стержне (их показывает прототип), около двух минут: функция cores();
+  python3 check.py стержни 1/3 — только первая треть черт; три такие части разом идут втрое быстрее;
   python3 check.py           — всё; перебор — ещё и полный перебор выборов игрока (очень долго).
 Если добавить путь к папке пакета, проверим её: удобно для копии с новыми данными.
 Что проверяет:
@@ -22,7 +23,8 @@ from engine import annotate, Pack, Shelf, available, build, ids_of, render, repl
 
 ROOT = Path(__file__).parent
 FANTASY = Pack(next((a for a in sys.argv[1:] if Path(a).is_dir()), ROOT / 'packs' / 'fantasy'))
-CARD, MEAN = 30, 15.5            # книги на стержне (cores()): потолок слов в одной карточке и в среднем по всем
+MEAN = 14                        # книги на стержне (cores()): сколько слов в карточке в среднем. Предел одной карточки задаёт пакет (Pack.ceiling())
+OVER = 3                         # на столько готовая карточка может быть длиннее предела: зачин и падежи добавляются уже при рассказе
 MAX_WORDS, MAX_EDGE = 21, 30        # слов в карточке; во вступлении и эпилоге больше (просьба PV)
 SHELVES, BOOKS = 40, 10
 
@@ -304,10 +306,12 @@ def unmarked():
 def cores():
     """Книги на стержне: каждая черта × каждая беда × 3 жребия. Печатает ошибки и то, что не выпало ни разу. -> число ошибок."""
     obj, rnd, bad, seen, count = FANTASY.objects, random.Random(1), Counter(), Counter(), 0
+    part, parts = next((map(int, a.split('/')) for a in sys.argv[1:] if re.fullmatch(r'\d+/\d+', a)), (1, 1))      # какую часть черт проверяем
+    mine = {k for n, k in enumerate(obj['мечта']) if n % parts == part - 1}
     total = []                                           # слов в каждой карточке всех книг
     alone, helpers = Counter(), [k for k, o in obj['помощник'].items() if 'идёт' in o]
     for name, o in obj['мечта'].items():
-        for trouble in obj['беда'] if 'сцепка' in o else ():
+        for trouble in obj['беда'] if 'сцепка' in o and name in mine else ():
             if 'цель_врага' not in obj['беда'][trouble]:         # беда только для обычных книг
                 continue
             for _ in range(3):
@@ -320,7 +324,9 @@ def cores():
                 seen.update([x['id'] for x in cards] + ['враг ' + ids['враг']])
                 words = [len(l.split()) for l in lines]      # карточка короткая (PV 2026-12-23: «слишком массивные», образец 11–12 слов)
                 total.extend(words)
-                bad.update(f"длиннее {CARD} слов: {x['id']}" for x, w in zip(cards, words) if w > CARD)
+                bad.update(f"длиннее предела: {x['id']}" for x, w in zip(cards, words) if w > (FANTASY.ceiling('мастер', x['step']) or 99) + OVER)
+                extra = {f for x in cards for f in x['give']} & set(FANTASY.conf.get('одно_из', '').split())
+                bad.update(['больше одного дополнительного: ' + ' '.join(sorted(extra))] if len(extra) > 1 else [])
                 friend = obj['помощник'][ids['помощник']]['имя'].split('|')
                 bad.update(map(str, props(cards, lines) + from_nowhere(cards) + replay(cards, []) + [f"без опоры {x['id']}" for x in loose(FANTASY, cards)]
                                + ([] if any(f in ' '.join(lines[8:]) for f in friend) else ['помощник пропал: ' + cards[9]['id']])
@@ -333,6 +339,8 @@ def cores():
         proto_pack.write(folder)
         pack = Pack(folder)
     for name, o in pack.objects['мечта'].items():
+        if name not in mine:
+            continue
         for plot, volume in ((10, 'новичок'), (50, 'середняк'), (100, 'мастер')):     # черту игроку предлагают без проверки (Shelf.options()): книга обязана быть
             if volume in o.get('объём', volume).split() and not all(build(pack, {'герой': h, 'мечта': name}, 1, plot=plot) for h in o['чья'].split()):
                 bad[f'{name}: нет ни одной книги в объёме {volume}'] += 1
