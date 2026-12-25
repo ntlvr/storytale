@@ -66,7 +66,8 @@ def judge(key):
 
 
 def publish():
-    from packs.fantasy.weave243 import SHORT, alike, shelf
+    from packs.fantasy.weave243 import SHORT, alike
+    from packs.fantasy.weave244 import shelf
     data = [read(verdict(k)) for k in samples()]
     every = [b for d in data for b in d['books']]
     gaps = [b for b in every if 'gap' in b]

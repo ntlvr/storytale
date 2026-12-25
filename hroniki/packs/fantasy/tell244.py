@@ -136,6 +136,17 @@ class Teller(Old):
             return line
         yield e, text
 
+    def t_throne(self, d):
+        """Трон: со скольких попыток и кому достался потом (Ника: сын вернул его через год)."""
+        e, h, H, v = d['crown'], self.h, self.H, self.v
+        lost, heir = self.life.reign(e)
+        steps = list(super().t_throne(d))
+        if lost and lost.id > self.r.id:
+            yield lost, lambda: f'{H} {v(h, "поднял")} мятеж против {self.who(e.b, "g")} и {v(h, "проиграл")}'
+        yield steps[0]
+        if heir and self.now == len(self.book)-1:
+            yield heir, lambda: f'{H} {v(h, "умер")}, и трон {"вернулся к" if heir.a == e.b else "достался"} {self.who(heir.a, "d")}'
+
     def t_robbed(self, d):
         h, H, v, foe = self.h, self.H, self.v, d['rob'].a
 

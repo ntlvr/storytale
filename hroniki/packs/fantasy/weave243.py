@@ -171,11 +171,12 @@ def alike(x, y):
     return len(a & b)/min(len(a), len(b))
 
 
-def shelf(books, size=10):
+def shelf(books, size=10, fresh=False):
     """Полка: поровну эпики и быта (решение PV), одна книга из мира.
 
     Похожая книга теряет балл вчетверо сильнее, чем весит обычная связь, поэтому
     вторая книга с теми же главами попадает на полку только при нехватке других.
+    fresh — ещё и начинаться книги должны по-разному (круг 24.3), пока есть из чего выбрать.
     """
     chosen, seeds = [], set()
     half = {True: size//2, False: size-size//2}
@@ -189,7 +190,8 @@ def shelf(books, size=10):
                 continue
             used = [t for c in chosen for t in c['tags']]
             heads = [t.split(':')[0] for t in used]
-            fine = 4*LINK*max((alike(b, c) for c in chosen), default=0)+4*sum(used.count(t) for t in b['tags']) \
+            again = 100*(fresh and any(c['tags'][0] == b['tags'][0] for c in chosen))
+            fine = again+4*LINK*max((alike(b, c) for c in chosen), default=0)+4*sum(used.count(t) for t in b['tags']) \
                 + 2*sum(heads.count(t) for t in {t.split(':')[0] for t in b['tags']}) + 8*sum(c['end'] == b['end'] for c in chosen)
             value = b['score']-fine
             if best is None or (value, -b['seed']) > (best[0], -best[1]['seed']):
