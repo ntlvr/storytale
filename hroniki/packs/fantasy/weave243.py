@@ -171,12 +171,13 @@ def alike(x, y):
     return len(a & b)/min(len(a), len(b))
 
 
-def shelf(books, size=10, fresh=False):
+def shelf(books, size=10, fresh=False, once=()):
     """Полка: поровну эпики и быта (решение PV), одна книга из мира.
 
     Похожая книга теряет балл вчетверо сильнее, чем весит обычная связь, поэтому
     вторая книга с теми же главами попадает на полку только при нехватке других.
     fresh — ещё и начинаться книги должны по-разному (круг 24.3), пока есть из чего выбрать.
+    once — главы, которым на полке хватит одной книги (круг 24.4: личи).
     """
     chosen, seeds = [], set()
     half = {True: size//2, False: size-size//2}
@@ -186,6 +187,8 @@ def shelf(books, size=10, fresh=False):
         turn = not (len(chosen) % 2)               # чередуем: эпика, быт
         turn = turn if half[turn] else not turn
         for b in rest:
+            if any(t in once and t in c['tags'] for t in b['tags'] for c in chosen):
+                continue
             if b['seed'] in seeds or b['epic'] != turn or any(c['name'] == b['name'] for c in chosen):
                 continue
             used = [t for c in chosen for t in c['tags']]

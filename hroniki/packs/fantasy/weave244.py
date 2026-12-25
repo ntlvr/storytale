@@ -16,8 +16,12 @@ ECHO = {
     ('подвиг:tribute', 'подвиг:necromancer'): 4, ('чудовище:hoard', 'подвиг:necromancer'): 4,
     ('подвиг:necromancer', 'подвиг:souls'): 5, ('чудовище:frost', 'подвиг:souls'): 3,
     ('ограблен', 'убит'): 2, ('ограблен', 'предан'): 2,
+    ('мстили герою', 'подвиг:underworld'): 4, ('мстили герою', 'убит'): 2, ('сделка', 'месть'): 4,
     ('месть', 'проклятие:moon'): 4, ('чудовище', 'сделка'): 2,
 }
+ONCE = {'стал личом'}   # все личи живут одинаково: больше одного на полке читается повтором
+FULL = 8          # карточек в книге на полке: короче PV читает как обрывок («будто пунктов не хватает»)
+GAP, BIG = 5, 4   # штраф за умолчание о громком деле и с какой массы главы дело громкое
 STRONG = 4        # перевёртыш слабее — просто похожие дела подряд
 # Волшебное: чары, чудовища, ад, мертвецы. Остальное могло случиться и в драме.
 MAGIC = {'своя душа', 'подвиг', 'сделка', 'чудовище', 'дань дракону', 'проклятие', 'стал чудовищем', 'великий некромант',
@@ -31,7 +35,7 @@ STEP = {'стал чудовищем', 'трон', 'чудовище', 'отка
 # Такая книга годится, только если дальше всё ломает волшебство (`fits`).
 HOMEWILL = {'побег', 'свадьба', 'выручил'}
 # С героем случилось. Книга из одних несчастий — список, а не история (Лисора).
-FATE = {'камень', 'проклятие', 'увечье', 'исцеление', 'своя душа', 'плен', 'предан', 'ограблен', 'свадьба'}
+FATE = {'камень', 'проклятие', 'увечье', 'исцеление', 'своя душа', 'плен', 'предан', 'ограблен', 'свадьба', 'мстили герою'}
 HEART = {'свадьба', 'запрет родителей', 'побег', 'любовь ушла'}
 SOFT = {'исцеление', 'свадьба', 'ожил', 'сокровище'}      # такой конец ничего не решает
 
@@ -83,9 +87,17 @@ def ties(life, chapters):
     for i, x in enumerate(chapters):
         for j in range(i+1, len(chapters)):
             y = chapters[j]
+            if x.ids & y.ids or y.key in ANCHORED or y.key == 'поднят из могилы':
+                continue
             size, why = bonds.get((i, j), (0, []))
-            if y.a > x.a and y.z > x.z and not x.ids & y.ids and y.key not in ANCHORED and y.key != 'поднят из могилы' and direct(life, x, y):
-                bonds[i, j] = (size if 'причина' in why else size+LINK), [r for r in why if r != 'причина']+['прямая причина']
+            if not why and x.a > y.a:
+                # x целиком внутри y (сделка посреди долгой мести): `links` такие пары не видит.
+                back = weave243.echo(x, y, ECHO)
+                size, why = back+LINK*bool(x.cast & y.cast), ['тот же человек']*bool(x.cast & y.cast)+['перевёртыш']*bool(back)
+            if direct(life, x, y):
+                size, why = (size if 'причина' in why else size+LINK), [r for r in why if r != 'причина']+['прямая причина']
+            if size:
+                bonds[i, j] = size, why
     return bonds
 
 
@@ -146,6 +158,21 @@ def fits(book, bonds):
     return any(n >= 2 and (book[i].key in will or acts and book[i].key in STEP) or book[i].key in will and ((i, last) in sharp and len(book) > 3 or home and i in far and len(book) >= FEW) for i, n in far.items())
 
 
+def unfinished(life, book):
+    """Книга оборвана: с врагом из неё герой потом ещё сводил счёты насмерть (Верман и Альберт)."""
+    foes = {c.d['vow'].b for c in book if c.key == 'сделка'} | {c.d['foe'] for c in book if c.key in ('месть', 'мстили герою')} \
+        | {c.d['vow'].b for c in book if c.tag == 'подвиг:necromancer'} | {c.d['kill'].a for c in book if c.key == 'убит'}
+    ids = set().union(*(c.ids for c in book))
+    return life.later(ids, {f for f in foes if f}) is not None
+
+
+def left_out(chapters, book):
+    """Громкие главы (масса от BIG) внутри срока книги, о которых она молчит."""
+    a, z = min(chapters[k].a for k in book), chapters[book[-1]].z
+    told = {chapters[k].tag for k in book}
+    return [c.mass >= BIG and c.a > a and c.z < z and c.tag not in told for i, c in enumerate(chapters) if i not in book]
+
+
 def weave(life, h, plain=False):
     """Лучшая книга жителя h, прошедшая `fits`. Вход и выход как у `weave243.weave`.
 
@@ -174,8 +201,9 @@ def weave(life, h, plain=False):
             book = prune(book, take)
             inner = {(book.index(i), book.index(j)): b for (i, j), b in take.items() if i in book and j in book}
             picked = [chapters[i] for i in book]
-            if len(book) < FEW or not fits(picked, inner):
+            if len(book) < FEW or not fits(picked, inner) or unfinished(life, picked):
                 continue
+            total -= GAP*sum(left_out(chapters, book))
             total += 1.5*len({x.tag for x in picked})
             if best is None or total > best['score']:
                 best = dict(hero=h, name=life.p[h].name, seed=life.w.seed, score=round(total, 2), epic=any(x.epic for x in picked),
@@ -186,4 +214,4 @@ def weave(life, h, plain=False):
 
 def shelf(books, size=10):
     """Полка `weave243.shelf`, но с разными началами: три «вскрыл сокровищницу» подряд — одна история."""
-    return weave243.shelf(books, size, fresh=True)
+    return weave243.shelf([b for b in books if 'gap' in b or len(b['cards']) >= FULL], size, fresh=True, once=ONCE)
