@@ -249,7 +249,11 @@ def line(book,e):
     if e.kind=='relic_pass':
         return 11,f'{N(a)} {v("унаследовал",a)} {acc} {title} после смерти {N(b,"g")}'
     if e.kind=='relic_lost':
+        if e.why=='discard':
+            return 7,f'{N(a)} {v("снял",a)} {acc} {title} из-за проклятия'
         return 7,f'После смерти {N(a,"g")} {gear} {title} остал{ending}{"сь" if ending else "ся"} без хозяина'
+    if d.get('discarded'):
+        return 10,f'{N(a)} {v("подобрал",a)} {acc} {title}'
     return 10,f'На месте смерти {N(b,"g")} {N(a)} {v("подобрал",a)} {acc} {title}'
 
 
@@ -291,7 +295,11 @@ def audit(w):
                 owner=e.a
             assert owner==e.a
             if e.kind=='relic_lost':
-                assert w.p[e.a].death==source.id
+                if w.stage==26 and e.why=='discard':
+                    assert source.kind=='harm_choice' and source.why=='discard' and source.a==e.a
+                    assert source.delta['relic_id']==key
+                else:
+                    assert w.p[e.a].death==source.id
                 owner=0
             elif e.kind=='relic_mark':
                 if e.why in ('hunt','dragon'):

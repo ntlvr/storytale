@@ -162,18 +162,20 @@ class EpicMixin:
         if not self.lord and len(self.fallen)>=3 and self.day>=self.next_lord:
             choices=[x for x in self.p.values() if not x.beast and x.alive and not x.prisoner
                      and self.t-x.born>=72 and x.id not in self.current and self.present(x.id)
-                     and not self.ruler(x.id) and x.career.trade=='magic']
+                     and not self.ruler(x.id) and (self.lord_candidate(x) if self.stage==26
+                         else x.career.trade=='magic')]
             if choices:
                 mage=max(choices,key=lambda x:(getattr(getattr(x,'hero',None),'path','')=='necromancer',
                                                x.values['authority']+x.career.rank+x.traits[3]))
                 self.lord=mage.id
-                first=next(iter(self.fallen))
+                first=self.local_fallen(mage)[0] if self.stage==26 else next(iter(self.fallen))
                 self.dark_origin=self.record('dark_lord',mage.id,first,why='necromancer',
                                              refs={self.fallen[first]:'dead'},place=mage.home)
         if self.lord:
             x=self.p[self.lord]
             if x.alive and not x.prisoner and self.present(x.id):
-                for i in list(self.fallen)[:3]:
+                fallen=self.local_fallen(x) if self.stage==26 else list(self.fallen)
+                for i in fallen[:3]:
                     if (self.stage<23 and len(self.legion)>=24) or (self.stage>=23 and not self.can_bind_named(x)):
                         break
                     grave=self.fallen.pop(i)
@@ -466,7 +468,7 @@ class EpicMixin:
         team=[self.p[i] for i in self.teams[x.id] if self.can_help(self.p[i],x)
               and self.p[i].alive and not self.p[i].prisoner]
         skill=self.strength(x)+sum(self.strength(z)*.5 for z in team)
-        skill+=max(x.career.rank//12,x.values['knowledge']//14)
+        skill+=self.professional_help(x,key) if self.stage==26 else max(x.career.rank//12,x.values['knowledge']//14)
         chance=min(94,max(15,65+int(3*(skill-DIFFICULTY[key]))))
         roll=self.saga.randrange(100)
         ordeal=self.step_of(a,'ash_trial',feat=key,roll=roll,chance=chance,success=roll<chance,

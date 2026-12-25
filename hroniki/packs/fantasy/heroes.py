@@ -387,4 +387,15 @@ def audit_heroes(w):
             last[e.a]=d['rank']
         if e.why=='lavish':
             assert d['paid']==d['before'][0]-d['after'][0]==d['after'][1]-d['before'][1]>0
-    assert all(x.hero.rank==last.get(i,0) for i,x in w.p.items())
+    if w.stage==26:
+        assert not last
+        for x in w.p.values():
+            if not x.beast:
+                path=w.profession(x)
+                assert x.hero.path==(path if path in PATHS else '')
+                assert x.hero.oath==0 or path=='paladin' and w.log[x.hero.oath].kind=='hero_oath'
+                if x.hero.rank==3:
+                    proof=w.log[x.career.dragon]
+                    assert proof.kind=='kill' and proof.a==x.id and w.p[proof.b].beast=='hoard'
+    else:
+        assert all(x.hero.rank==last.get(i,0) for i,x in w.p.items())

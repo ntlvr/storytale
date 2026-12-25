@@ -137,12 +137,12 @@ class Reason:
                     and len(self.teams[x.id])<capacity(x) and locals_):
                 offers.append(('recruit',0,max(self.strength(z) for z in locals_),0))
             if y.beast and act=='hunt' and self.backoff[key]<4 and any(
-                    self.qualified(z) and self.strength(z)>self.strength(x) and
+                    self.qualified(z) and self.paid_escort(z) and self.strength(z)>self.strength(x) and
                     z.id not in self.captain and not self.guarding(z) for z in locals_):
                 offers.append(('hire',4*fee,0,.81))
-            if self.training21[x.id]<4 and any(z.skills[skill]>x.skills[skill] and self.qualified(z) for z in locals_):
+            if self.training21[x.id]<4 and any(z.skills[skill]>x.skills[skill] and self.qualified(z) and self.paid_escort(z) for z in locals_):
                 offers.append(('train',fee,1+(.14*self.strength(x) if y.beast else 0),0))
-            if weapon and self.backoff[key]<4 and any(z.career.trade=='forging' and
+            if weapon and self.backoff[key]<4 and any(z.career.trade=='forging' and self.can_work(z) and
                     weapon.quality<min(4,1+z.career.rank//30) for z in locals_):
                 offers.append(('arm',2*fee,1.5,0))
         force=risk['own']+risk['support']

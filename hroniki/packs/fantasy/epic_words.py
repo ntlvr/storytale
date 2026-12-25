@@ -79,6 +79,8 @@ def epic_line(book,e):
     if k=='ash_trial':
         return 4,('Испытание оказалось по силам' if d['success'] else 'Сил на последний шаг не хватило')
     if k=='dark_end':
+        if d.get('freed'):
+            return 10,'Мёртвые вышли из повиновения'
         return 10,'Войско мёртвых рассыпалось в прах'
     if k=='bridge_open':
         return 9,'Строители закончили мост в обход логова тролля'

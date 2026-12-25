@@ -137,6 +137,9 @@ class Travel:
         # Тюремщик остаётся с пленниками до их освобождения.
         return any(self.p[i].prisoner==x.id for i in self.captives)
 
+    def regular_shift(self,x,place,trip=None):
+        self.practice(x,place)
+
     def shift(self,x):
         if not x.alive or x.prisoner or not self.present(x.id):
             return
@@ -144,7 +147,7 @@ class Travel:
         if place is None:
             return
         if place==x.home:
-            self.practice(x,place)
+            self.regular_shift(x,place)
         else:
             self.depart(x,place,'shift')
 
@@ -314,7 +317,7 @@ class Travel:
             trip.refs[n]='arrival'
             super().undertake(x,y,g,act,b,trip.refs)
         elif act=='shift':
-            self.practice(x,x.home)
+            self.regular_shift(x,x.home,trip)
         elif act=='craft':
             self.fulfill_order(x,self.goods[b])
         elif act=='pursuit':

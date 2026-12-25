@@ -26,7 +26,7 @@ class Kinship:
         if self.day%180==0:
             for s in self.s.values():
                 local=[self.p[i] for i in self.targets(s.id) if self.adult(self.p[i])]
-                maker=next((p for p in local if self.d.JOBS[p.job][0]=='алхимик' and p.career.rank>=50),None)
+                maker=next((p for p in local if self.d.JOBS[p.job][0]=='алхимик' and p.career.rank>=50 and self.can_work(p)),None)
                 if maker and self.fables.random()<.11:
                     clients=[x for x in local if not x.spouse and x.id!=maker.id and x.id not in self.loves
                              and x.id not in self.draughts and x.money>=self.d.JOB_PAY]

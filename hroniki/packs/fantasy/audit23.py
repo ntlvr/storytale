@@ -47,6 +47,11 @@ def replay(w):
             graves[j]-=d['raised']
             armies[d['host']]+=d['raised']
             assert armies[d['host']]==d['total'] and graves[j]==d['left']
+        elif k=='host_free':
+            assert w.armies[d['host']].dead and d['raised_by']==e.a
+            assert armies[d['host']]==d['released']
+            armies[d['host']]=0
+            seen['released_host']+=d['released']
         elif k=='crumble':
             armies[d['host']]-=d['dust']
             dust+=d['dust']
@@ -78,6 +83,8 @@ def replay(w):
     for i,p in w.provinces.items():
         assert (p.people,p.graves)==(people[i],graves[i]),(i,p,people[i],graves[i])
     assert dust==w.cleared and max(emerged.values(),default=0)<=5
+    if w.stage==26:
+        assert seen['released_host']==w.inventory()['free_dead']
     assert all(u.size==armies[i] for i,u in w.armies.items())
     alive={i for s in w.s.values() for i in s.people}
     assert alive=={x.id for x in w.p.values() if x.alive and not x.beast}

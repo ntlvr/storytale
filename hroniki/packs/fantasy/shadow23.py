@@ -97,7 +97,7 @@ class Shadow:
         a=self.inventory()
         b=self.initial
         assert a['civil']+a['troops']+a['emerged']==b['civil']+a['births']-self.flows['died'],(a,self.flows)
-        assert a['graves']+a['dead']+a['cleared']==b['graves']+self.flows['died'],(a,self.flows)
+        assert a['graves']+a['dead']+a.get('free_dead',0)+a['cleared']==b['graves']+self.flows['died'],(a,self.flows)
         assert all(min(p.people,p.money,p.grain,p.graves)>=0 for p in self.provinces.values())
         assert all(u.size>=0 for u in self.armies.values())
         return a

@@ -29,7 +29,7 @@ class TradeReader(Reader):
         def name(i,case='n'):
             title=''
             if i not in known:
-                title=form(self.role(i,0),case)+' '
+                title=form(self.role(i,0,n),case)+' '
                 known.add(i)
             return title+form(self.names[i],case)
         def verb(m,i=a):

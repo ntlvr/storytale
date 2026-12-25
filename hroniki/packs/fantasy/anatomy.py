@@ -93,7 +93,7 @@ class AnatomyMixin:
         c=x.career
         if (o.used or x.id in self.grafts or not self.local(x,x.home)
                 or not self.local(healer,x.home) or healer.id==x.id
-                or not self._organ_expert(healer) or c.rank<10):
+                or not self._surgeon(healer) or c.rank<10):
             return
         a=self._organ_intent(x,o.kind)
         # Магия отнимает память о ремесле. Забытое можно заново выучить.
@@ -137,6 +137,9 @@ class AnatomyMixin:
                 z.hurt=0
         return n
 
+    def _surgeon(self,x):
+        return self._organ_expert(x)
+
     def _organ_expert(self,x):
         return (x.career.trade in ('medicine','magic') and x.career.rank>=50
                 and 'magic' not in self.scars.get(x.id,()) and not x.beast
@@ -163,7 +166,7 @@ class AnatomyMixin:
         uses=[]
         for x in people:
             # Лекарь может приготовить зелье сам. Пересадку делает другой мастер.
-            healer=next((h for h in experts if h!=x and h.id not in x.enemies
+            healer=next((h for h in experts if h!=x and self._surgeon(h) and h.id not in x.enemies
                          and x.id not in h.enemies),None)
             brew=(60+x.values['justice']//2+len(people)+50*wounded
                   if unprotected and x in experts else 0)

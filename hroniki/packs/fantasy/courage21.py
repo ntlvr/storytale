@@ -168,7 +168,7 @@ class Courage:
                      if i not in (x.id,y.id) and not self.p[i].beast and self.t-self.p[i].born>=64]
             free=self.budget(x)
             if prefer in ('','hire') and y.beast and free>=4*fee and repeat<=2 and act=='hunt':
-                hunters=[z for z in locals_ if self.qualified(z) and self.strength(z)>self.strength(x)
+                hunters=[z for z in locals_ if self.qualified(z) and self.paid_escort(z) and self.strength(z)>self.strength(x)
                          and z.id not in self.captain and not self.guarding(z)]
                 for z in sorted(hunters,key=self.strength,reverse=True)[:3]:
                     if any(not t.end and not t.cancelled and t.b==y.id and t.key=='hunt' for t in z.goals):
@@ -179,7 +179,7 @@ class Courage:
                     g.cancelled=True
                     return
             weapon=x.equipment['weapon']
-            smith=next((z for z in locals_ if z.career.trade=='forging' and weapon
+            smith=next((z for z in locals_ if z.career.trade=='forging' and self.can_work(z) and weapon
                          and weapon.quality<min(4,1+z.career.rank//30)),None)
             if prefer in ('','arm') and free>=fee*2 and smith and repeat<=2:
                 m=mark('arm',smith.id,paid=fee*2,weapon=weapon.name,quality=weapon.quality+1)
@@ -187,7 +187,7 @@ class Courage:
                 x.equipment['weapon']=replace(weapon,source=m,quality=weapon.quality+1)
                 return wait()
             skill=self.battle_skill(x)
-            tutor=max((z for z in locals_ if z.skills[skill]>x.skills[skill] and self.qualified(z)),
+            tutor=max((z for z in locals_ if z.skills[skill]>x.skills[skill] and self.qualified(z) and self.paid_escort(z)),
                       key=lambda z:z.skills[skill],default=None)
             if prefer in ('','train') and tutor and free>=fee and self.training21[x.id]<4:
                 m=mark('train',tutor.id,paid=fee,skill=skill,level=x.skills[skill]+1)
@@ -268,7 +268,7 @@ class Courage:
             return super()._attempt_epic(x,a,t)
         party=self.companions(x)
         power=self.strength(x)+sum(self.strength(z)*.5 for z in party)
-        power+=max(x.career.rank//12,x.values['knowledge']//14)
+        power+=self.professional_help(x,t.kind) if self.stage==26 else max(x.career.rank//12,x.values['knowledge']//14)
         base=min(.94,max(.15,.65+.03*(power-DIFFICULTY[t.kind])))
         n=self.weigh(x,None,t.kind,a.vow,t.target if t.kind=='underworld' else 0,
                      party,DIFFICULTY[t.kind],base)

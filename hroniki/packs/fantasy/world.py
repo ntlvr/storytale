@@ -23,6 +23,7 @@ def record_handlers(world_class):
 
 
 class World(Choices,Conflict,Simulation):
+    person_type = Person
     daily_log = False  # Архив первой сезонной пробы
 
     def __init__(self,seed,data):
@@ -49,8 +50,10 @@ class World(Choices,Conflict,Simulation):
         job=r.randrange(len(d.JOBS))
         if getattr(self,'muster_job',None) is not None:
             job=self.muster_job
+        if hasattr(self,'entry_job') and not beast:
+            job=self.entry_job(job,age,parents)
         traits=tuple(r.randrange(10) for _ in range(4))
-        x=Person(len(self.p)+1,self.t-4*age,site,job,traits,r.choice(list(d.QUIRKS)),
+        x=self.person_type(len(self.p)+1,self.t-4*age,site,job,traits,r.choice(list(d.QUIRKS)),
                  r.choice(d.DREAMS),r.choice(d.FEARS),female,r.randint(1,9),
                  list(d.JOBS[job][2:]),self.s[site].group,parents,beast=beast)
         x.purse=[[x.money,0]]
@@ -211,14 +214,15 @@ class World(Choices,Conflict,Simulation):
         kin=self.kin(y)
         heirs=[i for i in y.children if self.p[i].alive]
         heir=next(iter(heirs or kin),0)
-        if heir and y.estate:
-            self.p[heir].estate=y.estate
-            y.estate=0
+        self.leave_plots(y,heir,n)
         if heir and y.money>0:
             m=self.record('inherit',heir,y.id,why='estate',refs={n:'dead'},coins=y.money)
             self.p[heir].receive(y.money,m)
             y.spend(y.money)
         for item,old in list(y.goods.items()):
+            if hasattr(self,'inherit_token'):
+                self.inherit_token(y,n,item,old,killer)
+                continue
             dest=(killer.id if killer and (item=='curse' or not heir or self.r.random()<.55)
                   else heir or (killer.id if killer else self.g[y.clan].ruler))
             if not dest or not self.p[dest].alive:
@@ -284,6 +288,21 @@ class World(Choices,Conflict,Simulation):
                 if x.alive and x.clan in (other.id,group.id) and (x.service or self.r.random()<.13):
                     self.wakeup(x)
 
+    def leave_plots(self,y,heir,n):
+        if heir and y.estate:
+            self.p[heir].estate=y.estate
+            y.estate=0
+
+    def household_income(self,x,age):
+        if x.estate:
+            x.receive(getattr(self.d,'RENT',1))
+        if x.service and x.service==self.g[x.clan].ruler and self.g[x.clan].treasury>0:
+            wage=min(self.g[x.clan].treasury,getattr(self.d,'SERVICE_PAY',1))
+            self.g[x.clan].treasury-=wage
+            x.receive(wage)
+        if self.present(x.id) and not x.prisoner and age>=15 and not x.food and self.r.random()<.25:
+            x.receive(1)
+
     def year(self):
         r=self.r
         for s in self.s.values():
@@ -314,14 +333,7 @@ class World(Choices,Conflict,Simulation):
                     x.receive(2*getattr(self.d,'JOB_PAY',1),x.goods['gold'])
                 if x.service and not self.p[x.service].alive:
                     x.service=x.oath=0
-                if x.estate:
-                    x.receive(getattr(self.d,'RENT',1))
-                if x.service and x.service==self.g[x.clan].ruler and self.g[x.clan].treasury>0:
-                    wage=min(self.g[x.clan].treasury,getattr(self.d,'SERVICE_PAY',1))
-                    self.g[x.clan].treasury-=wage
-                    x.receive(wage)
-                if self.present(i) and not x.prisoner and age>=15 and not x.food and r.random()<.25:
-                    x.receive(1)
+                self.household_income(x,age)
                 # После 55 лет смертность растёт на 0,7 п.п. в год.
                 reason=('plague' if plague and self.present(i) and 'ward' not in x.goods and r.random()<.18 else
                         'hunger' if x.food==s.famine and s.famine and not x.money and

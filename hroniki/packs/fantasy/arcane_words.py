@@ -22,6 +22,8 @@ def arcane_line(book,e):
     if e.kind=='bind_body':
         return 11,f'{N(e.a)} {v("поднял",e.a)} из могилы {N(e.b,"a")}. Ремесло осталось в памяти'
     if e.kind=='unbound':
+        if d.get('freed'):
+            return 10,f'{N(e.b)} больше не служит некроманту'
         if e.why=='rest':
             return 10,f'Останки {N(e.b,"g")} вернули в могилу'
         return 10,(f'Душа {N(e.b,"g")} обрела свободу, тело обратилось в прах' if e.why=='soul'

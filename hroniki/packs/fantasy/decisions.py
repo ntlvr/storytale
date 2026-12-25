@@ -32,7 +32,10 @@ class Choices:
             if k=='rule':
                 b=lord
             elif k=='relic':
-                b=self.r.choice(list(self.items.values()))
+                if self.items:
+                    b=self.r.choice(list(self.items.values()))
+                else:
+                    k='rich'
             elif k=='serve':
                 b=lord
             if (k=='family' and x.spouse) or b==i:
@@ -63,7 +66,8 @@ class Choices:
         if k=='escape':
             ok=ok and x.prisoner==g.b
         if k in ('rule','claim','revolt','serve'):
-            ok=ok and self.g[x.clan].ruler==g.b and g.b
+            realm=(self.service_realm(x,g.b) if k=='serve' and hasattr(self,'service_realm') else self.g[x.clan])
+            ok=ok and realm and realm.ruler==g.b and g.b
             if k=='serve':
                 ok=ok and not x.service
         if k=='relic':
@@ -270,6 +274,8 @@ class Choices:
             y.learn(2,'teach',True)
             skill=best
         elif act=='serve':
+            if hasattr(self,'service_realm'):
+                group=self.service_realm(x,b)
             refs.update(because((group.office,'title')))
             n=emit(act,service=b)
             x.service,x.oath=b,n

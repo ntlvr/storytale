@@ -79,7 +79,7 @@ class Reader:
             if hasattr(x,'epithet'):
                 self.names[i]=self.names[x.former] if hasattr(x,'former') else x.epithet
 
-    def role(self,i,hero):
+    def role(self,i,hero,at=None):
         z=self.w.p[i]
         if z.beast:
             return self.w.d.BEASTS[z.beast][0]
@@ -91,7 +91,8 @@ class Reader:
                 return ('сын','дочь')[z.female]
             if set(h.parents)&set(z.parents):
                 return ('брат','сестра')[z.female]
-        return self.w.d.JOBS[z.job][int(z.female)]
+        job=self.w.job_at(z,at) if hasattr(self.w,'job_at') else z.job
+        return self.w.d.JOBS[job][int(z.female)]
 
     def event(self,n,hero,known,short=False):
         w=self.w
@@ -102,13 +103,13 @@ class Reader:
                 return 'никто'
             intro=''
             if i not in known:
-                title=role or self.role(i,hero)
+                title=role or self.role(i,hero,n)
                 if k=='born':
-                    title=self.role(i,0)
+                    title=self.role(i,0,n)
                 terms=self.reigns.get(i,[])
                 office=next((status for step,status in reversed(terms) if step<n),
                             bool(terms and not terms[0][1]))
-                if office and title==self.role(i,0):
+                if office and title==self.role(i,0,n):
                     title=ruler(i)
                 if title in ('мать','дочь','отец'):
                     intro={'мать':dict(n='мать',a='мать',d='матери',g='матери',i='матерью'),
@@ -118,7 +119,7 @@ class Reader:
                     intro=form(title,case)
                 if title in ('мать','дочь','отец','брат','сын','сестра'):
                     # Вводим опорное лицо тут же, чтобы не гадать, чей это сын.
-                    role_h=self.role(hero,hero)
+                    role_h=self.role(hero,hero,n)
                     # Имя родственника понадобится позже. Ставим его
                     # в позицию приложения, когда герой ещё не назван.
                     label=("" if hero in known else form(role_h,'g')+' ')+form(self.names[hero],'g')

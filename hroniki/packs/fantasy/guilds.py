@@ -74,7 +74,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             # 60. Сотый уровень всегда достигается уже в журнале.
             x.career=Career(folk,self.d.TRADES[x.job],min(60,max(0,age-15)*2))
             x.endowment=self.estates.random()
-            if age>=15:
+            if age>=15 and not hasattr(self,'entry_job'):
                 self.outfit(x)
         return x
 
@@ -110,7 +110,9 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         old=c.rank
         mentor=self.p.get(x.master)
         apprentice=(mentor and mentor.alive and not mentor.prisoner and not mentor.beast
-                    and mentor.career.trade==c.trade and mentor.career.rank>old)
+                    and mentor.career.trade==c.trade and mentor.career.rank>old
+                    and (not hasattr(self,'profession') or (mentor.job==x.job and
+                         mentor.home==place and self.can_work(mentor))))
         gain=2+self.market.randrange(2)+int(c.trade in self.d.PEOPLES[c.folk][1])
         gain+=bool(apprentice)
         tool=x.equipment['tool']
@@ -205,6 +207,12 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         for lot in self.goods.values():
             if lot.used or lot.owner!=y.id:
                 continue
+            if getattr(self,'stage',0)==26 and self.log[n].kind=='sealed_inside' and lot.id not in self.freight:
+                if lot.equipped:
+                    self.remove_blade(y)
+                lot.equipped=False
+                lot.used=self.record('lost',y.id,why='sealed',refs={n:'dead',lot.last:'held'},lot=lot.id)
+                continue
             dest=next((self.p[i] for i in kin if self.p[i].alive),None)
             if not dest:
                 dest=killer if killer and killer.alive and not killer.beast else None
@@ -225,10 +233,11 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                 lot.used=self.record('lost',y.id,why='estate',refs={n:'dead',lot.last:'held'},lot=lot.id)
                 continue
             m=self.record('bequest',dest.id,y.id,why='estate',refs={n:'dead',lot.last:'held'},lot=lot.id)
-            remote=y.home!=dest.home or dest.id in self.trips
+            location=self.log[n].loc if getattr(self,'stage',0)==26 else y.home
+            remote=location!=dest.home or dest.id in self.trips
             self.transfer(lot,dest,m,remote)
             if remote and lot.id not in self.freight:
-                self.ship(dest,y.home,m,lot=lot)
+                self.ship(dest,location,m,lot=lot)
         if killer and not killer.beast and y.beast in self.d.DROPS:
             kind=self.d.DROPS[y.beast]
             m=self.record('drop',killer.id,y.id,why='harvest',loc=y.home,
@@ -482,7 +491,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             if x.career.trade in self.d.STATIONS:
                 self.schedule(2+(x.id*41+self.t*7)%240,self.shift,x)
             else:
-                self.practice(x,x.home)
+                self.regular_shift(x,x.home)
         self.wilderness(workers)
         workers=[x for x in workers if x.id not in self.trips]
         self.recover_blades(workers)

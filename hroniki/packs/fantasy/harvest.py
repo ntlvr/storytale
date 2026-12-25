@@ -146,7 +146,7 @@ class HarvestMixin:
                     continue
                 site=self.s[src]
                 carrier=next((self.p[i] for i in self.targets(src) if
-                       self.p[i].career.trade=='trade' and self.adult(self.p[i])),None)
+                       self.p[i].career.trade=='trade' and self.adult(self.p[i]) and self.can_work(self.p[i])),None)
                 wagon=SimpleNamespace(beast='',clan=site.group)
                 days,path=self.itinerary(wagon,src,dest,'wagon')
                 if days is not None and days<=75:
@@ -278,7 +278,12 @@ def harvest_line(book,e):
 
 def audit_harvest(w):
     grain=[a.owner for a in w.arcs if a.key=='grain']
-    assert len(grain)==len(set(grain)) and all(w.p[i].career.trade=='food' for i in grain)
+    assert len(grain)==len(set(grain))
+    if w.stage==26:
+        assert all(w.d.TRADES[w.job_at(w.p[a.owner],a.vow)]=='food'
+                   for a in w.arcs if a.key=='grain')
+    else:
+        assert all(w.p[i].career.trade=='food' for i in grain)
     stock=Counter()
     arrived=set()
     for e in w.log[1:]:

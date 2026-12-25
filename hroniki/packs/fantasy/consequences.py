@@ -190,7 +190,7 @@ class ConsequenceMixin:
         for i in self.targets(x.home):
             healer=self.p[i]
             if (i==x.id or healer.beast or x.id in healer.enemies or
-                    healer.career.trade not in ('medicine','magic') or healer.career.rank<60 or
+                    healer.career.trade not in ('medicine','magic') or healer.career.rank<60 or not self.can_work(healer) or
                     'magic' in self.scars.get(i,()) or i in self.hexes):
                 continue
             n=self._mark(x,'cleanse',i,source,paid=price,refs=because((healer.career.last,'practice')))
@@ -298,7 +298,10 @@ class ConsequenceMixin:
             if y and price>=short:
                 n=self._mark(x,'sell_estate',y.id,source,paid=price,plot=x.estate,
                              refs=because((x.estate,'origin')))
-                y.estate,x.estate=x.estate,0
+                if hasattr(self,'transfer_plot'):
+                    self.transfer_plot(x,y,x.estate,n)
+                else:
+                    y.estate,x.estate=x.estate,0
                 self._move_cash(y,x,n,price)
                 self._surrendered.add(a.vow)
                 return n

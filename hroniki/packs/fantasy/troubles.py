@@ -66,6 +66,8 @@ class TroubleMixin:
 
     def choose_loss(self,x,source):
         used=set(self.scars.get(x.id,()))
+        if self.stage==26 and self.profession(x)=='novice':
+            used.add('craft')
         if 'sight' in used:
             used.add('eye')
         if x.id in self.promised:
@@ -705,7 +707,8 @@ class TroubleMixin:
             scores.pop('payment')
         if self.ban(i,'mercy'):
             scores.pop('spare')
-        if self.ban(i,'trial') or not self.g[x.clan].ruler or self.g[x.clan].ruler in (i,j):
+        judge=self.court_officer(x,y) if hasattr(self,'court_officer') else self.g[x.clan].ruler
+        if self.ban(i,'trial') or not judge or judge in (i,j):
             scores.pop('court')
         choice=max(scores,key=scores.get)
         m=self.record('judgement',i,j,g.c,why=choice,refs=because((n,'result'),(friends,'bond'),
@@ -721,7 +724,6 @@ class TroubleMixin:
         else:
             amount=min(y.money,(3 if choice=='court' else 2)*self.d.JOB_PAY)
             if choice=='court':
-                judge=self.g[x.clan].ruler
                 evidence=self.log[g.start]
                 if evidence.kind=='legacy':
                     evidence=self.log[evidence.delta['parent_goal']]
@@ -736,6 +738,8 @@ class TroubleMixin:
                 end=self.record('compensation',i,j,why=act,refs={m:'cause'},paid=amount)
             if amount:
                 self._move_cash(y,x,end,amount)
+        if choice=='court' and not proven and hasattr(self,'court_officer'):
+            return end
         x.enemies.pop(j,None)
         self.feel(i,j,'hatred',-50,end)
         return end

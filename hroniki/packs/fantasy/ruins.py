@@ -77,10 +77,17 @@ class ExplorationMixin:
         for origin,item in self.antiques.items():
             if item.owner!=y.id:
                 continue
-            item.owner=heir if heir and self.p[heir].alive else 0
-            item.place=self.p[heir].home if item.owner else y.home
-            item.last=self.record('heirloom',y.id,item.owner,why='explore',loc=y.home,
-                refs={item.last:'antique',n:'dead'},ruin=origin,artifact=item.name,heir=item.owner)
+            extra={}
+            place=y.home
+            if hasattr(self,'accessible_heir'):
+                place=self.log[n].loc
+                item.owner=self.accessible_heir(y,n)
+                extra=dict(claim=item.owner or heir,sealed=self.log[n].kind=='sealed_inside')
+            else:
+                item.owner=heir if heir and self.p[heir].alive else 0
+            item.place=self.p[item.owner].home if item.owner else place
+            item.last=self.record('heirloom',y.id,item.owner,why='explore',loc=place,
+                refs={item.last:'antique',n:'dead'},ruin=origin,artifact=item.name,heir=item.owner,**extra)
 
     def _map_reader(self,place,rescue=0):
         # Карты находят жители соседних областей. Сигналы из-под завала
@@ -115,6 +122,9 @@ class ExplorationMixin:
         if self.day%360==180:
             for origin,item in self.antiques.items():
                 if item.owner or not item.last:
+                    continue
+                if hasattr(self,'recover_antique'):
+                    self.recover_antique(origin,item)
                     continue
                 finder=next((self.p[i] for i in self.targets(item.place)
                              if self.p[i].career.trade in ('scout','mining') and self.p[i].career.rank>=40),None)
@@ -229,7 +239,7 @@ class ExplorationMixin:
                 return False
         elif site.kind=='подземелье':
             smith=next((self.p[i] for i in self.targets(site.place) if i!=a.owner and
-                        self.p[i].career.trade=='forging' and self.p[i].career.rank>=25),None)
+                        self.p[i].career.trade=='forging' and self.p[i].career.rank>=25 and self.can_work(self.p[i])),None)
             x=party[0]
             price=self.d.JOB_PAY*(1 if smith else 3)
             if self.budget(x)<price:
