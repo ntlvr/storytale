@@ -115,6 +115,7 @@ class Vocations:
         self.lessons = {}
         self.lost_craft = {}
         self.offers26 = {}
+        self.missed_years = {}
         super().__init__(seed, **kw)
 
     def entry_job(self, draw, age, parents):
@@ -201,6 +202,7 @@ class Vocations:
             raise ValueError('Нет учителя некромантии')
         self.lessons.pop(x.id, None)
         self.offers26.pop(x.id, None)
+        self.missed_years.pop(x.id, None)
         if prior.key != 'novice' and reason != 'forgot':
             x.learned[prior.key] = self._remember(x)
         index = JOBS[key]
@@ -273,11 +275,18 @@ class Vocations:
         if key in MAGIC and 'magic' in self.scars.get(x.id,()):
             return
         family = y.id in x.parents
-        tuition = 0 if family or self.profession(x)=='novice' or reason=='injury' else self.d.TUITION
+        earlier = 0
+        if reason=='local':
+            failed = self.missed_years.get(x.id, ())
+            if (len(failed)<2 or failed[-1]!=cause or x.home!=x.domicile
+                    or self.station(y)!=x.home or key=='thief'):
+                return
+            earlier = failed[0]
+        tuition = 0 if family or self.profession(x)=='novice' or reason in ('injury','local') else self.d.TUITION
         if self.budget(x) < tuition:
             return
         start = self.record('apprenticeship',x.id,y.id,why=reason,
-                refs=because((cause,'cause'),(y.career.entry,'teacher'),(x.birth_event,'birth')),
+                refs=because((cause,'cause'),(earlier,'earlier'),(y.career.entry,'teacher'),(x.birth_event,'birth')),
                 key=key,old=x.career.key,family=family,fee=tuition,teacher_rank=y.career.rank)
         if tuition:
             self._move_cash(x,y,start,tuition)
@@ -323,6 +332,10 @@ class Vocations:
         parents = [y for y in options if y.id in x.parents]
         if parents and reason=='first' and self.tutors.random()<.68:
             options = parents
+        elif reason=='local':
+            options = [y for y in options if self.station(y)==x.home
+                       and self.profession(y)!='thief' and
+                       (self.profession(y) not in MAGIC or 'magic' not in self.scars.get(x.id,()))]
         elif reason=='better':
             options = [y for y in options if y.career.rank>=x.career.rank+20 and y.money>x.money]
         elif reason=='study':
@@ -370,6 +383,9 @@ class Vocations:
         c = x.career
         if c.key == 'novice':
             return self._seek(x,'rebuild' if x.learned or c.entry else 'first',c.entry)
+        failed = self.missed_years.get(x.id, ())
+        if len(failed)==2 and x.home==x.domicile and self._seek(x,'local',failed[-1]):
+            return
         if not self.adult(x) or c.entry and self.day-self.log[c.entry].day<3*YEAR:
             return
         for n,d in self.active_harms(x.id):
@@ -478,11 +494,23 @@ class Vocations:
         if self.profession(x)!=key and self.known_job(x,key):
             self._change(x,key,'return',e.id,effective=e.id)
 
-    record_kinds = {'born','rob','bind_body','magic_work','magic_forge','magic_shift','magic_rescue'}
+    record_kinds = {'born','rob','bind_body','magic_work','magic_forge','magic_shift','magic_rescue',
+                    'no_trip','work','hire'}
 
     def after_record(self,e):
         if e.kind == 'born':
             self.p[e.c].birth_event = e.id
+        elif e.kind in ('no_trip','work','hire'):
+            # Two separate years of blocked work, not two trips on the same day.
+            # Successful paid work, including a short hire, resets the evidence.
+            if e.delta.get('gain'):
+                self.missed_years.pop(e.a,None)
+            elif ((e.kind=='no_trip' and e.why in ('work','shift') and e.delta['reason']=='supplies')
+                  or (e.kind=='work' and e.why=='year' and e.delta.get('payer_kind')=='market')):
+                missed = self.missed_years.setdefault(e.a,[])
+                if not missed or self.log[missed[-1]].day//YEAR!=e.day//YEAR:
+                    missed.append(e.id)
+                    del missed[:-2]
         elif e.kind == 'rob':
             if e.delta.get('stolen'):
                 self._return_by_act(self.p[e.a],'thief',e)

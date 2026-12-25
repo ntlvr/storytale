@@ -50,6 +50,31 @@ class Professions(unittest.TestCase):
         self.assertFalse(w.can_bind(child))
         self.assertFalse(list(w.person_gifts(child)))
 
+    def test_local_training_requires_two_failed_years_and_available_teacher(self):
+        w=self.w
+        x,y=self.adult('hunter'),self.adult('cook')
+        x.spend(x.money)
+        def missed():
+            return w.record('no_trip',x.id,why='shift',reason='supplies',cost=5,dest=1)
+        missed()
+        self.assertFalse(w.apprentice(x,y,'local',missed()))
+        self.year()
+        missed()
+        w.record('work',x.id,why='year',gain=1)
+        prev=missed()
+        self.assertFalse(w.apprentice(x,y,'local',prev))
+        self.year()
+        cause=missed()
+        n=w.apprentice(x,y,'local',cause)
+        self.assertEqual(w.log[n].delta['fee'],0)
+        self.assertEqual(w.log[n].refs[prev],'earlier')
+        self.assertEqual(w.log[n].refs[cause],'cause')
+        self.assertFalse(w.graduate(x,w.lessons[x.id]))
+        self.year()
+        self.assertTrue(w.graduate(x,w.lessons[x.id]))
+        self.assertNotIn(x.id,w.missed_years)
+        self.assertEqual(w.profession(x),'cook')
+
     def test_captivity_interrupts_learning_for_both_parties(self):
         for pupil in (False,True):
             w=self.w
