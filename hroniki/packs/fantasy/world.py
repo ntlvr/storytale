@@ -24,6 +24,7 @@ def record_handlers(world_class):
 
 class World(Choices,Conflict,Simulation):
     person_type = Person
+    field_calendar = False
     daily_log = False  # Архив первой сезонной пробы
 
     def __init__(self,seed,data):
@@ -370,24 +371,37 @@ class World(Choices,Conflict,Simulation):
             if not g.ruler:
                 continue
             self.collect(g)
-            if g.war and self.t-self.log[g.war].t>=self.log[g.war].delta['term']:
-                m=self.record('peace',g.ruler,self.g[g.enemy].ruler,why='truce',refs={g.war:'war'},realm=g.id)
-                self.announce(g,self.g[g.enemy],m)
-                g.enemy=g.war=0
-            # Два последних объединения претендуют на одно самое богатое место.
-            # Другие чаще выбирают богатого соседа. Нужны деньги на поход.
-            if not g.war and g.treasury>=6 and r.random()<.18:
-                rival=(7-g.id if g.id in (3,4) else max(g.rivals,key=lambda j:self.g[j].treasury))
-                other=self.g[rival]
-                if not other.ruler or other.war or other.ruler==g.ruler:
-                    continue
-                g.treasury-=6
-                land=max(self.s.values(),key=lambda s:s.food).id if g.id>=3 else other.seat
-                m=self.record('war',g.ruler,other.ruler,why='land',loc=land,
-                              refs=because((g.office,'title'),(other.office,'title')),term=r.randint(5,21),realm=g.id)
-                g.war=other.war=m
-                g.enemy,other.enemy=rival,g.id
-                self.announce(g,other,m)
+            if not self.field_calendar:
+                self.war_council(g)
+
+    def war_terms(self,g,other):
+        land=max(self.s.values(),key=lambda s:s.food).id if g.id>=3 else other.seat
+        return dict(loc=land)
+
+    def war_council(self,g):
+        if not g.ruler:
+            return
+        if g.war and self.t-self.log[g.war].t>=self.log[g.war].delta['term']:
+            m=self.record('peace',g.ruler,self.g[g.enemy].ruler,why='truce',refs={g.war:'war'},realm=g.id)
+            self.announce(g,self.g[g.enemy],m)
+            g.enemy=g.war=0
+        # Два последних объединения соперничают между собой. Остальные
+        # чаще выбирают богатого соседа. На поход нужны деньги.
+        if not g.war and g.treasury>=6 and self.r.random()<.18:
+            rival=(7-g.id if g.id in (3,4) else max(g.rivals,key=lambda j:self.g[j].treasury))
+            other=self.g[rival]
+            if not other.ruler or other.war or other.ruler==g.ruler:
+                return
+            terms=self.war_terms(g,other)
+            if terms is None:
+                return
+            g.treasury-=6
+            m=self.record('war',g.ruler,other.ruler,why='land',
+                          refs=because((g.office,'title'),(other.office,'title')),
+                          term=self.r.randint(5,21),realm=g.id,**terms)
+            g.war=other.war=m
+            g.enemy,other.enemy=rival,g.id
+            self.announce(g,other,m)
 
     def run(self):
         for self.t in range(self.d.YEARS*4):

@@ -323,6 +323,9 @@ class Work:
             if not owner.beast:
                 v['profession'] = self.profession(owner)
                 self._income(owner,v['paid'])
+                # The price on the order is not the individual payout. Shares
+                # are known only after settlement, not in the event callback.
+                self.paid_shift(owner.id, v['paid'])
 
     record_kinds = {'outfit','magic_forge','join'}
 

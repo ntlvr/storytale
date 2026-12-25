@@ -342,7 +342,10 @@ def hero_line(book,e):
         return (14 if d['rank']==3 else 7 if d['rank']==2 else 3),f'{x} {v("стал",i)} {title}'
     if e.kind=='hero_oath':
         if e.why=='mercy':
-            return 9,f'{x} {v("дал",i)} клятву не убивать людей'
+            vow='не убивать людей'
+            if d.get('forbid_binding'):
+                vow += ' и не подчинять мёртвых'
+            return 9,f'{x} {v("дал",i)} клятву {vow}'
         return 12,f'Сдержав клятву, {x} {v("пощадил",i)} {N(j,"a")}'
     q,b=e.why,d.get('bonus',0)
     if q=='lavish':

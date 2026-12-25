@@ -24,6 +24,8 @@ NAMES = dict(swine=('свинопас','свинопаска'), healer=('лек�
 RITES = {'knight','paladin'}
 MAGIC = {'mage','necromancer'}
 RETURNS = MAGIC | {'thief'}
+# A newly acquired trade gets the same time as before voluntary retraining.
+PRACTICE_TERM = 3*YEAR
 
 
 def configure(pack):
@@ -256,7 +258,7 @@ class Vocations:
             return self._change(x,key,'dubbing',n)
         if key == 'paladin':
             n = self.record('hero_oath',x.id,why='mercy',refs={cause:'rescue'},
-                            binding=True,origin=cause)
+                            binding=True,origin=cause,forbid_binding=True)
             return self._change(x,key,'oath',n,oath=n)
         if key == 'barbarian' and self.log[cause].kind == 'kill':
             return self._change(x,key,'beast',cause)
@@ -386,7 +388,7 @@ class Vocations:
         failed = self.missed_years.get(x.id, ())
         if len(failed)==2 and x.home==x.domicile and self._seek(x,'local',failed[-1]):
             return
-        if not self.adult(x) or c.entry and self.day-self.log[c.entry].day<3*YEAR:
+        if not self.adult(x) or c.entry and self.day-self.log[c.entry].day<PRACTICE_TERM:
             return
         for n,d in self.active_harms(x.id):
             if c.trade in d.trade:
@@ -468,8 +470,74 @@ class Vocations:
         c = x.career if self.profession(x)=='necromancer' else x.learned['necromancer'][0]
         return sum(z.owner==x.id for z in self.risen.values()) < 1+c.rank//50
 
+    def oath_emergency(self, x, need):
+        # The need must be new since the oath and still affect someone close.
+        # A garrison order, an abstract danger or a payment is not a rescue.
+        oath = x.hero.oath
+        if not oath or not need or not need.cause or need.reward:
+            return
+        event = self.log[need.cause]
+        if event.day <= self.log[oath].day or event.loc != x.home:
+            return
+        if need.job=='rescue' and event.kind=='buried':
+            # The job's client is the rescuer. Only those still below are at risk.
+            victims = [i for i in event.affected if self.below.get(i)==event.id]
+        elif need.job=='mend' and need.target and event.kind=='wound':
+            z = self.p[need.target]
+            if z.hurt!=event.id or not self.local(z,x.home) or self.t-event.t>=8:
+                return
+            victims = [z.id]
+        elif (need.job in ('farm','feed') and event.kind=='hunger'
+              and self.s[x.home].famine==event.id):
+            victims = [z.id for z in self.relief_queue(event.id)
+                       if need.job=='farm' or z.id==need.target]
+        else:
+            return
+        kin = self.kin(x)
+        for i in victims:
+            if i!=x.id and self.p[i].alive:
+                if i in kin:
+                    return i,'kin'
+                if i in x.friends:
+                    return i,'friend'
+
+    def bind(self, x, i, cause=0, *, need=None):
+        oath = x.hero.oath
+        if oath:
+            emergency = self.oath_emergency(x,need)
+            if not emergency or need.cause!=cause:
+                return
+        n = super().bind(x,i,cause,need=need)
+        if n and oath:
+            # bind_body has already moved the caster back to necromancy.
+            # This is a breach even when the dead subsequently refuse work.
+            victim,relation = emergency
+            change = x.career.entry
+            self.record('oath_broken',x.id,i,victim,why=need.job,
+                        refs={oath:'oath',cause:'need',n:'binding',change:'consequence'},
+                        relation=relation,consequence='lost_paladin',
+                        old='paladin',new=self.profession(x))
+        return n
+
+    def may_cast(self,x):
+        if self.profession(x)=='mage':
+            return True
+        return (self.known_job(x,'mage') and self.profession(x)!='novice'
+                and self.day-self.log[x.career.entry].day>=PRACTICE_TERM)
+
+    def execute_work(self,s,need,group,p,score,alternatives):
+        # Revalidate the assembled bid before any member spends money or binds
+        # a body. A different bid may have changed an occupation already.
+        for part in group:
+            x = self.p[part.owner]
+            if part.cost and part.kind in SPELLS and not self.may_cast(x):
+                return False
+            if part.kind=='grave' and x.hero.oath and not self.oath_emergency(x,need):
+                return False
+        return super().execute_work(s,need,group,p,score,alternatives)
+
     def spell_offers(self,x,gift):
-        if not self.known_job(x,'mage'):
+        if not self.may_cast(x):
             return
         c = x.career if x.career.key=='mage' else x.learned['mage'][0]
         for j in range(1+int(c.rank>=75)+int(c.rank>=95)):
@@ -490,7 +558,13 @@ class Vocations:
             return 'physical'
         return super().damage_type(x)
 
+    def paid_shift(self, worker, amount):
+        if amount>0:
+            self.missed_years.pop(worker,None)
+
     def _return_by_act(self,x,key,e):
+        if key=='mage' and not self.may_cast(x):
+            return
         if self.profession(x)!=key and self.known_job(x,key):
             self._change(x,key,'return',e.id,effective=e.id)
 
@@ -504,7 +578,7 @@ class Vocations:
             # Two separate years of blocked work, not two trips on the same day.
             # Successful paid work, including a short hire, resets the evidence.
             if e.delta.get('gain'):
-                self.missed_years.pop(e.a,None)
+                self.paid_shift(e.a,e.delta['gain'])
             elif ((e.kind=='no_trip' and e.why in ('work','shift') and e.delta['reason']=='supplies')
                   or (e.kind=='work' and e.why=='year' and e.delta.get('payer_kind')=='market')):
                 missed = self.missed_years.setdefault(e.a,[])

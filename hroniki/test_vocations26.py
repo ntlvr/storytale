@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from engine.model import Goal
 from engine.runtime import YEAR
-from packs.fantasy.arts import Need, SPELLS
+from packs.fantasy.arts import Need, Offer, SPELLS
 from packs.fantasy.courage21 import world
 from packs.fantasy.russian import Reader
 from packs.fantasy.vocations26 import JOBS
@@ -112,14 +112,112 @@ class Professions(unittest.TestCase):
         self.assertEqual(w.job_at(x,before),JOBS['mage'])
         self.assertEqual(Reader(w).role(x.id,0,before),'маг')
         self.assertEqual(Reader(w).role(x.id,0,len(w.log)-1),'повар')
-        spells=[o for o in w.person_gifts(x) if o.kind in SPELLS and o.cost]
+        # A new graduate cannot accidentally abandon the new trade via a
+        # stale bid. A charmed object does not count as using the old craft.
+        def spells_now():
+            return [o for o in w.person_gifts(x) if o.kind in SPELLS and o.cost]
+        self.assertFalse(spells_now())
+        stale=Offer(x.id,x.id,'force',{'force':5},cost=w.d.JOB_PAY)
+        funds=x.money
+        self.assertIs(w.execute_work(w.s[x.home],Need('mine',50),[stale],stale.powers,55,{}),False)
+        self.assertEqual(x.money,funds)
+        free=Offer(x.id,x.id,'runes',{'ward':3},name='оберег')
+        item_use=w.execute_work(w.s[x.home],Need('guard',60,y.id),[free],free.powers,55,{})
+        self.assertTrue(item_use)
+        self.assertEqual(w.job_at(x,item_use),JOBS['cook'])
+        self.assertEqual(w.profession(x),'cook')
+        self.year()
+        self.year()
+        self.assertFalse(spells_now())
+        self.year()
+        spells=spells_now()
         self.assertEqual(len(spells),3)
         self.assertEqual(w.profession(x),'cook')
         o=spells[0]
-        w.execute_work(w.s[x.home],Need('guard',60,target=y.id),[o],o.powers,60,{})
+        spell=w.execute_work(w.s[x.home],Need('guard',60,target=y.id),[o],o.powers,60,{})
         self.assertEqual((w.profession(x),x.career.rank,x.skills[:2]),('mage',96,old))
-        proof=next(e for e in w.log[1:] if e.kind=='magic_work' and e.a==x.id)
-        self.assertEqual(w.job_at(x,proof.id),JOBS['mage'])
+        self.assertEqual(w.log[spell].kind,'magic_work')
+        self.assertEqual(w.job_at(x,spell),JOBS['mage'])
+
+    def test_magic_income_only_after_settlement_per_worker(self):
+        w=self.w
+        x,y=self.adult('mage'),self.adult('mage')
+        site=w.s[x.home]
+        for z in (x,y):
+            w.record('no_trip',z.id,why='shift',reason='supplies',cost=5,dest=1)
+        self.year()
+        for z in (x,y):
+            w.record('no_trip',z.id,why='shift',reason='supplies',cost=5,dest=1)
+        self.assertEqual(len(w.missed_years[x.id]),2)
+        # If the only coin goes to y, x cannot claim a sale based on the
+        # team's total bill. An unpaid rescue also leaves the history intact.
+        team=[dict(owner=z.id,wage=0) for z in (x,y)]
+        n=w.record('wish',x.id,why='rich')
+        w.settle_order(site,Need('mine',50,reward=1),team,n)
+        self.assertEqual([v['paid'] for v in team],[0,1])
+        self.assertNotIn(y.id,w.missed_years)
+        self.assertEqual(len(w.missed_years[x.id]),2)
+        o=Offer(x.id,x.id,'force',{'force':5},cost=w.d.JOB_PAY)
+        w.execute_work(site,Need('guard',60,y.id),[o],o.powers,60,{})
+        self.assertEqual(len(w.missed_years[x.id]),2)
+        self.year()
+        w.execute_work(site,Need('mine',50,reward=20),[o],o.powers,60,{})
+        self.assertNotIn(x.id,w.missed_years)
+
+    def sworn_former_necromancer(self):
+        w=self.w
+        x=self.adult('necromancer')
+        y=self.adult('cook')
+        x.children.append(y.id)
+        origin=w.record('ransom',x.id,y.id,why='save')
+        self.assertTrue(w._admit(x,'paladin',origin))
+        self.assertTrue(w.log[x.hero.oath].delta['forbid_binding'])
+        body=self.adult('healer')
+        grave=w.record('natural',body.id,why='age',dead=body.id)
+        w.die(body,grave)
+        return x,y,body,Offer(body.id,x.id,'grave',w.bodily(body),grave,w.d.JOB_PAY)
+
+    def test_oath_blocks_a_job_and_does_not_consume_money_or_grave(self):
+        w=self.w
+        x,y,body,o=self.sworn_former_necromancer()
+        funds=x.money
+        cause=w.record('war',x.id,y.id,why='land',realm=x.clan)
+        self.assertFalse(w.bind(x,body.id,cause))
+        for _ in range(2):
+            self.assertIs(w.execute_work(w.s[x.home],Need('guard',90,y.id,cause),
+                                         [o],o.powers,60,{}),False)
+            self.year()
+        self.assertEqual((w.profession(x),x.money),('paladin',funds))
+        self.assertTrue(w.available_grave(body.id,x.home))
+        self.assertFalse(w.hits['oath_broken'])
+
+    def test_violating_oath_requires_new_real_peril_and_records_loss(self):
+        w=self.w
+        x,y,body,o=self.sworn_former_necromancer()
+        oath=x.hero.oath
+        def wound():
+            y.hurt=w.record('wound',y.id,x.id,why='duel',injured=y.id)
+            return Need('mend',70,y.id,y.hurt)
+        need=wound()
+        self.assertFalse(w.bind(x,body.id,need.cause,need=need))
+        self.year()
+        need=wound()
+        x.children.remove(y.id)
+        self.assertFalse(w.bind(x,body.id,need.cause,need=need))
+        x.children.append(y.id)
+        y.hurt=0
+        self.assertFalse(w.bind(x,body.id,need.cause,need=need))
+        y.hurt=need.cause
+        w.execute_work(w.s[x.home],need,[o],o.powers,60,{})
+        violation,=[e for e in w.log[1:] if e.kind=='oath_broken']
+        self.assertEqual((violation.a,violation.b,violation.c,violation.why),
+                         (x.id,body.id,y.id,'mend'))
+        self.assertEqual(violation.refs[oath],'oath')
+        self.assertEqual(violation.refs[need.cause],'need')
+        self.assertEqual(violation.refs[x.career.entry],'consequence')
+        self.assertEqual(violation.refs[w.risen[body.id].source],'binding')
+        self.assertEqual(violation.delta['consequence'],'lost_paladin')
+        self.assertEqual((w.profession(x),x.hero.oath),('necromancer',0))
 
     def test_thief_returns_only_on_success(self):
         w=self.w

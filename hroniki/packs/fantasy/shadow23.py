@@ -56,6 +56,7 @@ def degree(p):
 class Shadow:
     def __init__(self,seed,**kw):
         self.field_rng=Random(f'fields/{seed}')
+        self.field_calendar=self.stage==26
         self.shadow_seconds=self.decision_seconds=0.
         self.provinces={}
         self.rolls=[]
@@ -259,6 +260,37 @@ class Shadow:
         self.armies[u.id]=u
         return u
 
+    def recruiting_lands(self,group):
+        return [p for p in self.provinces.values() if p.realm==group.id and not p.master]
+
+    def levy_size(self,available,request=0):
+        want=request or int(available*self.field_rng.uniform(.085,.185))
+        return want if available>=400 and want>=140 else 0
+
+    def campaign_site(self,other):
+        return max((p for p in self.recruiting_lands(other) if p.loc!=other.seat),
+                   key=lambda q:q.money+q.people,default=None)
+
+    def war_terms(self,g,other):
+        if not self.field_calendar:
+            return super().war_terms(g,other)
+        # No levy, fee or public decree until both sides can actually fight.
+        target=self.campaign_site(other)
+        if not target:
+            return
+        levies=[]
+        for side in (g,other):
+            u=self.field_hosts.get(side.id)
+            if u and u.size and u.owner==side.ruler:
+                levies.append(0)  # The standing host needs no fresh recruits.
+                continue
+            available=sum(p.people for p in self.recruiting_lands(side))
+            size=self.levy_size(available)
+            if not size:
+                return
+            levies.append(size)
+        return dict(loc=target.loc,levies=levies)
+
     def muster(self,group,cause,request=0):
         if not group.ruler:
             return None
@@ -267,10 +299,10 @@ class Shadow:
             return u
         if u and u.size:
             self.dismiss(u,'succession',cause)
-        lands=[p for p in self.provinces.values() if p.realm==group.id and not p.master]
+        lands=self.recruiting_lands(group)
         available=sum(p.people for p in lands)
-        want=request or int(available*self.field_rng.uniform(.085,.185))
-        if available<400 or want<140:
+        want=self.levy_size(available,request)
+        if not want:
             return None
         u=self.new_host(group.ruler,group.id,group.seat)
         self.field_hosts[group.id]=u
@@ -467,6 +499,10 @@ class Shadow:
     def war_round(self):
         active={self.provinces[self.front_open.goal].realm} if self.front_open else set()
         for g in self.g.values():
+            # Decide and mobilize together. Nobody can capture the target or
+            # displace a crown between the check and departure of the hosts.
+            if self.field_calendar:
+                self.war_council(g)
             if not g.war or self.log[g.war].delta['realm']!=g.id:
                 continue
             other=self.g[g.enemy]
@@ -475,15 +511,15 @@ class Shadow:
             active.update((g.id,other.id))
             if g.war in self.campaigns:
                 continue
-            u,v=(self.muster(t,g.war) for t in (g,other))
+            requests=self.log[g.war].delta.get('levies',(0,0))
+            u,v=(self.muster(t,g.war,r) for t,r in zip((g,other),requests))
             if not u or not v:
                 continue
             for host in (u,v):
                 self.upkeep_host(host)
-            region=[p for p in self.provinces.values() if p.realm==other.id and not p.master and p.loc!=other.seat]
-            if not region:
+            p=self.campaign_site(other)
+            if not p:
                 continue
-            p=max(region,key=lambda q:q.money+q.people)
             n=self.battle23(u,v,p,g.war)
             if n:
                 self.campaigns[g.war]=n

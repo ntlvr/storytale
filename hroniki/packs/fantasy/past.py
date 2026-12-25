@@ -297,7 +297,7 @@ class PastMixin:
         ready=[]
         for o in group:
             if o.kind=='grave':
-                source=self.bind(self.p[o.owner],o.worker,need.cause)
+                source=self.bind(self.p[o.owner],o.worker,need.cause,need=need)
                 if not source:
                     return False
                 self.leases[o.owner]=self.day+SEASON

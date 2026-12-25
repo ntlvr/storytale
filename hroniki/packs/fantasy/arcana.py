@@ -77,7 +77,7 @@ class ArcanaMixin:
             force=max(1,force-2)
         return {'force':force,x.career.trade:x.career.rank}
 
-    def bind(self,x,i,cause=0):
+    def bind(self,x,i,cause=0,*,need=None):
         loc=x.home
         if not self.can_bind(x) or not self.available_grave(i,loc):
             return
@@ -343,7 +343,7 @@ class ArcanaMixin:
             kind=o.kind
             source=o.source
             if kind=='grave':
-                source=self.bind(x,i,need.cause)
+                source=self.bind(x,i,need.cause,need=need)
                 assert source
                 self.leases[x.id]=self.day+SEASON
                 kind='dead'
