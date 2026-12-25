@@ -1,0 +1,12 @@
+<style>
+.show-ids #book time{display:block;grid-column:2;text-align:left;padding:0;font-size:12px}
+#ids{font-size:13px;gap:5px;color:var(--forest);margin-left:auto;padding:4px 7px;border-radius:4px}
+#ids[aria-pressed=true]{background:var(--forest);color:var(--paper)}
+.guide{flex-wrap:wrap}
+</style>
+<script>
+const ids=el('button','','№ событий');
+ids.id='ids';ids.setAttribute('aria-pressed','false');
+ids.onclick=()=>ids.setAttribute('aria-pressed',String(document.body.classList.toggle('show-ids')));
+document.querySelector('.guide').append(ids);
+</script>

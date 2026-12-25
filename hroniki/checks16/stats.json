@@ -1,0 +1,103 @@
+[
+  {
+    "total": 0.22991630004253238,
+    "eligible": 15,
+    "rejected": {
+      "consequences/no_conflict": 2,
+      "consequences/loose_opening": 1,
+      "crossings/biography": 1
+    },
+    "motifs": 10,
+    "counts": {
+      "consequences": 2,
+      "service": 5,
+      "bargains": 4,
+      "crossings": 4
+    },
+    "seed": 3454,
+    "years": 100,
+    "events": 152402,
+    "sha256": "aa917428a99596bb15a15733d3288095e5d27d40b3bd180f4981c18fce4fbe56",
+    "round14": "aa917428a99596bb15a15733d3288095e5d27d40b3bd180f4981c18fce4fbe56",
+    "simulation": 6.41344009997556,
+    "selected": {
+      "consequences": 2,
+      "service": 2,
+      "crossings": 1
+    },
+    "lengths": [
+      10,
+      6,
+      8,
+      8,
+      8
+    ]
+  },
+  {
+    "total": 0.23111860000062734,
+    "eligible": 17,
+    "rejected": {
+      "consequences/loose_opening": 2,
+      "service/biography": 1
+    },
+    "motifs": 13,
+    "counts": {
+      "consequences": 1,
+      "crossings": 4,
+      "bargains": 6,
+      "service": 6
+    },
+    "seed": 31415,
+    "years": 100,
+    "events": 148118,
+    "sha256": "1c1211fe4716f4bfaf3b952524869f35463675204d8227a536f3c88bcef45736",
+    "round14": "1c1211fe4716f4bfaf3b952524869f35463675204d8227a536f3c88bcef45736",
+    "simulation": 7.228644199960399,
+    "selected": {
+      "crossings": 3,
+      "bargains": 1,
+      "service": 1,
+      "consequences": 1
+    },
+    "lengths": [
+      7,
+      11,
+      9,
+      10,
+      8,
+      11
+    ]
+  },
+  {
+    "total": 0.15715819998877123,
+    "eligible": 8,
+    "rejected": {
+      "consequences/disconnected": 1,
+      "consequences/loose_opening": 2,
+      "service/biography": 1
+    },
+    "motifs": 5,
+    "counts": {
+      "crossings": 3,
+      "consequences": 1,
+      "bargains": 3,
+      "service": 1
+    },
+    "seed": 67,
+    "years": 100,
+    "events": 148787,
+    "sha256": "491e22ce4f7191caaf540278eb4175a909153cfbae43cc079cf3f3f27e6893b6",
+    "round14": "491e22ce4f7191caaf540278eb4175a909153cfbae43cc079cf3f3f27e6893b6",
+    "simulation": 7.125615400029346,
+    "selected": {
+      "bargains": 1,
+      "crossings": 1,
+      "service": 1
+    },
+    "lengths": [
+      6,
+      11,
+      9
+    ]
+  }
+]

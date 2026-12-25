@@ -1,0 +1,8533 @@
+{
+  "info": {
+    "seed": 1,
+    "stage": 4,
+    "sha256": "44a5458fa8d8d30644d7c5778935196f0c36585647d3cb5262c427606d8f0c59",
+    "arcs": 444,
+    "goals": {
+      "avenge": 44,
+      "grain": 101,
+      "hunt": 10,
+      "master": 173,
+      "escape": 38,
+      "save": 78
+    },
+    "types": {
+      "0": 969,
+      "2": 110,
+      "1": 277,
+      "3": 28
+    },
+    "peaceful": 0,
+    "bloodless": 3,
+    "events": {
+      "awaken": 91,
+      "wish": 1721,
+      "hunger": 524,
+      "born": 884,
+      "natural": 496,
+      "inherit": 857,
+      "crown": 41,
+      "tax": 500,
+      "war": 35,
+      "proclaim": 2363,
+      "send": 6185,
+      "practice": 4317,
+      "depart": 15912,
+      "outfit": 2256,
+      "dispatch": 1233,
+      "work": 862,
+      "buy": 553,
+      "deny": 1133,
+      "peril": 600,
+      "marry": 464,
+      "serve": 854,
+      "need": 193,
+      "attack": 1729,
+      "aid": 786,
+      "win": 1729,
+      "wound": 237,
+      "study": 118,
+      "capture": 323,
+      "letter": 2851,
+      "rob": 25,
+      "spare": 310,
+      "fame": 85,
+      "land": 164,
+      "leg": 30150,
+      "arrive": 15356,
+      "post_leg": 21472,
+      "miss": 555,
+      "move": 493,
+      "bounty": 78,
+      "summons": 119,
+      "freight_leg": 1867,
+      "delivery": 1230,
+      "ask": 268,
+      "kill": 518,
+      "news": 2183,
+      "take": 42,
+      "relay": 2988,
+      "trade": 21,
+      "conquer": 6,
+      "vow": 444,
+      "blood_feud": 45,
+      "plan": 588,
+      "join": 145,
+      "no_trip": 1295,
+      "undelivered_news": 17,
+      "choice": 160,
+      "feather": 200,
+      "release": 89,
+      "reckoning": 444,
+      "leave": 145,
+      "free": 66,
+      "revive": 84,
+      "prize": 78,
+      "ransom": 181,
+      "treat": 165,
+      "bargain": 26,
+      "rebirth": 18,
+      "decline": 425,
+      "pass": 25,
+      "share": 7,
+      "doubt": 70,
+      "obsession": 33,
+      "bribe": 51,
+      "tuition": 2137,
+      "aftermath": 444,
+      "hire": 457,
+      "donate": 199,
+      "bond_promise": 103,
+      "breach": 17,
+      "kept_word": 58,
+      "turn": 41,
+      "granary": 991,
+      "sacrifice": 7,
+      "shelter": 7,
+      "resolve": 64,
+      "blight": 5,
+      "peace": 68,
+      "sale": 50,
+      "attachment": 227,
+      "make": 38,
+      "protect": 36,
+      "thaw": 4,
+      "plague": 52,
+      "cure": 70,
+      "pursuit": 25,
+      "repair": 17,
+      "family_call": 68,
+      "drop": 20,
+      "delay": 500,
+      "lapsed_word": 30,
+      "refund": 17,
+      "broken_word": 15,
+      "foal": 11,
+      "survive": 2,
+      "legacy": 6,
+      "foster": 3,
+      "undelivered": 3,
+      "renounce": 9,
+      "bequest": 7,
+      "borrow": 12,
+      "veil": 5,
+      "rest": 4,
+      "settle": 11,
+      "bequest_vow": 2,
+      "reflect": 2,
+      "unlock": 1,
+      "apprentice_heir": 1,
+      "succession": 2,
+      "smelt": 1,
+      "commission": 1,
+      "last_coin": 1
+    },
+    "lengths": {
+      "8": 41,
+      "9": 33,
+      "12": 12,
+      "7": 48,
+      "3": 27,
+      "11": 17,
+      "4": 71,
+      "6": 66,
+      "16": 3,
+      "5": 70,
+      "15": 3,
+      "22": 1,
+      "14": 13,
+      "13": 12,
+      "19": 5,
+      "10": 12,
+      "21": 2,
+      "17": 4,
+      "18": 2,
+      "24": 1,
+      "20": 1
+    },
+    "text_no_kill": 4,
+    "text_no_battle": 3,
+    "motifs": {
+      "Чужое дело": 21,
+      "Десять лет пути": 77,
+      "Несбывшаяся мечта": 173,
+      "Ирония судьбы": 23,
+      "Самопожертвование": 6,
+      "Сдержанное слово": 29,
+      "Две стороны спасения": 6,
+      "Предательство": 14,
+      "Желание джинну": 1,
+      "Отказ ради близкого": 10,
+      "Новый плен": 4,
+      "Возвращённый долг": 1,
+      "Отложенное последствие": 3,
+      "Чужой выбор": 1,
+      "Преемник": 4,
+      "Цена победы": 2,
+      "Ложное обвинение": 3,
+      "Расплата за убийство": 5
+    },
+    "pairs": 22,
+    "woven": 0
+  },
+  "books": [
+    {
+      "number": 1,
+      "vow": 1161,
+      "cause": 1160,
+      "hero": 420,
+      "dream": "avenge",
+      "names": {
+        "420": "Горана",
+        "418": "Аряна",
+        "1": "Курт",
+        "417": "Верас"
+      },
+      "status": "done",
+      "cards": [
+        [
+          1161,
+          "Узнав о гибели Аряны, знахарка Горана мечтала отомстить Курту."
+        ],
+        [
+          1162,
+          "Горана поклялась отомстить Курту."
+        ],
+        [
+          1231,
+          "Верас выступил без платы ради родни."
+        ],
+        [
+          1426,
+          "На дорогу Горана потратила 9 монет."
+        ],
+        [
+          1494,
+          "Верас вступил в бой за Горану."
+        ],
+        [
+          1495,
+          "Горана победила Курта в бою."
+        ],
+        [
+          1624,
+          "Горана убила Курта."
+        ],
+        [
+          3986,
+          "Год спустя Горана на свободе. При себе — 41 монета."
+        ]
+      ],
+      "text_no_kill": false,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 1,
+      "tags": [],
+      "cross": null,
+      "related": [],
+      "dates": [
+        52,
+        52,
+        60,
+        90,
+        99,
+        99,
+        120,
+        480
+      ],
+      "proof": [
+        892,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1090,
+        1159,
+        1160,
+        1161,
+        1162,
+        1230,
+        1231,
+        1424,
+        1425,
+        1426,
+        1427,
+        1488,
+        1489,
+        1491,
+        1492,
+        1493,
+        1494,
+        1495,
+        1496,
+        1500,
+        1624,
+        3986
+      ],
+      "evidence": [
+        {
+          "id": 892,
+          "t": 0,
+          "loc": 24,
+          "kind": "depart",
+          "a": 418,
+          "b": 1,
+          "c": 0,
+          "why": "rule",
+          "refs": {
+            "228": "motive"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 0,
+            "mode": "foot",
+            "route": [
+              24,
+              0
+            ],
+            "estimate": 13,
+            "paid": 13,
+            "subsidy": 0
+          },
+          "affected": [],
+          "day": 30
+        },
+        {
+          "id": 1081,
+          "t": 0,
+          "loc": 0,
+          "kind": "leg",
+          "a": 418,
+          "b": 0,
+          "c": 0,
+          "why": "rule",
+          "refs": {
+            "892": "road"
+          },
+          "delta": {
+            "journey": 892,
+            "origin": 24,
+            "days": 13
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1082,
+          "t": 0,
+          "loc": 0,
+          "kind": "arrive",
+          "a": 418,
+          "b": 0,
+          "c": 0,
+          "why": "rule",
+          "refs": {
+            "1081": "road"
+          },
+          "delta": {
+            "journey": 892,
+            "dest": 0,
+            "days": 13,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1083,
+          "t": 0,
+          "loc": 0,
+          "kind": "attack",
+          "a": 418,
+          "b": 1,
+          "c": 0,
+          "why": "rule",
+          "refs": {
+            "228": "motive",
+            "1082": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "rule",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1084,
+          "t": 0,
+          "loc": 0,
+          "kind": "aid",
+          "a": 3,
+          "b": 1,
+          "c": 418,
+          "why": "bond",
+          "refs": {
+            "1083": "contest"
+          },
+          "delta": {
+            "side": 1
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1085,
+          "t": 0,
+          "loc": 0,
+          "kind": "win",
+          "a": 1,
+          "b": 418,
+          "c": 0,
+          "why": "rule",
+          "refs": {
+            "1083": "contest",
+            "1084": "support"
+          },
+          "delta": {
+            "left": 3.17125,
+            "right": 19.549500000000002,
+            "probability": 0.025639486755335887,
+            "roll": 0.506692452177436,
+            "attacker": 418,
+            "winner": 1,
+            "hits": [
+              {
+                "actor": 418,
+                "target": 1,
+                "damage": "physical",
+                "attack": 4.25,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 0,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.59,
+                "net": 3.17125
+              },
+              {
+                "actor": 1,
+                "target": 418,
+                "damage": "physical",
+                "attack": 5.25,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.35,
+                "net": 4.82125
+              },
+              {
+                "actor": 3,
+                "target": 418,
+                "damage": "magic",
+                "attack": 8.792857142857143,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 2,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.195,
+                "block": 0.35,
+                "net": 6.72825
+              }
+            ]
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1086,
+          "t": 0,
+          "loc": 0,
+          "kind": "kill",
+          "a": 1,
+          "b": 418,
+          "c": 0,
+          "why": "rule",
+          "refs": {
+            "1085": "blow"
+          },
+          "delta": {
+            "dead": 418
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1090,
+          "t": 0,
+          "loc": 0,
+          "kind": "send",
+          "a": 206,
+          "b": 420,
+          "c": 0,
+          "why": "notice",
+          "refs": {
+            "1086": "report"
+          },
+          "delta": {
+            "fact": 1086,
+            "channel": "rumor",
+            "claim": 1,
+            "receiver": 420,
+            "clan": 0,
+            "address": -1,
+            "delay": 0,
+            "carrier": "word",
+            "letter": ""
+          },
+          "affected": [],
+          "day": 43
+        },
+        {
+          "id": 1159,
+          "t": 0,
+          "loc": 4,
+          "kind": "post_leg",
+          "a": 206,
+          "b": 420,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "1090": "chain"
+          },
+          "delta": {
+            "fact": 1086,
+            "origin": 0,
+            "claim": 1
+          },
+          "affected": [],
+          "day": 52
+        },
+        {
+          "id": 1160,
+          "t": 0,
+          "loc": 4,
+          "kind": "news",
+          "a": 420,
+          "b": 1,
+          "c": 418,
+          "why": "rumor",
+          "refs": {
+            "1086": "report",
+            "1159": "chain"
+          },
+          "delta": {
+            "fact": 1086,
+            "true": 1,
+            "belief": 1,
+            "original": 1,
+            "speaker": 206,
+            "confidence": 55,
+            "accepted": true,
+            "changed": false,
+            "age": 9,
+            "mirror": "",
+            "place": 0
+          },
+          "affected": [],
+          "day": 52
+        },
+        {
+          "id": 1161,
+          "t": 0,
+          "loc": 4,
+          "kind": "vow",
+          "a": 420,
+          "b": 1,
+          "c": 418,
+          "why": "avenge",
+          "refs": {
+            "1160": "cause"
+          },
+          "delta": {
+            "drive": "justice",
+            "value": 92,
+            "intensity": 86,
+            "impressions": 1,
+            "age": 14,
+            "coins": 50,
+            "rank": 0
+          },
+          "affected": [],
+          "day": 52
+        },
+        {
+          "id": 1162,
+          "t": 0,
+          "loc": 4,
+          "kind": "blood_feud",
+          "a": 420,
+          "b": 1,
+          "c": 418,
+          "why": "loss",
+          "refs": {
+            "1160": "cause"
+          },
+          "delta": {
+            "origin_vow": 0,
+            "goal": 1160
+          },
+          "affected": [],
+          "day": 52
+        },
+        {
+          "id": 1230,
+          "t": 0,
+          "loc": 4,
+          "kind": "plan",
+          "a": 420,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1161": "vow",
+            "1162": "previous"
+          },
+          "delta": {
+            "method": "recruit",
+            "force": 5.1499999999999995,
+            "enemy": 5.25
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 1231,
+          "t": 0,
+          "loc": 4,
+          "kind": "join",
+          "a": 420,
+          "b": 417,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1161": "vow",
+            "1230": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 71,
+            "loyalty": 48,
+            "score": 123,
+            "veto": false,
+            "share": true,
+            "capacity": 1,
+            "terms": {
+              "muster": 28,
+              "risk": 10,
+              "march": 72,
+              "food": 18
+            },
+            "quote": 128,
+            "days": 9,
+            "available": 17,
+            "reserve": 18,
+            "blocked": false,
+            "volunteer": true,
+            "bond": "family",
+            "leader_before": 50,
+            "member_before": 223,
+            "leader_after": 50,
+            "member_after": 223
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 1424,
+          "t": 1,
+          "loc": 4,
+          "kind": "plan",
+          "a": 420,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1161": "vow",
+            "1231": "previous"
+          },
+          "delta": {
+            "method": "road",
+            "days": 9,
+            "place": 0
+          },
+          "affected": [],
+          "day": 90
+        },
+        {
+          "id": 1425,
+          "t": 1,
+          "loc": 4,
+          "kind": "choice",
+          "a": 420,
+          "b": 1,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1161": "vow",
+            "1424": "previous"
+          },
+          "delta": {
+            "action": "avenge",
+            "wealth": 50,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 90
+        },
+        {
+          "id": 1426,
+          "t": 1,
+          "loc": 4,
+          "kind": "depart",
+          "a": 420,
+          "b": 1,
+          "c": 418,
+          "why": "avenge",
+          "refs": {
+            "1160": "motive",
+            "1161": "vow",
+            "1425": "decision"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 0,
+            "mode": "foot",
+            "route": [
+              4,
+              0
+            ],
+            "estimate": 9,
+            "paid": 9,
+            "subsidy": 0
+          },
+          "affected": [],
+          "day": 90
+        },
+        {
+          "id": 1427,
+          "t": 1,
+          "loc": 4,
+          "kind": "depart",
+          "a": 417,
+          "b": 420,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "1426": "escort",
+            "1231": "company"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 0,
+            "mode": "foot",
+            "route": [
+              4,
+              0
+            ],
+            "estimate": 9,
+            "paid": 9,
+            "subsidy": 0
+          },
+          "affected": [],
+          "day": 90
+        },
+        {
+          "id": 1488,
+          "t": 1,
+          "loc": 0,
+          "kind": "leg",
+          "a": 420,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1426": "road"
+          },
+          "delta": {
+            "journey": 1426,
+            "origin": 4,
+            "days": 9
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1489,
+          "t": 1,
+          "loc": 0,
+          "kind": "leg",
+          "a": 417,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "1427": "road",
+            "1488": "escort"
+          },
+          "delta": {
+            "journey": 1427,
+            "origin": 4,
+            "days": 9
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1491,
+          "t": 1,
+          "loc": 0,
+          "kind": "arrive",
+          "a": 417,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "1489": "road"
+          },
+          "delta": {
+            "dest": 0,
+            "journey": 1427,
+            "days": 9,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1492,
+          "t": 1,
+          "loc": 0,
+          "kind": "arrive",
+          "a": 420,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1488": "road"
+          },
+          "delta": {
+            "journey": 1426,
+            "dest": 0,
+            "days": 9,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1493,
+          "t": 1,
+          "loc": 0,
+          "kind": "attack",
+          "a": 420,
+          "b": 1,
+          "c": 418,
+          "why": "avenge",
+          "refs": {
+            "1160": "motive",
+            "1161": "vow",
+            "1425": "decision",
+            "1492": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "avenge",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1494,
+          "t": 1,
+          "loc": 0,
+          "kind": "aid",
+          "a": 417,
+          "b": 420,
+          "c": 1,
+          "why": "company",
+          "refs": {
+            "1493": "contest",
+            "1231": "company"
+          },
+          "delta": {
+            "side": 420
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1495,
+          "t": 1,
+          "loc": 0,
+          "kind": "win",
+          "a": 420,
+          "b": 1,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1493": "contest",
+            "1494": "support"
+          },
+          "delta": {
+            "left": 10.8899,
+            "right": 5.25,
+            "probability": 0.8114126360621372,
+            "roll": 0.0137882733189445,
+            "attacker": 420,
+            "winner": 420,
+            "hits": [
+              {
+                "actor": 420,
+                "target": 1,
+                "damage": "magic",
+                "attack": 5.1499999999999995,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.13999999999999999,
+                "net": 4.9327499999999995
+              },
+              {
+                "actor": 417,
+                "target": 1,
+                "damage": "magic",
+                "attack": 6.19,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.13999999999999999,
+                "net": 5.95715
+              },
+              {
+                "actor": 1,
+                "target": 420,
+                "damage": "physical",
+                "attack": 5.25,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 5.25
+              }
+            ]
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1496,
+          "t": 1,
+          "loc": 0,
+          "kind": "kill",
+          "a": 420,
+          "b": 1,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1495": "blow"
+          },
+          "delta": {
+            "dead": 1
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1500,
+          "t": 1,
+          "loc": 0,
+          "kind": "inherit",
+          "a": 3,
+          "b": 1,
+          "c": 0,
+          "why": "estate",
+          "refs": {
+            "1496": "dead"
+          },
+          "delta": {
+            "coins": 85
+          },
+          "affected": [],
+          "day": 99
+        },
+        {
+          "id": 1624,
+          "t": 1,
+          "loc": 0,
+          "kind": "reckoning",
+          "a": 420,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1496": "result",
+            "1161": "vow",
+            "1425": "previous"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 0,
+            "rank": 0,
+            "money": 32
+          },
+          "affected": [],
+          "day": 120
+        },
+        {
+          "id": 3986,
+          "t": 5,
+          "loc": 4,
+          "kind": "aftermath",
+          "a": 420,
+          "b": 420,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "1161": "vow",
+            "1624": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 41,
+            "rank": 2,
+            "pupils": 0,
+            "children": 0,
+            "crop": 14,
+            "hungry": 0,
+            "people": 11,
+            "estate": 0,
+            "opponent": false,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 480
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "vow": 2409,
+      "cause": 1241,
+      "hero": 187,
+      "dream": "avenge",
+      "names": {
+        "187": "Ратман",
+        "185": "Далвин",
+        "186": "Дорена",
+        "486": "Беняна"
+      },
+      "status": "done",
+      "cards": [
+        [
+          2409,
+          "Узнав о гибели Далвина, Ратман мечтал отомстить троллю."
+        ],
+        [
+          2531,
+          "Дорена выступила без платы ради родни."
+        ],
+        [
+          2952,
+          "Беняна отказала Ратману в помощи."
+        ],
+        [
+          2953,
+          "Ратман нанял алхимичку за 50 монет."
+        ],
+        [
+          3392,
+          "Дорена вступила в бой за Ратмана."
+        ],
+        [
+          3393,
+          "Алхимичка вступила в бой за Ратмана."
+        ],
+        [
+          3394,
+          "Ратман победил тролля в бою."
+        ],
+        [
+          3735,
+          "Ратман убил тролля."
+        ],
+        [
+          6090,
+          "Ратман раздал спутникам 470 монет из награды."
+        ]
+      ],
+      "text_no_kill": false,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 2,
+      "tags": [
+        "Чужое дело"
+      ],
+      "cross": null,
+      "related": [],
+      "dates": [
+        360,
+        360,
+        390,
+        390,
+        420,
+        420,
+        420,
+        450,
+        810
+      ],
+      "proof": [
+        431,
+        432,
+        1236,
+        1237,
+        1238,
+        1240,
+        1241,
+        2409,
+        2530,
+        2531,
+        2952,
+        2953,
+        3389,
+        3390,
+        3391,
+        3392,
+        3393,
+        3394,
+        3395,
+        3396,
+        3397,
+        3398,
+        3735,
+        6090
+      ],
+      "evidence": [
+        {
+          "id": 431,
+          "t": 0,
+          "loc": 21,
+          "kind": "peril",
+          "a": 519,
+          "b": 486,
+          "c": 0,
+          "why": "toll",
+          "refs": {
+            "128": "history"
+          },
+          "delta": {
+            "level": 1,
+            "previous": 1,
+            "amount": 1
+          },
+          "affected": [],
+          "day": 8
+        },
+        {
+          "id": 432,
+          "t": 0,
+          "loc": 21,
+          "kind": "bounty",
+          "a": 83,
+          "b": 519,
+          "c": 0,
+          "why": "troll",
+          "refs": {
+            "431": "peril"
+          },
+          "delta": {
+            "reward": 680,
+            "realm": 4
+          },
+          "affected": [],
+          "day": 8
+        },
+        {
+          "id": 1236,
+          "t": 0,
+          "loc": 21,
+          "kind": "attack",
+          "a": 185,
+          "b": 519,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "433": "motive"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 1237,
+          "t": 0,
+          "loc": 21,
+          "kind": "win",
+          "a": 519,
+          "b": 185,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "1236": "contest"
+          },
+          "delta": {
+            "left": 6.34,
+            "right": 9.11812,
+            "probability": 0.3259039838438498,
+            "roll": 0.7315646409789714,
+            "attacker": 185,
+            "winner": 519,
+            "hits": [
+              {
+                "actor": 185,
+                "target": 519,
+                "damage": "magic",
+                "attack": 6.34,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 6.34
+              },
+              {
+                "actor": 519,
+                "target": 185,
+                "damage": "physical",
+                "attack": 9.35,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "кольчуга",
+                "defense": 0,
+                "resist": 0.024800000000000003,
+                "block": 0,
+                "net": 9.11812
+              }
+            ]
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 1238,
+          "t": 0,
+          "loc": 21,
+          "kind": "kill",
+          "a": 519,
+          "b": 185,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "1237": "blow"
+          },
+          "delta": {
+            "dead": 185
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 1240,
+          "t": 0,
+          "loc": 21,
+          "kind": "news",
+          "a": 187,
+          "b": 519,
+          "c": 185,
+          "why": "witness",
+          "refs": {
+            "1238": "report"
+          },
+          "delta": {
+            "fact": 1238,
+            "true": 519,
+            "belief": 519,
+            "original": 519,
+            "speaker": 187,
+            "confidence": 100,
+            "accepted": true,
+            "changed": false,
+            "age": 0,
+            "mirror": "",
+            "place": 21
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 1241,
+          "t": 0,
+          "loc": 21,
+          "kind": "blood_feud",
+          "a": 187,
+          "b": 519,
+          "c": 185,
+          "why": "loss",
+          "refs": {
+            "1240": "cause"
+          },
+          "delta": {
+            "origin_vow": 0,
+            "goal": 1240
+          },
+          "affected": [],
+          "day": 60
+        },
+        {
+          "id": 2409,
+          "t": 4,
+          "loc": 21,
+          "kind": "vow",
+          "a": 187,
+          "b": 519,
+          "c": 185,
+          "why": "avenge",
+          "refs": {
+            "1241": "cause"
+          },
+          "delta": {
+            "drive": "justice",
+            "value": 95,
+            "intensity": 89,
+            "impressions": 3,
+            "age": 13,
+            "coins": 1167,
+            "rank": 0
+          },
+          "affected": [],
+          "day": 360
+        },
+        {
+          "id": 2530,
+          "t": 4,
+          "loc": 21,
+          "kind": "plan",
+          "a": 187,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow"
+          },
+          "delta": {
+            "method": "recruit",
+            "force": 3.8499999999999996,
+            "enemy": 10.95
+          },
+          "affected": [],
+          "day": 360
+        },
+        {
+          "id": 2531,
+          "t": 4,
+          "loc": 21,
+          "kind": "join",
+          "a": 187,
+          "b": 186,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow",
+            "2530": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 70,
+            "loyalty": 52,
+            "score": 93,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 28,
+              "risk": 22,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 50,
+            "days": 0,
+            "available": 1157,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": true,
+            "bond": "family",
+            "leader_before": 1167,
+            "member_before": 335,
+            "leader_after": 1167,
+            "member_after": 335
+          },
+          "affected": [],
+          "day": 360
+        },
+        {
+          "id": 2952,
+          "t": 4,
+          "loc": 21,
+          "kind": "decline",
+          "a": 187,
+          "b": 486,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow",
+            "2531": "previous"
+          },
+          "delta": {
+            "fee": 50,
+            "trust": 28,
+            "loyalty": 49,
+            "score": 59,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 28,
+              "risk": 22,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 50,
+            "days": 0,
+            "available": 1157,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 1167,
+            "member_before": 176
+          },
+          "affected": [],
+          "day": 390
+        },
+        {
+          "id": 2953,
+          "t": 4,
+          "loc": 21,
+          "kind": "join",
+          "a": 187,
+          "b": 386,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow",
+            "2952": "previous"
+          },
+          "delta": {
+            "fee": 50,
+            "trust": 28,
+            "loyalty": 44,
+            "score": 67,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 28,
+              "risk": 22,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 50,
+            "days": 0,
+            "available": 1157,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 1167,
+            "member_before": 73,
+            "leader_after": 1117,
+            "member_after": 123
+          },
+          "affected": [],
+          "day": 390
+        },
+        {
+          "id": 3389,
+          "t": 4,
+          "loc": 21,
+          "kind": "plan",
+          "a": 187,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow",
+            "2953": "previous"
+          },
+          "delta": {
+            "method": "contact",
+            "days": 0,
+            "place": 21
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3390,
+          "t": 4,
+          "loc": 21,
+          "kind": "choice",
+          "a": 187,
+          "b": 519,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow",
+            "3389": "previous"
+          },
+          "delta": {
+            "action": "avenge",
+            "wealth": 1117,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3391,
+          "t": 4,
+          "loc": 21,
+          "kind": "attack",
+          "a": 187,
+          "b": 519,
+          "c": 185,
+          "why": "avenge",
+          "refs": {
+            "1240": "motive",
+            "2409": "vow",
+            "3390": "decision"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "avenge",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3392,
+          "t": 4,
+          "loc": 21,
+          "kind": "aid",
+          "a": 186,
+          "b": 187,
+          "c": 519,
+          "why": "company",
+          "refs": {
+            "3391": "contest",
+            "2531": "company"
+          },
+          "delta": {
+            "side": 187
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3393,
+          "t": 4,
+          "loc": 21,
+          "kind": "aid",
+          "a": 386,
+          "b": 187,
+          "c": 519,
+          "why": "company",
+          "refs": {
+            "3391": "contest",
+            "2953": "company"
+          },
+          "delta": {
+            "side": 187
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3394,
+          "t": 4,
+          "loc": 21,
+          "kind": "win",
+          "a": 187,
+          "b": 519,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3391": "contest",
+            "3392": "support",
+            "2394": "kit",
+            "3393": "support"
+          },
+          "delta": {
+            "left": 17.98,
+            "right": 10.95,
+            "probability": 0.7294514296467667,
+            "roll": 0.46419963463668457,
+            "attacker": 187,
+            "winner": 187,
+            "hits": [
+              {
+                "actor": 187,
+                "target": 519,
+                "damage": "magic",
+                "attack": 3.8499999999999996,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 3.8499999999999996
+              },
+              {
+                "actor": 186,
+                "target": 519,
+                "damage": "physical",
+                "attack": 6.640000000000001,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 6.640000000000001
+              },
+              {
+                "actor": 386,
+                "target": 519,
+                "damage": "magic",
+                "attack": 7.49,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 7.49
+              },
+              {
+                "actor": 519,
+                "target": 187,
+                "damage": "physical",
+                "attack": 10.95,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 10.95
+              }
+            ]
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3395,
+          "t": 4,
+          "loc": 21,
+          "kind": "kill",
+          "a": 187,
+          "b": 519,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3394": "blow"
+          },
+          "delta": {
+            "dead": 519
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3396,
+          "t": 4,
+          "loc": 21,
+          "kind": "prize",
+          "a": 187,
+          "b": 519,
+          "c": 0,
+          "why": "troll",
+          "refs": {
+            "3395": "dead",
+            "432": "bounty"
+          },
+          "delta": {
+            "gold": 26,
+            "reward": 680,
+            "realm": 4
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3397,
+          "t": 4,
+          "loc": 21,
+          "kind": "share",
+          "a": 187,
+          "b": 186,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3396": "split",
+            "2409": "vow",
+            "3390": "previous"
+          },
+          "delta": {
+            "paid": 235
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3398,
+          "t": 4,
+          "loc": 21,
+          "kind": "share",
+          "a": 187,
+          "b": 386,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3396": "split",
+            "2409": "vow",
+            "3397": "previous"
+          },
+          "delta": {
+            "paid": 235
+          },
+          "affected": [],
+          "day": 420
+        },
+        {
+          "id": 3735,
+          "t": 5,
+          "loc": 21,
+          "kind": "reckoning",
+          "a": 187,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3395": "result",
+            "2409": "vow",
+            "3398": "previous"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 50,
+            "rank": 0,
+            "money": 1353
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 6090,
+          "t": 9,
+          "loc": 21,
+          "kind": "aftermath",
+          "a": 187,
+          "b": 187,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "2409": "vow",
+            "3735": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 1353,
+            "rank": 0,
+            "pupils": 0,
+            "children": 0,
+            "crop": 21,
+            "hungry": 0,
+            "people": 10,
+            "estate": 0,
+            "opponent": false,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 810
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "vow": 2410,
+      "cause": 2330,
+      "hero": 335,
+      "dream": "grain",
+      "names": {
+        "335": "Роберт",
+        "334": "Клара",
+        "32": "Лада"
+      },
+      "status": "done",
+      "cards": [
+        [
+          2410,
+          "Пережив неурожай, рыцарь Роберт мечтал запасти зерно на голодный год."
+        ],
+        [
+          2412,
+          "Клара обещала помочь."
+        ],
+        [
+          4488,
+          "Клара тоже купила зерно для деревни."
+        ],
+        [
+          12591,
+          "Лада вступила в бой за Роберта."
+        ],
+        [
+          12592,
+          "Клара вступила в бой за Роберта."
+        ],
+        [
+          12593,
+          "Роберт победил дракона в бою."
+        ],
+        [
+          12594,
+          "Роберт убил дракона."
+        ],
+        [
+          12597,
+          "Роберт отдал Кларе долю награды — 604 монеты."
+        ],
+        [
+          15894,
+          "Клара перестала помогать с закупками."
+        ],
+        [
+          23159,
+          "Роберт закупил зерно впрок на 294 монеты."
+        ],
+        [
+          23160,
+          "На 12-й год после клятвы урожая хватило на всю деревню."
+        ],
+        [
+          24448,
+          "Год спустя в деревне хватало хлеба."
+        ]
+      ],
+      "text_no_kill": false,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 2,
+      "tags": [
+        "Десять лет пути"
+      ],
+      "cross": null,
+      "related": [],
+      "dates": [
+        360,
+        360,
+        540,
+        1920,
+        1920,
+        1920,
+        1920,
+        1920,
+        2610,
+        4350,
+        4350,
+        4710
+      ],
+      "proof": [
+        2330,
+        2410,
+        2411,
+        2412,
+        4488,
+        5672,
+        6530,
+        6670,
+        7656,
+        8562,
+        8737,
+        9866,
+        10746,
+        10907,
+        11823,
+        12401,
+        12402,
+        12590,
+        12591,
+        12592,
+        12593,
+        12594,
+        12595,
+        12597,
+        12814,
+        12957,
+        13886,
+        14483,
+        14696,
+        15513,
+        15894,
+        16440,
+        17105,
+        17932,
+        18912,
+        19683,
+        20283,
+        21052,
+        21661,
+        22457,
+        23159,
+        23160,
+        24448
+      ],
+      "evidence": [
+        {
+          "id": 2330,
+          "t": 4,
+          "loc": 8,
+          "kind": "hunger",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "why": "crop",
+          "refs": {},
+          "delta": {
+            "short": 10
+          },
+          "affected": [
+            436,
+            236,
+            335,
+            136,
+            334,
+            133
+          ],
+          "day": 360
+        },
+        {
+          "id": 2410,
+          "t": 4,
+          "loc": 8,
+          "kind": "vow",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2330": "cause"
+          },
+          "delta": {
+            "drive": "family",
+            "value": 95,
+            "intensity": 83,
+            "impressions": 1,
+            "age": 14,
+            "coins": 267,
+            "rank": 0
+          },
+          "affected": [],
+          "day": 360
+        },
+        {
+          "id": 2411,
+          "t": 4,
+          "loc": 8,
+          "kind": "plan",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow"
+          },
+          "delta": {
+            "method": "stores",
+            "cost": 14
+          },
+          "affected": [],
+          "day": 360
+        },
+        {
+          "id": 2412,
+          "t": 4,
+          "loc": 8,
+          "kind": "join",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "2411": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 70,
+            "loyalty": 42,
+            "score": 106,
+            "veto": false,
+            "share": false,
+            "capacity": 1,
+            "terms": {},
+            "quote": 0,
+            "days": 0,
+            "available": 248,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": false,
+            "bond": "family",
+            "leader_before": 267,
+            "member_before": 74,
+            "leader_after": 267,
+            "member_after": 74
+          },
+          "affected": [],
+          "day": 360
+        },
+        {
+          "id": 4488,
+          "t": 6,
+          "loc": 8,
+          "kind": "donate",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2412": "company",
+            "2410": "vow"
+          },
+          "delta": {
+            "paid": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 540
+        },
+        {
+          "id": 5672,
+          "t": 8,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "4488": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 750
+        },
+        {
+          "id": 6530,
+          "t": 10,
+          "loc": 8,
+          "kind": "donate",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2412": "company",
+            "2410": "vow",
+            "5672": "previous"
+          },
+          "delta": {
+            "paid": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 900
+        },
+        {
+          "id": 6670,
+          "t": 10,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "6530": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 28,
+            "food": 2
+          },
+          "affected": [],
+          "day": 930
+        },
+        {
+          "id": 7656,
+          "t": 12,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "6670": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 42,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1110
+        },
+        {
+          "id": 8562,
+          "t": 14,
+          "loc": 8,
+          "kind": "donate",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2412": "company",
+            "2410": "vow",
+            "7656": "previous"
+          },
+          "delta": {
+            "paid": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1260
+        },
+        {
+          "id": 8737,
+          "t": 14,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "8562": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 56,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1290
+        },
+        {
+          "id": 9866,
+          "t": 16,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "8737": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 70,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1470
+        },
+        {
+          "id": 10746,
+          "t": 18,
+          "loc": 8,
+          "kind": "donate",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2412": "company",
+            "2410": "vow",
+            "9866": "previous"
+          },
+          "delta": {
+            "paid": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1620
+        },
+        {
+          "id": 10907,
+          "t": 18,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "10746": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 84,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1650
+        },
+        {
+          "id": 11823,
+          "t": 20,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "10907": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 98,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1830
+        },
+        {
+          "id": 12401,
+          "t": 21,
+          "loc": 8,
+          "kind": "peril",
+          "a": 501,
+          "b": 134,
+          "c": 0,
+          "why": "tribute",
+          "refs": {
+            "1": "history"
+          },
+          "delta": {
+            "level": 1,
+            "previous": 1,
+            "amount": 240,
+            "doubled": true
+          },
+          "affected": [],
+          "day": 1891
+        },
+        {
+          "id": 12402,
+          "t": 21,
+          "loc": 8,
+          "kind": "bounty",
+          "a": 234,
+          "b": 501,
+          "c": 0,
+          "why": "hoard",
+          "refs": {
+            "12401": "peril"
+          },
+          "delta": {
+            "reward": 950,
+            "realm": 1
+          },
+          "affected": [],
+          "day": 1891
+        },
+        {
+          "id": 12590,
+          "t": 21,
+          "loc": 8,
+          "kind": "attack",
+          "a": 335,
+          "b": 501,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "12403": "motive"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12591,
+          "t": 21,
+          "loc": 8,
+          "kind": "aid",
+          "a": 32,
+          "b": 335,
+          "c": 501,
+          "why": "bond",
+          "refs": {
+            "12590": "contest",
+            "11506": "bond"
+          },
+          "delta": {
+            "side": 335
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12592,
+          "t": 21,
+          "loc": 8,
+          "kind": "aid",
+          "a": 334,
+          "b": 335,
+          "c": 501,
+          "why": "company",
+          "refs": {
+            "12590": "contest",
+            "2412": "company"
+          },
+          "delta": {
+            "side": 335
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12593,
+          "t": 21,
+          "loc": 8,
+          "kind": "win",
+          "a": 335,
+          "b": 501,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "12590": "contest",
+            "12591": "support",
+            "12141": "training",
+            "12592": "support",
+            "11244": "practice"
+          },
+          "delta": {
+            "left": 26.95,
+            "right": 19.483850388917276,
+            "probability": 0.6567388042506658,
+            "roll": 0.5563537320933677,
+            "attacker": 335,
+            "winner": 335,
+            "hits": [
+              {
+                "actor": 335,
+                "target": 501,
+                "damage": "physical",
+                "attack": 9.164285714285715,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 9.164285714285715
+              },
+              {
+                "actor": 32,
+                "target": 501,
+                "damage": "physical",
+                "attack": 8.899999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 8.899999999999999
+              },
+              {
+                "actor": 334,
+                "target": 501,
+                "damage": "physical",
+                "attack": 8.885714285714286,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 0,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 8.885714285714286
+              },
+              {
+                "actor": 501,
+                "target": 335,
+                "damage": "physical",
+                "attack": 24.931189202104505,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "латы",
+                "defense": 2,
+                "resist": 0.18400000000000002,
+                "block": 0.8600000000000001,
+                "net": 19.483850388917276
+              }
+            ]
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12594,
+          "t": 21,
+          "loc": 8,
+          "kind": "kill",
+          "a": 335,
+          "b": 501,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "12593": "blow"
+          },
+          "delta": {
+            "dead": 501
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12595,
+          "t": 21,
+          "loc": 8,
+          "kind": "prize",
+          "a": 335,
+          "b": 501,
+          "c": 0,
+          "why": "hoard",
+          "refs": {
+            "12594": "dead",
+            "12402": "bounty"
+          },
+          "delta": {
+            "gold": 258,
+            "reward": 950,
+            "realm": 1
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12597,
+          "t": 21,
+          "loc": 8,
+          "kind": "share",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "12595": "split",
+            "2410": "vow",
+            "11823": "previous"
+          },
+          "delta": {
+            "paid": 604
+          },
+          "affected": [],
+          "day": 1920
+        },
+        {
+          "id": 12814,
+          "t": 22,
+          "loc": 8,
+          "kind": "donate",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2412": "company",
+            "2410": "vow",
+            "12597": "previous"
+          },
+          "delta": {
+            "paid": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 1980
+        },
+        {
+          "id": 12957,
+          "t": 22,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "12814": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 112,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2010
+        },
+        {
+          "id": 13886,
+          "t": 24,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "12957": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 126,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2190
+        },
+        {
+          "id": 14483,
+          "t": 26,
+          "loc": 8,
+          "kind": "donate",
+          "a": 335,
+          "b": 334,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2412": "company",
+            "2410": "vow",
+            "13886": "previous"
+          },
+          "delta": {
+            "paid": 14,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2340
+        },
+        {
+          "id": 14696,
+          "t": 26,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "14483": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 140,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2370
+        },
+        {
+          "id": 15513,
+          "t": 28,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "14696": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 154,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2550
+        },
+        {
+          "id": 15894,
+          "t": 29,
+          "loc": 8,
+          "kind": "leave",
+          "a": 334,
+          "b": 335,
+          "c": 0,
+          "why": "desert",
+          "refs": {
+            "2412": "company"
+          },
+          "delta": {
+            "morale": 27,
+            "loyalty": 100
+          },
+          "affected": [],
+          "day": 2610
+        },
+        {
+          "id": 16440,
+          "t": 30,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "15894": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 168,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2730
+        },
+        {
+          "id": 17105,
+          "t": 32,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "16440": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 182,
+            "food": 2
+          },
+          "affected": [],
+          "day": 2910
+        },
+        {
+          "id": 17932,
+          "t": 34,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "17105": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 196,
+            "food": 2
+          },
+          "affected": [],
+          "day": 3090
+        },
+        {
+          "id": 18912,
+          "t": 36,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "17932": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 210,
+            "food": 2
+          },
+          "affected": [],
+          "day": 3270
+        },
+        {
+          "id": 19683,
+          "t": 38,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "18912": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 224,
+            "food": 2
+          },
+          "affected": [],
+          "day": 3450
+        },
+        {
+          "id": 20283,
+          "t": 40,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "19683": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 238,
+            "food": 2
+          },
+          "affected": [],
+          "day": 3630
+        },
+        {
+          "id": 21052,
+          "t": 42,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "20283": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 252,
+            "food": 2
+          },
+          "affected": [],
+          "day": 3810
+        },
+        {
+          "id": 21661,
+          "t": 44,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "21052": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 266,
+            "food": 2
+          },
+          "affected": [],
+          "day": 3990
+        },
+        {
+          "id": 22457,
+          "t": 46,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "21661": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 280,
+            "food": 2
+          },
+          "affected": [],
+          "day": 4170
+        },
+        {
+          "id": 23159,
+          "t": 48,
+          "loc": 8,
+          "kind": "granary",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "22457": "previous"
+          },
+          "delta": {
+            "cost": 14,
+            "total": 294,
+            "food": 2
+          },
+          "affected": [],
+          "day": 4350
+        },
+        {
+          "id": 23160,
+          "t": 48,
+          "loc": 8,
+          "kind": "reckoning",
+          "a": 335,
+          "b": 0,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "23159": "result",
+            "2410": "vow"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 294,
+            "rank": 33,
+            "money": 854
+          },
+          "affected": [],
+          "day": 4350
+        },
+        {
+          "id": 24448,
+          "t": 52,
+          "loc": 8,
+          "kind": "aftermath",
+          "a": 335,
+          "b": 335,
+          "c": 0,
+          "why": "grain",
+          "refs": {
+            "2410": "vow",
+            "23160": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 874,
+            "rank": 35,
+            "pupils": 0,
+            "children": 2,
+            "crop": 31,
+            "hungry": 0,
+            "people": 30,
+            "estate": 0,
+            "opponent": null,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 4710
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "vow": 3732,
+      "cause": 3731,
+      "hero": 261,
+      "dream": "hunt",
+      "names": {
+        "261": "Дарил",
+        "264": "Анна",
+        "263": "Лисест"
+      },
+      "status": "done",
+      "cards": [
+        [
+          3732,
+          "После укуса упыря воин Дарил мечтал одолеть упыря."
+        ],
+        [
+          3743,
+          "Анна выступила без платы ради родни."
+        ],
+        [
+          3992,
+          "Лисест вступил в бой за Дарила."
+        ],
+        [
+          3993,
+          "Анна вступила в бой за Дарила."
+        ],
+        [
+          3994,
+          "Дарил победил упыря в бою."
+        ],
+        [
+          4276,
+          "Дарил убил упыря."
+        ],
+        [
+          6404,
+          "Дарил отдал Анне долю награды — 235 монет."
+        ]
+      ],
+      "text_no_kill": false,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 2,
+      "tags": [],
+      "cross": null,
+      "related": [],
+      "dates": [
+        450,
+        450,
+        480,
+        480,
+        480,
+        510,
+        870
+      ],
+      "proof": [
+        3729,
+        3730,
+        3731,
+        3732,
+        3742,
+        3743,
+        3989,
+        3990,
+        3991,
+        3992,
+        3993,
+        3994,
+        3995,
+        3996,
+        3997,
+        4276,
+        6404
+      ],
+      "evidence": [
+        {
+          "id": 3729,
+          "t": 5,
+          "loc": 15,
+          "kind": "peril",
+          "a": 526,
+          "b": 61,
+          "c": 0,
+          "why": "bite",
+          "refs": {
+            "2294": "history",
+            "3132": "trigger"
+          },
+          "delta": {
+            "level": 1,
+            "previous": 1,
+            "wounded": 0
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3730,
+          "t": 5,
+          "loc": 15,
+          "kind": "bounty",
+          "a": 83,
+          "b": 526,
+          "c": 0,
+          "why": "ghoul",
+          "refs": {
+            "3729": "peril"
+          },
+          "delta": {
+            "reward": 470,
+            "realm": 4
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3731,
+          "t": 5,
+          "loc": 15,
+          "kind": "summons",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "ghoul",
+          "refs": {
+            "3730": "bounty",
+            "3729": "peril"
+          },
+          "delta": {
+            "reward": 470
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3732,
+          "t": 5,
+          "loc": 15,
+          "kind": "vow",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3731": "cause"
+          },
+          "delta": {
+            "drive": "adventure",
+            "value": 86,
+            "intensity": 84,
+            "impressions": 1,
+            "age": 41,
+            "coins": 244,
+            "rank": 55
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3742,
+          "t": 5,
+          "loc": 15,
+          "kind": "plan",
+          "a": 261,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3732": "vow"
+          },
+          "delta": {
+            "method": "recruit",
+            "force": 9.721428571428572,
+            "enemy": 7.35
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3743,
+          "t": 5,
+          "loc": 15,
+          "kind": "join",
+          "a": 261,
+          "b": 264,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3732": "vow",
+            "3742": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 70,
+            "loyalty": 72,
+            "score": 111,
+            "veto": false,
+            "share": true,
+            "capacity": 1,
+            "terms": {
+              "muster": 28,
+              "risk": 15,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 43,
+            "days": 0,
+            "available": 226,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": true,
+            "bond": "family",
+            "leader_before": 244,
+            "member_before": 78,
+            "leader_after": 244,
+            "member_after": 78
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3989,
+          "t": 5,
+          "loc": 15,
+          "kind": "plan",
+          "a": 261,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3732": "vow",
+            "3743": "previous"
+          },
+          "delta": {
+            "method": "contact",
+            "days": 0,
+            "place": 15
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3990,
+          "t": 5,
+          "loc": 15,
+          "kind": "choice",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3732": "vow",
+            "3989": "previous"
+          },
+          "delta": {
+            "action": "hunt",
+            "wealth": 244,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3991,
+          "t": 5,
+          "loc": 15,
+          "kind": "attack",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3731": "motive",
+            "3732": "vow",
+            "3990": "decision"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3992,
+          "t": 5,
+          "loc": 15,
+          "kind": "aid",
+          "a": 263,
+          "b": 261,
+          "c": 526,
+          "why": "bond",
+          "refs": {
+            "3991": "contest"
+          },
+          "delta": {
+            "side": 261
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3993,
+          "t": 5,
+          "loc": 15,
+          "kind": "aid",
+          "a": 264,
+          "b": 261,
+          "c": 526,
+          "why": "company",
+          "refs": {
+            "3991": "contest",
+            "3743": "company"
+          },
+          "delta": {
+            "side": 261
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3994,
+          "t": 5,
+          "loc": 15,
+          "kind": "win",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3991": "contest",
+            "3992": "support",
+            "3993": "support"
+          },
+          "delta": {
+            "left": 24.057142857142857,
+            "right": 2.7776125,
+            "probability": 0.95,
+            "roll": 0.7242007729386337,
+            "attacker": 261,
+            "winner": 261,
+            "hits": [
+              {
+                "actor": 261,
+                "target": 526,
+                "damage": "physical",
+                "attack": 9.721428571428572,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 9.721428571428572
+              },
+              {
+                "actor": 263,
+                "target": 526,
+                "damage": "magic",
+                "attack": 4.45,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 4.45
+              },
+              {
+                "actor": 264,
+                "target": 526,
+                "damage": "physical",
+                "attack": 9.885714285714284,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 9.885714285714284
+              },
+              {
+                "actor": 526,
+                "target": 261,
+                "damage": "physical",
+                "attack": 4.0425,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.8,
+                "net": 2.7776125
+              }
+            ]
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3995,
+          "t": 5,
+          "loc": 15,
+          "kind": "kill",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3994": "blow"
+          },
+          "delta": {
+            "dead": 526
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3996,
+          "t": 5,
+          "loc": 15,
+          "kind": "prize",
+          "a": 261,
+          "b": 526,
+          "c": 0,
+          "why": "ghoul",
+          "refs": {
+            "3995": "dead",
+            "3730": "bounty"
+          },
+          "delta": {
+            "gold": 0,
+            "reward": 470,
+            "realm": 4
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 3997,
+          "t": 5,
+          "loc": 15,
+          "kind": "share",
+          "a": 261,
+          "b": 264,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3996": "split",
+            "3732": "vow",
+            "3990": "previous"
+          },
+          "delta": {
+            "paid": 235
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4276,
+          "t": 5,
+          "loc": 15,
+          "kind": "reckoning",
+          "a": 261,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3995": "result",
+            "3732": "vow",
+            "3997": "previous"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 0,
+            "rank": 55,
+            "money": 479
+          },
+          "affected": [],
+          "day": 510
+        },
+        {
+          "id": 6404,
+          "t": 9,
+          "loc": 19,
+          "kind": "aftermath",
+          "a": 261,
+          "b": 261,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3732": "vow",
+            "4276": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 560,
+            "rank": 58,
+            "pupils": 0,
+            "children": 2,
+            "crop": 33,
+            "hungry": 0,
+            "people": 32,
+            "estate": 0,
+            "opponent": false,
+            "ruler": true
+          },
+          "affected": [],
+          "day": 870
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "vow": 3733,
+      "cause": 3552,
+      "hero": 282,
+      "dream": "master",
+      "names": {
+        "282": "Света",
+        "186": "Дорена",
+        "261": "Дарил",
+        "281": "Годрик"
+      },
+      "status": "done",
+      "cards": [
+        [
+          3733,
+          "Достигнув 51-го уровня, оружейница Света мечтала довести мастерство до сотни."
+        ],
+        [
+          8444,
+          "Для Светы мечта стала важнее всего."
+        ],
+        [
+          11129,
+          "За дополнительные смены Света заплатила 160 монет. Мастерство выросло до 89."
+        ],
+        [
+          12074,
+          "Дорена вступила в бой за Дарила."
+        ],
+        [
+          12075,
+          "Дарил победил Годрика в бою."
+        ],
+        [
+          12076,
+          "Дарил захватил Годрика в плен."
+        ],
+        [
+          12125,
+          "Пришла весть о пленении Годрика."
+        ],
+        [
+          17293,
+          "Света достигла сотого уровня мастерства."
+        ],
+        [
+          19166,
+          "Год спустя у Светы в кошельке — 26041 монета."
+        ]
+      ],
+      "text_no_kill": true,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": true,
+      "year": 2,
+      "tags": [],
+      "cross": null,
+      "related": [],
+      "dates": [
+        450,
+        1230,
+        1740,
+        1851,
+        1851,
+        1851,
+        1859,
+        2940,
+        3300
+      ],
+      "proof": [
+        3552,
+        3733,
+        3738,
+        3985,
+        5087,
+        6275,
+        6833,
+        8274,
+        8444,
+        9006,
+        10548,
+        11129,
+        11898,
+        11945,
+        12071,
+        12072,
+        12073,
+        12074,
+        12075,
+        12076,
+        12077,
+        12123,
+        12124,
+        12125,
+        17176,
+        17293,
+        19166
+      ],
+      "evidence": [
+        {
+          "id": 3552,
+          "t": 4,
+          "loc": 20,
+          "kind": "practice",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "forging",
+          "refs": {},
+          "delta": {
+            "rank": 51,
+            "shifts": 1,
+            "trade": "forging"
+          },
+          "affected": [],
+          "day": 432
+        },
+        {
+          "id": 3733,
+          "t": 5,
+          "loc": 20,
+          "kind": "vow",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3552": "cause"
+          },
+          "delta": {
+            "drive": "knowledge",
+            "value": 88,
+            "intensity": 90,
+            "impressions": 1,
+            "age": 40,
+            "coins": 17935,
+            "rank": 51
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3738,
+          "t": 5,
+          "loc": 20,
+          "kind": "plan",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow"
+          },
+          "delta": {
+            "method": "teacher",
+            "cost": 20
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3985,
+          "t": 5,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "3738": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 56,
+            "total": 20
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 5087,
+          "t": 7,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "3985": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 60,
+            "total": 40
+          },
+          "affected": [],
+          "day": 660
+        },
+        {
+          "id": 6275,
+          "t": 9,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "5087": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 68,
+            "total": 60
+          },
+          "affected": [],
+          "day": 840
+        },
+        {
+          "id": 6833,
+          "t": 11,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "6275": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 71,
+            "total": 80
+          },
+          "affected": [],
+          "day": 1020
+        },
+        {
+          "id": 8274,
+          "t": 13,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "6833": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 75,
+            "total": 100
+          },
+          "affected": [],
+          "day": 1200
+        },
+        {
+          "id": 8444,
+          "t": 13,
+          "loc": 20,
+          "kind": "obsession",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "8274": "previous"
+          },
+          "delta": {
+            "intensity": 100
+          },
+          "affected": [],
+          "day": 1230
+        },
+        {
+          "id": 9006,
+          "t": 15,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "8444": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 80,
+            "total": 120
+          },
+          "affected": [],
+          "day": 1380
+        },
+        {
+          "id": 10548,
+          "t": 17,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "9006": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 83,
+            "total": 140
+          },
+          "affected": [],
+          "day": 1560
+        },
+        {
+          "id": 11129,
+          "t": 19,
+          "loc": 20,
+          "kind": "tuition",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "10548": "previous"
+          },
+          "delta": {
+            "cost": 20,
+            "rank": 89,
+            "total": 160
+          },
+          "affected": [],
+          "day": 1740
+        },
+        {
+          "id": 11898,
+          "t": 20,
+          "loc": 21,
+          "kind": "depart",
+          "a": 281,
+          "b": 261,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "11182": "motive",
+            "11491": "heard"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 19,
+            "mode": "march",
+            "route": [
+              21,
+              20,
+              19
+            ],
+            "estimate": 21,
+            "paid": 0,
+            "subsidy": 21
+          },
+          "affected": [],
+          "day": 1830
+        },
+        {
+          "id": 11945,
+          "t": 20,
+          "loc": 20,
+          "kind": "leg",
+          "a": 281,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "11898": "road"
+          },
+          "delta": {
+            "journey": 11898,
+            "origin": 21,
+            "days": 8
+          },
+          "affected": [],
+          "day": 1838
+        },
+        {
+          "id": 12071,
+          "t": 20,
+          "loc": 19,
+          "kind": "leg",
+          "a": 281,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "11945": "road"
+          },
+          "delta": {
+            "journey": 11898,
+            "origin": 20,
+            "days": 13
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12072,
+          "t": 20,
+          "loc": 19,
+          "kind": "arrive",
+          "a": 281,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "12071": "road"
+          },
+          "delta": {
+            "journey": 11898,
+            "dest": 19,
+            "days": 21,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12073,
+          "t": 20,
+          "loc": 19,
+          "kind": "attack",
+          "a": 281,
+          "b": 261,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "11182": "motive",
+            "11491": "heard",
+            "11876": "access",
+            "12072": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "raid",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12074,
+          "t": 20,
+          "loc": 19,
+          "kind": "aid",
+          "a": 186,
+          "b": 261,
+          "c": 281,
+          "why": "bond",
+          "refs": {
+            "12073": "contest",
+            "11848": "bond"
+          },
+          "delta": {
+            "side": 261
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12075,
+          "t": 20,
+          "loc": 19,
+          "kind": "win",
+          "a": 261,
+          "b": 281,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "12073": "contest",
+            "12074": "support",
+            "1727": "training",
+            "4709": "title",
+            "9270": "kit",
+            "10460": "training",
+            "2394": "kit"
+          },
+          "delta": {
+            "left": 8.789607142857141,
+            "right": 26.254471428571428,
+            "probability": 0.1007850027392726,
+            "roll": 0.695337852671121,
+            "attacker": 281,
+            "winner": 261,
+            "hits": [
+              {
+                "actor": 281,
+                "target": 261,
+                "damage": "physical",
+                "attack": 10.835714285714285,
+                "lot": 0,
+                "weapon": "лук",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.8,
+                "net": 8.789607142857141
+              },
+              {
+                "actor": 261,
+                "target": 281,
+                "damage": "physical",
+                "attack": 15.864285714285714,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 2,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0,
+                "net": 15.626321428571428
+              },
+              {
+                "actor": 186,
+                "target": 281,
+                "damage": "physical",
+                "attack": 10.79,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 2,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0,
+                "net": 10.62815
+              }
+            ]
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12076,
+          "t": 20,
+          "loc": 19,
+          "kind": "capture",
+          "a": 261,
+          "b": 281,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "12075": "result"
+          },
+          "delta": {
+            "prisoner": 281
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12077,
+          "t": 20,
+          "loc": 19,
+          "kind": "send",
+          "a": 281,
+          "b": 282,
+          "c": 0,
+          "why": "notice",
+          "refs": {
+            "12076": "report"
+          },
+          "delta": {
+            "fact": 12076,
+            "channel": "letter",
+            "claim": 261,
+            "receiver": 282,
+            "clan": 4,
+            "address": -1,
+            "delay": 1,
+            "carrier": "hero.road.courier",
+            "letter": "paper.letter.family_letter"
+          },
+          "affected": [],
+          "day": 1851
+        },
+        {
+          "id": 12123,
+          "t": 20,
+          "loc": 20,
+          "kind": "post_leg",
+          "a": 281,
+          "b": 282,
+          "c": 0,
+          "why": "letter",
+          "refs": {
+            "12077": "chain"
+          },
+          "delta": {
+            "fact": 12076,
+            "origin": 19,
+            "claim": 261
+          },
+          "affected": [],
+          "day": 1859
+        },
+        {
+          "id": 12124,
+          "t": 20,
+          "loc": 20,
+          "kind": "letter",
+          "a": 282,
+          "b": 261,
+          "c": 281,
+          "why": "letter",
+          "refs": {
+            "12076": "report",
+            "12123": "chain"
+          },
+          "delta": {
+            "fact": 12076,
+            "true": 261,
+            "belief": 261,
+            "original": 261,
+            "speaker": 281,
+            "confidence": 90,
+            "accepted": true,
+            "changed": false,
+            "age": 8,
+            "mirror": "",
+            "place": 19
+          },
+          "affected": [],
+          "day": 1859
+        },
+        {
+          "id": 12125,
+          "t": 20,
+          "loc": 20,
+          "kind": "family_call",
+          "a": 282,
+          "b": 281,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "12124": "cause",
+            "3733": "vow",
+            "11129": "previous"
+          },
+          "delta": {
+            "origin_vow": 3733,
+            "purpose": "rescue",
+            "weight": 70,
+            "threshold": 115
+          },
+          "affected": [],
+          "day": 1859
+        },
+        {
+          "id": 17176,
+          "t": 32,
+          "loc": 15,
+          "kind": "practice",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "forging",
+          "refs": {
+            "14766": "practice"
+          },
+          "delta": {
+            "rank": 100,
+            "shifts": 16,
+            "trade": "forging"
+          },
+          "affected": [],
+          "day": 2914
+        },
+        {
+          "id": 17293,
+          "t": 32,
+          "loc": 15,
+          "kind": "reckoning",
+          "a": 282,
+          "b": 0,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "17176": "result",
+            "3733": "vow",
+            "12125": "previous"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 160,
+            "rank": 100,
+            "money": 25308
+          },
+          "affected": [],
+          "day": 2940
+        },
+        {
+          "id": 19166,
+          "t": 36,
+          "loc": 19,
+          "kind": "aftermath",
+          "a": 282,
+          "b": 282,
+          "c": 0,
+          "why": "master",
+          "refs": {
+            "3733": "vow",
+            "17293": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 26041,
+            "rank": 100,
+            "pupils": 0,
+            "children": 1,
+            "crop": 31,
+            "hungry": 0,
+            "people": 8,
+            "estate": 320,
+            "opponent": null,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 3300
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "vow": 3734,
+      "cause": 3727,
+      "hero": 75,
+      "dream": "hunt",
+      "names": {
+        "75": "Ульрих",
+        "161": "Янмир",
+        "76": "Дарина"
+      },
+      "status": "done",
+      "cards": [
+        [
+          3734,
+          "Когда паутина закрыла дорогу, лесник Ульрих мечтал одолеть паука."
+        ],
+        [
+          3739,
+          "Для Ульриха мечта стала важнее всего."
+        ],
+        [
+          3749,
+          "Ульрих нанял Янмира за 50 монет и долю добычи."
+        ],
+        [
+          4017,
+          "Дарина вступила в бой за Ульриха."
+        ],
+        [
+          4018,
+          "Янмир вступил в бой за Ульриха."
+        ],
+        [
+          4019,
+          "Ульрих победил паука в бою."
+        ],
+        [
+          4278,
+          "Ульрих убил паука."
+        ],
+        [
+          6405,
+          "Год спустя у Ульриха в кошельке — 18423 монеты."
+        ]
+      ],
+      "text_no_kill": false,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 2,
+      "tags": [],
+      "cross": null,
+      "related": [],
+      "dates": [
+        450,
+        450,
+        450,
+        480,
+        480,
+        480,
+        510,
+        870
+      ],
+      "proof": [
+        3727,
+        3734,
+        3739,
+        3748,
+        3749,
+        4014,
+        4015,
+        4016,
+        4017,
+        4018,
+        4019,
+        4020,
+        4278,
+        6405
+      ],
+      "evidence": [
+        {
+          "id": 3727,
+          "t": 5,
+          "loc": 15,
+          "kind": "peril",
+          "a": 521,
+          "b": 0,
+          "c": 0,
+          "why": "web",
+          "refs": {
+            "5": "history"
+          },
+          "delta": {
+            "level": 1,
+            "previous": 1
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3734,
+          "t": 5,
+          "loc": 15,
+          "kind": "vow",
+          "a": 75,
+          "b": 521,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3727": "cause"
+          },
+          "delta": {
+            "drive": "adventure",
+            "value": 88,
+            "intensity": 95,
+            "impressions": 1,
+            "age": 15,
+            "coins": 17198,
+            "rank": 3
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3739,
+          "t": 5,
+          "loc": 15,
+          "kind": "obsession",
+          "a": 75,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3734": "vow"
+          },
+          "delta": {
+            "intensity": 95
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3748,
+          "t": 5,
+          "loc": 15,
+          "kind": "plan",
+          "a": 75,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3734": "vow",
+            "3739": "previous"
+          },
+          "delta": {
+            "method": "recruit",
+            "force": 7.5,
+            "enemy": 7.35
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3749,
+          "t": 5,
+          "loc": 15,
+          "kind": "join",
+          "a": 75,
+          "b": 161,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3734": "vow",
+            "3748": "previous"
+          },
+          "delta": {
+            "fee": 50,
+            "trust": 26,
+            "loyalty": 18,
+            "score": 82,
+            "veto": false,
+            "share": true,
+            "capacity": 3,
+            "terms": {
+              "muster": 35,
+              "risk": 15,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 50,
+            "days": 0,
+            "available": 17180,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 17198,
+            "member_before": 194,
+            "leader_after": 17148,
+            "member_after": 244
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 4014,
+          "t": 5,
+          "loc": 15,
+          "kind": "plan",
+          "a": 75,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3734": "vow",
+            "3749": "previous"
+          },
+          "delta": {
+            "method": "contact",
+            "days": 0,
+            "place": 15
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4015,
+          "t": 5,
+          "loc": 15,
+          "kind": "choice",
+          "a": 75,
+          "b": 521,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3734": "vow",
+            "4014": "previous"
+          },
+          "delta": {
+            "action": "hunt",
+            "wealth": 17148,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4016,
+          "t": 5,
+          "loc": 15,
+          "kind": "attack",
+          "a": 75,
+          "b": 521,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3727": "motive",
+            "3734": "vow",
+            "4015": "decision"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4017,
+          "t": 5,
+          "loc": 15,
+          "kind": "aid",
+          "a": 76,
+          "b": 75,
+          "c": 521,
+          "why": "bond",
+          "refs": {
+            "4016": "contest"
+          },
+          "delta": {
+            "side": 75
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4018,
+          "t": 5,
+          "loc": 15,
+          "kind": "aid",
+          "a": 161,
+          "b": 75,
+          "c": 521,
+          "why": "company",
+          "refs": {
+            "4016": "contest",
+            "3749": "company"
+          },
+          "delta": {
+            "side": 75
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4019,
+          "t": 5,
+          "loc": 15,
+          "kind": "win",
+          "a": 75,
+          "b": 521,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "4016": "contest",
+            "4017": "support",
+            "2802": "training",
+            "2371": "kit",
+            "3336": "training",
+            "94": "kit",
+            "4018": "support",
+            "114": "kit"
+          },
+          "delta": {
+            "left": 23.442857142857143,
+            "right": 3.9818625000000005,
+            "probability": 0.95,
+            "roll": 0.7761582131412967,
+            "attacker": 75,
+            "winner": 75,
+            "hits": [
+              {
+                "actor": 75,
+                "target": 521,
+                "damage": "physical",
+                "attack": 7.5,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 7.5
+              },
+              {
+                "actor": 76,
+                "target": 521,
+                "damage": "physical",
+                "attack": 5.949999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 5.949999999999999
+              },
+              {
+                "actor": 161,
+                "target": 521,
+                "damage": "magic",
+                "attack": 9.992857142857142,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 2,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 9.992857142857142
+              },
+              {
+                "actor": 521,
+                "target": 75,
+                "damage": "physical",
+                "attack": 4.0425,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0,
+                "net": 3.9818625000000005
+              }
+            ]
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4020,
+          "t": 5,
+          "loc": 15,
+          "kind": "kill",
+          "a": 75,
+          "b": 521,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "4019": "blow"
+          },
+          "delta": {
+            "dead": 521
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4278,
+          "t": 5,
+          "loc": 15,
+          "kind": "reckoning",
+          "a": 75,
+          "b": 0,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "4020": "result",
+            "3734": "vow",
+            "4015": "previous"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 50,
+            "rank": 3,
+            "money": 17148
+          },
+          "affected": [],
+          "day": 510
+        },
+        {
+          "id": 6405,
+          "t": 9,
+          "loc": 15,
+          "kind": "aftermath",
+          "a": 75,
+          "b": 75,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "3734": "vow",
+            "4278": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 18423,
+            "rank": 6,
+            "pupils": 0,
+            "children": 0,
+            "crop": 33,
+            "hungry": 0,
+            "people": 32,
+            "estate": 0,
+            "opponent": false,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 870
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "vow": 3758,
+      "cause": 3757,
+      "hero": 302,
+      "dream": "escape",
+      "names": {
+        "302": "Дина",
+        "3": "Ганс",
+        "303": "Влас"
+      },
+      "status": "free",
+      "cards": [
+        [
+          3758,
+          "Ганс взял Дину в плен. Дина мечтала вернуть свободу."
+        ],
+        [
+          4280,
+          "Влас заплатил за Дину выкуп — 60 монет."
+        ],
+        [
+          6406,
+          "Год спустя Дина всё ещё на свободе."
+        ]
+      ],
+      "text_no_kill": true,
+      "text_no_battle": true,
+      "peaceful": false,
+      "bloodless": true,
+      "year": 2,
+      "tags": [],
+      "cross": null,
+      "related": [],
+      "dates": [
+        450,
+        510,
+        870
+      ],
+      "proof": [
+        3754,
+        3755,
+        3756,
+        3757,
+        3758,
+        4000,
+        4064,
+        4065,
+        4066,
+        4280,
+        6406
+      ],
+      "evidence": [
+        {
+          "id": 3754,
+          "t": 5,
+          "loc": 0,
+          "kind": "attack",
+          "a": 302,
+          "b": 3,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "1632": "motive",
+            "1501": "title"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "revolt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3755,
+          "t": 5,
+          "loc": 0,
+          "kind": "aid",
+          "a": 2,
+          "b": 3,
+          "c": 302,
+          "why": "bond",
+          "refs": {
+            "3754": "contest"
+          },
+          "delta": {
+            "side": 3
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3756,
+          "t": 5,
+          "loc": 0,
+          "kind": "win",
+          "a": 3,
+          "b": 302,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "3754": "contest",
+            "3755": "support",
+            "1501": "title",
+            "2369": "kit"
+          },
+          "delta": {
+            "left": 3.4591999999999996,
+            "right": 21.66535,
+            "probability": 0.024859205868740374,
+            "roll": 0.15952681879916286,
+            "attacker": 302,
+            "winner": 3,
+            "hits": [
+              {
+                "actor": 302,
+                "target": 3,
+                "damage": "magic",
+                "attack": 4.699999999999999,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 2,
+                "resist": 0.264,
+                "block": 0,
+                "net": 3.4591999999999996
+              },
+              {
+                "actor": 3,
+                "target": 302,
+                "damage": "magic",
+                "attack": 9.757142857142856,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 2,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.195,
+                "block": 0.35,
+                "net": 7.504499999999999
+              },
+              {
+                "actor": 2,
+                "target": 302,
+                "damage": "physical",
+                "attack": 6.609999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.35,
+                "net": 6.16085
+              }
+            ]
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3757,
+          "t": 5,
+          "loc": 0,
+          "kind": "capture",
+          "a": 3,
+          "b": 302,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "3756": "result"
+          },
+          "delta": {
+            "prisoner": 302
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 3758,
+          "t": 5,
+          "loc": 0,
+          "kind": "vow",
+          "a": 302,
+          "b": 3,
+          "c": 0,
+          "why": "escape",
+          "refs": {
+            "3757": "cause"
+          },
+          "delta": {
+            "drive": "freedom",
+            "value": 100,
+            "intensity": 89,
+            "impressions": 1,
+            "age": 42,
+            "coins": 144,
+            "rank": 59
+          },
+          "affected": [],
+          "day": 450
+        },
+        {
+          "id": 4000,
+          "t": 5,
+          "loc": 1,
+          "kind": "depart",
+          "a": 303,
+          "b": 3,
+          "c": 302,
+          "why": "ransom",
+          "refs": {
+            "3757": "motive",
+            "3840": "heard"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 0,
+            "mode": "foot",
+            "route": [
+              1,
+              0
+            ],
+            "estimate": 6,
+            "paid": 6,
+            "subsidy": 0
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4064,
+          "t": 5,
+          "loc": 0,
+          "kind": "leg",
+          "a": 303,
+          "b": 0,
+          "c": 0,
+          "why": "ransom",
+          "refs": {
+            "4000": "road"
+          },
+          "delta": {
+            "journey": 4000,
+            "origin": 1,
+            "days": 6
+          },
+          "affected": [],
+          "day": 486
+        },
+        {
+          "id": 4065,
+          "t": 5,
+          "loc": 0,
+          "kind": "arrive",
+          "a": 303,
+          "b": 0,
+          "c": 0,
+          "why": "ransom",
+          "refs": {
+            "4064": "road"
+          },
+          "delta": {
+            "journey": 4000,
+            "dest": 0,
+            "days": 6,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 486
+        },
+        {
+          "id": 4066,
+          "t": 5,
+          "loc": 0,
+          "kind": "ransom",
+          "a": 303,
+          "b": 3,
+          "c": 302,
+          "why": "save",
+          "refs": {
+            "3757": "cell",
+            "3840": "heard",
+            "4065": "arrival"
+          },
+          "delta": {
+            "free": 302,
+            "paid": 60
+          },
+          "affected": [],
+          "day": 486
+        },
+        {
+          "id": 4280,
+          "t": 5,
+          "loc": 0,
+          "kind": "reckoning",
+          "a": 302,
+          "b": 0,
+          "c": 0,
+          "why": "escape",
+          "refs": {
+            "4066": "result",
+            "3758": "vow"
+          },
+          "delta": {
+            "status": "free",
+            "spent": 0,
+            "rank": 59,
+            "money": 144
+          },
+          "affected": [],
+          "day": 510
+        },
+        {
+          "id": 6406,
+          "t": 9,
+          "loc": 0,
+          "kind": "aftermath",
+          "a": 302,
+          "b": 302,
+          "c": 0,
+          "why": "escape",
+          "refs": {
+            "4066": "freedom",
+            "3758": "vow",
+            "4280": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 163,
+            "rank": 62,
+            "pupils": 0,
+            "children": 2,
+            "crop": 27,
+            "hungry": 0,
+            "people": 29,
+            "estate": 0,
+            "opponent": true,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 870
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "vow": 3980,
+      "cause": 3979,
+      "hero": 452,
+      "dream": "avenge",
+      "names": {
+        "452": "Сирила",
+        "449": "Савест",
+        "21": "Арк",
+        "451": "Далвин"
+      },
+      "status": "cancelled",
+      "cards": [
+        [
+          3980,
+          "Узнав о гибели Савеста, Сирила мечтала отомстить Арку."
+        ],
+        [
+          4005,
+          "Подённая работа принесла Сириле 7 монет."
+        ],
+        [
+          4861,
+          "За поход Далвин запросил 926 монет. Денег на наём не хватило."
+        ],
+        [
+          4862,
+          "Рыбачка выступила без платы по дружбе."
+        ],
+        [
+          21474,
+          "Рыбачка бросила отряд."
+        ],
+        [
+          27285,
+          "Певец выступил без платы ради родни."
+        ],
+        [
+          27539,
+          "Сирила решила сразиться с Арком."
+        ],
+        [
+          27540,
+          "На дорогу Сирила потратила 88 монет."
+        ],
+        [
+          27954,
+          "На месте уже никого не было."
+        ],
+        [
+          27959,
+          "Сирила прекратила попытки."
+        ],
+        [
+          29430,
+          "Год спустя Арк всё ещё жив."
+        ]
+      ],
+      "text_no_kill": true,
+      "text_no_battle": true,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 2,
+      "tags": [
+        "Несбывшаяся мечта",
+        "Чужое дело",
+        "Десять лет пути"
+      ],
+      "cross": null,
+      "related": [],
+      "dates": [
+        479,
+        480,
+        600,
+        600,
+        3960,
+        5400,
+        5430,
+        5430,
+        5518,
+        5520,
+        5880
+      ],
+      "proof": [
+        2983,
+        3054,
+        3055,
+        3056,
+        3057,
+        3058,
+        3062,
+        3162,
+        3163,
+        3259,
+        3260,
+        3355,
+        3356,
+        3436,
+        3437,
+        3543,
+        3544,
+        3664,
+        3665,
+        3778,
+        3779,
+        3916,
+        3917,
+        3977,
+        3978,
+        3979,
+        3980,
+        4004,
+        4005,
+        4306,
+        4503,
+        4694,
+        4860,
+        4861,
+        4862,
+        21474,
+        27285,
+        27535,
+        27536,
+        27537,
+        27538,
+        27539,
+        27540,
+        27541,
+        27599,
+        27600,
+        27716,
+        27717,
+        27751,
+        27752,
+        27810,
+        27811,
+        27846,
+        27847,
+        27890,
+        27891,
+        27921,
+        27922,
+        27940,
+        27941,
+        27951,
+        27952,
+        27953,
+        27954,
+        27959,
+        29430
+      ],
+      "evidence": [
+        {
+          "id": 2983,
+          "t": 4,
+          "loc": 10,
+          "kind": "depart",
+          "a": 449,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 5,
+            "mode": "flight",
+            "route": [
+              10,
+              5
+            ],
+            "estimate": 1,
+            "paid": 0,
+            "subsidy": 1
+          },
+          "affected": [],
+          "day": 390
+        },
+        {
+          "id": 3054,
+          "t": 4,
+          "loc": 5,
+          "kind": "leg",
+          "a": 449,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2983": "road"
+          },
+          "delta": {
+            "journey": 2983,
+            "origin": 10,
+            "days": 1
+          },
+          "affected": [],
+          "day": 391
+        },
+        {
+          "id": 3055,
+          "t": 4,
+          "loc": 5,
+          "kind": "arrive",
+          "a": 449,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "3054": "road"
+          },
+          "delta": {
+            "journey": 2983,
+            "dest": 5,
+            "days": 1,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 391
+        },
+        {
+          "id": 3056,
+          "t": 4,
+          "loc": 5,
+          "kind": "attack",
+          "a": 449,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard",
+            "3055": "arrival"
+          },
+          "delta": {
+            "route": 1,
+            "goal": "raid",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 391
+        },
+        {
+          "id": 3057,
+          "t": 4,
+          "loc": 5,
+          "kind": "win",
+          "a": 21,
+          "b": 449,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "3056": "contest",
+            "365": "training"
+          },
+          "delta": {
+            "left": 5.0736,
+            "right": 7.55925,
+            "probability": 0.3105728139658392,
+            "roll": 0.35380829437866723,
+            "attacker": 449,
+            "winner": 21,
+            "hits": [
+              {
+                "actor": 449,
+                "target": 21,
+                "damage": "physical",
+                "attack": 7.1,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 2,
+                "armor": "латы",
+                "defense": 2,
+                "resist": 0.18400000000000002,
+                "block": 0.7200000000000001,
+                "net": 5.0736
+              },
+              {
+                "actor": 21,
+                "target": 449,
+                "damage": "physical",
+                "attack": 9.049999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.45,
+                "net": 7.55925
+              }
+            ]
+          },
+          "affected": [],
+          "day": 391
+        },
+        {
+          "id": 3058,
+          "t": 4,
+          "loc": 5,
+          "kind": "kill",
+          "a": 21,
+          "b": 449,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "3057": "blow"
+          },
+          "delta": {
+            "dead": 449
+          },
+          "affected": [],
+          "day": 391
+        },
+        {
+          "id": 3062,
+          "t": 4,
+          "loc": 5,
+          "kind": "send",
+          "a": 221,
+          "b": 452,
+          "c": 0,
+          "why": "notice",
+          "refs": {
+            "3058": "report"
+          },
+          "delta": {
+            "fact": 3058,
+            "channel": "rumor",
+            "claim": 21,
+            "receiver": 452,
+            "clan": 2,
+            "address": -1,
+            "delay": 0,
+            "carrier": "word",
+            "letter": ""
+          },
+          "affected": [],
+          "day": 391
+        },
+        {
+          "id": 3162,
+          "t": 4,
+          "loc": 6,
+          "kind": "post_leg",
+          "a": 221,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3062": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 5,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 397
+        },
+        {
+          "id": 3163,
+          "t": 4,
+          "loc": 6,
+          "kind": "relay",
+          "a": 227,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3162": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 397
+        },
+        {
+          "id": 3259,
+          "t": 4,
+          "loc": 7,
+          "kind": "post_leg",
+          "a": 227,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3163": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 6,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 405
+        },
+        {
+          "id": 3260,
+          "t": 4,
+          "loc": 7,
+          "kind": "relay",
+          "a": 157,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3259": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 405
+        },
+        {
+          "id": 3355,
+          "t": 4,
+          "loc": 3,
+          "kind": "post_leg",
+          "a": 157,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3260": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 7,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 415
+        },
+        {
+          "id": 3356,
+          "t": 4,
+          "loc": 3,
+          "kind": "relay",
+          "a": 415,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3355": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 415
+        },
+        {
+          "id": 3436,
+          "t": 4,
+          "loc": 4,
+          "kind": "post_leg",
+          "a": 415,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3356": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 3,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 422
+        },
+        {
+          "id": 3437,
+          "t": 4,
+          "loc": 4,
+          "kind": "relay",
+          "a": 120,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3436": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 422
+        },
+        {
+          "id": 3543,
+          "t": 4,
+          "loc": 0,
+          "kind": "post_leg",
+          "a": 120,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3437": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 4,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 431
+        },
+        {
+          "id": 3544,
+          "t": 4,
+          "loc": 0,
+          "kind": "relay",
+          "a": 417,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3543": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 431
+        },
+        {
+          "id": 3664,
+          "t": 4,
+          "loc": 24,
+          "kind": "post_leg",
+          "a": 417,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3544": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 0,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 444
+        },
+        {
+          "id": 3665,
+          "t": 4,
+          "loc": 24,
+          "kind": "relay",
+          "a": 119,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3664": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 444
+        },
+        {
+          "id": 3778,
+          "t": 5,
+          "loc": 23,
+          "kind": "post_leg",
+          "a": 119,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3665": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 24,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 451
+        },
+        {
+          "id": 3779,
+          "t": 5,
+          "loc": 23,
+          "kind": "relay",
+          "a": 495,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3778": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 451
+        },
+        {
+          "id": 3916,
+          "t": 5,
+          "loc": 11,
+          "kind": "post_leg",
+          "a": 495,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3779": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 23,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 471
+        },
+        {
+          "id": 3917,
+          "t": 5,
+          "loc": 11,
+          "kind": "relay",
+          "a": 48,
+          "b": 452,
+          "c": 0,
+          "why": "repeat",
+          "refs": {
+            "3916": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "claim": 21,
+            "entity": "resident"
+          },
+          "affected": [],
+          "day": 471
+        },
+        {
+          "id": 3977,
+          "t": 5,
+          "loc": 12,
+          "kind": "post_leg",
+          "a": 48,
+          "b": 452,
+          "c": 0,
+          "why": "rumor",
+          "refs": {
+            "3917": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "origin": 11,
+            "claim": 21
+          },
+          "affected": [],
+          "day": 479
+        },
+        {
+          "id": 3978,
+          "t": 5,
+          "loc": 12,
+          "kind": "news",
+          "a": 452,
+          "b": 21,
+          "c": 449,
+          "why": "rumor",
+          "refs": {
+            "3058": "report",
+            "3977": "chain"
+          },
+          "delta": {
+            "fact": 3058,
+            "true": 21,
+            "belief": 21,
+            "original": 21,
+            "speaker": 48,
+            "confidence": 55,
+            "accepted": true,
+            "changed": false,
+            "age": 88,
+            "mirror": "",
+            "place": 5
+          },
+          "affected": [],
+          "day": 479
+        },
+        {
+          "id": 3979,
+          "t": 5,
+          "loc": 12,
+          "kind": "blood_feud",
+          "a": 452,
+          "b": 21,
+          "c": 449,
+          "why": "loss",
+          "refs": {
+            "3978": "cause"
+          },
+          "delta": {
+            "origin_vow": 0,
+            "goal": 3978
+          },
+          "affected": [],
+          "day": 479
+        },
+        {
+          "id": 3980,
+          "t": 5,
+          "loc": 12,
+          "kind": "vow",
+          "a": 452,
+          "b": 21,
+          "c": 449,
+          "why": "avenge",
+          "refs": {
+            "3979": "cause"
+          },
+          "delta": {
+            "drive": "justice",
+            "value": 35,
+            "intensity": 89,
+            "impressions": 2,
+            "age": 21,
+            "coins": 65,
+            "rank": 17
+          },
+          "affected": [],
+          "day": 479
+        },
+        {
+          "id": 4004,
+          "t": 5,
+          "loc": 12,
+          "kind": "plan",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow"
+          },
+          "delta": {
+            "method": "supplies",
+            "needed": 88
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4005,
+          "t": 5,
+          "loc": 12,
+          "kind": "hire",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4004": "previous"
+          },
+          "delta": {
+            "gain": 7,
+            "needed": 88
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4306,
+          "t": 5,
+          "loc": 12,
+          "kind": "hire",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4005": "previous"
+          },
+          "delta": {
+            "gain": 7,
+            "needed": 88
+          },
+          "affected": [],
+          "day": 510
+        },
+        {
+          "id": 4503,
+          "t": 6,
+          "loc": 12,
+          "kind": "hire",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4306": "previous"
+          },
+          "delta": {
+            "gain": 7,
+            "needed": 88
+          },
+          "affected": [],
+          "day": 540
+        },
+        {
+          "id": 4694,
+          "t": 6,
+          "loc": 12,
+          "kind": "hire",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4503": "previous"
+          },
+          "delta": {
+            "gain": 7,
+            "needed": 88
+          },
+          "affected": [],
+          "day": 570
+        },
+        {
+          "id": 4860,
+          "t": 6,
+          "loc": 12,
+          "kind": "plan",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4694": "previous"
+          },
+          "delta": {
+            "method": "recruit",
+            "force": 5.26,
+            "enemy": 9.049999999999999
+          },
+          "affected": [],
+          "day": 600
+        },
+        {
+          "id": 4861,
+          "t": 6,
+          "loc": 12,
+          "kind": "decline",
+          "a": 452,
+          "b": 451,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4860": "previous"
+          },
+          "delta": {
+            "fee": 926,
+            "trust": 63,
+            "loyalty": 35,
+            "score": 100,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 28,
+              "risk": 18,
+              "march": 704,
+              "food": 176
+            },
+            "quote": 926,
+            "days": 88,
+            "available": 0,
+            "reserve": 176,
+            "blocked": true,
+            "volunteer": false,
+            "bond": "family",
+            "leader_before": 93,
+            "member_before": 176
+          },
+          "affected": [],
+          "day": 600
+        },
+        {
+          "id": 4862,
+          "t": 6,
+          "loc": 12,
+          "kind": "join",
+          "a": 452,
+          "b": 350,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "4861": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 61,
+            "loyalty": 72,
+            "score": 87,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 28,
+              "risk": 18,
+              "march": 704,
+              "food": 176
+            },
+            "quote": 926,
+            "days": 88,
+            "available": 0,
+            "reserve": 176,
+            "blocked": false,
+            "volunteer": true,
+            "bond": "friend",
+            "leader_before": 93,
+            "member_before": 192,
+            "leader_after": 93,
+            "member_after": 192
+          },
+          "affected": [],
+          "day": 600
+        },
+        {
+          "id": 21474,
+          "t": 44,
+          "loc": 12,
+          "kind": "leave",
+          "a": 350,
+          "b": 452,
+          "c": 0,
+          "why": "desert",
+          "refs": {
+            "4862": "company"
+          },
+          "delta": {
+            "morale": 27,
+            "loyalty": 100
+          },
+          "affected": [],
+          "day": 3960
+        },
+        {
+          "id": 27285,
+          "t": 60,
+          "loc": 12,
+          "kind": "join",
+          "a": 452,
+          "b": 251,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "21474": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 99,
+            "loyalty": 81,
+            "score": 117,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 21,
+              "risk": 24,
+              "march": 528,
+              "food": 176
+            },
+            "quote": 749,
+            "days": 88,
+            "available": 33,
+            "reserve": 176,
+            "blocked": false,
+            "volunteer": true,
+            "bond": "family",
+            "leader_before": 219,
+            "member_before": 1438,
+            "leader_after": 219,
+            "member_after": 1438
+          },
+          "affected": [],
+          "day": 5400
+        },
+        {
+          "id": 27535,
+          "t": 60,
+          "loc": 12,
+          "kind": "decline",
+          "a": 452,
+          "b": 450,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27285": "previous"
+          },
+          "delta": {
+            "fee": 1481,
+            "trust": 68,
+            "loyalty": 35,
+            "score": 108,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 49,
+              "risk": 24,
+              "march": 1232,
+              "food": 176
+            },
+            "quote": 1481,
+            "days": 88,
+            "available": 33,
+            "reserve": 176,
+            "blocked": true,
+            "volunteer": false,
+            "bond": "family",
+            "leader_before": 219,
+            "member_before": 69
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27536,
+          "t": 60,
+          "loc": 12,
+          "kind": "decline",
+          "a": 452,
+          "b": 149,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27535": "previous"
+          },
+          "delta": {
+            "fee": 932,
+            "trust": 61,
+            "loyalty": 32,
+            "score": 111,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 28,
+              "risk": 24,
+              "march": 704,
+              "food": 176
+            },
+            "quote": 932,
+            "days": 88,
+            "available": 33,
+            "reserve": 176,
+            "blocked": true,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 219,
+            "member_before": 307
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27537,
+          "t": 60,
+          "loc": 12,
+          "kind": "decline",
+          "a": 452,
+          "b": 95,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27536": "previous"
+          },
+          "delta": {
+            "fee": 1115,
+            "trust": 27,
+            "loyalty": 53,
+            "score": 66,
+            "veto": false,
+            "share": true,
+            "capacity": 2,
+            "terms": {
+              "muster": 35,
+              "risk": 24,
+              "march": 880,
+              "food": 176
+            },
+            "quote": 1115,
+            "days": 88,
+            "available": 33,
+            "reserve": 176,
+            "blocked": true,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 219,
+            "member_before": 102
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27538,
+          "t": 60,
+          "loc": 12,
+          "kind": "plan",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27537": "previous"
+          },
+          "delta": {
+            "method": "road",
+            "days": 88,
+            "place": 5
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27539,
+          "t": 60,
+          "loc": 12,
+          "kind": "choice",
+          "a": 452,
+          "b": 21,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27538": "previous"
+          },
+          "delta": {
+            "action": "avenge",
+            "wealth": 219,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27540,
+          "t": 60,
+          "loc": 12,
+          "kind": "depart",
+          "a": 452,
+          "b": 21,
+          "c": 449,
+          "why": "avenge",
+          "refs": {
+            "3978": "motive",
+            "3980": "vow",
+            "27539": "decision"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 5,
+            "mode": "foot",
+            "route": [
+              12,
+              11,
+              23,
+              24,
+              0,
+              4,
+              3,
+              7,
+              6,
+              5
+            ],
+            "estimate": 88,
+            "paid": 88,
+            "subsidy": 0
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27541,
+          "t": 60,
+          "loc": 12,
+          "kind": "depart",
+          "a": 251,
+          "b": 452,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27540": "escort",
+            "27285": "company"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 5,
+            "mode": "foot",
+            "route": [
+              12,
+              11,
+              23,
+              24,
+              0,
+              4,
+              3,
+              7,
+              6,
+              5
+            ],
+            "estimate": 88,
+            "paid": 88,
+            "subsidy": 0
+          },
+          "affected": [],
+          "day": 5430
+        },
+        {
+          "id": 27599,
+          "t": 60,
+          "loc": 11,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27540": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 12,
+            "days": 8
+          },
+          "affected": [],
+          "day": 5438
+        },
+        {
+          "id": 27600,
+          "t": 60,
+          "loc": 11,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27541": "road",
+            "27599": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 12,
+            "days": 8
+          },
+          "affected": [],
+          "day": 5438
+        },
+        {
+          "id": 27716,
+          "t": 60,
+          "loc": 23,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27599": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 11,
+            "days": 20
+          },
+          "affected": [],
+          "day": 5458
+        },
+        {
+          "id": 27717,
+          "t": 60,
+          "loc": 23,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27600": "road",
+            "27716": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 11,
+            "days": 20
+          },
+          "affected": [],
+          "day": 5458
+        },
+        {
+          "id": 27751,
+          "t": 60,
+          "loc": 24,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27716": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 23,
+            "days": 7
+          },
+          "affected": [],
+          "day": 5465
+        },
+        {
+          "id": 27752,
+          "t": 60,
+          "loc": 24,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27717": "road",
+            "27751": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 23,
+            "days": 7
+          },
+          "affected": [],
+          "day": 5465
+        },
+        {
+          "id": 27810,
+          "t": 60,
+          "loc": 0,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27751": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 24,
+            "days": 13
+          },
+          "affected": [],
+          "day": 5478
+        },
+        {
+          "id": 27811,
+          "t": 60,
+          "loc": 0,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27752": "road",
+            "27810": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 24,
+            "days": 13
+          },
+          "affected": [],
+          "day": 5478
+        },
+        {
+          "id": 27846,
+          "t": 60,
+          "loc": 4,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27810": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 0,
+            "days": 9
+          },
+          "affected": [],
+          "day": 5487
+        },
+        {
+          "id": 27847,
+          "t": 60,
+          "loc": 4,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27811": "road",
+            "27846": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 0,
+            "days": 9
+          },
+          "affected": [],
+          "day": 5487
+        },
+        {
+          "id": 27890,
+          "t": 61,
+          "loc": 3,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27846": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 4,
+            "days": 7
+          },
+          "affected": [],
+          "day": 5494
+        },
+        {
+          "id": 27891,
+          "t": 61,
+          "loc": 3,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27847": "road",
+            "27890": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 4,
+            "days": 7
+          },
+          "affected": [],
+          "day": 5494
+        },
+        {
+          "id": 27921,
+          "t": 61,
+          "loc": 7,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27890": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 3,
+            "days": 10
+          },
+          "affected": [],
+          "day": 5504
+        },
+        {
+          "id": 27922,
+          "t": 61,
+          "loc": 7,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27891": "road",
+            "27921": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 3,
+            "days": 10
+          },
+          "affected": [],
+          "day": 5504
+        },
+        {
+          "id": 27940,
+          "t": 61,
+          "loc": 6,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27921": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 7,
+            "days": 8
+          },
+          "affected": [],
+          "day": 5512
+        },
+        {
+          "id": 27941,
+          "t": 61,
+          "loc": 6,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27922": "road",
+            "27940": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 7,
+            "days": 8
+          },
+          "affected": [],
+          "day": 5512
+        },
+        {
+          "id": 27951,
+          "t": 61,
+          "loc": 5,
+          "kind": "leg",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27940": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "origin": 6,
+            "days": 6
+          },
+          "affected": [],
+          "day": 5518
+        },
+        {
+          "id": 27952,
+          "t": 61,
+          "loc": 5,
+          "kind": "leg",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27941": "road",
+            "27951": "escort"
+          },
+          "delta": {
+            "journey": 27541,
+            "origin": 6,
+            "days": 6
+          },
+          "affected": [],
+          "day": 5518
+        },
+        {
+          "id": 27953,
+          "t": 61,
+          "loc": 5,
+          "kind": "arrive",
+          "a": 251,
+          "b": 0,
+          "c": 0,
+          "why": "escort",
+          "refs": {
+            "27952": "road"
+          },
+          "delta": {
+            "dest": 5,
+            "journey": 27541,
+            "days": 88,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 5518
+        },
+        {
+          "id": 27954,
+          "t": 61,
+          "loc": 5,
+          "kind": "miss",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "27951": "road"
+          },
+          "delta": {
+            "journey": 27540,
+            "dest": 5,
+            "days": 88,
+            "reason": "gone"
+          },
+          "affected": [],
+          "day": 5518
+        },
+        {
+          "id": 27959,
+          "t": 61,
+          "loc": 5,
+          "kind": "reckoning",
+          "a": 452,
+          "b": 0,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27539": "previous"
+          },
+          "delta": {
+            "status": "cancelled",
+            "spent": 0,
+            "rank": 67,
+            "money": 43
+          },
+          "affected": [],
+          "day": 5520
+        },
+        {
+          "id": 29430,
+          "t": 65,
+          "loc": 12,
+          "kind": "aftermath",
+          "a": 452,
+          "b": 452,
+          "c": 0,
+          "why": "avenge",
+          "refs": {
+            "3980": "vow",
+            "27959": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 0,
+            "money": 52,
+            "rank": 69,
+            "pupils": 0,
+            "children": 1,
+            "crop": 32,
+            "hungry": 0,
+            "people": 8,
+            "estate": 0,
+            "opponent": true,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 5880
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "vow": 4806,
+      "cause": 4805,
+      "hero": 22,
+      "dream": "save",
+      "names": {
+        "22": "Ольга",
+        "21": "Арк",
+        "442": "Дорена",
+        "244": "Марила"
+      },
+      "status": "done",
+      "cards": [
+        [
+          4806,
+          "Арк в плену у Дорены. Ольга мечтала освободить Арка."
+        ],
+        [
+          4850,
+          "Ольга выбрала выкуп."
+        ],
+        [
+          5003,
+          "За 80 монет Арка отпустили на волю."
+        ],
+        [
+          6765,
+          "Год спустя Арк в плену у Марилы."
+        ]
+      ],
+      "text_no_kill": true,
+      "text_no_battle": true,
+      "peaceful": false,
+      "bloodless": true,
+      "year": 2,
+      "tags": [
+        "Ирония судьбы"
+      ],
+      "cross": null,
+      "related": [],
+      "dates": [
+        591,
+        600,
+        630,
+        990
+      ],
+      "proof": [
+        4024,
+        4091,
+        4320,
+        4377,
+        4469,
+        4501,
+        4575,
+        4586,
+        4624,
+        4719,
+        4720,
+        4759,
+        4776,
+        4795,
+        4800,
+        4801,
+        4802,
+        4803,
+        4804,
+        4805,
+        4806,
+        4849,
+        4850,
+        4851,
+        4963,
+        4996,
+        5003,
+        5040,
+        5084,
+        5101,
+        5107,
+        5108,
+        5109,
+        5110,
+        5111,
+        6765
+      ],
+      "evidence": [
+        {
+          "id": 4024,
+          "t": 5,
+          "loc": 10,
+          "kind": "depart",
+          "a": 442,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 5,
+            "mode": "march",
+            "route": [
+              10,
+              11,
+              23,
+              24,
+              0,
+              4,
+              3,
+              7,
+              6,
+              5
+            ],
+            "estimate": 111,
+            "paid": 0,
+            "subsidy": 111
+          },
+          "affected": [],
+          "day": 480
+        },
+        {
+          "id": 4091,
+          "t": 5,
+          "loc": 11,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4024": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 10,
+            "days": 8
+          },
+          "affected": [],
+          "day": 488
+        },
+        {
+          "id": 4320,
+          "t": 5,
+          "loc": 23,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4091": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 11,
+            "days": 25
+          },
+          "affected": [],
+          "day": 513
+        },
+        {
+          "id": 4377,
+          "t": 5,
+          "loc": 24,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4320": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 23,
+            "days": 9
+          },
+          "affected": [],
+          "day": 522
+        },
+        {
+          "id": 4469,
+          "t": 5,
+          "loc": 0,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4377": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 24,
+            "days": 17
+          },
+          "affected": [],
+          "day": 539
+        },
+        {
+          "id": 4501,
+          "t": 6,
+          "loc": 14,
+          "kind": "depart",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 5,
+            "mode": "march",
+            "route": [
+              14,
+              13,
+              22,
+              23,
+              24,
+              0,
+              4,
+              3,
+              7,
+              6,
+              5
+            ],
+            "estimate": 118,
+            "paid": 0,
+            "subsidy": 118
+          },
+          "affected": [],
+          "day": 540
+        },
+        {
+          "id": 4575,
+          "t": 6,
+          "loc": 13,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4501": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 14,
+            "days": 9
+          },
+          "affected": [],
+          "day": 549
+        },
+        {
+          "id": 4586,
+          "t": 6,
+          "loc": 4,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4469": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 0,
+            "days": 12
+          },
+          "affected": [],
+          "day": 551
+        },
+        {
+          "id": 4624,
+          "t": 6,
+          "loc": 3,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4586": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 4,
+            "days": 9
+          },
+          "affected": [],
+          "day": 560
+        },
+        {
+          "id": 4719,
+          "t": 6,
+          "loc": 22,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4575": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 13,
+            "days": 24
+          },
+          "affected": [],
+          "day": 573
+        },
+        {
+          "id": 4720,
+          "t": 6,
+          "loc": 7,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4624": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 3,
+            "days": 13
+          },
+          "affected": [],
+          "day": 573
+        },
+        {
+          "id": 4759,
+          "t": 6,
+          "loc": 23,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4719": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 22,
+            "days": 7
+          },
+          "affected": [],
+          "day": 580
+        },
+        {
+          "id": 4776,
+          "t": 6,
+          "loc": 6,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4720": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 7,
+            "days": 10
+          },
+          "affected": [],
+          "day": 583
+        },
+        {
+          "id": 4795,
+          "t": 6,
+          "loc": 24,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4759": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 23,
+            "days": 9
+          },
+          "affected": [],
+          "day": 589
+        },
+        {
+          "id": 4800,
+          "t": 6,
+          "loc": 5,
+          "kind": "leg",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4776": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "origin": 6,
+            "days": 8
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4801,
+          "t": 6,
+          "loc": 5,
+          "kind": "arrive",
+          "a": 442,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4800": "road"
+          },
+          "delta": {
+            "journey": 4024,
+            "dest": 5,
+            "days": 111,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4802,
+          "t": 6,
+          "loc": 5,
+          "kind": "attack",
+          "a": 442,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard",
+            "4801": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "raid",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4803,
+          "t": 6,
+          "loc": 5,
+          "kind": "win",
+          "a": 442,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4802": "contest"
+          },
+          "delta": {
+            "left": 3.5231999999999997,
+            "right": 7.20925,
+            "probability": 0.1927887288137253,
+            "roll": 0.004890780275665252,
+            "attacker": 442,
+            "winner": 442,
+            "hits": [
+              {
+                "actor": 442,
+                "target": 21,
+                "damage": "physical",
+                "attack": 5.2,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 2,
+                "resist": 0.18400000000000002,
+                "block": 0.7200000000000001,
+                "net": 3.5231999999999997
+              },
+              {
+                "actor": 21,
+                "target": 442,
+                "damage": "physical",
+                "attack": 9.049999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.8,
+                "net": 7.20925
+              }
+            ]
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4804,
+          "t": 6,
+          "loc": 5,
+          "kind": "capture",
+          "a": 442,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4803": "result"
+          },
+          "delta": {
+            "prisoner": 21
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4805,
+          "t": 6,
+          "loc": 5,
+          "kind": "letter",
+          "a": 22,
+          "b": 442,
+          "c": 21,
+          "why": "witness",
+          "refs": {
+            "4804": "report",
+            "4302": "previous"
+          },
+          "delta": {
+            "fact": 4804,
+            "true": 442,
+            "belief": 442,
+            "original": 442,
+            "speaker": 22,
+            "confidence": 100,
+            "accepted": true,
+            "changed": true,
+            "age": 0,
+            "mirror": "",
+            "place": 5
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4806,
+          "t": 6,
+          "loc": 5,
+          "kind": "vow",
+          "a": 22,
+          "b": 442,
+          "c": 21,
+          "why": "save",
+          "refs": {
+            "4805": "cause"
+          },
+          "delta": {
+            "drive": "family",
+            "value": 71,
+            "intensity": 80,
+            "impressions": 2,
+            "age": 48,
+            "coins": 83,
+            "rank": 64
+          },
+          "affected": [],
+          "day": 591
+        },
+        {
+          "id": 4849,
+          "t": 6,
+          "loc": 5,
+          "kind": "plan",
+          "a": 22,
+          "b": 0,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "4806": "vow"
+          },
+          "delta": {
+            "method": "contact",
+            "days": 0,
+            "place": 5
+          },
+          "affected": [],
+          "day": 600
+        },
+        {
+          "id": 4850,
+          "t": 6,
+          "loc": 5,
+          "kind": "choice",
+          "a": 22,
+          "b": 442,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "4806": "vow",
+            "4849": "previous"
+          },
+          "delta": {
+            "action": "ransom",
+            "wealth": 83,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 600
+        },
+        {
+          "id": 4851,
+          "t": 6,
+          "loc": 5,
+          "kind": "ransom",
+          "a": 22,
+          "b": 442,
+          "c": 21,
+          "why": "save",
+          "refs": {
+            "4804": "cell",
+            "4806": "vow",
+            "4850": "decision",
+            "4805": "heard"
+          },
+          "delta": {
+            "free": 21,
+            "paid": 80
+          },
+          "affected": [],
+          "day": 600
+        },
+        {
+          "id": 4963,
+          "t": 6,
+          "loc": 0,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4795": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 24,
+            "days": 27
+          },
+          "affected": [],
+          "day": 616
+        },
+        {
+          "id": 4996,
+          "t": 6,
+          "loc": 4,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4963": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 0,
+            "days": 12
+          },
+          "affected": [],
+          "day": 628
+        },
+        {
+          "id": 5003,
+          "t": 7,
+          "loc": 5,
+          "kind": "reckoning",
+          "a": 22,
+          "b": 0,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "4851": "result",
+            "4806": "vow",
+            "4850": "previous"
+          },
+          "delta": {
+            "status": "done",
+            "spent": 0,
+            "rank": 64,
+            "money": 3
+          },
+          "affected": [],
+          "day": 630
+        },
+        {
+          "id": 5040,
+          "t": 7,
+          "loc": 3,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4996": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 4,
+            "days": 9
+          },
+          "affected": [],
+          "day": 637
+        },
+        {
+          "id": 5084,
+          "t": 7,
+          "loc": 7,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5040": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 3,
+            "days": 19
+          },
+          "affected": [],
+          "day": 656
+        },
+        {
+          "id": 5101,
+          "t": 7,
+          "loc": 6,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5084": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 7,
+            "days": 15
+          },
+          "affected": [],
+          "day": 671
+        },
+        {
+          "id": 5107,
+          "t": 7,
+          "loc": 5,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5101": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 6,
+            "days": 12
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5108,
+          "t": 7,
+          "loc": 5,
+          "kind": "arrive",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5107": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "dest": 5,
+            "days": 143,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5109,
+          "t": 7,
+          "loc": 5,
+          "kind": "attack",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard",
+            "5108": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "raid",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5110,
+          "t": 7,
+          "loc": 5,
+          "kind": "win",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5109": "contest",
+            "4110": "training",
+            "4358": "training"
+          },
+          "delta": {
+            "left": 8.378399999999997,
+            "right": 9.049999999999999,
+            "probability": 0.4615223314308151,
+            "roll": 0.10924610346087282,
+            "attacker": 244,
+            "winner": 244,
+            "hits": [
+              {
+                "actor": 244,
+                "target": 21,
+                "damage": "physical",
+                "attack": 11.149999999999999,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "латы",
+                "defense": 2,
+                "resist": 0.18400000000000002,
+                "block": 0.7200000000000001,
+                "net": 8.378399999999997
+              },
+              {
+                "actor": 21,
+                "target": 244,
+                "damage": "physical",
+                "attack": 9.049999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 9.049999999999999
+              }
+            ]
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5111,
+          "t": 7,
+          "loc": 5,
+          "kind": "capture",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5110": "result"
+          },
+          "delta": {
+            "prisoner": 21
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 6765,
+          "t": 11,
+          "loc": 5,
+          "kind": "aftermath",
+          "a": 22,
+          "b": 21,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5091": "freedom",
+            "5111": "cell",
+            "4806": "vow",
+            "5003": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 244,
+            "money": 146,
+            "rank": 53,
+            "pupils": 1,
+            "children": 2,
+            "crop": 32,
+            "hungry": 0,
+            "people": 24,
+            "estate": 0,
+            "opponent": true,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 990
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "vow": 5113,
+      "cause": 5112,
+      "hero": 22,
+      "dream": "save",
+      "names": {
+        "22": "Ольга",
+        "21": "Арк",
+        "244": "Марила",
+        "23": "Егор"
+      },
+      "status": "lost",
+      "cards": [
+        [
+          5113,
+          "Арк в плену у Марилы. Ольга мечтала освободить Арка."
+        ],
+        [
+          5119,
+          "Егор отказал Ольге в помощи."
+        ],
+        [
+          5121,
+          "За поход ткачиха запросила 52 монеты. Денег на наём не хватило."
+        ],
+        [
+          5125,
+          "Марила победила Ольгу в бою."
+        ],
+        [
+          5233,
+          "Марила убила Ольгу."
+        ],
+        [
+          7101,
+          "Егор унаследовал 3 монеты."
+        ]
+      ],
+      "text_no_kill": false,
+      "text_no_battle": false,
+      "peaceful": false,
+      "bloodless": false,
+      "year": 2,
+      "tags": [
+        "Несбывшаяся мечта"
+      ],
+      "cross": null,
+      "related": [],
+      "dates": [
+        683,
+        690,
+        690,
+        690,
+        720,
+        1080
+      ],
+      "proof": [
+        4501,
+        4575,
+        4719,
+        4759,
+        4795,
+        4963,
+        4996,
+        5040,
+        5084,
+        5101,
+        5107,
+        5108,
+        5109,
+        5110,
+        5111,
+        5112,
+        5113,
+        5118,
+        5119,
+        5120,
+        5121,
+        5122,
+        5123,
+        5124,
+        5125,
+        5126,
+        5130,
+        5233,
+        7101
+      ],
+      "evidence": [
+        {
+          "id": 4501,
+          "t": 6,
+          "loc": 14,
+          "kind": "depart",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard"
+          },
+          "delta": {
+            "lot": 0,
+            "dest": 5,
+            "mode": "march",
+            "route": [
+              14,
+              13,
+              22,
+              23,
+              24,
+              0,
+              4,
+              3,
+              7,
+              6,
+              5
+            ],
+            "estimate": 118,
+            "paid": 0,
+            "subsidy": 118
+          },
+          "affected": [],
+          "day": 540
+        },
+        {
+          "id": 4575,
+          "t": 6,
+          "loc": 13,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4501": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 14,
+            "days": 9
+          },
+          "affected": [],
+          "day": 549
+        },
+        {
+          "id": 4719,
+          "t": 6,
+          "loc": 22,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4575": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 13,
+            "days": 24
+          },
+          "affected": [],
+          "day": 573
+        },
+        {
+          "id": 4759,
+          "t": 6,
+          "loc": 23,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4719": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 22,
+            "days": 7
+          },
+          "affected": [],
+          "day": 580
+        },
+        {
+          "id": 4795,
+          "t": 6,
+          "loc": 24,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4759": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 23,
+            "days": 9
+          },
+          "affected": [],
+          "day": 589
+        },
+        {
+          "id": 4963,
+          "t": 6,
+          "loc": 0,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4795": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 24,
+            "days": 27
+          },
+          "affected": [],
+          "day": 616
+        },
+        {
+          "id": 4996,
+          "t": 6,
+          "loc": 4,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4963": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 0,
+            "days": 12
+          },
+          "affected": [],
+          "day": 628
+        },
+        {
+          "id": 5040,
+          "t": 7,
+          "loc": 3,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "4996": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 4,
+            "days": 9
+          },
+          "affected": [],
+          "day": 637
+        },
+        {
+          "id": 5084,
+          "t": 7,
+          "loc": 7,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5040": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 3,
+            "days": 19
+          },
+          "affected": [],
+          "day": 656
+        },
+        {
+          "id": 5101,
+          "t": 7,
+          "loc": 6,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5084": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 7,
+            "days": 15
+          },
+          "affected": [],
+          "day": 671
+        },
+        {
+          "id": 5107,
+          "t": 7,
+          "loc": 5,
+          "kind": "leg",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5101": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "origin": 6,
+            "days": 12
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5108,
+          "t": 7,
+          "loc": 5,
+          "kind": "arrive",
+          "a": 244,
+          "b": 0,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5107": "road"
+          },
+          "delta": {
+            "journey": 4501,
+            "dest": 5,
+            "days": 143,
+            "reason": ""
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5109,
+          "t": 7,
+          "loc": 5,
+          "kind": "attack",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "2351": "motive",
+            "2352": "heard",
+            "5108": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "raid",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5110,
+          "t": 7,
+          "loc": 5,
+          "kind": "win",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5109": "contest",
+            "4110": "training",
+            "4358": "training"
+          },
+          "delta": {
+            "left": 8.378399999999997,
+            "right": 9.049999999999999,
+            "probability": 0.4615223314308151,
+            "roll": 0.10924610346087282,
+            "attacker": 244,
+            "winner": 244,
+            "hits": [
+              {
+                "actor": 244,
+                "target": 21,
+                "damage": "physical",
+                "attack": 11.149999999999999,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "латы",
+                "defense": 2,
+                "resist": 0.18400000000000002,
+                "block": 0.7200000000000001,
+                "net": 8.378399999999997
+              },
+              {
+                "actor": 21,
+                "target": 244,
+                "damage": "physical",
+                "attack": 9.049999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 9.049999999999999
+              }
+            ]
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5111,
+          "t": 7,
+          "loc": 5,
+          "kind": "capture",
+          "a": 244,
+          "b": 21,
+          "c": 0,
+          "why": "raid",
+          "refs": {
+            "5110": "result"
+          },
+          "delta": {
+            "prisoner": 21
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5112,
+          "t": 7,
+          "loc": 5,
+          "kind": "letter",
+          "a": 22,
+          "b": 244,
+          "c": 21,
+          "why": "witness",
+          "refs": {
+            "5111": "report",
+            "5092": "previous"
+          },
+          "delta": {
+            "fact": 5111,
+            "true": 244,
+            "belief": 244,
+            "original": 244,
+            "speaker": 22,
+            "confidence": 100,
+            "accepted": true,
+            "changed": true,
+            "age": 0,
+            "mirror": "",
+            "place": 5
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5113,
+          "t": 7,
+          "loc": 5,
+          "kind": "vow",
+          "a": 22,
+          "b": 244,
+          "c": 21,
+          "why": "save",
+          "refs": {
+            "5112": "cause"
+          },
+          "delta": {
+            "drive": "family",
+            "value": 71,
+            "intensity": 89,
+            "impressions": 5,
+            "age": 48,
+            "coins": 3,
+            "rank": 64
+          },
+          "affected": [],
+          "day": 683
+        },
+        {
+          "id": 5118,
+          "t": 7,
+          "loc": 5,
+          "kind": "plan",
+          "a": 22,
+          "b": 0,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5113": "vow"
+          },
+          "delta": {
+            "method": "recruit",
+            "force": 12.168571428571429,
+            "enemy": 12.149999999999999
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5119,
+          "t": 7,
+          "loc": 5,
+          "kind": "decline",
+          "a": 22,
+          "b": 23,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5113": "vow",
+            "5118": "previous"
+          },
+          "delta": {
+            "fee": 0,
+            "trust": 106,
+            "loyalty": 77,
+            "score": 176,
+            "veto": true,
+            "share": true,
+            "capacity": 1,
+            "terms": {
+              "muster": 28,
+              "risk": 24,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 52,
+            "days": 0,
+            "available": 0,
+            "reserve": 0,
+            "blocked": false,
+            "volunteer": true,
+            "bond": "family",
+            "leader_before": 3,
+            "member_before": 20
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5120,
+          "t": 7,
+          "loc": 5,
+          "kind": "decline",
+          "a": 22,
+          "b": 122,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5113": "vow",
+            "5119": "previous"
+          },
+          "delta": {
+            "fee": 59,
+            "trust": 29,
+            "loyalty": 49,
+            "score": 69,
+            "veto": false,
+            "share": true,
+            "capacity": 1,
+            "terms": {
+              "muster": 35,
+              "risk": 24,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 59,
+            "days": 0,
+            "available": 0,
+            "reserve": 0,
+            "blocked": true,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 3,
+            "member_before": 38
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5121,
+          "t": 7,
+          "loc": 5,
+          "kind": "decline",
+          "a": 22,
+          "b": 124,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5113": "vow",
+            "5120": "previous"
+          },
+          "delta": {
+            "fee": 52,
+            "trust": 29,
+            "loyalty": 34,
+            "score": 81,
+            "veto": false,
+            "share": true,
+            "capacity": 1,
+            "terms": {
+              "muster": 28,
+              "risk": 24,
+              "march": 0,
+              "food": 0
+            },
+            "quote": 52,
+            "days": 0,
+            "available": 0,
+            "reserve": 0,
+            "blocked": true,
+            "volunteer": false,
+            "bond": "",
+            "leader_before": 3,
+            "member_before": 52
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5122,
+          "t": 7,
+          "loc": 5,
+          "kind": "plan",
+          "a": 22,
+          "b": 0,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5113": "vow",
+            "5121": "previous"
+          },
+          "delta": {
+            "method": "contact",
+            "days": 0,
+            "place": 5
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5123,
+          "t": 7,
+          "loc": 5,
+          "kind": "choice",
+          "a": 22,
+          "b": 244,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5113": "vow",
+            "5122": "previous"
+          },
+          "delta": {
+            "action": "save",
+            "wealth": 3,
+            "attempt": 1
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5124,
+          "t": 7,
+          "loc": 5,
+          "kind": "attack",
+          "a": 22,
+          "b": 244,
+          "c": 21,
+          "why": "save",
+          "refs": {
+            "5111": "motive",
+            "5113": "vow",
+            "5123": "decision",
+            "5112": "heard"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "save",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5125,
+          "t": 7,
+          "loc": 5,
+          "kind": "win",
+          "a": 244,
+          "b": 22,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5124": "contest",
+            "4110": "training",
+            "4358": "training"
+          },
+          "delta": {
+            "left": 12.168571428571429,
+            "right": 10.30275,
+            "probability": 0.5824627154820341,
+            "roll": 0.7647614910827654,
+            "attacker": 22,
+            "winner": 244,
+            "hits": [
+              {
+                "actor": 22,
+                "target": 244,
+                "damage": "physical",
+                "attack": 12.168571428571429,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 1,
+                "armor": "без доспеха",
+                "defense": null,
+                "resist": 0,
+                "block": 0,
+                "net": 12.168571428571429
+              },
+              {
+                "actor": 244,
+                "target": 22,
+                "damage": "physical",
+                "attack": 12.149999999999999,
+                "lot": 0,
+                "weapon": "без оружия",
+                "quality": null,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.45,
+                "net": 10.30275
+              }
+            ]
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5126,
+          "t": 7,
+          "loc": 5,
+          "kind": "kill",
+          "a": 244,
+          "b": 22,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5125": "blow"
+          },
+          "delta": {
+            "dead": 22
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5130,
+          "t": 7,
+          "loc": 5,
+          "kind": "inherit",
+          "a": 23,
+          "b": 22,
+          "c": 0,
+          "why": "estate",
+          "refs": {
+            "5126": "dead"
+          },
+          "delta": {
+            "coins": 3
+          },
+          "affected": [],
+          "day": 690
+        },
+        {
+          "id": 5233,
+          "t": 8,
+          "loc": 5,
+          "kind": "reckoning",
+          "a": 22,
+          "b": 0,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5126": "result",
+            "5113": "vow",
+            "5123": "previous"
+          },
+          "delta": {
+            "status": "lost",
+            "spent": 0,
+            "rank": 64,
+            "money": 0
+          },
+          "affected": [],
+          "day": 720
+        },
+        {
+          "id": 7101,
+          "t": 12,
+          "loc": 5,
+          "kind": "aftermath",
+          "a": 22,
+          "b": 21,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "5091": "freedom",
+            "5111": "cell",
+            "5113": "vow",
+            "5233": "previous"
+          },
+          "delta": {
+            "alive": true,
+            "captive": 244,
+            "money": 146,
+            "rank": 53,
+            "pupils": 1,
+            "children": 2,
+            "crop": 21,
+            "hungry": 0,
+            "people": 21,
+            "estate": 0,
+            "opponent": true,
+            "ruler": false
+          },
+          "affected": [],
+          "day": 1080
+        }
+      ]
+    }
+  ]
+}

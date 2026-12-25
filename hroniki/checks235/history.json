@@ -1,0 +1,717 @@
+[
+ {
+  "seed": 24306,
+  "root": 128395,
+  "hero": 544,
+  "finish": 128444,
+  "topic": "посмертие",
+  "end": "leave_legion",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24321,
+  "root": 9112,
+  "hero": 61,
+  "finish": 13878,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24303,
+  "root": 31717,
+  "hero": 553,
+  "finish": 31785,
+  "topic": "посмертие",
+  "end": "leave_legion",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24315,
+  "root": 16473,
+  "hero": 35,
+  "finish": 17096,
+  "topic": "оборотень",
+  "end": "spare",
+  "family": "близкие"
+ },
+ {
+  "seed": 24327,
+  "root": 27920,
+  "hero": 429,
+  "finish": 31730,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24324,
+  "root": 49809,
+  "hero": 242,
+  "finish": 49931,
+  "topic": "оборотень",
+  "end": "wolf_answer",
+  "family": "близкие"
+ },
+ {
+  "seed": 24333,
+  "root": 85409,
+  "hero": 354,
+  "finish": 85972,
+  "topic": "посмертие",
+  "end": "law_wage",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24335,
+  "root": 127003,
+  "hero": 767,
+  "finish": 136303,
+  "topic": "troll",
+  "end": "form_challenge",
+  "family": "тело"
+ },
+ {
+  "seed": 24317,
+  "root": 100657,
+  "hero": 375,
+  "finish": 149714,
+  "topic": "посмертие",
+  "end": "law_wage",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24325,
+  "root": 131979,
+  "hero": 687,
+  "finish": 132221,
+  "topic": "колокол",
+  "end": "признание",
+  "family": "слава"
+ },
+ {
+  "seed": 24318,
+  "root": 123680,
+  "hero": 571,
+  "finish": 124216,
+  "topic": "оборотень",
+  "end": "расплата",
+  "family": "близкие"
+ },
+ {
+  "seed": 24337,
+  "root": 71529,
+  "hero": 36,
+  "finish": 98967,
+  "topic": "spider",
+  "end": "узнавание",
+  "family": "тело"
+ },
+ {
+  "seed": 24309,
+  "root": 15659,
+  "hero": 353,
+  "finish": 44582,
+  "topic": "сделка/shadow",
+  "end": "jilted",
+  "family": "дьявол"
+ },
+ {
+  "seed": 24322,
+  "root": 57195,
+  "hero": 636,
+  "finish": 123361,
+  "topic": "приворот",
+  "end": "bind_freed",
+  "family": "любовь"
+ },
+ {
+  "seed": 24339,
+  "root": 67068,
+  "hero": 625,
+  "finish": 79827,
+  "topic": "basilisk",
+  "end": "reject_aid",
+  "family": "тело"
+ },
+ {
+  "seed": 24517,
+  "root": 31544,
+  "hero": 366,
+  "finish": 33382,
+  "topic": "неузнавание",
+  "end": "забвение",
+  "family": "близкие"
+ },
+ {
+  "seed": 24517,
+  "root": 141880,
+  "hero": 592,
+  "finish": 142312,
+  "topic": "посмертие",
+  "end": "reject_aid",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24504,
+  "root": 131817,
+  "hero": 712,
+  "finish": 136404,
+  "topic": "посмертие",
+  "end": "magic_work",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24504,
+  "root": 98518,
+  "hero": 781,
+  "finish": 100692,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24519,
+  "root": 10421,
+  "hero": 434,
+  "finish": 67842,
+  "topic": "посмертие",
+  "end": "form_life",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24519,
+  "root": 107531,
+  "hero": 784,
+  "finish": 124879,
+  "topic": "посмертие",
+  "end": "leave_legion",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24512,
+  "root": 34457,
+  "hero": 324,
+  "finish": 39384,
+  "topic": "репа",
+  "end": "заём",
+  "family": "близкие"
+ },
+ {
+  "seed": 24512,
+  "root": 48456,
+  "hero": 161,
+  "finish": 82255,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24507,
+  "root": 111236,
+  "hero": 488,
+  "finish": 116901,
+  "topic": "посмертие",
+  "end": "law_wage",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24507,
+  "root": 111641,
+  "hero": 549,
+  "finish": 113876,
+  "topic": "посмертие",
+  "end": "reject_aid",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24514,
+  "root": 60243,
+  "hero": 4,
+  "finish": 60248,
+  "topic": "посмертие",
+  "end": "forced_service",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24514,
+  "root": 62410,
+  "hero": 22,
+  "finish": 138102,
+  "topic": "посмертие",
+  "end": "magic_forge",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24505,
+  "root": 73236,
+  "hero": 383,
+  "finish": 78809,
+  "topic": "basilisk",
+  "end": "расплата",
+  "family": "тело"
+ },
+ {
+  "seed": 24505,
+  "root": 18229,
+  "hero": 268,
+  "finish": 18433,
+  "topic": "оборотень",
+  "end": "wolf_answer",
+  "family": "близкие"
+ },
+ {
+  "seed": 24516,
+  "root": 33919,
+  "hero": 1,
+  "finish": 34861,
+  "topic": "оборотень",
+  "end": "wolf_answer",
+  "family": "близкие"
+ },
+ {
+  "seed": 24516,
+  "root": 2821,
+  "hero": 43,
+  "finish": 3022,
+  "topic": "оборотень",
+  "end": "spare",
+  "family": "близкие"
+ },
+ {
+  "seed": 24511,
+  "root": 100077,
+  "hero": 739,
+  "finish": 103458,
+  "topic": "посмертие",
+  "end": "rest_granted",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24511,
+  "root": 39600,
+  "hero": 468,
+  "finish": 39679,
+  "topic": "страх любви",
+  "end": "страх",
+  "family": "близкие"
+ },
+ {
+  "seed": 24513,
+  "root": 62530,
+  "hero": 28,
+  "finish": 87938,
+  "topic": "оборотень",
+  "end": "наследство",
+  "family": "близкие"
+ },
+ {
+  "seed": 24513,
+  "root": 7111,
+  "hero": 229,
+  "finish": 19091,
+  "topic": "оборотень",
+  "end": "spare",
+  "family": "близкие"
+ },
+ {
+  "seed": 24515,
+  "root": 72669,
+  "hero": 44,
+  "finish": 74587,
+  "topic": "обида",
+  "end": "наследство",
+  "family": "близкие"
+ },
+ {
+  "seed": 24515,
+  "root": 14511,
+  "hero": 146,
+  "finish": 14526,
+  "topic": "посмертие",
+  "end": "keep_bound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24509,
+  "root": 32342,
+  "hero": 288,
+  "finish": 92389,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24509,
+  "root": 38060,
+  "hero": 334,
+  "finish": 92394,
+  "topic": "посмертие",
+  "end": "bind_freed",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24502,
+  "root": 25095,
+  "hero": 253,
+  "finish": 31995,
+  "topic": "оборотень",
+  "end": "spare",
+  "family": "близкие"
+ },
+ {
+  "seed": 24502,
+  "root": 33236,
+  "hero": 42,
+  "finish": 44050,
+  "topic": "оборотень",
+  "end": "наследство",
+  "family": "близкие"
+ },
+ {
+  "seed": 24518,
+  "root": 24765,
+  "hero": 133,
+  "finish": 27586,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24518,
+  "root": 114989,
+  "hero": 963,
+  "finish": 115585,
+  "topic": "память вещи",
+  "end": "отказ убить",
+  "family": "реликвия"
+ },
+ {
+  "seed": 24501,
+  "root": 89031,
+  "hero": 599,
+  "finish": 92304,
+  "topic": "посмертие",
+  "end": "keep_bound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24501,
+  "root": 101375,
+  "hero": 741,
+  "finish": 101434,
+  "topic": "оскорбление",
+  "end": "ссора",
+  "family": "близкие"
+ },
+ {
+  "seed": 24508,
+  "root": 59804,
+  "hero": 21,
+  "finish": 60114,
+  "topic": "посмертие",
+  "end": "reject_aid",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24508,
+  "root": 86125,
+  "hero": 148,
+  "finish": 122922,
+  "topic": "посмертие",
+  "end": "unbound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24520,
+  "root": 115751,
+  "hero": 295,
+  "finish": 172072,
+  "topic": "посмертие",
+  "end": "magic_forge",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24520,
+  "root": 139755,
+  "hero": 1005,
+  "finish": 142425,
+  "topic": "оборотень",
+  "end": "spare",
+  "family": "близкие"
+ },
+ {
+  "seed": 24503,
+  "root": 20030,
+  "hero": 283,
+  "finish": 24303,
+  "topic": "посмертие",
+  "end": "keep_bound",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24503,
+  "root": 14941,
+  "hero": 66,
+  "finish": 15838,
+  "topic": "ashes",
+  "end": "ответ добром",
+  "family": "близкие"
+ },
+ {
+  "seed": 24510,
+  "root": 14418,
+  "hero": 75,
+  "finish": 14455,
+  "topic": "посмертие",
+  "end": "leave_legion",
+  "family": "посмертие"
+ },
+ {
+  "seed": 24510,
+  "root": 174547,
+  "hero": 1118,
+  "finish": 180263,
+  "topic": "оборотень",
+  "end": "spare",
+  "family": "близкие"
+ },
+ {
+  "seed": 24506,
+  "root": 59527,
+  "hero": 291,
+  "finish": 62177,
+  "topic": "забвение",
+  "end": "забвение",
+  "family": "близкие"
+ },
+ {
+  "seed": 24506,
+  "root": 89695,
+  "hero": 792,
+  "finish": 96455,
+  "topic": "страх любви",
+  "end": "ответ добром",
+  "family": "близкие"
+ },
+ {
+  "seed": 24513,
+  "hero": 713,
+  "root": 113694,
+  "finish": 122625,
+  "topic": "threshold",
+  "end": "смена цели",
+  "family": "мечта",
+  "key": "025c178530317a81",
+  "side": "left"
+ },
+ {
+  "seed": 24513,
+  "hero": 500,
+  "root": 15348,
+  "finish": 16143,
+  "topic": "колокол",
+  "end": "признание",
+  "family": "слава",
+  "key": "025c178530317a81",
+  "side": "right"
+ },
+ {
+  "seed": 24518,
+  "hero": 291,
+  "root": 84966,
+  "finish": 91761,
+  "topic": "spider",
+  "end": "расплата",
+  "family": "тело",
+  "key": "0aca9c0f46fb4396",
+  "side": "left"
+ },
+ {
+  "seed": 24518,
+  "hero": 236,
+  "root": 27751,
+  "finish": 35061,
+  "topic": "сделка/sight",
+  "end": "выкуп",
+  "family": "дьявол",
+  "key": "0aca9c0f46fb4396",
+  "side": "right"
+ },
+ {
+  "seed": 24520,
+  "hero": 483,
+  "root": 18230,
+  "finish": 18567,
+  "topic": "guest",
+  "end": "ответ добром",
+  "family": "помощь",
+  "key": "ac06d03540e6d710",
+  "side": "left"
+ },
+ {
+  "seed": 24520,
+  "hero": 204,
+  "root": 48612,
+  "finish": 125045,
+  "topic": "песня",
+  "end": "смерть отступает",
+  "family": "песня",
+  "key": "ac06d03540e6d710",
+  "side": "right"
+ },
+ {
+  "seed": 24507,
+  "hero": 816,
+  "root": 121463,
+  "finish": 121502,
+  "topic": "ashes",
+  "end": "наследство",
+  "family": "наследство",
+  "key": "423450f9b462a87e",
+  "side": "left"
+ },
+ {
+  "seed": 24507,
+  "hero": 817,
+  "root": 107519,
+  "finish": 109124,
+  "topic": "third",
+  "end": "три просьбы",
+  "family": "просьба",
+  "key": "423450f9b462a87e",
+  "side": "right"
+ },
+ {
+  "seed": 24505,
+  "hero": 299,
+  "root": 17848,
+  "finish": 44515,
+  "topic": "seal",
+  "end": "жертва",
+  "family": "врата",
+  "key": "450952485e401972",
+  "side": "left"
+ },
+ {
+  "seed": 24505,
+  "hero": 238,
+  "root": 57822,
+  "finish": 58218,
+  "topic": "оборотень",
+  "end": "суд",
+  "family": "месть",
+  "key": "450952485e401972",
+  "side": "right"
+ },
+ {
+  "seed": 24515,
+  "hero": 831,
+  "root": 106020,
+  "finish": 132889,
+  "topic": "herd",
+  "end": "свита",
+  "family": "единороги",
+  "key": "8453bf7081e86bcf",
+  "side": "left"
+ },
+ {
+  "seed": 24515,
+  "hero": 178,
+  "root": 5431,
+  "finish": 39593,
+  "topic": "firebird",
+  "end": "исцеление",
+  "family": "тело",
+  "key": "8453bf7081e86bcf",
+  "side": "right"
+ },
+ {
+  "seed": 24510,
+  "hero": 983,
+  "root": 145714,
+  "finish": 160353,
+  "topic": "basilisk",
+  "end": "отказ помочь",
+  "family": "помощь",
+  "key": "4ff8667674e1a196",
+  "side": "left"
+ },
+ {
+  "seed": 24510,
+  "hero": 446,
+  "root": 19078,
+  "finish": 36435,
+  "topic": "undying",
+  "end": "цена желания",
+  "family": "вечная молодость",
+  "key": "4ff8667674e1a196",
+  "side": "right"
+ },
+ {
+  "seed": 24511,
+  "hero": 536,
+  "root": 55478,
+  "finish": 125625,
+  "topic": "hoard",
+  "end": "ремесло",
+  "family": "спутник",
+  "key": "1fc8ce0e1c32e89b",
+  "side": "left"
+ },
+ {
+  "seed": 24511,
+  "hero": 7,
+  "root": 20977,
+  "finish": 35673,
+  "topic": "hiccup",
+  "end": "немота",
+  "family": "голос",
+  "key": "1fc8ce0e1c32e89b",
+  "side": "right"
+ },
+ {
+  "seed": 24514,
+  "hero": 83,
+  "root": 52703,
+  "finish": 57106,
+  "topic": "долг",
+  "end": "отсрочка смерти",
+  "family": "деньги",
+  "key": "f066cfced2a7566c",
+  "side": "left"
+ },
+ {
+  "seed": 24514,
+  "hero": 855,
+  "root": 101014,
+  "finish": 121824,
+  "topic": "приворот",
+  "end": "узнавание",
+  "family": "любовь",
+  "key": "f066cfced2a7566c",
+  "side": "right"
+ },
+ {
+  "seed": 24516,
+  "hero": 434,
+  "root": 15136,
+  "finish": 18080,
+  "topic": "сделка/magic",
+  "end": "новое ремесло",
+  "family": "дьявол",
+  "key": "019b4834f28f25e0",
+  "side": "left"
+ },
+ {
+  "seed": 24516,
+  "hero": 138,
+  "root": 2822,
+  "finish": 4490,
+  "topic": "evacuate",
+  "end": "спасение близкого",
+  "family": "спасение",
+  "key": "019b4834f28f25e0",
+  "side": "right"
+ }
+]

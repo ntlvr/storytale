@@ -1,0 +1,150 @@
+"""Запуски по кругам воспроизводят одни и те же условия независимо от полки."""
+from functools import lru_cache
+
+
+@lru_cache(None)
+def world_type(stage, disabled=()):
+    if stage==1:
+        from .lives import LifeWorld
+        return LifeWorld
+    if stage==2:
+        from .parties import Expedition
+        return Expedition
+    if stage==3:
+        from .loyalty import Fellowship
+        return Fellowship
+    if stage==4:
+        from .bonds import SocialWorld
+        return SocialWorld
+    if stage==5:
+        from .consequences import ConsequenceMixin
+        class ScarWorld(ConsequenceMixin,world_type(4)):
+            stage=5
+        return ScarWorld
+    if stage==6:
+        from .ruins import ExplorationMixin
+        class AdventureWorld(ExplorationMixin,world_type(5)):
+            stage=6
+        return AdventureWorld
+    if stage==7:
+        # Никакой доп. случайности. Изменяется только чтение журнала.
+        class ChronicleWorld(world_type(6)):
+            stage=7
+        return ChronicleWorld
+    if stage==8:
+        from .miracles import MiracleMixin
+        class WishWorld(MiracleMixin,world_type(7)):
+            stage=8
+        return WishWorld
+    if stage==9:
+        from .folkways import Folkways
+        class TaleWorld(Folkways,world_type(8)):
+            stage=9
+        return TaleWorld
+    if stage==10:
+        from .harvest import HarvestMixin
+        from .legends import LegendMixin
+        from .heroes import HeroMixin
+        from .epics import EpicMixin
+        class HeroicWorld(HarvestMixin,LegendMixin,HeroMixin,EpicMixin,world_type(9)):
+            stage=10
+        return HeroicWorld
+    if stage==11:
+        from .arcana import ArcanaMixin
+        class ArcaneWorld(ArcanaMixin,world_type(10)):
+            stage=11
+        return ArcaneWorld
+    if stage==12:
+        from .past import PastMixin
+        class RememberingWorld(PastMixin,world_type(11)):
+            stage=12
+        return RememberingWorld
+    if stage==13:
+        from .routes import RouteMemo
+        bases = [RouteMemo]
+        for key, mod, cls in additions():
+            if key not in disabled:
+                bases.append(cls)
+        return type("WondersWorld", (*bases, world_type(12)), {"stage":13})
+    if stage==19:
+        from .troubles import TroubleMixin
+        return type("TroubledWorld", (TroubleMixin,world_type(13,disabled)), {"stage":19})
+    if stage==21:
+        from .courage21 import Courage
+        from .wild21 import Wild
+        from .binding21 import Binding
+        return type("CourageWorld",(Courage,Wild,Binding,world_type(19,disabled)),{"stage":21})
+    if stage==22:
+        from .mind22 import Reason
+        return type("ThinkingWorld",(Reason,world_type(21,disabled)),{"stage":22})
+    if stage==23:
+        from .shadow23 import Shadow
+        from .front23 import Front
+        return type("HostWorld",(Front,Shadow,world_type(22,disabled)),{"stage":23})
+    raise ValueError(stage)
+
+
+@lru_cache(None)
+def additions():
+    from . import forms, anatomy, relics, laws
+    return (("forms",forms,forms.FormMixin), ("anatomy",anatomy,anatomy.AnatomyMixin),
+            ("relics",relics,relics.RelicMixin), ("laws",laws,laws.LawMixin))
+
+
+@lru_cache(None)
+def extensions(stage):
+    """Регистрация формулировок для событий, общих для разных целей."""
+    events=set()
+    lines=[]
+    checks=[]
+    if stage>=4:
+        from .bonds import SOCIAL,social_line,audit_social
+        events.update(SOCIAL)
+        lines.append(social_line)
+        checks.append(audit_social)
+    if stage>=5:
+        from .consequences import CONSEQUENCES,consequence_line,audit_consequences
+        events.update(CONSEQUENCES)
+        lines.append(consequence_line)
+        checks.append(audit_consequences)
+    if stage>=6:
+        from .ruins import ADVENTURES,adventure_line,audit_adventures
+        events.update(ADVENTURES)
+        lines.append(adventure_line)
+        checks.append(audit_adventures)
+    if stage>=8:
+        from .miracles import MAGIC,magic_line,audit_magic
+        events.update(MAGIC)
+        lines.append(magic_line)
+        checks.append(audit_magic)
+    if stage>=9:
+        from .tales import TALES,tale_line,audit_tales
+        events.update(TALES)
+        lines.append(tale_line)
+        checks.append(audit_tales)
+    if stage>=10:
+        from .harvest import HARVEST,harvest_line,audit_harvest
+        from .heroes import HEROES,hero_line,audit_heroes
+        from .legends import LEGENDS,legend_line,audit_legends
+        from .epics import EPICS,epic_line,audit_epics
+        events.update(HARVEST,HEROES,LEGENDS,EPICS)
+        lines.extend([harvest_line,hero_line,legend_line,epic_line])
+        checks.extend([audit_harvest,audit_heroes,audit_legends,audit_epics])
+    if stage>=11:
+        from .arcane_words import EVENTS,arcane_line,audit_arts
+        events.update(EVENTS)
+        lines.append(arcane_line)
+        checks.append(audit_arts)
+    if stage>=12:
+        from .past_words import EVENTS,memory_line,audit_past
+        events.update(EVENTS)
+        lines.append(memory_line)
+        checks.append(audit_past)
+    if stage>=13:
+        for _,mod,_ in additions():
+            if events.intersection(mod.EVENTS):
+                raise ValueError(f"Повторное имя события {mod.__name__}")
+            events.update(mod.EVENTS)
+            lines.append(mod.line)
+            checks.append(mod.audit)
+    return events,lines,checks

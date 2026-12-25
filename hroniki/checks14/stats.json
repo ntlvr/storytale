@@ -1,0 +1,202 @@
+[
+  {
+    "index": 0.12544219999108464,
+    "detection": 0.01726240001153201,
+    "ranking": 0.017969799984712154,
+    "total": 0.1606743999873288,
+    "admitted": 164,
+    "eligible": 153,
+    "admitted_counts": {
+      "contradiction": 11,
+      "return_effect": 87,
+      "price": 44,
+      "error": 16,
+      "conflict": 6
+    },
+    "counts": {
+      "contradiction": 10,
+      "return_effect": 79,
+      "price": 43,
+      "error": 15,
+      "conflict": 6
+    },
+    "rejected": {
+      "contradiction/names": 1,
+      "return_effect/names": 1,
+      "return_effect/size": 1,
+      "return_effect/unclear": 1,
+      "price/names": 2,
+      "price/overlap": 1,
+      "error/overlap": 1,
+      "return_effect/overlap": 8,
+      "contradiction/overlap": 1
+    },
+    "seed": 3454,
+    "years": 100,
+    "sha256": "aa917428a99596bb15a15733d3288095e5d27d40b3bd180f4981c18fce4fbe56",
+    "events": 152402,
+    "goals": 622,
+    "enabled": [
+      "contradiction",
+      "return_effect",
+      "price",
+      "error",
+      "conflict"
+    ],
+    "lengths": {
+      "7": 13,
+      "5": 56,
+      "6": 49,
+      "4": 28,
+      "9": 3,
+      "8": 3,
+      "10": 1
+    }
+  },
+  {
+    "index": 0.14545309997629374,
+    "detection": 0.016148400027304888,
+    "ranking": 0.020790799986571074,
+    "total": 0.1823922999901697,
+    "admitted": 167,
+    "eligible": 161,
+    "admitted_counts": {
+      "contradiction": 17,
+      "return_effect": 88,
+      "price": 48,
+      "error": 6,
+      "conflict": 8
+    },
+    "counts": {
+      "contradiction": 17,
+      "return_effect": 82,
+      "price": 48,
+      "error": 6,
+      "conflict": 8
+    },
+    "rejected": {
+      "contradiction/size": 1,
+      "return_effect/size": 1,
+      "return_effect/overlap": 6
+    },
+    "seed": 31415,
+    "years": 100,
+    "sha256": "1c1211fe4716f4bfaf3b952524869f35463675204d8227a536f3c88bcef45736",
+    "events": 148118,
+    "goals": 598,
+    "enabled": [
+      "contradiction",
+      "return_effect",
+      "price",
+      "error",
+      "conflict"
+    ],
+    "lengths": {
+      "7": 18,
+      "4": 39,
+      "5": 67,
+      "6": 33,
+      "8": 3,
+      "9": 1
+    }
+  },
+  {
+    "index": 0.12868930003605783,
+    "detection": 0.013264999957755208,
+    "ranking": 0.011268500005826354,
+    "total": 0.1532227999996394,
+    "admitted": 125,
+    "eligible": 120,
+    "admitted_counts": {
+      "contradiction": 7,
+      "return_effect": 60,
+      "price": 44,
+      "error": 12,
+      "conflict": 2
+    },
+    "counts": {
+      "contradiction": 6,
+      "return_effect": 56,
+      "price": 44,
+      "error": 12,
+      "conflict": 2
+    },
+    "rejected": {
+      "contradiction/overlap": 1,
+      "return_effect/overlap": 4
+    },
+    "seed": 67,
+    "years": 100,
+    "sha256": "491e22ce4f7191caaf540278eb4175a909153cfbae43cc079cf3f3f27e6893b6",
+    "events": 148787,
+    "goals": 602,
+    "enabled": [
+      "contradiction",
+      "return_effect",
+      "price",
+      "error",
+      "conflict"
+    ],
+    "lengths": {
+      "8": 4,
+      "9": 1,
+      "5": 48,
+      "6": 30,
+      "4": 34,
+      "7": 3
+    }
+  },
+  {
+    "index": 0.14735610003117472,
+    "detection": 0.03853069996694103,
+    "ranking": 0.09524270001566038,
+    "total": 0.2811295000137761,
+    "admitted": 371,
+    "eligible": 356,
+    "admitted_counts": {
+      "contradiction": 29,
+      "return_effect": 204,
+      "price": 86,
+      "error": 37,
+      "conflict": 15
+    },
+    "counts": {
+      "contradiction": 28,
+      "return_effect": 195,
+      "price": 85,
+      "error": 33,
+      "conflict": 15
+    },
+    "rejected": {
+      "return_effect/size": 1,
+      "return_effect/names": 4,
+      "return_effect/unclear": 1,
+      "contradiction/overlap": 1,
+      "return_effect/overlap": 9,
+      "error/overlap": 4,
+      "price/overlap": 1
+    },
+    "seed": 1,
+    "years": 300,
+    "sha256": "7f145d146fdb5d97e6b9e7ce676f917cff6a8f901506f76eaa12134819bfb81a",
+    "events": 414620,
+    "goals": 1479,
+    "enabled": [
+      "contradiction",
+      "return_effect",
+      "price",
+      "error",
+      "conflict"
+    ],
+    "lengths": {
+      "11": 2,
+      "10": 1,
+      "9": 3,
+      "8": 8,
+      "6": 84,
+      "7": 23,
+      "4": 68,
+      "5": 167
+    }
+  }
+]

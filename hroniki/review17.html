@@ -1,0 +1,98 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Читательский стол</title><style>/*BASE*/
+.wrap{width:min(1320px,95vw)}
+header .wrap{flex-wrap:wrap;padding:10px 0;gap:14px}
+#list{display:flex;flex-wrap:wrap;margin:16px 0}
+#list button{min-width:34px;background:#fffdf7}
+#list .done{background:#d2e5d8}
+#spread{display:grid;gap:24px;align-items:start}
+.pair{grid-template-columns:1fr 1fr}
+.solo{max-width:780px;margin:auto}
+.paper{min-height:0;padding:28px}
+li{font-size:19px;padding:12px 0}
+li:last-child{border:0}
+#rating{margin:25px auto 40px;max-width:850px}
+#rating .flex{gap:12px;flex-wrap:wrap}
+#rating button{border:1px solid #bac2b4;padding:8px 15px;border-radius:5px}
+#rating button[aria-pressed=true],#next{background:var(--forest);color:white}
+#notice:empty{display:none}
+.show ol:has(.opening) time{display:block;grid-column:2;text-align:left;padding:0;font-size:12px}
+#names{font:16px/1.6 var(--ui);color:var(--forest);margin:10px auto;min-height:1.6em}
+#rating textarea{height:78px}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.paper{padding:20px}.tools{flex-wrap:wrap}header .tools button{font-size:12px}.wrap{width:93vw}}
+</style><body>
+<header><div class="wrap"><strong class="brand">Чернила</strong><span id="edition"></span><span id="progress"></span>
+<div class="tools flex"><button id="refs">Номера событий</button><button id="upload">Импорт</button><input hidden type="file" id="file" accept=".json"><button id="download">Экспорт оценок</button></div></div></header>
+<div class="wrap"><nav id="list"></nav><div id="notice" role="alert"></div>
+<div class="flex spread"><h1 id="title"></h1><div id="folio" class="folio"></div></div>
+<div id="names" aria-live="polite">Нажмите на имя, чтобы узнать о персонаже.</div>
+<div id="spread"></div>
+<section id="rating" class="panel"><div class="flex"><div class="flex" id="choices"><b>Лучше</b>
+<button data-v="1">Первая</button><button data-v="2">Вторая</button><button data-v="0">Равны</button></div>
+<label>Балл <input id="number" type="number" step=".1" min="0" max="10"> / 10</label>
+<span id="save" role="status"></span></div><textarea id="note" placeholder="Комментарий к истории" aria-label="Комментарий"></textarea>
+<div class="flex spread"><button id="prev">← Назад</button><button id="next">Дальше →</button></div></section></div>
+<script>
+const batch=/*DATA*/, $=id=>document.getElementById(id), rows=batch.rows, pair=rows[0].versions.length===2;
+const store='chernila:'+batch.edition+':'+batch.key,warning=t=>$('notice').textContent=t;
+let i=0,answers=rows.map(()=>({choice:null,points:null,comment:''}));
+function load(obj){
+ if(obj.key!==batch.key||obj.answers?.length!==rows.length||!obj.answers.every(x=>[null,0,1,2].includes(x.choice)&&
+ (x.points===null||(typeof x.points==='number'&&x.points>=0&&x.points<=10))&&typeof x.comment==='string'))throw Error();
+ answers=obj.answers.map(({choice,points,comment})=>({choice,points,comment}));
+}
+try{if(localStorage[store])load(JSON.parse(localStorage[store]))}catch{warning('Проверьте локальное сохранение. Используйте экспорт.')}
+$('edition').textContent=batch.title;
+$('spread').className=pair?'pair':'solo';
+$('choices').hidden=!pair;
+const choices=[...document.querySelectorAll('[data-v]')];
+function valid(){if($('number').checkValidity())return true;$('number').reportValidity();return false}
+function refresh(){
+ let done=0;
+ [...$('list').children].forEach((btn,n)=>{
+ const a=answers[n],ok=a.points!==null&&(!pair||a.choice!==null);
+ btn.classList.toggle('done',ok);if(ok)done++;btn.setAttribute('aria-current',n===i);
+ });
+ $('progress').textContent='Оценено '+done+' из '+rows.length;
+ choices.forEach(b=>b.setAttribute('aria-pressed',answers[i].choice===+b.dataset.v));
+}
+function save(){
+ const a=answers[i];a.comment=$('note').value;
+ if($('number').checkValidity())a.points=$('number').value===''?null:+$('number').value;
+ try{localStorage[store]=JSON.stringify({key:batch.key,answers});$('save').textContent='Сохранено'}catch{warning('Доступно сохранение через экспорт.')}
+ refresh();
+}
+function view(n){
+ if(n<0||n>=rows.length||!valid())return;
+ i=n;const r=rows[i];$('spread').replaceChildren();
+ $('title').textContent=(i+1)+'. '+r.hero;
+ $('folio').textContent='Зерно '+r.seed;
+ $('names').textContent='Нажмите на имя, чтобы узнать о персонаже.';
+ r.versions.forEach((v,j)=>{
+ const page=document.createElement('section');page.className='paper';
+ page.innerHTML=(pair?'<h2>'+(j?'Вторая':'Первая')+'</h2>':'')+v.html;
+ page.querySelectorAll('a').forEach(link=>link.onclick=ev=>{
+ ev.preventDefault();const p=v.people[link.dataset.person],k=+link.closest('li').dataset.n;
+ $('names').textContent=p.name+' · '+(p.magic&&p.magic[0]<=k?p.magic[1]:p.trade)+Object.entries(p.family[k]).map(([id,t])=>' · '+t+' '+v.people[id].gen).join('');
+ link.title=$('names').textContent;
+ });$('spread').append(page);
+ });
+ $('number').value=answers[i].points??'';$('note').value=answers[i].comment;$('save').textContent='';
+ $('prev').disabled=i===0;$('next').textContent=i===rows.length-1?'Экспорт оценок':'Дальше →';
+ refresh();scrollTo(0,0);
+}
+rows.forEach((_,n)=>{const b=document.createElement('button');b.textContent=n+1;b.onclick=()=>view(n);$('list').append(b)});
+choices.forEach(b=>b.onclick=()=>{answers[i].choice=answers[i].choice===+b.dataset.v?null:+b.dataset.v;save()});
+$('number').oninput=$('note').oninput=save;
+$('prev').onclick=()=>view(i-1);$('next').onclick=()=>i===rows.length-1?$('download').click():view(i+1);
+$('refs').onclick=()=>{$('refs').textContent=document.body.classList.toggle('show')?'Скрыть номера':'Номера событий'};
+$('download').onclick=()=>{
+ if(!valid())return;
+ const out={format:'chernila-review-2',round:batch.edition,key:batch.key,answers:answers.map((a,n)=>({...a,no:n+1,seed:rows[n].seed,versions:rows[n].versions.map(v=>({key:v.key,events:v.events}))}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='PV-'+batch.edition+'-'+batch.key+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+$('upload').onclick=()=>$('file').click();
+$('file').onchange=async()=>{try{let obj=JSON.parse(await $('file').files[0].text());if(valid()&&confirm('Заменить текущие оценки данными из файла?')){load(obj);view(i);save()}}catch{warning('Не удалось прочитать оценки этой подборки.')}finally{$('file').value=''}};
+document.onkeydown=e=>{if(e.target.matches('textarea,input'))return;if(e.key==='ArrowRight')view(i+1);if(e.key==='ArrowLeft')view(i-1)};
+view(0);
+</script></body></html>

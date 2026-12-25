@@ -1,0 +1,83 @@
+[
+  {
+    "seed": 1,
+    "events": 22833,
+    "births": 956,
+    "living": 403,
+    "first": 4486,
+    "second": 658,
+    "first_people": 1139,
+    "second_people": 413,
+    "progress": 2319,
+    "fit": 652,
+    "figures": {
+      "debt": 509,
+      "cost": 42,
+      "return": 108,
+      "betrayal": 37,
+      "payback": 48,
+      "loot": 12,
+      "false": 48,
+      "refusal": 67,
+      "reversal": 4,
+      "legacy": 15
+    },
+    "seconds": 0.788,
+    "search": 0.087,
+    "sha256": "c2d0ff2f99fa1f230571c3419e893406abdf37687aa7bbf191a64fcd6197ee12"
+  },
+  {
+    "seed": 2,
+    "events": 24104,
+    "births": 980,
+    "living": 393,
+    "first": 4768,
+    "second": 664,
+    "first_people": 1161,
+    "second_people": 409,
+    "progress": 2369,
+    "fit": 660,
+    "figures": {
+      "debt": 518,
+      "cost": 34,
+      "return": 116,
+      "payback": 53,
+      "reversal": 6,
+      "refusal": 70,
+      "betrayal": 43,
+      "false": 43,
+      "loot": 8,
+      "legacy": 10
+    },
+    "seconds": 0.951,
+    "search": 0.105,
+    "sha256": "89cb92f191d24ac9c724c96bfe2ce2488244cab38d2bc8cc7c7ab5b4981a906c"
+  },
+  {
+    "seed": 3,
+    "events": 24448,
+    "births": 996,
+    "living": 391,
+    "first": 4834,
+    "second": 737,
+    "first_people": 1168,
+    "second_people": 460,
+    "progress": 2465,
+    "fit": 731,
+    "figures": {
+      "refusal": 74,
+      "betrayal": 49,
+      "debt": 586,
+      "cost": 36,
+      "false": 51,
+      "return": 129,
+      "payback": 62,
+      "reversal": 8,
+      "loot": 19,
+      "legacy": 13
+    },
+    "seconds": 0.867,
+    "search": 0.119,
+    "sha256": "4067acdda94c4e0ce7a6b6f86dfce6f3177b41debbbf7cfefe1a2dc3dc1217e6"
+  }
+]

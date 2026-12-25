@@ -1,0 +1,77 @@
+{
+ "modes": {
+  "pair": 20
+ },
+ "errors": [],
+ "counts": {
+  "old": {
+   "kind": {
+    "проклятие": 10,
+    "поднятие из могилы": 8,
+    "войско мёртвых": 2
+   },
+   "finish": {
+    "harm_choice": 3,
+    "magic_work": 1,
+    "leave_legion": 2,
+    "unbound": 4,
+    "law_wage": 1,
+    "magic_forge": 2,
+    "wolf_answer": 2,
+    "curse_pass": 3,
+    "cleanse": 2
+   },
+   "pattern": {
+    "harm_choice → harm_choice": 3,
+    "magic_work → magic_work": 1,
+    "bind_struggle → leave_legion": 2,
+    "magic_work → unbound": 2,
+    "magic_forge → law_wage": 1,
+    "bind_struggle → magic_forge": 2,
+    "harm_choice → wolf_answer": 2,
+    "harm_choice → curse_pass": 3,
+    "bind_struggle → unbound": 1,
+    "magic_forge → unbound": 1,
+    "harm_choice → cleanse": 2
+   }
+  },
+  "new": {
+   "kind": {
+    "дух-хранитель": 2,
+    "поднятие из могилы": 7,
+    "превращение": 2,
+    "проклятие": 7,
+    "войско мёртвых": 1,
+    "живая реликвия": 1
+   },
+   "finish": {
+    "reject_aid": 3,
+    "unbound": 1,
+    "form_life": 1,
+    "settle": 1,
+    "forced_service": 1,
+    "kill": 1,
+    "spare": 5,
+    "rest_granted": 1,
+    "keep_bound": 3,
+    "bind_freed": 1,
+    "relic_will": 1,
+    "harm_choice": 1
+   },
+   "pattern": {
+    "reject_aid → reject_aid": 3,
+    "rest_granted → unbound": 1,
+    "form_life → form_life": 1,
+    "harm_effect → settle": 1,
+    "forced_service → forced_service": 1,
+    "form_still → kill": 1,
+    "harm_choice → spare": 5,
+    "rest_granted → rest_granted": 1,
+    "keep_bound → keep_bound": 3,
+    "bind_freed → bind_freed": 1,
+    "relic_will → relic_will": 1,
+    "harm_choice → harm_choice": 1
+   }
+  }
+ }
+}

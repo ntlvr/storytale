@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Оценка хроник</title>
+<style>
+:root{--forest:#173f37;--green:#1e554a;--paper:#fffdf6;--black:#282925;--muted:#706e61;--rule:#dcd4c2;--red:#933d2b;--gold:#e8c68b;--book:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--black);font:15px/1.45 var(--ui);min-height:100vh;
+background-color:#efeade;background-image:radial-gradient(ellipse at 50% 0,#fffaf0aa,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.084' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.38;cursor:default}button,a{touch-action:manipulation}
+button:not(:disabled):hover{background-color:#eae5d6}
+:focus-visible{outline:3px solid #bb7b26;outline-offset:3px}::selection{background:#edddae}
+[hidden]{display:none!important}svg{flex:none;display:block}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.wrap{width:min(1190px,94vw);margin:auto}
+header{background:var(--forest);color:#fff9ea;border-bottom:3px double #c1a16c;box-shadow:0 2px 6px #422e1110}
+header .wrap, .flex{display:flex;align-items:center}
+header .wrap{min-height:78px;gap:18px}
+.brand{font:italic bold 32px var(--book);letter-spacing:-1.1px;gap:9px}
+.brand svg{color:var(--gold);width:34px;height:44px}
+.divider{height:26px;border-left:1px solid #ffffff42}
+.kicker{font-size:11px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase;color:var(--muted)}
+header .kicker{color:#e6dbc2}
+#progress{margin-left:auto;min-width:154px;font-size:14px;color:#e5e5d6}
+#progress b{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums}
+.track{height:4px;background:#ffffff2d;border-radius:2px;margin-top:7px;overflow:hidden}
+#fill{height:100%;background:var(--gold)}
+header .tools{gap:8px;margin-left:12px}
+.tools button{font-weight:600;border-radius:6px;color:#f9f5eb;padding:9px 14px;font-size:14px;border:1px solid #ffffff42}
+.tools button:hover:not(:disabled){background-color:#ffffff1a}
+.tools #download{background-color:#faf4e4;color:var(--forest);border-color:transparent}
+.tools #download:hover{background-color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 382px;gap:28px;margin:32px 0 24px;align-items:start}
+.paper,.panel{background:var(--paper);border:1px solid #d7cfbd;box-shadow:0 4px 15px #473d2210,0 1px 2px #43381b0c}
+.paper{position:relative;padding:30px 40px 28px;box-shadow:0 2px #f0e8d7,0 3px #d3c7ac,0 5px #f8f4e9,0 6px #d3cab8,0 12px 26px #422b1110;min-height:575px;background:linear-gradient(120deg,#fffef8,#fffcf3)}
+.paper:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#c7b48c25,transparent);border-right:1px solid #9375451f}
+.spread{justify-content:space-between;gap:10px}
+.folio{color:var(--red);letter-spacing:1.8px}
+h1,h2,p,ol{margin:0}
+h1{font:normal clamp(32px,3.1vw,45px)/1.1 var(--book);letter-spacing:-1.2px;margin:6px 0 0}
+h2{font:normal 25px var(--book);letter-spacing:-.35px}
+.moves{gap:8px}.moves button{width:40px;height:40px;border-radius:50%;border:1px solid #cfc6b3;color:var(--forest)}
+.rule{display:flex;align-items:center;gap:11px;margin:21px 0 18px;color:#ad915c}
+.rule:before,.rule:after{content:'';height:1px;flex:1;background:#d6c7a7}
+#cast{gap:9px 18px;flex-wrap:wrap;margin:0 0 15px}
+#cast .person{display:flex;align-items:center;gap:7px;text-decoration:none;font:600 14px var(--ui)}
+#cast .person:hover{text-decoration:underline}
+.avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:28px;height:28px;color:var(--ink);background:var(--pale);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);font:600 15px var(--book);flex:none}
+.c0{--ink:#176256;--pale:#dfede6}.c1{--ink:#99442e;--pale:#f8e4d7}.c2{--ink:#4c5490;--pale:#e7e7f4}.c3{--ink:#865a13;--pale:#f6ebcd}
+ol{padding:0;list-style:none}
+li{position:relative;display:grid;grid-template-columns:28px 1fr max-content;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid #ded7c6;font:20px/1.46 var(--book);scroll-margin-top:28px}
+li:before{content:attr(value) ".";font:italic 17px var(--book);color:#897553;font-variant-numeric:lining-nums}
+time{color:var(--muted);font:13px var(--ui);text-align:right;white-space:nowrap;padding-left:7px;font-variant-numeric:tabular-nums}
+.person{color:var(--ink);text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.person:hover,.person.marked{background:var(--pale);outline:2px solid var(--pale);border-radius:2px;text-decoration-style:solid}
+.guide{gap:8px;margin-top:21px;color:var(--muted);font-size:13px}
+.guide .icon{width:16px;height:16px}
+aside{display:grid;gap:18px;position:sticky;top:14px}
+.panel{border-radius:9px;padding:22px 24px}
+#rating{border-top:4px solid var(--green)}
+#rating label{font-weight:600;color:#3c443c}
+#number{width:58px;padding:3px 0 4px;text-align:center;border:1px solid var(--rule);border-radius:5px;background:#f9f6eb;font:bold 21px var(--book);color:var(--forest);appearance:textfield}
+#number::-webkit-inner-spin-button,#number::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.total{color:var(--muted);font-size:15px;gap:7px}
+#marks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0 8px}
+#marks button{border:1px solid #d4cbb9;background:#fffef9;border-radius:6px;min-height:42px;font-weight:600;font-size:17px;color:#35473e}
+#marks button:hover{background:#eff3e9;border-color:#64867a}
+#marks button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
+#caption{font-size:12px;color:var(--muted);margin-bottom:17px}
+#clear{font-size:13px;color:var(--red);padding:2px 4px;border-radius:3px}
+textarea{display:block;resize:vertical;width:100%;height:104px;min-height:74px;line-height:1.52;margin:7px 0 10px;padding:11px 12px;border:1px solid #d4cbb9;border-radius:5px;background:#fffef9}
+textarea::placeholder{color:#898477}
+#save{font-size:12px;color:#496858;min-height:19px;display:flex;align-items:center;gap:5px}
+#save .icon{width:15px;height:15px}
+#advance{background:var(--forest);font-weight:600;padding:12px 16px;border-radius:6px;color:white;margin-top:16px;width:100%}
+#advance:hover{background:var(--green)}
+#advance .icon{margin-left:auto}
+#navigator h2{font-size:21px}
+#pending{font-size:13px;color:var(--green);border-bottom:1px dotted;padding:1px}
+#list{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:15px -2px 0}
+#list button{border-radius:4px;color:#595b50;border:1px solid #ded8c9;height:30px;font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+#list .done{background:#dfebe0;color:#235041;border-color:#c7dccb}
+#list .draft:after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;background:#b65d27;border-radius:50%}
+#list button[aria-current=true]{box-shadow:inset 0 0 0 1px var(--forest);color:#163e31;border-color:var(--forest);font-weight:bold}
+#list button:hover{background-color:#eee5ce}
+.foot{font-size:12px;color:var(--muted);margin-top:13px;gap:12px;flex-wrap:wrap}
+.foot span{display:flex;align-items:center;gap:5px}
+.square{width:10px;height:10px;border-radius:2px;background:#d7e7d7;border:1px solid #aebfac}
+.dot{width:6px;height:6px;border-radius:50%;background:#b65d27}
+footer{font-size:13px;color:var(--muted);gap:20px;margin-bottom:24px;flex-wrap:wrap}
+kbd{padding:1px 5px;background:#fffaf0;border:1px solid #d4cbb9;border-radius:4px;font:12px var(--ui)}
+#profile{position:fixed;width:min(374px,94vw);max-height:min(470px,75vh);overflow:auto;z-index:5;box-shadow:0 8px 38px #28231738,0 1px 3px #2823172b;border-top:4px solid var(--ink);padding:18px 21px;font-size:14px}
+#profile h2{color:var(--ink);font-size:23px}
+#profile .avatar{width:42px;height:42px;font-size:22px}
+#profile .spread{align-items:start}
+#profile .profiletop{gap:12px}
+#profile .kicker{display:block;margin:16px 0 6px;font-size:10px}
+#profile .kin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0}
+#profile .kin a{font-weight:600}
+#profile .ref{display:flex;gap:8px;align-items:baseline;text-align:left;width:100%;padding:7px 0;color:#4b4b40;border-top:1px dotted #d4cbb9;font-size:14px}
+#profile .ref b{color:var(--red);min-width:17px}
+#profile .muted{color:var(--muted);font-size:13px}
+#close{padding:4px;border-radius:50%}
+#notice{background:#fff4d9;border:1px solid #cdad63;color:#683b14;padding:10px 16px;margin-top:14px;border-radius:5px}
+#save.warn{color:var(--red)}
+@media(max-width:1000px){
+main{grid-template-columns:minmax(0,1fr) 340px;gap:19px;margin-top:24px}.paper{padding:25px 26px}.panel{padding:20px}
+li{font-size:19px;gap:5px;grid-template-columns:22px 1fr max-content}header .kicker,.divider{display:none}
+#list{gap:3px}#list button{font-size:12px}
+}
+@media(max-width:805px){
+main{display:block;margin-top:16px}.paper{min-height:0}aside{position:static;margin-top:22px}
+header .wrap{min-height:68px;gap:10px}.tools button{padding:9px}.brand{font-size:25px}
+#progress{min-width:116px;font-size:13px}header .tools{margin-left:0}footer{display:none}
+}
+@media(max-width:560px){
+header .tools span{display:none}.brand{font-size:23px;gap:3px}.brand svg{width:24px}
+.tools button{padding:7px}.tools{gap:4px!important}header .wrap{gap:7px}#progress{min-width:94px;font-size:12px}
+.paper{padding:20px 17px 19px}.moves button{width:33px;height:33px}h1{font-size:30px}.kicker{font-size:10px;letter-spacing:1px}
+li{padding:12px 0;font-size:18px;line-height:1.4;gap:4px;grid-template-columns:19px 1fr}time{display:none}
+#cast{column-gap:12px}#cast .avatar{width:23px;height:23px;font-size:13px}
+#cast .person{font-size:13px;gap:5px}.guide{font-size:12px}.rule{margin:15px 0}
+#profile{bottom:12px;max-height:55vh}.panel{padding:18px 15px}#list button{height:32px}
+}
+.lead{font:italic 21px/1.45 var(--book);padding:13px 16px;background:#f3ecd9;border-left:3px solid #ae945f;margin:18px 0 4px}
+.lead:before,li:is(.opening,.ending) .line:before{display:block;font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.14em;color:#916436;margin-bottom:6px}
+.lead:before,.opening .line:before{content:"Вступление"}
+li.ending .line:before{content:"Эпилог"}
+ol:has(.opening) time{display:none}
+ol:has(.opening) li{grid-template-columns:1.15em 1fr}
+ol:has(.opening) li:is(.opening,.ending):before{align-self:end}
+#cast a.mainhero{font-weight:700;background:var(--pale);padding:4px 11px 4px 5px;border-radius:20px}
+#cast a.mainhero .avatar{background:var(--ink);color:white}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 13l4 4L20 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</defs></svg>
+<header><div class="wrap flex">
+ <div class="brand flex"><svg viewBox="0 0 36 46" fill="currentColor" aria-hidden="true"><path d="M9 3h18v4H9zM7 9h22v3H7zm2 5h18l5 9-13 18V29a3.4 3.4 0 1 0-2 0v12L4 23z"/><path d="M14 44h8" stroke="currentColor" stroke-width="1.5"/></svg>Чернила</div>
+ <div class="divider"></div><span class="kicker">Вычитка</span>
+ <div id="progress"><div class="flex">Оценено <b id="amount"></b></div><div class="track"><div id="fill"></div></div></div>
+ <div class="tools flex"><button id="upload" aria-label="Импорт оценок" title="Загрузить оценки из JSON"><svg class="icon"><use href="#up"/></svg><span>Импорт</span></button>
+ <button id="download" aria-label="Экспорт оценок" title="Скачать оценки и комментарии в JSON"><svg class="icon"><use href="#down"/></svg><span>Экспорт оценок</span></button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</div></header>
+<div class="wrap"><div id="notice" role="alert" hidden></div>
+<main><section class="paper" aria-label="Текст истории">
+<div class="spread flex">
+ <div><p class="kicker folio" id="folio"></p><h1 id="title"></h1></div>
+ <div class="moves flex"><button id="prev" title="Предыдущая история" aria-label="Предыдущая история"><svg class="icon" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+ <button id="next" title="Следующая история" aria-label="Следующая история"><svg class="icon"><use href="#arrow"/></svg></button></div>
+</div>
+<div class="rule"><svg width="43" height="14" viewBox="0 0 43 14" fill="currentColor" aria-hidden="true"><path d="M21.5 0l5 7-5 7-5-7zM0 7l13-2 2 2-2 2zm43 0L30 5l-2 2 2 2z"/></svg></div>
+<nav class="flex" id="cast" aria-label="Персонажи"></nav>
+<div id="book"><article><ol><li class="opening" data-n="0" value="1"><span class="line">По приказу рыцарь <a class="person c1" data-person="87" href="#p87" aria-haspopup="dialog">Адам</a> совершил набег на владения портного <a class="person c2" data-person="63" href="#p63" aria-haspopup="dialog">Степана</a>.</span><time>Событие № 50370</time></li><li data-n="1" value="2"><span class="line"><a class="person c1" data-person="87" href="#p87" aria-haspopup="dialog">Адам</a> едва одолел <a class="person c2" data-person="63" href="#p63" aria-haspopup="dialog">Степана</a> и взял его в плен.</span><time>Событие № 50373</time></li><li data-n="2" value="3"><span class="line">Охотница <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарета</a> поклялась вернуть отца домой.</span><time>Событие № 51223</time></li><li data-n="3" value="4"><span class="line">Она решила, что <a class="person c1" data-person="87" href="#p87" aria-haspopup="dialog">Адама</a> пока не одолеть, и позвала с собой волшебницу <a class="person c3" data-person="168" href="#p168" aria-haspopup="dialog">Торету</a>.</span><time>Событие № 51295</time></li><li data-n="4" value="5"><span class="line"><a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарета</a> выступила против <a class="person c1" data-person="87" href="#p87" aria-haspopup="dialog">Адама</a>. Надежда была на мать <a class="person c3" data-person="168" href="#p168" aria-haspopup="dialog">Торету</a>.</span><time>Событие № 51642</time></li><li data-n="5" value="6"><span class="line"><a class="person c1" data-person="87" href="#p87" aria-haspopup="dialog">Адам</a> с трудом победил <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарету</a>. <a class="person c3" data-person="168" href="#p168" aria-haspopup="dialog">Торета</a> закрыла собой <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарету</a> и погибла. <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарета</a> выжила.</span><time>Событие № 51649</time></li><li data-n="6" value="7"><span class="line">Два года спустя <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарета</a> выкупила из плена отца <a class="person c2" data-person="63" href="#p63" aria-haspopup="dialog">Степана</a> за 60 монет.</span><time>Событие № 55370</time></li><li data-n="7" value="8"><span class="line">Два года спустя <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарета</a> решила вернуть душу матери из царства мёртвых.</span><time>Событие № 57993</time></li><li data-n="8" value="9"><span class="line">На пороге царства мёртвых <a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарета</a> потеряла сон. Теперь к утру сил едва хватало на работу.</span><time>Событие № 58259</time></li><li class="ending" data-n="9" value="10"><span class="line"><a class="person c0" data-person="710" href="#p710" aria-haspopup="dialog">Сарете</a> так и не удалось вернуть душу из мира мёртвых.</span><time>Событие № 58260</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Воительница <a class="person c0" data-person="202" href="#p202" aria-haspopup="dialog">Фарела</a> умерла от старости.</span><time>Событие № 34749</time></li><li data-n="1" value="2"><span class="line">Двадцать девять лет спустя некромант <a class="person c1" data-person="171" href="#p171" aria-haspopup="dialog">Янид</a> поднял из могилы <a class="person c0" data-person="202" href="#p202" aria-haspopup="dialog">Фарелу</a> и заставил служить себе.</span><time>Событие № 75591</time></li><li data-n="2" value="3"><span class="line">Во время войны <a class="person c0" data-person="202" href="#p202" aria-haspopup="dialog">Фарела</a> взяла под защиту всадницу <a class="person c2" data-person="542" href="#p542" aria-haspopup="dialog">Норуну</a>.</span><time>Событие № 75592</time></li><li data-n="3" value="4"><span class="line">Повар <a class="person c3" data-person="211" href="#p211" aria-haspopup="dialog">Ратвин</a> узнал в покойнице жену.</span><time>Событие № 75594</time></li><li data-n="4" value="5"><span class="line">Два года спустя <a class="person c1" data-person="171" href="#p171" aria-haspopup="dialog">Янид</a> полюбил <a class="person c0" data-person="202" href="#p202" aria-haspopup="dialog">Фарелу</a>, которую сам поднял из могилы.</span><time>Событие № 78000</time></li><li data-n="5" value="6"><span class="line"><a class="person c3" data-person="211" href="#p211" aria-haspopup="dialog">Ратвин</a> попросил <a class="person c1" data-person="171" href="#p171" aria-haspopup="dialog">Янида</a> отпустить жену на покой.</span><time>Событие № 78001</time></li><li data-n="6" value="7"><span class="line">А <a class="person c2" data-person="542" href="#p542" aria-haspopup="dialog">Норуна</a> в благодарность за защиту просила оставить <a class="person c0" data-person="202" href="#p202" aria-haspopup="dialog">Фарелу</a> в деревне.</span><time>Событие № 78002</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c1" data-person="171" href="#p171" aria-haspopup="dialog">Янид</a> отказал <a class="person c3" data-person="211" href="#p211" aria-haspopup="dialog">Ратвину</a>. <a class="person c0" data-person="202" href="#p202" aria-haspopup="dialog">Фарела</a> осталась на службе.</span><time>Событие № 78003</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Торговка <a class="person c0" data-person="576" href="#p576" aria-haspopup="dialog">Света</a> мечтала создать семью.</span><time>Событие № 47590</time></li><li data-n="1" value="2"><span class="line">Два года спустя оружейница <a class="person c1" data-person="601" href="#p601" aria-haspopup="dialog">Ульяна</a> выпила приворотное зелье.</span><time>Событие № 49804</time></li><li data-n="2" value="3"><span class="line">Первой же встречи с торговкой <a class="person c2" data-person="529" href="#p529" aria-haspopup="dialog">Фариной</a> хватило, чтобы <a class="person c1" data-person="601" href="#p601" aria-haspopup="dialog">Ульяна</a> влюбилась.</span><time>Событие № 49807</time></li><li data-n="3" value="4"><span class="line"><a class="person c1" data-person="601" href="#p601" aria-haspopup="dialog">Ульяна</a> поклялась создать семью.</span><time>Событие № 49808</time></li><li data-n="4" value="5"><span class="line"><a class="person c0" data-person="576" href="#p576" aria-haspopup="dialog">Света</a> тоже выпила приворотное зелье.</span><time>Событие № 51006</time></li><li data-n="5" value="6"><span class="line">И снова первой на пути встретилась <a class="person c2" data-person="529" href="#p529" aria-haspopup="dialog">Фарина</a>. Теперь и <a class="person c0" data-person="576" href="#p576" aria-haspopup="dialog">Света</a> влюбилась.</span><time>Событие № 51007</time></li><li data-n="6" value="7"><span class="line"><a class="person c0" data-person="576" href="#p576" aria-haspopup="dialog">Света</a> и <a class="person c2" data-person="529" href="#p529" aria-haspopup="dialog">Фарина</a> сыграли свадьбу.</span><time>Событие № 51042</time></li><li class="ending" data-n="7" value="8"><span class="line">С тех пор <a class="person c1" data-person="601" href="#p601" aria-haspopup="dialog">Ульяна</a> ненавидела <a class="person c0" data-person="576" href="#p576" aria-haspopup="dialog">Свету</a>.</span><time>Событие № 51043</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Охотнику <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанду</a> пересадили железу паука. Вскоре у <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанда</a> из пальцев потянулась паутина.</span><time>Событие № 22579</time></li><li data-n="1" value="2"><span class="line"><a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанд</a> обернулся гигантским пауком.</span><time>Событие № 23186</time></li><li data-n="2" value="3"><span class="line">Три года спустя <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанд</a> опутал всадницу <a class="person c1" data-person="94" href="#p94" aria-haspopup="dialog">Зину</a> паутиной.</span><time>Событие № 27910</time></li><li data-n="3" value="4"><span class="line"><a class="person c1" data-person="94" href="#p94" aria-haspopup="dialog">Зина</a> поклялась убить <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанда</a>.</span><time>Событие № 27912</time></li><li data-n="4" value="5"><span class="line">Она решила, что <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанда</a> пока не одолеть, и позвала с собой кузнеца.</span><time>Событие № 27944</time></li><li data-n="5" value="6"><span class="line">Рассчитывая на свой отряд, <a class="person c1" data-person="94" href="#p94" aria-haspopup="dialog">Зина</a> вызвала <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанда</a> на бой. За <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанда</a> вступилась его дочь <a class="person c2" data-person="172" href="#p172" aria-haspopup="dialog">Савяна</a>.</span><time>Событие № 28194</time></li><li data-n="6" value="7"><span class="line"><a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанд</a> едва одолел <a class="person c1" data-person="94" href="#p94" aria-haspopup="dialog">Зину</a> и взял её в плен.</span><time>Событие № 28201</time></li><li data-n="7" value="8"><span class="line">Из письма писарь <a class="person c3" data-person="95" href="#p95" aria-haspopup="dialog">Антон</a> узнал, что мать <a class="person c1" data-person="94" href="#p94" aria-haspopup="dialog">Зину</a> держит в плену <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Русанд</a>.</span><time>Событие № 28228</time></li><li class="ending" data-n="8" value="9"><span class="line"><a class="person c3" data-person="95" href="#p95" aria-haspopup="dialog">Антон</a> выкупил из плена мать <a class="person c1" data-person="94" href="#p94" aria-haspopup="dialog">Зину</a> за 90 монет.</span><time>Событие № 28256</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Стражник <a class="person c0" data-person="91" href="#p91" aria-haspopup="dialog">Брун</a> поклялся убить дракона.</span><time>Событие № 51833</time></li><li data-n="1" value="2"><span class="line">Он решил, что дракона пока не одолеть, и позвал с собой рыбачку <a class="person c1" data-person="88" href="#p88" aria-haspopup="dialog">Луну</a>.</span><time>Событие № 51987</time></li><li data-n="2" value="3"><span class="line">Правитель обещал 950 монет за голову дракона. <a class="person c0" data-person="91" href="#p91" aria-haspopup="dialog">Брун</a> вышел на охоту за драконом. Надежда была на жену <a class="person c1" data-person="88" href="#p88" aria-haspopup="dialog">Луну</a>.</span><time>Событие № 52676</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="91" href="#p91" aria-haspopup="dialog">Брун</a> уверенно одолел дракона и убил его.</span><time>Событие № 52684</time></li><li data-n="4" value="5"><span class="line">О победе <a class="person c0" data-person="91" href="#p91" aria-haspopup="dialog">Бруна</a> сложили песню.</span><time>Событие № 52686</time></li><li data-n="5" value="6"><span class="line">Тридцать три года спустя оружейник <a class="person c2" data-person="596" href="#p596" aria-haspopup="dialog">Феликс</a> спел эту песню швее <a class="person c3" data-person="779" href="#p779" aria-haspopup="dialog">Эриде</a>. Только дракона в ней теперь убил сам <a class="person c2" data-person="596" href="#p596" aria-haspopup="dialog">Феликс</a>.</span><time>Событие № 97521</time></li><li data-n="6" value="7"><span class="line">За кражу чужой славы язык <a class="person c2" data-person="596" href="#p596" aria-haspopup="dialog">Феликса</a> превратился в колокол.</span><time>Событие № 97522</time></li><li class="ending" data-n="7" value="8"><span class="line">Лишь когда <a class="person c2" data-person="596" href="#p596" aria-haspopup="dialog">Феликс</a> признался перед <a class="person c3" data-person="779" href="#p779" aria-haspopup="dialog">Эридой</a>, что подвиг чужой, колокол умолк и голос вернулся.</span><time>Событие № 97796</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Лавочнику <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвиту</a> пересадили костный мозг тролля. Вскоре у <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвита</a> под кожей зашевелились камни.</span><time>Событие № 77295</time></li><li data-n="1" value="2"><span class="line"><a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвит</a> обернулся троллем.</span><time>Событие № 77687</time></li><li data-n="2" value="3"><span class="line">Шесть лет спустя <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвит</a> отобрал у колдуньи <a class="person c1" data-person="670" href="#p670" aria-haspopup="dialog">Савины</a> 20 монет.</span><time>Событие № 84459</time></li><li data-n="3" value="4"><span class="line">Рассчитывая на свои силы, <a class="person c1" data-person="670" href="#p670" aria-haspopup="dialog">Савина</a> вызвала <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвита</a> на бой. За <a class="person c1" data-person="670" href="#p670" aria-haspopup="dialog">Савину</a> вступился её муж <a class="person c2" data-person="687" href="#p687" aria-haspopup="dialog">Дарис</a>.</span><time>Событие № 84646</time></li><li data-n="4" value="5"><span class="line"><a class="person c1" data-person="670" href="#p670" aria-haspopup="dialog">Савина</a> уверенно одолела <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвита</a> и убила его.</span><time>Событие № 84651</time></li><li data-n="5" value="6"><span class="line">Одиннадцать лет спустя <a class="person c1" data-person="670" href="#p670" aria-haspopup="dialog">Савина</a> прибегла к некромантии и подняла <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвита</a> из могилы для своего войска.</span><time>Событие № 99643</time></li><li data-n="6" value="7"><span class="line">Пастушка <a class="person c3" data-person="793" href="#p793" aria-haspopup="dialog">Верана</a> узнала в воине мёртвых мужа.</span><time>Событие № 99690</time></li><li data-n="7" value="8"><span class="line">При виде <a class="person c3" data-person="793" href="#p793" aria-haspopup="dialog">Вераны</a> <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвит</a> попытался вырваться из войска мёртвых.</span><time>Событие № 99691</time></li><li class="ending" data-n="8" value="9"><span class="line">Но воля <a class="person c1" data-person="670" href="#p670" aria-haspopup="dialog">Савины</a> оказалась сильнее. <a class="person c0" data-person="550" href="#p550" aria-haspopup="dialog">Норвит</a> остался во власти заклятия.</span><time>Событие № 99692</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Охотник <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> попросился на службу к пастуху <a class="person c1" data-person="61" href="#p61" aria-haspopup="dialog">Ивару</a> и получил отказ.</span><time>Событие № 1070</time></li><li data-n="1" value="2"><span class="line">Двенадцать лет спустя <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> умер от старости.</span><time>Событие № 24239</time></li><li data-n="2" value="3"><span class="line">Некромантка <a class="person c2" data-person="262" href="#p262" aria-haspopup="dialog">Грета</a> подняла из могилы <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвита</a> и заставила служить себе.</span><time>Событие № 25558</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> и <a class="person c1" data-person="61" href="#p61" aria-haspopup="dialog">Ивар</a> вспомнили давнюю вражду.</span><time>Событие № 25559</time></li><li data-n="4" value="5"><span class="line"><a class="person c2" data-person="262" href="#p262" aria-haspopup="dialog">Грета</a> приказала <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвиту</a> служить <a class="person c1" data-person="61" href="#p61" aria-haspopup="dialog">Ивару</a>. <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> попытался воспротивиться.</span><time>Событие № 25560</time></li><li data-n="5" value="6"><span class="line">Но воля <a class="person c2" data-person="262" href="#p262" aria-haspopup="dialog">Греты</a> оказалась сильнее. <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> остался во власти заклятия.</span><time>Событие № 25561</time></li><li data-n="6" value="7"><span class="line">Во время войны <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> взял под защиту <a class="person c1" data-person="61" href="#p61" aria-haspopup="dialog">Ивара</a>.</span><time>Событие № 25562</time></li><li class="ending" data-n="7" value="8"><span class="line">По приказу <a class="person c2" data-person="262" href="#p262" aria-haspopup="dialog">Греты</a> <a class="person c0" data-person="473" href="#p473" aria-haspopup="dialog">Ларвит</a> вынужден был работать на врага — <a class="person c1" data-person="61" href="#p61" aria-haspopup="dialog">Ивара</a>.</span><time>Событие № 25563</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Вместе со всей округой под проклятие попал конюх <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платон</a>. В полнолуние человек становится волком, а наутро ничего не помнит.</span><time>Событие № 150982</time></li><li data-n="1" value="2"><span class="line">В полнолуние <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платон</a> обернулся волком и напал на охотницу <a class="person c1" data-person="875" href="#p875" aria-haspopup="dialog">Радису</a>.</span><time>Событие № 151867</time></li><li data-n="2" value="3"><span class="line">За ночное нападение певец <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валом</a> решил отомстить <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платону</a>.</span><time>Событие № 151868</time></li><li data-n="3" value="4"><span class="line">Рассчитывая на перевес, <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валом</a> вступился за мать <a class="person c1" data-person="875" href="#p875" aria-haspopup="dialog">Радису</a> и вызвал <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платона</a> на бой. За <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валома</a> вступилась его сестра <a class="person c3" data-person="1087" href="#p1087" aria-haspopup="dialog">Сирела</a>. За <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платона</a> вступилась его мать <a class="person c1" data-person="875" href="#p875" aria-haspopup="dialog">Радиса</a>.</span><time>Событие № 152598</time></li><li data-n="4" value="5"><span class="line"><a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платон</a> едва одолел <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валома</a> и взял его в плен.</span><time>Событие № 152609</time></li><li data-n="5" value="6"><span class="line"><a class="person c1" data-person="875" href="#p875" aria-haspopup="dialog">Радиса</a> выкупила из плена сына <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валома</a> за 80 монет.</span><time>Событие № 152645</time></li><li data-n="6" value="7"><span class="line">С малой надеждой на победу <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валом</a> вступился за мать <a class="person c1" data-person="875" href="#p875" aria-haspopup="dialog">Радису</a> и вызвал <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платона</a> на бой. За <a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платона</a> вступилась его мать <a class="person c1" data-person="875" href="#p875" aria-haspopup="dialog">Радиса</a>.</span><time>Событие № 154541</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c0" data-person="1126" href="#p1126" aria-haspopup="dialog">Платон</a> без труда победил <a class="person c2" data-person="1093" href="#p1093" aria-haspopup="dialog">Валома</a> и убил его.</span><time>Событие № 154550</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Воин <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Варен</a> умер от старости.</span><time>Событие № 8292</time></li><li data-n="1" value="2"><span class="line">Одиннадцать лет спустя некромантка <a class="person c1" data-person="364" href="#p364" aria-haspopup="dialog">Ленуна</a> подняла из могилы <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Варена</a> и заставила служить себе.</span><time>Событие № 31749</time></li><li data-n="2" value="3"><span class="line"><a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Варен</a> взял под защиту шахтёра <a class="person c2" data-person="369" href="#p369" aria-haspopup="dialog">Генриха</a>.</span><time>Событие № 31750</time></li><li data-n="3" value="4"><span class="line">Знахарка <a class="person c3" data-person="172" href="#p172" aria-haspopup="dialog">Малиса</a> узнала в мертвеце отца и в ужасе отшатнулась.</span><time>Событие № 31751</time></li><li data-n="4" value="5"><span class="line"><a class="person c3" data-person="172" href="#p172" aria-haspopup="dialog">Малиса</a> попросила <a class="person c1" data-person="364" href="#p364" aria-haspopup="dialog">Ленуну</a> отпустить отца на покой.</span><time>Событие № 31753</time></li><li data-n="5" value="6"><span class="line">А <a class="person c2" data-person="369" href="#p369" aria-haspopup="dialog">Генрих</a> в благодарность за защиту просил оставить <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Варена</a> в деревне.</span><time>Событие № 31754</time></li><li data-n="6" value="7"><span class="line"><a class="person c1" data-person="364" href="#p364" aria-haspopup="dialog">Ленуна</a> уступила <a class="person c3" data-person="172" href="#p172" aria-haspopup="dialog">Малисе</a> и сняла заклятие.</span><time>Событие № 31755</time></li><li class="ending" data-n="7" value="8"><span class="line">Наконец <a class="person c0" data-person="169" href="#p169" aria-haspopup="dialog">Варена</a> похоронили.</span><time>Событие № 31756</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Летописица <a class="person c1" data-person="629" href="#p629" aria-haspopup="dialog">Клара</a> отправилась на поиски сокровищ в древние руины.</span><time>Событие № 101023</time></li><li data-n="1" value="2"><span class="line">В сокровищнице <a class="person c1" data-person="629" href="#p629" aria-haspopup="dialog">Клара</a> нашла реликвию «Чёрный лотос».</span><time>Событие № 101430</time></li><li data-n="2" value="3"><span class="line">Вслед за дверью сокровищницы открылись врата в царство мёртвых.</span><time>Событие № 101509</time></li><li data-n="3" value="4"><span class="line">Восемь лет спустя лучница <a class="person c2" data-person="793" href="#p793" aria-haspopup="dialog">Сарела</a> поклялась вывести жителей из опасной долины.</span><time>Событие № 112396</time></li><li data-n="4" value="5"><span class="line"><a class="person c2" data-person="793" href="#p793" aria-haspopup="dialog">Сареле</a> удалось вывести жителей из опасной долины.</span><time>Событие № 112796</time></li><li data-n="5" value="6"><span class="line">Об этом подвиге <a class="person c2" data-person="793" href="#p793" aria-haspopup="dialog">Сарелы</a> сложили песню.</span><time>Событие № 112798</time></li><li data-n="6" value="7"><span class="line">Одиннадцать лет спустя, услышав песню о героине, рыбачка <a class="person c0" data-person="819" href="#p819" aria-haspopup="dialog">Торона</a> решила последовать примеру <a class="person c2" data-person="793" href="#p793" aria-haspopup="dialog">Сарелы</a>.</span><time>Событие № 129031</time></li><li data-n="7" value="8"><span class="line"><a class="person c0" data-person="819" href="#p819" aria-haspopup="dialog">Торона</a> решила запечатать врата изнутри.</span><time>Событие № 129033</time></li><li class="ending" data-n="8" value="9"><span class="line">Она запечатала врата изнутри и погибла по ту сторону.</span><time>Событие № 129331</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Лесничей <a class="person c0" data-person="328" href="#p328" aria-haspopup="dialog">Раде</a> пересадили железу паука. Вскоре у <a class="person c0" data-person="328" href="#p328" aria-haspopup="dialog">Рады</a> из пальцев потянулась паутина.</span><time>Событие № 40397</time></li><li data-n="1" value="2"><span class="line">Она обернулась гигантским пауком.</span><time>Событие № 40868</time></li><li data-n="2" value="3"><span class="line"><a class="person c0" data-person="328" href="#p328" aria-haspopup="dialog">Рада</a> опутала рыбачку <a class="person c1" data-person="316" href="#p316" aria-haspopup="dialog">Марину</a> паутиной.</span><time>Событие № 40869</time></li><li data-n="3" value="4"><span class="line">Рассчитывая на свой отряд, <a class="person c1" data-person="316" href="#p316" aria-haspopup="dialog">Марина</a> вызвала <a class="person c0" data-person="328" href="#p328" aria-haspopup="dialog">Раду</a> на бой.</span><time>Событие № 41214</time></li><li data-n="4" value="5"><span class="line"><a class="person c1" data-person="316" href="#p316" aria-haspopup="dialog">Марина</a> уверенно одолела <a class="person c0" data-person="328" href="#p328" aria-haspopup="dialog">Раду</a> и убила её.</span><time>Событие № 41217</time></li><li data-n="5" value="6"><span class="line">До свинопаса <a class="person c2" data-person="327" href="#p327" aria-haspopup="dialog">Ивара</a> дошёл ложный слух, что в гибели сестры виноват лекарь <a class="person c3" data-person="127" href="#p127" aria-haspopup="dialog">Заром</a>.</span><time>Событие № 41265</time></li><li data-n="6" value="7"><span class="line">С малой надеждой на победу <a class="person c2" data-person="327" href="#p327" aria-haspopup="dialog">Ивар</a> напал на <a class="person c3" data-person="127" href="#p127" aria-haspopup="dialog">Зарома</a>, чтобы отомстить за сестру <a class="person c0" data-person="328" href="#p328" aria-haspopup="dialog">Раду</a>.</span><time>Событие № 41392</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c2" data-person="327" href="#p327" aria-haspopup="dialog">Ивар</a> едва одолел <a class="person c3" data-person="127" href="#p127" aria-haspopup="dialog">Зарома</a> и убил его.</span><time>Событие № 41400</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Правитель <a class="person c1" data-person="1" href="#p1" aria-haspopup="dialog">Курт</a> обещал 470 монет за голову паука. Полагаясь на боевой опыт, лучница <a class="person c2" data-person="218" href="#p218" aria-haspopup="dialog">Ренона</a> вышла на охоту за пауком. За <a class="person c2" data-person="218" href="#p218" aria-haspopup="dialog">Ренону</a> вступился её муж <a class="person c3" data-person="217" href="#p217" aria-haspopup="dialog">Элмир</a>.</span><time>Событие № 9367</time></li><li data-n="1" value="2"><span class="line">Вопреки всем шансам паук убил <a class="person c2" data-person="218" href="#p218" aria-haspopup="dialog">Ренону</a>.</span><time>Событие № 9373</time></li><li data-n="2" value="3"><span class="line">До всадницы <a class="person c0" data-person="220" href="#p220" aria-haspopup="dialog">Ярелы</a> дошёл слух, что в гибели матери виноват паук.</span><time>Событие № 9442</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="220" href="#p220" aria-haspopup="dialog">Ярела</a> поклялась отомстить пауку за мать <a class="person c2" data-person="218" href="#p218" aria-haspopup="dialog">Ренону</a>.</span><time>Событие № 9444</time></li><li data-n="4" value="5"><span class="line">За год нечеловеческой силы <a class="person c0" data-person="220" href="#p220" aria-haspopup="dialog">Ярела</a> пообещала дьяволу голос.</span><time>Событие № 10043</time></li><li data-n="5" value="6"><span class="line">Поверив слуху, <a class="person c0" data-person="220" href="#p220" aria-haspopup="dialog">Ярела</a> вызвала паука на бой.</span><time>Событие № 10373</time></li><li data-n="6" value="7"><span class="line">С дьявольской силой вопреки всему <a class="person c0" data-person="220" href="#p220" aria-haspopup="dialog">Ярела</a> убила паука.</span><time>Событие № 10379</time></li><li class="ending" data-n="7" value="8"><span class="line">Год истёк. За свою силу дьявол забрал у <a class="person c0" data-person="220" href="#p220" aria-haspopup="dialog">Ярелы</a> голос. Ни спеть, ни сказать слова в свою защиту на суде.</span><time>Событие № 11833</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Василиск обратил шахтёра <a class="person c1" data-person="898" href="#p898" aria-haspopup="dialog">Фреда</a> в камень.</span><time>Событие № 120162</time></li><li data-n="1" value="2"><span class="line">Из письма пастушка <a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруна</a> узнала, что василиск обратил в камень брата <a class="person c1" data-person="898" href="#p898" aria-haspopup="dialog">Фреда</a>.</span><time>Событие № 120243</time></li><li data-n="2" value="3"><span class="line"><a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруна</a> поклялась вернуть брата домой.</span><time>Событие № 120244</time></li><li data-n="3" value="4"><span class="line">Она решила, что василиска пока не одолеть, и позвала с собой рыбака <a class="person c2" data-person="869" href="#p869" aria-haspopup="dialog">Рольфа</a>.</span><time>Событие № 120274</time></li><li data-n="4" value="5"><span class="line">За год нечеловеческой силы <a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруна</a> пообещала дьяволу голос.</span><time>Событие № 120516</time></li><li data-n="5" value="6"><span class="line"><a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруна</a> выступила против василиска. Теперь перевес казался явным.</span><time>Событие № 120763</time></li><li data-n="6" value="7"><span class="line">С дьявольской силой <a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруна</a> уверенно одолела василиска. <a class="person c1" data-person="898" href="#p898" aria-haspopup="dialog">Фред</a> вновь стал человеком.</span><time>Событие № 120766</time></li><li data-n="7" value="8"><span class="line">Год истёк. За свою силу дьявол забрал у <a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруны</a> голос. Ни спеть, ни сказать слова в свою защиту на суде.</span><time>Событие № 121751</time></li><li class="ending" data-n="8" value="9"><span class="line">Семнадцать лет спустя джинн предложил вернуть голос за все сбережения. <a class="person c0" data-person="916" href="#p916" aria-haspopup="dialog">Таруна</a> отказалась.</span><time>Событие № 143683</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Вместе со всей округой под проклятие попал пекарь <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фрол</a>. В полнолуние человек становится волком, а наутро ничего не помнит.</span><time>Событие № 10810</time></li><li data-n="1" value="2"><span class="line">Восемнадцать лет спустя в полнолуние <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фрол</a> обернулся волком и напал на плотника <a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисома</a>.</span><time>Событие № 47638</time></li><li data-n="2" value="3"><span class="line">За ночное нападение <a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисом</a> решил отомстить <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фролу</a>.</span><time>Событие № 47639</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисом</a> отложил схватку с <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фролом</a> и попросил оружейницу <a class="person c2" data-person="356" href="#p356" aria-haspopup="dialog">Дану</a> улучшить оружие.</span><time>Событие № 47823</time></li><li data-n="4" value="5"><span class="line">Рассчитывая на свои силы, <a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисом</a> напал на <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фрола</a>.</span><time>Событие № 48204</time></li><li data-n="5" value="6"><span class="line"><a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисом</a> уверенно одолел <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фрола</a> и убил его.</span><time>Событие № 48215</time></li><li data-n="6" value="7"><span class="line">Сестра <a class="person c1" data-person="355" href="#p355" aria-haspopup="dialog">Фрола</a>, <a class="person c2" data-person="356" href="#p356" aria-haspopup="dialog">Дана</a>, сама видела гибель брата.</span><time>Событие № 48224</time></li><li data-n="7" value="8"><span class="line">Вместо поединка <a class="person c2" data-person="356" href="#p356" aria-haspopup="dialog">Дана</a> потребовала суда над <a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисомом</a>.</span><time>Событие № 48383</time></li><li class="ending" data-n="8" value="9"><span class="line">Суд обязал <a class="person c0" data-person="443" href="#p443" aria-haspopup="dialog">Лисома</a> выплатить <a class="person c2" data-person="356" href="#p356" aria-haspopup="dialog">Дане</a> 80 монет.</span><time>Событие № 48384</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Оружейница <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клара</a> считала престол своим по праву рождения.</span><time>Событие № 9966</time></li><li data-n="1" value="2"><span class="line">Она решила свергнуть правителя <a class="person c1" data-person="21" href="#p21" aria-haspopup="dialog">Арка</a>.</span><time>Событие № 9967</time></li><li data-n="2" value="3"><span class="line"><a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клара</a> подняла мятеж против <a class="person c1" data-person="21" href="#p21" aria-haspopup="dialog">Арка</a>. В бою <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клара</a> рассчитывала на мужа <a class="person c2" data-person="333" href="#p333" aria-haspopup="dialog">Емельяна</a>.</span><time>Событие № 11121</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клара</a> с трудом победила <a class="person c1" data-person="21" href="#p21" aria-haspopup="dialog">Арка</a>. В той же схватке <a class="person c1" data-person="21" href="#p21" aria-haspopup="dialog">Арк</a> убил <a class="person c2" data-person="333" href="#p333" aria-haspopup="dialog">Емельяна</a>. Престол заняла <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клара</a>.</span><time>Событие № 11125</time></li><li data-n="4" value="5"><span class="line">После гибели <a class="person c2" data-person="333" href="#p333" aria-haspopup="dialog">Емельяна</a> <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клара</a> обещала дать дочери пекарке <a class="person c3" data-person="336" href="#p336" aria-haspopup="dialog">Лизе</a> 40 монет.</span><time>Событие № 11132</time></li><li data-n="5" value="6"><span class="line">Срок прошёл, а <a class="person c3" data-person="336" href="#p336" aria-haspopup="dialog">Лиза</a> так и не получила от <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клары</a> обещанных денег.</span><time>Событие № 12128</time></li><li data-n="6" value="7"><span class="line">За нарушенное слово к ноге <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Клары</a> приросла гиря.</span><time>Событие № 12129</time></li><li class="ending" data-n="7" value="8"><span class="line">Стоило <a class="person c0" data-person="334" href="#p334" aria-haspopup="dialog">Кларе</a> отдать <a class="person c3" data-person="336" href="#p336" aria-haspopup="dialog">Лизе</a> 40 монет, как гиря рассыпалась.</span><time>Событие № 12812</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Рыбак <a class="person c0" data-person="103" href="#p103" aria-haspopup="dialog">Генрих</a> умер от старости.</span><time>Событие № 107549</time></li><li data-n="1" value="2"><span class="line">Некромант <a class="person c1" data-person="585" href="#p585" aria-haspopup="dialog">Том</a> поднял из могилы <a class="person c0" data-person="103" href="#p103" aria-haspopup="dialog">Генриха</a> и заставил служить себе.</span><time>Событие № 107781</time></li><li data-n="2" value="3"><span class="line">Воин <a class="person c2" data-person="877" href="#p877" aria-haspopup="dialog">Фриц</a> узнал в мертвеце отца и в ужасе отшатнулся.</span><time>Событие № 107782</time></li><li data-n="3" value="4"><span class="line"><a class="person c2" data-person="877" href="#p877" aria-haspopup="dialog">Фриц</a> отказался от защиты отца.</span><time>Событие № 107783</time></li><li data-n="4" value="5"><span class="line">Наездница <a class="person c3" data-person="675" href="#p675" aria-haspopup="dialog">Кара</a> узнала в мертвеце мужа и в ужасе отшатнулась.</span><time>Событие № 107799</time></li><li data-n="5" value="6"><span class="line">И всё же за <a class="person c2" data-person="877" href="#p877" aria-haspopup="dialog">Фрица</a> вступился именно <a class="person c0" data-person="103" href="#p103" aria-haspopup="dialog">Генрих</a>.</span><time>Событие № 109782</time></li><li data-n="6" value="7"><span class="line"><a class="person c0" data-person="103" href="#p103" aria-haspopup="dialog">Генрих</a> отказался работать даром. Всю плату за свой труд он велел отдавать жене <a class="person c3" data-person="675" href="#p675" aria-haspopup="dialog">Каре</a>.</span><time>Событие № 109784</time></li><li class="ending" data-n="7" value="8"><span class="line">За работу <a class="person c0" data-person="103" href="#p103" aria-haspopup="dialog">Генриха</a> <a class="person c1" data-person="585" href="#p585" aria-haspopup="dialog">Том</a> отдал <a class="person c3" data-person="675" href="#p675" aria-haspopup="dialog">Каре</a> 10 монет.</span><time>Событие № 110206</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Следопытка <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берта</a> отправилась на поиски сокровищ в древние руины.</span><time>Событие № 7576</time></li><li data-n="1" value="2"><span class="line">В сокровищнице <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берта</a> нашла реликвию «Сердце утёса».</span><time>Событие № 8192</time></li><li data-n="2" value="3"><span class="line">Об этом подвиге <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берты</a> сложили песню.</span><time>Событие № 8194</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берте</a> пересадили железу паука. Вскоре у <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берты</a> из пальцев потянулась паутина.</span><time>Событие № 8676</time></li><li data-n="4" value="5"><span class="line">Она обернулась гигантским пауком.</span><time>Событие № 9189</time></li><li data-n="5" value="6"><span class="line">Восемнадцать лет спустя <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берта</a> опутала воина <a class="person c1" data-person="147" href="#p147" aria-haspopup="dialog">Фарвита</a> паутиной.</span><time>Событие № 39408</time></li><li data-n="6" value="7"><span class="line">Рассчитывая на свои силы, <a class="person c1" data-person="147" href="#p147" aria-haspopup="dialog">Фарвит</a> вызвал <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берту</a> на бой. За <a class="person c1" data-person="147" href="#p147" aria-haspopup="dialog">Фарвита</a> вступилась его жена <a class="person c2" data-person="52" href="#p52" aria-haspopup="dialog">Агата</a>.</span><time>Событие № 39937</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c1" data-person="147" href="#p147" aria-haspopup="dialog">Фарвит</a> с трудом победил <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берту</a>, но от смерти <a class="person c0" data-person="326" href="#p326" aria-haspopup="dialog">Берту</a> спасла песня о прежнем подвиге.</span><time>Событие № 39943</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Летописице <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Ларе</a> пересадили костный мозг тролля. Вскоре у <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лары</a> под кожей зашевелились камни.</span><time>Событие № 19741</time></li><li data-n="1" value="2"><span class="line">Она обернулась троллем.</span><time>Событие № 20150</time></li><li data-n="2" value="3"><span class="line">Восемнадцать лет спустя <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лара</a> отобрала у охотницы <a class="person c1" data-person="78" href="#p78" aria-haspopup="dialog">Клары</a> 20 монет.</span><time>Событие № 46346</time></li><li data-n="3" value="4"><span class="line">Рассчитывая на перевес, <a class="person c1" data-person="78" href="#p78" aria-haspopup="dialog">Клара</a> напала на <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лару</a>, чтобы вернуть отнятое.</span><time>Событие № 46594</time></li><li data-n="4" value="5"><span class="line">Вопреки всему <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лара</a> победила <a class="person c1" data-person="78" href="#p78" aria-haspopup="dialog">Клару</a> и убила её.</span><time>Событие № 46596</time></li><li data-n="5" value="6"><span class="line">До рыбачки <a class="person c2" data-person="80" href="#p80" aria-haspopup="dialog">Лизы</a> дошёл слух, что в гибели матери виновата <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лара</a>.</span><time>Событие № 46619</time></li><li data-n="6" value="7"><span class="line">Несмотря на опасность, <a class="person c2" data-person="80" href="#p80" aria-haspopup="dialog">Лиза</a> напала на <a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лару</a>, чтобы отомстить за мать <a class="person c1" data-person="78" href="#p78" aria-haspopup="dialog">Клару</a>.</span><time>Событие № 46673</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c0" data-person="172" href="#p172" aria-haspopup="dialog">Лара</a> едва одолела <a class="person c2" data-person="80" href="#p80" aria-haspopup="dialog">Лизу</a>, но пощадила её.</span><time>Событие № 46676</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Кузнец <a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харен</a> умер от старости.</span><time>Событие № 11513</time></li><li data-n="1" value="2"><span class="line">Некромантка <a class="person c1" data-person="300" href="#p300" aria-haspopup="dialog">Ида</a> подняла из могилы <a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харена</a> и заставила служить себе.</span><time>Событие № 11762</time></li><li data-n="2" value="3"><span class="line">Лесничая <a class="person c2" data-person="100" href="#p100" aria-haspopup="dialog">Дана</a> узнала в мертвеце мужа.</span><time>Событие № 11766</time></li><li data-n="3" value="4"><span class="line"><a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харен</a> выковал меч для <a class="person c2" data-person="100" href="#p100" aria-haspopup="dialog">Даны</a>.</span><time>Событие № 13648</time></li><li data-n="4" value="5"><span class="line"><a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харен</a> отказался работать даром. Всю плату за свой труд он велел отдавать жене <a class="person c2" data-person="100" href="#p100" aria-haspopup="dialog">Дане</a>.</span><time>Событие № 13650</time></li><li data-n="5" value="6"><span class="line">За работу <a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харена</a> <a class="person c1" data-person="300" href="#p300" aria-haspopup="dialog">Ида</a> отдала <a class="person c2" data-person="100" href="#p100" aria-haspopup="dialog">Дане</a> 10 монет.</span><time>Событие № 14949</time></li><li data-n="6" value="7"><span class="line"><a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харен</a> взял под защиту <a class="person c2" data-person="100" href="#p100" aria-haspopup="dialog">Дану</a>.</span><time>Событие № 15719</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c1" data-person="300" href="#p300" aria-haspopup="dialog">Ида</a> полюбила <a class="person c0" data-person="381" href="#p381" aria-haspopup="dialog">Харена</a>, которого сама подняла из могилы.</span><time>Событие № 15721</time></li></ol></article>
+<article><ol><li class="opening" data-n="0" value="1"><span class="line">Рыцарю <a class="person c1" data-person="115" href="#p115" aria-haspopup="dialog">Равесту</a> пересадили глаз василиска. Вскоре у <a class="person c1" data-person="115" href="#p115" aria-haspopup="dialog">Равеста</a> в зеркале вместо глаз блестели два камня.</span><time>Событие № 29580</time></li><li data-n="1" value="2"><span class="line">Он обернулся василиском.</span><time>Событие № 30713</time></li><li data-n="2" value="3"><span class="line">Пятнадцать лет спустя <a class="person c1" data-person="115" href="#p115" aria-haspopup="dialog">Равест</a> обратил стражника <a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олафа</a> в камень на полгода.</span><time>Событие № 51789</time></li><li data-n="3" value="4"><span class="line">Рассчитывая на свой отряд, <a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олаф</a> вызвал <a class="person c1" data-person="115" href="#p115" aria-haspopup="dialog">Равеста</a> на бой. За <a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олафа</a> вступилась его жена <a class="person c2" data-person="436" href="#p436" aria-haspopup="dialog">Орета</a>.</span><time>Событие № 52231</time></li><li data-n="4" value="5"><span class="line"><a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олаф</a> уверенно одолел <a class="person c1" data-person="115" href="#p115" aria-haspopup="dialog">Равеста</a> и убил его. В том же бою погибла и <a class="person c2" data-person="436" href="#p436" aria-haspopup="dialog">Орета</a>.</span><time>Событие № 52242</time></li><li data-n="5" value="6"><span class="line">После гибели <a class="person c2" data-person="436" href="#p436" aria-haspopup="dialog">Ореты</a> <a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олаф</a> обещал дать её брату <a class="person c3" data-person="747" href="#p747" aria-haspopup="dialog">Сирилу</a> 40 монет.</span><time>Событие № 52248</time></li><li data-n="6" value="7"><span class="line"><a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олаф</a> передал <a class="person c3" data-person="747" href="#p747" aria-haspopup="dialog">Сирилу</a> обещанные деньги.</span><time>Событие № 52970</time></li><li class="ending" data-n="7" value="8"><span class="line"><a class="person c0" data-person="31" href="#p31" aria-haspopup="dialog">Олаф</a> взял <a class="person c3" data-person="747" href="#p747" aria-haspopup="dialog">Сирила</a> под опеку.</span><time>Событие № 52971</time></li></ol></article></div>
+<div class="guide flex"><svg class="icon"><use href="#info"/></svg>Нажмите на имя, чтобы увидеть родство и события с этим персонажем.</div>
+</section>
+<aside>
+<section class="panel" id="rating">
+ <div class="flex spread"><h2 id="evaltitle">Ваша оценка</h2><div class="flex total"><input id="number" inputmode="decimal" type="text" placeholder="—" maxlength="4" aria-label="Балл от 0 до 10 с точностью до десятых"> из 10</div></div>
+ <div id="marks" role="group" aria-labelledby="evaltitle"></div>
+ <div class="flex spread" id="caption">Можно ввести дробный балл<button id="clear">Сбросить</button></div>
+ <label for="note">Комментарий</label>
+ <textarea id="note" placeholder="Что запомнилось? Где потерялась связь между событиями?"></textarea>
+ <div id="save" role="status"></div>
+ <button id="advance"><span>Следующая история</span><svg class="icon"><use href="#arrow"/></svg></button>
+</section>
+<nav id="navigator" class="panel" aria-label="Переход между историями">
+ <div class="flex spread"><h2>Все истории</h2><button id="pending">К неоценённой</button></div>
+ <div id="list"></div>
+ <div class="foot flex"><span><i class="square"></i> Оценена</span><span><i class="dot"></i> Только комментарий</span></div>
+</nav>
+</aside></main>
+<footer class="flex"><span><kbd>←</kbd> <kbd>→</kbd> Листать</span><span><kbd>1</kbd> – <kbd>9</kbd> Балл &nbsp; <kbd>0</kbd> 10 баллов</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Дальше</span></footer>
+</div>
+<section class="panel" id="profile" role="dialog" aria-labelledby="fullname" hidden></section>
+<script type="application/json" id="data">[{"seed":22001,"position":1,"key":"15a4c61629196279d0e351e7","events":[50370,50373,51223,51295,51642,51649,55370,57993,58259,58260],"cast":[710,87,63,168],"people":{"710":{"name":"Сарета","gen":"Сареты","trade":"охотница","family":[{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"},{"63":"отец","168":"мать"}]},"87":{"name":"Адам","gen":"Адама","trade":"рыцарь","family":[{},{},{},{},{},{},{},{},{},{}]},"63":{"name":"Степан","gen":"Степана","trade":"портной","family":[{"710":"дочь","168":"жена"},{"710":"дочь","168":"жена"},{"710":"дочь","168":"жена"},{"710":"дочь","168":"жена"},{"710":"дочь","168":"жена"},{"710":"дочь","168":"жена"},{"710":"дочь","168":"покойная жена"},{"710":"дочь","168":"покойная жена"},{"710":"дочь","168":"покойная жена"},{"710":"дочь","168":"покойная жена"}]},"168":{"name":"Торета","gen":"Тореты","trade":"волшебница","family":[{"710":"дочь","63":"муж"},{"710":"дочь","63":"муж"},{"710":"дочь","63":"муж"},{"710":"дочь","63":"муж"},{"710":"дочь","63":"муж"},{"710":"дочь","63":"муж"},{"710":"дочь","63":"вдовец"},{"710":"дочь","63":"вдовец"},{"710":"дочь","63":"вдовец"},{"710":"дочь","63":"вдовец"}]}},"hero":710},{"seed":22001,"position":2,"key":"3a061de2a8f87b313fcde095","events":[34749,75591,75592,75594,78000,78001,78002,78003],"cast":[202,171,542,211],"people":{"202":{"name":"Фарела","gen":"Фарелы","trade":"воительница","family":[{"211":"муж"},{"211":"вдовец"},{"211":"вдовец"},{"211":"вдовец"},{"211":"вдовец"},{"211":"вдовец"},{"211":"вдовец"},{"211":"вдовец"}]},"171":{"name":"Янид","gen":"Янида","trade":"повар","family":[{},{},{},{},{},{},{},{}],"magic":[1,"некромант"]},"542":{"name":"Норуна","gen":"Норуны","trade":"всадница","family":[{},{},{},{},{},{},{},{}]},"211":{"name":"Ратвин","gen":"Ратвина","trade":"повар","family":[{"202":"жена"},{"202":"покойная жена"},{"202":"покойная жена"},{"202":"покойная жена"},{"202":"покойная жена"},{"202":"покойная жена"},{"202":"покойная жена"},{"202":"покойная жена"}]}},"hero":202},{"seed":22002,"position":3,"key":"1941a9fd5c35564102a70fca","events":[47590,49804,49807,49808,51006,51007,51042,51043],"cast":[576,601,529],"people":{"576":{"name":"Света","gen":"Светы","trade":"торговка","family":[{},{},{},{},{},{},{"529":"жена"},{"529":"жена"}]},"601":{"name":"Ульяна","gen":"Ульяны","trade":"оружейница","family":[{},{},{},{},{},{},{},{}]},"529":{"name":"Фарина","gen":"Фарины","trade":"торговка","family":[{},{},{},{},{},{},{"576":"жена"},{"576":"жена"}]}},"hero":576},{"seed":22002,"position":4,"key":"02a412e77d38b01f7e54de4c","events":[22579,23186,27910,27912,27944,28194,28201,28228,28256],"cast":[169,94,172,95],"people":{"169":{"name":"Русанд","gen":"Русанда","trade":"охотник","family":[{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"}]},"94":{"name":"Зина","gen":"Зины","trade":"всадница","family":[{"95":"сын"},{"95":"сын"},{"95":"сын"},{"95":"сын"},{"95":"сын"},{"95":"сын"},{"95":"сын"},{"95":"сын"},{"95":"сын"}]},"172":{"name":"Савяна","gen":"Савяны","trade":"торговка","family":[{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"}]},"95":{"name":"Антон","gen":"Антона","trade":"писарь","family":[{"94":"мать"},{"94":"мать"},{"94":"мать"},{"94":"мать"},{"94":"мать"},{"94":"мать"},{"94":"мать"},{"94":"мать"},{"94":"мать"}]}},"hero":169},{"seed":22003,"position":5,"key":"fde3f6dee33caec084e47aab","events":[51833,51987,52676,52684,52686,97521,97522,97796],"cast":[91,88,596,779],"people":{"91":{"name":"Брун","gen":"Бруна","trade":"стражник","family":[{"88":"жена"},{"88":"жена"},{"88":"жена"},{"88":"жена"},{"88":"жена"},{"88":"покойная жена"},{"88":"покойная жена"},{"88":"покойная жена"}]},"88":{"name":"Луна","gen":"Луны","trade":"рыбачка","family":[{"91":"муж"},{"91":"муж"},{"91":"муж"},{"91":"муж"},{"91":"муж"},{"91":"покойный муж"},{"91":"покойный муж"},{"91":"покойный муж"}]},"596":{"name":"Феликс","gen":"Феликса","trade":"оружейник","family":[{},{},{},{},{},{},{},{}]},"779":{"name":"Эрида","gen":"Эриды","trade":"швея","family":[{},{},{},{},{},{},{},{}]}},"hero":91},{"seed":22003,"position":6,"key":"076972c8c1d29de3121cfe16","events":[77295,77687,84459,84646,84651,99643,99690,99691,99692],"cast":[550,670,687,793],"people":{"550":{"name":"Норвит","gen":"Норвита","trade":"лавочник","family":[{},{},{},{"793":"жена"},{"793":"жена"},{"793":"вдова"},{"793":"вдова"},{"793":"вдова"},{"793":"вдова"}]},"670":{"name":"Савина","gen":"Савины","trade":"колдунья","family":[{},{},{"687":"муж"},{"687":"муж"},{"687":"муж"},{"687":"муж"},{"687":"муж"},{"687":"муж"},{"687":"муж"}],"magic":[5,"некромантка"]},"687":{"name":"Дарис","gen":"Дариса","trade":"чародей","family":[{},{},{"670":"жена"},{"670":"жена"},{"670":"жена"},{"670":"жена"},{"670":"жена"},{"670":"жена"},{"670":"жена"}]},"793":{"name":"Верана","gen":"Вераны","trade":"пастушка","family":[{},{},{},{"550":"муж"},{"550":"муж"},{"550":"покойный муж"},{"550":"покойный муж"},{"550":"покойный муж"},{"550":"покойный муж"}]}},"hero":550},{"seed":22004,"position":7,"key":"b34a1ac6c74cb50d523227ad","events":[1070,24239,25558,25559,25560,25561,25562,25563],"cast":[473,61,262],"people":{"473":{"name":"Ларвит","gen":"Ларвита","trade":"охотник","family":[{},{},{},{},{},{},{},{}]},"61":{"name":"Ивар","gen":"Ивара","trade":"пастух","family":[{},{},{},{},{},{},{},{}]},"262":{"name":"Грета","gen":"Греты","trade":"рудокопка","family":[{},{},{},{},{},{},{},{}],"magic":[2,"некромантка"]}},"hero":473},{"seed":22004,"position":8,"key":"34bdad4873729dd3a8a21374","events":[150982,151867,151868,152598,152609,152645,154541,154550],"cast":[1126,875,1093,1087],"people":{"1126":{"name":"Платон","gen":"Платона","trade":"конюх","family":[{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"},{"875":"мать","1093":"брат","1087":"сестра"}]},"875":{"name":"Радиса","gen":"Радисы","trade":"охотница","family":[{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"},{"1126":"сын","1093":"сын","1087":"дочь"}]},"1093":{"name":"Валом","gen":"Валома","trade":"певец","family":[{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"},{"1126":"брат","875":"мать","1087":"сестра"}]},"1087":{"name":"Сирела","gen":"Сирелы","trade":"охотница","family":[{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"},{"1126":"брат","875":"мать","1093":"брат"}]}},"hero":1126},{"seed":22005,"position":9,"key":"175697309aecf4690502f382","events":[8292,31749,31750,31751,31753,31754,31755,31756],"cast":[169,364,369,172],"people":{"169":{"name":"Варен","gen":"Варена","trade":"воин","family":[{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"},{"172":"дочь"}]},"364":{"name":"Ленуна","gen":"Ленуны","trade":"колдунья","family":[{},{},{},{},{},{},{},{}],"magic":[1,"некромантка"]},"369":{"name":"Генрих","gen":"Генриха","trade":"шахтёр","family":[{},{},{},{},{},{},{},{}]},"172":{"name":"Малиса","gen":"Малисы","trade":"знахарка","family":[{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"},{"169":"отец"}]}},"hero":169},{"seed":22005,"position":10,"key":"7c212037653b01dd33f66fa7","events":[101023,101430,101509,112396,112796,112798,129031,129033,129331],"cast":[819,629,793],"people":{"819":{"name":"Торона","gen":"Тороны","trade":"рыбачка","family":[{},{},{},{},{},{},{},{},{}]},"629":{"name":"Клара","gen":"Клары","trade":"летописица","family":[{},{},{},{},{},{},{},{},{}]},"793":{"name":"Сарела","gen":"Сарелы","trade":"лучница","family":[{},{},{},{},{},{},{},{},{}]}},"hero":819},{"seed":22006,"position":11,"key":"83e032e1bb2b6cf81064119c","events":[40397,40868,40869,41214,41217,41265,41392,41400],"cast":[328,316,327,127],"people":{"328":{"name":"Рада","gen":"Рады","trade":"лесничая","family":[{"327":"брат"},{"327":"брат"},{"327":"брат"},{"327":"брат"},{"327":"брат"},{"327":"брат"},{"327":"брат"},{"327":"брат"}]},"316":{"name":"Марина","gen":"Марины","trade":"рыбачка","family":[{},{},{},{},{},{},{},{}]},"327":{"name":"Ивар","gen":"Ивара","trade":"свинопас","family":[{"328":"сестра"},{"328":"сестра"},{"328":"сестра"},{"328":"сестра"},{"328":"сестра"},{"328":"сестра"},{"328":"сестра"},{"328":"сестра"}]},"127":{"name":"Заром","gen":"Зарома","trade":"лекарь","family":[{},{},{},{},{},{},{},{}]}},"hero":328},{"seed":22007,"position":12,"key":"6bf0e7765253e6fc3d679103","events":[9367,9373,9442,9444,10043,10373,10379,11833],"cast":[220,1,218,217],"people":{"220":{"name":"Ярела","gen":"Ярелы","trade":"всадница","family":[{"218":"мать","217":"отец"},{"218":"мать","217":"отец"},{"218":"мать","217":"отец"},{"218":"мать","217":"отец"},{"218":"мать","217":"отец"},{"218":"мать","217":"отец"},{"218":"мать","217":"отец"},{"218":"мать","217":"отец"}]},"1":{"name":"Курт","gen":"Курта","trade":"лесник","family":[{},{},{},{},{},{},{},{}]},"218":{"name":"Ренона","gen":"Реноны","trade":"лучница","family":[{"220":"дочь","217":"муж"},{"220":"дочь","217":"муж"},{"220":"дочь","217":"вдовец"},{"220":"дочь","217":"вдовец"},{"220":"дочь","217":"вдовец"},{"220":"дочь","217":"вдовец"},{"220":"дочь","217":"вдовец"},{"220":"дочь","217":"вдовец"}]},"217":{"name":"Элмир","gen":"Элмира","trade":"охотник","family":[{"220":"дочь","218":"жена"},{"220":"дочь","218":"жена"},{"220":"дочь","218":"покойная жена"},{"220":"дочь","218":"покойная жена"},{"220":"дочь","218":"покойная жена"},{"220":"дочь","218":"покойная жена"},{"220":"дочь","218":"покойная жена"},{"220":"дочь","218":"покойная жена"}]}},"hero":220},{"seed":22008,"position":13,"key":"a8dddc827d2e7ec84a27bac2","events":[120162,120243,120244,120274,120516,120763,120766,121751,143683],"cast":[916,898,869],"people":{"916":{"name":"Таруна","gen":"Таруны","trade":"пастушка","family":[{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"},{"898":"брат","869":"муж"}]},"898":{"name":"Фред","gen":"Фреда","trade":"шахтёр","family":[{"916":"сестра"},{"916":"сестра"},{"916":"сестра"},{"916":"сестра"},{"916":"сестра"},{"916":"сестра"},{"916":"сестра"},{"916":"сестра"},{"916":"сестра"}]},"869":{"name":"Рольф","gen":"Рольфа","trade":"рыбак","family":[{"916":"жена"},{"916":"жена"},{"916":"жена"},{"916":"жена"},{"916":"жена"},{"916":"жена"},{"916":"жена"},{"916":"жена"},{"916":"жена"}]}},"hero":916},{"seed":22011,"position":14,"key":"b2bc420ae0f467acc590ec7e","events":[10810,47638,47639,47823,48204,48215,48224,48383,48384],"cast":[443,355,356],"people":{"443":{"name":"Лисом","gen":"Лисома","trade":"плотник","family":[{},{},{},{},{},{},{},{},{}]},"355":{"name":"Фрол","gen":"Фрола","trade":"пекарь","family":[{"356":"сестра"},{"356":"сестра"},{"356":"сестра"},{"356":"сестра"},{"356":"сестра"},{"356":"сестра"},{"356":"сестра"},{"356":"сестра"},{"356":"сестра"}]},"356":{"name":"Дана","gen":"Даны","trade":"оружейница","family":[{"355":"брат"},{"355":"брат"},{"355":"брат"},{"355":"брат"},{"355":"брат"},{"355":"брат"},{"355":"брат"},{"355":"брат"},{"355":"брат"}]}},"hero":443},{"seed":22012,"position":15,"key":"9be14d79e6e278fec0e52276","events":[9966,9967,11121,11125,11132,12128,12129,12812],"cast":[334,21,333,336],"people":{"334":{"name":"Клара","gen":"Клары","trade":"оружейница","family":[{"333":"муж","336":"дочь"},{"333":"муж","336":"дочь"},{"333":"муж","336":"дочь"},{"333":"муж","336":"дочь"},{"333":"покойный муж","336":"дочь"},{"333":"покойный муж","336":"дочь"},{"333":"покойный муж","336":"дочь"},{"333":"покойный муж","336":"дочь"}]},"21":{"name":"Арк","gen":"Арка","trade":"пастух","family":[{},{},{},{},{},{},{},{}]},"333":{"name":"Емельян","gen":"Емельяна","trade":"воин","family":[{"334":"жена","336":"дочь"},{"334":"жена","336":"дочь"},{"334":"жена","336":"дочь"},{"334":"жена","336":"дочь"},{"334":"вдова","336":"дочь"},{"334":"вдова","336":"дочь"},{"334":"вдова","336":"дочь"},{"334":"вдова","336":"дочь"}]},"336":{"name":"Лиза","gen":"Лизы","trade":"пекарка","family":[{"334":"мать","333":"отец"},{"334":"мать","333":"отец"},{"334":"мать","333":"отец"},{"334":"мать","333":"отец"},{"334":"мать","333":"отец"},{"334":"мать","333":"отец"},{"334":"мать","333":"отец"},{"334":"мать","333":"отец"}]}},"hero":334},{"seed":22013,"position":16,"key":"4d063150fba7a7cc4bc9205c","events":[107549,107781,107782,107783,107799,109782,109784,110206],"cast":[103,585,877,675],"people":{"103":{"name":"Генрих","gen":"Генриха","trade":"рыбак","family":[{"877":"сын","675":"жена"},{"877":"сын","675":"вдова"},{"877":"сын","675":"вдова"},{"877":"сын","675":"вдова"},{"877":"сын","675":"вдова"},{"877":"сын","675":"вдова"},{"877":"сын","675":"вдова"},{"877":"сын","675":"вдова"}]},"585":{"name":"Том","gen":"Тома","trade":"чародей","family":[{},{},{},{},{},{},{},{}],"magic":[1,"некромант"]},"877":{"name":"Фриц","gen":"Фрица","trade":"воин","family":[{"103":"отец","675":"мать"},{"103":"отец","675":"мать"},{"103":"отец","675":"мать"},{"103":"отец","675":"мать"},{"103":"отец","675":"мать"},{"103":"отец","675":"мать"},{"103":"отец","675":"мать"},{"103":"отец","675":"мать"}]},"675":{"name":"Кара","gen":"Кары","trade":"наездница","family":[{"103":"муж","877":"сын"},{"103":"покойный муж","877":"сын"},{"103":"покойный муж","877":"сын"},{"103":"покойный муж","877":"сын"},{"103":"покойный муж","877":"сын"},{"103":"покойный муж","877":"сын"},{"103":"покойный муж","877":"сын"},{"103":"покойный муж","877":"сын"}]}},"hero":103},{"seed":22016,"position":17,"key":"eee44366e8ef81a704bb72cf","events":[7576,8192,8194,8676,9189,39408,39937,39943],"cast":[326,147,52],"people":{"326":{"name":"Берта","gen":"Берты","trade":"следопытка","family":[{},{},{},{},{},{},{},{}]},"147":{"name":"Фарвит","gen":"Фарвита","trade":"воин","family":[{},{},{},{},{},{"52":"жена"},{"52":"жена"},{"52":"жена"}]},"52":{"name":"Агата","gen":"Агаты","trade":"сыроварка","family":[{},{},{},{},{},{"147":"муж"},{"147":"муж"},{"147":"муж"}]}},"hero":326},{"seed":22016,"position":18,"key":"ffe359a8c92238d27c669323","events":[19741,20150,46346,46594,46596,46619,46673,46676],"cast":[172,78,80],"people":{"172":{"name":"Лара","gen":"Лары","trade":"летописица","family":[{},{},{},{},{},{},{},{}]},"78":{"name":"Клара","gen":"Клары","trade":"охотница","family":[{"80":"дочь"},{"80":"дочь"},{"80":"дочь"},{"80":"дочь"},{"80":"дочь"},{"80":"дочь"},{"80":"дочь"},{"80":"дочь"}]},"80":{"name":"Лиза","gen":"Лизы","trade":"рыбачка","family":[{"78":"мать"},{"78":"мать"},{"78":"мать"},{"78":"мать"},{"78":"мать"},{"78":"мать"},{"78":"мать"},{"78":"мать"}]}},"hero":172},{"seed":22023,"position":19,"key":"9acabfd2a2b64c6750682ddf","events":[11513,11762,11766,13648,13650,14949,15719,15721],"cast":[381,300,100],"people":{"381":{"name":"Харен","gen":"Харена","trade":"кузнец","family":[{"100":"жена"},{"100":"вдова"},{"100":"вдова"},{"100":"вдова"},{"100":"вдова"},{"100":"вдова"},{"100":"вдова"},{"100":"вдова"}]},"300":{"name":"Ида","gen":"Иды","trade":"рыбачка","family":[{},{},{},{},{},{},{},{}],"magic":[1,"некромантка"]},"100":{"name":"Дана","gen":"Даны","trade":"лесничая","family":[{"381":"муж"},{"381":"покойный муж"},{"381":"покойный муж"},{"381":"покойный муж"},{"381":"покойный муж"},{"381":"покойный муж"},{"381":"покойный муж"},{"381":"покойный муж"}]}},"hero":381},{"seed":22027,"position":20,"key":"8292b66a4b6c6c48b4c1c6f1","events":[29580,30713,51789,52231,52242,52248,52970,52971],"cast":[31,115,436,747],"people":{"31":{"name":"Олаф","gen":"Олафа","trade":"стражник","family":[{"436":"жена"},{"436":"жена"},{"436":"жена"},{"436":"жена"},{"436":"жена"},{"436":"покойная жена"},{"436":"покойная жена"},{"436":"покойная жена"}]},"115":{"name":"Равест","gen":"Равеста","trade":"рыцарь","family":[{},{},{},{},{},{},{},{}]},"436":{"name":"Орета","gen":"Ореты","trade":"кузнечиха","family":[{"31":"муж","747":"брат"},{"31":"муж","747":"брат"},{"31":"муж","747":"брат"},{"31":"муж","747":"брат"},{"31":"муж","747":"брат"},{"31":"вдовец","747":"брат"},{"31":"вдовец","747":"брат"},{"31":"вдовец","747":"брат"}]},"747":{"name":"Сирил","gen":"Сирила","trade":"травник","family":[{"436":"сестра"},{"436":"сестра"},{"436":"сестра"},{"436":"сестра"},{"436":"сестра"},{"436":"сестра"},{"436":"сестра"},{"436":"сестра"}]}},"hero":31}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stories=JSON.parse($('data').textContent), pages=Array.from(document.querySelectorAll('article'));
+const N=stories.length, prefix='chernila:22:pv:', locationKey=prefix+'position:'+stories.map(s=>s.key).join('.');
+const state=new Map(), invalid=new Set(), label=n=>String(n).padStart(2,'0');
+function el(tag,cls,text){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+const warning=text=>{$('notice').textContent=text;$('notice').hidden=!text};
+let unavailable=false,current=-1,anchor=null;
+const empty=()=>({points:null,comment:''});
+const valid=r=>r && (r.points===null || (Number.isFinite(r.points) && r.points>=0 && r.points<=10 && Number.isInteger(r.points*10))) && typeof r.comment==='string';
+const storeKey=s=>prefix+s.key;
+function read(s){
+ try{
+  const value=localStorage.getItem(storeKey(s));
+  if(value===null)return empty();
+  const v=JSON.parse(value);
+  if(valid(v))return v;
+  throw new Error();
+ }catch{
+  unavailable=true;
+  return empty();
+ }
+}
+for(const s of stories)state.set(s.key,read(s));
+function value(i=current){return state.get(stories[i].key)}
+const rated=i=>value(i).points!==null;
+const unmarked=()=>stories.findIndex((_,i)=>!rated(i));
+function save(i,v){
+ const s=stories[i];
+ state.set(s.key,v);
+ try{
+  localStorage.setItem(storeKey(s),JSON.stringify(v));
+  invalid.delete(i);
+ }catch{invalid.add(i)}
+}
+function status(){
+ const node=$('save');
+ const error=$('number').getAttribute('aria-invalid')==='true';
+ const local=!unavailable&&!invalid.size;
+ node.classList.toggle('warn',error||!local);
+ node.textContent=error?'Введите от 0 до 10, например 7,5.':!local?'Нет автосохранения. Используйте экспорт.':
+  (rated(current)||value().comment?'✓ Сохранено в этом браузере':'Автосохранение в этом браузере');
+}
+const selectors=stories.map((s,i)=>{
+ const b=el('button','',label(i+1));
+ b.onclick=()=>go(i);
+ $('list').append(b);return b;
+});
+function refresh(){
+ let count=0;
+ selectors.forEach((b,i)=>{
+  const item=value(i), done=rated(i);
+  if(done)count++;
+  b.classList.toggle('done',done);
+  b.classList.toggle('draft',!done&&!!item.comment.trim());
+  b.setAttribute('aria-current',String(current===i));
+  const s=stories[i];
+  b.title='Зерно '+s.seed+' · № '+s.position+' · '+(done?display(item.points)+' / 10':'Без оценки')+(item.comment?' · Есть комментарий':'');
+  b.setAttribute('aria-label','История '+(i+1)+' · '+b.title);
+ });
+ $('amount').textContent=count+' / '+N;
+ $('fill').style.width=(count/N*100)+'%';
+ $('pending').disabled=count===N;
+ $('pending').textContent=count===N?'Все оценены':'К неоценённой';
+ $('advance').firstElementChild.textContent=current<N-1?'Следующая история':count===N?'Экспорт оценок':'К неоценённой';
+ for(const b of $('marks').children)b.setAttribute('aria-pressed',String(+b.value===value().points));
+ $('clear').disabled=!rated(current)&&!$('number').value;
+ status();
+}
+function display(n){return n===null?'':String(n).replace('.',',')}
+function change(points){
+ $('number').removeAttribute('aria-invalid');
+ $('number').value=display(points);
+ save(current,{points,comment:$('note').value});refresh();
+}
+for(let n=1;n<=10;n++){
+ const b=el('button','',n);b.value=n;b.onclick=()=>change(n);$('marks').append(b);
+}
+$('clear').onclick=()=>change(null);
+$('note').oninput=()=>{save(current,{...value(),comment:$('note').value});refresh()};
+function parseMark(final){
+ const raw=$('number').value.trim().replace(',','.');
+ if(raw==='' || (/^\d{1,2}(\.\d)?$/.test(raw) && Number(raw)<=10)){
+  $('number').removeAttribute('aria-invalid');
+  const points=raw===''?null:Number(raw);
+  save(current,{points,comment:$('note').value});refresh();
+  if(final)$('number').value=display(points);
+  return true;
+ }
+ $('number').setAttribute('aria-invalid','true');
+ $('clear').disabled=false;status();return false;
+}
+$('number').oninput=()=>parseMark(false);
+$('number').onblur=()=>parseMark(true);
+function guard(){
+ if($('number').getAttribute('aria-invalid')==='true'){
+  $('number').focus();return false;
+ }
+ return true;
+}
+function linkPerson(s,id,n){
+ const p=s.people[id];
+ const a=el('a','person c'+s.cast.indexOf(+id));
+ a.dataset.person=id;a.dataset.n=n;a.href='#p'+id;
+ a.setAttribute('aria-haspopup','dialog');
+ if(s.hero===+id)a.classList.add('mainhero');
+ a.append(el('span','avatar',p.name[0]),document.createTextNode(s.hero?p.trade+' '+p.name:p.name));
+ return a;
+}
+function closePerson(focus=false){
+ $('profile').hidden=true;
+ document.querySelectorAll('.marked').forEach(a=>a.classList.remove('marked'));
+ if(focus&&anchor)anchor.focus({preventScroll:true});
+ anchor=null;
+}
+function openPerson(trigger){
+ if(trigger===anchor){closePerson(true);return}
+ const s=stories[current],id=trigger.dataset.person,person=s.people[id];
+ const n=Number(trigger.dataset.n??trigger.closest('li').dataset.n);
+ const keep=!$('profile').hidden&&$('profile').contains(trigger);
+ const origin=keep?anchor:trigger;
+ closePerson();anchor=origin;
+ for(const a of document.querySelectorAll('main [data-person="'+id+'"]'))a.classList.add('marked');
+ const pop=$('profile'), hue='c'+s.cast.indexOf(+id);
+ pop.className='panel '+hue;
+ const top=el('div','flex spread'),about=el('div','flex profiletop'),txt=el('div'),close=el('button','','✕');
+ close.id='close';close.setAttribute('aria-label','Закрыть справку');close.onclick=()=>closePerson(true);
+ const title=el('h2','',person.name);title.id='fullname';
+ const trade=person.magic&&person.magic[0]<=n?person.magic[1]+' · '+person.trade:person.trade;
+ txt.append(title,el('div','muted',trade+(origin.closest('#cast')?' · вся история':' · карточка '+(n+1))));
+ about.append(el('span','avatar',person.name[0]),txt);top.append(about,close);
+ pop.replaceChildren(top);
+ const family=Object.entries(person.family[n]);
+ if(family.length){
+  pop.append(el('span','kicker','Семейные связи'));
+  for(const [other,rel] of family){
+   const line=el('div','kin'),a=linkPerson(s,other,n);
+   a.replaceChildren(document.createTextNode(s.people[other].name));
+   line.append(a,document.createTextNode('— '+rel+' '+person.gen));pop.append(line);
+  }
+ }
+ pop.append(el('span','kicker',origin.closest('#cast')?'Участие в истории':'События до этой карточки включительно'));
+ const refs=[...pages[current].querySelectorAll('li')].filter((li,i)=>i<=n&&li.querySelector('[data-person="'+id+'"]'));
+ for(const li of refs){
+  const b=el('button','ref');
+  const line=el('span');
+  for(const part of li.querySelector('.line').childNodes){
+   if(part.nodeType===Node.TEXT_NODE){line.append(part.textContent);continue}
+   const name=el('span','c'+s.cast.indexOf(+part.dataset.person),part.textContent);
+   name.style.color='var(--ink)';name.style.fontWeight=part.dataset.person===id?'700':'500';
+   line.append(name);
+  }
+  b.append(el('b','',li.value+'.'),line);
+  b.onclick=()=>{closePerson();li.scrollIntoView({block:'center'});li.querySelector('[data-person="'+id+'"]').focus({preventScroll:true})};
+  pop.append(b);
+ }
+ if(!refs.length)pop.append(el('div','muted','Здесь пока нет событий с этим персонажем.'));
+ pop.hidden=false;pop.scrollTop=0;
+ const rect=anchor.getBoundingClientRect();
+ pop.style.left=Math.max(10,Math.min(innerWidth-pop.offsetWidth-10,rect.left-28))+'px';
+ const y=rect.bottom+10+pop.offsetHeight<=innerHeight?rect.bottom+10:rect.top-pop.offsetHeight-10;
+ pop.style.top=innerWidth<=560?'auto':Math.max(8,y)+'px';
+ close.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-person]');
+ if(trigger){e.preventDefault();openPerson(trigger)}
+ else if(!e.target.closest('#profile'))closePerson();
+});
+let viewport=innerWidth;
+window.addEventListener('resize',()=>{
+ if(viewport!==innerWidth)closePerson();
+ viewport=innerWidth;
+});
+function view(i){
+ closePerson();current=i;
+ const s=stories[i],v=value();
+ pages.forEach((p,k)=>p.hidden=k!==i);
+ $('folio').textContent='Зерно '+s.seed+'  ·  № '+s.position+' в группе';
+ $('title').textContent='История '+label(i+1);
+ if(s.hero){
+  const hero=s.people[s.hero];
+  $('folio').textContent='№ '+label(i+1)+'  ·  Зерно '+s.seed;
+  const title=linkPerson(s,s.hero,s.events.length-1);
+  title.replaceChildren(document.createTextNode(hero.name));
+  $('title').replaceChildren(document.createTextNode(hero.trade[0].toUpperCase()+hero.trade.slice(1)+' '),title);
+ }
+ document.title='История '+label(i+1)+' · Чернила';
+ $('cast').replaceChildren(...s.cast.map(id=>linkPerson(s,id,s.events.length-1)));
+ $('number').value=display(v.points);$('number').removeAttribute('aria-invalid');$('note').value=v.comment;
+ $('prev').disabled=i===0;$('next').disabled=i===N-1;
+ try{localStorage.setItem(locationKey,s.key)}catch{unavailable=true}
+ refresh();window.scrollTo(0,0);
+}
+function go(i){
+ if(!guard()||i<0||i>=N)return;
+ if(document.activeElement.matches('input,textarea'))document.activeElement.blur();
+ view(i);
+ // Keep the page URL usable as a bookmark, without filling the back stack.
+ try{history.replaceState(null,'','#'+(i+1))}catch{location.hash=i+1}
+}
+function nextPending(){
+ for(let k=1;k<=N;k++){
+  const n=(current+k)%N;
+  if(!rated(n)){if(n===current)$('number').focus();else go(n);return}
+ }
+}
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('pending').onclick=nextPending;
+$('advance').onclick=()=>current<N-1?go(current+1):unmarked()!==-1?nextPending():download();
+window.onhashchange=()=>{
+ const i=Number(location.hash.slice(1))-1;
+ if(i!==current&&stories[i]&&guard())view(i);
+};
+window.addEventListener('storage',e=>{
+ const i=stories.findIndex(s=>storeKey(s)===e.key);
+ if(i<0||invalid.has(i))return;
+ const item=read(stories[i]);state.set(stories[i].key,item);
+ if(i===current){$('note').value=item.comment;$('number').value=display(item.points)}
+ refresh();
+});
+function snapshot(){
+ return {format:'chernila-pv-1',round:22,reviewed:stories.filter((_,i)=>rated(i)).length,
+  stories:stories.map(({key,seed,position,events},i)=>({key,seed,position,events,no:i+1,...value(i)}))};
+}
+function download(){
+ if(!guard())return;
+ const data=snapshot();
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download='PV-22-'+data.reviewed+'-of-'+N+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function restore(data){
+ if(data.format!=='chernila-pv-1'||data.round!==22||!Array.isArray(data.stories))throw Error('Нужен файл оценок из «Чернил» для круга 22.');
+ const batch=new Map();let conflicts=0;
+ for(const item of data.stories){
+  const i=stories.findIndex(s=>s.key===item?.key);
+  if(i<0||!valid(item)||batch.has(i))throw Error('Часть записей повреждена или относится к другой подборке. Оценки не изменены.');
+  const old=value(i);
+  if((old.points!==null||old.comment)&&(old.points!==item.points||old.comment!==item.comment))conflicts++;
+  batch.set(i,{points:item.points,comment:item.comment});
+ }
+ if(batch.size!==N)throw Error('В файле другая подборка. Оценки не изменены.');
+ if(conflicts&&!confirm('Заменить местные записи из файла? Изменятся записи с оценкой или комментарием — '+conflicts+'.'))return;
+ batch.forEach((v,i)=>save(i,v));view(current);
+ warning(invalid.size?'Импорт выполнен в памяти. Экспортируйте изменения перед закрытием.':'Оценки загружены. Проверено записей — '+batch.size+'.');
+}
+$('download').onclick=download;
+$('upload').onclick=()=>{if(guard())$('file').click()};
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{restore(JSON.parse(await file.text()))}
+ catch(e){warning(e instanceof SyntaxError?'Не удалось прочитать JSON. Оценки не изменены.':e.message)}
+ finally{$('file').value=''}
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closePerson(true);return}
+ if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();$('advance').click();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('textarea,input')||!$('profile').hidden)return;
+ if(e.key==='ArrowRight')$('next').click();
+ if(e.key==='ArrowLeft')$('prev').click();
+ if(/^[0-9]$/.test(e.key))change(Number(e.key)||10);
+});
+window.addEventListener('beforeunload',e=>{
+ if(invalid.size||$('number').getAttribute('aria-invalid')==='true'){e.preventDefault();e.returnValue=true}
+});
+let initial=Number(location.hash.slice(1))-1;
+if(!stories[initial]){
+ try{const last=localStorage.getItem(locationKey);initial=stories.findIndex(s=>s.key===last)}catch{unavailable=true}
+}
+view(stories[initial]?initial:0);
+</script><style>
+.show-ids #book time{display:block;grid-column:2;text-align:left;padding:0;font-size:12px}
+#ids{font-size:13px;gap:5px;color:var(--forest);margin-left:auto;padding:4px 7px;border-radius:4px}
+#ids[aria-pressed=true]{background:var(--forest);color:var(--paper)}
+.guide{flex-wrap:wrap}
+</style>
+<script>
+const ids=el('button','','№ событий');
+ids.id='ids';ids.setAttribute('aria-pressed','false');
+ids.onclick=()=>ids.setAttribute('aria-pressed',String(document.body.classList.toggle('show-ids')));
+document.querySelector('.guide').append(ids);
+</script>
+</body></html>

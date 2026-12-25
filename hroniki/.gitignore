@@ -1,0 +1,22 @@
+# Тяжёлое и то, что движок пересоздаёт сам (см. START.md)
+__pycache__/
+before_*/
+out/events.jsonl
+out/goals.jsonl
+out/people.tsv
+craft_out/*
+!craft_out/20.txt
+!craft_out/conflicts*.txt
+!craft_out/lineages.txt
+!craft_out/stats.json
+chronicles_fates/index.html
+chronicles_short/index.html
+*-facts.jsonl
+*-life.js
+# Эти журналы читают тесты и круг 24.1
+!chronicles_fates/round-7/1-life.js
+!chronicles_fates/round-7/1-facts.jsonl
+!chronicles_fates/round-7/314159-facts.jsonl
+!chronicles_fates/round-8/1-life.js
+!chronicles_fates/round-9/1-life.js
+!chronicles_fates/round-11/1-life.js

@@ -1,0 +1,1284 @@
+diff --git a/engine/story_search.py b/engine/story_search.py
+new file mode 100644
+--- /dev/null
++++ b/engine/story_search.py
+@@ -0,0 +1,197 @@
++"""Read-only, genre-independent search over a completed journal."""
++from collections import Counter, defaultdict
++from random import Random
++from math import log2
++
++WEIGHTS = dict(coherence=25, conflict=15, cost=15, reversal=15, ending=15,
++               originality=10, relations=5)
++
++
++class Index:
++    def __init__(self, log, allowed):
++        self.log = log
++        self.allowed = allowed
++        self.kind = defaultdict(list)
++        self.after = defaultdict(list)
++        for event in log[1:]:
++            self.kind[event.kind].append(event)
++            for n, label in event.refs.items():
++                if label in allowed and 0 < n < event.id:
++                    self.after[n].append(event)
++
++    def before(self, event, *labels):
++        if event:
++            return next((self.log[i] for i, label in event.refs.items()
++                         if label in labels and 0 < i < event.id), None)
++
++    def children(self, event, *kinds, edge=None):
++        if event:
++            for e in self.after.get(event.id, ()):
++                if e.kind in kinds and (not edge or e.refs[event.id] == edge):
++                    yield e
++
++    def child(self, event, *kinds, edge=None):
++        return next(self.children(event, *kinds, edge=edge), None)
++
++    def evidence(self, selected, extra):
++        # Only explicit, semantically whitelisted paths. Never infer causality
++        # from actors, names, locations, adjacency, or object identity.
++        ids = set(selected) | set(extra)
++        graph = defaultdict(set)
++        edges = []
++        for i in sorted(ids):
++            for j, label in self.log[i].refs.items():
++                if j in ids and 0 < j < i and label in self.allowed:
++                    graph[i].add(j)
++                    graph[j].add(i)
++                    edges.append((j, i, label))
++        # A disconnected explanation can never be rescued by its score.
++        seen = set()
++        todo = [min(selected)]
++        while todo:
++            n = todo.pop()
++            if n not in seen:
++                seen.add(n)
++                todo.extend(graph[n] - seen)
++        return edges if ids <= seen else []
++
++
++class Search:
++    def __init__(self, index, enabled):
++        self.index = index
++        self.enabled = set(enabled)
++        self.candidates = []
++        self.rejected = Counter()
++
++    def submit(self, node, anchor, cards, *, opening, ending, proof=(), features,
++               variant='', people=(), relations=()):
++        if node not in self.enabled:
++            return
++        ids = sorted(cards)
++        def reject(reason):
++            self.rejected[node, reason] += 1
++        if not 3 <= len(ids) <= 12 or len(set(people)) > 4:
++            return reject('size')
++        if (not opening or not ending or opening.id != ids[0] or ending.id != ids[-1]
++                or anchor.id not in cards or not opening.id <= anchor.id <= ending.id):
++            return reject('incomplete')
++        if any(not cards[i] for i in ids) or len(set(cards.values())) != len(ids):
++            return reject('unclear')
++        edges = self.index.evidence(ids, [e.id for e in proof if e])
++        if not edges:
++            return reject('disconnected')
++        log = self.index.log
++        kinds = [log[n].kind for n in ids]
++        self.candidates.append(dict(node=node, anchor=anchor.id, variant=variant,
++            cards=[dict(id=i, year=log[i].day//360+1, text=cards[i]) for i in ids],
++            people=sorted(set(people)), relations=list(relations), edges=edges,
++            pattern=kinds, features=features))
++
++    def weave(self, names):
++        """Join two independently proven incidents when the first outcome
++        actually leads to the next decision. No pairwise scan of the journal."""
++        by_end = defaultdict(list)
++        rows = list(self.candidates)
++        for row in rows:
++            by_end[row['cards'][-1]['id']].append(row)
++        for tail in rows:
++            before = defaultdict(set)
++            for a,b,_ in tail['edges']:
++                before[b].add(a)
++            todo, ancestors = [tail['anchor']], set()
++            while todo:
++                n=todo.pop()
++                if n not in ancestors:
++                    ancestors.add(n)
++                    todo.extend(before[n])
++            for point in sorted(ancestors-{tail['anchor']}):
++                for head in by_end.get(point,()):
++                    if head['anchor']==tail['anchor']:
++                        continue
++                    # A second, independent introduction spliced into the
++                    # first one makes the opening unintelligible.
++                    start={c['id'] for c in head['cards']}
++                    if any(c['id']<point and c['id'] not in start for c in tail['cards']):
++                        continue
++                    people=sorted(set(head['people']+tail['people']))
++                    if len(people)>4 or len(set(names[i] for i in people))!=len(people):
++                        continue
++                    cards={c['id']:c for c in tail['cards']}
++                    cards.update({c['id']:c for c in head['cards']})
++                    selected=[cards[i] for i in sorted(cards)]
++                    if not 8<=len(cards)<=12 or len({c['text'] for c in selected})!=len(cards):
++                        continue
++                    # An extra episode must explain at least two more facts.
++                    if len(cards)<max(len(head['cards']),len(tail['cards']))+2:
++                        continue
++                    features={k:max(v,tail['features'][k]) for k,v in head['features'].items()}
++                    features['ending']=tail['features']['ending']
++                    features['reversal']=1
++                    combined=dict(head,people=people,cards=selected,features=features,
++                        continuation=dict(node=tail['node'],anchor=tail['anchor'],via=point),
++                        edges=sorted(set(head['edges']+tail['edges'])),
++                        relations=head['relations']+tail['relations'],
++                        pattern=[self.index.log[i].kind for i in sorted(cards)])
++                    self.candidates.append(combined)
++
++    def rank(self, weights=None):
++        weights = {**WEIGHTS, **(weights or {})}
++        # Repeated attempts at the same incident and duplicate discoveries.
++        unique = {}
++        for row in self.candidates:
++            ids = tuple(c['id'] for c in row['cards'])
++            key = (row['node'], row['anchor'])
++            if key not in unique or len(ids) > len(unique[key]['cards']):
++                unique[key] = row
++        pool = list(unique.values())
++        self.admitted = len(pool)
++        self.by_node = Counter(row['node'] for row in pool)
++        frequency = Counter(tuple(r['pattern']) for r in pool)
++        for r in pool:
++            count = frequency[tuple(r['pattern'])]
++            distinct = len({x for e in r['edges'] for x in e[:2]})
++            f = dict(r['features'])
++            f['coherence'] = min(1, len(r['cards']) / distinct)
++            f['originality'] = 1/(1+log2(count))
++            r['scores'] = {k:round(weights[k]*f[k], 3) for k in WEIGHTS}
++            r['raw'] = round(sum(r['scores'].values()), 3)
++            r['penalties'] = dict(overlap=0, repetition=0)
++        # Greedy marginal ranking. Suppress re-tellings of one event, penalise
++        # similar structures even if every name changed.
++        result, seen, patterns = [], set(), Counter()
++        variants, nodes = Counter(), Counter()
++        while pool:
++            row = max(pool, key=lambda r:(r['score'] if 'score' in r else r['raw'], -r['anchor'],r['node']))
++            pool.remove(row)
++            row.setdefault('score',row['raw'])
++            result.append(row)
++            seen.update(c['id'] for c in row['cards'])
++            patterns[tuple(row['pattern'])] += 1
++            variants[row['node'],row['variant']] += 1
++            nodes[row['node']] += 1
++            remaining = []
++            for r in pool:
++                ids = {c['id'] for c in r['cards']}
++                common = len(ids & seen)
++                if common >= len(ids)*.6 or r['anchor'] in seen or row['anchor'] in ids:
++                    self.rejected[r['node'],'overlap'] += 1
++                    continue
++                penalty = dict(overlap=common*9,
++                               repetition=min(18, 6*nodes[r['node']]) +
++                                          min(18, 12*variants[r['node'],r['variant']]) +
++                                          min(20, 15*patterns[tuple(r['pattern'])]))
++                r['penalties'] = penalty
++                r['score'] = max(0,round(r['raw'] - sum(penalty.values()), 3))
++                remaining.append(r)
++            pool = remaining
++        return result
++
++
++def blind(rows, seed):
++    """Uniform sample without replacement outside the seven winners."""
++    if len(rows) < 10:
++        raise ValueError('Less than ten eligible stories')
++    rng = Random(f'PV-14/{seed}')
++    slots = list(range(7)) + rng.sample(range(7,len(rows)), 3)
++    rng.shuffle(slots)
++    return slots
+diff --git a/packs/fantasy/incidents.py b/packs/fantasy/incidents.py
+new file mode 100644
+--- /dev/null
++++ b/packs/fantasy/incidents.py
+@@ -0,0 +1,760 @@
++"""Five independent incident searches. Only immutable journal facts and birth data."""
++from time import perf_counter
++import re
++
++from engine.story_search import Index, Search
++from .russian import Reader, form
++from .guild_reader import coins
++from .epics import FEATS
++from .forms import SHAPES
++from .anatomy import GIFTS
++
++NODES = dict(contradiction='Противоречие', return_effect='Возвращение последствия',
++             price='Несоразмерная цена', error='Ошибка', conflict='Конфликт правых сторон')
++# No 'identity', 'previous', geographical or equipment co-occurrence.
++LINKS = set('cause motive result contest blow support bond origin vow evidence opposition '
++            'petition source trigger change dead cell report sacrifice wound heard rescue '
++            'correction lie chain battle promise burden decision love hostile'.split())
++RESULTS = ('relic_will','legend_rescue','kill','wound','spare','capture','release','survive')
++TOKEN = re.compile(r'@(\d+)([ngadi])')
++
++
++def who(i, case='n'):
++    return f'@{i}{case}'
++
++
++def female(w, i):
++    return w.p[i].female
++
++
++def verb(w, i, word):
++    if not female(w,i):
++        return word
++    if word=='отверг':
++        return 'отвергла'
++    if word.endswith('ся'):
++        return word[:-2]+'ась'
++    return word+'а'
++
++
++def pair(a,b):
++    return min(a,b),max(a,b)
++
++
++class Journal(Index):
++    def __init__(self,w):
++        super().__init__(w.log,LINKS)
++        self.w = w
++        r = Reader(w)
++        self.names = r.names
++        self.roles = {i:r.role(i,0) for i in w.p}
++        self.weddings = {pair(e.a,e.b):e for e in self.kind['marry']}
++        # At genesis there is no 'marry' event. Birth and death records
++        # bound marriages. Never project a later wedding back into a scene.
++        self.initial = {}
++        for p in w.p.values():
++            if len(p.parents)==2 and p.born<0:
++                self.initial[pair(*p.parents)] = p.id
++
++    def kin(self, i, j, at):
++        """Relationship of i to j at the referenced event, in accusative."""
++        a,b = self.w.p[i],self.w.p[j]
++        if j in a.parents:
++            return 'дочь' if a.female else 'сына'
++        if i in b.parents:
++            return 'мать' if a.female else 'отца'
++        if set(a.parents) & set(b.parents):
++            return 'сестру' if a.female else 'брата'
++        wedding = self.weddings.get(pair(i,j))
++        if (wedding and wedding.id<=at.id or pair(i,j) in self.initial) and all(
++                not x.death or x.death>=at.id for x in (a,b)):
++            return 'жену' if a.female else 'мужа'
++        return ''
++
++    def outcome(self, fight):
++        win = self.child(fight,'win',edge='contest')
++        if not win:
++            return None,None
++        return win, next((e for e in self.children(win,*RESULTS)
++                          if e.refs[win.id] in ('blow','result') and
++                          (e.kind!='kill' or e.b==win.b)),None)
++
++
++class Draft:
++    def __init__(self, finder, node, anchor, variant):
++        self.f = finder
++        self.j = finder.index
++        self.w = self.j.w
++        self.node,self.anchor,self.variant = node,anchor,variant
++        self.text = {}
++        self.proof = []
++        self.roles = {}
++        self.context = []
++
++    def add(self,e,text):
++        self.text[e.id] = text.rstrip('.')+'.'
++
++    def v(self,i,s):
++        return verb(self.w,i,s)
++
++    def relative(self,i,j,at):
++        role = self.j.kin(i,j,at)
++        if role:
++            wedding = self.j.weddings.get(pair(i,j))
++            self.context.append(dict(person=i,of=j,at=at.id,role=role,
++                                     marriage=wedding.id if wedding and wedding.id<=at.id else 0))
++        return (role+' ' if role else '')+who(i,'a')
++
++    def end(self,first,last,conflict,cost,reversal,ending,relations):
++        j = self.j
++        first,last_event=self.expand(first,last)
++        if last_event!=last:
++            ending=1
++            if last_event.kind in ('curse_pass','maim','kill'):
++                cost=1
++        last=last_event
++        people = set()
++        def render(m):
++            i,case = int(m[1]),m[2]
++            if i in self.roles or self.w.p[i].beast:
++                return form(self.roles.get(i,j.roles[i]),case)
++            people.add(i)
++            return form(j.names[i],case)
++        texts = {}
++        for n,t in self.text.items():
++            line = TOKEN.sub(render,t)
++            texts[n] = line[:1].upper()+line[1:]
++        if len({j.names[i] for i in people}) != len(people):
++            self.f.rejected[self.node,'names'] += 1
++            return
++        features = dict(conflict=conflict,cost=cost,reversal=reversal,
++                        ending=ending,relations=relations)
++        self.f.submit(self.node,self.anchor,texts,opening=first,ending=last,
++                      proof=self.proof,features=features,variant=self.variant,
++                      people=people,relations=self.context)
++
++    def expand(self,first,last):
++        """One step at a time, preserve only supported motives and payoffs.
++        Reuse across detectors. Hidden links remain inspectable in evidence."""
++        j=self.j
++        def room(*ids):
++            named={int(i) for t in self.text.values() for i,_ in TOKEN.findall(t)}
++            return len({i for i in named.union(ids) if i not in self.roles and not self.w.p[i].beast})<=4
++        # A reason for the encounter. Do not insert a second, unrelated
++        # attack by the same person or another rumour about that person.
++        for n in sorted(self.text):
++            if len(self.text)>=11:
++                break
++            act=j.log[n]
++            if act.kind=='treat':
++                injury=j.before(act,'wound')
++                if injury and injury.kind=='wound' and injury.a==act.b and room(injury.b):
++                    self.add(injury,f'{who(injury.b)} {self.v(injury.b,"ранил")} {who(injury.a,"a")}')
++                    self.proof.append(j.before(injury,'result'))
++                continue
++            if act.kind not in ('attack','turn','kill','spare'):
++                continue
++            if act.kind=='turn':
++                bad=j.before(act,'hostile')
++                if bad and bad.id not in self.text and {bad.a,bad.b}=={act.a,act.b}:
++                    if bad.kind=='win':
++                        again=' снова' if any(k<bad.id and j.log[k].kind=='spare' for k in self.text) else ''
++                        self.add(bad,f'{who(bad.a)}{again} {self.v(bad.a,"победил")} {who(bad.b,"a")} в бою')
++                    elif bad.kind=='deny' and bad.delta['request']=='marry':
++                        self.add(bad,f'{who(bad.b)} {self.v(bad.b,"отверг")} предложение {who(bad.a,"g")} о браке')
++                    elif bad.kind=='deny' and bad.delta['request']=='study':
++                        self.add(bad,f'{who(bad.b)} {self.v(bad.b,"отказался")} учить {who(bad.a,"a")}')
++                battle=j.before(act,'contest')
++            elif act.kind=='attack':
++                battle=act
++            else:
++                battle=j.before(j.before(act,'blow','result'),'contest')
++            if not battle or battle.id in self.text and battle!=act:
++                continue
++            if battle.id<first.id and act.kind in ('kill','spare') and act!=first:
++                continue
++            if battle.id not in self.text and room(battle.a,battle.b):
++                if not self.attack(battle):
++                    continue
++                if act.kind!='turn':
++                    self.proof.append(j.before(act,'blow','result'))
++            if battle.id not in self.text:
++                continue
++            m=j.before(battle,'motive')
++            if not m and battle.why=='hunt':
++                goal=j.before(battle,'vow')
++                call=j.before(goal,'cause')
++                threat=j.before(call,'origin')
++                if (goal and goal.delta.get('feat')=='necromancer' and threat
++                        and threat.kind=='dead_rise' and threat.a==battle.b and room(threat.a,threat.b)):
++                    self.add(threat,f'{who(threat.a)} {self.v(threat.a,"поднял")} из могилы {who(threat.b,"a")} для своего войска')
++                    self.proof.extend((goal,call))
++            if not m or m.id in self.text:
++                continue
++            a,b=m.a,m.b
++            if m.kind=='rob' and battle.why=='recover' and m.delta['stolen']>0:
++                self.add(m,f'{who(a)} {self.v(a,"отнял")} у {who(b,"g")} {coins(m.delta["stolen"])}')
++            if m.kind=='summons' and battle.why=='hunt':
++                threat=j.before(m,'cause','origin','report')
++                if threat and threat.kind=='dead_rise' and threat.a==battle.b and room(threat.a,threat.b):
++                    self.add(threat,f'{who(threat.a)} {self.v(threat.a,"поднял")} из могилы {who(threat.b,"a")} для своего войска')
++                    self.proof.append(m)
++            if m.kind=='capture' and battle.why in ('save','escape') and room(a,b):
++                self.capture(m)
++                if battle.why=='save' and battle.c==b:
++                    self.add(battle,f'{who(battle.a)} {self.v(battle.a,"напал")} на {who(a,"a")}, чтобы освободить {self.relative(b,battle.a,m)}')
++            elif m.kind=='news' and battle.why=='avenge' and m.delta['true']==battle.b:
++                dead=j.before(m,'report')
++                if dead and dead.kind=='kill' and room(dead.a,dead.b):
++                    if dead.id not in self.text:
++                        self.death(dead)
++                    self.proof.append(m)
++                    self.add(battle,f'{who(battle.a)} {self.v(battle.a,"напал")} на {who(battle.b,"a")}, чтобы отомстить за {self.relative(dead.b,battle.a,dead)}')
++            elif m.kind in ('form_still','form_take') and room(a,b):
++                self.affliction(m)
++            elif m.kind=='turn' and room(a,b) and battle.why=='avenge':
++                betrayal(self,m)
++        # The final outcome may change. A direct consequence of this wound,
++        # this death or this release is required.
++        for _ in range(3):
++            if len(self.text)>=12:
++                break
++            nxt=None
++            if last.kind=='kill':
++                nxt=j.child(last,'curse_pass','dark_end',edge='cause')
++                freed=j.child(last,'free',edge='dead')
++                if nxt and nxt.kind=='curse_pass' and nxt.a==last.a and nxt.b==last.b:
++                    hexed=j.before(nxt,'burden')
++                    if hexed and hexed.kind=='hex' and hexed.a==last.b and len(self.text)<11:
++                        self.add(hexed,f'На {who(last.b,"a")} пало проклятие')
++                    self.add(nxt,f'Проклятие {who(last.b,"g")} перешло на {who(last.a,"a")} за убийство')
++                elif nxt and nxt.kind=='dark_end':
++                    self.add(nxt,f'Со смертью {who(last.b,"g")} распалось войско мертвецов')
++                elif freed and freed.b==last.b and room(freed.a):
++                    nxt=freed
++                    self.add(nxt,f'После гибели пленителя {who(freed.a)} {self.v(freed.a,"получил")} свободу')
++                else:
++                    break
++            elif last.kind=='wound':
++                nxt=j.child(last,'maim',edge='cause')
++                if not nxt or nxt.a!=last.a:
++                    break
++                loss={'hand':'руку','magic':'дар колдовать','sight':'зрение'}[nxt.delta['loss']]
++                self.add(nxt,f'Из-за ранения {who(nxt.a)} {self.v(nxt.a,"потерял")} {loss}')
++            elif last.kind=='rest_granted':
++                nxt=j.child(last,'unbound',edge='cause')
++                if not nxt:
++                    break
++                self.add(nxt,f'Останки {who(last.b,"g")} вернули в могилу')
++            else:
++                break
++            last=nxt
++        return j.log[min(self.text)],last
++
++    def affliction(self,e):
++        i,z=e.a,e.b
++        if e.kind=='form_take':
++            self.add(e,f'{who(i)} {self.v(i,"отнял")} у {who(z,"g")} {coins(e.delta["stolen"])}')
++        elif e.why=='basilisk':
++            self.add(e,f'{who(i)} {self.v(i,"обратил")} {who(z,"a")} в камень на полгода')
++        else:
++            self.add(e,f'{who(i)} {self.v(i,"опутал")} {who(z,"a")} паутиной на три месяца')
++
++    def death(self,e):
++        if e.kind=='natural':
++            why = dict(age='от старости',plague='от чумы',hunger='от голода').get(e.why,'')
++            self.add(e,f'{who(e.a)} {self.v(e.a,"умер")} {why}'.strip())
++        elif e.kind=='kill':
++            self.add(e,f'{who(e.a)} {self.v(e.a,"убил")} {self.relative(e.b,e.a,e)}')
++        else:
++            return False
++        return True
++
++    def capture(self,e):
++        self.add(e,f'{who(e.a)} {self.v(e.a,"взял")} в плен {who(e.b,"a")}')
++
++    def rescue(self,e):
++        i,z = e.a,e.delta['free']
++        target = self.relative(z,i,e)
++        if z==i:
++            self.add(e,f'{who(i)} {self.v(i,"вырвался")} из плена')
++        elif e.kind=='ransom':
++            self.add(e,f'{who(i)} {self.v(i,"выкупил")} {target} за {coins(e.delta["paid"])}')
++        else:
++            self.add(e,f'{who(i)} {self.v(i,"освободил")} {target} из плена')
++
++    def help(self,e):
++        a,b=e.a,e.b
++        if e.kind in ('release','ransom'):
++            self.rescue(e)
++        elif e.kind=='marry':
++            self.add(e,f'{who(a)} и {who(b)} поженились')
++        elif e.kind=='aid':
++            self.add(e,f'{who(a)} {self.v(a,"вступился")} в бою за {self.relative(b,a,e)}')
++        elif e.kind=='treat':
++            self.add(e,f'{who(a)} {self.v(a,"вылечил")} {self.relative(b,a,e)} после ранения')
++        elif e.kind=='spare':
++            self.add(e,f'{who(a)} {self.v(a,"пощадил")} {self.relative(b,a,e)} в бою')
++        else:
++            return False
++        return True
++
++    def attack(self,e):
++        i,z = e.a,e.b
++        m = self.j.before(e,'motive')
++        why = dict(rob='ради добычи',rule='ради власти',revolt='ради власти',
++                   relic='ради реликвии',recover='ради возвращения отнятого',
++                   raid='во время набега',hunt='на охоте',escape='ради свободы',
++                   duel='на поединке',save='ради освобождения пленника').get(e.why)
++        if e.why=='avenge':
++            if m and m.kind=='turn':
++                why='за предательство'
++            elif m and m.kind=='news' and m.delta['belief']==m.delta['true']:
++                why='из мести за гибель близкого'
++            else:
++                if not m or m.kind!='news' or m.delta['belief']==m.delta['true']:
++                    return False
++                why='из мести по ложному слуху об убийстве'
++        if not why:
++            return False
++        if e.why=='hunt':
++            target=who(z,'a')
++            vow=self.j.before(e,'vow')
++            if (m and m.kind=='dead_rise') or (vow and vow.delta.get('feat')=='necromancer'):
++                title='некромантку' if female(self.w,z) else 'некроманта'
++                target=title+' '+target
++            self.add(e,f'{who(i)} {self.v(i,"объявил")} охоту на {target}')
++        elif e.why=='duel':
++            self.add(e,f'{who(i)} {self.v(i,"вызвал")} {who(z,"a")} на поединок')
++        else:
++            self.add(e,f'{who(i)} {self.v(i,"напал")} на {self.relative(z,i,e)} {why}')
++        return True
++
++    def result(self,win,end):
++        if not win or not end:
++            return False
++        self.proof.append(win)
++        i,z = win.a,win.b
++        if end.kind in ('legend_rescue','relic_will','survive'):
++            if end.delta.get('saved')!=z:
++                return False
++            self.add(win,f'{who(i)} {self.v(i,"победил")} {who(z,"a")}')
++            if end.kind=='relic_will':
++                title = end.delta['title']
++                self.add(end,f'Реликвия «{title}» приняла на себя смертельный удар за {who(z,"a")}')
++            elif end.kind=='legend_rescue':
++                self.add(end,f'Память о давнем подвиге спасла {who(z,"a")} от смерти')
++            else:
++                self.add(end,f'Бессмертие спасло {who(z,"a")} от гибели')
++        elif end.kind=='capture':
++            self.capture(end)
++        elif end.kind=='release':
++            self.rescue(end)
++        elif end.kind=='wound':
++            self.add(end,f'{who(end.b)} {self.v(end.b,"ранил")} {who(end.a,"a")}')
++        elif end.kind=='kill':
++            self.death(end)
++        elif end.kind=='spare':
++            self.help(end)
++        else:
++            return False
++        return True
++
++
++def reverse_bond(e,b):
++    return b and b.a==e.b and b.delta.get('free',b.b)==e.a
++
++
++def history(d,e):
++    """Expand a documented obligation. A past intervention can itself point
++    to a marriage. Mere pair membership never introduces another scene."""
++    j=d.j
++    b=j.before(e,'bond')
++    if not b or not d.help(b):
++        return None
++    if b.kind=='aid':
++        earlier=j.before(b,'bond')
++        if earlier and earlier.kind=='marry' and pair(earlier.a,earlier.b)==pair(b.a,b.b):
++            d.help(earlier)
++            return earlier
++    if b.kind in ('release','ransom'):
++        cell=j.before(b,'cell')
++        if cell and cell.kind=='capture' and cell.b==b.delta['free']:
++            d.capture(cell)
++            return cell
++    return b
++
++
++def betrayal(d,e):
++    i,z=e.a,e.b
++    named={int(x) for t in d.text.values() for x,_ in TOKEN.findall(t)}
++    enemy=who(e.c,'g') if e.c in named else 'врага'
++    reason='Помня обиду,' if 'hostile' in e.refs.values() else 'Ради выгоды'
++    d.add(e,f'{reason} {who(i)} {d.v(i,"предал")} {d.relative(z,i,e)}, перейдя на сторону {enemy}')
++
++
++def contradiction(f):
++    j=f.index
++    for e in j.kind['turn']:
++        bond=j.before(e,'bond')
++        if not bond or not (reverse_bond(e,bond) or bond.kind=='marry' and pair(bond.a,bond.b)==pair(e.a,e.b)):
++            continue
++        d=Draft(f,'contradiction',e,bond.kind)
++        start=history(d,e)
++        if not start:
++            continue
++        betrayal(d,e)
++        revenge=next((x for x in j.children(e,'attack',edge='motive')
++                      if x.why=='avenge' and (x.a,x.b)==(e.b,e.a)),None)
++        if revenge:
++            d.add(revenge,f'За предательство {who(e.b)} {d.v(e.b,"напал")} на {d.relative(e.a,e.b,revenge)}')
++            battle=revenge
++        else:
++            battle=j.before(e,'contest')
++            if not battle:
++                continue
++        win,end=j.outcome(battle)
++        if not revenge:
++            if not d.attack(battle):
++                continue
++        if not win or (not revenge and e.id not in win.refs) or not d.result(win,end):
++            continue
++        d.end(start,end,1,1 if end.kind=='kill' else .5,1,.95 if revenge else .65,
++              1 if d.context or bond.kind=='marry' else .7)
++
++
++def return_effect(f):
++    j=f.index
++    for e in j.kind['aid']:
++        b=j.before(e,'bond')
++        if not reverse_bond(e,b) or b.kind not in ('spare','treat','release','ransom','aid'):
++            continue
++        attack=j.before(e,'contest')
++        win,end=j.outcome(attack)
++        if not win or win.refs.get(e.id)!='support':
++            continue
++        # A generic exchange of support needs a documented stake or result
++        # beyond the exchange itself.
++        if b.kind=='aid' and (not end or end.kind not in ('kill','relic_will','legend_rescue','release')):
++            continue
++        d=Draft(f,'return_effect',e,b.kind)
++        first=history(d,e)
++        if not first or not d.attack(attack) or not d.result(win,end):
++            continue
++        thanks=dict(release='за освобождение',ransom='за выкуп',aid='за помощь в прошлом бою',
++                    treat='за лечение',spare='за пощаду')[b.kind]
++        d.add(e,f'В благодарность {thanks} {who(e.a)} {d.v(e.a,"вступился")} за {d.relative(e.b,e.a,e)}')
++        if b.kind=='spare':
++            d.add(e,f'В память о пощаде {who(e.a)} {d.v(e.a,"встал")} на сторону {who(e.b,"g")}')
++        loss=end.kind=='kill'
++        twist=win.b==e.b or b.kind=='spare'
++        d.end(first,end,.9,1 if loss else .65 if b.kind=='ransom' else .4,
++              1 if twist else .72,1 if end.kind in ('relic_will','release','legend_rescue') else .8,1)
++
++    # A saved life or another deed returns through a song, not shared identity.
++    for e in j.kind['legend_rescue']:
++        song=j.before(e,'origin')
++        deed=j.before(song,'origin')
++        win=j.before(e,'blow')
++        fight=j.before(win,'contest')
++        if not deed or not fight or deed.a!=e.a or deed.id!=e.delta['fact']:
++            continue
++        d=Draft(f,'return_effect',e,'legend')
++        if deed.kind=='release':
++            d.rescue(deed)
++        elif deed.kind=='epic_win':
++            goal=FEATS[deed.delta['feat']]
++            d.add(deed,f'{who(deed.a,"d")} удалось {goal}')
++        else:
++            continue
++        d.add(song,f'О подвиге {who(e.a,"g")} сложили песню')
++        if fight.id<song.id or not d.attack(fight) or not d.result(win,e):
++            continue
++        d.add(e,f'Пока люди помнили ту песню, смерть обошла {who(e.a,"a")} стороной')
++        d.end(deed,e,.75,.5,1,1,.5)
++
++def error(f):
++    j=f.index
++    for q in j.kind['news']:
++        fact=j.before(q,'report')
++        suspect=q.delta['belief']
++        if (not fact or fact.kind!='kill' or not suspect or not q.delta['accepted']
++                or fact.a!=q.delta['true'] or fact.b!=q.c or q.b!=suspect
++                or suspect in (fact.a,q.a,fact.b)):
++            continue
++        for act in j.children(q,'attack','petition'):
++            if (act.a,act.b)!=(q.a,suspect):
++                continue
++            d=Draft(f,'error',q,act.kind)
++            if not d.death(fact):
++                continue
++            i=q.a
++            target=d.relative(q.c,i,fact)
++            if q.delta.get('speaker')==fact.a and q.why=='rumor':
++                source=j.before(q,'chain')
++                while source and source.kind=='post_leg':
++                    d.proof.append(source)
++                    source=j.before(source,'chain')
++                if source and source.kind=='send' and source.a==fact.a and source.delta.get('claim')==suspect:
++                    d.add(source,f'{who(fact.a)} {d.v(fact.a,"возложил")} вину за убийство на {who(suspect,"a")}')
++                line=f'{who(i)} {d.v(i,"поверил")} {who(fact.a,"d")}, будто {target} {d.v(suspect,"убил")} {who(suspect)}'
++            else:
++                line=f'{who(i)} {d.v(i,"поверил")} слуху, будто {target} {d.v(suspect,"убил")} {who(suspect)}'
++            d.add(q,line)
++            if act.kind=='petition' and act.refs[q.id]=='cause':
++                end=j.child(act,'verdict',edge='cause')
++                if not end or end.delta['proven']:
++                    continue
++                d.add(act,f'{who(i)} {d.v(i,"потребовал")} суда над {who(suspect,"i")}')
++                d.add(end,'Суд отверг обвинение за недостатком доказательств')
++            elif act.kind=='attack' and act.why=='avenge' and act.refs[q.id]=='motive':
++                d.add(act,f'Чтобы отомстить, {who(i)} {d.v(i,"напал")} на {who(suspect,"a")}')
++                win,end=j.outcome(act)
++                if not d.result(win,end):
++                    continue
++            else:
++                continue
++            fatal=end.kind=='kill'
++            d.end(fact,end,.95,1 if fatal else .6,1 if q.delta.get('speaker')==fact.a else .8,
++                  1 if fatal or act.kind=='petition' else .7,1 if d.context else .4)
++            break
++
++
++def family_conflict(d,death):
++    """Follow a death backwards through a retaliatory attack, if proven."""
++    j=d.j
++    win=j.before(death,'blow')
++    attack=j.before(win,'contest')
++    turn=j.before(attack,'motive')
++    if (not turn or turn.kind!='turn' or attack.why!='avenge'
++            or (attack.a,attack.b)!=(turn.b,turn.a)
++            or (death.a,death.b)!=(attack.a,attack.b)):
++        return None
++    bond=j.before(turn,'bond')
++    if not bond or not (reverse_bond(turn,bond) or
++                         bond.kind=='marry' and pair(bond.a,bond.b)==pair(turn.a,turn.b)):
++        return None
++    first=history(d,turn)
++    if not first:
++        return None
++    betrayal(d,turn)
++    d.add(attack,f'За предательство {who(attack.a)} {d.v(attack.a,"напал")} на {d.relative(attack.b,attack.a,attack)}')
++    d.proof.append(win)
++    return first
++
++
++def conflict(f):
++    j=f.index
++    for e in j.kind['village_plea']:
++        req=j.before(e,'petition')
++        work=j.before(e,'evidence')
++        end=j.child(e,'keep_bound','rest_granted',edge='opposition')
++        if not req or not end or not work or req.kind!='ask_rest':
++            continue
++        bind=j.before(work,'source')
++        if not bind or bind.kind!='bind_body' or bind.b!=e.b:
++            bind=next((j.log[k] for k,t in work.refs.items() if t=='source' and k==e.delta['identity']),None)
++        if (not bind or bind.kind!='bind_body' or bind.id!=req.delta['identity']
++                or bind.id!=e.delta['identity'] or (work.b,work.c)!=(e.b,e.a)
++                or (end.a,end.b,end.c)!=(bind.a,e.b,req.a)):
++            continue
++        dead=j.before(bind,'dead')
++        if not dead or dead.delta.get('dead')!=e.b:
++            continue
++        owner,p,kin,speaker=bind.a,e.b,req.a,e.a
++        past=bind.delta['past']
++        d=Draft(f,'conflict',e,work.why)
++        first=family_conflict(d,dead) or dead
++        if dead.kind=='kill' and dead.a not in (owner,kin,speaker):
++            if first is dead:
++                # The death explains availability of the body. A nameless
++                # attacker with no link to the dispute is not a second plot.
++                first=bind
++            else:
++                d.roles[owner]='некромантка' if female(j.w,owner) else 'некромант'
++        if first!=bind and not d.death(dead):
++            continue
++        title='Некромантка' if female(j.w,owner) else 'Некромант'
++        prefix='' if owner in d.roles else title+' '
++        d.add(bind,f'{prefix}{who(owner)} {d.v(owner,"поднял")} из могилы {who(p,"a")} для работы')
++        if req.delta['child']:
++            relation='Дочь' if female(j.w,kin) else 'Сын'
++            noun='мать' if female(j.w,p) else 'отца'
++        elif past['spouse']==kin:
++            relation='Вдова' if female(j.w,kin) else 'Вдовец'
++            noun='жену' if female(j.w,p) else 'мужа'
++        else:
++            relation='Родственница' if female(j.w,kin) else 'Родственник'
++            if set(j.w.p[p].parents)&set(j.w.p[kin].parents):
++                relation='Сестра' if female(j.w,kin) else 'Брат'
++            noun=who(p,'a')
++        meeting=j.before(req,'evidence')
++        if meeting and meeting.kind=='recoil' and meeting.b==kin:
++            d.add(meeting,f'{relation} {who(kin)} в страхе {d.v(kin,"отшатнулся")} от {who(p,"g")}')
++        if work.why not in ('forge','mend','guard'):
++            continue
++        action=dict(forge='выковал',mend='вылечил',guard='взял')[work.why]
++        target={'forge':f'меч для {who(speaker,"g")}', 'mend':who(speaker,'a'),
++                'guard':f'под защиту {who(speaker,"a")}'}[work.why]
++        d.add(work,f'{"Покойная" if female(j.w,p) else "Покойный"} {who(p)} {d.v(p,action)} {target}')
++        d.add(req,f'{relation} {who(kin)} {d.v(kin,"попросил")} {who(owner,"a")} вернуть {noun} в могилу')
++        reason={'guard':'за защиту','mend':'за исцеление','forge':'за меч'}[work.why]
++        d.add(e,f'В благодарность {reason} {who(speaker)} {d.v(speaker,"попросил")} оставить {who(p,"a")} в деревне')
++        love=j.before(end,'love')
++        if love and love.kind=='deathless_love':
++            d.add(love,f'{who(owner)} {d.v(owner,"полюбил")} {who(p,"a")} после воскрешения')
++            d.proof.append(bind)
++        stay=end.kind=='keep_bound'
++        decision=d.v(owner,'отказался' if stay else 'согласился')
++        d.add(end,f'{who(owner)} {decision} исполнить просьбу {who(kin,"g")} о погребении')
++        d.end(first,end,1,.9 if first.id<dead.id else .65,1 if first.id<dead.id or love else .75,1,1)
++
++
++def rescue_price(f):
++    j=f.index
++    for e in j.kind['reckoning']:
++        if e.why!='save' or e.delta['status']!='free':
++            continue
++        vow=j.before(e,'vow')
++        rescue=j.before(e,'result')
++        if not vow or not rescue or rescue.kind not in ('ransom','release') or rescue.a==vow.a:
++            continue
++        cell=j.before(rescue,'cell')
++        report=j.before(vow,'cause')
++        if (not cell or not report or cell.kind!='capture' or cell.id not in report.refs or
++                cell.b!=vow.c or cell.b!=rescue.delta['free']):
++            continue
++        price=rescue.delta.get('paid',0)
++        for pay in j.children(vow,'join','pact',edge='vow'):
++            if pay.id>=rescue.id or pay.a!=vow.a:
++                continue
++            pact=pay.kind=='pact'
++            fee=pay.delta.get('fee',0)
++            if not pact and (not price or fee<3*price):
++                continue
++            d=Draft(f,'price',pay,'pact' if pact else 'fee')
++            d.proof.extend([report,e])
++            d.capture(cell)
++            i=pay.a
++            d.add(vow,f'{who(i)} {d.v(i,"решил")} освободить {d.relative(cell.b,i,cell)}')
++            if pact:
++                due=j.child(pay,'collect_sight',edge='cause')
++                scar=j.child(due,'maim',edge='cause')
++                if not scar or scar.delta['loss']!='sight':
++                    continue
++                d.add(pay,f'За год нечеловеческой силы {who(i)} {d.v(i,"пообещал")} дьяволу зрение')
++                d.proof.append(due)
++                d.add(scar,f'В уплату за силу дьявол забрал зрение у {who(i,"g")}')
++                last=max(rescue,scar,key=lambda x:x.id)
++            else:
++                guard=next((a for a in j.children(vow,'night_guard') if a.b==pay.b and
++                            pay.id<a.id<rescue.id),None)
++                dark=j.before(guard,'cause')
++                if dark and dark.kind=='dark' and dark.a==i and dark.id<pay.id and vow.id in dark.refs:
++                    d.add(dark,f'{who(i)} {d.v(i,"отложил")} поход из страха ночевать в одиночку')
++                    d.add(guard,f'Теперь {who(i,"d")} было с кем ночевать в пути')
++                    d.variant='fear'
++                if pay.b not in (cell.a,cell.b,rescue.a):
++                    d.roles[pay.b]='спутница' if female(j.w,pay.b) else 'спутник'
++                d.add(pay,f'{who(i)} {d.v(i,"нанял")} {who(pay.b,"a")} в поход за {coins(fee)}')
++                last=rescue
++            d.rescue(rescue)
++            d.end(cell,last,.8,1 if pact else min(1,fee/(price*6)),1,1,1 if d.context else .5)
++
++
++def graft_price(f):
++    j=f.index
++    for attack in j.kind['attack']:
++        motive=j.before(attack,'motive')
++        if not motive or motive.kind not in ('form_still','form_take') or (motive.a,motive.b)!=(attack.b,attack.a):
++            continue
++        win,end=j.outcome(attack)
++        if not end or end.kind!='kill' or end.b!=motive.a:
++            continue
++        sign=j.before(motive,'change')
++        graft=j.before(sign,'trigger')
++        body=j.child(sign,'form_change',edge='change')
++        loss=j.child(graft,'organ_price',edge='sacrifice')
++        if (not graft or not body or not loss or graft.kind!='organ_graft'
++                or graft.a!=end.b or body.id not in win.refs or body.why not in GIFTS):
++            continue
++        d=Draft(f,'price',graft,'graft')
++        d.proof.extend([win,sign])
++        i,z=graft.a,attack.a
++        gift=GIFTS[body.why]
++        source=j.before(graft,'origin')
++        first=graft
++        if source and source.kind=='organ_sale' and source.a in (graft.b,z):
++            d.add(source,f'{who(source.a)} {d.v(source.a,"продал")} {who(i,"d")} {gift.name} за {coins(source.delta["paid"])}')
++            first=source
++        d.add(graft,f'{who(graft.b)} {d.v(graft.b,"пересадил")} {who(i,"d")} {gift.name}')
++        d.add(loss,f'В обмен на {gift.effect} {who(i)} {d.v(i,"забыл")} часть ремесла')
++        d.add(body,f'Из-за пересадки {who(i)} {d.v(i,"стал")} {SHAPES[body.why].title}')
++        d.affliction(motive)
++        d.add(attack,f'В ответ {who(z)} {d.v(z,"напал")} на {who(i,"a")}')
++        d.death(end)
++        d.end(first,end,.9,1,1 if z in (graft.b,source.a if source else 0) else .75,1,.6)
++
++
++def failed_price(f):
++    j=f.index
++    for e in j.kind['epic_fail']:
++        scar=j.before(e,'result')
++        vow=j.before(e,'vow')
++        origin=j.before(e,'origin')
++        if not scar or scar.kind!='maim' or not vow or not origin:
++            continue
++        ordeal=j.before(scar,'cause')
++        if not ordeal or ordeal.kind!='ash_trial' or ordeal.delta['success']:
++            continue
++        key=e.delta['feat']
++        d=Draft(f,'price',scar,'ordeal')
++        i=e.a
++        if key=='underworld' and origin.delta.get('dead')==e.b:
++            if not d.death(origin):
++                continue
++            target=d.relative(e.b,i,origin)
++            goal=f'вернуть {target} из царства мёртвых'
++        elif key=='souls' and origin.kind=='soul_taken':
++            d.add(origin,f'Дьявол забрал душу {who(origin.b,"g")}')
++            goal='освободить души из плена дьявола'
++        elif key=='seal' and origin.kind=='gate_open':
++            d.add(origin,f'При вскрытии сокровищницы {who(origin.a)} {d.v(origin.a,"открыл")} врата в мир мёртвых')
++            goal=FEATS[key]
++        else:
++            continue
++        d.add(vow,f'{who(i)} {d.v(i,"решил")} {goal}')
++        d.proof.append(ordeal)
++        loss={'hand':'руку','sight':'зрение','magic':'способность колдовать'}[scar.delta['loss']]
++        d.add(scar,f'На испытании {who(i)} {d.v(i,"потерял")} {loss}')
++        d.add(e,{'underworld':f'Душа {who(e.b,"g")} осталась в царстве мёртвых',
++                 'souls':'Пленные души остались у дьявола','seal':'Врата в мир мёртвых остались открытыми'}[key])
++        d.end(origin,e,.6,1,.45,.7,1 if d.context else .3)
++
++
++def price(f):
++    rescue_price(f)
++    graft_price(f)
++    failed_price(f)
++
++
++def search(w,enabled=None,weights=None):
++    start=perf_counter()
++    enabled=set(NODES if enabled is None else enabled)
++    if enabled-set(NODES):
++        raise ValueError(enabled-set(NODES))
++    j=Journal(w)
++    f=Search(j,enabled)
++    indexed=perf_counter()
++    for detect in (contradiction,return_effect,price,error,conflict):
++        if detect.__name__ in enabled:
++            detect(f)
++    f.weave(j.names)
++    found=perf_counter()
++    rows=f.rank(weights)
++    done=perf_counter()
++    return rows,dict(index=indexed-start,detection=found-indexed,ranking=done-found,
++                     total=done-start,admitted=f.admitted,eligible=len(rows),
++                     admitted_counts={k:f.by_node[k] for k in NODES},
++                     counts={k:sum(r['node']==k for r in rows) for k in NODES},
++                     rejected={k+'/'+reason:v for (k,reason),v in f.rejected.items()})
+diff --git a/round14.py b/round14.py
+new file mode 100644
+--- /dev/null
++++ b/round14.py
+@@ -0,0 +1,146 @@
++"""Independent search on the unmodified round 13 world. No feeds back to the simulation."""
++import argparse
++import json
++from html import escape
++from pathlib import Path
++from collections import Counter
++
++from engine.packages import create
++from engine.story_search import WEIGHTS, blind
++from packs.fantasy.incidents import NODES, search
++from run import digest
++
++SEEDS=(3454,31415,67)
++ROOT=Path(__file__).resolve().parent
++OUT=ROOT/'checks14'
++
++
++def write(path,data):
++    if not isinstance(data,str):
++        data=json.dumps(data,ensure_ascii=False,indent=2)
++    path.write_text(data.rstrip()+'\n',encoding='utf8')
++
++
++def publish(root, batches):
++    """Only cards travel to the blind HTML. The answer key is a separate file."""
++    lines,answers,articles=[],[],[]
++    for seed,rows in batches:
++        order=blind(rows,seed)
++        answers.append(f'Зерно {seed}')
++        for pos,rank in enumerate(order,1):
++            row=rows[rank]
++            title=f'Зерно {seed} · История {pos}'
++            lines.extend([title,''])
++            text=[c['text'] for c in row['cards']]
++            lines.extend(f'{n}. {t}' for n,t in enumerate(text,1))
++            lines.append('')
++            articles.append(f'<article><h2>{title}</h2><ol>'+
++                            ''.join('<li>'+escape(t)+'</li>' for t in text)+'</ol></article>')
++            label='семёрка' if rank<7 else 'случайная'
++            answers.append(f"{pos}. {label} · место {rank+1} · {NODES[row['node']]} · "
++                           f"узел № {row['anchor']} · {row['score']:.2f} балла")
++        answers.append('')
++    write(root/'stories.txt','\n'.join(lines))
++    write(root/'key.txt','\n'.join(answers))
++    page="""<!doctype html><html lang="ru"><meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>Чернила · Круг 14</title>
++<style>
++body{margin:0 auto;max-width:42rem;background:#f5eedf;color:#29251f;padding:1.2rem;font:1.19rem/1.4 Georgia,serif}
++nav,footer{display:flex;gap:.5rem;align-items:center;justify-content:space-between}
++nav,footer,button,select{font:1rem system-ui;color:#731e16}
++nav{border-bottom:2px solid #8c4234;padding:.6em 0}
++footer{padding:1em 0;border-top:1px solid #bfa993}
++h2{font-size:1.3em}ol{padding-left:2rem}
++li{padding:.44rem .35rem;border-bottom:1px dotted #cfbda0}
++li::marker{color:#923628;font-size:.9em;font-variant-numeric:tabular-nums}
++button,select{background:#fff9eb;border:1px solid #a48a6b;border-radius:4px;padding:.55rem;max-width:75%}
++button:disabled{opacity:.4}button:enabled{cursor:pointer}
++@media print{nav,footer{display:none}article[hidden]{display:block}article{break-after:page}}
++</style><nav>ЧЕРНИЛА <select aria-label="История"></select></nav>
++<main>""" + '\n'.join(articles) + """</main>
++<footer><button id="prev">← Назад</button><span id="count"></span><button id="next">Дальше →</button></footer>
++<script>
++const pages=[...document.querySelectorAll('article')], jump=document.querySelector('select');
++const back=document.getElementById('prev'),ahead=document.getElementById('next');
++pages.forEach((a,i)=>jump.add(new Option(a.firstChild.textContent,i)));
++function go(n){
++ n=Math.max(0,Math.min(n,pages.length-1));
++ pages.forEach((a,i)=>a.hidden=n!==i);
++ jump.selectedIndex=n;
++ document.getElementById('count').textContent=(n+1)+' / '+pages.length;
++ back.disabled=!n;ahead.disabled=n===pages.length-1;
++ location.hash=n+1;window.scrollTo(0,0);
++}
++jump.onchange=()=>go(jump.selectedIndex);
++back.onclick=()=>go(jump.selectedIndex-1);ahead.onclick=()=>go(jump.selectedIndex+1);
++document.onkeydown=e=>{
++ if(e.target===jump)return;
++ if(e.key==='ArrowLeft')back.click();
++ if(e.key==='ArrowRight')ahead.click();
++};
++onhashchange=()=>go((Number(location.hash.slice(1))||1)-1);onhashchange();
++</script></html>"""
++    write(root/'index.html',page)
++
++
++def run(seed,years,root,enabled,weights):
++    w=create('fantasy',seed,years=years).run().world
++    baseline=digest(w)
++    rows,info=search(w,enabled,weights)
++    if baseline!=digest(w):
++        raise RuntimeError('Journal mutated by search')
++    info.update(seed=seed,years=years,sha256=baseline,events=len(w.log)-1,goals=len(w.arcs),
++                enabled=[k for k in NODES if k in enabled],
++                lengths=Counter(len(r['cards']) for r in rows))
++    print(seed,info,flush=True)
++    ids={i for row in rows for edge in row['edges'] for i in edge[:2]}
++    ids.update(link['marriage'] for r in rows for link in r['relations'] if link['marriage'])
++    people={i for row in rows for i in row['people']}
++    from packs.fantasy.russian import Reader
++    names=Reader(w).names
++    write(root/f'{seed}.json',dict(info=info,nodes=NODES,weights=weights,stories=rows))
++    write(root/f'{seed}-evidence.json',dict(
++        people={i:dict(name=names[i],parents=w.p[i].parents,death=w.p[i].death) for i in sorted(people)},
++        facts={i:vars(w.log[i]) for i in sorted(ids)}))
++    return rows,info
++
++
++def main():
++    cli=argparse.ArgumentParser(description=__doc__)
++    cli.add_argument('--nodes',choices=NODES,nargs='*',default=list(NODES))
++    cli.add_argument('--without',choices=NODES,nargs='+',default=[])
++    cli.add_argument('--weights',type=Path)
++    cli.add_argument('--seeds',type=int,nargs='+',default=list(SEEDS))
++    cli.add_argument('--years',type=int,default=100)
++    cli.add_argument('--out',type=Path)
++    cli.add_argument('--control',action='store_true',help='Run the separate 300-year control')
++    args=cli.parse_args()
++    weights=WEIGHTS.copy()
++    if args.weights:
++        overrides=json.loads(args.weights.read_text(encoding='utf8'))
++        if overrides.keys()-weights.keys():
++            cli.error('Unknown criterion')
++        weights.update(overrides)
++    enabled=set(args.nodes)-set(args.without)
++    custom=(set(NODES)!=enabled or args.weights or args.years!=100 or tuple(args.seeds)!=SEEDS)
++    root=args.out or (OUT/'trial' if custom else OUT)
++    root.mkdir(parents=True,exist_ok=True)
++    batches,stats=[],[]
++    for seed in args.seeds:
++        rows,info=run(seed,args.years,root,enabled,weights)
++        stats.append(info)
++        if len(rows)>=10:
++            batches.append((seed,rows))
++    if len(batches)==len(args.seeds):
++        publish(root,batches)
++    else:
++        print('Fewer than ten stories in a world. Only the search JSON was updated.')
++    if args.control:
++        _,info=run(1,300,root,enabled,weights)
++        stats.append(info)
++    write(root/'stats.json',stats)
++
++
++if __name__=='__main__':
++    main()
+diff --git a/test_round14.py b/test_round14.py
+new file mode 100644
+--- /dev/null
++++ b/test_round14.py
+@@ -0,0 +1,71 @@
++"""Round 14 invariants. Long control checks live in verify_round14.py."""
++from types import SimpleNamespace
++from unittest import TestCase
++from engine.packages import create
++from engine.story_search import blind, Index, Search, WEIGHTS
++from packs.fantasy.incidents import NODES, Journal, search
++from run import digest
++
++
++class StoryTest(TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.w=create('fantasy',3454,years=15).run().world
++
++    def test_world_and_search_are_repeatable(self):
++        w=self.w
++        sha=digest(w)
++        rows,meta=search(w)
++        self.assertGreaterEqual(meta['eligible'],10)
++        self.assertEqual(rows,search(w)[0])
++        self.assertEqual(digest(w),sha)
++        self.assertEqual(sum(meta['counts'].values()),len(rows))
++        self.assertEqual(sum(meta['admitted_counts'].values()),meta['admitted'])
++        for r in rows:
++            self.assertEqual(set(r['scores']), set(WEIGHTS))
++            self.assertEqual(len(r['pattern']),len(r['cards']))
++            self.assertLessEqual(len(r['people']),4)
++            self.assertTrue(3<=len(r['cards'])<=12)
++            ids=[c['id'] for c in r['cards']]
++            self.assertEqual(ids,sorted(set(ids)))
++            self.assertIn(r['anchor'],ids)
++            for a,b,tag in r['edges']:
++                self.assertLess(a,b)
++                self.assertEqual(w.log[b].refs[a],tag)
++                self.assertNotEqual(tag,'identity')
++
++    def test_independent_nodes(self):
++        self.assertEqual(search(self.w,[])[0],[])
++        with self.assertRaises(ValueError):
++            search(self.w,['not_a_node'])
++        for key in NODES:
++            rows,_=search(self.w,[key])
++            self.assertTrue(rows,key)
++            for r in rows:
++                self.assertEqual(r['node'],key)
++                self.assertEqual(r.get('continuation',{}).get('node',key),key)
++
++    def test_kin_at_time_of_event(self):
++        j=Journal(self.w)
++        wedding=next(e for e in j.kind['marry'] if e.id>1)
++        self.assertFalse(j.kin(wedding.a,wedding.b,j.log[wedding.id-1]))
++        self.assertTrue(j.kin(wedding.a,wedding.b,wedding))
++
++    def test_identity_does_not_admit_an_event(self):
++        events=[None]+[SimpleNamespace(id=i, a=1, b=2, day=i, kind='same',refs=refs)
++                       for i,refs in enumerate([{}, {1:'cause'}, {2:'identity'}],1)]
++        f=Search(Index(events,{'cause'}),['error'])
++        f.submit('error',events[2],{1:'A',2:'B',3:'C'},opening=events[1],
++                 ending=events[3],features={k:1 for k in WEIGHTS})
++        self.assertEqual(f.rank({k:100000 for k in WEIGHTS}),[])
++        self.assertEqual(f.rejected['error','disconnected'],1)
++
++    def test_blind_sample(self):
++        for seed in (3454,31415,67):
++            order=blind(range(31),seed)
++            self.assertEqual(order,blind(range(31),seed))
++            self.assertEqual(len(set(order)),10)
++            self.assertTrue(set(range(7))<=set(order))
++            self.assertTrue(all(i<31 for i in order))
++        with self.assertRaises(ValueError):
++            blind(range(9),1)
+diff --git a/verify_round14.py b/verify_round14.py
+new file mode 100644
+--- /dev/null
++++ b/verify_round14.py
+@@ -0,0 +1,85 @@
++"""Offline validation of the standard artifacts from python round14.py --control."""
++from collections import Counter
++from pathlib import Path
++import json
++
++from engine.story_search import blind, WEIGHTS
++from packs.fantasy.incidents import NODES, LINKS
++from round14 import SEEDS, OUT, ROOT, write
++
++
++def read(p):
++    return json.loads(p.read_text(encoding='utf8'))
++
++
++def check():
++    stats=read(OUT/'stats.json')
++    assert [i['seed'] for i in stats]==[*SEEDS,1]
++    lines=[]
++    demo=[]
++    lengths=Counter()
++    for stat in stats:
++        seed=stat['seed']
++        rows=read(OUT/f'{seed}.json')['stories']
++        facts=read(OUT/f'{seed}-evidence.json')['facts']
++        assert len(rows)==stat['eligible']==sum(stat['counts'].values())
++        assert stat['admitted']==sum(stat['admitted_counts'].values())
++        assert all(stat['counts'][k]==sum(r['node']==k for r in rows) for k in NODES)
++        assert [r['score'] for r in rows]==sorted([r['score'] for r in rows],reverse=True)
++        for row in rows:
++            ids=[c['id'] for c in row['cards']]
++            assert 3<=len(ids)<=12 and ids==sorted(set(ids))
++            assert row['anchor'] in ids and set(row['scores'])==set(WEIGHTS)
++            assert len(row['people'])<=4
++            assert not any('@' in c['text'] for c in row['cards'])
++            for a,b,edge in row['edges']:
++                assert 0<a<b and facts[str(b)]['refs'][str(a)]==edge and edge in LINKS
++            seen={ids[0]}
++            while True:
++                linked={n for a,b,_ in row['edges'] if a in seen or b in seen for n in (a,b)}
++                if linked<=seen:
++                    break
++                seen.update(linked)
++            assert set(ids)<=seen
++            if 'continuation' in row:
++                continuation=row['continuation']
++                assert continuation['via'] in ids and continuation['anchor'] in ids
++        if seed!=1:
++            order=blind(rows,seed)
++            assert len(set(order))==10 and set(range(7))<=set(order)
++            for n,idx in enumerate(order,1):
++                lines.extend([f'Зерно {seed} · История {n}',''])
++                lengths[len(rows[idx]['cards'])]+=1
++                lines.extend(f"{i}. {c['text']}" for i,c in enumerate(rows[idx]['cards'],1))
++                lines.append('')
++        else:
++            old=read(ROOT/'checks13/seed1_durations/300.json')['info']
++            assert stat['sha256']==old['sha256']
++            # Control IDs are assertions on the full output, never search inputs.
++            assert facts['386645']['refs']['383887']=='motive'
++            assert facts['383887']['kind']=='turn'
++            assert facts['292701']['refs']['290092']=='bond'
++            assert facts['290029']['delta']['fee']==494 and facts['290092']['delta']['paid']==60
++            checked=set()
++            for label,wanted in [('Марта и Гарид',{376415,381197,383887,386645,386652,408730,409374,411519,411520,411521}),
++                                 ('Олаф',{290028,290029,290030,290092}),
++                                 ('Сирона и Ронина',{290092,292701,292703})]:
++                rank,row=next((i,r) for i,r in enumerate(rows,1) if wanted<={c['id'] for c in r['cards']})
++                print(label,'#',rank)
++                if rank in checked:
++                    continue
++                checked.add(rank)
++                demo.extend([f"Зерно 1 · 300 лет · место {rank} · {NODES[row['node']]}",''])
++                for i,c in enumerate(row['cards'],1):
++                    demo.append(f"{i}. {c['text']}  [{c['year']} г., факт {c['id']}]")
++                demo.append('')
++    assert (OUT/'stories.txt').read_text(encoding='utf8').strip()=='\n'.join(lines).strip()
++    html=(OUT/'index.html').read_text(encoding='utf8')
++    assert html.count('<article>')==30 and not any(k in html for k in ('семёрка','случайная','балла','score','rank'))
++    print('Lengths',lengths)
++    write(OUT/'control.txt','\n'.join(demo))
++    print('Round 14 OK')
++
++
++if __name__=='__main__':
++    check()

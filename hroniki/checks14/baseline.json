@@ -1,0 +1,110 @@
+[
+  {
+    "n": 616,
+    "events": 150461,
+    "goals": {
+      "explore": 74,
+      "family": 84,
+      "avenge": 42,
+      "epic": 215,
+      "save": 66,
+      "revolt": 11,
+      "hunt": 29,
+      "master": 37,
+      "grain": 13,
+      "escape": 39,
+      "rich": 6
+    },
+    "sha256": "8918d1cbc247fa1318ea834c74c48d61a2efec6ca979131e65e9c369c94c3f97",
+    "patches": []
+  },
+  {
+    "n": 614,
+    "events": 146117,
+    "goals": {
+      "explore": 68,
+      "family": 84,
+      "avenge": 42,
+      "epic": 229,
+      "save": 64,
+      "revolt": 11,
+      "hunt": 35,
+      "master": 34,
+      "grain": 15,
+      "escape": 29,
+      "rich": 3
+    },
+    "sha256": "ce8459eab8ca3a38c4964cebede54a6d9e6203755893e2ceb03b25c2e2748708",
+    "patches": [
+      "kinship"
+    ]
+  },
+  {
+    "n": 649,
+    "events": 146975,
+    "goals": {
+      "explore": 67,
+      "family": 77,
+      "avenge": 43,
+      "epic": 215,
+      "save": 100,
+      "revolt": 13,
+      "hunt": 46,
+      "master": 33,
+      "grain": 17,
+      "escape": 38
+    },
+    "sha256": "a1436ae20ef49233f57f034bc170a9637a5b1bfaa82cda42173fe1ee934a0255",
+    "patches": [
+      "kinship",
+      "forms"
+    ]
+  },
+  {
+    "n": 586,
+    "events": 146772,
+    "goals": {
+      "explore": 42,
+      "family": 60,
+      "avenge": 31,
+      "epic": 199,
+      "save": 109,
+      "revolt": 20,
+      "hunt": 30,
+      "master": 28,
+      "escape": 44,
+      "grain": 19,
+      "rich": 4
+    },
+    "sha256": "cde4da504596b19710889c629cab34128f1d932758aff76543adbb918ff1fc60",
+    "patches": [
+      "kinship",
+      "forms",
+      "laws"
+    ]
+  },
+  {
+    "n": 586,
+    "events": 146772,
+    "goals": {
+      "explore": 42,
+      "family": 60,
+      "avenge": 31,
+      "epic": 199,
+      "save": 109,
+      "revolt": 20,
+      "hunt": 30,
+      "master": 28,
+      "escape": 44,
+      "grain": 19,
+      "rich": 4
+    },
+    "sha256": "36f2077e1f4995abcefecc152262f30f4241da1626ba3b8e7291ebc6fe27d578",
+    "patches": [
+      "kinship",
+      "forms",
+      "laws",
+      "relics"
+    ]
+  }
+]

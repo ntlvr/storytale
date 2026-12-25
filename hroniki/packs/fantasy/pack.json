@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "title": "Героическое фэнтези",
+  "stage": 13,
+  "optional_entities": ["spirit", "guardian", "herd", "ember", "devil", "dryad"],
+  "optional_rules": ["anatomy", "forms", "relics", "laws"],
+  "default_modules": [],
+  "modules": {
+    "theft": {"rate": 0.025, "minimum": 50, "unit": "мон.", "traces": ["клочок плаща", "след сапога", "оттиск перстня"]},
+    "investigation": {"trades": ["scout", "guard", "hunting"], "fee": 10}
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "years": 100,
+    "seed": 1,
+    "stage": 13,
+    "pid": 30356,
+    "simulation": 6.14824,
+    "cards": 0.29264,
+    "total": 6.44087,
+    "events": 146772,
+    "counts": {
+      "fates": 586,
+      "wonders": 322
+    },
+    "sha256": "36f2077e1f4995abcefecc152262f30f4241da1626ba3b8e7291ebc6fe27d578",
+    "extra_memory": 216
+  },
+  {
+    "years": 200,
+    "seed": 1,
+    "stage": 13,
+    "pid": 13484,
+    "simulation": 12.11905,
+    "cards": 0.69234,
+    "total": 12.81139,
+    "events": 284042,
+    "counts": {
+      "fates": 1043,
+      "wonders": 560
+    },
+    "sha256": "10b1e518d3c083ebe9f26808eb419cab277497f975b2692eda7fdc2c1d2750ab",
+    "extra_memory": 284
+  },
+  {
+    "years": 300,
+    "seed": 1,
+    "stage": 13,
+    "pid": 15264,
+    "simulation": 18.43489,
+    "cards": 0.74448,
+    "total": 19.17938,
+    "events": 414620,
+    "counts": {
+      "fates": 1479,
+      "wonders": 799
+    },
+    "sha256": "7f145d146fdb5d97e6b9e7ce676f917cff6a8f901506f76eaa12134819bfb81a",
+    "extra_memory": 348
+  },
+  {
+    "years": 500,
+    "seed": 1,
+    "stage": 13,
+    "pid": 17288,
+    "simulation": 33.11652,
+    "cards": 1.58521,
+    "total": 34.70173,
+    "events": 693617,
+    "counts": {
+      "fates": 2389,
+      "wonders": 1297
+    },
+    "sha256": "54a4527926d5c1e9dd674f01ace108ac8630fe3a5d9b38ac84291c3aaf17cc01",
+    "extra_memory": 506
+  }
+]

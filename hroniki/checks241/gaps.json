@@ -1,0 +1,810 @@
+{
+ "initial": [
+  {
+   "root": 68808,
+   "witness": 73017,
+   "turn": 59985,
+   "finish": 73017,
+   "hero": 583,
+   "opening": {
+    "job": "наездница",
+    "event": 68727,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    59985,
+    68808,
+    73006,
+    73016,
+    73017
+   ],
+   "path": [
+    73017
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 30,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 73017,
+   "score": 45.461,
+   "seed": 24605,
+   "agency_switch": false,
+   "step": 3,
+   "arc": {
+    "start": "наездница",
+    "opening": 68727,
+    "source": "сам",
+    "decision": "нападает",
+    "actor": 73006,
+    "end": "избегает смерти",
+    "irreversible": 73017,
+    "evidence": [
+     68808,
+     73005,
+     73006,
+     73016,
+     73017
+    ],
+    "power": 73017,
+    "origin": 583,
+    "initial_fact": 68808,
+    "permanent_change": "избегает смерти",
+    "terminal": 73017
+   },
+   "family": "живая реликвия",
+   "line": "нападает → избегает смерти",
+   "branches": [
+    {
+     "finish": 73017,
+     "step": 3,
+     "decision": 73006
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    73017
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Гордон опутал наездницу Эльзу паутиной.",
+     "Эльза напала на Гордона и проиграла.",
+     "Но топор «Тень» сам отбил смертельный удар и умолк.",
+     "Эльза осталась в живых."
+    ],
+    "used": [
+     59985,
+     68808,
+     72973,
+     73006,
+     73016,
+     73017
+    ]
+   }
+  },
+  {
+   "root": 61701,
+   "witness": 64117,
+   "turn": 52480,
+   "finish": 64117,
+   "hero": 587,
+   "opening": {
+    "job": "охотница",
+    "event": 52480,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    52480,
+    61701,
+    64112,
+    64116,
+    64117
+   ],
+   "path": [
+    64117
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 19,
+    "closure": 11,
+    "stake": 8,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 64117,
+   "score": 42.461,
+   "seed": 24618,
+   "agency_switch": true,
+   "step": 3,
+   "arc": {
+    "start": "охотница",
+    "opening": 52480,
+    "source": "близкий",
+    "decision": "нападает",
+    "actor": 64112,
+    "end": "не может убить близкого",
+    "irreversible": 64117,
+    "evidence": [
+     61701,
+     64109,
+     64112,
+     64116,
+     64117
+    ],
+    "power": 64117,
+    "origin": 271,
+    "initial_fact": 61701,
+    "permanent_change": "не может убить близкого",
+    "terminal": 64117
+   },
+   "family": "живая реликвия",
+   "line": "нападает → не может убить близкого",
+   "branches": [
+    {
+     "finish": 64117,
+     "step": 3,
+     "decision": 64112
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    64117
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Охотница Эльза вышла замуж за чародея Урга.",
+     "Когда Ург начал поднимать мертвецов, Эльза поклялась остановить его.",
+     "Эльза одолела мужа.",
+     "Но посох «Волчий зуб» сам отбил смертельный удар и умолк.",
+     "Ург остался в живых."
+    ],
+    "used": [
+     52480,
+     61701,
+     62484,
+     63443,
+     63444,
+     64112,
+     64116,
+     64117
+    ]
+   }
+  },
+  {
+   "root": 95026,
+   "witness": 137147,
+   "turn": 92595,
+   "finish": 137147,
+   "hero": 712,
+   "opening": {
+    "job": "воительница",
+    "event": 94589,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "change",
+   "setup": 0,
+   "proof": [
+    92595,
+    95026,
+    137139,
+    137146,
+    137147
+   ],
+   "path": [
+    137147
+   ],
+   "signature": [
+    "живая реликвия",
+    "change",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 24,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 137147,
+   "score": 39.461,
+   "seed": 24616,
+   "agency_switch": false,
+   "step": 3,
+   "arc": {
+    "start": "воительница",
+    "opening": 94589,
+    "source": "сам",
+    "decision": "нападает",
+    "actor": 137139,
+    "end": "избегает смерти",
+    "irreversible": 137147,
+    "evidence": [
+     95026,
+     137139,
+     137146,
+     137147
+    ],
+    "power": 137147,
+    "origin": 712,
+    "initial_fact": 95026,
+    "permanent_change": "избегает смерти",
+    "terminal": 137147
+   },
+   "family": "живая реликвия",
+   "line": "нападает → избегает смерти",
+   "branches": [
+    {
+     "finish": 137147,
+     "step": 3,
+     "decision": 137139
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    137147
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Воительница Малена напала на Мирису и проиграла.",
+     "Но копьё «Дикий мёд» само отбило смертельный удар и умолко.",
+     "Малена осталась в живых."
+    ],
+    "used": [
+     95026,
+     137139,
+     137146,
+     137147
+    ]
+   }
+  },
+  {
+   "root": 60598,
+   "witness": 69964,
+   "turn": 65743,
+   "finish": 69964,
+   "hero": 352,
+   "opening": {
+    "job": "лучница",
+    "event": 53461,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    60598,
+    65743,
+    69958,
+    69963,
+    69964
+   ],
+   "path": [
+    69964
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 19,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 69964,
+   "score": 34.461,
+   "seed": 24603,
+   "agency_switch": false,
+   "step": 3,
+   "arc": {
+    "start": "лучница",
+    "opening": 53461,
+    "source": "сам",
+    "decision": "нападает",
+    "actor": 69958,
+    "end": "избегает смерти",
+    "irreversible": 69964,
+    "evidence": [
+     60598,
+     69958,
+     69963,
+     69964
+    ],
+    "power": 69964,
+    "origin": 352,
+    "initial_fact": 60598,
+    "permanent_change": "избегает смерти",
+    "terminal": 69964
+   },
+   "family": "живая реликвия",
+   "line": "нападает → избегает смерти",
+   "branches": [
+    {
+     "finish": 69964,
+     "step": 3,
+     "decision": 69958
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    69964
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Ганс однажды пощадил Диану.",
+     "Диана напала на Ганса и проиграла.",
+     "Но копьё «Мститель» само отбило смертельный удар и умолко.",
+     "Диана осталась в живых."
+    ],
+    "used": [
+     60598,
+     65743,
+     69958,
+     69963,
+     69964
+    ]
+   }
+  },
+  {
+   "root": 86230,
+   "witness": 128395,
+   "turn": 117689,
+   "finish": 128395,
+   "hero": 749,
+   "opening": {
+    "job": "знахарка",
+    "event": 76773,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    86230,
+    117689,
+    128390,
+    128394,
+    128395
+   ],
+   "path": [
+    128395
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 19,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 128395,
+   "score": 34.461,
+   "seed": 24613,
+   "agency_switch": true,
+   "step": 3,
+   "arc": {
+    "start": "знахарка",
+    "opening": 76773,
+    "source": "случай",
+    "decision": "нападает",
+    "actor": 128390,
+    "end": "избегает смерти",
+    "irreversible": 128395,
+    "evidence": [
+     86230,
+     128390,
+     128394,
+     128395
+    ],
+    "power": 128395,
+    "origin": 315,
+    "initial_fact": 86230,
+    "permanent_change": "избегает смерти",
+    "terminal": 128395
+   },
+   "family": "живая реликвия",
+   "line": "нападает → избегает смерти",
+   "branches": [
+    {
+     "finish": 128395,
+     "step": 3,
+     "decision": 128390
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    128395
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Данил однажды пощадил Эляну.",
+     "Эляна напала на Данила и проиграла.",
+     "Но копьё «Кровавая луна» само отбило смертельный удар и умолко.",
+     "Эляна осталась в живых."
+    ],
+    "used": [
+     86230,
+     117689,
+     128390,
+     128394,
+     128395
+    ]
+   }
+  },
+  {
+   "root": 41778,
+   "witness": 99131,
+   "turn": 92368,
+   "finish": 99131,
+   "hero": 100,
+   "opening": {
+    "job": "травница",
+    "event": 40929,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    41778,
+    92368,
+    99124,
+    99130,
+    99131
+   ],
+   "path": [
+    99131
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 19,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 99131,
+   "score": 34.461,
+   "seed": 24618,
+   "agency_switch": false,
+   "step": 3,
+   "arc": {
+    "start": "травница",
+    "opening": 40929,
+    "source": "сам",
+    "decision": "нападает",
+    "actor": 99124,
+    "end": "избегает смерти",
+    "irreversible": 99131,
+    "evidence": [
+     41778,
+     99124,
+     99130,
+     99131
+    ],
+    "power": 99131,
+    "origin": 100,
+    "initial_fact": 41778,
+    "permanent_change": "избегает смерти",
+    "terminal": 99131
+   },
+   "family": "живая реликвия",
+   "line": "нападает → избегает смерти",
+   "branches": [
+    {
+     "finish": 99131,
+     "step": 3,
+     "decision": 99124
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    99131
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Мила однажды пощадила Дану.",
+     "Дана напала на Милу и проиграла.",
+     "Но посох «Последняя дань» сам отбил смертельный удар и умолк.",
+     "Дана осталась в живых."
+    ],
+    "used": [
+     41778,
+     92368,
+     99124,
+     99130,
+     99131
+    ]
+   }
+  },
+  {
+   "root": 10162,
+   "witness": 77980,
+   "turn": 71296,
+   "finish": 77980,
+   "hero": 264,
+   "opening": {
+    "job": "лесничая",
+    "event": 10006,
+    "role": "resident"
+   },
+   "fallback": true,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    10162,
+    71296,
+    77973,
+    77979,
+    77980
+   ],
+   "path": [
+    77980
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 19,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 77980,
+   "score": 34.461,
+   "seed": 24618,
+   "agency_switch": false,
+   "step": 3,
+   "arc": {
+    "start": "лесничая",
+    "opening": 10006,
+    "source": "случай",
+    "decision": "нападает",
+    "actor": 77973,
+    "end": "избегает смерти",
+    "irreversible": 77980,
+    "evidence": [
+     10162,
+     77973,
+     77979,
+     77980
+    ],
+    "power": 77980,
+    "origin": 185,
+    "initial_fact": 10162,
+    "permanent_change": "избегает смерти",
+    "terminal": 77980
+   },
+   "family": "живая реликвия",
+   "line": "нападает → избегает смерти",
+   "branches": [
+    {
+     "finish": 77980,
+     "step": 3,
+     "decision": 77973
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    77980
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Нарида однажды пощадила Лиану.",
+     "Лиана напала на Нариду и проиграла.",
+     "Но копьё «Пепел» само отбило смертельный удар и умолко.",
+     "Лиана осталась в живых."
+    ],
+    "used": [
+     10162,
+     71296,
+     77973,
+     77979,
+     77980
+    ]
+   }
+  },
+  {
+   "root": 155308,
+   "witness": 164787,
+   "turn": 119121,
+   "finish": 164787,
+   "hero": 828,
+   "opening": {
+    "job": "чародей",
+    "event": 119121,
+    "role": "resident"
+   },
+   "fallback": false,
+   "kind": "живая реликвия",
+   "action": "own_will",
+   "contrast": 0,
+   "reason": "return",
+   "setup": 0,
+   "proof": [
+    119121,
+    155308,
+    164783,
+    164786,
+    164787
+   ],
+   "path": [
+    164787
+   ],
+   "signature": [
+    "живая реликвия",
+    "return",
+    "relic_will",
+    "relic_will"
+   ],
+   "weight": {
+    "turn": 18,
+    "closure": 11,
+    "stake": 0,
+    "decision": 0,
+    "continuity": 7,
+    "echo": 0,
+    "exact": 0,
+    "weak": 0,
+    "surprise": 0.971,
+    "familiar": -3.51
+   },
+   "focus": 164787,
+   "score": 33.461,
+   "seed": 24611,
+   "agency_switch": false,
+   "step": 3,
+   "arc": {
+    "start": "чародей",
+    "opening": 119121,
+    "source": "сам",
+    "decision": "бежит",
+    "actor": 164783,
+    "end": "избегает смерти",
+    "irreversible": 164787,
+    "evidence": [
+     155308,
+     164782,
+     164783,
+     164786,
+     164787
+    ],
+    "power": 164787,
+    "origin": 828,
+    "initial_fact": 155308,
+    "permanent_change": "избегает смерти",
+    "terminal": 164787
+   },
+   "family": "живая реликвия",
+   "line": "бежит → избегает смерти",
+   "branches": [
+    {
+     "finish": 164787,
+     "step": 3,
+     "decision": 164783
+    }
+   ],
+   "variants": 1,
+   "endings": [
+    164787
+   ],
+   "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+   "preview": {
+    "lines": [
+     "Чародей Янмир напал на Янету и проиграл.",
+     "Но мантия «Страж 3» сама приняла на себя смертельный удар и умолка.",
+     "Янмир остался в живых."
+    ],
+    "used": [
+     155308,
+     160935,
+     164783,
+     164786,
+     164787
+    ]
+   }
+  }
+ ],
+ "remaining": []
+}

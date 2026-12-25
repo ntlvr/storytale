@@ -1,0 +1,127 @@
+[
+  {
+    "stage": 1,
+    "seed": 1,
+    "bloodless": 5,
+    "peaceful": 2,
+    "text_no_kill": 5,
+    "text_no_battle": 4,
+    "sha256": "e0c801624e71e6a0eedbb8f2596dbcf4b48d26abcd2dc347343aa2d56e09e69c",
+    "dreams": {
+      "avenge": 2,
+      "revolt": 1,
+      "save": 2,
+      "escape": 1,
+      "hunt": 2,
+      "grain": 2
+    },
+    "length": {
+      "6": 1,
+      "8": 1,
+      "4": 8
+    }
+  },
+  {
+    "stage": 1,
+    "seed": 314159,
+    "bloodless": 7,
+    "peaceful": 3,
+    "text_no_kill": 7,
+    "text_no_battle": 7,
+    "sha256": "0820d1ce7e3b17d8a47e7404932b8f166ef0159e67ae5f319d061ffebee98d48",
+    "dreams": {
+      "grain": 4,
+      "save": 1,
+      "escape": 3,
+      "master": 2
+    },
+    "length": {
+      "4": 7,
+      "6": 3
+    }
+  },
+  {
+    "stage": 2,
+    "seed": 1,
+    "bloodless": 5,
+    "peaceful": 2,
+    "text_no_kill": 6,
+    "text_no_battle": 6,
+    "sha256": "63542fd0a07d098ced7d11188c4cb76cf637c083bfa938cdcdafe8d471b42cf0",
+    "dreams": {
+      "avenge": 2,
+      "revolt": 1,
+      "save": 2,
+      "escape": 2,
+      "grain": 2,
+      "hunt": 1
+    },
+    "length": {
+      "6": 4,
+      "8": 3,
+      "4": 3
+    }
+  },
+  {
+    "stage": 2,
+    "seed": 314159,
+    "bloodless": 4,
+    "peaceful": 2,
+    "text_no_kill": 6,
+    "text_no_battle": 5,
+    "sha256": "a6917c2034eee3a89955f6c7b78c3a9d03fd1cd8a4e1c12f0d35e420f7e4f8ce",
+    "dreams": {
+      "grain": 3,
+      "avenge": 2,
+      "escape": 1,
+      "save": 2,
+      "hunt": 2
+    },
+    "length": {
+      "6": 6,
+      "8": 3,
+      "4": 1
+    }
+  },
+  {
+    "stage": 3,
+    "seed": 1,
+    "bloodless": 5,
+    "peaceful": 0,
+    "text_no_kill": 6,
+    "text_no_battle": 4,
+    "sha256": "23e115decda23cc03ee46117e7f25dc42068c497fd6501b1e945950dc53e54e0",
+    "dreams": {
+      "avenge": 1,
+      "revolt": 1,
+      "save": 4,
+      "escape": 1,
+      "hunt": 3
+    },
+    "length": {
+      "6": 3,
+      "8": 5,
+      "4": 2
+    }
+  },
+  {
+    "stage": 3,
+    "seed": 314159,
+    "bloodless": 6,
+    "peaceful": 3,
+    "text_no_kill": 6,
+    "text_no_battle": 6,
+    "sha256": "0ac95bf12b2cdca60d8b0c3c410e3413117648097f59f9b729f6aab7f4af40fd",
+    "dreams": {
+      "grain": 3,
+      "save": 4,
+      "hunt": 2,
+      "escape": 1
+    },
+    "length": {
+      "6": 2,
+      "8": 5,
+      "4": 3
+    }
+  }
+]

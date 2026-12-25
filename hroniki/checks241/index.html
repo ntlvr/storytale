@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хроники · Круг 24.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#282825;font:16px/1.5 system-ui,sans-serif}
+main{max-width:830px;margin:4vh auto;padding:0 22px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cfc8b8;padding:12px 0}header b{font:normal 26px Georgia,serif}small,#status{color:#645f55;font-size:14px}
+button,select,textarea{font:inherit;color:inherit;background:#fffdf8;border:1px solid #b9b2a3;border-radius:7px;padding:9px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:#176052}button:disabled{opacity:.42;cursor:auto}button:focus-visible,textarea:focus,select:focus{outline:3px solid #bdd4c8}
+nav{margin:22px 0 30px;flex-wrap:nowrap;gap:6px}nav button{flex:1;padding:7px 0;min-width:0}nav button.done{box-shadow:inset 0 -4px #548b79}
+nav button.current,button[aria-pressed=true],#export{background:#154e44;color:white;border-color:#154e44}
+h1{font:600 14px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#805134}article{font:24px/1.54 Georgia,serif;min-height:200px;margin:0 0 24px;text-wrap:pretty}
+section{border-top:1px solid #cfc8b8;padding:18px 0}section .row{justify-content:flex-start;margin:10px 0}textarea{display:block;width:100%;resize:vertical;margin:12px 0;cursor:text}
+footer{margin-bottom:26px}#similar{font-size:15px}#votes button{flex:1}
+@media(max-width:600px){main{padding:0 14px;margin-top:2vh}article{font-size:21px;min-height:auto}nav{gap:3px;margin-bottom:22px}button{padding:8px;font-size:14px}#export{order:3;width:100%}}
+</style></head>
+<body><main>
+<header><b>Хроники <small> / 24.1</small></b><span id="status" aria-live="polite"></span></header>
+<nav id="nav" aria-label="Истории"></nav>
+<h1 id="title"></h1><article id="story"></article>
+<section>
+<strong>Было ощущение, что эту историю ты уже читал?</strong>
+<div class="row" id="votes"><button data-v="different">Нет, другая</button><button data-v="similar">Да, похожа</button><button data-v="unsure">Не уверен</button></div>
+<label id="similar">На какую похожа? <select id="other"></select></label>
+<textarea rows="2" id="note" aria-label="Комментарий" placeholder="Что повторяется или чем зацепила? Необязательно"></textarea>
+<small id="storage">Можно вернуться к любой истории и изменить ответ. Ответы сохраняются в этом браузере.</small>
+</section>
+<footer><button id="back">← Назад</button><button id="export">Скачать ответы</button><button id="next">Дальше →</button></footer>
+</main>
+<script>
+const stories=[{"key": "3e0090023d5c4fbe", "text": "Кузнечиха Инна решилась испытать на себе силу чудовища, и маг Емельян пересадил ей костный мозг тролля. В уплату за это Инна забыла отца Роберта, а вскоре стала троллем. Через 9 лет Инна отняла у Емельяна 20 монет. Тот самый маг, что сделал пересадку, вышел на охоту за ней и убил Инну."}, {"key": "97a0627ae241e664", "text": "Воительница Марта и каменщик Бранен поженились. Ещё до свадьбы Бранена прокляли, и в полнолуние он стал обращаться в волка. В волчьем обличье Бранен напал на жену Марту. Марта решила отомстить, но, одолев мужа, пощадила его."}, {"key": "4ef242b90b2ca107", "text": "Некромантка Ярора подняла из могилы лавочника Ганса и заставила служить себе. По приказу Яроры мёртвый Ганс охранял свою дочь. Ярора полюбила мертвеца. Дочь Ганса Марта попросила Ярору вернуть Ганса в могилу. Ярора отказала и заплатила 20 монет, чтобы не расставаться с Гансом."}, {"key": "25f147c0e0e848ea", "text": "Лавочник Гордон согласился на пересадку, и травница пересадила ему железу паука. В уплату за это Гордон потерял обоняние, а вскоре стал гигантским пауком. Однажды Гордон пощадил наездницу Эльзу, но вскоре опутал её паутиной. Эльза вышла на охоту за ним, но Гордон убил её."}, {"key": "1f955892b130f33a", "text": "Знахарка Валета вызволила из плена мужа. Пока жила песня об этом подвиге, даже старость могла отступить. Через 35 лет Валета умирала от старости. Но песню помнили ещё 17 человек, и теперь уже она спасла Валету."}, {"key": "9fab5f7e984cffdc", "text": "Алхимичка Алла убила оборотня, отомстив за нападение на мужа, и проклятие перешло на неё. В полнолуние Алла обернулась волком и набросилась на мужа Элиса. Элис попытался отомстить, но в схватке Алла убила его."}, {"key": "5bce804e4f5c23a7", "text": "Некромантка Ленора убила плотника Ганса, а потом подняла его из могилы. Ленора стала личом и связала свою жизнь с мертвецами первого войска. Через 48 лет за Ленорой пришла старость. Вместо Леноры в прах рассыпался Ганс — последний из тех, кто хранил её жизнь."}, {"key": "5601e9a25bf1a461", "text": "Охотница Эльза вышла замуж за чародея Урга. Когда Ург начал поднимать мертвецов, Эльза поклялась остановить его. Эльза одолела мужа. Но посох «Волчий зуб» сам отбил смертельный удар и умолк. Ург остался в живых."}, {"key": "80a97cdf4780374f", "text": "Воин Келмир просился на службу к Егору, но его не взяли. Через 32 года некромант Егор поднял из могилы мать Келмира и заставил служить себе. Теперь Келмир пришёл к нему с другой просьбой — отпустить мать на покой. Егор на этот раз согласился."}, {"key": "8a3f38ec3e835b41", "text": "Певец Торан сумел открыть секрет вечной молодости. О подвиге сложили песню, способную отвести смертельный удар. Через 14 лет Торан проиграл бой во время набега, и ему грозила смерть. Среди тех, кто всё ещё помнил песню, была его жена Келана, и Торан остался в живых."}], N=stories.length, $=id=>document.getElementById(id);
+const storageKey='hroniki-24.1-'+stories.map(x=>x.key).join('-');
+let current=0,answers=stories.map(s=>({key:s.key,vote:null,other:null,note:''}));
+function snapshot(){return {round:'24.1',current,reviewed:answers.filter(s=>s.vote).length,answers}}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(snapshot()))}
+ catch(e){$('storage').textContent='Браузер не сохраняет ответы. Скачай их перед закрытием страницы.'}
+}
+function refresh(){
+ const a=answers[current];
+ $('status').textContent='Ответов '+snapshot().reviewed+' из '+N;
+ [...$('nav').children].forEach((b,i)=>{b.className=(current===i?'current ':'')+(answers[i].vote?'done':'')});
+ for(const b of $('votes').children)b.setAttribute('aria-pressed',String(b.dataset.v===a.vote));
+ $('similar').hidden=a.vote!=='similar';
+}
+function openStory(i){
+ if(i<0||i>=N)return;
+ current=i;
+ $('title').textContent='История '+(i+1)+' из '+N;
+ $('story').textContent=stories[i].text;
+ $('back').disabled=i===0;$('next').disabled=i===N-1;
+ $('other').replaceChildren(new Option('Не указывать',''));
+ stories.forEach((_,j)=>{if(j!==i)$('other').add(new Option('История '+(j+1),String(j+1)))});
+ $('other').value=answers[i].other||'';$('note').value=answers[i].note;
+ refresh();save()
+}
+stories.forEach((_,i)=>{let b=document.createElement('button');b.textContent=i+1;b.onclick=()=>openStory(i);$('nav').append(b)});
+for(const b of $('votes').children)b.onclick=()=>{
+ const a=answers[current];a.vote=a.vote===b.dataset.v?null:b.dataset.v;
+ if(a.vote!=='similar'){a.other=null;$('other').value=''}
+ refresh();save()
+};
+$('note').oninput=()=>{answers[current].note=$('note').value;save()};
+$('other').onchange=()=>{answers[current].other=Number($('other').value)||null;save()};
+$('back').onclick=()=>openStory(current-1);$('next').onclick=()=>openStory(current+1);
+function download(){const d=snapshot();return {name:'PV-24-1-'+d.reviewed+'-of-'+N+'.json',body:JSON.stringify(d,null,2)}}
+$('export').onclick=()=>{
+ const f=download(),link=document.createElement('a');link.href=URL.createObjectURL(new Blob([f.body],{type:'application/json'}));
+ link.download=f.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+try{const x=JSON.parse(localStorage.getItem(storageKey));if(x&&x.round==='24.1'&&x.answers.length===N&&stories.every((s,i)=>s.key===x.answers[i].key)){answers=x.answers;current=x.current}}catch(e){}
+openStory(current)
+</script></body></html>

@@ -1,0 +1,3192 @@
+[
+  {
+    "seed": 1,
+    "seconds": 6.538,
+    "events": 146772,
+    "people": 1217,
+    "races": {
+      "elf": 241,
+      "human": 371,
+      "dwarf": 309,
+      "orc": 296
+    },
+    "workers": {
+      "food": 230,
+      "timber": 62,
+      "magic": 78,
+      "medicine": 101,
+      "forging": 111,
+      "trade": 37,
+      "cloth": 86,
+      "guard": 98,
+      "scout": 36,
+      "hunting": 59,
+      "letters": 48,
+      "song": 37,
+      "stone": 30,
+      "mining": 35,
+      "horses": 36
+    },
+    "masters": {
+      "food": 94,
+      "medicine": 33,
+      "forging": 47,
+      "magic": 25,
+      "trade": 11,
+      "hunting": 19,
+      "letters": 21,
+      "cloth": 24,
+      "stone": 13,
+      "guard": 44,
+      "timber": 19,
+      "mining": 11,
+      "scout": 14,
+      "horses": 11,
+      "song": 6
+    },
+    "horns": {
+      "remedy": 5
+    },
+    "all_production": {
+      "ash": 16,
+      "made_remedy": 20,
+      "scale": 1,
+      "heart": 1,
+      "horn": 5,
+      "contests": 3,
+      "made_key": 2,
+      "blade": 1,
+      "made_blade": 1
+    },
+    "cards": 1,
+    "changes": 0,
+    "plague_saves": 12,
+    "keys": 2,
+    "djinn_deals": 0,
+    "fairy_interventions": 4,
+    "herd": 8,
+    "sha256": "36f2077e1f4995abcefecc152262f30f4241da1626ba3b8e7291ebc6fe27d578",
+    "market": {
+      "contracts": [
+        [
+          "explore",
+          9,
+          0,
+          144,
+          "friend"
+        ],
+        [
+          "avenge",
+          0,
+          0,
+          41,
+          "family"
+        ],
+        [
+          "avenge",
+          0,
+          0,
+          48,
+          "family"
+        ],
+        [
+          "avenge",
+          12,
+          0,
+          135,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          54,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          45,
+          45,
+          ""
+        ],
+        [
+          "save",
+          0,
+          45,
+          45,
+          ""
+        ],
+        [
+          "epic",
+          7,
+          0,
+          126,
+          "family"
+        ],
+        [
+          "explore",
+          43,
+          0,
+          474,
+          "family"
+        ],
+        [
+          "epic",
+          13,
+          0,
+          233,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          56,
+          56,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          50,
+          50,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          0,
+          51,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          50,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          43,
+          "family"
+        ],
+        [
+          "explore",
+          31,
+          0,
+          285,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          51,
+          "family"
+        ],
+        [
+          "epic",
+          46,
+          0,
+          530,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          74,
+          "family"
+        ],
+        [
+          "epic",
+          46,
+          0,
+          530,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          67,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          67,
+          "family"
+        ],
+        [
+          "epic",
+          59,
+          0,
+          521,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          66,
+          "friend"
+        ],
+        [
+          "explore",
+          7,
+          0,
+          124,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          75,
+          "family"
+        ],
+        [
+          "revolt",
+          31,
+          0,
+          386,
+          "family"
+        ],
+        [
+          "epic",
+          80,
+          0,
+          874,
+          "family"
+        ],
+        [
+          "epic",
+          14,
+          0,
+          231,
+          "family"
+        ],
+        [
+          "avenge",
+          14,
+          0,
+          207,
+          "family"
+        ],
+        [
+          "explore",
+          37,
+          426,
+          426,
+          ""
+        ],
+        [
+          "explore",
+          30,
+          0,
+          360,
+          "family"
+        ],
+        [
+          "epic",
+          48,
+          0,
+          552,
+          "family"
+        ],
+        [
+          "epic",
+          15,
+          0,
+          214,
+          "family"
+        ],
+        [
+          "explore",
+          67,
+          0,
+          726,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          77,
+          77,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          56,
+          "family"
+        ],
+        [
+          "epic",
+          40,
+          470,
+          470,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          0,
+          67,
+          "friend"
+        ],
+        [
+          "explore",
+          30,
+          0,
+          360,
+          "family"
+        ],
+        [
+          "avenge",
+          16,
+          240,
+          240,
+          ""
+        ],
+        [
+          "avenge",
+          15,
+          270,
+          270,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          70,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          77,
+          77,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          51,
+          51,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          71,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          124,
+          124,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          81,
+          "friend"
+        ],
+        [
+          "epic",
+          12,
+          246,
+          246,
+          ""
+        ],
+        [
+          "explore",
+          17,
+          380,
+          380,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          74,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          102,
+          102,
+          ""
+        ],
+        [
+          "save",
+          25,
+          303,
+          303,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          64,
+          "friend"
+        ],
+        [
+          "explore",
+          6,
+          184,
+          184,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          81,
+          81,
+          ""
+        ],
+        [
+          "explore",
+          6,
+          0,
+          108,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          92,
+          92,
+          ""
+        ],
+        [
+          "epic",
+          5,
+          148,
+          148,
+          ""
+        ],
+        [
+          "explore",
+          13,
+          308,
+          308,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          78,
+          78,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          56,
+          "family"
+        ],
+        [
+          "epic",
+          13,
+          252,
+          252,
+          ""
+        ],
+        [
+          "avenge",
+          31,
+          0,
+          352,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          92,
+          92,
+          ""
+        ],
+        [
+          "explore",
+          8,
+          195,
+          195,
+          ""
+        ],
+        [
+          "epic",
+          20,
+          0,
+          415,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          56,
+          56,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          130,
+          130,
+          ""
+        ],
+        [
+          "epic",
+          6,
+          0,
+          143,
+          "family"
+        ],
+        [
+          "epic",
+          20,
+          632,
+          632,
+          ""
+        ],
+        [
+          "avenge",
+          44,
+          0,
+          933,
+          "family"
+        ],
+        [
+          "epic",
+          13,
+          491,
+          491,
+          ""
+        ],
+        [
+          "save",
+          57,
+          0,
+          637,
+          "family"
+        ],
+        [
+          "epic",
+          7,
+          0,
+          155,
+          "family"
+        ],
+        [
+          "save",
+          77,
+          998,
+          998,
+          ""
+        ],
+        [
+          "save",
+          77,
+          998,
+          998,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          98,
+          98,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          98,
+          98,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          106,
+          106,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          137,
+          137,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          246,
+          246,
+          ""
+        ],
+        [
+          "avenge",
+          12,
+          0,
+          177,
+          "family"
+        ],
+        [
+          "avenge",
+          64,
+          0,
+          855,
+          "family"
+        ],
+        [
+          "avenge",
+          15,
+          0,
+          206,
+          "family"
+        ],
+        [
+          "save",
+          36,
+          488,
+          488,
+          ""
+        ],
+        [
+          "avenge",
+          0,
+          66,
+          66,
+          ""
+        ],
+        [
+          "avenge",
+          40,
+          528,
+          528,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          70,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          60,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          304,
+          "family"
+        ],
+        [
+          "revolt",
+          0,
+          0,
+          59,
+          "family"
+        ],
+        [
+          "epic",
+          27,
+          0,
+          342,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          68,
+          68,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          70,
+          "family"
+        ],
+        [
+          "epic",
+          71,
+          0,
+          1380,
+          "family"
+        ],
+        [
+          "avenge",
+          31,
+          0,
+          384,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          0,
+          181,
+          "family"
+        ],
+        [
+          "epic",
+          8,
+          205,
+          205,
+          ""
+        ],
+        [
+          "save",
+          9,
+          0,
+          126,
+          "family"
+        ],
+        [
+          "save",
+          50,
+          0,
+          771,
+          "family"
+        ],
+        [
+          "avenge",
+          20,
+          298,
+          298,
+          ""
+        ],
+        [
+          "avenge",
+          14,
+          342,
+          342,
+          ""
+        ],
+        [
+          "avenge",
+          26,
+          0,
+          305,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          56,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          0,
+          135,
+          "family"
+        ],
+        [
+          "avenge",
+          55,
+          0,
+          711,
+          "family"
+        ]
+      ],
+      "prices": {
+        "outfit": {
+          "n": 2230,
+          "low": 50,
+          "median": 100.0,
+          "high": 480
+        },
+        "work": {
+          "n": 797,
+          "low": 3,
+          "median": 9,
+          "high": 15
+        },
+        "buy": {
+          "n": 190,
+          "low": 14,
+          "median": 27.0,
+          "high": 28
+        },
+        "land": {
+          "n": 148,
+          "low": 170,
+          "median": 230.0,
+          "high": 300
+        },
+        "ransom": {
+          "n": 171,
+          "low": 60,
+          "median": 80,
+          "high": 100
+        },
+        "contract": {
+          "n": 43,
+          "low": 45,
+          "median": 148,
+          "high": 998
+        },
+        "prize": {
+          "n": 73,
+          "low": 470,
+          "median": 470,
+          "high": 950
+        },
+        "bribe": {
+          "n": 28,
+          "low": 30,
+          "median": 50.0,
+          "high": 80
+        },
+        "ash": {
+          "n": 17,
+          "low": 75,
+          "median": 255,
+          "high": 360
+        },
+        "heart": {
+          "n": 3,
+          "low": 300,
+          "median": 308,
+          "high": 314
+        },
+        "horn": {
+          "n": 6,
+          "low": 256,
+          "median": 308.0,
+          "high": 360
+        },
+        "scale": {
+          "n": 1,
+          "low": 482,
+          "median": 482,
+          "high": 482
+        },
+        "blade": {
+          "n": 1,
+          "low": 13455,
+          "median": 13455,
+          "high": 13455
+        }
+      },
+      "forged": 1,
+      "preserved": 1,
+      "top20": 0.787680734632183,
+      "smallest_ratio": 2.1710717794344014,
+      "comparisons": 500,
+      "below": 0,
+      "levies": 1029305,
+      "royal_sales": 0,
+      "years": [
+        81
+      ],
+      "blades_at_large": 0,
+      "cached": 0,
+      "found": 0,
+      "typical_wallet": 493.0,
+      "high_wallet": 2019.5,
+      "steel": 1
+    },
+    "travel": {
+      "departed": 14765,
+      "arrived": 14423,
+      "ongoing": 4,
+      "missed": {
+        "married": 15,
+        "gone": 52,
+        "famine": 2,
+        "money": 10,
+        "freed": 49,
+        "changed": 25,
+        "prison": 93,
+        "recalled": 86,
+        "dead": 5,
+        "death": 1
+      },
+      "median_days": 9,
+      "denied": 1436,
+      "deliveries": 985,
+      "in_transit": 0,
+      "median_freight": 20
+    },
+    "information": {
+      "sent_decree": 1426,
+      "corrected": 94,
+      "sent_letter": 1961,
+      "sent_rumor": 619,
+      "heard": 588,
+      "false": 204,
+      "mirror": 0,
+      "echo": 26,
+      "sent_legacy": 61,
+      "recall_ransom": 51,
+      "recall_raid": 18,
+      "recall_save": 16,
+      "recall_escort": 1,
+      "ignored": 46,
+      "median_letter": 33.0,
+      "wrong_attacks": 9,
+      "wrong_kills": 7,
+      "late_corrections": 0,
+      "late_raids": 13,
+      "max_late": 30
+    },
+    "beasts": {
+      "spawned": {
+        "hoard": 1,
+        "frost": 1,
+        "troll": 12,
+        "wood_spirit": 14,
+        "spider": 21,
+        "basilisk": 8,
+        "firebird": 1,
+        "ghoul": 26,
+        "skeleton": 3
+      },
+      "alive": {
+        "firebird": 1,
+        "basilisk": 1,
+        "troll": 1,
+        "wood_spirit": 1,
+        "ghoul": 1
+      },
+      "effects": {
+        "toll": 135,
+        "feather": 200,
+        "stone": 79,
+        "hide": 31,
+        "revive": 71,
+        "lost_path": 65,
+        "detour": 3,
+        "web": 46,
+        "bite": 43,
+        "freeze": 3,
+        "blight": 4,
+        "thaw": 3,
+        "sleep": 261,
+        "tribute": 1,
+        "repel": 1,
+        "rest": 3,
+        "oath": 2,
+        "dispel": 5
+      },
+      "slain_by_beasts": {
+        "ghoul": 20,
+        "frost": 6,
+        "spider": 12,
+        "troll": 5,
+        "wood_spirit": 5,
+        "basilisk": 1
+      },
+      "bounties": 74,
+      "prizes": 76,
+      "petrified": 0,
+      "peak_levels": {
+        "5": 5,
+        "1": 58,
+        "3": 3,
+        "2": 14
+      },
+      "ice": 0
+    }
+  },
+  {
+    "seed": 2,
+    "seconds": 6.817,
+    "events": 153773,
+    "people": 1206,
+    "races": {
+      "human": 397,
+      "orc": 330,
+      "dwarf": 178,
+      "elf": 301
+    },
+    "workers": {
+      "food": 206,
+      "cloth": 62,
+      "medicine": 109,
+      "letters": 41,
+      "guard": 123,
+      "trade": 37,
+      "hunting": 79,
+      "forging": 101,
+      "mining": 34,
+      "horses": 38,
+      "scout": 24,
+      "magic": 68,
+      "stone": 34,
+      "song": 44,
+      "timber": 74
+    },
+    "masters": {
+      "food": 76,
+      "medicine": 38,
+      "letters": 20,
+      "guard": 46,
+      "cloth": 19,
+      "forging": 20,
+      "hunting": 28,
+      "magic": 23,
+      "stone": 10,
+      "song": 14,
+      "timber": 26,
+      "trade": 11,
+      "mining": 8,
+      "scout": 6,
+      "horses": 12
+    },
+    "horns": {
+      "blade": 2,
+      "remedy": 2
+    },
+    "all_production": {
+      "ash": 15,
+      "made_remedy": 17,
+      "heart": 1,
+      "scale": 1,
+      "made_key": 1,
+      "blade": 3,
+      "made_blade": 3,
+      "horn": 4,
+      "contests": 3
+    },
+    "cards": 3,
+    "changes": 0,
+    "plague_saves": 19,
+    "keys": 1,
+    "djinn_deals": 0,
+    "fairy_interventions": 2,
+    "herd": 8,
+    "sha256": "cb79f338a9c98de7a349a762fd5012bdec30f98c849beddf16493ee9359fbbeb",
+    "market": {
+      "contracts": [
+        [
+          "explore",
+          0,
+          0,
+          60,
+          "family"
+        ],
+        [
+          "avenge",
+          16,
+          0,
+          197,
+          "friend"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          74,
+          "family"
+        ],
+        [
+          "explore",
+          9,
+          0,
+          169,
+          "family"
+        ],
+        [
+          "explore",
+          35,
+          0,
+          558,
+          "family"
+        ],
+        [
+          "explore",
+          9,
+          0,
+          144,
+          "friend"
+        ],
+        [
+          "explore",
+          5,
+          0,
+          108,
+          "family"
+        ],
+        [
+          "explore",
+          5,
+          0,
+          108,
+          "family"
+        ],
+        [
+          "explore",
+          5,
+          0,
+          106,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          51,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          78,
+          "family"
+        ],
+        [
+          "revolt",
+          9,
+          0,
+          147,
+          "family"
+        ],
+        [
+          "explore",
+          5,
+          106,
+          106,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          56,
+          "family"
+        ],
+        [
+          "explore",
+          6,
+          144,
+          144,
+          ""
+        ],
+        [
+          "epic",
+          6,
+          0,
+          97,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          70,
+          "friend"
+        ],
+        [
+          "explore",
+          7,
+          0,
+          126,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          54,
+          54,
+          ""
+        ],
+        [
+          "epic",
+          7,
+          0,
+          126,
+          "family"
+        ],
+        [
+          "avenge",
+          0,
+          75,
+          75,
+          ""
+        ],
+        [
+          "avenge",
+          0,
+          54,
+          54,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          0,
+          52,
+          "family"
+        ],
+        [
+          "epic",
+          8,
+          190,
+          190,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          171,
+          171,
+          ""
+        ],
+        [
+          "avenge",
+          50,
+          0,
+          448,
+          "friend"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          44,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          154,
+          "family"
+        ],
+        [
+          "explore",
+          57,
+          0,
+          616,
+          "family"
+        ],
+        [
+          "explore",
+          25,
+          0,
+          249,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          173,
+          173,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          61,
+          61,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          53,
+          53,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          58,
+          58,
+          ""
+        ],
+        [
+          "epic",
+          5,
+          0,
+          131,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          143,
+          143,
+          ""
+        ],
+        [
+          "explore",
+          85,
+          0,
+          906,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          63,
+          "family"
+        ],
+        [
+          "save",
+          32,
+          446,
+          446,
+          ""
+        ],
+        [
+          "avenge",
+          0,
+          0,
+          51,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          63,
+          63,
+          ""
+        ],
+        [
+          "explore",
+          9,
+          0,
+          136,
+          "family"
+        ],
+        [
+          "save",
+          32,
+          517,
+          517,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          59,
+          59,
+          ""
+        ],
+        [
+          "save",
+          62,
+          675,
+          675,
+          ""
+        ],
+        [
+          "explore",
+          20,
+          0,
+          256,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          56,
+          56,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          63,
+          63,
+          ""
+        ],
+        [
+          "epic",
+          7,
+          134,
+          134,
+          ""
+        ],
+        [
+          "epic",
+          6,
+          0,
+          116,
+          "family"
+        ],
+        [
+          "avenge",
+          35,
+          0,
+          473,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          67,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          77,
+          77,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          171,
+          171,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          77,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          70,
+          70,
+          ""
+        ],
+        [
+          "epic",
+          95,
+          0,
+          1221,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          91,
+          "family"
+        ],
+        [
+          "epic",
+          13,
+          219,
+          219,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          99,
+          "family"
+        ],
+        [
+          "epic",
+          19,
+          0,
+          264,
+          "family"
+        ],
+        [
+          "epic",
+          32,
+          0,
+          390,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          74,
+          "family"
+        ],
+        [
+          "epic",
+          8,
+          205,
+          205,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          0,
+          246,
+          "family"
+        ],
+        [
+          "avenge",
+          36,
+          0,
+          413,
+          "family"
+        ],
+        [
+          "avenge",
+          36,
+          571,
+          571,
+          ""
+        ],
+        [
+          "epic",
+          38,
+          0,
+          436,
+          "family"
+        ],
+        [
+          "save",
+          24,
+          0,
+          415,
+          "family"
+        ],
+        [
+          "epic",
+          31,
+          0,
+          443,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          63,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          77,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          109,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          109,
+          109,
+          ""
+        ],
+        [
+          "epic",
+          8,
+          0,
+          213,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          95,
+          95,
+          ""
+        ],
+        [
+          "avenge",
+          16,
+          243,
+          243,
+          ""
+        ],
+        [
+          "epic",
+          140,
+          1474,
+          1474,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          271,
+          271,
+          ""
+        ],
+        [
+          "avenge",
+          16,
+          0,
+          167,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          99,
+          99,
+          ""
+        ],
+        [
+          "avenge",
+          0,
+          0,
+          53,
+          "family"
+        ],
+        [
+          "avenge",
+          0,
+          67,
+          67,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          119,
+          119,
+          ""
+        ],
+        [
+          "epic",
+          36,
+          732,
+          732,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          0,
+          187,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          81,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          123,
+          123,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          71,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          86,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          88,
+          "family"
+        ],
+        [
+          "epic",
+          7,
+          239,
+          239,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          77,
+          77,
+          ""
+        ],
+        [
+          "avenge",
+          24,
+          0,
+          456,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          64,
+          "family"
+        ],
+        [
+          "avenge",
+          16,
+          0,
+          326,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          130,
+          130,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          109,
+          109,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          81,
+          "family"
+        ],
+        [
+          "avenge",
+          5,
+          142,
+          142,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          43,
+          43,
+          ""
+        ],
+        [
+          "avenge",
+          8,
+          155,
+          155,
+          ""
+        ],
+        [
+          "avenge",
+          8,
+          155,
+          155,
+          ""
+        ],
+        [
+          "save",
+          0,
+          77,
+          77,
+          ""
+        ],
+        [
+          "save",
+          8,
+          0,
+          155,
+          "family"
+        ],
+        [
+          "avenge",
+          0,
+          102,
+          102,
+          ""
+        ],
+        [
+          "avenge",
+          0,
+          102,
+          102,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          64,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          51,
+          "family"
+        ],
+        [
+          "avenge",
+          5,
+          144,
+          144,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          81,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          99,
+          99,
+          ""
+        ],
+        [
+          "save",
+          14,
+          0,
+          228,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          109,
+          109,
+          ""
+        ],
+        [
+          "avenge",
+          5,
+          0,
+          114,
+          "family"
+        ]
+      ],
+      "prices": {
+        "outfit": {
+          "n": 1828,
+          "low": 40,
+          "median": 100.0,
+          "high": 480
+        },
+        "land": {
+          "n": 174,
+          "low": 170,
+          "median": 240.0,
+          "high": 290
+        },
+        "buy": {
+          "n": 106,
+          "low": 10,
+          "median": 25.0,
+          "high": 28
+        },
+        "work": {
+          "n": 827,
+          "low": 5,
+          "median": 10,
+          "high": 15
+        },
+        "ransom": {
+          "n": 200,
+          "low": 60,
+          "median": 80.0,
+          "high": 110
+        },
+        "prize": {
+          "n": 54,
+          "low": 470,
+          "median": 470.0,
+          "high": 950
+        },
+        "bribe": {
+          "n": 40,
+          "low": 30,
+          "median": 50.0,
+          "high": 70
+        },
+        "contract": {
+          "n": 50,
+          "low": 43,
+          "median": 114.0,
+          "high": 1474
+        },
+        "ash": {
+          "n": 13,
+          "low": 89,
+          "median": 299,
+          "high": 330
+        },
+        "heart": {
+          "n": 1,
+          "low": 308,
+          "median": 308,
+          "high": 308
+        },
+        "scale": {
+          "n": 2,
+          "low": 478,
+          "median": 483.0,
+          "high": 488
+        },
+        "blade": {
+          "n": 3,
+          "low": 6635,
+          "median": 11238,
+          "high": 15735
+        },
+        "horn": {
+          "n": 4,
+          "low": 255,
+          "median": 367.0,
+          "high": 475
+        }
+      },
+      "forged": 3,
+      "preserved": 3,
+      "top20": 0.7838423593736836,
+      "smallest_ratio": 2.424952741020794,
+      "comparisons": 500,
+      "below": 0,
+      "levies": 1051644,
+      "royal_sales": 2,
+      "years": [
+        44,
+        51,
+        95
+      ],
+      "blades_at_large": 0,
+      "cached": 0,
+      "found": 0,
+      "typical_wallet": 607.5,
+      "high_wallet": 2253.5,
+      "steel": 6
+    },
+    "travel": {
+      "departed": 14488,
+      "arrived": 14073,
+      "ongoing": 0,
+      "missed": {
+        "married": 20,
+        "gone": 52,
+        "famine": 9,
+        "changed": 41,
+        "money": 18,
+        "death": 5,
+        "prison": 56,
+        "dead": 5,
+        "freed": 65,
+        "recalled": 144
+      },
+      "median_days": 9,
+      "denied": 1555,
+      "deliveries": 815,
+      "in_transit": 0,
+      "median_freight": 21
+    },
+    "information": {
+      "sent_decree": 2123,
+      "corrected": 104,
+      "sent_rumor": 683,
+      "sent_letter": 1972,
+      "heard": 642,
+      "false": 237,
+      "mirror": 1,
+      "sent_legacy": 52,
+      "recall_save": 29,
+      "recall_ransom": 88,
+      "recall_raid": 22,
+      "echo": 16,
+      "recall_avenge": 4,
+      "recall_escort": 1,
+      "ignored": 51,
+      "median_letter": 28.0,
+      "wrong_attacks": 25,
+      "wrong_kills": 8,
+      "late_corrections": 2,
+      "late_raids": 22,
+      "max_late": 60
+    },
+    "beasts": {
+      "spawned": {
+        "hoard": 1,
+        "frost": 1,
+        "troll": 9,
+        "wood_spirit": 6,
+        "spider": 14,
+        "basilisk": 7,
+        "firebird": 1,
+        "ghoul": 22,
+        "skeleton": 7
+      },
+      "alive": {
+        "firebird": 1,
+        "wood_spirit": 1,
+        "spider": 1,
+        "troll": 1,
+        "skeleton": 1,
+        "basilisk": 1
+      },
+      "effects": {
+        "toll": 60,
+        "feather": 200,
+        "hide": 99,
+        "web": 182,
+        "stone": 57,
+        "revive": 52,
+        "sleep": 439,
+        "lost_path": 515,
+        "bite": 53,
+        "oath": 92,
+        "tribute": 4,
+        "freeze": 3,
+        "thaw": 3,
+        "blight": 2,
+        "rest": 3,
+        "repel": 1,
+        "reflect": 2,
+        "detour": 1,
+        "dispel": 17
+      },
+      "slain_by_beasts": {
+        "wood_spirit": 4,
+        "ghoul": 27,
+        "troll": 5,
+        "hoard": 6,
+        "frost": 1,
+        "spider": 7,
+        "basilisk": 1
+      },
+      "bounties": 55,
+      "prizes": 54,
+      "petrified": 0,
+      "peak_levels": {
+        "1": 31,
+        "3": 9,
+        "2": 8,
+        "5": 8,
+        "4": 1
+      },
+      "ice": 0
+    }
+  },
+  {
+    "seed": 3,
+    "seconds": 6.608,
+    "events": 150776,
+    "people": 1200,
+    "races": {
+      "orc": 258,
+      "human": 312,
+      "dwarf": 258,
+      "elf": 372
+    },
+    "workers": {
+      "food": 209,
+      "timber": 69,
+      "forging": 106,
+      "magic": 75,
+      "cloth": 63,
+      "stone": 36,
+      "medicine": 112,
+      "hunting": 60,
+      "guard": 130,
+      "scout": 46,
+      "horses": 42,
+      "mining": 30,
+      "song": 30,
+      "letters": 30,
+      "trade": 26
+    },
+    "masters": {
+      "magic": 24,
+      "cloth": 17,
+      "stone": 16,
+      "medicine": 41,
+      "timber": 21,
+      "forging": 40,
+      "food": 65,
+      "hunting": 20,
+      "guard": 54,
+      "mining": 13,
+      "letters": 6,
+      "trade": 7,
+      "song": 8,
+      "scout": 15,
+      "horses": 10
+    },
+    "horns": {
+      "remedy": 2
+    },
+    "all_production": {
+      "ash": 15,
+      "made_remedy": 17,
+      "scale": 1,
+      "heart": 1,
+      "made_key": 2,
+      "horn": 2
+    },
+    "cards": 0,
+    "changes": 0,
+    "plague_saves": 26,
+    "keys": 2,
+    "djinn_deals": 0,
+    "fairy_interventions": 0,
+    "herd": 8,
+    "sha256": "1f59efb855753c9ae7b25161cc47c32e2d49281e79da5f73c5c4d3f8fcc4b932",
+    "market": {
+      "contracts": [
+        [
+          "explore",
+          5,
+          0,
+          121,
+          "family"
+        ],
+        [
+          "revolt",
+          9,
+          0,
+          124,
+          "family"
+        ],
+        [
+          "explore",
+          6,
+          0,
+          91,
+          "family"
+        ],
+        [
+          "explore",
+          6,
+          0,
+          89,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          48,
+          "family"
+        ],
+        [
+          "explore",
+          5,
+          0,
+          98,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          55,
+          "family"
+        ],
+        [
+          "explore",
+          6,
+          142,
+          142,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          74,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          75,
+          "friend"
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          67,
+          "family"
+        ],
+        [
+          "save",
+          40,
+          0,
+          448,
+          "family"
+        ],
+        [
+          "avenge",
+          79,
+          832,
+          832,
+          ""
+        ],
+        [
+          "avenge",
+          119,
+          0,
+          994,
+          "family"
+        ],
+        [
+          "explore",
+          80,
+          0,
+          1345,
+          "friend"
+        ],
+        [
+          "epic",
+          59,
+          0,
+          664,
+          "family"
+        ],
+        [
+          "epic",
+          60,
+          0,
+          1051,
+          "friend"
+        ],
+        [
+          "avenge",
+          14,
+          289,
+          289,
+          ""
+        ],
+        [
+          "epic",
+          43,
+          0,
+          500,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          162,
+          "family"
+        ],
+        [
+          "epic",
+          52,
+          0,
+          576,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          0,
+          52,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          143,
+          143,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          59,
+          59,
+          ""
+        ],
+        [
+          "avenge",
+          7,
+          0,
+          125,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          56,
+          "family"
+        ],
+        [
+          "explore",
+          9,
+          136,
+          136,
+          ""
+        ],
+        [
+          "explore",
+          14,
+          301,
+          301,
+          ""
+        ],
+        [
+          "explore",
+          14,
+          196,
+          196,
+          ""
+        ],
+        [
+          "explore",
+          14,
+          196,
+          196,
+          ""
+        ],
+        [
+          "avenge",
+          14,
+          0,
+          237,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          196,
+          196,
+          ""
+        ],
+        [
+          "epic",
+          12,
+          246,
+          246,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          54,
+          "family"
+        ],
+        [
+          "epic",
+          64,
+          966,
+          966,
+          ""
+        ],
+        [
+          "avenge",
+          7,
+          169,
+          169,
+          ""
+        ],
+        [
+          "avenge",
+          7,
+          148,
+          148,
+          ""
+        ],
+        [
+          "explore",
+          59,
+          0,
+          650,
+          "family"
+        ],
+        [
+          "explore",
+          59,
+          775,
+          775,
+          ""
+        ],
+        [
+          "epic",
+          84,
+          0,
+          904,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          68,
+          68,
+          ""
+        ],
+        [
+          "avenge",
+          9,
+          151,
+          151,
+          ""
+        ],
+        [
+          "explore",
+          7,
+          181,
+          181,
+          ""
+        ],
+        [
+          "avenge",
+          88,
+          0,
+          930,
+          "family"
+        ],
+        [
+          "avenge",
+          25,
+          0,
+          368,
+          "family"
+        ],
+        [
+          "avenge",
+          88,
+          0,
+          930,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          64,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          146,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          99,
+          99,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          0,
+          54,
+          "family"
+        ],
+        [
+          "epic",
+          43,
+          0,
+          504,
+          "family"
+        ],
+        [
+          "explore",
+          9,
+          0,
+          175,
+          "family"
+        ],
+        [
+          "epic",
+          30,
+          0,
+          356,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          74,
+          74,
+          ""
+        ],
+        [
+          "avenge",
+          0,
+          0,
+          59,
+          "friend"
+        ],
+        [
+          "epic",
+          7,
+          0,
+          134,
+          "family"
+        ],
+        [
+          "explore",
+          0,
+          88,
+          88,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          88,
+          88,
+          ""
+        ],
+        [
+          "epic",
+          20,
+          0,
+          317,
+          "family"
+        ],
+        [
+          "explore",
+          9,
+          250,
+          250,
+          ""
+        ],
+        [
+          "explore",
+          7,
+          202,
+          202,
+          ""
+        ],
+        [
+          "avenge",
+          9,
+          0,
+          166,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          63,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          154,
+          "family"
+        ],
+        [
+          "save",
+          6,
+          0,
+          119,
+          "family"
+        ],
+        [
+          "epic",
+          31,
+          0,
+          443,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          179,
+          "family"
+        ],
+        [
+          "epic",
+          20,
+          0,
+          270,
+          "family"
+        ],
+        [
+          "epic",
+          78,
+          1651,
+          1651,
+          ""
+        ],
+        [
+          "explore",
+          0,
+          60,
+          60,
+          ""
+        ],
+        [
+          "save",
+          0,
+          0,
+          49,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          64,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          48,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          41,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          63,
+          63,
+          ""
+        ],
+        [
+          "save",
+          12,
+          144,
+          144,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          0,
+          154,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          179,
+          179,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          105,
+          105,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          91,
+          91,
+          ""
+        ],
+        [
+          "save",
+          12,
+          0,
+          296,
+          "family"
+        ],
+        [
+          "epic",
+          6,
+          219,
+          219,
+          ""
+        ],
+        [
+          "save",
+          6,
+          152,
+          152,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          0,
+          74,
+          "family"
+        ],
+        [
+          "epic",
+          15,
+          0,
+          169,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          56,
+          "family"
+        ],
+        [
+          "epic",
+          32,
+          0,
+          447,
+          "family"
+        ],
+        [
+          "save",
+          34,
+          0,
+          410,
+          "family"
+        ],
+        [
+          "epic",
+          11,
+          0,
+          211,
+          "family"
+        ],
+        [
+          "save",
+          129,
+          1334,
+          1334,
+          ""
+        ],
+        [
+          "epic",
+          11,
+          240,
+          240,
+          ""
+        ],
+        [
+          "save",
+          0,
+          84,
+          84,
+          ""
+        ],
+        [
+          "save",
+          129,
+          2394,
+          2394,
+          ""
+        ],
+        [
+          "save",
+          7,
+          149,
+          149,
+          ""
+        ],
+        [
+          "save",
+          6,
+          193,
+          193,
+          ""
+        ],
+        [
+          "epic",
+          9,
+          0,
+          171,
+          "family"
+        ],
+        [
+          "epic",
+          13,
+          0,
+          200,
+          "family"
+        ],
+        [
+          "save",
+          91,
+          1338,
+          1338,
+          ""
+        ],
+        [
+          "epic",
+          7,
+          0,
+          126,
+          "family"
+        ],
+        [
+          "avenge",
+          0,
+          0,
+          68,
+          "family"
+        ],
+        [
+          "epic",
+          9,
+          0,
+          171,
+          "family"
+        ],
+        [
+          "save",
+          6,
+          158,
+          158,
+          ""
+        ],
+        [
+          "epic",
+          8,
+          0,
+          167,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          71,
+          "family"
+        ],
+        [
+          "epic",
+          0,
+          0,
+          81,
+          "family"
+        ],
+        [
+          "epic",
+          61,
+          0,
+          680,
+          "family"
+        ],
+        [
+          "epic",
+          12,
+          0,
+          184,
+          "family"
+        ],
+        [
+          "epic",
+          31,
+          0,
+          443,
+          "friend"
+        ],
+        [
+          "epic",
+          0,
+          92,
+          92,
+          ""
+        ],
+        [
+          "epic",
+          0,
+          84,
+          84,
+          ""
+        ],
+        [
+          "hunt",
+          0,
+          71,
+          71,
+          ""
+        ],
+        [
+          "save",
+          6,
+          135,
+          135,
+          ""
+        ],
+        [
+          "save",
+          0,
+          0,
+          83,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          0,
+          81,
+          "family"
+        ],
+        [
+          "save",
+          0,
+          84,
+          84,
+          ""
+        ],
+        [
+          "epic",
+          13,
+          0,
+          200,
+          "family"
+        ],
+        [
+          "hunt",
+          0,
+          0,
+          69,
+          "friend"
+        ],
+        [
+          "epic",
+          6,
+          0,
+          151,
+          "family"
+        ]
+      ],
+      "prices": {
+        "outfit": {
+          "n": 2131,
+          "low": 50,
+          "median": 120,
+          "high": 480
+        },
+        "work": {
+          "n": 833,
+          "low": 4,
+          "median": 9,
+          "high": 15
+        },
+        "buy": {
+          "n": 70,
+          "low": 13,
+          "median": 23.0,
+          "high": 28
+        },
+        "land": {
+          "n": 150,
+          "low": 170,
+          "median": 250.0,
+          "high": 330
+        },
+        "ransom": {
+          "n": 185,
+          "low": 60,
+          "median": 80,
+          "high": 100
+        },
+        "prize": {
+          "n": 77,
+          "low": 470,
+          "median": 470,
+          "high": 1080
+        },
+        "bribe": {
+          "n": 31,
+          "low": 30,
+          "median": 50,
+          "high": 70
+        },
+        "ash": {
+          "n": 15,
+          "low": 210,
+          "median": 256,
+          "high": 330
+        },
+        "contract": {
+          "n": 46,
+          "low": 59,
+          "median": 151.5,
+          "high": 2394
+        },
+        "heart": {
+          "n": 1,
+          "low": 304,
+          "median": 304,
+          "high": 304
+        },
+        "scale": {
+          "n": 1,
+          "low": 456,
+          "median": 456,
+          "high": 456
+        },
+        "horn": {
+          "n": 2,
+          "low": 255,
+          "median": 269.5,
+          "high": 284
+        }
+      },
+      "forged": 0,
+      "preserved": 0,
+      "top20": 0.7653019441676043,
+      "smallest_ratio": 2.407183968293689,
+      "comparisons": 500,
+      "below": 0,
+      "levies": 993454,
+      "royal_sales": 0,
+      "years": [],
+      "blades_at_large": 0,
+      "cached": 0,
+      "found": 0,
+      "typical_wallet": 555.0,
+      "high_wallet": 2040.0,
+      "steel": 2
+    },
+    "travel": {
+      "departed": 13687,
+      "arrived": 13290,
+      "ongoing": 2,
+      "missed": {
+        "gone": 40,
+        "changed": 22,
+        "freed": 84,
+        "money": 19,
+        "recalled": 165,
+        "prison": 32,
+        "married": 28,
+        "famine": 1,
+        "dead": 1,
+        "death": 3
+      },
+      "median_days": 10.0,
+      "denied": 1246,
+      "deliveries": 940,
+      "in_transit": 0,
+      "median_freight": 18.0
+    },
+    "information": {
+      "sent_letter": 2480,
+      "sent_rumor": 608,
+      "heard": 565,
+      "false": 203,
+      "mirror": 2,
+      "corrected": 102,
+      "sent_legacy": 38,
+      "sent_decree": 2130,
+      "recall_ransom": 94,
+      "recall_save": 51,
+      "recall_avenge": 5,
+      "recall_raid": 12,
+      "echo": 14,
+      "recall_escort": 3,
+      "ignored": 59,
+      "median_letter": 21.0,
+      "wrong_attacks": 25,
+      "wrong_kills": 6,
+      "late_corrections": 2,
+      "late_raids": 13,
+      "max_late": 56
+    },
+    "beasts": {
+      "spawned": {
+        "hoard": 1,
+        "frost": 1,
+        "troll": 8,
+        "wood_spirit": 15,
+        "spider": 22,
+        "basilisk": 9,
+        "firebird": 1,
+        "ghoul": 23,
+        "skeleton": 5
+      },
+      "alive": {
+        "firebird": 1,
+        "troll": 1,
+        "skeleton": 2
+      },
+      "effects": {
+        "toll": 51,
+        "hide": 39,
+        "web": 69,
+        "repel": 4,
+        "sleep": 393,
+        "lost_path": 207,
+        "feather": 199,
+        "bite": 35,
+        "stone": 64,
+        "revive": 64,
+        "tribute": 1,
+        "freeze": 6,
+        "blight": 10,
+        "thaw": 6,
+        "oath": 65,
+        "rest": 2,
+        "detour": 1,
+        "dispel": 4
+      },
+      "slain_by_beasts": {
+        "spider": 4,
+        "wood_spirit": 2,
+        "ghoul": 12,
+        "hoard": 1,
+        "frost": 4,
+        "troll": 4
+      },
+      "bounties": 77,
+      "prizes": 77,
+      "petrified": 0,
+      "peak_levels": {
+        "2": 13,
+        "1": 56,
+        "3": 4,
+        "4": 1,
+        "5": 4
+      },
+      "ice": 0
+    }
+  }
+]

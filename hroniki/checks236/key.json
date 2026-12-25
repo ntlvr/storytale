@@ -1,0 +1,65 @@
+{
+ "version": "chernila:cards236:24749e9b22458dfc",
+ "pairs": [
+  {
+   "key": "025c178530317a81",
+   "no": 1,
+   "seed": 24513,
+   "experiment": "left"
+  },
+  {
+   "key": "0aca9c0f46fb4396",
+   "no": 2,
+   "seed": 24518,
+   "experiment": "left"
+  },
+  {
+   "key": "ac06d03540e6d710",
+   "no": 3,
+   "seed": 24520,
+   "experiment": "right"
+  },
+  {
+   "key": "423450f9b462a87e",
+   "no": 4,
+   "seed": 24507,
+   "experiment": "right"
+  },
+  {
+   "key": "450952485e401972",
+   "no": 5,
+   "seed": 24505,
+   "experiment": "left"
+  },
+  {
+   "key": "8453bf7081e86bcf",
+   "no": 6,
+   "seed": 24515,
+   "experiment": "left"
+  },
+  {
+   "key": "4ff8667674e1a196",
+   "no": 7,
+   "seed": 24510,
+   "experiment": "right"
+  },
+  {
+   "key": "1fc8ce0e1c32e89b",
+   "no": 8,
+   "seed": 24511,
+   "experiment": "right"
+  },
+  {
+   "key": "f066cfced2a7566c",
+   "no": 9,
+   "seed": 24514,
+   "experiment": "left"
+  },
+  {
+   "key": "019b4834f28f25e0",
+   "no": 10,
+   "seed": 24516,
+   "experiment": "right"
+  }
+ ]
+}

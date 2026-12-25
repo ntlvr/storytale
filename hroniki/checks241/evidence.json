@@ -1,0 +1,1107 @@
+[
+ {
+  "no": 1,
+  "key": "3e0090023d5c4fbe",
+  "rank": 10,
+  "root": 111359,
+  "witness": 124696,
+  "turn": 111124,
+  "finish": 124769,
+  "hero": 907,
+  "opening": {
+   "job": "кузнечиха",
+   "event": 106224,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "превращение",
+  "action": "other_body",
+  "contrast": 0,
+  "reason": "maker",
+  "setup": 111124,
+  "proof": [
+   111124,
+   111359,
+   124696,
+   124763,
+   124768,
+   124769
+  ],
+  "path": [
+   124696,
+   124763,
+   124768,
+   124769
+  ],
+  "signature": [
+   "превращение",
+   "maker",
+   "form_take",
+   "kill"
+  ],
+  "weight": {
+   "turn": 28,
+   "closure": 14,
+   "stake": 0,
+   "decision": 6,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 5.97,
+   "familiar": -3.0
+  },
+  "focus": 124696,
+  "score": 57.97,
+  "seed": 24601,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "кузнечиха",
+   "opening": 106224,
+   "source": "сам",
+   "decision": "ищет силу",
+   "actor": 111124,
+   "end": "погибает",
+   "irreversible": 124769,
+   "evidence": [
+    111124,
+    111126,
+    111359,
+    124696,
+    124762,
+    124763,
+    124768,
+    124769
+   ],
+   "power": 124768,
+   "origin": 907,
+   "initial_fact": 111124,
+   "permanent_change": "погибает",
+   "terminal": 124769
+  },
+  "family": "превращение",
+  "line": "ищет силу → погибает",
+  "branches": [
+   {
+    "finish": 124769,
+    "step": 3,
+    "decision": 111124
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   124769
+  ],
+  "preview": {
+   "lines": [
+    "Кузнечиха Инна решилась испытать на себе силу чудовища, и маг Емельян пересадил ей костный мозг тролля.",
+    "В уплату за это Инна забыла отца Роберта, а вскоре стала троллем.",
+    "Через 9 лет Инна отняла у Емельяна 20 монет.",
+    "Тот самый маг, что сделал пересадку, вышел на охоту за ней и убил Инну."
+   ],
+   "used": [
+    84759,
+    111124,
+    111125,
+    111128,
+    111359,
+    124696,
+    124763,
+    124769
+   ]
+  }
+ },
+ {
+  "no": 2,
+  "key": "97a0627ae241e664",
+  "rank": 1,
+  "root": 44112,
+  "witness": 53672,
+  "turn": 53962,
+  "finish": 53963,
+  "hero": 12,
+  "opening": {
+   "job": "воительница",
+   "event": 33567,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "проклятие",
+  "action": "compulsion",
+  "contrast": 53533,
+  "reason": "choice",
+  "setup": 0,
+  "proof": [
+   44112,
+   53533,
+   53672,
+   53673,
+   53962,
+   53963
+  ],
+  "path": [
+   53672,
+   53673,
+   53962,
+   53963
+  ],
+  "signature": [
+   "проклятие",
+   "choice",
+   "harm_choice/beast",
+   "spare"
+  ],
+  "weight": {
+   "turn": 27,
+   "closure": 11,
+   "stake": 8,
+   "decision": 6,
+   "continuity": 7,
+   "echo": 9,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 3.701,
+   "familiar": -3.856
+  },
+  "focus": 53963,
+  "score": 67.845,
+  "seed": 24602,
+  "agency_switch": true,
+  "step": 3,
+  "arc": {
+   "start": "воительница",
+   "opening": 33567,
+   "source": "близкий",
+   "decision": "щадит",
+   "actor": 53962,
+   "end": "обретает друга",
+   "irreversible": 53963,
+   "evidence": [
+    44112,
+    53672,
+    53673,
+    53962,
+    53963
+   ],
+   "power": 53672,
+   "origin": 546,
+   "initial_fact": 44112,
+   "permanent_change": "обретает друга",
+   "terminal": 53963
+  },
+  "family": "проклятие",
+  "line": "щадит → обретает друга",
+  "branches": [
+   {
+    "finish": 53963,
+    "step": 3,
+    "decision": 53962
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   53963
+  ],
+  "preview": {
+   "lines": [
+    "Воительница Марта и каменщик Бранен поженились.",
+    "Ещё до свадьбы Бранена прокляли, и в полнолуние он стал обращаться в волка.",
+    "В волчьем обличье Бранен напал на жену Марту.",
+    "Марта решила отомстить, но, одолев мужа, пощадила его."
+   ],
+   "used": [
+    44112,
+    53533,
+    53672,
+    53962,
+    53963
+   ]
+  }
+ },
+ {
+  "no": 3,
+  "key": "4ef242b90b2ca107",
+  "rank": 18,
+  "root": 79737,
+  "witness": 83162,
+  "turn": 82077,
+  "finish": 83162,
+  "hero": 533,
+  "opening": {
+   "job": "кузнечиха",
+   "event": 58912,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "поднятие из могилы",
+  "action": "binding",
+  "contrast": 0,
+  "reason": "attachment",
+  "setup": 59835,
+  "proof": [
+   59835,
+   79737,
+   82077,
+   83161,
+   83162
+  ],
+  "path": [
+   83162
+  ],
+  "signature": [
+   "поднятие из могилы",
+   "attachment",
+   "keep_bound",
+   "keep_bound"
+  ],
+  "weight": {
+   "turn": 31,
+   "closure": 11,
+   "stake": 0,
+   "decision": 0,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 2.269,
+   "familiar": -5.792
+  },
+  "focus": 83162,
+  "score": 45.477,
+  "seed": 24603,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "некромант",
+   "opening": 58912,
+   "source": "сам",
+   "decision": "удерживает",
+   "actor": 83162,
+   "end": "отказывает семье ради любви",
+   "irreversible": 83162,
+   "evidence": [
+    59835,
+    79737,
+    82077,
+    83161,
+    83162
+   ],
+   "power": 83162,
+   "origin": 533,
+   "initial_fact": 59835,
+   "permanent_change": "отказывает семье ради любви",
+   "terminal": 83162
+  },
+  "family": "мертвецы",
+  "line": "удерживает → отказывает семье ради любви",
+  "branches": [
+   {
+    "finish": 83162,
+    "step": 3,
+    "decision": 83162
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   83162
+  ],
+  "preview": {
+   "lines": [
+    "Некромантка Ярора подняла из могилы лавочника Ганса и заставила служить себе.",
+    "По приказу Яроры мёртвый Ганс охранял свою дочь.",
+    "Ярора полюбила мертвеца.",
+    "Дочь Ганса Марта попросила Ярору вернуть Ганса в могилу.",
+    "Ярора отказала и заплатила 20 монет, чтобы не расставаться с Гансом."
+   ],
+   "used": [
+    79737,
+    81595,
+    82077,
+    83161,
+    83162
+   ]
+  }
+ },
+ {
+  "no": 4,
+  "key": "25f147c0e0e848ea",
+  "rank": 17,
+  "root": 3969,
+  "witness": 76876,
+  "turn": 76132,
+  "finish": 79624,
+  "hero": 365,
+  "opening": {
+   "job": "лавочник",
+   "event": 3949,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "превращение",
+  "action": "other_body",
+  "contrast": 0,
+  "reason": "change",
+  "setup": 3519,
+  "proof": [
+   3519,
+   3969,
+   76132,
+   76876,
+   79618,
+   79623,
+   79624
+  ],
+  "path": [
+   76876,
+   79618,
+   79623,
+   79624
+  ],
+  "signature": [
+   "превращение",
+   "change",
+   "form_still",
+   "kill"
+  ],
+  "weight": {
+   "turn": 24,
+   "closure": 14,
+   "stake": 0,
+   "decision": 6,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 5.97,
+   "familiar": -6.067
+  },
+  "focus": 76876,
+  "score": 50.903,
+  "seed": 24605,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "лавочник",
+   "opening": 3949,
+   "source": "сам",
+   "decision": "ищет силу",
+   "actor": 3519,
+   "end": "убивает противника",
+   "irreversible": 79624,
+   "evidence": [
+    3519,
+    3521,
+    3969,
+    76876,
+    79617,
+    79618,
+    79623,
+    79624
+   ],
+   "power": 76876,
+   "origin": 365,
+   "initial_fact": 3519,
+   "permanent_change": "убивает противника",
+   "terminal": 79624
+  },
+  "family": "превращение",
+  "line": "ищет силу → убивает противника",
+  "branches": [
+   {
+    "finish": 79624,
+    "step": 3,
+    "decision": 3519
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   79624
+  ],
+  "preview": {
+   "lines": [
+    "Лавочник Гордон согласился на пересадку, и травница пересадила ему железу паука.",
+    "В уплату за это Гордон потерял обоняние, а вскоре стал гигантским пауком.",
+    "Однажды Гордон пощадил наездницу Эльзу, но вскоре опутал её паутиной.",
+    "Эльза вышла на охоту за ним, но Гордон убил её."
+   ],
+   "used": [
+    3519,
+    3520,
+    3969,
+    76132,
+    76876,
+    79618,
+    79624
+   ]
+  }
+ },
+ {
+  "no": 5,
+  "key": "1f955892b130f33a",
+  "rank": 49,
+  "root": 39957,
+  "witness": 86354,
+  "turn": 39955,
+  "finish": 86354,
+  "hero": 444,
+  "opening": {
+   "job": "знахарка",
+   "event": 31849,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "сила песни",
+  "action": "living_song",
+  "contrast": 0,
+  "reason": "memory",
+  "setup": 0,
+  "proof": [
+   39955,
+   39957,
+   42185,
+   86354
+  ],
+  "path": [
+   86354
+  ],
+  "signature": [
+   "сила песни",
+   "memory",
+   "legend_rescue",
+   "legend_rescue"
+  ],
+  "weight": {
+   "turn": 20,
+   "closure": 11,
+   "stake": 8,
+   "decision": 0,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 0.124,
+   "familiar": -10.508
+  },
+  "focus": 86354,
+  "score": 35.616,
+  "seed": 24609,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "знахарка",
+   "opening": 31849,
+   "source": "сам",
+   "decision": "спасает",
+   "actor": 39955,
+   "end": "избегает смерти",
+   "irreversible": 86354,
+   "evidence": [
+    39955,
+    39957,
+    86354
+   ],
+   "power": 86354,
+   "origin": 444,
+   "initial_fact": 39957,
+   "permanent_change": "избегает смерти",
+   "terminal": 86354
+  },
+  "family": "сила песни",
+  "line": "спасает → избегает смерти",
+  "branches": [
+   {
+    "finish": 69113,
+    "step": 3,
+    "decision": 39955
+   },
+   {
+    "finish": 75159,
+    "step": 3,
+    "decision": 39955
+   },
+   {
+    "finish": 86354,
+    "step": 3,
+    "decision": 39955
+   }
+  ],
+  "variants": 3,
+  "endings": [
+   69113,
+   75159,
+   86354
+  ],
+  "preview": {
+   "lines": [
+    "Знахарка Валета вызволила из плена мужа.",
+    "Пока жила песня об этом подвиге, даже старость могла отступить.",
+    "Через 35 лет Валета умирала от старости.",
+    "Но песню помнили ещё 17 человек, и теперь уже она спасла Валету."
+   ],
+   "used": [
+    7659,
+    39955,
+    39957,
+    42185,
+    86354
+   ]
+  }
+ },
+ {
+  "no": 6,
+  "key": "9fab5f7e984cffdc",
+  "rank": 5,
+  "root": 45309,
+  "witness": 45673,
+  "turn": 721,
+  "finish": 46084,
+  "hero": 24,
+  "opening": {
+   "job": "алхимичка",
+   "event": 721,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "проклятие",
+  "action": "compulsion",
+  "contrast": 0,
+  "reason": "change",
+  "setup": 45305,
+  "proof": [
+   721,
+   45305,
+   45308,
+   45309,
+   45673,
+   45674,
+   46082,
+   46083,
+   46084
+  ],
+  "path": [
+   45673,
+   45674,
+   46082,
+   46083,
+   46084
+  ],
+  "signature": [
+   "проклятие",
+   "change",
+   "harm_choice/beast",
+   "kill"
+  ],
+  "weight": {
+   "turn": 24,
+   "closure": 14,
+   "stake": 8,
+   "decision": 6,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 5.97,
+   "familiar": -3.744
+  },
+  "focus": 45673,
+  "score": 61.226,
+  "seed": 24612,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "алхимичка",
+   "opening": 721,
+   "source": "сам",
+   "decision": "выбирает месть",
+   "actor": 45304,
+   "end": "убивает близкого",
+   "irreversible": 46084,
+   "evidence": [
+    45300,
+    45303,
+    45304,
+    45305,
+    45308,
+    45309,
+    45673,
+    45674,
+    46082,
+    46083,
+    46084
+   ],
+   "power": 45673,
+   "origin": 24,
+   "initial_fact": 45305,
+   "permanent_change": "убивает близкого",
+   "terminal": 46084
+  },
+  "family": "проклятие",
+  "line": "выбирает месть → убивает близкого",
+  "branches": [
+   {
+    "finish": 46084,
+    "step": 3,
+    "decision": 45304
+   },
+   {
+    "finish": 45801,
+    "step": 1,
+    "decision": 45304
+   },
+   {
+    "finish": 45867,
+    "step": 1,
+    "decision": 45304
+   },
+   {
+    "finish": 46004,
+    "step": 1,
+    "decision": 45304
+   }
+  ],
+  "variants": 4,
+  "endings": [
+   45801,
+   45867,
+   46004,
+   46084
+  ],
+  "preview": {
+   "lines": [
+    "Алхимичка Алла убила оборотня, отомстив за нападение на мужа, и проклятие перешло на неё.",
+    "В полнолуние Алла обернулась волком и набросилась на мужа Элиса.",
+    "Элис попытался отомстить, но в схватке Алла убила его."
+   ],
+   "used": [
+    721,
+    45161,
+    45163,
+    45304,
+    45305,
+    45308,
+    45309,
+    45673,
+    46084
+   ]
+  }
+ },
+ {
+  "no": 7,
+  "key": "5bce804e4f5c23a7",
+  "rank": 11,
+  "root": 6365,
+  "witness": 99270,
+  "turn": 5807,
+  "finish": 99270,
+  "hero": 150,
+  "opening": {
+   "job": "волшебница",
+   "event": 5807,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "превращение",
+  "action": "other_body",
+  "contrast": 0,
+  "reason": "old_deed",
+  "setup": 0,
+  "proof": [
+   5807,
+   5920,
+   6365,
+   99270
+  ],
+  "path": [
+   99270
+  ],
+  "signature": [
+   "превращение",
+   "old_deed",
+   "form_life",
+   "form_life"
+  ],
+  "weight": {
+   "turn": 30,
+   "closure": 14,
+   "stake": 0,
+   "decision": 0,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 5.97,
+   "familiar": -0.51
+  },
+  "focus": 99270,
+  "score": 56.46,
+  "seed": 24611,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "некромант",
+   "opening": 5807,
+   "source": "сам",
+   "decision": "подчиняет",
+   "actor": 5920,
+   "end": "избегает смерти",
+   "irreversible": 99270,
+   "evidence": [
+    5797,
+    5800,
+    5805,
+    5807,
+    5920,
+    5964,
+    6365,
+    99270
+   ],
+   "power": 99270,
+   "origin": 150,
+   "initial_fact": 6365,
+   "permanent_change": "избегает смерти",
+   "terminal": 99270
+  },
+  "family": "превращение",
+  "line": "подчиняет → избегает смерти",
+  "branches": [
+   {
+    "finish": 99270,
+    "step": 3,
+    "decision": 5920
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   99270
+  ],
+  "preview": {
+   "lines": [
+    "Некромантка Ленора убила плотника Ганса, а потом подняла его из могилы.",
+    "Ленора стала личом и связала свою жизнь с мертвецами первого войска.",
+    "Через 48 лет за Ленорой пришла старость.",
+    "Вместо Леноры в прах рассыпался Ганс — последний из тех, кто хранил её жизнь."
+   ],
+   "used": [
+    5807,
+    5920,
+    6365,
+    99270
+   ]
+  }
+ },
+ {
+  "no": 8,
+  "key": "5601e9a25bf1a461",
+  "rank": 40,
+  "root": 61701,
+  "witness": 64117,
+  "turn": 52480,
+  "finish": 64117,
+  "hero": 587,
+  "opening": {
+   "job": "охотница",
+   "event": 52480,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "живая реликвия",
+  "action": "own_will",
+  "contrast": 0,
+  "reason": "return",
+  "setup": 0,
+  "proof": [
+   52480,
+   61701,
+   64112,
+   64116,
+   64117
+  ],
+  "path": [
+   64117
+  ],
+  "signature": [
+   "живая реликвия",
+   "return",
+   "relic_will",
+   "relic_will"
+  ],
+  "weight": {
+   "turn": 19,
+   "closure": 11,
+   "stake": 8,
+   "decision": 0,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 0.971,
+   "familiar": -3.51
+  },
+  "focus": 64117,
+  "score": 42.461,
+  "seed": 24618,
+  "agency_switch": true,
+  "step": 3,
+  "arc": {
+   "start": "охотница",
+   "opening": 52480,
+   "source": "близкий",
+   "decision": "нападает",
+   "actor": 64112,
+   "end": "не может убить близкого",
+   "irreversible": 64117,
+   "evidence": [
+    61701,
+    64109,
+    64112,
+    64116,
+    64117
+   ],
+   "power": 64117,
+   "origin": 271,
+   "initial_fact": 61701,
+   "permanent_change": "не может убить близкого",
+   "terminal": 64117
+  },
+  "family": "живая реликвия",
+  "line": "нападает → не может убить близкого",
+  "branches": [
+   {
+    "finish": 64117,
+    "step": 3,
+    "decision": 64112
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   64117
+  ],
+  "old_gap": "AttributeError 'NoneType' object has no attribute 'refs'",
+  "preview": {
+   "lines": [
+    "Охотница Эльза вышла замуж за чародея Урга.",
+    "Когда Ург начал поднимать мертвецов, Эльза поклялась остановить его.",
+    "Эльза одолела мужа.",
+    "Но посох «Волчий зуб» сам отбил смертельный удар и умолк.",
+    "Ург остался в живых."
+   ],
+   "used": [
+    52480,
+    61701,
+    62484,
+    63443,
+    63444,
+    64112,
+    64116,
+    64117
+   ]
+  }
+ },
+ {
+  "no": 9,
+  "key": "80a97cdf4780374f",
+  "rank": 35,
+  "root": 88876,
+  "witness": 88890,
+  "turn": 40224,
+  "finish": 88890,
+  "hero": 231,
+  "opening": {
+   "job": "воин",
+   "event": 40224,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "поднятие из могилы",
+  "action": "binding",
+  "contrast": 0,
+  "reason": "return",
+  "setup": 43876,
+  "proof": [
+   40224,
+   43876,
+   88876,
+   88889,
+   88890
+  ],
+  "path": [
+   88890
+  ],
+  "signature": [
+   "поднятие из могилы",
+   "return",
+   "rest_granted",
+   "rest_granted"
+  ],
+  "weight": {
+   "turn": 30,
+   "closure": 11,
+   "stake": 0,
+   "decision": 0,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 1.951,
+   "familiar": -5.499
+  },
+  "focus": 88890,
+  "score": 44.452,
+  "seed": 24619,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "воин",
+   "opening": 40224,
+   "source": "враг",
+   "decision": "просит отпустить",
+   "actor": 88889,
+   "end": "возвращает близкому покой",
+   "irreversible": 88890,
+   "evidence": [
+    43876,
+    88876,
+    88889,
+    88890
+   ],
+   "power": 88890,
+   "origin": 23,
+   "initial_fact": 43876,
+   "permanent_change": "возвращает близкому покой",
+   "terminal": 88890
+  },
+  "family": "мертвецы",
+  "line": "просит отпустить → возвращает близкому покой",
+  "branches": [
+   {
+    "finish": 88890,
+    "step": 3,
+    "decision": 88889
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   88890
+  ],
+  "preview": {
+   "lines": [
+    "Воин Келмир просился на службу к Егору, но его не взяли.",
+    "Через 32 года некромант Егор поднял из могилы мать Келмира и заставил служить себе.",
+    "Теперь Келмир пришёл к нему с другой просьбой — отпустить мать на покой.",
+    "Егор на этот раз согласился."
+   ],
+   "used": [
+    40224,
+    88876,
+    88889,
+    88890
+   ]
+  }
+ },
+ {
+  "no": 10,
+  "key": "8a3f38ec3e835b41",
+  "rank": 54,
+  "root": 120058,
+  "witness": 139052,
+  "turn": 120057,
+  "finish": 139052,
+  "hero": 746,
+  "opening": {
+   "job": "певец",
+   "event": 119290,
+   "role": "resident"
+  },
+  "fallback": false,
+  "kind": "сила песни",
+  "action": "living_song",
+  "contrast": 0,
+  "reason": "memory",
+  "setup": 0,
+  "proof": [
+   120057,
+   120058,
+   129713,
+   139043,
+   139051,
+   139052
+  ],
+  "path": [
+   139052
+  ],
+  "signature": [
+   "сила песни",
+   "memory",
+   "legend_rescue",
+   "legend_rescue"
+  ],
+  "weight": {
+   "turn": 20,
+   "closure": 11,
+   "stake": 8,
+   "decision": 0,
+   "continuity": 7,
+   "echo": 0,
+   "exact": 0,
+   "weak": 0,
+   "surprise": 0.124,
+   "familiar": -10.508
+  },
+  "focus": 139052,
+  "score": 35.616,
+  "seed": 24604,
+  "agency_switch": false,
+  "step": 3,
+  "arc": {
+   "start": "певец",
+   "opening": 119290,
+   "source": "сам",
+   "decision": "совершает подвиг",
+   "actor": 120057,
+   "end": "избегает смерти",
+   "irreversible": 139052,
+   "evidence": [
+    120057,
+    120058,
+    139043,
+    139051,
+    139052
+   ],
+   "power": 139052,
+   "origin": 746,
+   "initial_fact": 120058,
+   "permanent_change": "избегает смерти",
+   "terminal": 139052
+  },
+  "family": "сила песни",
+  "line": "совершает подвиг → избегает смерти",
+  "branches": [
+   {
+    "finish": 139052,
+    "step": 3,
+    "decision": 120057
+   }
+  ],
+  "variants": 1,
+  "endings": [
+   139052
+  ],
+  "preview": {
+   "lines": [
+    "Певец Торан сумел открыть секрет вечной молодости.",
+    "О подвиге сложили песню, способную отвести смертельный удар.",
+    "Через 14 лет Торан проиграл бой во время набега, и ему грозила смерть.",
+    "Среди тех, кто всё ещё помнил песню, была его жена Келана, и Торан остался в живых."
+   ],
+   "used": [
+    120057,
+    120058,
+    129071,
+    129713,
+    139051,
+    139052
+   ]
+  }
+ }
+]

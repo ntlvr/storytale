@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хроники · Круг 24.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#282825;font:16px/1.5 system-ui,sans-serif}
+main{max-width:830px;margin:4vh auto;padding:0 22px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cfc8b8;padding:12px 0}header b{font:normal 26px Georgia,serif}small,#status{color:#645f55;font-size:14px}
+button,select,textarea{font:inherit;color:inherit;background:#fffdf8;border:1px solid #b9b2a3;border-radius:7px;padding:9px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:#176052}button:disabled{opacity:.42;cursor:auto}button:focus-visible,textarea:focus,select:focus{outline:3px solid #bdd4c8}
+nav{margin:22px 0 30px;flex-wrap:nowrap;gap:6px}nav button{flex:1;padding:7px 0;min-width:0}nav button.done{box-shadow:inset 0 -4px #548b79}
+nav button.current,button[aria-pressed=true],#export{background:#154e44;color:white;border-color:#154e44}
+h1{font:600 14px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#805134}article{font:24px/1.54 Georgia,serif;min-height:200px;margin:0 0 24px;text-wrap:pretty}
+section{border-top:1px solid #cfc8b8;padding:18px 0}section .row{justify-content:flex-start;margin:10px 0}textarea{display:block;width:100%;resize:vertical;margin:12px 0;cursor:text}
+footer{margin-bottom:26px}#similar{font-size:15px}#votes button{flex:1}
+@media(max-width:600px){main{padding:0 14px;margin-top:2vh}article{font-size:21px;min-height:auto}nav{gap:3px;margin-bottom:22px}button{padding:8px;font-size:14px}#export{order:3;width:100%}}
+</style></head>
+<body><main>
+<header><b>Хроники <small> / 24.1</small></b><span id="status" aria-live="polite"></span></header>
+<nav id="nav" aria-label="Истории"></nav>
+<h1 id="title"></h1><article id="story"></article>
+<section>
+<strong>Было ощущение, что эту историю ты уже читал?</strong>
+<div class="row" id="votes"><button data-v="different">Нет, другая</button><button data-v="similar">Да, похожа</button><button data-v="unsure">Не уверен</button></div>
+<label id="similar">На какую похожа? <select id="other"></select></label>
+<textarea rows="2" id="note" aria-label="Комментарий" placeholder="Что повторяется или чем зацепила? Необязательно"></textarea>
+<small id="storage">Можно вернуться к любой истории и изменить ответ. Ответы сохраняются в этом браузере.</small>
+</section>
+<footer><button id="back">← Назад</button><button id="export">Скачать ответы</button><button id="next">Дальше →</button></footer>
+</main>
+<script>
+const stories=__STORIES__, N=stories.length, $=id=>document.getElementById(id);
+const storageKey='hroniki-24.1-'+stories.map(x=>x.key).join('-');
+let current=0,answers=stories.map(s=>({key:s.key,vote:null,other:null,note:''}));
+function snapshot(){return {round:'24.1',current,reviewed:answers.filter(s=>s.vote).length,answers}}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(snapshot()))}
+ catch(e){$('storage').textContent='Браузер не сохраняет ответы. Скачай их перед закрытием страницы.'}
+}
+function refresh(){
+ const a=answers[current];
+ $('status').textContent='Ответов '+snapshot().reviewed+' из '+N;
+ [...$('nav').children].forEach((b,i)=>{b.className=(current===i?'current ':'')+(answers[i].vote?'done':'')});
+ for(const b of $('votes').children)b.setAttribute('aria-pressed',String(b.dataset.v===a.vote));
+ $('similar').hidden=a.vote!=='similar';
+}
+function openStory(i){
+ if(i<0||i>=N)return;
+ current=i;
+ $('title').textContent='История '+(i+1)+' из '+N;
+ $('story').textContent=stories[i].text;
+ $('back').disabled=i===0;$('next').disabled=i===N-1;
+ $('other').replaceChildren(new Option('Не указывать',''));
+ stories.forEach((_,j)=>{if(j!==i)$('other').add(new Option('История '+(j+1),String(j+1)))});
+ $('other').value=answers[i].other||'';$('note').value=answers[i].note;
+ refresh();save()
+}
+stories.forEach((_,i)=>{let b=document.createElement('button');b.textContent=i+1;b.onclick=()=>openStory(i);$('nav').append(b)});
+for(const b of $('votes').children)b.onclick=()=>{
+ const a=answers[current];a.vote=a.vote===b.dataset.v?null:b.dataset.v;
+ if(a.vote!=='similar'){a.other=null;$('other').value=''}
+ refresh();save()
+};
+$('note').oninput=()=>{answers[current].note=$('note').value;save()};
+$('other').onchange=()=>{answers[current].other=Number($('other').value)||null;save()};
+$('back').onclick=()=>openStory(current-1);$('next').onclick=()=>openStory(current+1);
+function download(){const d=snapshot();return {name:'PV-24-1-'+d.reviewed+'-of-'+N+'.json',body:JSON.stringify(d,null,2)}}
+$('export').onclick=()=>{
+ const f=download(),link=document.createElement('a');link.href=URL.createObjectURL(new Blob([f.body],{type:'application/json'}));
+ link.download=f.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+try{const x=JSON.parse(localStorage.getItem(storageKey));if(x&&x.round==='24.1'&&x.answers.length===N&&stories.every((s,i)=>s.key===x.answers[i].key)){answers=x.answers;current=x.current}}catch(e){}
+openStory(current)
+</script></body></html>

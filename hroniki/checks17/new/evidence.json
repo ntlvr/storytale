@@ -1,0 +1,4469 @@
+[
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 763,
+        "hero_name": "Галор",
+        "cards": [
+          {
+            "id": 81680,
+            "year": 49,
+            "text": "У травника Галора умер отец — вор Тирид.",
+            "mentions": [
+              [
+                11,
+                17,
+                763
+              ],
+              [
+                34,
+                39,
+                467
+              ]
+            ],
+            "sources": [
+              81680
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 102965,
+            "year": 67,
+            "text": "Восемнадцать лет спустя Галор решился спуститься в царство мёртвых за душой Тирида.",
+            "mentions": [
+              [
+                24,
+                29,
+                763
+              ],
+              [
+                76,
+                82,
+                467
+              ]
+            ],
+            "sources": [
+              102965
+            ]
+          },
+          {
+            "id": 103451,
+            "year": 67,
+            "text": "Галор вернул душу Тирида в мир живых.",
+            "mentions": [
+              [
+                0,
+                5,
+                763
+              ],
+              [
+                18,
+                24,
+                467
+              ]
+            ],
+            "sources": [
+              103451
+            ]
+          },
+          {
+            "id": 103452,
+            "year": 67,
+            "text": "За это Галор отдал зрение.",
+            "mentions": [
+              [
+                7,
+                12,
+                763
+              ]
+            ],
+            "sources": [
+              103450,
+              103452
+            ]
+          },
+          {
+            "id": 111063,
+            "year": 72,
+            "text": "Четыре года спустя некромантка Оряна подняла из могилы ещё одного бойца для своего войска.",
+            "mentions": [
+              [
+                31,
+                36,
+                743
+              ]
+            ],
+            "sources": [
+              111063
+            ]
+          },
+          {
+            "id": 111987,
+            "year": 73,
+            "text": "Чтобы остановить войско мёртвых, слепой Галор вызвал Оряну на бой.",
+            "mentions": [
+              [
+                40,
+                45,
+                763
+              ],
+              [
+                53,
+                58,
+                743
+              ]
+            ],
+            "sources": [
+              111063,
+              111741,
+              111742,
+              111987
+            ]
+          },
+          {
+            "id": 111991,
+            "year": 73,
+            "text": "В бою Галору помог дух отца, но верх взяла Оряна.",
+            "mentions": [
+              [
+                6,
+                12,
+                763
+              ],
+              [
+                43,
+                48,
+                743
+              ]
+            ],
+            "sources": [
+              81680,
+              103451,
+              111991
+            ]
+          },
+          {
+            "id": 111992,
+            "year": 73,
+            "text": "Оряна убила Галора.",
+            "mentions": [
+              [
+                0,
+                5,
+                743
+              ],
+              [
+                12,
+                18,
+                763
+              ]
+            ],
+            "sources": [
+              111992
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          467,
+          743,
+          763
+        ],
+        "plot": [
+          81680,
+          102965,
+          103451,
+          103452,
+          111063,
+          111987,
+          111991,
+          111992
+        ],
+        "closing": [
+          111992
+        ],
+        "intro": "У травника Галора умер отец — вор Тирид.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "467": {
+          "name": "Тирид",
+          "parents": [
+            465,
+            466
+          ],
+          "role": "вор",
+          "female": false,
+          "death": 81680
+        },
+        "763": {
+          "name": "Галор",
+          "parents": [
+            12,
+            467
+          ],
+          "role": "травник",
+          "female": false,
+          "death": 111992
+        },
+        "743": {
+          "name": "Оряна",
+          "parents": [
+            404,
+            315
+          ],
+          "role": "колдунья",
+          "female": true,
+          "death": 0
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "81680": {
+          "id": 81680,
+          "t": 192,
+          "loc": 16,
+          "kind": "natural",
+          "a": 467,
+          "b": 0,
+          "c": 0,
+          "why": "age",
+          "refs": {},
+          "delta": {
+            "dead": 467
+          },
+          "affected": [],
+          "day": 17280
+        },
+        "102965": {
+          "id": 102965,
+          "t": 265,
+          "loc": 24,
+          "kind": "vow",
+          "a": 763,
+          "b": 467,
+          "c": 0,
+          "why": "epic",
+          "refs": {
+            "102964": "cause"
+          },
+          "delta": {
+            "drive": "family",
+            "feat": "underworld",
+            "value": 80,
+            "ruin": 16,
+            "intensity": 97,
+            "age": 39,
+            "coins": 311,
+            "rank": 100,
+            "impressions": 1
+          },
+          "affected": [],
+          "day": 23850
+        },
+        "103450": {
+          "id": 103450,
+          "t": 266,
+          "loc": 16,
+          "kind": "epic_oath",
+          "a": 763,
+          "b": 0,
+          "c": 0,
+          "why": "epic",
+          "refs": {
+            "103449": "result",
+            "102965": "vow"
+          },
+          "delta": {
+            "feat": "underworld",
+            "place": 16
+          },
+          "affected": [],
+          "day": 23970
+        },
+        "103451": {
+          "id": 103451,
+          "t": 266,
+          "loc": 16,
+          "kind": "soul_return",
+          "a": 763,
+          "b": 467,
+          "c": 0,
+          "why": "epic",
+          "refs": {
+            "81680": "dead",
+            "102965": "vow",
+            "103450": "previous"
+          },
+          "delta": {
+            "feat": "underworld",
+            "past": {
+              "person": 467,
+              "trade": "scout",
+              "rank": 100,
+              "family": [
+                465,
+                466,
+                590,
+                747,
+                759,
+                763,
+                771,
+                12
+              ],
+              "spouse": 12,
+              "children": [
+                590,
+                747,
+                759,
+                763,
+                771
+              ],
+              "friends": [
+                466,
+                12,
+                468,
+                176
+              ],
+              "grudges": {
+                "299": 41402,
+                "295": 56643
+              },
+              "killer": 0,
+              "vow": 0,
+              "benefactors": {
+                "176": 68212
+              },
+              "death": 81680
+            },
+            "form": "ghost"
+          },
+          "affected": [],
+          "day": 23970
+        },
+        "103452": {
+          "id": 103452,
+          "t": 266,
+          "loc": 16,
+          "kind": "maim",
+          "a": 763,
+          "b": 0,
+          "c": 0,
+          "why": "epic",
+          "refs": {
+            "103450": "cause",
+            "102965": "vow",
+            "103451": "previous"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 23970
+        },
+        "111063": {
+          "id": 111063,
+          "t": 285,
+          "loc": 13,
+          "kind": "dead_rise",
+          "a": 743,
+          "b": 482,
+          "c": 0,
+          "why": "necromancer",
+          "refs": {
+            "21147": "dead",
+            "102941": "origin"
+          },
+          "delta": {
+            "army": 17,
+            "past": {
+              "person": 482,
+              "trade": "food",
+              "rank": 77,
+              "family": [
+                483,
+                484
+              ],
+              "spouse": 0,
+              "children": [
+                483,
+                484
+              ],
+              "friends": [
+                484,
+                482,
+                61
+              ],
+              "grudges": {
+                "123": 8993,
+                "61": 21147
+              },
+              "killer": 61,
+              "vow": 0,
+              "benefactors": {
+                "61": 16408
+              },
+              "death": 21147
+            },
+            "form": "legion"
+          },
+          "affected": [],
+          "day": 25650
+        },
+        "111741": {
+          "id": 111741,
+          "t": 287,
+          "loc": 16,
+          "kind": "epic_call",
+          "a": 763,
+          "b": 743,
+          "c": 0,
+          "why": "necromancer",
+          "refs": {
+            "111063": "origin"
+          },
+          "delta": {
+            "feat": "necromancer",
+            "place": 13
+          },
+          "affected": [],
+          "day": 25830
+        },
+        "111742": {
+          "id": 111742,
+          "t": 287,
+          "loc": 16,
+          "kind": "vow",
+          "a": 763,
+          "b": 743,
+          "c": 0,
+          "why": "epic",
+          "refs": {
+            "111741": "cause"
+          },
+          "delta": {
+            "drive": "justice",
+            "feat": "necromancer",
+            "value": 60,
+            "ruin": 13,
+            "intensity": 95,
+            "age": 44,
+            "coins": 600,
+            "rank": 100,
+            "impressions": 1
+          },
+          "affected": [],
+          "day": 25830
+        },
+        "111987": {
+          "id": 111987,
+          "t": 288,
+          "loc": 13,
+          "kind": "attack",
+          "a": 763,
+          "b": 743,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "111742": "vow",
+            "111986": "decision"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 25920
+        },
+        "111991": {
+          "id": 111991,
+          "t": 288,
+          "loc": 13,
+          "kind": "win",
+          "a": 743,
+          "b": 763,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "111987": "contest",
+            "111988": "support",
+            "90513": "training",
+            "62334": "kit",
+            "103819": "kit",
+            "90491": "kit",
+            "103452": "injury",
+            "103451": "spirit",
+            "81035": "training",
+            "78422": "kit",
+            "102655": "training",
+            "82490": "kit",
+            "108694": "kit",
+            "106606": "practice",
+            "111063": "army",
+            "109022": "training",
+            "104802": "body",
+            "98822": "training",
+            "89835": "injury",
+            "107179": "training",
+            "111989": "training",
+            "111990": "training"
+          },
+          "delta": {
+            "left": 9.113125,
+            "right": 43.276233600000005,
+            "probability": 0.042461186801963424,
+            "roll": 0.5071749864178269,
+            "attacker": 763,
+            "winner": 743,
+            "hits": [
+              {
+                "actor": 763,
+                "target": 743,
+                "damage": "physical",
+                "attack": 10.05,
+                "lot": 0,
+                "weapon": "лук",
+                "quality": 4,
+                "armor": "мантия",
+                "defense": 3,
+                "resist": 0.0375,
+                "block": 0.5599999999999999,
+                "net": 9.113125,
+                "relic_attack": 62334
+              },
+              {
+                "actor": 743,
+                "target": 763,
+                "damage": "physical",
+                "attack": 39.5,
+                "lot": 0,
+                "weapon": "меч",
+                "quality": 3,
+                "armor": "кольчуга",
+                "defense": 2,
+                "resist": 0.09920000000000001,
+                "block": 0,
+                "net": 35.5816
+              },
+              {
+                "actor": 779,
+                "target": 763,
+                "damage": "physical",
+                "attack": 8.542,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "кольчуга",
+                "defense": 2,
+                "resist": 0.09920000000000001,
+                "block": 0,
+                "net": 7.6946336
+              }
+            ]
+          },
+          "affected": [],
+          "day": 25920
+        },
+        "111992": {
+          "id": 111992,
+          "t": 288,
+          "loc": 13,
+          "kind": "kill",
+          "a": 743,
+          "b": 763,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "111991": "blow"
+          },
+          "delta": {
+            "dead": 763
+          },
+          "affected": [],
+          "day": 25920
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 268,
+        "hero_name": "Инга",
+        "cards": [
+          {
+            "id": 52151,
+            "year": 29,
+            "text": "Некромант Валом поднял из могилы охотницу Анну и заставил служить себе.",
+            "mentions": [
+              [
+                10,
+                15,
+                463
+              ],
+              [
+                42,
+                46,
+                266
+              ]
+            ],
+            "sources": [
+              52151
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 52152,
+            "year": 29,
+            "text": "Всадница Инга узнала в покойнице мать и в ужасе отшатнулась.",
+            "mentions": [
+              [
+                9,
+                13,
+                268
+              ]
+            ],
+            "sources": [
+              45571,
+              52151,
+              52152
+            ]
+          },
+          {
+            "id": 52690,
+            "year": 30,
+            "text": "Во время войны Анна взяла под защиту Ингу.",
+            "mentions": [
+              [
+                15,
+                19,
+                266
+              ],
+              [
+                37,
+                41,
+                268
+              ]
+            ],
+            "sources": [
+              48401,
+              52690
+            ]
+          },
+          {
+            "id": 53912,
+            "year": 30,
+            "text": "Во время войны Анна взяла под защиту следопыта Дордана.",
+            "mentions": [
+              [
+                15,
+                19,
+                266
+              ],
+              [
+                47,
+                54,
+                171
+              ]
+            ],
+            "sources": [
+              48401,
+              53912
+            ]
+          },
+          {
+            "id": 55503,
+            "year": 31,
+            "text": "Инга попросила Валома отпустить мать на покой.",
+            "mentions": [
+              [
+                0,
+                4,
+                268
+              ],
+              [
+                15,
+                21,
+                463
+              ]
+            ],
+            "sources": [
+              45571,
+              52151,
+              55503
+            ]
+          },
+          {
+            "id": 55504,
+            "year": 31,
+            "text": "А Дордан в благодарность за защиту попросил оставить Анну в деревне.",
+            "mentions": [
+              [
+                2,
+                8,
+                171
+              ],
+              [
+                53,
+                57,
+                266
+              ]
+            ],
+            "sources": [
+              53912,
+              55504
+            ]
+          },
+          {
+            "id": 55505,
+            "year": 31,
+            "text": "Валом уступил Инге и снял заклятие.",
+            "mentions": [
+              [
+                0,
+                5,
+                463
+              ],
+              [
+                14,
+                18,
+                268
+              ]
+            ],
+            "sources": [
+              55505
+            ]
+          },
+          {
+            "id": 55506,
+            "year": 31,
+            "text": "Анну похоронили. Так Инга лишилась своей защитницы.",
+            "mentions": [
+              [
+                0,
+                4,
+                266
+              ],
+              [
+                21,
+                25,
+                268
+              ]
+            ],
+            "sources": [
+              55506
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          171,
+          266,
+          268,
+          463
+        ],
+        "plot": [
+          52151,
+          52152,
+          52690,
+          53912,
+          55503,
+          55504,
+          55505,
+          55506
+        ],
+        "closing": [
+          55506
+        ],
+        "intro": "Некромант Валом поднял из могилы охотницу Анну и заставил служить себе.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "266": {
+          "name": "Анна",
+          "parents": [],
+          "role": "охотница",
+          "female": true,
+          "death": 45571
+        },
+        "171": {
+          "name": "Дордан",
+          "parents": [
+            169,
+            170
+          ],
+          "role": "следопыт",
+          "female": false,
+          "death": 71114
+        },
+        "268": {
+          "name": "Инга",
+          "parents": [
+            265,
+            266
+          ],
+          "role": "всадница",
+          "female": true,
+          "death": 87459
+        },
+        "463": {
+          "name": "Валом",
+          "parents": [
+            461,
+            462
+          ],
+          "role": "лекарь",
+          "female": false,
+          "death": 82909
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "45571": {
+          "id": 45571,
+          "t": 96,
+          "loc": 16,
+          "kind": "natural",
+          "a": 266,
+          "b": 0,
+          "c": 0,
+          "why": "age",
+          "refs": {},
+          "delta": {
+            "dead": 266
+          },
+          "affected": [],
+          "day": 8640
+        },
+        "48401": {
+          "id": 48401,
+          "t": 104,
+          "loc": 24,
+          "kind": "war",
+          "a": 295,
+          "b": 368,
+          "c": 0,
+          "why": "land",
+          "refs": {
+            "33350": "title",
+            "44413": "title"
+          },
+          "delta": {
+            "term": 18,
+            "realm": 4
+          },
+          "affected": [],
+          "day": 9360
+        },
+        "52151": {
+          "id": 52151,
+          "t": 114,
+          "loc": 16,
+          "kind": "bind_body",
+          "a": 463,
+          "b": 266,
+          "c": 0,
+          "why": "service",
+          "refs": {
+            "45571": "dead",
+            "48401": "need",
+            "40345": "practice"
+          },
+          "delta": {
+            "trade": "hunting",
+            "rank": 100,
+            "cost": 10,
+            "force": 4,
+            "past": {
+              "person": 266,
+              "trade": "hunting",
+              "rank": 100,
+              "family": [
+                267,
+                268,
+                265
+              ],
+              "spouse": 265,
+              "children": [
+                267,
+                268
+              ],
+              "friends": [],
+              "grudges": {
+                "307": 7912
+              },
+              "killer": 0,
+              "vow": 0,
+              "benefactors": {},
+              "death": 45571
+            },
+            "form": "risen"
+          },
+          "affected": [],
+          "day": 10260
+        },
+        "52152": {
+          "id": 52152,
+          "t": 114,
+          "loc": 16,
+          "kind": "recoil",
+          "a": 266,
+          "b": 268,
+          "c": 0,
+          "why": "risen",
+          "refs": {
+            "52151": "identity"
+          },
+          "delta": {
+            "identity": 52151,
+            "person": 266,
+            "relation": "child"
+          },
+          "affected": [],
+          "day": 10260
+        },
+        "52690": {
+          "id": 52690,
+          "t": 116,
+          "loc": 16,
+          "kind": "magic_work",
+          "a": 463,
+          "b": 266,
+          "c": 268,
+          "why": "guard",
+          "refs": {
+            "48401": "need",
+            "52151": "source"
+          },
+          "delta": {
+            "team": [
+              {
+                "worker": 266,
+                "owner": 463,
+                "kind": "dead",
+                "name": "",
+                "powers": {
+                  "force": 4,
+                  "hunting": 100
+                },
+                "source": 52151,
+                "spent": 0,
+                "wage": 0,
+                "old": ""
+              }
+            ],
+            "powers": {
+              "force": 4,
+              "hunting": 100
+            },
+            "score": 159,
+            "urgency": 90,
+            "alternatives": {
+              "farm": 85,
+              "guard": 159
+            },
+            "price": 0,
+            "bonus": 4,
+            "memory_score": 54
+          },
+          "affected": [],
+          "day": 10440
+        },
+        "53912": {
+          "id": 53912,
+          "t": 118,
+          "loc": 16,
+          "kind": "magic_work",
+          "a": 463,
+          "b": 266,
+          "c": 171,
+          "why": "guard",
+          "refs": {
+            "48401": "need",
+            "52151": "source",
+            "52690": "assignment"
+          },
+          "delta": {
+            "team": [
+              {
+                "worker": 266,
+                "owner": 463,
+                "kind": "dead",
+                "name": "",
+                "powers": {
+                  "force": 4,
+                  "hunting": 100
+                },
+                "source": 52151,
+                "spent": 0,
+                "wage": 0,
+                "old": "guard"
+              }
+            ],
+            "powers": {
+              "force": 4,
+              "hunting": 100
+            },
+            "score": 105,
+            "urgency": 90,
+            "alternatives": {
+              "guard": 105
+            },
+            "price": 0,
+            "bonus": 4,
+            "memory_score": 0
+          },
+          "affected": [],
+          "day": 10620
+        },
+        "55503": {
+          "id": 55503,
+          "t": 122,
+          "loc": 16,
+          "kind": "ask_rest",
+          "a": 268,
+          "b": 266,
+          "c": 463,
+          "why": "risen",
+          "refs": {
+            "52151": "identity",
+            "52152": "evidence"
+          },
+          "delta": {
+            "identity": 52151,
+            "person": 266,
+            "child": true
+          },
+          "affected": [],
+          "day": 10980
+        },
+        "55504": {
+          "id": 55504,
+          "t": 122,
+          "loc": 16,
+          "kind": "village_plea",
+          "a": 171,
+          "b": 266,
+          "c": 268,
+          "why": "risen",
+          "refs": {
+            "52151": "identity",
+            "53912": "evidence",
+            "55503": "petition"
+          },
+          "delta": {
+            "identity": 52151,
+            "person": 266,
+            "support": 1,
+            "trade": "hunting"
+          },
+          "affected": [],
+          "day": 10980
+        },
+        "55505": {
+          "id": 55505,
+          "t": 122,
+          "loc": 16,
+          "kind": "rest_granted",
+          "a": 463,
+          "b": 266,
+          "c": 268,
+          "why": "risen",
+          "refs": {
+            "52151": "identity",
+            "55503": "evidence",
+            "55504": "opposition"
+          },
+          "delta": {
+            "identity": 52151,
+            "person": 266,
+            "mercy": 118,
+            "keep": 79,
+            "paid": 0,
+            "love": 0
+          },
+          "affected": [],
+          "day": 10980
+        },
+        "55506": {
+          "id": 55506,
+          "t": 122,
+          "loc": 16,
+          "kind": "unbound",
+          "a": 463,
+          "b": 266,
+          "c": 0,
+          "why": "rest",
+          "refs": {
+            "52151": "binding",
+            "55505": "cause"
+          },
+          "delta": {
+            "shifts": 4
+          },
+          "affected": [],
+          "day": 10980
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 771,
+        "hero_name": "Эрас",
+        "cards": [
+          {
+            "id": 113271,
+            "year": 73,
+            "text": "Некромантка Оряна подняла из могилы травника Галора и заставила служить себе.",
+            "mentions": [
+              [
+                12,
+                17,
+                743
+              ],
+              [
+                45,
+                51,
+                763
+              ]
+            ],
+            "sources": [
+              113271
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 113272,
+            "year": 73,
+            "text": "Во время войны Галор взял под защиту наездницу Руту.",
+            "mentions": [
+              [
+                15,
+                20,
+                763
+              ],
+              [
+                47,
+                51,
+                571
+              ]
+            ],
+            "sources": [
+              111882,
+              113272
+            ]
+          },
+          {
+            "id": 113278,
+            "year": 73,
+            "text": "Плотник Эрас узнал в мертвеце брата и в ужасе отшатнулся.",
+            "mentions": [
+              [
+                8,
+                12,
+                771
+              ]
+            ],
+            "sources": [
+              111992,
+              113271,
+              113278
+            ]
+          },
+          {
+            "id": 113279,
+            "year": 73,
+            "text": "Эрас попросил Оряну отпустить брата на покой.",
+            "mentions": [
+              [
+                0,
+                4,
+                771
+              ],
+              [
+                14,
+                19,
+                743
+              ]
+            ],
+            "sources": [
+              111992,
+              113271,
+              113279
+            ]
+          },
+          {
+            "id": 113280,
+            "year": 73,
+            "text": "А Рута в благодарность за защиту попросила оставить Галора в деревне.",
+            "mentions": [
+              [
+                2,
+                6,
+                571
+              ],
+              [
+                52,
+                58,
+                763
+              ]
+            ],
+            "sources": [
+              113272,
+              113280
+            ]
+          },
+          {
+            "id": 113281,
+            "year": 73,
+            "text": "Оряна отказала Эрасу. Галор остался на службе.",
+            "mentions": [
+              [
+                0,
+                5,
+                743
+              ],
+              [
+                15,
+                20,
+                771
+              ],
+              [
+                22,
+                27,
+                763
+              ]
+            ],
+            "sources": [
+              113281
+            ]
+          },
+          {
+            "id": 114082,
+            "year": 74,
+            "text": "Во время войны Галор взял под защиту Эраса.",
+            "mentions": [
+              [
+                15,
+                20,
+                763
+              ],
+              [
+                37,
+                42,
+                771
+              ]
+            ],
+            "sources": [
+              111882,
+              114081,
+              114082
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          571,
+          743,
+          763,
+          771
+        ],
+        "plot": [
+          113271,
+          113272,
+          113278,
+          113279,
+          113280,
+          113281,
+          114082
+        ],
+        "closing": [
+          114082
+        ],
+        "intro": "Некромантка Оряна подняла из могилы травника Галора и заставила служить себе.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "771": {
+          "name": "Эрас",
+          "parents": [
+            12,
+            467
+          ],
+          "role": "плотник",
+          "female": false,
+          "death": 0
+        },
+        "571": {
+          "name": "Рута",
+          "parents": [
+            44,
+            143
+          ],
+          "role": "наездница",
+          "female": true,
+          "death": 131632
+        },
+        "763": {
+          "name": "Галор",
+          "parents": [
+            12,
+            467
+          ],
+          "role": "травник",
+          "female": false,
+          "death": 111992
+        },
+        "743": {
+          "name": "Оряна",
+          "parents": [
+            404,
+            315
+          ],
+          "role": "колдунья",
+          "female": true,
+          "death": 0
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "111882": {
+          "id": 111882,
+          "t": 288,
+          "loc": 10,
+          "kind": "war",
+          "a": 598,
+          "b": 571,
+          "c": 0,
+          "why": "land",
+          "refs": {
+            "90399": "title",
+            "111567": "title"
+          },
+          "delta": {
+            "term": 15,
+            "realm": 1
+          },
+          "affected": [],
+          "day": 25920
+        },
+        "111992": {
+          "id": 111992,
+          "t": 288,
+          "loc": 13,
+          "kind": "kill",
+          "a": 743,
+          "b": 763,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "111991": "blow"
+          },
+          "delta": {
+            "dead": 763
+          },
+          "affected": [],
+          "day": 25920
+        },
+        "113271": {
+          "id": 113271,
+          "t": 291,
+          "loc": 13,
+          "kind": "bind_body",
+          "a": 743,
+          "b": 763,
+          "c": 0,
+          "why": "service",
+          "refs": {
+            "111992": "dead",
+            "111882": "need",
+            "100865": "practice"
+          },
+          "delta": {
+            "trade": "medicine",
+            "rank": 100,
+            "cost": 10,
+            "force": 4,
+            "past": {
+              "person": 763,
+              "trade": "medicine",
+              "rank": 100,
+              "family": [
+                12,
+                467,
+                998,
+                1023,
+                739,
+                590,
+                747,
+                759,
+                771
+              ],
+              "spouse": 739,
+              "children": [
+                998,
+                1023
+              ],
+              "friends": [
+                473,
+                581,
+                739,
+                139,
+                704,
+                917,
+                196,
+                467,
+                550
+              ],
+              "grudges": {
+                "423": 78416,
+                "743": 111992,
+                "139": 87046,
+                "758": 82442,
+                "584": 82612,
+                "814": 91025,
+                "772": 91205,
+                "824": 91115,
+                "957": 104194
+              },
+              "killer": 743,
+              "vow": 111742,
+              "benefactors": {
+                "473": 82614,
+                "739": 91207,
+                "704": 91208,
+                "917": 101852,
+                "467": 109768,
+                "196": 106894,
+                "550": 106898
+              },
+              "death": 111992
+            },
+            "form": "risen"
+          },
+          "affected": [],
+          "day": 26190
+        },
+        "113272": {
+          "id": 113272,
+          "t": 291,
+          "loc": 13,
+          "kind": "magic_work",
+          "a": 743,
+          "b": 763,
+          "c": 571,
+          "why": "guard",
+          "refs": {
+            "111882": "need",
+            "113271": "source"
+          },
+          "delta": {
+            "team": [
+              {
+                "worker": 763,
+                "owner": 743,
+                "kind": "dead",
+                "name": "",
+                "powers": {
+                  "force": 4,
+                  "medicine": 100
+                },
+                "source": 113271,
+                "spent": 0,
+                "wage": 0,
+                "old": ""
+              }
+            ],
+            "powers": {
+              "force": 4,
+              "medicine": 100
+            },
+            "score": 119,
+            "urgency": 90,
+            "alternatives": {
+              "mine": 42,
+              "guard": 119
+            },
+            "price": 0,
+            "bonus": 4,
+            "memory_score": 32
+          },
+          "affected": [],
+          "day": 26190
+        },
+        "113278": {
+          "id": 113278,
+          "t": 291,
+          "loc": 13,
+          "kind": "recoil",
+          "a": 763,
+          "b": 771,
+          "c": 0,
+          "why": "risen",
+          "refs": {
+            "113271": "identity",
+            "111742": "memory"
+          },
+          "delta": {
+            "identity": 113271,
+            "person": 763,
+            "relation": "family"
+          },
+          "affected": [],
+          "day": 26190
+        },
+        "113279": {
+          "id": 113279,
+          "t": 291,
+          "loc": 13,
+          "kind": "ask_rest",
+          "a": 771,
+          "b": 763,
+          "c": 743,
+          "why": "risen",
+          "refs": {
+            "113271": "identity",
+            "113278": "evidence",
+            "111742": "memory"
+          },
+          "delta": {
+            "identity": 113271,
+            "person": 763,
+            "child": false
+          },
+          "affected": [],
+          "day": 26190
+        },
+        "113280": {
+          "id": 113280,
+          "t": 291,
+          "loc": 13,
+          "kind": "village_plea",
+          "a": 571,
+          "b": 763,
+          "c": 771,
+          "why": "risen",
+          "refs": {
+            "113271": "identity",
+            "113272": "evidence",
+            "111742": "memory",
+            "113279": "petition"
+          },
+          "delta": {
+            "identity": 113271,
+            "person": 763,
+            "support": 1,
+            "trade": "medicine"
+          },
+          "affected": [],
+          "day": 26190
+        },
+        "113281": {
+          "id": 113281,
+          "t": 291,
+          "loc": 13,
+          "kind": "keep_bound",
+          "a": 743,
+          "b": 763,
+          "c": 771,
+          "why": "risen",
+          "refs": {
+            "113271": "identity",
+            "113279": "evidence",
+            "111742": "memory",
+            "113280": "opposition"
+          },
+          "delta": {
+            "identity": 113271,
+            "person": 763,
+            "mercy": 98,
+            "keep": 104,
+            "paid": 0,
+            "love": 0
+          },
+          "affected": [],
+          "day": 26190
+        },
+        "114081": {
+          "id": 114081,
+          "t": 293,
+          "loc": 13,
+          "kind": "magic_shift",
+          "a": 743,
+          "b": 763,
+          "c": 771,
+          "why": "guard",
+          "refs": {
+            "111882": "need",
+            "113271": "source",
+            "113534": "assignment"
+          },
+          "delta": {
+            "team": [
+              {
+                "worker": 763,
+                "owner": 743,
+                "kind": "dead",
+                "name": "",
+                "powers": {
+                  "force": 4,
+                  "medicine": 100
+                },
+                "source": 113271,
+                "spent": 0,
+                "wage": 0,
+                "old": "mine"
+              }
+            ],
+            "powers": {
+              "force": 4,
+              "medicine": 100
+            },
+            "score": 162,
+            "urgency": 90,
+            "alternatives": {
+              "guard": 162
+            },
+            "price": 0,
+            "bonus": 4,
+            "memory_score": 64
+          },
+          "affected": [],
+          "day": 26370
+        },
+        "114082": {
+          "id": 114082,
+          "t": 293,
+          "loc": 13,
+          "kind": "old_help",
+          "a": 763,
+          "b": 771,
+          "c": 0,
+          "why": "risen",
+          "refs": {
+            "113271": "identity",
+            "114081": "evidence",
+            "111742": "memory"
+          },
+          "delta": {
+            "identity": 113271,
+            "person": 763,
+            "job": "guard",
+            "relation": "family"
+          },
+          "affected": [],
+          "day": 26370
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 363,
+        "hero_name": "Роман",
+        "cards": [
+          {
+            "id": 14860,
+            "year": 7,
+            "text": "Кузнечиха Рита взяла в плен волшебницу Норяну.",
+            "mentions": [
+              [
+                10,
+                14,
+                288
+              ],
+              [
+                39,
+                45,
+                364
+              ]
+            ],
+            "sources": [
+              14855,
+              14859,
+              14860
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 15071,
+            "year": 7,
+            "text": "Лесник Роман поклялся вернуть домой сестру Норяну.",
+            "mentions": [
+              [
+                7,
+                12,
+                363
+              ],
+              [
+                43,
+                49,
+                364
+              ]
+            ],
+            "sources": [
+              15071
+            ]
+          },
+          {
+            "id": 15266,
+            "year": 7,
+            "text": "За год нечеловеческой силы Роман пообещал дьяволу зрение.",
+            "mentions": [
+              [
+                27,
+                32,
+                363
+              ]
+            ],
+            "sources": [
+              15266
+            ]
+          },
+          {
+            "id": 15337,
+            "year": 7,
+            "text": "С дьявольской силой Роман одолел Риту.",
+            "mentions": [
+              [
+                20,
+                25,
+                363
+              ],
+              [
+                33,
+                37,
+                288
+              ]
+            ],
+            "sources": [
+              15337
+            ]
+          },
+          {
+            "id": 15338,
+            "year": 7,
+            "text": "Роман освободил сестру Норяну из плена.",
+            "mentions": [
+              [
+                0,
+                5,
+                363
+              ],
+              [
+                23,
+                29,
+                364
+              ]
+            ],
+            "sources": [
+              15338
+            ]
+          },
+          {
+            "id": 17096,
+            "year": 8,
+            "text": "Когда истёк год, дьявол забрал у Романа зрение.",
+            "mentions": [
+              [
+                33,
+                39,
+                363
+              ]
+            ],
+            "sources": [
+              17095,
+              17096
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          288,
+          363,
+          364
+        ],
+        "plot": [
+          14860,
+          15071,
+          15266,
+          15337,
+          15338,
+          17096
+        ],
+        "closing": [
+          17096
+        ],
+        "intro": "Кузнечиха Рита взяла в плен волшебницу Норяну.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "288": {
+          "name": "Рита",
+          "parents": [
+            285,
+            286
+          ],
+          "role": "кузнечиха",
+          "female": true,
+          "death": 95860
+        },
+        "363": {
+          "name": "Роман",
+          "parents": [
+            361,
+            362
+          ],
+          "role": "лесник",
+          "female": false,
+          "death": 42186
+        },
+        "364": {
+          "name": "Норяна",
+          "parents": [
+            361,
+            362
+          ],
+          "role": "волшебница",
+          "female": true,
+          "death": 75845
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "14855": {
+          "id": 14855,
+          "t": 24,
+          "loc": 21,
+          "kind": "attack",
+          "a": 364,
+          "b": 288,
+          "c": 0,
+          "why": "recover",
+          "refs": {
+            "3394": "motive",
+            "14854": "arrival"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "recover",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 2185
+        },
+        "14859": {
+          "id": 14859,
+          "t": 24,
+          "loc": 21,
+          "kind": "win",
+          "a": 288,
+          "b": 364,
+          "c": 0,
+          "why": "recover",
+          "refs": {
+            "14855": "contest",
+            "14856": "support",
+            "9080": "training",
+            "3393": "training",
+            "14857": "training",
+            "14858": "training"
+          },
+          "delta": {
+            "left": 14.296142857142858,
+            "right": 15.493399999999998,
+            "probability": 0.45987429667573215,
+            "roll": 0.6700995888671657,
+            "attacker": 364,
+            "winner": 288,
+            "hits": [
+              {
+                "actor": 364,
+                "target": 288,
+                "damage": "magic",
+                "attack": 16.357142857142858,
+                "lot": 0,
+                "weapon": "посох",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 0,
+                "resist": 0.126,
+                "block": 0,
+                "net": 14.296142857142858
+              },
+              {
+                "actor": 288,
+                "target": 364,
+                "damage": "physical",
+                "attack": 9.44,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 0,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.35,
+                "net": 8.9484
+              },
+              {
+                "actor": 287,
+                "target": 364,
+                "damage": "physical",
+                "attack": 6.999999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.35,
+                "net": 6.544999999999999
+              }
+            ]
+          },
+          "affected": [],
+          "day": 2185
+        },
+        "14860": {
+          "id": 14860,
+          "t": 24,
+          "loc": 21,
+          "kind": "capture",
+          "a": 288,
+          "b": 364,
+          "c": 0,
+          "why": "recover",
+          "refs": {
+            "14859": "result"
+          },
+          "delta": {
+            "prisoner": 364
+          },
+          "affected": [],
+          "day": 2185
+        },
+        "15071": {
+          "id": 15071,
+          "t": 24,
+          "loc": 24,
+          "kind": "vow",
+          "a": 363,
+          "b": 288,
+          "c": 364,
+          "why": "save",
+          "refs": {
+            "15070": "cause"
+          },
+          "delta": {
+            "drive": "family",
+            "value": 78,
+            "intensity": 94,
+            "impressions": 2,
+            "age": 19,
+            "coins": 52,
+            "rank": 11
+          },
+          "affected": [],
+          "day": 2198
+        },
+        "15266": {
+          "id": 15266,
+          "t": 24,
+          "loc": 24,
+          "kind": "pact",
+          "a": 363,
+          "b": 524,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "15071": "vow"
+          },
+          "delta": {
+            "due": 2580,
+            "bonus": 8
+          },
+          "affected": [],
+          "day": 2220
+        },
+        "15337": {
+          "id": 15337,
+          "t": 24,
+          "loc": 21,
+          "kind": "win",
+          "a": 363,
+          "b": 288,
+          "c": 0,
+          "why": "save",
+          "refs": {
+            "15336": "contest",
+            "15266": "pact",
+            "15267": "training",
+            "3393": "training"
+          },
+          "delta": {
+            "left": 13.916,
+            "right": 9.158399999999999,
+            "probability": 0.6977772363387189,
+            "roll": 0.34877093658328395,
+            "attacker": 363,
+            "winner": 363,
+            "hits": [
+              {
+                "actor": 363,
+                "target": 288,
+                "damage": "physical",
+                "attack": 14.0,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 0,
+                "resist": 0.006,
+                "block": 0,
+                "net": 13.916
+              },
+              {
+                "actor": 288,
+                "target": 363,
+                "damage": "physical",
+                "attack": 9.44,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 0,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.13999999999999999,
+                "net": 9.158399999999999
+              }
+            ]
+          },
+          "affected": [],
+          "day": 2235
+        },
+        "15338": {
+          "id": 15338,
+          "t": 24,
+          "loc": 21,
+          "kind": "release",
+          "a": 363,
+          "b": 288,
+          "c": 364,
+          "why": "save",
+          "refs": {
+            "15337": "result",
+            "14860": "cell"
+          },
+          "delta": {
+            "free": 364
+          },
+          "affected": [],
+          "day": 2235
+        },
+        "17095": {
+          "id": 17095,
+          "t": 28,
+          "loc": 24,
+          "kind": "collect_sight",
+          "a": 363,
+          "b": 524,
+          "c": 0,
+          "why": "pact",
+          "refs": {
+            "15266": "cause"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 2580
+        },
+        "17096": {
+          "id": 17096,
+          "t": 28,
+          "loc": 24,
+          "kind": "maim",
+          "a": 363,
+          "b": 0,
+          "c": 0,
+          "why": "collect_sight",
+          "refs": {
+            "17095": "cause"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 2580
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 551,
+        "hero_name": "Саванд",
+        "cards": [
+          {
+            "id": 62459,
+            "year": 35,
+            "text": "Стражник Саванд купил у охотника Урга костный мозг тролля.",
+            "mentions": [
+              [
+                9,
+                15,
+                551
+              ],
+              [
+                33,
+                37,
+                271
+              ]
+            ],
+            "sources": [
+              62336,
+              62459
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 62460,
+            "year": 35,
+            "text": "Чародей Себастьян пересадил Саванду костный мозг.",
+            "mentions": [
+              [
+                8,
+                17,
+                371
+              ],
+              [
+                28,
+                35,
+                551
+              ]
+            ],
+            "sources": [
+              62459,
+              62460
+            ]
+          },
+          {
+            "id": 62461,
+            "year": 35,
+            "text": "Пересадка дала Саванду заживление ран, но стоила части знаний о ремесле.",
+            "mentions": [
+              [
+                15,
+                22,
+                551
+              ]
+            ],
+            "sources": [
+              62461
+            ]
+          },
+          {
+            "id": 62737,
+            "year": 36,
+            "text": "Саванд превратился в тролля.",
+            "mentions": [
+              [
+                0,
+                6,
+                551
+              ]
+            ],
+            "sources": [
+              62737
+            ]
+          },
+          {
+            "id": 67063,
+            "year": 39,
+            "text": "Три года спустя Саванд ограбил Урга.",
+            "mentions": [
+              [
+                16,
+                22,
+                551
+              ],
+              [
+                31,
+                35,
+                271
+              ]
+            ],
+            "sources": [
+              67063
+            ]
+          },
+          {
+            "id": 67111,
+            "year": 39,
+            "text": "В бою Саванд ранил Урга.",
+            "mentions": [
+              [
+                6,
+                12,
+                551
+              ],
+              [
+                19,
+                23,
+                271
+              ]
+            ],
+            "sources": [
+              67111
+            ]
+          },
+          {
+            "id": 69203,
+            "year": 40,
+            "text": "Ург во второй раз вышел на охоту за Савандом.",
+            "mentions": [
+              [
+                0,
+                3,
+                271
+              ],
+              [
+                36,
+                44,
+                551
+              ]
+            ],
+            "sources": [
+              67063,
+              67107,
+              69203
+            ]
+          },
+          {
+            "id": 69208,
+            "year": 40,
+            "text": "Саванд убил Урга — того, кто продал ему костный мозг тролля.",
+            "mentions": [
+              [
+                0,
+                6,
+                551
+              ],
+              [
+                12,
+                16,
+                271
+              ]
+            ],
+            "sources": [
+              69208
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          271,
+          371,
+          551
+        ],
+        "plot": [
+          62459,
+          62460,
+          62461,
+          62737,
+          67063,
+          67111,
+          69203,
+          69208
+        ],
+        "closing": [
+          69208
+        ],
+        "intro": "Стражник Саванд купил у охотника Урга костный мозг тролля.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "371": {
+          "name": "Себастьян",
+          "parents": [
+            369,
+            370
+          ],
+          "role": "чародей",
+          "female": false,
+          "death": 99345
+        },
+        "551": {
+          "name": "Саванд",
+          "parents": [
+            280,
+            483
+          ],
+          "role": "стражник",
+          "female": false,
+          "death": 69720
+        },
+        "271": {
+          "name": "Ург",
+          "parents": [
+            269,
+            270
+          ],
+          "role": "охотник",
+          "female": false,
+          "death": 69208
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "62336": {
+          "id": 62336,
+          "t": 138,
+          "loc": 17,
+          "kind": "organ_taken",
+          "a": 271,
+          "b": 800,
+          "c": 0,
+          "why": "harvest",
+          "refs": {
+            "62331": "dead"
+          },
+          "delta": {
+            "organ": 22,
+            "species": "troll"
+          },
+          "affected": [],
+          "day": 12480
+        },
+        "62459": {
+          "id": 62459,
+          "t": 139,
+          "loc": 17,
+          "kind": "organ_sale",
+          "a": 271,
+          "b": 551,
+          "c": 0,
+          "why": "graft",
+          "refs": {
+            "62336": "origin"
+          },
+          "delta": {
+            "organ": 22,
+            "species": "troll",
+            "paid": 185,
+            "limit": 194,
+            "ask": 140,
+            "second": 184,
+            "payer": 551,
+            "payee": 271,
+            "before": [
+              304,
+              1579
+            ],
+            "after": [
+              119,
+              1764
+            ]
+          },
+          "affected": [],
+          "day": 12510
+        },
+        "62460": {
+          "id": 62460,
+          "t": 139,
+          "loc": 17,
+          "kind": "organ_graft",
+          "a": 551,
+          "b": 371,
+          "c": 0,
+          "why": "power",
+          "refs": {
+            "62459": "origin",
+            "61358": "practice"
+          },
+          "delta": {
+            "organ": 22,
+            "species": "troll",
+            "rank": 95,
+            "cost": 15
+          },
+          "affected": [],
+          "day": 12510
+        },
+        "62461": {
+          "id": 62461,
+          "t": 139,
+          "loc": 17,
+          "kind": "organ_price",
+          "a": 551,
+          "b": 0,
+          "c": 0,
+          "why": "memory",
+          "refs": {
+            "62459": "origin",
+            "62460": "sacrifice",
+            "50191": "practice"
+          },
+          "delta": {
+            "organ": 22,
+            "species": "troll",
+            "before": 46,
+            "after": 31,
+            "loss": 15,
+            "trade": "guard"
+          },
+          "affected": [],
+          "day": 12510
+        },
+        "62737": {
+          "id": 62737,
+          "t": 140,
+          "loc": 17,
+          "kind": "form_change",
+          "a": 551,
+          "b": 0,
+          "c": 0,
+          "why": "troll",
+          "refs": {
+            "62462": "change"
+          },
+          "delta": {
+            "sign": 62462,
+            "anchors": []
+          },
+          "affected": [],
+          "day": 12600
+        },
+        "67063": {
+          "id": 67063,
+          "t": 152,
+          "loc": 17,
+          "kind": "form_take",
+          "a": 551,
+          "b": 271,
+          "c": 0,
+          "why": "troll",
+          "refs": {
+            "62738": "previous",
+            "62462": "change"
+          },
+          "delta": {
+            "sign": 62462,
+            "stolen": 20
+          },
+          "affected": [],
+          "day": 13680
+        },
+        "67107": {
+          "id": 67107,
+          "t": 152,
+          "loc": 17,
+          "kind": "attack",
+          "a": 271,
+          "b": 551,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "67063": "motive"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 13680
+        },
+        "67111": {
+          "id": 67111,
+          "t": 152,
+          "loc": 17,
+          "kind": "wound",
+          "a": 271,
+          "b": 551,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "67110": "result"
+          },
+          "delta": {
+            "injured": 271
+          },
+          "affected": [],
+          "day": 13680
+        },
+        "69203": {
+          "id": 69203,
+          "t": 158,
+          "loc": 17,
+          "kind": "attack",
+          "a": 271,
+          "b": 551,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "67063": "motive",
+            "67111": "retry"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 14220
+        },
+        "69208": {
+          "id": 69208,
+          "t": 158,
+          "loc": 17,
+          "kind": "kill",
+          "a": 551,
+          "b": 271,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "69207": "blow"
+          },
+          "delta": {
+            "dead": 271
+          },
+          "affected": [],
+          "day": 14220
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 657,
+        "hero_name": "Дана",
+        "cards": [
+          {
+            "id": 89840,
+            "year": 56,
+            "text": "Пекарка Дана купила у воительницы Фароны железу паука.",
+            "mentions": [
+              [
+                8,
+                12,
+                657
+              ],
+              [
+                34,
+                40,
+                448
+              ]
+            ],
+            "sources": [
+              89724,
+              89840
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 89841,
+            "year": 56,
+            "text": "Знахарка Лиана пересадила Дане эту железу.",
+            "mentions": [
+              [
+                9,
+                14,
+                557
+              ],
+              [
+                26,
+                30,
+                657
+              ]
+            ],
+            "sources": [
+              89840,
+              89841
+            ]
+          },
+          {
+            "id": 89842,
+            "year": 56,
+            "text": "Пересадка дала Дане защиту от чумы, но стоила части знаний о ремесле.",
+            "mentions": [
+              [
+                15,
+                19,
+                657
+              ]
+            ],
+            "sources": [
+              89842
+            ]
+          },
+          {
+            "id": 90161,
+            "year": 56,
+            "text": "Дана превратилась в гигантского паука.",
+            "mentions": [
+              [
+                0,
+                4,
+                657
+              ]
+            ],
+            "sources": [
+              90161
+            ]
+          },
+          {
+            "id": 92985,
+            "year": 59,
+            "text": "Три года спустя Дана опутала Фарону паутиной на три месяца.",
+            "mentions": [
+              [
+                16,
+                20,
+                657
+              ],
+              [
+                29,
+                35,
+                448
+              ]
+            ],
+            "sources": [
+              92985
+            ]
+          },
+          {
+            "id": 93159,
+            "year": 59,
+            "text": "Освободившись, Фарона вышла на охоту за Даной.",
+            "mentions": [
+              [
+                15,
+                21,
+                448
+              ],
+              [
+                40,
+                45,
+                657
+              ]
+            ],
+            "sources": [
+              92985,
+              93159
+            ]
+          },
+          {
+            "id": 93162,
+            "year": 59,
+            "text": "Фарона убила Дану — ту, которой продала железу паука.",
+            "mentions": [
+              [
+                0,
+                6,
+                448
+              ],
+              [
+                13,
+                17,
+                657
+              ]
+            ],
+            "sources": [
+              93162
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          448,
+          557,
+          657
+        ],
+        "plot": [
+          89840,
+          89841,
+          89842,
+          90161,
+          92985,
+          93159,
+          93162
+        ],
+        "closing": [
+          93162
+        ],
+        "intro": "Пекарка Дана купила у воительницы Фароны железу паука.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "448": {
+          "name": "Фарона",
+          "parents": [
+            445,
+            446
+          ],
+          "role": "воительница",
+          "female": true,
+          "death": 94510
+        },
+        "657": {
+          "name": "Дана",
+          "parents": [
+            148,
+            347
+          ],
+          "role": "пекарка",
+          "female": true,
+          "death": 93162
+        },
+        "557": {
+          "name": "Лиана",
+          "parents": [
+            48,
+            447
+          ],
+          "role": "знахарка",
+          "female": true,
+          "death": 105128
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "89724": {
+          "id": 89724,
+          "t": 220,
+          "loc": 12,
+          "kind": "organ_taken",
+          "a": 448,
+          "b": 952,
+          "c": 0,
+          "why": "harvest",
+          "refs": {
+            "89718": "dead"
+          },
+          "delta": {
+            "organ": 30,
+            "species": "spider"
+          },
+          "affected": [],
+          "day": 19830
+        },
+        "89840": {
+          "id": 89840,
+          "t": 220,
+          "loc": 12,
+          "kind": "organ_sale",
+          "a": 448,
+          "b": 657,
+          "c": 0,
+          "why": "graft",
+          "refs": {
+            "89724": "origin"
+          },
+          "delta": {
+            "organ": 30,
+            "species": "spider",
+            "paid": 122,
+            "limit": 138,
+            "ask": 100,
+            "second": 121,
+            "payer": 657,
+            "payee": 448,
+            "before": [
+              1402,
+              1648
+            ],
+            "after": [
+              1280,
+              1770
+            ]
+          },
+          "affected": [],
+          "day": 19860
+        },
+        "89841": {
+          "id": 89841,
+          "t": 220,
+          "loc": 12,
+          "kind": "organ_graft",
+          "a": 657,
+          "b": 557,
+          "c": 0,
+          "why": "power",
+          "refs": {
+            "89840": "origin",
+            "88479": "practice"
+          },
+          "delta": {
+            "organ": 30,
+            "species": "spider",
+            "rank": 82,
+            "cost": 21
+          },
+          "affected": [],
+          "day": 19860
+        },
+        "89842": {
+          "id": 89842,
+          "t": 220,
+          "loc": 12,
+          "kind": "organ_price",
+          "a": 657,
+          "b": 0,
+          "c": 0,
+          "why": "memory",
+          "refs": {
+            "89840": "origin",
+            "89841": "sacrifice",
+            "83921": "practice"
+          },
+          "delta": {
+            "organ": 30,
+            "species": "spider",
+            "before": 64,
+            "after": 43,
+            "loss": 21,
+            "trade": "food"
+          },
+          "affected": [],
+          "day": 19860
+        },
+        "90161": {
+          "id": 90161,
+          "t": 222,
+          "loc": 12,
+          "kind": "form_change",
+          "a": 657,
+          "b": 0,
+          "c": 0,
+          "why": "spider",
+          "refs": {
+            "89843": "change"
+          },
+          "delta": {
+            "sign": 89843,
+            "anchors": []
+          },
+          "affected": [],
+          "day": 19980
+        },
+        "92985": {
+          "id": 92985,
+          "t": 234,
+          "loc": 12,
+          "kind": "form_still",
+          "a": 657,
+          "b": 448,
+          "c": 0,
+          "why": "spider",
+          "refs": {
+            "90162": "previous",
+            "89843": "change"
+          },
+          "delta": {
+            "sign": 89843,
+            "until": 235
+          },
+          "affected": [],
+          "day": 21060
+        },
+        "93159": {
+          "id": 93159,
+          "t": 235,
+          "loc": 12,
+          "kind": "attack",
+          "a": 448,
+          "b": 657,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "92985": "motive"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 21150
+        },
+        "93162": {
+          "id": 93162,
+          "t": 235,
+          "loc": 12,
+          "kind": "kill",
+          "a": 448,
+          "b": 657,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "93161": "blow"
+          },
+          "delta": {
+            "dead": 657
+          },
+          "affected": [],
+          "day": 21150
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 635,
+        "hero_name": "Мартин",
+        "cards": [
+          {
+            "id": 98445,
+            "year": 64,
+            "text": "Лесник Мартин купил у лавочника Себастьяна костный мозг тролля.",
+            "mentions": [
+              [
+                7,
+                13,
+                635
+              ],
+              [
+                32,
+                42,
+                692
+              ]
+            ],
+            "sources": [
+              98263,
+              98445
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 98446,
+            "year": 64,
+            "text": "Алхимичка Элила пересадила Мартину костный мозг.",
+            "mentions": [
+              [
+                10,
+                15,
+                372
+              ],
+              [
+                27,
+                34,
+                635
+              ]
+            ],
+            "sources": [
+              98445,
+              98446
+            ]
+          },
+          {
+            "id": 98447,
+            "year": 64,
+            "text": "Пересадка дала Мартину заживление ран, но стоила части знаний о ремесле.",
+            "mentions": [
+              [
+                15,
+                22,
+                635
+              ]
+            ],
+            "sources": [
+              98447
+            ]
+          },
+          {
+            "id": 98904,
+            "year": 64,
+            "text": "Мартин превратился в тролля.",
+            "mentions": [
+              [
+                0,
+                6,
+                635
+              ]
+            ],
+            "sources": [
+              98904
+            ]
+          },
+          {
+            "id": 103005,
+            "year": 67,
+            "text": "Три года спустя Мартин ограбил Себастьяна.",
+            "mentions": [
+              [
+                16,
+                22,
+                635
+              ],
+              [
+                31,
+                41,
+                692
+              ]
+            ],
+            "sources": [
+              103005
+            ]
+          },
+          {
+            "id": 103014,
+            "year": 67,
+            "text": "Себастьян вышел на охоту за Мартином.",
+            "mentions": [
+              [
+                0,
+                9,
+                692
+              ],
+              [
+                28,
+                36,
+                635
+              ]
+            ],
+            "sources": [
+              103005,
+              103007,
+              103014
+            ]
+          },
+          {
+            "id": 103017,
+            "year": 67,
+            "text": "Мартин убил Себастьяна — того, кто продал ему костный мозг тролля.",
+            "mentions": [
+              [
+                0,
+                6,
+                635
+              ],
+              [
+                12,
+                22,
+                692
+              ]
+            ],
+            "sources": [
+              103017
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          372,
+          635,
+          692
+        ],
+        "plot": [
+          98445,
+          98446,
+          98447,
+          98904,
+          103005,
+          103014,
+          103017
+        ],
+        "closing": [
+          103017
+        ],
+        "intro": "Лесник Мартин купил у лавочника Себастьяна костный мозг тролля.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "692": {
+          "name": "Себастьян",
+          "parents": [
+            120,
+            19
+          ],
+          "role": "лавочник",
+          "female": false,
+          "death": 103017
+        },
+        "635": {
+          "name": "Мартин",
+          "parents": [
+            308,
+            111
+          ],
+          "role": "лесник",
+          "female": false,
+          "death": 124249
+        },
+        "372": {
+          "name": "Элила",
+          "parents": [
+            369,
+            370
+          ],
+          "role": "алхимичка",
+          "female": true,
+          "death": 99343
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "98263": {
+          "id": 98263,
+          "t": 251,
+          "loc": 17,
+          "kind": "organ_taken",
+          "a": 692,
+          "b": 1031,
+          "c": 0,
+          "why": "harvest",
+          "refs": {
+            "98260": "dead"
+          },
+          "delta": {
+            "organ": 34,
+            "species": "troll"
+          },
+          "affected": [],
+          "day": 22650
+        },
+        "98445": {
+          "id": 98445,
+          "t": 252,
+          "loc": 17,
+          "kind": "organ_sale",
+          "a": 692,
+          "b": 635,
+          "c": 0,
+          "why": "graft",
+          "refs": {
+            "98263": "origin"
+          },
+          "delta": {
+            "organ": 34,
+            "species": "troll",
+            "paid": 140,
+            "limit": 182,
+            "ask": 140,
+            "second": 0,
+            "payer": 635,
+            "payee": 692,
+            "before": [
+              868,
+              1243
+            ],
+            "after": [
+              728,
+              1383
+            ]
+          },
+          "affected": [],
+          "day": 22680
+        },
+        "98446": {
+          "id": 98446,
+          "t": 252,
+          "loc": 17,
+          "kind": "organ_graft",
+          "a": 635,
+          "b": 372,
+          "c": 0,
+          "why": "power",
+          "refs": {
+            "98445": "origin",
+            "84917": "practice"
+          },
+          "delta": {
+            "organ": 34,
+            "species": "troll",
+            "rank": 100,
+            "cost": 25
+          },
+          "affected": [],
+          "day": 22680
+        },
+        "98447": {
+          "id": 98447,
+          "t": 252,
+          "loc": 17,
+          "kind": "organ_price",
+          "a": 635,
+          "b": 0,
+          "c": 0,
+          "why": "memory",
+          "refs": {
+            "98445": "origin",
+            "98446": "sacrifice",
+            "94629": "practice"
+          },
+          "delta": {
+            "organ": 34,
+            "species": "troll",
+            "before": 89,
+            "after": 64,
+            "loss": 25,
+            "trade": "timber"
+          },
+          "affected": [],
+          "day": 22680
+        },
+        "98904": {
+          "id": 98904,
+          "t": 253,
+          "loc": 17,
+          "kind": "form_change",
+          "a": 635,
+          "b": 0,
+          "c": 0,
+          "why": "troll",
+          "refs": {
+            "98448": "change"
+          },
+          "delta": {
+            "sign": 98448,
+            "anchors": []
+          },
+          "affected": [],
+          "day": 22770
+        },
+        "103005": {
+          "id": 103005,
+          "t": 265,
+          "loc": 17,
+          "kind": "form_take",
+          "a": 635,
+          "b": 692,
+          "c": 0,
+          "why": "troll",
+          "refs": {
+            "98905": "previous",
+            "98448": "change"
+          },
+          "delta": {
+            "sign": 98448,
+            "stolen": 20
+          },
+          "affected": [],
+          "day": 23850
+        },
+        "103007": {
+          "id": 103007,
+          "t": 265,
+          "loc": 17,
+          "kind": "vow",
+          "a": 692,
+          "b": 635,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "103006": "cause"
+          },
+          "delta": {
+            "drive": "adventure",
+            "value": 97,
+            "intensity": 89,
+            "impressions": 4,
+            "age": 47,
+            "coins": 983,
+            "rank": 100
+          },
+          "affected": [],
+          "day": 23850
+        },
+        "103014": {
+          "id": 103014,
+          "t": 265,
+          "loc": 17,
+          "kind": "attack",
+          "a": 692,
+          "b": 635,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "103005": "motive",
+            "103007": "vow",
+            "103013": "decision"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 23850
+        },
+        "103017": {
+          "id": 103017,
+          "t": 265,
+          "loc": 17,
+          "kind": "kill",
+          "a": 635,
+          "b": 692,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "103016": "blow"
+          },
+          "delta": {
+            "dead": 692
+          },
+          "affected": [],
+          "day": 23850
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 789,
+        "hero_name": "Савор",
+        "cards": [
+          {
+            "id": 128890,
+            "year": 85,
+            "text": "Кузнец Савор купил у оружейника Ивара глаз василиска.",
+            "mentions": [
+              [
+                7,
+                12,
+                789
+              ],
+              [
+                32,
+                37,
+                640
+              ]
+            ],
+            "sources": [
+              128671,
+              128890
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 128891,
+            "year": 85,
+            "text": "Колдунья Галина пересадила Савору этот глаз.",
+            "mentions": [
+              [
+                9,
+                15,
+                819
+              ],
+              [
+                27,
+                33,
+                789
+              ]
+            ],
+            "sources": [
+              128890,
+              128891
+            ]
+          },
+          {
+            "id": 128892,
+            "year": 85,
+            "text": "Пересадка дала Савору разящий взгляд, но стоила части знаний о ремесле.",
+            "mentions": [
+              [
+                15,
+                21,
+                789
+              ]
+            ],
+            "sources": [
+              128892
+            ]
+          },
+          {
+            "id": 129423,
+            "year": 85,
+            "text": "Савор превратился в василиска.",
+            "mentions": [
+              [
+                0,
+                5,
+                789
+              ]
+            ],
+            "sources": [
+              129423
+            ]
+          },
+          {
+            "id": 129424,
+            "year": 85,
+            "text": "Савор одним взглядом обратил Ивара в камень на полгода.",
+            "mentions": [
+              [
+                0,
+                5,
+                789
+              ],
+              [
+                29,
+                34,
+                640
+              ]
+            ],
+            "sources": [
+              129424
+            ]
+          },
+          {
+            "id": 131821,
+            "year": 87,
+            "text": "Ивар во второй раз вышел на охоту за Савором.",
+            "mentions": [
+              [
+                0,
+                4,
+                640
+              ],
+              [
+                37,
+                44,
+                789
+              ]
+            ],
+            "sources": [
+              129424,
+              130064,
+              131821
+            ]
+          },
+          {
+            "id": 131825,
+            "year": 87,
+            "text": "Ивар убил Савора — того, кому продал глаз василиска.",
+            "mentions": [
+              [
+                0,
+                4,
+                640
+              ],
+              [
+                10,
+                16,
+                789
+              ]
+            ],
+            "sources": [
+              131825
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          640,
+          789,
+          819
+        ],
+        "plot": [
+          128890,
+          128891,
+          128892,
+          129423,
+          129424,
+          131821,
+          131825
+        ],
+        "closing": [
+          131825
+        ],
+        "intro": "Кузнец Савор купил у оружейника Ивара глаз василиска.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "640": {
+          "name": "Ивар",
+          "parents": [
+            136,
+            323
+          ],
+          "role": "оружейник",
+          "female": false,
+          "death": 134213
+        },
+        "819": {
+          "name": "Галина",
+          "parents": [
+            647,
+            473
+          ],
+          "role": "колдунья",
+          "female": true,
+          "death": 0
+        },
+        "789": {
+          "name": "Савор",
+          "parents": [
+            588,
+            335
+          ],
+          "role": "кузнец",
+          "female": false,
+          "death": 131825
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "128671": {
+          "id": 128671,
+          "t": 336,
+          "loc": 15,
+          "kind": "organ_taken",
+          "a": 640,
+          "b": 1201,
+          "c": 0,
+          "why": "harvest",
+          "refs": {
+            "128661": "dead"
+          },
+          "delta": {
+            "organ": 42,
+            "species": "basilisk"
+          },
+          "affected": [],
+          "day": 30240
+        },
+        "128890": {
+          "id": 128890,
+          "t": 336,
+          "loc": 15,
+          "kind": "organ_sale",
+          "a": 640,
+          "b": 789,
+          "c": 0,
+          "why": "graft",
+          "refs": {
+            "128671": "origin"
+          },
+          "delta": {
+            "organ": 42,
+            "species": "basilisk",
+            "paid": 278,
+            "limit": 325,
+            "ask": 240,
+            "second": 277,
+            "payer": 789,
+            "payee": 640,
+            "before": [
+              1542,
+              1957
+            ],
+            "after": [
+              1264,
+              2235
+            ]
+          },
+          "affected": [],
+          "day": 30270
+        },
+        "128891": {
+          "id": 128891,
+          "t": 336,
+          "loc": 15,
+          "kind": "organ_graft",
+          "a": 789,
+          "b": 819,
+          "c": 0,
+          "why": "power",
+          "refs": {
+            "128890": "origin",
+            "126562": "practice"
+          },
+          "delta": {
+            "organ": 42,
+            "species": "basilisk",
+            "rank": 79,
+            "cost": 25
+          },
+          "affected": [],
+          "day": 30270
+        },
+        "128892": {
+          "id": 128892,
+          "t": 336,
+          "loc": 15,
+          "kind": "organ_price",
+          "a": 789,
+          "b": 0,
+          "c": 0,
+          "why": "memory",
+          "refs": {
+            "128890": "origin",
+            "128891": "sacrifice",
+            "124778": "practice"
+          },
+          "delta": {
+            "organ": 42,
+            "species": "basilisk",
+            "before": 100,
+            "after": 75,
+            "loss": 25,
+            "trade": "forging"
+          },
+          "affected": [],
+          "day": 30270
+        },
+        "129423": {
+          "id": 129423,
+          "t": 338,
+          "loc": 15,
+          "kind": "form_change",
+          "a": 789,
+          "b": 0,
+          "c": 0,
+          "why": "basilisk",
+          "refs": {
+            "128893": "change"
+          },
+          "delta": {
+            "sign": 128893,
+            "anchors": []
+          },
+          "affected": [],
+          "day": 30420
+        },
+        "129424": {
+          "id": 129424,
+          "t": 338,
+          "loc": 15,
+          "kind": "form_still",
+          "a": 789,
+          "b": 640,
+          "c": 0,
+          "why": "basilisk",
+          "refs": {
+            "129423": "previous",
+            "128893": "change"
+          },
+          "delta": {
+            "sign": 128893,
+            "until": 340
+          },
+          "affected": [],
+          "day": 30420
+        },
+        "130064": {
+          "id": 130064,
+          "t": 340,
+          "loc": 15,
+          "kind": "attack",
+          "a": 640,
+          "b": 789,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "129424": "motive"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 30600
+        },
+        "131821": {
+          "id": 131821,
+          "t": 344,
+          "loc": 15,
+          "kind": "attack",
+          "a": 640,
+          "b": 789,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "129424": "motive"
+          },
+          "delta": {
+            "route": 0,
+            "goal": "hunt",
+            "treason": false,
+            "item": null
+          },
+          "affected": [],
+          "day": 30960
+        },
+        "131825": {
+          "id": 131825,
+          "t": 344,
+          "loc": 15,
+          "kind": "kill",
+          "a": 640,
+          "b": 789,
+          "c": 0,
+          "why": "hunt",
+          "refs": {
+            "131824": "blow"
+          },
+          "delta": {
+            "dead": 789
+          },
+          "affected": [],
+          "day": 30960
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 190,
+        "hero_name": "Фарона",
+        "cards": [
+          {
+            "id": 139,
+            "year": 1,
+            "text": "В краю вспыхнул голодный бунт.",
+            "mentions": [],
+            "sources": [
+              139
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 140,
+            "year": 1,
+            "text": "Лесничая Фарона решила свергнуть охотника Оскара.",
+            "mentions": [
+              [
+                9,
+                15,
+                190
+              ],
+              [
+                42,
+                48,
+                81
+              ]
+            ],
+            "sources": [
+              140
+            ]
+          },
+          {
+            "id": 146,
+            "year": 1,
+            "text": "За год нечеловеческой силы Фарона пообещала дьяволу зрение.",
+            "mentions": [
+              [
+                27,
+                33,
+                190
+              ]
+            ],
+            "sources": [
+              146
+            ]
+          },
+          {
+            "id": 668,
+            "year": 1,
+            "text": "С дьявольской силой Фарона одолела Оскара.",
+            "mentions": [
+              [
+                20,
+                26,
+                190
+              ],
+              [
+                35,
+                41,
+                81
+              ]
+            ],
+            "sources": [
+              668
+            ]
+          },
+          {
+            "id": 670,
+            "year": 1,
+            "text": "Престол достался Фароне.",
+            "mentions": [
+              [
+                17,
+                23,
+                190
+              ]
+            ],
+            "sources": [
+              670
+            ]
+          },
+          {
+            "id": 2718,
+            "year": 2,
+            "text": "Когда истёк год, дьявол забрал у Фароны зрение.",
+            "mentions": [
+              [
+                33,
+                39,
+                190
+              ]
+            ],
+            "sources": [
+              2717,
+              2718
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          81,
+          190
+        ],
+        "plot": [
+          139,
+          140,
+          146,
+          668,
+          670,
+          2718
+        ],
+        "closing": [
+          2718
+        ],
+        "intro": "В краю вспыхнул голодный бунт.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "81": {
+          "name": "Оскар",
+          "parents": [],
+          "role": "охотник",
+          "female": false,
+          "death": 7010
+        },
+        "190": {
+          "name": "Фарона",
+          "parents": [],
+          "role": "лесничая",
+          "female": true,
+          "death": 19712
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "139": {
+          "id": 139,
+          "t": 0,
+          "loc": 22,
+          "kind": "seed_riot",
+          "a": 190,
+          "b": 81,
+          "c": 0,
+          "why": "seed_riot",
+          "refs": {
+            "63": "cause"
+          },
+          "delta": {
+            "origin": 63
+          },
+          "affected": [],
+          "day": 0
+        },
+        "140": {
+          "id": 140,
+          "t": 0,
+          "loc": 22,
+          "kind": "vow",
+          "a": 190,
+          "b": 81,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "139": "cause"
+          },
+          "delta": {
+            "drive": "authority",
+            "value": 73,
+            "intensity": 89,
+            "impressions": 1,
+            "age": 39,
+            "coins": 134,
+            "rank": 52
+          },
+          "affected": [],
+          "day": 0
+        },
+        "146": {
+          "id": 146,
+          "t": 0,
+          "loc": 22,
+          "kind": "pact",
+          "a": 190,
+          "b": 524,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "140": "vow"
+          },
+          "delta": {
+            "due": 360,
+            "bonus": 8
+          },
+          "affected": [],
+          "day": 0
+        },
+        "668": {
+          "id": 668,
+          "t": 0,
+          "loc": 20,
+          "kind": "win",
+          "a": 190,
+          "b": 81,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "665": "contest",
+            "666": "support",
+            "667": "support",
+            "146": "pact",
+            "147": "training",
+            "657": "training",
+            "658": "training"
+          },
+          "delta": {
+            "left": 25.003392857142856,
+            "right": 16.2685,
+            "probability": 0.7025690548872457,
+            "roll": 0.3012160118570565,
+            "attacker": 190,
+            "winner": 190,
+            "hits": [
+              {
+                "actor": 190,
+                "target": 81,
+                "damage": "physical",
+                "attack": 14.45,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 2,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.8,
+                "net": 11.988249999999999
+              },
+              {
+                "actor": 191,
+                "target": 81,
+                "damage": "physical",
+                "attack": 8.057142857142857,
+                "lot": 0,
+                "weapon": "лук",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.8,
+                "net": 6.330571428571429
+              },
+              {
+                "actor": 84,
+                "target": 81,
+                "damage": "physical",
+                "attack": 8.457142857142856,
+                "lot": 0,
+                "weapon": "копьё",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.8,
+                "net": 6.684571428571427
+              },
+              {
+                "actor": 81,
+                "target": 190,
+                "damage": "physical",
+                "attack": 8.964285714285715,
+                "lot": 0,
+                "weapon": "лук",
+                "quality": 1,
+                "armor": "кольчуга",
+                "defense": 1,
+                "resist": 0.062,
+                "block": 0.13999999999999999,
+                "net": 8.2685
+              }
+            ]
+          },
+          "affected": [],
+          "day": 14
+        },
+        "670": {
+          "id": 670,
+          "t": 0,
+          "loc": 20,
+          "kind": "crown",
+          "a": 190,
+          "b": 81,
+          "c": 0,
+          "why": "victory",
+          "refs": {
+            "668": "vacant"
+          },
+          "delta": {
+            "realm": 4,
+            "office": 190
+          },
+          "affected": [],
+          "day": 14
+        },
+        "2717": {
+          "id": 2717,
+          "t": 4,
+          "loc": 24,
+          "kind": "collect_sight",
+          "a": 190,
+          "b": 524,
+          "c": 0,
+          "why": "pact",
+          "refs": {
+            "146": "cause"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 360
+        },
+        "2718": {
+          "id": 2718,
+          "t": 4,
+          "loc": 24,
+          "kind": "maim",
+          "a": 190,
+          "b": 0,
+          "c": 0,
+          "why": "collect_sight",
+          "refs": {
+            "2717": "cause"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 360
+        }
+      }
+    }
+  },
+  {
+    "seed": 17001,
+    "versions": [
+      {
+        "hero": 276,
+        "hero_name": "Нина",
+        "cards": [
+          {
+            "id": 2821,
+            "year": 2,
+            "text": "В краю вспыхнул голодный бунт.",
+            "mentions": [],
+            "sources": [
+              2821
+            ],
+            "frame": "opening"
+          },
+          {
+            "id": 2822,
+            "year": 2,
+            "text": "Кухарка Нина решила свергнуть охотника Тихона.",
+            "mentions": [
+              [
+                8,
+                12,
+                276
+              ],
+              [
+                39,
+                45,
+                65
+              ]
+            ],
+            "sources": [
+              2822
+            ]
+          },
+          {
+            "id": 2830,
+            "year": 2,
+            "text": "За год нечеловеческой силы Нина пообещала дьяволу зрение.",
+            "mentions": [
+              [
+                27,
+                31,
+                276
+              ]
+            ],
+            "sources": [
+              2830
+            ]
+          },
+          {
+            "id": 3653,
+            "year": 2,
+            "text": "С дьявольской силой Нина одолела Тихона.",
+            "mentions": [
+              [
+                20,
+                24,
+                276
+              ],
+              [
+                33,
+                39,
+                65
+              ]
+            ],
+            "sources": [
+              3653
+            ]
+          },
+          {
+            "id": 3654,
+            "year": 2,
+            "text": "Престол достался Нине.",
+            "mentions": [
+              [
+                17,
+                21,
+                276
+              ]
+            ],
+            "sources": [
+              3654
+            ]
+          },
+          {
+            "id": 4929,
+            "year": 3,
+            "text": "Когда истёк год, дьявол забрал у Нины зрение.",
+            "mentions": [
+              [
+                33,
+                37,
+                276
+              ]
+            ],
+            "sources": [
+              4928,
+              4929
+            ],
+            "frame": "epilogue"
+          }
+        ],
+        "people": [
+          65,
+          276
+        ],
+        "plot": [
+          2821,
+          2822,
+          2830,
+          3653,
+          3654,
+          4929
+        ],
+        "closing": [
+          4929
+        ],
+        "intro": "В краю вспыхнул голодный бунт.",
+        "opening_card": true
+      }
+    ],
+    "evidence": {
+      "people": {
+        "65": {
+          "name": "Тихон",
+          "parents": [],
+          "role": "охотник",
+          "female": false,
+          "death": 15663
+        },
+        "276": {
+          "name": "Нина",
+          "parents": [
+            273,
+            274
+          ],
+          "role": "кухарка",
+          "female": true,
+          "death": 63310
+        }
+      },
+      "marriages": [],
+      "facts": {
+        "2821": {
+          "id": 2821,
+          "t": 4,
+          "loc": 18,
+          "kind": "seed_riot",
+          "a": 276,
+          "b": 65,
+          "c": 0,
+          "why": "seed_riot",
+          "refs": {
+            "2756": "cause"
+          },
+          "delta": {
+            "origin": 2756
+          },
+          "affected": [],
+          "day": 360
+        },
+        "2822": {
+          "id": 2822,
+          "t": 4,
+          "loc": 18,
+          "kind": "vow",
+          "a": 276,
+          "b": 65,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "2821": "cause"
+          },
+          "delta": {
+            "drive": "authority",
+            "value": 73,
+            "intensity": 94,
+            "impressions": 1,
+            "age": 19,
+            "coins": 56,
+            "rank": 11
+          },
+          "affected": [],
+          "day": 360
+        },
+        "2830": {
+          "id": 2830,
+          "t": 4,
+          "loc": 18,
+          "kind": "pact",
+          "a": 276,
+          "b": 524,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "2822": "vow"
+          },
+          "delta": {
+            "due": 720,
+            "bonus": 8
+          },
+          "affected": [],
+          "day": 360
+        },
+        "3653": {
+          "id": 3653,
+          "t": 4,
+          "loc": 16,
+          "kind": "win",
+          "a": 276,
+          "b": 65,
+          "c": 0,
+          "why": "revolt",
+          "refs": {
+            "3646": "contest",
+            "3647": "support",
+            "2830": "pact",
+            "2831": "training",
+            "476": "title",
+            "121": "kit",
+            "475": "training",
+            "3648": "training",
+            "3649": "support",
+            "3444": "training",
+            "3650": "support",
+            "3651": "training",
+            "3652": "training"
+          },
+          "delta": {
+            "left": 30.22475,
+            "right": 24.449160714285714,
+            "probability": 0.6044712120579455,
+            "roll": 0.27178352668616257,
+            "attacker": 276,
+            "winner": 276,
+            "hits": [
+              {
+                "actor": 276,
+                "target": 65,
+                "damage": "physical",
+                "attack": 14.89,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.875,
+                "net": 13.79165
+              },
+              {
+                "actor": 373,
+                "target": 65,
+                "damage": "physical",
+                "attack": 12.85,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.875,
+                "net": 11.78225
+              },
+              {
+                "actor": 274,
+                "target": 65,
+                "damage": "physical",
+                "attack": 5.609999999999999,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "мантия",
+                "defense": 1,
+                "resist": 0.015,
+                "block": 0.875,
+                "net": 4.650849999999999
+              },
+              {
+                "actor": 65,
+                "target": 276,
+                "damage": "physical",
+                "attack": 10.978571428571428,
+                "lot": 0,
+                "weapon": "лук",
+                "quality": 2,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.45,
+                "net": 9.266035714285714
+              },
+              {
+                "actor": 465,
+                "target": 276,
+                "damage": "physical",
+                "attack": 8.625,
+                "lot": 0,
+                "weapon": "топор",
+                "quality": 1,
+                "armor": "латы",
+                "defense": 1,
+                "resist": 0.115,
+                "block": 0.45,
+                "net": 7.1831249999999995
+              }
+            ]
+          },
+          "affected": [],
+          "day": 433
+        },
+        "3654": {
+          "id": 3654,
+          "t": 4,
+          "loc": 15,
+          "kind": "crown",
+          "a": 276,
+          "b": 65,
+          "c": 0,
+          "why": "victory",
+          "refs": {
+            "3653": "vacant",
+            "476": "title"
+          },
+          "delta": {
+            "realm": 3,
+            "office": 276
+          },
+          "affected": [],
+          "day": 433
+        },
+        "4928": {
+          "id": 4928,
+          "t": 8,
+          "loc": 20,
+          "kind": "collect_sight",
+          "a": 276,
+          "b": 524,
+          "c": 0,
+          "why": "pact",
+          "refs": {
+            "2830": "cause"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 720
+        },
+        "4929": {
+          "id": 4929,
+          "t": 8,
+          "loc": 20,
+          "kind": "maim",
+          "a": 276,
+          "b": 0,
+          "c": 0,
+          "why": "collect_sight",
+          "refs": {
+            "4928": "cause"
+          },
+          "delta": {
+            "loss": "sight"
+          },
+          "affected": [],
+          "day": 720
+        }
+      }
+    }
+  }
+]

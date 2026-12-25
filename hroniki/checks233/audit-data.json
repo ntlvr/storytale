@@ -1,0 +1,1396 @@
+{
+ "scope": {
+  "stage": 23,
+  "seeds": [
+   24301,
+   24340
+  ],
+  "filter": "publish233.pool(), beats >= 7",
+  "groups": {
+   "first": "one per world before shelf caps",
+   "top10": "ten per world",
+   "chosen": "the published blind selection",
+   "high": "score >= 95"
+  },
+  "unlinked": "turn differs from finish and is not an ancestor via wonder233.edge inside post",
+  "single": "len(post)==1",
+  "short_post": "len(post)<=2",
+  "strict": "diagnostic only. Excludes previous, identity, vow, change, source, binding",
+  "side_irony": "none of the credited irony events belongs to the set containing finish and its ancestors inside post",
+  "turn_witness_end": "same event used as the first magical proof, pivot and ending",
+  "raw": "event counts",
+  "any": "events in post of any admitted hero variant",
+  "covered": "events in post of one or more pool entries",
+  "spine": "events in spine of one or more pool entries",
+  "id_examples": "seed and event IDs. Early examples in corpus order, not recommendations"
+ },
+ "counts": {
+  "all": {
+   "n": 7333,
+   "turn_ancestor": 3341,
+   "single": 1150,
+   "all4": 41,
+   "two_for_one": 35,
+   "many_links": 7333,
+   "turn_strict": 2728,
+   "turn_witness_end": 1621,
+   "no_hero_act_before_end": 5625,
+   "side_irony": 74,
+   "penalty": 0,
+   "seq": 528,
+   "fight": 693,
+   "short_post": 1663,
+   "unlinked": 1712,
+   "same": 2280
+  },
+  "all_ends": {
+   "remembered_aid": 40,
+   "cleanse": 2348,
+   "unbound": 967,
+   "bind_freed": 236,
+   "law_wage": 1111,
+   "restore": 74,
+   "form_mercy": 67,
+   "form_challenge": 204,
+   "kill": 279,
+   "form_take": 86,
+   "harm_choice": 296,
+   "redirect": 231,
+   "magic_work": 301,
+   "magic_forge": 45,
+   "spare": 35,
+   "defy_order": 6,
+   "curse_pass": 84,
+   "judgement": 83,
+   "wolf_answer": 236,
+   "form_still": 127,
+   "law_confess": 270,
+   "magic_shift": 30,
+   "jilted": 56,
+   "obey": 1,
+   "leave_legion": 18,
+   "marry": 16,
+   "epic_win": 7,
+   "epic_fail": 9,
+   "exile": 8,
+   "organ_heal": 18,
+   "release": 15,
+   "turnip": 3,
+   "defy": 3,
+   "deathless_love": 5,
+   "reject_aid": 10,
+   "form_burn": 4,
+   "runaway": 1,
+   "law_furnace": 1,
+   "relic_will": 1,
+   "rest_granted": 1
+  },
+  "all_turn": {
+   "remembered_aid": 2075,
+   "redirect": 580,
+   "keep_bound": 113,
+   "deathless_love": 107,
+   "bind_freed": 231,
+   "magic_work": 397,
+   "form_mercy": 538,
+   "form_still": 98,
+   "rest_granted": 415,
+   "curse_pass": 52,
+   "harm_choice": 237,
+   "magic_forge": 105,
+   "law_strike": 261,
+   "form_challenge": 62,
+   "law_wage": 1103,
+   "defy_order": 9,
+   "wolf_answer": 472,
+   "law_confess": 270,
+   "runaway": 28,
+   "marry": 50,
+   "cleanse": 1,
+   "leave_legion": 18,
+   "reject_aid": 5,
+   "attack": 16,
+   "form_take": 56,
+   "forced_service": 8,
+   "magic_shift": 15,
+   "form_life": 1,
+   "form_burn": 4,
+   "spare": 2,
+   "bind_struggle": 1,
+   "obey": 1,
+   "magic_rescue": 2
+  },
+  "first": {
+   "n": 40,
+   "turn_ancestor": 12,
+   "single": 0,
+   "all4": 21,
+   "two_for_one": 11,
+   "many_links": 40,
+   "turn_strict": 11,
+   "turn_witness_end": 4,
+   "no_hero_act_before_end": 26,
+   "side_irony": 24,
+   "penalty": 0,
+   "seq": 1,
+   "fight": 3,
+   "short_post": 4,
+   "same": 10,
+   "unlinked": 18
+  },
+  "first_ends": {
+   "remembered_aid": 2,
+   "defy_order": 1,
+   "wolf_answer": 4,
+   "cleanse": 3,
+   "bind_freed": 4,
+   "leave_legion": 2,
+   "unbound": 14,
+   "harm_choice": 4,
+   "spare": 1,
+   "law_wage": 1,
+   "kill": 1,
+   "magic_work": 2,
+   "reject_aid": 1
+  },
+  "first_turn": {
+   "remembered_aid": 3,
+   "defy_order": 1,
+   "wolf_answer": 6,
+   "redirect": 2,
+   "bind_freed": 2,
+   "leave_legion": 2,
+   "forced_service": 6,
+   "rest_granted": 6,
+   "harm_choice": 4,
+   "keep_bound": 2,
+   "law_strike": 1,
+   "deathless_love": 3,
+   "magic_work": 1,
+   "form_mercy": 1
+  },
+  "top10": {
+   "n": 400,
+   "turn_ancestor": 110,
+   "single": 4,
+   "all4": 41,
+   "two_for_one": 35,
+   "many_links": 400,
+   "turn_strict": 78,
+   "turn_witness_end": 17,
+   "no_hero_act_before_end": 186,
+   "side_irony": 71,
+   "penalty": 0,
+   "seq": 38,
+   "fight": 90,
+   "short_post": 20,
+   "unlinked": 165,
+   "same": 125
+  },
+  "top10_ends": {
+   "remembered_aid": 5,
+   "cleanse": 38,
+   "unbound": 76,
+   "bind_freed": 79,
+   "defy_order": 3,
+   "harm_choice": 20,
+   "curse_pass": 14,
+   "kill": 15,
+   "judgement": 11,
+   "wolf_answer": 31,
+   "leave_legion": 18,
+   "magic_work": 8,
+   "jilted": 9,
+   "magic_shift": 4,
+   "form_take": 9,
+   "epic_win": 3,
+   "epic_fail": 3,
+   "form_mercy": 11,
+   "form_challenge": 7,
+   "exile": 4,
+   "spare": 8,
+   "organ_heal": 3,
+   "release": 3,
+   "law_wage": 3,
+   "restore": 3,
+   "form_still": 2,
+   "reject_aid": 8,
+   "magic_forge": 2
+  },
+  "top10_turn": {
+   "remembered_aid": 27,
+   "redirect": 14,
+   "keep_bound": 31,
+   "deathless_love": 26,
+   "bind_freed": 74,
+   "defy_order": 6,
+   "wolf_answer": 86,
+   "leave_legion": 18,
+   "reject_aid": 3,
+   "rest_granted": 21,
+   "runaway": 5,
+   "form_take": 7,
+   "form_mercy": 28,
+   "harm_choice": 15,
+   "marry": 3,
+   "forced_service": 8,
+   "law_strike": 4,
+   "magic_work": 8,
+   "curse_pass": 4,
+   "form_still": 8,
+   "magic_forge": 4
+  },
+  "raw": {
+   "harm_choice": 167577,
+   "turnip": 1570,
+   "form_mercy": 318,
+   "beast_return": 3353,
+   "law_furnace": 957,
+   "law_clang": 1181,
+   "law_confess": 3800,
+   "reject_aid": 574,
+   "old_help": 11934,
+   "law_wage": 2312,
+   "judgement": 901,
+   "old_vow": 212,
+   "bind_counter": 832,
+   "cure": 1057,
+   "village_plea": 240,
+   "keep_bound": 154,
+   "form_life": 347,
+   "deathless_love": 127,
+   "relic_will": 185,
+   "curse_pass": 303,
+   "legend_rescue": 392,
+   "magic_rescue": 56,
+   "foster": 41,
+   "wolf_answer": 3529,
+   "law_repay": 38,
+   "defy_order": 47,
+   "bind_price": 17,
+   "beast_refusal": 3,
+   "law_grave": 1,
+   "forced_service": 11,
+   "stay_blade": 10
+  },
+  "covered": {
+   "form_mercy": 299,
+   "harm_choice": 18305,
+   "old_help": 7095,
+   "law_wage": 2307,
+   "bind_counter": 431,
+   "village_plea": 240,
+   "keep_bound": 154,
+   "deathless_love": 125,
+   "curse_pass": 220,
+   "old_vow": 126,
+   "reject_aid": 10,
+   "wolf_answer": 1404,
+   "judgement": 313,
+   "defy_order": 9,
+   "law_clang": 270,
+   "law_confess": 272,
+   "bind_price": 17,
+   "relic_will": 12,
+   "forced_service": 11,
+   "turnip": 4,
+   "legend_rescue": 4,
+   "form_life": 1,
+   "magic_rescue": 9,
+   "law_furnace": 2
+  },
+  "any": {
+   "form_mercy": 301,
+   "harm_choice": 31238,
+   "law_furnace": 957,
+   "law_clang": 987,
+   "law_confess": 989,
+   "old_help": 8976,
+   "law_wage": 2312,
+   "bind_counter": 439,
+   "village_plea": 240,
+   "keep_bound": 154,
+   "deathless_love": 127,
+   "curse_pass": 268,
+   "old_vow": 141,
+   "reject_aid": 13,
+   "wolf_answer": 2806,
+   "judgement": 444,
+   "law_repay": 38,
+   "defy_order": 21,
+   "bind_price": 17,
+   "relic_will": 18,
+   "form_life": 7,
+   "forced_service": 11,
+   "turnip": 4,
+   "legend_rescue": 4,
+   "magic_rescue": 10
+  },
+  "chosen": {
+   "n": 15,
+   "same": 6,
+   "single": 1,
+   "all4": 7,
+   "two_for_one": 4,
+   "many_links": 15,
+   "turn_strict": 2,
+   "turn_witness_end": 2,
+   "no_hero_act_before_end": 4,
+   "side_irony": 3,
+   "penalty": 0,
+   "seq": 3,
+   "fight": 3,
+   "short_post": 2,
+   "turn_ancestor": 5,
+   "unlinked": 4
+  },
+  "chosen_ends": {
+   "leave_legion": 2,
+   "jilted": 1,
+   "spare": 1,
+   "law_wage": 2,
+   "kill": 1,
+   "unbound": 2,
+   "bind_freed": 1,
+   "wolf_answer": 1,
+   "law_confess": 1,
+   "form_challenge": 1,
+   "form_mercy": 1,
+   "reject_aid": 1
+  },
+  "chosen_turn": {
+   "leave_legion": 2,
+   "redirect": 1,
+   "wolf_answer": 3,
+   "forced_service": 3,
+   "bind_freed": 1,
+   "law_confess": 1,
+   "law_wage": 1,
+   "form_mercy": 3
+  },
+  "high": {
+   "n": 39,
+   "same": 1,
+   "single": 0,
+   "all4": 39,
+   "two_for_one": 8,
+   "many_links": 39,
+   "turn_strict": 15,
+   "turn_witness_end": 0,
+   "no_hero_act_before_end": 27,
+   "side_irony": 34,
+   "penalty": 0,
+   "seq": 0,
+   "fight": 7,
+   "short_post": 0,
+   "unlinked": 23,
+   "turn_ancestor": 15
+  },
+  "high_ends": {
+   "leave_legion": 1,
+   "bind_freed": 2,
+   "unbound": 16,
+   "curse_pass": 3,
+   "wolf_answer": 9,
+   "cleanse": 5,
+   "spare": 1,
+   "law_wage": 1,
+   "kill": 1
+  },
+  "high_turn": {
+   "leave_legion": 1,
+   "forced_service": 6,
+   "rest_granted": 8,
+   "wolf_answer": 15,
+   "keep_bound": 2,
+   "remembered_aid": 4,
+   "deathless_love": 3
+  }
+ },
+ "blind_columns": [
+  "relation",
+  "pivot_is_end_or_strict_ancestor",
+  "pivot",
+  "ending",
+  "side_irony",
+  "beats",
+  "post_length"
+ ],
+ "blind": {
+  "1": [
+   "same",
+   true,
+   "leave_legion",
+   "leave_legion",
+   false,
+   13,
+   5
+  ],
+  "2": [
+   "unlinked",
+   false,
+   "forced_service",
+   "unbound",
+   true,
+   15,
+   22
+  ],
+  "3": [
+   "same",
+   true,
+   "leave_legion",
+   "leave_legion",
+   false,
+   9,
+   5
+  ],
+  "4": [
+   "turn_ancestor",
+   true,
+   "wolf_answer",
+   "spare",
+   false,
+   9,
+   10
+  ],
+  "5": [
+   "unlinked",
+   false,
+   "forced_service",
+   "unbound",
+   true,
+   16,
+   17
+  ],
+  "6": [
+   "unlinked",
+   false,
+   "wolf_answer",
+   "wolf_answer",
+   false,
+   7,
+   4
+  ],
+  "7": [
+   "same",
+   true,
+   "law_wage",
+   "law_wage",
+   false,
+   9,
+   1
+  ],
+  "8": [
+   "turn_ancestor",
+   false,
+   "form_mercy",
+   "form_challenge",
+   false,
+   12,
+   6
+  ],
+  "9": [
+   "unlinked",
+   false,
+   "forced_service",
+   "law_wage",
+   true,
+   14,
+   34
+  ],
+  "10": [
+   "same",
+   true,
+   "law_confess",
+   "law_confess",
+   false,
+   7,
+   2
+  ],
+  "11": [
+   "turn_ancestor",
+   true,
+   "wolf_answer",
+   "kill",
+   false,
+   10,
+   14
+  ],
+  "12": [
+   "same",
+   true,
+   "form_mercy",
+   "form_mercy",
+   false,
+   10,
+   12
+  ],
+  "13": [
+   "turn_ancestor",
+   false,
+   "redirect",
+   "jilted",
+   false,
+   14,
+   17
+  ],
+  "14": [
+   "same",
+   true,
+   "bind_freed",
+   "bind_freed",
+   false,
+   8,
+   7
+  ],
+  "15": [
+   "turn_ancestor",
+   false,
+   "form_mercy",
+   "reject_aid",
+   false,
+   17,
+   16
+  ]
+ },
+ "mechanisms": {
+  "counts": {
+   "crowd": 75,
+   "double": 19,
+   "love": 25,
+   "maker": 32,
+   "late_mercy": 48,
+   "pardon": 39,
+   "cures": 2,
+   "saved": 24,
+   "killer": 1
+  },
+  "worlds": {
+   "crowd": 31,
+   "double": 14,
+   "love": 15,
+   "maker": 22,
+   "late_mercy": 31,
+   "pardon": 22,
+   "cures": 2,
+   "killer": 1
+  },
+  "examples": {
+   "crowd": [
+    [
+     24301,
+     [
+      36350,
+      39944,
+      39945,
+      39946
+     ]
+    ],
+    [
+     24301,
+     [
+      39938,
+      41159,
+      41160,
+      41161
+     ]
+    ],
+    [
+     24301,
+     [
+      110643,
+      113401,
+      113402,
+      113403
+     ]
+    ],
+    [
+     24302,
+     [
+      32135,
+      34686,
+      22480,
+      34687,
+      34688
+     ]
+    ]
+   ],
+   "double": [
+    [
+     24301,
+     [
+      39938,
+      46701,
+      46700,
+      46702,
+      46703
+     ]
+    ],
+    [
+     24301,
+     [
+      85207,
+      87333,
+      86566,
+      87334,
+      87335
+     ]
+    ],
+    [
+     24303,
+     [
+      84245,
+      91071,
+      91070,
+      91072,
+      91073
+     ]
+    ],
+    [
+     24307,
+     [
+      33334,
+      35976,
+      29781,
+      35975,
+      35977,
+      35978
+     ]
+    ]
+   ],
+   "love": [
+    [
+     24301,
+     [
+      85207,
+      87333,
+      86566,
+      87334,
+      87335
+     ]
+    ],
+    [
+     24303,
+     [
+      122799,
+      125893,
+      124573,
+      125894
+     ]
+    ],
+    [
+     24307,
+     [
+      21830,
+      32487,
+      32486,
+      32488
+     ]
+    ],
+    [
+     24307,
+     [
+      33334,
+      35976,
+      29781,
+      35975,
+      35977,
+      35978
+     ]
+    ]
+   ],
+   "maker": [
+    [
+     24301,
+     [
+      34183,
+      34672,
+      39703
+     ]
+    ],
+    [
+     24301,
+     [
+      97306,
+      110067,
+      98283
+     ]
+    ],
+    [
+     24304,
+     [
+      6870,
+      18566,
+      13257
+     ]
+    ],
+    [
+     24306,
+     [
+      82335,
+      82813,
+      92087
+     ]
+    ]
+   ],
+   "late_mercy": [
+    [
+     24301,
+     [
+      97308,
+      98283,
+      110067
+     ]
+    ],
+    [
+     24302,
+     [
+      53709,
+      54675,
+      59184
+     ]
+    ],
+    [
+     24303,
+     [
+      51986,
+      52279,
+      97405
+     ]
+    ],
+    [
+     24303,
+     [
+      2557,
+      3507,
+      9356
+     ]
+    ]
+   ],
+   "pardon": [
+    [
+     24302,
+     [
+      117411,
+      112199,
+      110961,
+      117412
+     ]
+    ],
+    [
+     24305,
+     [
+      61551,
+      58680,
+      58481,
+      61552
+     ]
+    ],
+    [
+     24306,
+     [
+      107744,
+      104154,
+      100621,
+      107745
+     ]
+    ],
+    [
+     24309,
+     [
+      105382,
+      102713,
+      96338,
+      105383
+     ]
+    ]
+   ],
+   "cures": [
+    [
+     24315,
+     [
+      47988,
+      51899,
+      51917
+     ]
+    ],
+    [
+     24317,
+     [
+      124262,
+      132064,
+      132079
+     ]
+    ]
+   ],
+   "killer": [
+    [
+     24321,
+     [
+      64139,
+      64143,
+      62948,
+      64141,
+      64142,
+      64144
+     ]
+    ]
+   ]
+  }
+ },
+ "other": {
+  "counts": {
+   "vow": 212,
+   "last": 48,
+   "song": 90,
+   "lost": 70,
+   "third": 3724,
+   "merchant": 22,
+   "defy": 13,
+   "singer": 182,
+   "kin": 85,
+   "one": 52,
+   "back": 110,
+   "thief": 19,
+   "double mercy": 34,
+   "force": 11,
+   "armor": 2
+  },
+  "details": {
+   "oath-watch": 567,
+   "parry": 147,
+   "years-confide": 573,
+   "echo-quarrel": 578,
+   "hiccup-buy": 484,
+   "third-consent": 3724,
+   "widow-withdraw": 491,
+   "widow-reject": 215,
+   "turnips-credit": 1274,
+   "turnips-feed": 75,
+   "hiccup-silent": 245,
+   "third-rest": 322,
+   "hiccup-miss_work": 39,
+   "hiccup-delay": 66,
+   "years-delay": 2,
+   "guard": 36,
+   "honest-confide": 531,
+   "honest-truth": 7,
+   "beer-buy": 15562,
+   "beer-delay": 725,
+   "refuse": 2
+  },
+  "examples": {
+   "vow": [
+    [
+     24301,
+     [
+      34279,
+      34864,
+      31942,
+      34866
+     ]
+    ],
+    [
+     24301,
+     [
+      110056,
+      110058,
+      106538,
+      110059
+     ]
+    ],
+    [
+     24302,
+     [
+      32135,
+      32136,
+      22480,
+      32137
+     ]
+    ]
+   ],
+   "last": [
+    [
+     24301,
+     [
+      78076,
+      7215,
+      7161,
+      81088
+     ]
+    ],
+    [
+     24303,
+     [
+      38509,
+      11021,
+      10965,
+      43711
+     ]
+    ],
+    [
+     24303,
+     [
+      143949,
+      71377,
+      71328,
+      147812
+     ]
+    ]
+   ],
+   "song": [
+    [
+     24301,
+     [
+      74412,
+      125315
+     ]
+    ],
+    [
+     24301,
+     [
+      77334,
+      92738
+     ]
+    ],
+    [
+     24301,
+     [
+      109182,
+      120615
+     ]
+    ]
+   ],
+   "lost": [
+    [
+     24301,
+     [
+      74412,
+      125315,
+      128380
+     ]
+    ],
+    [
+     24301,
+     [
+      77334,
+      92738,
+      107538
+     ]
+    ],
+    [
+     24301,
+     [
+      109182,
+      135494,
+      138084
+     ]
+    ]
+   ],
+   "third": [
+    [
+     24302,
+     [
+      4092,
+      4030,
+      4091,
+      4093
+     ]
+    ],
+    [
+     24302,
+     [
+      6043,
+      5834,
+      6042,
+      6044
+     ]
+    ],
+    [
+     24302,
+     [
+      6419,
+      5834,
+      6418,
+      6420
+     ]
+    ]
+   ],
+   "merchant": [
+    [
+     24302,
+     [
+      57171,
+      57111,
+      57170,
+      57172
+     ]
+    ],
+    [
+     24302,
+     [
+      57298,
+      57111,
+      57297,
+      57299
+     ]
+    ],
+    [
+     24302,
+     [
+      59195,
+      59113,
+      59194,
+      59196
+     ]
+    ]
+   ],
+   "defy": [
+    [
+     24302,
+     [
+      51794,
+      68154,
+      69472
+     ]
+    ],
+    [
+     24304,
+     [
+      129792,
+      129899,
+      129900
+     ]
+    ],
+    [
+     24304,
+     [
+      129792,
+      129901,
+      129902
+     ]
+    ]
+   ],
+   "singer": [
+    [
+     24302,
+     [
+      73209,
+      73164,
+      73210
+     ]
+    ],
+    [
+     24302,
+     [
+      73722,
+      73164,
+      73210,
+      73723
+     ]
+    ],
+    [
+     24302,
+     [
+      157228,
+      157181,
+      157229
+     ]
+    ]
+   ],
+   "kin": [
+    [
+     24302,
+     [
+      99048,
+      98862,
+      99049
+     ]
+    ],
+    [
+     24302,
+     [
+      113271,
+      113229,
+      113272
+     ]
+    ],
+    [
+     24302,
+     [
+      151341,
+      151276,
+      151342
+     ]
+    ]
+   ],
+   "one": [
+    [
+     24302,
+     [
+      11837,
+      80518
+     ]
+    ],
+    [
+     24303,
+     [
+      106562,
+      162838
+     ]
+    ],
+    [
+     24304,
+     [
+      39881,
+      93924
+     ]
+    ]
+   ],
+   "back": [
+    [
+     24302,
+     [
+      34857,
+      49673,
+      77336
+     ]
+    ],
+    [
+     24302,
+     [
+      34857,
+      49673,
+      104703
+     ]
+    ],
+    [
+     24302,
+     [
+      34857,
+      49673,
+      123396
+     ]
+    ]
+   ],
+   "thief": [
+    [
+     24303,
+     [
+      98963,
+      149693
+     ]
+    ],
+    [
+     24303,
+     [
+      106562,
+      136945
+     ]
+    ],
+    [
+     24305,
+     [
+      71050,
+      107257
+     ]
+    ]
+   ],
+   "double mercy": [
+    [
+     24305,
+     [
+      61551,
+      58680,
+      58481,
+      61552
+     ]
+    ],
+    [
+     24306,
+     [
+      107744,
+      104154,
+      100621,
+      107745
+     ]
+    ],
+    [
+     24309,
+     [
+      105382,
+      102713,
+      96338,
+      105383
+     ]
+    ]
+   ],
+   "force": [
+    [
+     24307,
+     [
+      46697,
+      50665,
+      50663,
+      50664,
+      50666
+     ]
+    ],
+    [
+     24310,
+     [
+      64342,
+      71008,
+      41150,
+      71006,
+      71007,
+      71009
+     ]
+    ],
+    [
+     24317,
+     [
+      100657,
+      115496,
+      115494,
+      115495,
+      115497
+     ]
+    ]
+   ],
+   "armor": [
+    [
+     24327,
+     [
+      84595,
+      75894,
+      84596
+     ]
+    ],
+    [
+     24329,
+     [
+      171906,
+      129757,
+      129756,
+      171907
+     ]
+    ]
+   ]
+  }
+ },
+ "object_roles": {
+  "counts": {
+   "spine-form_mercy": 293,
+   "spine-law_wage": 2307,
+   "spine-old_vow": 0,
+   "spine-cure": 0,
+   "spine-village_plea": 0,
+   "spine-keep_bound": 113,
+   "remedies": 19,
+   "spine-form_life": 1,
+   "spine-deathless_love": 106,
+   "spine-relic_will": 1,
+   "spine-legend_rescue": 0,
+   "used": 82,
+   "spine-wolf_answer": 676,
+   "credit": 179,
+   "shop": 4,
+   "harm_help": 10,
+   "help_harm": 9,
+   "spine-forced_service": 11,
+   "inherited": 3
+  },
+  "worlds": {
+   "credit": 14,
+   "shop": 4,
+   "harm_help": 9,
+   "help_harm": 9,
+   "inherited": 3
+  },
+  "examples": {
+   "credit": [
+    [
+     24302,
+     [
+      10609,
+      10619
+     ]
+    ],
+    [
+     24302,
+     [
+      15054,
+      15077
+     ]
+    ]
+   ],
+   "shop": [
+    [
+     24302,
+     [
+      57170,
+      57234
+     ]
+    ],
+    [
+     24306,
+     [
+      52583,
+      52946
+     ]
+    ]
+   ],
+   "harm_help": [
+    [
+     24303,
+     [
+      72670,
+      73606
+     ]
+    ],
+    [
+     24306,
+     [
+      154847,
+      157699
+     ]
+    ]
+   ],
+   "help_harm": [
+    [
+     24303,
+     [
+      73606,
+      80896
+     ]
+    ],
+    [
+     24306,
+     [
+      157699,
+      158434
+     ]
+    ]
+   ],
+   "inherited": [
+    [
+     24309,
+     [
+      45490,
+      46826,
+      46943
+     ]
+    ],
+    [
+     24320,
+     [
+      99511,
+      106996,
+      107306
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Оценка хроник</title>
+<style>
+:root{--forest:#173f37;--green:#1e554a;--paper:#fffdf6;--black:#282925;--muted:#706e61;--rule:#dcd4c2;--red:#933d2b;--gold:#e8c68b;--book:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--black);font:15px/1.45 var(--ui);min-height:100vh;
+background-color:#efeade;background-image:radial-gradient(ellipse at 50% 0,#fffaf0aa,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.084' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.38;cursor:default}button,a{touch-action:manipulation}
+button:not(:disabled):hover{background-color:#eae5d6}
+:focus-visible{outline:3px solid #bb7b26;outline-offset:3px}::selection{background:#edddae}
+[hidden]{display:none!important}svg{flex:none;display:block}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.wrap{width:min(1190px,94vw);margin:auto}
+header{background:var(--forest);color:#fff9ea;border-bottom:3px double #c1a16c;box-shadow:0 2px 6px #422e1110}
+header .wrap, .flex{display:flex;align-items:center}
+header .wrap{min-height:78px;gap:18px}
+.brand{font:italic bold 32px var(--book);letter-spacing:-1.1px;gap:9px}
+.brand svg{color:var(--gold);width:34px;height:44px}
+.divider{height:26px;border-left:1px solid #ffffff42}
+.kicker{font-size:11px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase;color:var(--muted)}
+header .kicker{color:#e6dbc2}
+#progress{margin-left:auto;min-width:154px;font-size:14px;color:#e5e5d6}
+#progress b{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums}
+.track{height:4px;background:#ffffff2d;border-radius:2px;margin-top:7px;overflow:hidden}
+#fill{height:100%;background:var(--gold)}
+header .tools{gap:8px;margin-left:12px}
+.tools button{font-weight:600;border-radius:6px;color:#f9f5eb;padding:9px 14px;font-size:14px;border:1px solid #ffffff42}
+.tools button:hover:not(:disabled){background-color:#ffffff1a}
+.tools #download{background-color:#faf4e4;color:var(--forest);border-color:transparent}
+.tools #download:hover{background-color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 382px;gap:28px;margin:32px 0 24px;align-items:start}
+.paper,.panel{background:var(--paper);border:1px solid #d7cfbd;box-shadow:0 4px 15px #473d2210,0 1px 2px #43381b0c}
+.paper{position:relative;padding:30px 40px 28px;box-shadow:0 2px #f0e8d7,0 3px #d3c7ac,0 5px #f8f4e9,0 6px #d3cab8,0 12px 26px #422b1110;min-height:575px;background:linear-gradient(120deg,#fffef8,#fffcf3)}
+.paper:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#c7b48c25,transparent);border-right:1px solid #9375451f}
+.spread{justify-content:space-between;gap:10px}
+.folio{color:var(--red);letter-spacing:1.8px}
+h1,h2,p,ol{margin:0}
+h1{font:normal clamp(32px,3.1vw,45px)/1.1 var(--book);letter-spacing:-1.2px;margin:6px 0 0}
+h2{font:normal 25px var(--book);letter-spacing:-.35px}
+.moves{gap:8px}.moves button{width:40px;height:40px;border-radius:50%;border:1px solid #cfc6b3;color:var(--forest)}
+.rule{display:flex;align-items:center;gap:11px;margin:21px 0 18px;color:#ad915c}
+.rule:before,.rule:after{content:'';height:1px;flex:1;background:#d6c7a7}
+#cast{gap:9px 18px;flex-wrap:wrap;margin:0 0 15px}
+#cast .person{display:flex;align-items:center;gap:7px;text-decoration:none;font:600 14px var(--ui)}
+#cast .person:hover{text-decoration:underline}
+.avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:28px;height:28px;color:var(--ink);background:var(--pale);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);font:600 15px var(--book);flex:none}
+.c0{--ink:#176256;--pale:#dfede6}.c1{--ink:#99442e;--pale:#f8e4d7}.c2{--ink:#4c5490;--pale:#e7e7f4}.c3{--ink:#865a13;--pale:#f6ebcd}
+ol{padding:0;list-style:none}
+li{position:relative;display:grid;grid-template-columns:28px 1fr max-content;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid #ded7c6;font:20px/1.46 var(--book);scroll-margin-top:28px}
+li:before{content:attr(value) ".";font:italic 17px var(--book);color:#897553;font-variant-numeric:lining-nums}
+time{color:var(--muted);font:13px var(--ui);text-align:right;white-space:nowrap;padding-left:7px;font-variant-numeric:tabular-nums}
+.person{color:var(--ink);text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.person:hover,.person.marked{background:var(--pale);outline:2px solid var(--pale);border-radius:2px;text-decoration-style:solid}
+.guide{gap:8px;margin-top:21px;color:var(--muted);font-size:13px}
+.guide .icon{width:16px;height:16px}
+aside{display:grid;gap:18px;position:sticky;top:14px}
+.panel{border-radius:9px;padding:22px 24px}
+#rating{border-top:4px solid var(--green)}
+#rating label{font-weight:600;color:#3c443c}
+#number{width:58px;padding:3px 0 4px;text-align:center;border:1px solid var(--rule);border-radius:5px;background:#f9f6eb;font:bold 21px var(--book);color:var(--forest);appearance:textfield}
+#number::-webkit-inner-spin-button,#number::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.total{color:var(--muted);font-size:15px;gap:7px}
+#marks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0 8px}
+#marks button{border:1px solid #d4cbb9;background:#fffef9;border-radius:6px;min-height:42px;font-weight:600;font-size:17px;color:#35473e}
+#marks button:hover{background:#eff3e9;border-color:#64867a}
+#marks button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
+#caption{font-size:12px;color:var(--muted);margin-bottom:17px}
+#clear{font-size:13px;color:var(--red);padding:2px 4px;border-radius:3px}
+textarea{display:block;resize:vertical;width:100%;height:104px;min-height:74px;line-height:1.52;margin:7px 0 10px;padding:11px 12px;border:1px solid #d4cbb9;border-radius:5px;background:#fffef9}
+textarea::placeholder{color:#898477}
+#save{font-size:12px;color:#496858;min-height:19px;display:flex;align-items:center;gap:5px}
+#save .icon{width:15px;height:15px}
+#advance{background:var(--forest);font-weight:600;padding:12px 16px;border-radius:6px;color:white;margin-top:16px;width:100%}
+#advance:hover{background:var(--green)}
+#advance .icon{margin-left:auto}
+#navigator h2{font-size:21px}
+#pending{font-size:13px;color:var(--green);border-bottom:1px dotted;padding:1px}
+#list{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:15px -2px 0}
+#list button{border-radius:4px;color:#595b50;border:1px solid #ded8c9;height:30px;font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+#list .done{background:#dfebe0;color:#235041;border-color:#c7dccb}
+#list .draft:after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;background:#b65d27;border-radius:50%}
+#list button[aria-current=true]{box-shadow:inset 0 0 0 1px var(--forest);color:#163e31;border-color:var(--forest);font-weight:bold}
+#list button:hover{background-color:#eee5ce}
+.foot{font-size:12px;color:var(--muted);margin-top:13px;gap:12px;flex-wrap:wrap}
+.foot span{display:flex;align-items:center;gap:5px}
+.square{width:10px;height:10px;border-radius:2px;background:#d7e7d7;border:1px solid #aebfac}
+.dot{width:6px;height:6px;border-radius:50%;background:#b65d27}
+footer{font-size:13px;color:var(--muted);gap:20px;margin-bottom:24px;flex-wrap:wrap}
+kbd{padding:1px 5px;background:#fffaf0;border:1px solid #d4cbb9;border-radius:4px;font:12px var(--ui)}
+#profile{position:fixed;width:min(374px,94vw);max-height:min(470px,75vh);overflow:auto;z-index:5;box-shadow:0 8px 38px #28231738,0 1px 3px #2823172b;border-top:4px solid var(--ink);padding:18px 21px;font-size:14px}
+#profile h2{color:var(--ink);font-size:23px}
+#profile .avatar{width:42px;height:42px;font-size:22px}
+#profile .spread{align-items:start}
+#profile .profiletop{gap:12px}
+#profile .kicker{display:block;margin:16px 0 6px;font-size:10px}
+#profile .kin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0}
+#profile .kin a{font-weight:600}
+#profile .ref{display:flex;gap:8px;align-items:baseline;text-align:left;width:100%;padding:7px 0;color:#4b4b40;border-top:1px dotted #d4cbb9;font-size:14px}
+#profile .ref b{color:var(--red);min-width:17px}
+#profile .muted{color:var(--muted);font-size:13px}
+#close{padding:4px;border-radius:50%}
+#notice{background:#fff4d9;border:1px solid #cdad63;color:#683b14;padding:10px 16px;margin-top:14px;border-radius:5px}
+#save.warn{color:var(--red)}
+@media(max-width:1000px){
+main{grid-template-columns:minmax(0,1fr) 340px;gap:19px;margin-top:24px}.paper{padding:25px 26px}.panel{padding:20px}
+li{font-size:19px;gap:5px;grid-template-columns:22px 1fr max-content}header .kicker,.divider{display:none}
+#list{gap:3px}#list button{font-size:12px}
+}
+@media(max-width:805px){
+main{display:block;margin-top:16px}.paper{min-height:0}aside{position:static;margin-top:22px}
+header .wrap{min-height:68px;gap:10px}.tools button{padding:9px}.brand{font-size:25px}
+#progress{min-width:116px;font-size:13px}header .tools{margin-left:0}footer{display:none}
+}
+@media(max-width:560px){
+header .tools span{display:none}.brand{font-size:23px;gap:3px}.brand svg{width:24px}
+.tools button{padding:7px}.tools{gap:4px!important}header .wrap{gap:7px}#progress{min-width:94px;font-size:12px}
+.paper{padding:20px 17px 19px}.moves button{width:33px;height:33px}h1{font-size:30px}.kicker{font-size:10px;letter-spacing:1px}
+li{padding:12px 0;font-size:18px;line-height:1.4;gap:4px;grid-template-columns:19px 1fr}time{display:none}
+#cast{column-gap:12px}#cast .avatar{width:23px;height:23px;font-size:13px}
+#cast .person{font-size:13px;gap:5px}.guide{font-size:12px}.rule{margin:15px 0}
+#profile{bottom:12px;max-height:55vh}.panel{padding:18px 15px}#list button{height:32px}
+}
+.lead{font:italic 21px/1.45 var(--book);padding:13px 16px;background:#f3ecd9;border-left:3px solid #ae945f;margin:18px 0 4px}
+.lead:before,li:is(.opening,.ending) .line:before{display:block;font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.14em;color:#916436;margin-bottom:6px}
+.lead:before,.opening .line:before{content:"Вступление"}
+li.ending .line:before{content:"Эпилог"}
+ol:has(.opening) time{display:none}
+ol:has(.opening) li{grid-template-columns:1.15em 1fr}
+ol:has(.opening) li:is(.opening,.ending):before{align-self:end}
+#cast a.mainhero{font-weight:700;background:var(--pale);padding:4px 11px 4px 5px;border-radius:20px}
+#cast a.mainhero .avatar{background:var(--ink);color:white}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 13l4 4L20 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</defs></svg>
+<header><div class="wrap flex">
+ <div class="brand flex"><svg viewBox="0 0 36 46" fill="currentColor" aria-hidden="true"><path d="M9 3h18v4H9zM7 9h22v3H7zm2 5h18l5 9-13 18V29a3.4 3.4 0 1 0-2 0v12L4 23z"/><path d="M14 44h8" stroke="currentColor" stroke-width="1.5"/></svg>Чернила</div>
+ <div class="divider"></div><span class="kicker">Редакторская · Круг EDITION_ID</span>
+ <div id="progress"><div class="flex">Оценено <b id="amount"></b></div><div class="track"><div id="fill"></div></div></div>
+ <div class="tools flex"><button id="upload" aria-label="Импорт оценок" title="Загрузить оценки из JSON"><svg class="icon"><use href="#up"/></svg><span>Импорт</span></button>
+ <button id="download" aria-label="Экспорт оценок" title="Скачать оценки и комментарии в JSON"><svg class="icon"><use href="#down"/></svg><span>Экспорт оценок</span></button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</div></header>
+<div class="wrap"><div id="notice" role="alert" hidden></div>
+<main><section class="paper" aria-label="Текст истории">
+<div class="spread flex">
+ <div><p class="kicker folio" id="folio"></p><h1 id="title"></h1></div>
+ <div class="moves flex"><button id="prev" title="Предыдущая история" aria-label="Предыдущая история"><svg class="icon" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+ <button id="next" title="Следующая история" aria-label="Следующая история"><svg class="icon"><use href="#arrow"/></svg></button></div>
+</div>
+<div class="rule"><svg width="43" height="14" viewBox="0 0 43 14" fill="currentColor" aria-hidden="true"><path d="M21.5 0l5 7-5 7-5-7zM0 7l13-2 2 2-2 2zm43 0L30 5l-2 2 2 2z"/></svg></div>
+<nav class="flex" id="cast" aria-label="Персонажи"></nav>
+<div id="book"><!--STORIES--></div>
+<div class="guide flex"><svg class="icon"><use href="#info"/></svg>Нажмите на имя, чтобы увидеть родство и события с этим персонажем.</div>
+</section>
+<aside>
+<section class="panel" id="rating">
+ <div class="flex spread"><h2 id="evaltitle">Ваша оценка</h2><div class="flex total"><input id="number" inputmode="decimal" type="text" placeholder="—" maxlength="4" aria-label="Балл от 0 до 10 с точностью до десятых"> из 10</div></div>
+ <div id="marks" role="group" aria-labelledby="evaltitle"></div>
+ <div class="flex spread" id="caption">Можно ввести дробный балл<button id="clear">Сбросить</button></div>
+ <label for="note">Комментарий</label>
+ <textarea id="note" placeholder="Что запомнилось? Где потерялась связь между событиями?"></textarea>
+ <div id="save" role="status"></div>
+ <button id="advance"><span>Следующая история</span><svg class="icon"><use href="#arrow"/></svg></button>
+</section>
+<nav id="navigator" class="panel" aria-label="Переход между историями">
+ <div class="flex spread"><h2>Все истории</h2><button id="pending">К неоценённой</button></div>
+ <div id="list"></div>
+ <div class="foot flex"><span><i class="square"></i> Оценена</span><span><i class="dot"></i> Только комментарий</span></div>
+</nav>
+</aside></main>
+<footer class="flex"><span><kbd>←</kbd> <kbd>→</kbd> Листать</span><span><kbd>1</kbd> – <kbd>9</kbd> Балл &nbsp; <kbd>0</kbd> 10 баллов</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Дальше</span></footer>
+</div>
+<section class="panel" id="profile" role="dialog" aria-labelledby="fullname" hidden></section>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stories=JSON.parse($('data').textContent), pages=Array.from(document.querySelectorAll('article'));
+const N=stories.length, prefix='chernila:EDITION_ID:pv:', locationKey=prefix+'position:'+stories.map(s=>s.key).join('.');
+const state=new Map(), invalid=new Set(), label=n=>String(n).padStart(2,'0');
+function el(tag,cls,text){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+const warning=text=>{$('notice').textContent=text;$('notice').hidden=!text};
+let unavailable=false,current=-1,anchor=null;
+const empty=()=>({points:null,comment:''});
+const valid=r=>r && (r.points===null || (Number.isFinite(r.points) && r.points>=0 && r.points<=10 && Number.isInteger(r.points*10))) && typeof r.comment==='string';
+const storeKey=s=>prefix+s.key;
+function read(s){
+ try{
+  const value=localStorage.getItem(storeKey(s));
+  if(value===null)return empty();
+  const v=JSON.parse(value);
+  if(valid(v))return v;
+  throw new Error();
+ }catch{
+  unavailable=true;
+  return empty();
+ }
+}
+for(const s of stories)state.set(s.key,read(s));
+function value(i=current){return state.get(stories[i].key)}
+const rated=i=>value(i).points!==null;
+const unmarked=()=>stories.findIndex((_,i)=>!rated(i));
+function save(i,v){
+ const s=stories[i];
+ state.set(s.key,v);
+ try{
+  localStorage.setItem(storeKey(s),JSON.stringify(v));
+  invalid.delete(i);
+ }catch{invalid.add(i)}
+}
+function status(){
+ const node=$('save');
+ const error=$('number').getAttribute('aria-invalid')==='true';
+ const local=!unavailable&&!invalid.size;
+ node.classList.toggle('warn',error||!local);
+ node.textContent=error?'Введите от 0 до 10, например 7,5.':!local?'Нет автосохранения. Используйте экспорт.':
+  (rated(current)||value().comment?'✓ Сохранено в этом браузере':'Автосохранение в этом браузере');
+}
+const selectors=stories.map((s,i)=>{
+ const b=el('button','',label(i+1));
+ b.onclick=()=>go(i);
+ $('list').append(b);return b;
+});
+function refresh(){
+ let count=0;
+ selectors.forEach((b,i)=>{
+  const item=value(i), done=rated(i);
+  if(done)count++;
+  b.classList.toggle('done',done);
+  b.classList.toggle('draft',!done&&!!item.comment.trim());
+  b.setAttribute('aria-current',String(current===i));
+  const s=stories[i];
+  b.title='Зерно '+s.seed+' · № '+s.position+' · '+(done?display(item.points)+' / 10':'Без оценки')+(item.comment?' · Есть комментарий':'');
+  b.setAttribute('aria-label','История '+(i+1)+' · '+b.title);
+ });
+ $('amount').textContent=count+' / '+N;
+ $('fill').style.width=(count/N*100)+'%';
+ $('pending').disabled=count===N;
+ $('pending').textContent=count===N?'Все оценены':'К неоценённой';
+ $('advance').firstElementChild.textContent=current<N-1?'Следующая история':count===N?'Экспорт оценок':'К неоценённой';
+ for(const b of $('marks').children)b.setAttribute('aria-pressed',String(+b.value===value().points));
+ $('clear').disabled=!rated(current)&&!$('number').value;
+ status();
+}
+function display(n){return n===null?'':String(n).replace('.',',')}
+function change(points){
+ $('number').removeAttribute('aria-invalid');
+ $('number').value=display(points);
+ save(current,{points,comment:$('note').value});refresh();
+}
+for(let n=1;n<=10;n++){
+ const b=el('button','',n);b.value=n;b.onclick=()=>change(n);$('marks').append(b);
+}
+$('clear').onclick=()=>change(null);
+$('note').oninput=()=>{save(current,{...value(),comment:$('note').value});refresh()};
+function parseMark(final){
+ const raw=$('number').value.trim().replace(',','.');
+ if(raw==='' || (/^\d{1,2}(\.\d)?$/.test(raw) && Number(raw)<=10)){
+  $('number').removeAttribute('aria-invalid');
+  const points=raw===''?null:Number(raw);
+  save(current,{points,comment:$('note').value});refresh();
+  if(final)$('number').value=display(points);
+  return true;
+ }
+ $('number').setAttribute('aria-invalid','true');
+ $('clear').disabled=false;status();return false;
+}
+$('number').oninput=()=>parseMark(false);
+$('number').onblur=()=>parseMark(true);
+function guard(){
+ if($('number').getAttribute('aria-invalid')==='true'){
+  $('number').focus();return false;
+ }
+ return true;
+}
+function linkPerson(s,id,n){
+ const p=s.people[id];
+ const a=el('a','person c'+s.cast.indexOf(+id));
+ a.dataset.person=id;a.dataset.n=n;a.href='#p'+id;
+ a.setAttribute('aria-haspopup','dialog');
+ if(s.hero===+id)a.classList.add('mainhero');
+ a.append(el('span','avatar',p.name[0]),document.createTextNode(s.hero?p.trade+' '+p.name:p.name));
+ return a;
+}
+function closePerson(focus=false){
+ $('profile').hidden=true;
+ document.querySelectorAll('.marked').forEach(a=>a.classList.remove('marked'));
+ if(focus&&anchor)anchor.focus({preventScroll:true});
+ anchor=null;
+}
+function openPerson(trigger){
+ if(trigger===anchor){closePerson(true);return}
+ const s=stories[current],id=trigger.dataset.person,person=s.people[id];
+ const n=Number(trigger.dataset.n??trigger.closest('li').dataset.n);
+ const keep=!$('profile').hidden&&$('profile').contains(trigger);
+ const origin=keep?anchor:trigger;
+ closePerson();anchor=origin;
+ for(const a of document.querySelectorAll('main [data-person="'+id+'"]'))a.classList.add('marked');
+ const pop=$('profile'), hue='c'+s.cast.indexOf(+id);
+ pop.className='panel '+hue;
+ const top=el('div','flex spread'),about=el('div','flex profiletop'),txt=el('div'),close=el('button','','✕');
+ close.id='close';close.setAttribute('aria-label','Закрыть справку');close.onclick=()=>closePerson(true);
+ const title=el('h2','',person.name);title.id='fullname';
+ const trade=person.magic&&person.magic[0]<=n?person.magic[1]+' · '+person.trade:person.trade;
+ txt.append(title,el('div','muted',trade+(origin.closest('#cast')?' · вся история':' · карточка '+(n+1))));
+ about.append(el('span','avatar',person.name[0]),txt);top.append(about,close);
+ pop.replaceChildren(top);
+ const family=Object.entries(person.family[n]);
+ if(family.length){
+  pop.append(el('span','kicker','Семейные связи'));
+  for(const [other,rel] of family){
+   const line=el('div','kin'),a=linkPerson(s,other,n);
+   a.replaceChildren(document.createTextNode(s.people[other].name));
+   line.append(a,document.createTextNode('— '+rel+' '+person.gen));pop.append(line);
+  }
+ }
+ pop.append(el('span','kicker',origin.closest('#cast')?'Участие в истории':'События до этой карточки включительно'));
+ const refs=[...pages[current].querySelectorAll('li')].filter((li,i)=>i<=n&&li.querySelector('[data-person="'+id+'"]'));
+ for(const li of refs){
+  const b=el('button','ref');
+  const line=el('span');
+  for(const part of li.querySelector('.line').childNodes){
+   if(part.nodeType===Node.TEXT_NODE){line.append(part.textContent);continue}
+   const name=el('span','c'+s.cast.indexOf(+part.dataset.person),part.textContent);
+   name.style.color='var(--ink)';name.style.fontWeight=part.dataset.person===id?'700':'500';
+   line.append(name);
+  }
+  b.append(el('b','',li.value+'.'),line);
+  b.onclick=()=>{closePerson();li.scrollIntoView({block:'center'});li.querySelector('[data-person="'+id+'"]').focus({preventScroll:true})};
+  pop.append(b);
+ }
+ if(!refs.length)pop.append(el('div','muted','Здесь пока нет событий с этим персонажем.'));
+ pop.hidden=false;pop.scrollTop=0;
+ const rect=anchor.getBoundingClientRect();
+ pop.style.left=Math.max(10,Math.min(innerWidth-pop.offsetWidth-10,rect.left-28))+'px';
+ const y=rect.bottom+10+pop.offsetHeight<=innerHeight?rect.bottom+10:rect.top-pop.offsetHeight-10;
+ pop.style.top=innerWidth<=560?'auto':Math.max(8,y)+'px';
+ close.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-person]');
+ if(trigger){e.preventDefault();openPerson(trigger)}
+ else if(!e.target.closest('#profile'))closePerson();
+});
+let viewport=innerWidth;
+window.addEventListener('resize',()=>{
+ if(viewport!==innerWidth)closePerson();
+ viewport=innerWidth;
+});
+function view(i){
+ closePerson();current=i;
+ const s=stories[i],v=value();
+ pages.forEach((p,k)=>p.hidden=k!==i);
+ $('folio').textContent='Зерно '+s.seed+'  ·  № '+s.position+' в группе';
+ $('title').textContent='История '+label(i+1);
+ if(s.hero){
+  const hero=s.people[s.hero];
+  $('folio').textContent='№ '+label(i+1)+'  ·  Зерно '+s.seed;
+  const title=linkPerson(s,s.hero,s.events.length-1);
+  title.replaceChildren(document.createTextNode(hero.name));
+  $('title').replaceChildren(document.createTextNode(hero.trade[0].toUpperCase()+hero.trade.slice(1)+' '),title);
+ }
+ document.title='История '+label(i+1)+' · Чернила';
+ $('cast').replaceChildren(...s.cast.map(id=>linkPerson(s,id,s.events.length-1)));
+ $('number').value=display(v.points);$('number').removeAttribute('aria-invalid');$('note').value=v.comment;
+ $('prev').disabled=i===0;$('next').disabled=i===N-1;
+ try{localStorage.setItem(locationKey,s.key)}catch{unavailable=true}
+ refresh();window.scrollTo(0,0);
+}
+function go(i){
+ if(!guard()||i<0||i>=N)return;
+ if(document.activeElement.matches('input,textarea'))document.activeElement.blur();
+ view(i);
+ // Keep the page URL usable as a bookmark, without filling the back stack.
+ try{history.replaceState(null,'','#'+(i+1))}catch{location.hash=i+1}
+}
+function nextPending(){
+ for(let k=1;k<=N;k++){
+  const n=(current+k)%N;
+  if(!rated(n)){if(n===current)$('number').focus();else go(n);return}
+ }
+}
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('pending').onclick=nextPending;
+$('advance').onclick=()=>current<N-1?go(current+1):unmarked()!==-1?nextPending():download();
+window.onhashchange=()=>{
+ const i=Number(location.hash.slice(1))-1;
+ if(i!==current&&stories[i]&&guard())view(i);
+};
+window.addEventListener('storage',e=>{
+ const i=stories.findIndex(s=>storeKey(s)===e.key);
+ if(i<0||invalid.has(i))return;
+ const item=read(stories[i]);state.set(stories[i].key,item);
+ if(i===current){$('note').value=item.comment;$('number').value=display(item.points)}
+ refresh();
+});
+function snapshot(){
+ return {format:'chernila-pv-1',round:EDITION_ID,reviewed:stories.filter((_,i)=>rated(i)).length,
+  stories:stories.map(({key,seed,position,events},i)=>({key,seed,position,events,no:i+1,...value(i)}))};
+}
+function download(){
+ if(!guard())return;
+ const data=snapshot();
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download='PV-EDITION_ID-'+data.reviewed+'-of-'+N+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function restore(data){
+ if(data.format!=='chernila-pv-1'||data.round!==EDITION_ID||!Array.isArray(data.stories))throw Error('Нужен файл оценок из «Чернил» для круга EDITION_ID.');
+ const batch=new Map();let conflicts=0;
+ for(const item of data.stories){
+  const i=stories.findIndex(s=>s.key===item?.key);
+  if(i<0||!valid(item)||batch.has(i))throw Error('Часть записей повреждена или относится к другой подборке. Оценки не изменены.');
+  const old=value(i);
+  if((old.points!==null||old.comment)&&(old.points!==item.points||old.comment!==item.comment))conflicts++;
+  batch.set(i,{points:item.points,comment:item.comment});
+ }
+ if(batch.size!==N)throw Error('В файле другая подборка. Оценки не изменены.');
+ if(conflicts&&!confirm('Заменить местные записи из файла? Изменятся записи с оценкой или комментарием — '+conflicts+'.'))return;
+ batch.forEach((v,i)=>save(i,v));view(current);
+ warning(invalid.size?'Импорт выполнен в памяти. Экспортируйте изменения перед закрытием.':'Оценки загружены. Проверено записей — '+batch.size+'.');
+}
+$('download').onclick=download;
+$('upload').onclick=()=>{if(guard())$('file').click()};
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{restore(JSON.parse(await file.text()))}
+ catch(e){warning(e instanceof SyntaxError?'Не удалось прочитать JSON. Оценки не изменены.':e.message)}
+ finally{$('file').value=''}
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closePerson(true);return}
+ if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();$('advance').click();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('textarea,input')||!$('profile').hidden)return;
+ if(e.key==='ArrowRight')$('next').click();
+ if(e.key==='ArrowLeft')$('prev').click();
+ if(/^[0-9]$/.test(e.key))change(Number(e.key)||10);
+});
+window.addEventListener('beforeunload',e=>{
+ if(invalid.size||$('number').getAttribute('aria-invalid')==='true'){e.preventDefault();e.returnValue=true}
+});
+let initial=Number(location.hash.slice(1))-1;
+if(!stories[initial]){
+ try{const last=localStorage.getItem(locationKey);initial=stories.findIndex(s=>s.key===last)}catch{unavailable=true}
+}
+view(stories[initial]?initial:0);
+</script></body></html>

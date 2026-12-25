@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хроники · Книга судеб</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252b29;background:#f4f0e6;font:16px/1.45 system-ui,sans-serif}
+:root{--green:#123c38;--gilt:#c99d5e;--ink:#365c55;--line:#d7d2c5}
+header{background:var(--green);color:#fff6df;border-bottom:4px double #d1b57e}
+header>div,main{width:min(1180px,94%);margin:auto}
+header>div,nav,.bar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{padding:18px 0;justify-content:space-between}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:32px}
+h1 span{color:#f0d7a6;font-size:20px}h2{font-size:29px;color:var(--green)}
+button,input,select{font:inherit;color:inherit;cursor:pointer;background:#fffdf7;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14px}
+input{cursor:text}button:hover,button:focus-visible{border-color:var(--ink);background:#f4edda}
+button:disabled{opacity:.43;cursor:default}select{max-width:100%}header select{color:inherit;background:#1c4b46;border-color:#60837b}
+main{padding:24px 0}section,aside{min-width:0}.bar{justify-content:space-between}
+section .bar{padding:0 0 10px;border-bottom:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:minmax(252px,30%) 1fr;gap:40px}
+aside{padding-right:18px;border-right:1px solid var(--line)}
+aside>input,aside>select{width:100%;margin:5px 0}label{display:block;margin:9px 0;font-size:14px}
+#list{max-height:54vh;overflow:auto;margin-top:14px}#list button{display:block;border:none;text-align:left;width:100%;background:transparent;padding:12px 9px;border-radius:0;border-bottom:1px solid var(--line);font:16px/1.4 Georgia,serif}
+#list button.selected{background:#dce6df;box-shadow:inset 3px 0 var(--green)}
+#list button:hover{background:#e4e7da}
+small,.cap{color:#52665f;font-size:12px;font-family:system-ui,sans-serif;display:block;letter-spacing:.06em}
+.cap{font-weight:650;letter-spacing:.14em;text-transform:uppercase}
+ol{padding:0;list-style:none;counter-reset:card;margin:16px 0}
+li{counter-increment:card;display:grid;grid-template-columns:30px 1fr;gap:8px;background:#fffdf7;border:1px solid #e1dac9;box-shadow:0 2px 4px #54360108;border-radius:6px;margin:8px 0;padding:14px 16px;font:clamp(18px,1.7vw,22px)/1.38 Georgia,serif}
+li:before{content:counter(card,decimal-leading-zero);font:14px/2 system-ui;color:#986832}
+li:last-child{background:#e3eae3;border-color:#cad9ce}
+li small{margin-top:6px}footer{justify-content:space-between;margin-top:16px}
+summary{cursor:pointer;color:var(--ink);font-weight:550}details{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+details p{margin-top:10px}a{color:var(--ink)}#empty{padding:42px 0}
+@media(max-width:790px){.layout{display:flex;flex-direction:column;gap:20px}aside{border:0;padding:0}#list{max-height:140px}.bar{gap:6px}li{padding:12px;grid-template-columns:25px 1fr}header>div{padding:12px 0}h1{font-size:26px}h1 span{font-size:17px}header select{max-width:90vw}nav{gap:7px}main{padding:14px 0}}
+[hidden]{display:none!important}
+#cast,.modes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.modes button[aria-pressed=true],#people .selected{background:var(--green);color:white}
+.personLink{font:inherit;display:inline;color:var(--ink);border:0;border-bottom:1px dotted currentColor;border-radius:0;padding:0;background:none}
+#people{max-height:60vh;overflow:auto}#people button{width:100%;text-align:left;margin:3px 0}
+#people .selected small{color:#eee}#return{margin:0 0 18px}
+#lifeCards li{grid-template-columns:48px 1fr;font-size:19px}
+#lifeCards details{margin-top:7px;padding:5px 0;font:13px system-ui}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.45}
+#lifeCards li>div{min-width:0}#lifeCards small{letter-spacing:.02em}
+#lifeCards .members{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+#lifeCards .members button{font-size:12px;padding:4px 6px}
+#lookup{width:100%}#lifeInfo{margin-top:8px}#return{color:var(--green)}
+#lifeCards li.hit{background:#fff1c9;border-color:#bb884b;box-shadow:inset 4px 0 #bb884b}
+#traits{color:#735322;margin:8px 0}
+@media(max-width:790px){#people{max-height:145px}#lifeCards li{grid-template-columns:30px 1fr}}
+</style></head>
+<body>
+<header><div><h1>Хроники <span>✦ Книга судеб</span></h1>
+<nav><select id="stage" aria-label="Круг"></select><select id="seed" aria-label="Зерно"><option value="1">Зерно 1</option><option value="314159">Зерно 314159</option></select></nav></div></header>
+<main><div class="layout" id="shelf">
+<aside><div class="bar"><span class="cap">Поиск</span><button id="reset">Сбросить</button></div>
+<button id="directory" style="width:100%;margin:12px 0 4px">Все персонажи мира →</button>
+<input type="search" placeholder="Имя, слово или номер…" aria-label="Поиск по карточкам" id="q">
+<select id="tag" aria-label="Сюжет"></select>
+<select id="scope" aria-label="Состав подборки">
+<option value="">Весь век</option><option value="first">Первые десять</option><option value="cross">Две судьбы в одной истории</option>
+<option value="wonder">Цена чудес</option><option value="memory">Память прошлой жизни</option><option value="epic">Героические подвиги</option><option value="bloodless">Без убийств</option><option value="peaceful">Без боя</option></select>
+<select id="lengths" aria-label="Длина хроники">
+<option value="">Любая длина</option><option value="small">До 9 карточек</option><option value="medium">10–12 карточек</option><option value="long">13 карточек и больше</option></select>
+<label><input type="checkbox" id="facts"> Даты и номера событий</label>
+<small id="counter" aria-live="polite"></small>
+<div id="list"></div></aside>
+<section><div class="bar"><div><span class="cap" id="year"></span><h2 id="title"></h2></div>
+<nav><button id="prev" aria-label="Предыдущая хроника">← Назад</button><button id="next">Дальше →</button></nav></div>
+<p id="empty" hidden>Совпадений нет. Измените фильтры или выберите другое зерно.</p>
+<article><div id="cast"></div><button id="compact" hidden>Показать прежнюю версию</button><ol id="cards"></ol>
+<details id="explain"><summary>Основания и последствия</summary><p id="tags"></p><p id="basis"></p><p id="witness"></p><p id="links"></p></details>
+<footer><button id="compare">Сравнить с кругом 6</button><small id="pos"></small></footer>
+<div id="side" hidden><h3>Та же цель до объединения судеб</h3><ol id="old"></ol></div></article>
+</section></div>
+<div class="layout" id="lives" hidden>
+<aside><button id="return">← К хроникам</button> <button id="backPerson" hidden>← Назад</button>
+<span class="cap">Жители и существа</span>
+<select id="focusEvent" aria-label="Событие в жизни" hidden></select>
+<input id="lookup" type="search" aria-label="Поиск персонажа" placeholder="Имя, ремесло или ID">
+<small id="matches"></small><div id="people"></div></aside>
+<section><p id="loading" role="status"></p><div id="lifeBody" hidden>
+<span class="cap" id="lifeMeta"></span><h2 id="person"></h2>
+<div id="lifeInfo"></div><div id="traits"></div><nav class="modes"><button id="bio">Биография</button><button id="all">Летопись</button>
+<button id="jump" hidden>К событию ↓</button>
+<button id="export">Скачать TXT</button><button id="rawData" hidden>Скачать JSON</button></nav>
+<small id="lifeHint"></small><div id="stories" class="modes"></div>
+<ol id="lifeCards"></ol></div></section>
+</div></main>
+<script>
+const library=/*LIBRARY*/[];
+const el=id=>document.getElementById(id);
+const stage=el('stage'), seed=el('seed'), scope=el('scope'), tag=el('tag'), q=el('q'), facts=el('facts');
+const text=(id,s)=>{el(id).textContent=s};
+const fold=s=>s.toLowerCase().replaceAll('ё','е');
+const make=(type,words)=>{let n=document.createElement(type);n.textContent=words;return n};
+const get=s=>library.find(v=>v.stage==s && v.seed==seed.value).stories;
+for(const v of library.filter(c=>c.seed==1)) stage.add(new Option('Круг '+v.stage+' · '+v.title,v.stage));
+stage.value='13';
+let rows=[],i=0;
+const lengths=el('lengths');
+const band=r=>r.cards.length<10?'small':r.cards.length<=12?'medium':'long';
+function count(n){
+  const end=n%100>=11 && n%100<=14?'карточек':({1:'карточка',2:'карточки',3:'карточки',4:'карточки'}[n%10]||'карточек');
+  return n+' '+end;
+}
+function currentShelf(){return scope.value==='wonder'?volume().wonders:scope.value==='memory'?volume().memories:get(stage.value)}
+function setup(){
+ if(+stage.value<13 && scope.value==='wonder') scope.value='';
+ scope.querySelector('[value=wonder]').disabled=+stage.value<13;
+ if(+stage.value<12 && scope.value==='memory') scope.value='';
+ scope.querySelector('[value=memory]').disabled=+stage.value<12;
+ tag.replaceChildren(new Option('Все сюжетные мотивы',''));
+ const all=currentShelf();
+ for(const t of [...new Set(all.flatMap(x=>x.tags))].sort((a,b)=>a.localeCompare(b,'ru')))
+    tag.add(new Option(t+' · '+all.filter(x=>x.tags.includes(t)).length,t));
+ if(+stage.value<10 && scope.value==='epic') scope.value='';
+ scope.querySelector('[value=epic]').disabled=+stage.value<10;
+ if(+stage.value<7 && scope.value==='cross') scope.value='';
+ scope.querySelector('[value=cross]').disabled=+stage.value<7;
+ filter();
+}
+function filter(){
+ const all=currentShelf(), k=scope.value, find=fold(q.value.trim());
+ rows=all.filter(r=>(!tag.value || r.tags.includes(tag.value)) &&
+    (!k || (k==='first'?r.number<=10:k==='epic'?r.dream==='epic':r[k])) &&
+    (!lengths.value || band(r)===lengths.value) &&
+    (!find || String(r.number)===find || r.cards.some(c=>fold(c[1]).includes(find))));
+ i=0;
+ text('counter','Найдено '+rows.length+' из '+all.length+(k==='wonder'?' · по первому событию':k==='memory'?' · по времени превращения':' · по порядку принятия цели'));
+ const list=el('list'); list.replaceChildren();
+ rows.forEach((r,j)=>{
+    const n=make('button',r.cards[0][1]);
+    n.prepend(make('small','№ '+r.number+'  ·  '+count(r.cards.length)+(r.cross?'  ·  две судьбы':'')));
+    n.onclick=()=>{i=j;show()};list.append(n);
+ });
+ list.scrollTop=0;show();
+}
+function cards(id,r){
+ let host=el(id);host.replaceChildren();
+ r.cards.forEach(([n,s],j)=>{
+   let li=make('li',''),t=make('div',s),d=r.dates[j];
+   if(id==='cards' && r.cast) linkNames(t,s,r);
+   if(facts.checked)t.append(make('small','Год '+(1+Math.floor(d/360))+' · месяц '+(1+Math.floor(d%360/30))+' · запись № '+n));
+   li.append(t);host.append(li);
+ });
+}
+function switchVersion(short){
+ const r=rows[i],cur=short?r.short:r;
+ el('compact').hidden=!r.short;
+ el('compact').textContent=short?'Вернуть полную версию':'Показать прежнюю версию'+(r.short?' · '+count(r.short.cards.length):'');
+ el('compact').onclick=()=>switchVersion(!short);
+ text('year','Год '+r.year+' · '+count(cur.cards.length)+(short?' · прежняя версия':''));
+ cards('cards',cur);
+ el('compare').hidden=short||stage.value!=='7';
+ el('side').hidden=true;
+ el('compare').textContent='Сравнить с кругом 6';
+ el('explain').hidden=short;
+}
+function show(){
+ const r=rows[i]; document.querySelector('article').hidden=!r;el('empty').hidden=!!r;
+ el('prev').disabled=i<=0;el('next').disabled=i>=rows.length-1;
+ el('side').hidden=true;el('compare').hidden=stage.value!=='7';el('compare').textContent='Сравнить с кругом 6';
+ el('explain').open=false;
+ text('title',r?'Хроника '+r.number:'Нет историй');text('year',r?'Год '+r.year+' · '+r.cards.length+' карточек':'');
+ if(!r)return;
+ showCast(r);
+ const list=el('list');list.querySelector('.selected')?.classList.remove('selected');
+ let picked=list.children[i];picked.classList.add('selected');
+ const rect=picked.getBoundingClientRect(), box=list.getBoundingClientRect();
+ if(rect.top<box.top || rect.bottom>box.bottom) list.scrollTop+=rect.top-box.top;
+ switchVersion(false);
+ text('pos',(i+1)+' из '+rows.length);
+ text('tags',r.tags.join(' · '));
+ text('basis','Повод № '+r.cause+' · цель № '+r.vow+' · '+(r.bloodless?'без убийств':'было убийство')+' · '+(r.peaceful?'без боя':'был бой')+'. Учитывается вся цепочка, включая события за пределами карточек.');
+ if(r.wonder)text('basis','Начало цепочки № '+r.source+'. События связаны одной вещью, превращением или заклятием.');
+ if(r.memory)text('basis','Запись о превращении № '+r.source+'. В этой подборке показаны встречи и решения после перемены.');
+ text('witness',r.cross?r.cross.label+'. Вторая цель № '+r.cross.other+'. Общее событие № '+r.cross.witness+'. Связь по журналу '+r.cross.path.join(' → ')+'.':'');
+ let a=make('a','Факты из журнала этого мира');a.href='round-'+stage.value+'/'+seed.value+'-facts.jsonl';el('links').replaceChildren(a);
+}
+el('next').onclick=()=>{if(i+1<rows.length){i++;show()}};
+el('prev').onclick=()=>{if(i>0){i--;show()}};
+el('reset').onclick=()=>{lengths.value=scope.value=q.value=tag.value='';setup()};
+el('compare').onclick=()=>{let side=el('side');side.hidden=!side.hidden;el('compare').textContent=side.hidden?'Сравнить с кругом 6':'Скрыть сравнение';if(!side.hidden)cards('old',get(6).find(x=>x.vow===rows[i].vow))};
+stage.onchange=seed.onchange=()=>{setup();if(!el('lives').hidden)openLife(0,mode)};
+scope.onchange=setup;lengths.onchange=tag.onchange=q.oninput=filter;facts.onchange=show;
+document.addEventListener('keydown',e=>{if(!el('lives').hidden||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')el('prev').click();if(e.key==='ArrowRight')el('next').click()});
+/*PERSON_READER*/
+setup();
+readHash();
+</script></body></html>

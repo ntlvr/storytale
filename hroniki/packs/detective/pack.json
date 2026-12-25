@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "title": "Городской детектив",
+  "optional_entities": ["cashier", "reporter", "courier", "broker", "detective", "inspector"],
+  "default_modules": ["theft", "investigation"],
+  "modules": {
+    "theft": {"rate": 0.38, "minimum": 700, "unit": "руб.", "traces": ["отпечаток пальца", "след ботинка", "запись камеры"]},
+    "investigation": {"trades": ["detective", "inspector"], "fee": 500, "skill": "Наблюдательность"}
+  },
+  "population": {
+    "YEARS": 1, "GROUP": "citizen", "EXPENSE": 3000,
+    "PLACES": ["вокзал", "типография", "гостиница", "порт"],
+    "SKILLS": ["Наблюдательность", "Убеждение", "Скрытность"],
+    "JOBS": {
+      "detective": {"titles": ["сыщик", "сыщица"], "count": 1, "skills": [6,4,3], "income": 3800},
+      "inspector": {"titles": ["инспектор", "инспектор"], "count": 1, "skills": [5,6,2], "income": 4200},
+      "cashier": {"titles": ["кассир", "кассирша"], "count": 2, "skills": [3,2,1], "income": 2700},
+      "reporter": {"titles": ["журналист", "журналистка"], "count": 2, "skills": [4,5,4], "income": 3300},
+      "broker": {"titles": ["маклер", "маклер"], "count": 1, "skills": [2,5,2], "income": 8200},
+      "courier": {"titles": ["курьер", "курьер"], "count": 3, "skills": [3,3,5], "income": 2100}
+    },
+    "QUIRKS": ["honest", "loyal", "silent", "bold"],
+    "DREAMS": ["rich", "family", "justice"],
+    "FEARS": ["ruin", "cell", "alone"],
+    "NAMES": [
+      ["Роман","Павел","Борис","Вадим","Максим","Денис","Марк","Леон","Виктор","Глеб","Ян","Артур","Антон","Тимур","Олег","Никита","Пётр","Егор","Иван","Платон"],
+      ["Ирина","Вера","Катя","Валерия","Алиса","Яна","Ольга","Тамара","Нина","Татьяна","Лиза","Зоя","Анна","Елена","Мария","Полина","Алла","Юлия","Дарья","Инга"]
+    ]
+  }
+}

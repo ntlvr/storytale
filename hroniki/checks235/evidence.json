@@ -1,0 +1,8740 @@
+[
+ {
+  "key": "025c178530317a81",
+  "seed": 24513,
+  "checksum": "ea83577deeebac23d314b42c7138c344a52b9a9a4efbe29cfb452086ffd6b161",
+  "left": {
+   "text": "Кузнец Станар хотел поступить на службу, но чары не пускали в чужой дом без приглашения. Станар отказался от этой затеи и решил выучиться ремеслу.",
+   "trade": "кузнец",
+   "aim": "",
+   "lead": "Станар",
+   "topic": "threshold",
+   "end": "смена цели",
+   "family": "мечта",
+   "bonus": 0,
+   "names": [
+    713
+   ],
+   "used": [
+    113694,
+    119918,
+    122624,
+    122625
+   ],
+   "hero": 713,
+   "root": 113694,
+   "finish": 122625,
+   "witness": 122624,
+   "turn": 122624,
+   "seed": 24513,
+   "side": 1,
+   "source": "echo",
+   "score": 27,
+   "proof": [
+    96457,
+    113691,
+    113694,
+    122624,
+    122625
+   ],
+   "facts": [
+    {
+     "id": 96457,
+     "t": 234,
+     "loc": 4,
+     "kind": "peril",
+     "a": 751,
+     "b": 713,
+     "c": 0,
+     "why": "stone",
+     "refs": {
+      "95258": "trigger"
+     },
+     "delta": {
+      "level": 1,
+      "previous": 1,
+      "prisoner": 713,
+      "past": {
+       "person": 713,
+       "trade": "forging",
+       "rank": 34,
+       "family": [
+        20,
+        103
+       ],
+       "spouse": 0,
+       "children": [],
+       "friends": [
+        282,
+        324
+       ],
+       "grudges": {
+        "107": 56550,
+        "324": 94416,
+        "119": 94350
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "20": 56555
+       },
+       "death": 0
+      },
+      "form": "stone"
+     },
+     "affected": [],
+     "day": 21060
+    },
+    {
+     "id": 113691,
+     "t": 274,
+     "loc": 4,
+     "kind": "peril",
+     "a": 751,
+     "b": 713,
+     "c": 0,
+     "why": "stone",
+     "refs": {
+      "96457": "trigger"
+     },
+     "delta": {
+      "level": 1,
+      "previous": 1,
+      "prisoner": 713,
+      "past": {
+       "person": 713,
+       "trade": "forging",
+       "rank": 34,
+       "family": [
+        20,
+        103
+       ],
+       "spouse": 0,
+       "children": [],
+       "friends": [
+        282,
+        324
+       ],
+       "grudges": {
+        "107": 56550,
+        "324": 94416,
+        "119": 94350
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "20": 56555
+       },
+       "death": 0
+      },
+      "form": "stone"
+     },
+     "affected": [],
+     "day": 24660
+    },
+    {
+     "id": 113694,
+     "t": 274,
+     "loc": 4,
+     "kind": "hex",
+     "a": 713,
+     "b": 751,
+     "c": 0,
+     "why": "peril",
+     "refs": {
+      "113691": "cause"
+     },
+     "delta": {
+      "trouble": "threshold",
+      "curse": "stone",
+      "past": {
+       "person": 713,
+       "trade": "forging",
+       "rank": 34,
+       "family": [
+        20,
+        103
+       ],
+       "spouse": 0,
+       "children": [],
+       "friends": [
+        282,
+        324
+       ],
+       "grudges": {
+        "107": 56550,
+        "324": 94416,
+        "119": 94350
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "20": 56555
+       },
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 24660
+    },
+    {
+     "id": 119918,
+     "t": 296,
+     "loc": 15,
+     "kind": "war",
+     "a": 586,
+     "b": 871,
+     "c": 0,
+     "why": "land",
+     "refs": {
+      "104159": "title",
+      "115281": "title"
+     },
+     "delta": {
+      "term": 12,
+      "realm": 0
+     },
+     "affected": [],
+     "day": 26640
+    },
+    {
+     "id": 122624,
+     "t": 302,
+     "loc": 4,
+     "kind": "harm_choice",
+     "a": 713,
+     "b": 0,
+     "c": 0,
+     "why": "stay",
+     "refs": {
+      "122623": "response",
+      "113694": "burden"
+     },
+     "delta": {
+      "trouble": "threshold",
+      "source": 113694,
+      "dest": 20
+     },
+     "affected": [],
+     "day": 27180
+    },
+    {
+     "id": 122625,
+     "t": 302,
+     "loc": 4,
+     "kind": "redirect",
+     "a": 713,
+     "b": 0,
+     "c": 0,
+     "why": "learn",
+     "refs": {
+      "119918": "abandoned",
+      "122624": "cause"
+     },
+     "delta": {
+      "former": "serve"
+     },
+     "affected": [],
+     "day": 27180
+    }
+   ]
+  },
+  "right": {
+   "text": "Рыбачка Рена присвоила чужую славу, и язык у неё превратился в колокол. Вместо слов раздавался звон, и голос вернулся, только когда Рена призналась в обмане.",
+   "trade": "рыбачка",
+   "aim": "",
+   "lead": "Рена",
+   "topic": "колокол",
+   "end": "признание",
+   "family": "слава",
+   "bonus": 6,
+   "names": [
+    500
+   ],
+   "used": [
+    213,
+    15347,
+    15348,
+    15569,
+    16143
+   ],
+   "hero": 500,
+   "root": 15348,
+   "finish": 16143,
+   "witness": 16143,
+   "turn": 16143,
+   "seed": 24513,
+   "side": 0,
+   "source": "search",
+   "score": 37.869,
+   "proof": [
+    15348,
+    15569,
+    16143
+   ],
+   "facts": [
+    {
+     "id": 213,
+     "t": 0,
+     "loc": 24,
+     "kind": "kill",
+     "a": 520,
+     "b": 297,
+     "c": 0,
+     "why": "ambush",
+     "refs": {
+      "212": "blow"
+     },
+     "delta": {
+      "dead": 297
+     },
+     "affected": [],
+     "day": 0
+    },
+    {
+     "id": 15347,
+     "t": 28,
+     "loc": 24,
+     "kind": "legend_stolen",
+     "a": 500,
+     "b": 85,
+     "c": 520,
+     "why": "kill",
+     "refs": {
+      "214": "origin",
+      "10722": "chain"
+     },
+     "delta": {
+      "fact": 213,
+      "origin_vow": 0,
+      "credit": 500,
+      "win": true,
+      "distorted": true,
+      "depth": 2,
+      "bard": false,
+      "posthumous": true
+     },
+     "affected": [],
+     "day": 2520
+    },
+    {
+     "id": 15348,
+     "t": 28,
+     "loc": 24,
+     "kind": "law_bell",
+     "a": 500,
+     "b": 85,
+     "c": 520,
+     "why": "legend_stolen",
+     "refs": {
+      "15347": "cause"
+     },
+     "delta": {
+      "origin_vow": 0,
+      "source": 15347,
+      "fact": 213
+     },
+     "affected": [],
+     "day": 2520
+    },
+    {
+     "id": 15569,
+     "t": 28,
+     "loc": 20,
+     "kind": "law_clang",
+     "a": 500,
+     "b": 81,
+     "c": 0,
+     "why": "law_bell",
+     "refs": {
+      "15348": "cause"
+     },
+     "delta": {
+      "origin_vow": 0,
+      "source": 15348
+     },
+     "affected": [],
+     "day": 2529
+    },
+    {
+     "id": 16143,
+     "t": 29,
+     "loc": 24,
+     "kind": "law_confess",
+     "a": 500,
+     "b": 85,
+     "c": 520,
+     "why": "law_bell",
+     "refs": {
+      "15348": "cause",
+      "15347": "lie",
+      "15569": "silence"
+     },
+     "delta": {
+      "origin_vow": 0,
+      "source": 15348,
+      "fact": 213
+     },
+     "affected": [],
+     "day": 2610
+    }
+   ]
+  }
+ },
+ {
+  "key": "0aca9c0f46fb4396",
+  "seed": 24518,
+  "checksum": "ef7041f699d0af1bfcee5005030042b0f4f64457632ecad7f53ab663c68124d2",
+  "left": {
+   "text": "Рыцарю Платону пересадили железу паука, и он стал гигантским пауком. Платон на три месяца опутал паутиной ту, кто делала пересадку, но позже та убила его.",
+   "trade": "рыцарь",
+   "aim": "",
+   "lead": "Платон",
+   "topic": "spider",
+   "end": "расплата",
+   "family": "превращение",
+   "bonus": 15,
+   "names": [
+    291,
+    641
+   ],
+   "used": [
+    84767,
+    84769,
+    84966,
+    91717,
+    91761
+   ],
+   "hero": 291,
+   "root": 84966,
+   "finish": 91761,
+   "witness": 91717,
+   "turn": 84767,
+   "seed": 24518,
+   "side": 1,
+   "source": "search",
+   "score": 51.579,
+   "proof": [
+    84767,
+    84966,
+    91717,
+    91758,
+    91760,
+    91761
+   ],
+   "facts": [
+    {
+     "id": 84767,
+     "t": 238,
+     "loc": 16,
+     "kind": "organ_graft",
+     "a": 291,
+     "b": 641,
+     "c": 0,
+     "why": "power",
+     "refs": {
+      "84679": "origin",
+      "75675": "practice"
+     },
+     "delta": {
+      "organ": 18,
+      "species": "spider",
+      "rank": 68,
+      "cost": null,
+      "price": "memory"
+     },
+     "affected": [],
+     "day": 21420
+    },
+    {
+     "id": 84769,
+     "t": 238,
+     "loc": 16,
+     "kind": "form_sign",
+     "a": 291,
+     "b": 0,
+     "c": 0,
+     "why": "spider",
+     "refs": {
+      "84767": "trigger"
+     },
+     "delta": {
+      "trade": "guard",
+      "rank": 100,
+      "vow": 0
+     },
+     "affected": [],
+     "day": 21420
+    },
+    {
+     "id": 84966,
+     "t": 239,
+     "loc": 16,
+     "kind": "form_change",
+     "a": 291,
+     "b": 0,
+     "c": 0,
+     "why": "spider",
+     "refs": {
+      "84769": "change"
+     },
+     "delta": {
+      "sign": 84769,
+      "anchors": []
+     },
+     "affected": [],
+     "day": 21510
+    },
+    {
+     "id": 91717,
+     "t": 263,
+     "loc": 16,
+     "kind": "form_still",
+     "a": 291,
+     "b": 641,
+     "c": 0,
+     "why": "spider",
+     "refs": {
+      "88236": "previous",
+      "84769": "change"
+     },
+     "delta": {
+      "sign": 84769,
+      "until": 264
+     },
+     "affected": [],
+     "day": 23670
+    },
+    {
+     "id": 91758,
+     "t": 263,
+     "loc": 16,
+     "kind": "attack",
+     "a": 641,
+     "b": 291,
+     "c": 0,
+     "why": "hunt",
+     "refs": {
+      "91717": "motive",
+      "91755": "risk",
+      "91719": "vow",
+      "91757": "decision"
+     },
+     "delta": {
+      "route": 0,
+      "goal": "hunt",
+      "treason": false,
+      "item": null
+     },
+     "affected": [],
+     "day": 23700
+    },
+    {
+     "id": 91760,
+     "t": 263,
+     "loc": 16,
+     "kind": "win",
+     "a": 641,
+     "b": 291,
+     "c": 0,
+     "why": "hunt",
+     "refs": {
+      "91758": "contest",
+      "61032": "kit",
+      "77268": "kit",
+      "88443": "kit",
+      "91179": "practice",
+      "62647": "injury",
+      "91287": "army",
+      "61030": "training",
+      "91545": "body",
+      "29357": "kit",
+      "85097": "kit",
+      "48805": "kit",
+      "58759": "practice",
+      "39484": "injury",
+      "52813": "injury",
+      "55642": "injury",
+      "84768": "injury",
+      "52812": "spirit",
+      "11431": "training",
+      "84676": "kit",
+      "84966": "body",
+      "91759": "support",
+      "88117": "training",
+      "89780": "kit",
+      "88027": "injury",
+      "88026": "spirit",
+      "86550": "training"
+     },
+     "delta": {
+      "left": 53.20725,
+      "right": 33.13241142857143,
+      "probability": 0.7205850159500071,
+      "roll": 0.3025243420034953,
+      "attacker": 641,
+      "winner": 641,
+      "hits": [
+       {
+        "actor": 641,
+        "target": 291,
+        "damage": "magic",
+        "attack": 41.28025974025974,
+        "lot": 0,
+        "weapon": "посох",
+        "quality": 4,
+        "armor": "латы",
+        "defense": 3,
+        "resist": 0.0375,
+        "block": 0,
+        "net": 39.73225,
+        "relic_attack": 61032
+       },
+       {
+        "actor": 832,
+        "target": 291,
+        "damage": "magic",
+        "attack": 14.0,
+        "lot": 0,
+        "weapon": "посох",
+        "quality": 1,
+        "armor": "латы",
+        "defense": 3,
+        "resist": 0.0375,
+        "block": 0,
+        "net": 13.475
+       },
+       {
+        "actor": 291,
+        "target": 641,
+        "damage": "physical",
+        "attack": 33.94714285714286,
+        "lot": 0,
+        "weapon": "копьё",
+        "quality": 4,
+        "armor": "мантия",
+        "defense": 2,
+        "resist": 0.024,
+        "block": 0,
+        "net": 33.13241142857143,
+        "relic_attack": 29357
+       }
+      ]
+     },
+     "affected": [],
+     "day": 23700
+    },
+    {
+     "id": 91761,
+     "t": 263,
+     "loc": 16,
+     "kind": "kill",
+     "a": 641,
+     "b": 291,
+     "c": 0,
+     "why": "hunt",
+     "refs": {
+      "91760": "blow"
+     },
+     "delta": {
+      "dead": 291
+     },
+     "affected": [],
+     "day": 23700
+    }
+   ]
+  },
+  "right": {
+   "text": "Сыроварка Лисуна отдала дьяволу зрение, чтобы одолеть чудовище. А чтобы вернуть зрение, Лисуна отдала все свои сбережения — 1317 монет.",
+   "trade": "сыроварка",
+   "aim": "hunt",
+   "lead": "Лисуна",
+   "topic": "сделка/sight",
+   "end": "выкуп",
+   "family": "дьявол",
+   "bonus": 0,
+   "names": [
+    236
+   ],
+   "used": [
+    27751,
+    28976,
+    28977,
+    35061
+   ],
+   "hero": 236,
+   "root": 27751,
+   "finish": 35061,
+   "witness": 28254,
+   "turn": 28318,
+   "seed": 24518,
+   "side": 0,
+   "source": "search",
+   "score": 46.894,
+   "proof": [
+    27751,
+    28254,
+    28255,
+    28317,
+    28318,
+    28319,
+    28976,
+    28977,
+    28982,
+    28983,
+    35061
+   ],
+   "facts": [
+    {
+     "id": 27751,
+     "t": 64,
+     "loc": 8,
+     "kind": "pact",
+     "a": 236,
+     "b": 524,
+     "c": 0,
+     "why": "hunt",
+     "refs": {
+      "26686": "vow",
+      "27034": "previous"
+     },
+     "delta": {
+      "due": 6150,
+      "bonus": 8,
+      "price": "sight",
+      "price_name": "зрение"
+     },
+     "affected": [],
+     "day": 5790
+    },
+    {
+     "id": 28254,
+     "t": 66,
+     "loc": 8,
+     "kind": "magic_work",
+     "a": 236,
+     "b": 236,
+     "c": 135,
+     "why": "guard",
+     "refs": {
+      "21125": "need",
+      "27751": "source"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 236,
+        "owner": 236,
+        "kind": "pact",
+        "name": "дар дьявола",
+        "powers": {
+         "force": 6,
+         "heat": 2
+        },
+        "source": 27751,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "force": 6,
+       "heat": 2
+      },
+      "score": 131,
+      "urgency": 90,
+      "alternatives": {
+       "guard": 131
+      },
+      "price": 0,
+      "bonus": 5,
+      "memory_score": 32
+     },
+     "affected": [],
+     "day": 5940
+    },
+    {
+     "id": 28255,
+     "t": 66,
+     "loc": 8,
+     "kind": "old_vow",
+     "a": 236,
+     "b": 135,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "27955": "identity",
+      "28254": "evidence",
+      "26686": "memory"
+     },
+     "delta": {
+      "identity": 27955,
+      "person": 236,
+      "job": "guard"
+     },
+     "affected": [],
+     "day": 5940
+    },
+    {
+     "id": 28317,
+     "t": 66,
+     "loc": 8,
+     "kind": "recognition",
+     "a": 236,
+     "b": 135,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "27955": "identity",
+      "28254": "evidence",
+      "26686": "memory"
+     },
+     "delta": {
+      "identity": 27955,
+      "person": 236,
+      "relation": "grateful"
+     },
+     "affected": [],
+     "day": 5970
+    },
+    {
+     "id": 28318,
+     "t": 66,
+     "loc": 8,
+     "kind": "remembered_aid",
+     "a": 135,
+     "b": 236,
+     "c": 338,
+     "why": "hex",
+     "refs": {
+      "27955": "identity",
+      "28317": "evidence",
+      "26686": "memory"
+     },
+     "delta": {
+      "identity": 27955,
+      "person": 236,
+      "paid": 30,
+      "payer": 135,
+      "payee": 338,
+      "before": [
+       411,
+       229
+      ],
+      "after": [
+       381,
+       259
+      ]
+     },
+     "affected": [],
+     "day": 5970
+    },
+    {
+     "id": 28319,
+     "t": 66,
+     "loc": 8,
+     "kind": "cleanse",
+     "a": 236,
+     "b": 338,
+     "c": 0,
+     "why": "memory",
+     "refs": {
+      "27955": "cause",
+      "28318": "support"
+     },
+     "delta": {
+      "paid": 0
+     },
+     "affected": [],
+     "day": 5970
+    },
+    {
+     "id": 28976,
+     "t": 68,
+     "loc": 8,
+     "kind": "pact_due",
+     "a": 236,
+     "b": 524,
+     "c": 0,
+     "why": "hunt",
+     "refs": {
+      "27751": "cause",
+      "26686": "vow",
+      "27979": "previous"
+     },
+     "delta": {
+      "loss": "sight"
+     },
+     "affected": [],
+     "day": 6150
+    },
+    {
+     "id": 28977,
+     "t": 68,
+     "loc": 8,
+     "kind": "maim",
+     "a": 236,
+     "b": 0,
+     "c": 0,
+     "why": "hunt",
+     "refs": {
+      "28976": "cause",
+      "26686": "vow"
+     },
+     "delta": {
+      "loss": "sight",
+      "trouble": "sight",
+      "origin_type": "pact"
+     },
+     "affected": [],
+     "day": 6150
+    },
+    {
+     "id": 28982,
+     "t": 68,
+     "loc": 8,
+     "kind": "harm_trigger",
+     "a": 236,
+     "b": 0,
+     "c": 0,
+     "why": "buy",
+     "refs": {
+      "28977": "burden"
+     },
+     "delta": {
+      "trouble": "sight"
+     },
+     "affected": [],
+     "day": 6150
+    },
+    {
+     "id": 28983,
+     "t": 68,
+     "loc": 8,
+     "kind": "harm_choice",
+     "a": 236,
+     "b": 0,
+     "c": 0,
+     "why": "buy",
+     "refs": {
+      "28982": "response",
+      "28977": "burden"
+     },
+     "delta": {
+      "trouble": "sight",
+      "source": 28977,
+      "item": "cane",
+      "paid": 10
+     },
+     "affected": [],
+     "day": 6150
+    },
+    {
+     "id": 35061,
+     "t": 88,
+     "loc": 8,
+     "kind": "restore",
+     "a": 236,
+     "b": 516,
+     "c": 0,
+     "why": "maim",
+     "refs": {
+      "28977": "cause"
+     },
+     "delta": {
+      "loss": "sight",
+      "price": 1317,
+      "paid": 1317,
+      "payer": 236,
+      "payee": 516,
+      "before": [
+       1317,
+       3695
+      ],
+      "after": [
+       0,
+       5012
+      ]
+     },
+     "affected": [],
+     "day": 7920
+    }
+   ]
+  }
+ },
+ {
+  "key": "ac06d03540e6d710",
+  "seed": 24520,
+  "checksum": "b9d5115249b838119709f842c71f642501fc23b00993667f1e2fd92f39444849",
+  "left": {
+   "text": "Проклятие заставляло писаря Савила кормить первого встречного, и однажды им оказалась Дана. Позже Дана заплатила за снятие с Савила того самого проклятия.",
+   "trade": "писарь",
+   "aim": "",
+   "lead": "Савил",
+   "topic": "guest",
+   "end": "ответная помощь",
+   "family": "выкуп",
+   "bonus": 10,
+   "names": [
+    100,
+    483
+   ],
+   "used": [
+    18230,
+    18280,
+    18566,
+    18567
+   ],
+   "hero": 483,
+   "root": 18230,
+   "finish": 18567,
+   "witness": 18280,
+   "turn": 18566,
+   "seed": 24520,
+   "side": 0,
+   "source": "search",
+   "score": 14.238,
+   "proof": [
+    18230,
+    18279,
+    18280,
+    18556,
+    18557,
+    18565,
+    18566,
+    18567
+   ],
+   "facts": [
+    {
+     "id": 18230,
+     "t": 33,
+     "loc": 24,
+     "kind": "hex",
+     "a": 483,
+     "b": 483,
+     "c": 0,
+     "why": "cursed_land",
+     "refs": {
+      "18229": "cause"
+     },
+     "delta": {
+      "trouble": "guest",
+      "curse": "cleanse",
+      "past": {
+       "person": 483,
+       "trade": "letters",
+       "rank": 29,
+       "family": [
+        481,
+        482,
+        276,
+        484
+       ],
+       "spouse": 276,
+       "children": [],
+       "friends": [
+        486,
+        276
+       ],
+       "grudges": {
+        "484": 2520,
+        "182": 2526
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {},
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 2970
+    },
+    {
+     "id": 18279,
+     "t": 33,
+     "loc": 24,
+     "kind": "harm_trigger",
+     "a": 483,
+     "b": 100,
+     "c": 0,
+     "why": "gift",
+     "refs": {
+      "18230": "burden"
+     },
+     "delta": {
+      "trouble": "guest"
+     },
+     "affected": [],
+     "day": 2970
+    },
+    {
+     "id": 18280,
+     "t": 33,
+     "loc": 24,
+     "kind": "harm_choice",
+     "a": 483,
+     "b": 100,
+     "c": 0,
+     "why": "gift",
+     "refs": {
+      "18279": "response",
+      "18230": "burden"
+     },
+     "delta": {
+      "trouble": "guest",
+      "source": 18230,
+      "purpose": "stranger",
+      "payer": 483,
+      "payee": 100,
+      "before": [
+       12546,
+       404
+      ],
+      "after": [
+       12545,
+       405
+      ]
+     },
+     "affected": [],
+     "day": 2970
+    },
+    {
+     "id": 18556,
+     "t": 33,
+     "loc": 24,
+     "kind": "harm_trigger",
+     "a": 483,
+     "b": 100,
+     "c": 0,
+     "why": "gift",
+     "refs": {
+      "18230": "burden"
+     },
+     "delta": {
+      "trouble": "guest"
+     },
+     "affected": [],
+     "day": 3000
+    },
+    {
+     "id": 18557,
+     "t": 33,
+     "loc": 24,
+     "kind": "harm_choice",
+     "a": 483,
+     "b": 100,
+     "c": 0,
+     "why": "gift",
+     "refs": {
+      "18556": "response",
+      "18230": "burden",
+      "18280": "consequence"
+     },
+     "delta": {
+      "trouble": "guest",
+      "source": 18230,
+      "purpose": "stranger",
+      "payer": 483,
+      "payee": 100,
+      "before": [
+       12545,
+       407
+      ],
+      "after": [
+       12544,
+       408
+      ]
+     },
+     "affected": [],
+     "day": 3000
+    },
+    {
+     "id": 18565,
+     "t": 33,
+     "loc": 24,
+     "kind": "recognition",
+     "a": 483,
+     "b": 100,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "18230": "identity"
+     },
+     "delta": {
+      "identity": 18230,
+      "person": 483,
+      "relation": "friend"
+     },
+     "affected": [],
+     "day": 3000
+    },
+    {
+     "id": 18566,
+     "t": 33,
+     "loc": 24,
+     "kind": "remembered_aid",
+     "a": 100,
+     "b": 483,
+     "c": 198,
+     "why": "hex",
+     "refs": {
+      "18230": "identity",
+      "18565": "evidence"
+     },
+     "delta": {
+      "identity": 18230,
+      "person": 483,
+      "paid": 30,
+      "payer": 100,
+      "payee": 198,
+      "before": [
+       408,
+       96
+      ],
+      "after": [
+       378,
+       126
+      ]
+     },
+     "affected": [],
+     "day": 3000
+    },
+    {
+     "id": 18567,
+     "t": 33,
+     "loc": 24,
+     "kind": "cleanse",
+     "a": 483,
+     "b": 198,
+     "c": 0,
+     "why": "memory",
+     "refs": {
+      "18230": "cause",
+      "18566": "support"
+     },
+     "delta": {
+      "paid": 0
+     },
+     "affected": [],
+     "day": 3000
+    }
+   ]
+  },
+  "right": {
+   "text": "Воительница Келина освободила из плена дочь, и об этом сложили песню. Пока песню помнили, она снова и снова спасала Келину от смерти.",
+   "trade": "воительница",
+   "aim": "",
+   "lead": "Келина",
+   "topic": "песня",
+   "end": "смерть отступает",
+   "family": "песня",
+   "bonus": 0,
+   "names": [
+    204
+   ],
+   "used": [
+    22866,
+    48609,
+    48612,
+    93653,
+    100221,
+    102131,
+    117726,
+    121109,
+    125045
+   ],
+   "hero": 204,
+   "root": 48612,
+   "finish": 125045,
+   "witness": 125045,
+   "turn": 48609,
+   "seed": 24520,
+   "side": 1,
+   "source": "search",
+   "score": 35.616,
+   "proof": [
+    48609,
+    48612,
+    60329,
+    125045
+   ],
+   "facts": [
+    {
+     "id": 22866,
+     "t": 44,
+     "loc": 0,
+     "kind": "born",
+     "a": 204,
+     "b": 419,
+     "c": 601,
+     "why": "family",
+     "refs": {},
+     "delta": {
+      "child": 601
+     },
+     "affected": [],
+     "day": 3960
+    },
+    {
+     "id": 48609,
+     "t": 104,
+     "loc": 0,
+     "kind": "release",
+     "a": 204,
+     "b": 407,
+     "c": 601,
+     "why": "save",
+     "refs": {
+      "48608": "result",
+      "48356": "cell"
+     },
+     "delta": {
+      "free": 601
+     },
+     "affected": [],
+     "day": 9390
+    },
+    {
+     "id": 48612,
+     "t": 104,
+     "loc": 0,
+     "kind": "legend_origin",
+     "a": 204,
+     "b": 212,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48609": "origin"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "credit": 204,
+      "win": true,
+      "distorted": false,
+      "depth": 0
+     },
+     "affected": [],
+     "day": 9390
+    },
+    {
+     "id": 60329,
+     "t": 136,
+     "loc": 0,
+     "kind": "legend_lives",
+     "a": 204,
+     "b": 0,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "60328": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 19
+     },
+     "affected": [],
+     "day": 12246
+    },
+    {
+     "id": 93653,
+     "t": 212,
+     "loc": 0,
+     "kind": "legend_rescue",
+     "a": 204,
+     "b": 681,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "70254": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 14,
+      "cause": "age",
+      "saved": 204
+     },
+     "affected": [],
+     "day": 19080
+    },
+    {
+     "id": 100221,
+     "t": 228,
+     "loc": 0,
+     "kind": "legend_rescue",
+     "a": 204,
+     "b": 635,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "79345": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 22,
+      "cause": "age",
+      "saved": 204
+     },
+     "affected": [],
+     "day": 20520
+    },
+    {
+     "id": 102131,
+     "t": 232,
+     "loc": 0,
+     "kind": "legend_rescue",
+     "a": 204,
+     "b": 635,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "79345": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 21,
+      "cause": "age",
+      "saved": 204
+     },
+     "affected": [],
+     "day": 20880
+    },
+    {
+     "id": 117726,
+     "t": 268,
+     "loc": 0,
+     "kind": "legend_rescue",
+     "a": 204,
+     "b": 728,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "91192": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 21,
+      "cause": "age",
+      "saved": 204
+     },
+     "affected": [],
+     "day": 24120
+    },
+    {
+     "id": 121109,
+     "t": 276,
+     "loc": 0,
+     "kind": "legend_rescue",
+     "a": 204,
+     "b": 633,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "111106": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 20,
+      "cause": "age",
+      "saved": 204
+     },
+     "affected": [],
+     "day": 24840
+    },
+    {
+     "id": 125045,
+     "t": 284,
+     "loc": 0,
+     "kind": "legend_rescue",
+     "a": 204,
+     "b": 891,
+     "c": 0,
+     "why": "release",
+     "refs": {
+      "48612": "origin",
+      "114101": "chain"
+     },
+     "delta": {
+      "fact": 48609,
+      "origin_vow": 0,
+      "count": 18,
+      "cause": "age",
+      "saved": 204
+     },
+     "affected": [],
+     "day": 25560
+    }
+   ]
+  }
+ },
+ {
+  "key": "423450f9b462a87e",
+  "seed": 24507,
+  "checksum": "a7e8091f7e05e95b73e52b7c4696f5f32db4f09ef0724dad782e42ffc3546978",
+  "left": {
+   "text": "Проклятие каждую зиму сжигало половину сбережений плотника Хараса. Когда Дара убила Хараса, проклятие перешло к ней.",
+   "trade": "плотник",
+   "aim": "",
+   "lead": "Харас",
+   "topic": "ashes",
+   "end": "наследство",
+   "family": "наследство",
+   "bonus": 0,
+   "names": [
+    805,
+    816
+   ],
+   "used": [
+    70618,
+    74860,
+    121463,
+    121465,
+    121492,
+    121502
+   ],
+   "hero": 816,
+   "root": 121463,
+   "finish": 121502,
+   "witness": 121465,
+   "turn": 121502,
+   "seed": 24507,
+   "side": 0,
+   "source": "search",
+   "score": 62.823,
+   "proof": [
+    121463,
+    121464,
+    121465,
+    121491,
+    121492,
+    121502
+   ],
+   "facts": [
+    {
+     "id": 70618,
+     "t": 168,
+     "loc": 16,
+     "kind": "born",
+     "a": 653,
+     "b": 591,
+     "c": 801,
+     "why": "family",
+     "refs": {},
+     "delta": {
+      "child": 801
+     },
+     "affected": [],
+     "day": 15120
+    },
+    {
+     "id": 74860,
+     "t": 180,
+     "loc": 16,
+     "kind": "born",
+     "a": 653,
+     "b": 591,
+     "c": 816,
+     "why": "family",
+     "refs": {},
+     "delta": {
+      "child": 816
+     },
+     "affected": [],
+     "day": 16200
+    },
+    {
+     "id": 121463,
+     "t": 343,
+     "loc": 16,
+     "kind": "hex",
+     "a": 816,
+     "b": 913,
+     "c": 0,
+     "why": "peril",
+     "refs": {
+      "121446": "cause"
+     },
+     "delta": {
+      "trouble": "ashes",
+      "curse": "sleep",
+      "past": {
+       "person": 816,
+       "trade": "timber",
+       "rank": 100,
+       "family": [
+        653,
+        591,
+        801,
+        805,
+        839,
+        904
+       ],
+       "spouse": 0,
+       "children": [],
+       "friends": [
+        839,
+        653,
+        713,
+        619
+       ],
+       "grudges": {
+        "805": 111051
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "653": 106243,
+        "805": 109653,
+        "713": 111055
+       },
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 30899
+    },
+    {
+     "id": 121464,
+     "t": 343,
+     "loc": 16,
+     "kind": "harm_trigger",
+     "a": 816,
+     "b": 801,
+     "c": 0,
+     "why": "gift",
+     "refs": {
+      "121463": "burden"
+     },
+     "delta": {
+      "trouble": "ashes"
+     },
+     "affected": [],
+     "day": 30899
+    },
+    {
+     "id": 121465,
+     "t": 343,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 816,
+     "b": 801,
+     "c": 0,
+     "why": "gift",
+     "refs": {
+      "121464": "response",
+      "121463": "burden"
+     },
+     "delta": {
+      "trouble": "ashes",
+      "source": 121463,
+      "purpose": "kin",
+      "payer": 816,
+      "payee": 801,
+      "before": [
+       110,
+       857
+      ],
+      "after": [
+       55,
+       912
+      ]
+     },
+     "affected": [],
+     "day": 30899
+    },
+    {
+     "id": 121491,
+     "t": 343,
+     "loc": 23,
+     "kind": "win",
+     "a": 805,
+     "b": 816,
+     "c": 0,
+     "why": "avenge",
+     "refs": {
+      "121490": "contest",
+      "98545": "blade",
+      "105811": "injury",
+      "121463": "affliction",
+      "91134": "training",
+      "96248": "kit",
+      "111626": "kit",
+      "91135": "training"
+     },
+     "delta": {
+      "left": 11.747657088,
+      "right": 7.256800000000001,
+      "probability": 0.723807967902162,
+      "roll": 0.9620088314896013,
+      "attacker": 816,
+      "winner": 805,
+      "hits": [
+       {
+        "actor": 816,
+        "target": 805,
+        "damage": "magic",
+        "attack": 13.04136,
+        "lot": 6,
+        "weapon": "легендарный меч",
+        "quality": 5,
+        "armor": "кольчуга",
+        "defense": 2,
+        "resist": 0.09920000000000001,
+        "block": 0,
+        "net": 11.747657088,
+        "spare": 3.6404570879999993
+       },
+       {
+        "actor": 805,
+        "target": 816,
+        "damage": "magic",
+        "attack": 10.05,
+        "lot": 0,
+        "weapon": "посох",
+        "quality": 2,
+        "armor": "мантия",
+        "defense": 2,
+        "resist": 0.264,
+        "block": 0.13999999999999999,
+        "net": 7.256800000000001
+       }
+      ]
+     },
+     "affected": [],
+     "day": 30919
+    },
+    {
+     "id": 121492,
+     "t": 343,
+     "loc": 23,
+     "kind": "kill",
+     "a": 805,
+     "b": 816,
+     "c": 0,
+     "why": "avenge",
+     "refs": {
+      "121491": "blow"
+     },
+     "delta": {
+      "dead": 816
+     },
+     "affected": [],
+     "day": 30919
+    },
+    {
+     "id": 121502,
+     "t": 343,
+     "loc": 23,
+     "kind": "curse_pass",
+     "a": 805,
+     "b": 816,
+     "c": 0,
+     "why": "curse_pass",
+     "refs": {
+      "121463": "burden",
+      "121492": "cause"
+     },
+     "delta": {
+      "origin": 121492,
+      "trouble": "ashes"
+     },
+     "affected": [],
+     "day": 30919
+    }
+   ]
+  },
+  "right": {
+   "text": "Следопыт Карас из-за чар не мог отказать тому, кто попросит трижды. Жена попросила денег 18 раз и получила 6 монет.",
+   "trade": "следопыт",
+   "aim": "",
+   "lead": "Карас",
+   "topic": "third",
+   "end": "три просьбы",
+   "family": "просьба",
+   "bonus": 8,
+   "names": [
+    817
+   ],
+   "used": [
+    99787,
+    107519,
+    107573,
+    107682,
+    107714,
+    107716,
+    107762,
+    107850,
+    107887,
+    107889,
+    107911,
+    107987,
+    107989,
+    107991,
+    108158,
+    108557,
+    108717,
+    108719,
+    108758,
+    108860,
+    108892,
+    108894,
+    108954,
+    109062,
+    109122,
+    109124
+   ],
+   "hero": 817,
+   "root": 107519,
+   "finish": 109124,
+   "witness": 108894,
+   "turn": 108894,
+   "seed": 24507,
+   "side": 1,
+   "source": "echo",
+   "score": 27,
+   "proof": [
+    107502,
+    107519,
+    108894,
+    108954,
+    109062,
+    109122,
+    109124
+   ],
+   "facts": [
+    {
+     "id": 99787,
+     "t": 264,
+     "loc": 23,
+     "kind": "marry",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "family",
+     "refs": {
+      "97334": "motive",
+      "99786": "origin"
+     },
+     "delta": {
+      "union": [
+       817,
+       824
+      ]
+     },
+     "affected": [],
+     "day": 23790
+    },
+    {
+     "id": 107502,
+     "t": 292,
+     "loc": 16,
+     "kind": "peril",
+     "a": 913,
+     "b": 817,
+     "c": 0,
+     "why": "sleep",
+     "refs": {
+      "107478": "history"
+     },
+     "delta": {
+      "level": 5,
+      "previous": 5,
+      "days": 12,
+      "mode": "foot"
+     },
+     "affected": [],
+     "day": 26328
+    },
+    {
+     "id": 107519,
+     "t": 292,
+     "loc": 16,
+     "kind": "hex",
+     "a": 817,
+     "b": 913,
+     "c": 0,
+     "why": "peril",
+     "refs": {
+      "107502": "cause"
+     },
+     "delta": {
+      "trouble": "third",
+      "curse": "sleep",
+      "past": {
+       "person": 817,
+       "trade": "hunting",
+       "rank": 43,
+       "family": [
+        633,
+        593,
+        999,
+        1013,
+        824,
+        791,
+        842,
+        868,
+        891
+       ],
+       "spouse": 824,
+       "children": [
+        999,
+        1013
+       ],
+       "friends": [
+        842,
+        824
+       ],
+       "grudges": {
+        "783": 96847,
+        "564": 107492
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {},
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 26339
+    },
+    {
+     "id": 107573,
+     "t": 293,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107572": "response",
+      "107519": "burden",
+      "107527": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 1
+     },
+     "affected": [],
+     "day": 26370
+    },
+    {
+     "id": 107682,
+     "t": 293,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107681": "response",
+      "107519": "burden",
+      "107573": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 2
+     },
+     "affected": [],
+     "day": 26400
+    },
+    {
+     "id": 107714,
+     "t": 293,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107713": "response",
+      "107519": "burden",
+      "107682": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 3
+     },
+     "affected": [],
+     "day": 26430
+    },
+    {
+     "id": 107716,
+     "t": 293,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "consent",
+     "refs": {
+      "107715": "response",
+      "107519": "burden",
+      "107714": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "payer": 817,
+      "payee": 824,
+      "before": [
+       302,
+       221
+      ],
+      "after": [
+       301,
+       222
+      ]
+     },
+     "affected": [],
+     "day": 26430
+    },
+    {
+     "id": 107762,
+     "t": 294,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107761": "response",
+      "107519": "burden",
+      "107716": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 4
+     },
+     "affected": [],
+     "day": 26460
+    },
+    {
+     "id": 107850,
+     "t": 294,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107849": "response",
+      "107519": "burden",
+      "107762": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 5
+     },
+     "affected": [],
+     "day": 26490
+    },
+    {
+     "id": 107887,
+     "t": 294,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107886": "response",
+      "107519": "burden",
+      "107850": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 6
+     },
+     "affected": [],
+     "day": 26520
+    },
+    {
+     "id": 107889,
+     "t": 294,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "consent",
+     "refs": {
+      "107888": "response",
+      "107519": "burden",
+      "107887": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "payer": 817,
+      "payee": 824,
+      "before": [
+       301,
+       222
+      ],
+      "after": [
+       300,
+       223
+      ]
+     },
+     "affected": [],
+     "day": 26520
+    },
+    {
+     "id": 107911,
+     "t": 295,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107910": "response",
+      "107519": "burden",
+      "107889": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 7
+     },
+     "affected": [],
+     "day": 26550
+    },
+    {
+     "id": 107987,
+     "t": 295,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107986": "response",
+      "107519": "burden",
+      "107911": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 8
+     },
+     "affected": [],
+     "day": 26580
+    },
+    {
+     "id": 107989,
+     "t": 295,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "107988": "response",
+      "107519": "burden",
+      "107987": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 9
+     },
+     "affected": [],
+     "day": 26610
+    },
+    {
+     "id": 107991,
+     "t": 295,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "consent",
+     "refs": {
+      "107990": "response",
+      "107519": "burden",
+      "107989": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "payer": 817,
+      "payee": 824,
+      "before": [
+       300,
+       223
+      ],
+      "after": [
+       299,
+       224
+      ]
+     },
+     "affected": [],
+     "day": 26610
+    },
+    {
+     "id": 108158,
+     "t": 296,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108157": "response",
+      "107519": "burden",
+      "107991": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 10
+     },
+     "affected": [],
+     "day": 26640
+    },
+    {
+     "id": 108557,
+     "t": 296,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108556": "response",
+      "107519": "burden",
+      "108158": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 11
+     },
+     "affected": [],
+     "day": 26670
+    },
+    {
+     "id": 108717,
+     "t": 296,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108716": "response",
+      "107519": "burden",
+      "108557": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 12
+     },
+     "affected": [],
+     "day": 26700
+    },
+    {
+     "id": 108719,
+     "t": 296,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "consent",
+     "refs": {
+      "108718": "response",
+      "107519": "burden",
+      "108717": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "payer": 817,
+      "payee": 824,
+      "before": [
+       345,
+       239
+      ],
+      "after": [
+       344,
+       240
+      ]
+     },
+     "affected": [],
+     "day": 26700
+    },
+    {
+     "id": 108758,
+     "t": 297,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108757": "response",
+      "107519": "burden",
+      "108719": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 13
+     },
+     "affected": [],
+     "day": 26730
+    },
+    {
+     "id": 108860,
+     "t": 297,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108859": "response",
+      "107519": "burden",
+      "108758": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 14
+     },
+     "affected": [],
+     "day": 26760
+    },
+    {
+     "id": 108892,
+     "t": 297,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108891": "response",
+      "107519": "burden",
+      "108860": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 15
+     },
+     "affected": [],
+     "day": 26790
+    },
+    {
+     "id": 108894,
+     "t": 297,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "consent",
+     "refs": {
+      "108893": "response",
+      "107519": "burden",
+      "108892": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "payer": 817,
+      "payee": 824,
+      "before": [
+       344,
+       240
+      ],
+      "after": [
+       343,
+       241
+      ]
+     },
+     "affected": [],
+     "day": 26790
+    },
+    {
+     "id": 108954,
+     "t": 298,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "108953": "response",
+      "107519": "burden",
+      "108894": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 16
+     },
+     "affected": [],
+     "day": 26820
+    },
+    {
+     "id": 109062,
+     "t": 298,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "109061": "response",
+      "107519": "burden",
+      "108954": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 17
+     },
+     "affected": [],
+     "day": 26850
+    },
+    {
+     "id": 109122,
+     "t": 298,
+     "loc": 23,
+     "kind": "harm_effect",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "ask",
+     "refs": {
+      "109121": "response",
+      "107519": "burden",
+      "109062": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "number": 18
+     },
+     "affected": [],
+     "day": 26880
+    },
+    {
+     "id": 109124,
+     "t": 298,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 817,
+     "b": 824,
+     "c": 0,
+     "why": "consent",
+     "refs": {
+      "109123": "response",
+      "107519": "burden",
+      "109122": "consequence"
+     },
+     "delta": {
+      "trouble": "third",
+      "source": 107519,
+      "payer": 817,
+      "payee": 824,
+      "before": [
+       343,
+       241
+      ],
+      "after": [
+       342,
+       242
+      ]
+     },
+     "affected": [],
+     "day": 26880
+    }
+   ]
+  }
+ },
+ {
+  "key": "450952485e401972",
+  "seed": 24505,
+  "checksum": "beb95a8fd2e359a605ae60b5d9276ddc85d09502ee0d7c2aabf1d3ee85765e1c",
+  "left": {
+   "text": "Кузнец Ян нашёл реликвию «Янтарный глаз» и тем самым открыл в руинах врата. Запечатать их пришлось изнутри, и Ян погиб.",
+   "trade": "кузнец",
+   "aim": "",
+   "lead": "Ян",
+   "topic": "seal",
+   "end": "жертва",
+   "family": "врата",
+   "bonus": 14,
+   "names": [
+    299
+   ],
+   "used": [
+    17682,
+    17848,
+    44072,
+    44511,
+    44515
+   ],
+   "hero": 299,
+   "root": 17848,
+   "finish": 44515,
+   "witness": 44072,
+   "turn": 44072,
+   "seed": 24505,
+   "side": 1,
+   "source": "echo",
+   "score": 27,
+   "proof": [
+    16806,
+    16807,
+    17681,
+    17682,
+    17848,
+    44071,
+    44072,
+    44511,
+    44515
+   ],
+   "facts": [
+    {
+     "id": 16806,
+     "t": 32,
+     "loc": 20,
+     "kind": "echo_map",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "10957": "origin",
+      "16805": "origin"
+     },
+     "delta": {
+      "ruin": 7,
+      "place": "храм",
+      "artifact": "Янтарный глаз",
+      "rescue": 0,
+      "difficulty": 11
+     },
+     "affected": [],
+     "day": 2880
+    },
+    {
+     "id": 16807,
+     "t": 32,
+     "loc": 20,
+     "kind": "vow",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "16806": "cause"
+     },
+     "delta": {
+      "drive": "adventure",
+      "value": 89,
+      "intensity": 94,
+      "impressions": 2,
+      "age": 28,
+      "coins": 409,
+      "rank": 36
+     },
+     "affected": [],
+     "day": 2880
+    },
+    {
+     "id": 17681,
+     "t": 32,
+     "loc": 7,
+     "kind": "descent",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "11202": "key",
+      "16807": "vow",
+      "17497": "previous",
+      "17680": "risk"
+     },
+     "delta": {
+      "ruin": 7,
+      "skill": 0,
+      "cost": 10,
+      "risk": 44,
+      "roll": 59
+     },
+     "affected": [
+      299
+     ],
+     "day": 2940
+    },
+    {
+     "id": 17682,
+     "t": 32,
+     "loc": 7,
+     "kind": "vault_open",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "17681": "origin",
+      "16807": "vow"
+     },
+     "delta": {
+      "ruin": 7,
+      "artifact": "Янтарный глаз",
+      "amount": 140
+     },
+     "affected": [],
+     "day": 2940
+    },
+    {
+     "id": 17848,
+     "t": 33,
+     "loc": 7,
+     "kind": "gate_open",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "17682": "origin"
+     },
+     "delta": {
+      "ruin": 7,
+      "artifact": "Янтарный глаз"
+     },
+     "affected": [],
+     "day": 2970
+    },
+    {
+     "id": 44071,
+     "t": 87,
+     "loc": 0,
+     "kind": "epic_call",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "17848": "origin"
+     },
+     "delta": {
+      "feat": "seal",
+      "place": 7
+     },
+     "affected": [],
+     "day": 7830
+    },
+    {
+     "id": 44072,
+     "t": 87,
+     "loc": 0,
+     "kind": "vow",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "44071": "cause"
+     },
+     "delta": {
+      "drive": "justice",
+      "feat": "seal",
+      "value": 96,
+      "ruin": 7,
+      "intensity": 95,
+      "age": 41,
+      "coins": 1245,
+      "rank": 57,
+      "impressions": 1
+     },
+     "affected": [],
+     "day": 7830
+    },
+    {
+     "id": 44511,
+     "t": 88,
+     "loc": 7,
+     "kind": "sealed_inside",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "44072": "vow",
+      "44510": "previous"
+     },
+     "delta": {
+      "dead": 299,
+      "place": 7
+     },
+     "affected": [],
+     "day": 7920
+    },
+    {
+     "id": 44515,
+     "t": 88,
+     "loc": 7,
+     "kind": "epic_win",
+     "a": 299,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "44511": "result",
+      "17848": "origin",
+      "44072": "vow"
+     },
+     "delta": {
+      "feat": "seal",
+      "place": 7,
+      "count": 0,
+      "cost": 30,
+      "reason": "life"
+     },
+     "affected": [],
+     "day": 7920
+    }
+   ]
+  },
+  "right": {
+   "text": "Каменщик Зормир в полнолуние обернулся волком и напал на жену. Жена победила оборотня, но вместо мести взяла с Зормира отступные — 20 монет.",
+   "trade": "кузнечиха",
+   "aim": "",
+   "lead": "Зормир",
+   "topic": "оборотень",
+   "end": "суд",
+   "family": "месть",
+   "bonus": 0,
+   "names": [
+    237
+   ],
+   "used": [
+    57822,
+    58100,
+    58101,
+    58217,
+    58218,
+    58219
+   ],
+   "hero": 238,
+   "root": 57822,
+   "finish": 58218,
+   "witness": 58100,
+   "turn": 58101,
+   "seed": 24505,
+   "side": 0,
+   "source": "search",
+   "score": 61.238,
+   "proof": [
+    57822,
+    58099,
+    58100,
+    58101,
+    58102,
+    58214,
+    58216,
+    58217,
+    58218
+   ],
+   "facts": [
+    {
+     "id": 57822,
+     "t": 117,
+     "loc": 5,
+     "kind": "hex",
+     "a": 237,
+     "b": 554,
+     "c": 0,
+     "why": "curse_pass",
+     "refs": {
+      "57821": "cause"
+     },
+     "delta": {
+      "trouble": "moon",
+      "curse": "blood",
+      "past": {
+       "person": 237,
+       "trade": "stone",
+       "rank": 100,
+       "family": [
+        239,
+        240,
+        238
+       ],
+       "spouse": 238,
+       "children": [
+        239,
+        240
+       ],
+       "friends": [
+        440
+       ],
+       "grudges": {
+        "554": 57586
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {},
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 10530
+    },
+    {
+     "id": 58099,
+     "t": 117,
+     "loc": 5,
+     "kind": "harm_trigger",
+     "a": 237,
+     "b": 238,
+     "c": 0,
+     "why": "beast",
+     "refs": {
+      "57822": "burden"
+     },
+     "delta": {
+      "trouble": "moon"
+     },
+     "affected": [],
+     "day": 10574
+    },
+    {
+     "id": 58100,
+     "t": 117,
+     "loc": 5,
+     "kind": "harm_choice",
+     "a": 237,
+     "b": 238,
+     "c": 0,
+     "why": "beast",
+     "refs": {
+      "58099": "response",
+      "57822": "burden",
+      "57953": "consequence"
+     },
+     "delta": {
+      "trouble": "moon",
+      "source": 57822
+     },
+     "affected": [],
+     "day": 10574
+    },
+    {
+     "id": 58101,
+     "t": 117,
+     "loc": 5,
+     "kind": "wolf_answer",
+     "a": 238,
+     "b": 237,
+     "c": 238,
+     "why": "avenge",
+     "refs": {
+      "58100": "cause"
+     },
+     "delta": {},
+     "affected": [],
+     "day": 10574
+    },
+    {
+     "id": 58102,
+     "t": 117,
+     "loc": 5,
+     "kind": "wolf_answer",
+     "a": 239,
+     "b": 237,
+     "c": 238,
+     "why": "guard",
+     "refs": {
+      "58100": "cause"
+     },
+     "delta": {},
+     "affected": [],
+     "day": 10574
+    },
+    {
+     "id": 58214,
+     "t": 117,
+     "loc": 5,
+     "kind": "attack",
+     "a": 238,
+     "b": 237,
+     "c": 238,
+     "why": "avenge",
+     "refs": {
+      "58101": "motive",
+      "58213": "risk"
+     },
+     "delta": {
+      "route": 0,
+      "goal": "avenge",
+      "treason": false,
+      "item": null
+     },
+     "affected": [],
+     "day": 10590
+    },
+    {
+     "id": 58216,
+     "t": 117,
+     "loc": 5,
+     "kind": "aid",
+     "a": 239,
+     "b": 238,
+     "c": 237,
+     "why": "bond",
+     "refs": {
+      "58214": "contest"
+     },
+     "delta": {
+      "side": 238
+     },
+     "affected": [],
+     "day": 10590
+    },
+    {
+     "id": 58217,
+     "t": 117,
+     "loc": 5,
+     "kind": "win",
+     "a": 238,
+     "b": 237,
+     "c": 0,
+     "why": "avenge",
+     "refs": {
+      "58214": "contest",
+      "58216": "support",
+      "16927": "training",
+      "58100": "wound",
+      "30000": "kit",
+      "8179": "training",
+      "28569": "training",
+      "49600": "kit",
+      "10012": "kit",
+      "32328": "kit",
+      "57822": "affliction",
+      "28570": "training",
+      "2385": "training",
+      "25417": "training",
+      "32329": "kit",
+      "2386": "training"
+     },
+     "delta": {
+      "left": 14.38424,
+      "right": 5.706816,
+      "probability": 0.8640030483385797,
+      "roll": 0.10711189257022735,
+      "attacker": 238,
+      "winner": 238,
+      "hits": [
+       {
+        "actor": 238,
+        "target": 237,
+        "damage": "physical",
+        "attack": 8.125,
+        "lot": 0,
+        "weapon": "топор",
+        "quality": 2,
+        "armor": "латы",
+        "defense": 2,
+        "resist": 0.18400000000000002,
+        "block": 1.28,
+        "net": 5.35
+       },
+       {
+        "actor": 239,
+        "target": 237,
+        "damage": "physical",
+        "attack": 12.64,
+        "lot": 0,
+        "weapon": "топор",
+        "quality": 2,
+        "armor": "латы",
+        "defense": 2,
+        "resist": 0.18400000000000002,
+        "block": 1.28,
+        "net": 9.03424
+       },
+       {
+        "actor": 237,
+        "target": 238,
+        "damage": "physical",
+        "attack": 7.876,
+        "lot": 0,
+        "weapon": "топор",
+        "quality": 3,
+        "armor": "латы",
+        "defense": 2,
+        "resist": 0.18400000000000002,
+        "block": 0.7200000000000001,
+        "net": 5.706816
+       }
+      ]
+     },
+     "affected": [],
+     "day": 10590
+    },
+    {
+     "id": 58218,
+     "t": 117,
+     "loc": 5,
+     "kind": "judgement",
+     "a": 238,
+     "b": 237,
+     "c": 238,
+     "why": "payment",
+     "refs": {
+      "58217": "result",
+      "58101": "motive"
+     },
+     "delta": {
+      "scores": {
+       "kill": -1,
+       "spare": 10,
+       "payment": 14,
+       "court": 8
+      },
+      "kin": true,
+      "debt": false,
+      "former_friend": false
+     },
+     "affected": [],
+     "day": 10590
+    },
+    {
+     "id": 58219,
+     "t": 117,
+     "loc": 5,
+     "kind": "compensation",
+     "a": 238,
+     "b": 237,
+     "c": 0,
+     "why": "avenge",
+     "refs": {
+      "58218": "cause"
+     },
+     "delta": {
+      "paid": 20,
+      "payer": 237,
+      "payee": 238,
+      "before": [
+       689,
+       2072
+      ],
+      "after": [
+       669,
+       2092
+      ]
+     },
+     "affected": [],
+     "day": 10590
+    }
+   ]
+  }
+ },
+ {
+  "key": "8453bf7081e86bcf",
+  "seed": 24515,
+  "checksum": "777167bdc9d294addec2fe693578fd1d04826e9f68280a84d828eb8d6a2c75e8",
+  "left": {
+   "text": "Чары влекли зверей по следам шахтёра Даруса. Вслед за ним отправились даже три единорога.",
+   "trade": "шахтёр",
+   "aim": "",
+   "lead": "Дарус",
+   "topic": "herd",
+   "end": "свита",
+   "family": "единороги",
+   "bonus": 0,
+   "names": [
+    831
+   ],
+   "used": [
+    106020,
+    106468,
+    107790,
+    109402,
+    111051,
+    111857,
+    114826,
+    116477,
+    118216,
+    119477,
+    119943,
+    121737,
+    122368,
+    123018,
+    123402,
+    124850,
+    125008,
+    126583,
+    126926,
+    128071,
+    128547,
+    128795,
+    129870,
+    130166,
+    130928,
+    131961,
+    132889
+   ],
+   "hero": 831,
+   "root": 106020,
+   "finish": 132889,
+   "witness": 129870,
+   "turn": 131961,
+   "seed": 24515,
+   "side": 1,
+   "source": "echo",
+   "score": 18,
+   "proof": [
+    103207,
+    103304,
+    106018,
+    106020,
+    129870,
+    130166,
+    130928,
+    131961,
+    132889
+   ],
+   "facts": [
+    {
+     "id": 103207,
+     "t": 256,
+     "loc": 23,
+     "kind": "vault_open",
+     "a": 641,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "103206": "origin",
+      "102648": "vow"
+     },
+     "delta": {
+      "ruin": 23,
+      "artifact": "Дар глубин",
+      "amount": 210
+     },
+     "affected": [],
+     "day": 23100
+    },
+    {
+     "id": 103304,
+     "t": 257,
+     "loc": 23,
+     "kind": "gate_open",
+     "a": 641,
+     "b": 0,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "103207": "origin"
+     },
+     "delta": {
+      "ruin": 23,
+      "artifact": "Дар глубин"
+     },
+     "affected": [],
+     "day": 23130
+    },
+    {
+     "id": 106018,
+     "t": 265,
+     "loc": 23,
+     "kind": "fiend",
+     "a": 524,
+     "b": 831,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "103304": "origin"
+     },
+     "delta": {
+      "count": 3
+     },
+     "affected": [],
+     "day": 23850
+    },
+    {
+     "id": 106020,
+     "t": 265,
+     "loc": 23,
+     "kind": "hex",
+     "a": 831,
+     "b": 524,
+     "c": 0,
+     "why": "fiend",
+     "refs": {
+      "106018": "cause"
+     },
+     "delta": {
+      "trouble": "herd",
+      "curse": "seal",
+      "past": {
+       "person": 831,
+       "trade": "mining",
+       "rank": 32,
+       "family": [
+        668,
+        700,
+        384,
+        855,
+        931
+       ],
+       "spouse": 384,
+       "children": [],
+       "friends": [
+        384
+       ],
+       "grudges": {
+        "651": 95804
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {},
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 23850
+    },
+    {
+     "id": 106468,
+     "t": 266,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "106467": "response",
+      "106020": "burden",
+      "106061": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 23970
+    },
+    {
+     "id": 107790,
+     "t": 270,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "107789": "response",
+      "106020": "burden",
+      "106468": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 24360
+    },
+    {
+     "id": 109402,
+     "t": 275,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "109401": "response",
+      "106020": "burden",
+      "107790": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 24750
+    },
+    {
+     "id": 111051,
+     "t": 279,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "111050": "response",
+      "106020": "burden",
+      "109402": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 25170
+    },
+    {
+     "id": 111857,
+     "t": 281,
+     "loc": 23,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "111856": "response",
+      "106020": "burden",
+      "111051": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 25290
+    },
+    {
+     "id": 114826,
+     "t": 289,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "114825": "response",
+      "106020": "burden",
+      "111857": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 26070
+    },
+    {
+     "id": 116477,
+     "t": 294,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "116476": "response",
+      "106020": "burden",
+      "114826": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 26490
+    },
+    {
+     "id": 118216,
+     "t": 299,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "118215": "response",
+      "106020": "burden",
+      "116477": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 26910
+    },
+    {
+     "id": 119477,
+     "t": 303,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "119476": "response",
+      "106020": "burden",
+      "118216": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 27300
+    },
+    {
+     "id": 119943,
+     "t": 304,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "119942": "response",
+      "106020": "burden",
+      "119477": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 27390
+    },
+    {
+     "id": 121737,
+     "t": 309,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "121736": "response",
+      "106020": "burden",
+      "119943": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 27810
+    },
+    {
+     "id": 122368,
+     "t": 311,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "122367": "response",
+      "106020": "burden",
+      "121737": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 28050
+    },
+    {
+     "id": 123018,
+     "t": 312,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "123017": "response",
+      "106020": "burden",
+      "122368": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 28140
+    },
+    {
+     "id": 123402,
+     "t": 313,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "123401": "response",
+      "106020": "burden",
+      "123018": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 28200
+    },
+    {
+     "id": 124850,
+     "t": 317,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "124849": "response",
+      "106020": "burden",
+      "123402": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 28560
+    },
+    {
+     "id": 125008,
+     "t": 318,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "125007": "response",
+      "106020": "burden",
+      "124850": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 28620
+    },
+    {
+     "id": 126583,
+     "t": 321,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "126582": "response",
+      "106020": "burden",
+      "125008": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 28950
+    },
+    {
+     "id": 126926,
+     "t": 322,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "126925": "response",
+      "106020": "burden",
+      "126583": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29040
+    },
+    {
+     "id": 128071,
+     "t": 324,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 592,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "128070": "response",
+      "106020": "burden",
+      "126926": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29220
+    },
+    {
+     "id": 128547,
+     "t": 326,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "128546": "response",
+      "106020": "burden",
+      "128071": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29370
+    },
+    {
+     "id": 128795,
+     "t": 327,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "128794": "response",
+      "106020": "burden",
+      "128547": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29490
+    },
+    {
+     "id": 129870,
+     "t": 329,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 592,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "129869": "response",
+      "106020": "burden",
+      "128795": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29640
+    },
+    {
+     "id": 130166,
+     "t": 331,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "130165": "response",
+      "106020": "burden",
+      "129870": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29790
+    },
+    {
+     "id": 130928,
+     "t": 332,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "130927": "response",
+      "106020": "burden",
+      "130166": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 29940
+    },
+    {
+     "id": 131961,
+     "t": 336,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 1031,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "131960": "response",
+      "106020": "burden",
+      "130928": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 30240
+    },
+    {
+     "id": 132889,
+     "t": 337,
+     "loc": 11,
+     "kind": "harm_choice",
+     "a": 831,
+     "b": 716,
+     "c": 0,
+     "why": "follow",
+     "refs": {
+      "132888": "response",
+      "106020": "burden",
+      "131961": "consequence"
+     },
+     "delta": {
+      "trouble": "herd",
+      "source": 106020
+     },
+     "affected": [],
+     "day": 30390
+    }
+   ]
+  },
+  "right": {
+   "text": "После пересадки сердца жар-птицы у колдуньи Мирелы в волосах загорелись перья, и она стала жар-птицей. Мирела исцелила Ронету, спалив 30 монет.",
+   "trade": "колдунья",
+   "aim": "",
+   "lead": "Мирела",
+   "topic": "firebird",
+   "end": "исцеление",
+   "family": "превращение",
+   "bonus": 0,
+   "names": [
+    168,
+    178
+   ],
+   "used": [
+    5431,
+    5433,
+    5824,
+    39593
+   ],
+   "hero": 178,
+   "root": 5431,
+   "finish": 39593,
+   "witness": 5824,
+   "turn": 34986,
+   "seed": 24515,
+   "side": 0,
+   "source": "search",
+   "score": 41.707,
+   "proof": [
+    5431,
+    5432,
+    5433,
+    5824,
+    34986,
+    39593
+   ],
+   "facts": [
+    {
+     "id": 5431,
+     "t": 9,
+     "loc": 17,
+     "kind": "organ_graft",
+     "a": 178,
+     "b": 98,
+     "c": 0,
+     "why": "power",
+     "refs": {
+      "5316": "origin"
+     },
+     "delta": {
+      "organ": 1,
+      "species": "firebird",
+      "rank": 64,
+      "cost": null,
+      "price": "smell"
+     },
+     "affected": [],
+     "day": 870
+    },
+    {
+     "id": 5432,
+     "t": 9,
+     "loc": 17,
+     "kind": "maim",
+     "a": 178,
+     "b": 0,
+     "c": 0,
+     "why": "organ_graft",
+     "refs": {
+      "5431": "cause"
+     },
+     "delta": {
+      "loss": "smell",
+      "trouble": "smell",
+      "origin_type": "graft"
+     },
+     "affected": [],
+     "day": 870
+    },
+    {
+     "id": 5433,
+     "t": 9,
+     "loc": 17,
+     "kind": "form_sign",
+     "a": 178,
+     "b": 0,
+     "c": 0,
+     "why": "firebird",
+     "refs": {
+      "5431": "trigger"
+     },
+     "delta": {
+      "trade": "magic",
+      "rank": 68,
+      "vow": 0
+     },
+     "affected": [],
+     "day": 870
+    },
+    {
+     "id": 5824,
+     "t": 11,
+     "loc": 15,
+     "kind": "form_change",
+     "a": 178,
+     "b": 0,
+     "c": 0,
+     "why": "firebird",
+     "refs": {
+      "5433": "change"
+     },
+     "delta": {
+      "sign": 5433,
+      "anchors": []
+     },
+     "affected": [],
+     "day": 990
+    },
+    {
+     "id": 34986,
+     "t": 71,
+     "loc": 16,
+     "kind": "form_burn",
+     "a": 178,
+     "b": 475,
+     "c": 0,
+     "why": "firebird",
+     "refs": {
+      "5824": "previous",
+      "5433": "change",
+      "33485": "proof"
+     },
+     "delta": {
+      "sign": 5433,
+      "cost": 30
+     },
+     "affected": [],
+     "day": 6390
+    },
+    {
+     "id": 39593,
+     "t": 83,
+     "loc": 16,
+     "kind": "form_burn",
+     "a": 178,
+     "b": 168,
+     "c": 0,
+     "why": "firebird",
+     "refs": {
+      "34986": "previous",
+      "5433": "change",
+      "38024": "proof"
+     },
+     "delta": {
+      "sign": 5433,
+      "cost": 30
+     },
+     "affected": [],
+     "day": 7470
+    }
+   ]
+  }
+ },
+ {
+  "key": "4ff8667674e1a196",
+  "seed": 24510,
+  "checksum": "3b65fb50e1b6d7e949e8ad940a620e583173688d4efcb30dc2baa9b425be9cae",
+  "left": {
+   "text": "Василиск обратил в камень кузнеца Эрика. Конюх Мирил заплатил целителю 60 монет, чтобы снять чары, а потом Эрик отказался помочь Мирилу.",
+   "trade": "конюх",
+   "aim": "",
+   "lead": "Мирил",
+   "topic": "basilisk",
+   "end": "отказ помочь",
+   "family": "неблагодарность",
+   "bonus": 20,
+   "names": [
+    888,
+    983
+   ],
+   "used": [
+    145714,
+    145735,
+    159533,
+    159774,
+    160353
+   ],
+   "hero": 983,
+   "root": 145714,
+   "finish": 160353,
+   "witness": 145735,
+   "turn": 145735,
+   "seed": 24510,
+   "side": 0,
+   "source": "search",
+   "score": 16.181,
+   "proof": [
+    145714,
+    145734,
+    145735,
+    146131,
+    147076,
+    159774,
+    160353
+   ],
+   "facts": [
+    {
+     "id": 145714,
+     "t": 324,
+     "loc": 1,
+     "kind": "peril",
+     "a": 1111,
+     "b": 888,
+     "c": 0,
+     "why": "stone",
+     "refs": {
+      "140681": "trigger"
+     },
+     "delta": {
+      "level": 1,
+      "previous": 1,
+      "prisoner": 888,
+      "past": {
+       "person": 888,
+       "trade": "forging",
+       "rank": 42,
+       "family": [
+        687,
+        755,
+        677,
+        1048,
+        1071,
+        1096,
+        1127
+       ],
+       "spouse": 677,
+       "children": [],
+       "friends": [
+        983,
+        677
+       ],
+       "grudges": {
+        "918": 141716,
+        "902": 141899
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "983": 141901
+       },
+       "death": 0
+      },
+      "form": "stone"
+     },
+     "affected": [],
+     "day": 29160
+    },
+    {
+     "id": 145734,
+     "t": 324,
+     "loc": 1,
+     "kind": "recognition",
+     "a": 888,
+     "b": 983,
+     "c": 0,
+     "why": "stone",
+     "refs": {
+      "145714": "identity",
+      "141901": "evidence"
+     },
+     "delta": {
+      "identity": 145714,
+      "person": 888,
+      "relation": "helper"
+     },
+     "affected": [],
+     "day": 29160
+    },
+    {
+     "id": 145735,
+     "t": 324,
+     "loc": 1,
+     "kind": "remembered_aid",
+     "a": 983,
+     "b": 888,
+     "c": 834,
+     "why": "stone",
+     "refs": {
+      "145714": "identity",
+      "145734": "evidence"
+     },
+     "delta": {
+      "identity": 145714,
+      "person": 888,
+      "paid": 60,
+      "payer": 983,
+      "payee": 834,
+      "before": [
+       214,
+       303
+      ],
+      "after": [
+       154,
+       363
+      ]
+     },
+     "affected": [],
+     "day": 29160
+    },
+    {
+     "id": 146131,
+     "t": 324,
+     "loc": 1,
+     "kind": "recoil",
+     "a": 888,
+     "b": 983,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "145740": "identity",
+      "145735": "evidence"
+     },
+     "delta": {
+      "identity": 145740,
+      "person": 888,
+      "relation": "helper"
+     },
+     "affected": [],
+     "day": 29190
+    },
+    {
+     "id": 147076,
+     "t": 326,
+     "loc": 1,
+     "kind": "reject_aid",
+     "a": 888,
+     "b": 983,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "145740": "identity",
+      "146131": "evidence"
+     },
+     "delta": {
+      "identity": 145740,
+      "person": 888,
+      "job": "forge"
+     },
+     "affected": [],
+     "day": 29340
+    },
+    {
+     "id": 159533,
+     "t": 349,
+     "loc": 1,
+     "kind": "hex",
+     "a": 888,
+     "b": 888,
+     "c": 0,
+     "why": "cursed_land",
+     "refs": {
+      "159532": "cause"
+     },
+     "delta": {
+      "trouble": "liar",
+      "curse": "cleanse",
+      "past": {
+       "person": 888,
+       "trade": "forging",
+       "rank": 58,
+       "family": [
+        687,
+        755,
+        677,
+        1048,
+        1071,
+        1096,
+        1127,
+        1154,
+        1188
+       ],
+       "spouse": 677,
+       "children": [],
+       "friends": [
+        983,
+        1055,
+        677
+       ],
+       "grudges": {
+        "726": 159186,
+        "918": 141716,
+        "902": 141899
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "983": 145735
+       },
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 31410
+    },
+    {
+     "id": 159774,
+     "t": 349,
+     "loc": 1,
+     "kind": "recoil",
+     "a": 888,
+     "b": 983,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "159533": "identity",
+      "145735": "evidence"
+     },
+     "delta": {
+      "identity": 159533,
+      "person": 888,
+      "relation": "helper"
+     },
+     "affected": [],
+     "day": 31440
+    },
+    {
+     "id": 160353,
+     "t": 351,
+     "loc": 1,
+     "kind": "reject_aid",
+     "a": 888,
+     "b": 983,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "159533": "identity",
+      "159774": "evidence"
+     },
+     "delta": {
+      "identity": 159533,
+      "person": 888,
+      "job": "forge"
+     },
+     "affected": [],
+     "day": 31590
+    }
+   ]
+  },
+  "right": {
+   "text": "В 68 лет алхимичка Маруна решила победить старость. Тайна вечной молодости стоила Маруне сна.",
+   "trade": "алхимичка",
+   "aim": "",
+   "lead": "Анна",
+   "topic": "undying",
+   "end": "цена желания",
+   "family": "вечная молодость",
+   "bonus": 0,
+   "names": [
+    446
+   ],
+   "used": [
+    19078,
+    34879,
+    36433,
+    36434,
+    36435
+   ],
+   "hero": 446,
+   "root": 19078,
+   "finish": 36435,
+   "witness": 34879,
+   "turn": 36433,
+   "seed": 24510,
+   "side": 1,
+   "source": "echo",
+   "score": 18,
+   "proof": [
+    2201,
+    19051,
+    19052,
+    19077,
+    19078,
+    34878,
+    34879,
+    36432,
+    36433,
+    36435
+   ],
+   "facts": [
+    {
+     "id": 2201,
+     "t": 2,
+     "loc": 22,
+     "kind": "read_runes",
+     "a": 395,
+     "b": 395,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "1996": "vow",
+      "2113": "previous"
+     },
+     "delta": {
+      "ruin": 22,
+      "level": 10,
+      "difficulty": 12,
+      "solved": false,
+      "question": "Что исчезает при свете?",
+      "answer": ""
+     },
+     "affected": [],
+     "day": 240
+    },
+    {
+     "id": 19051,
+     "t": 40,
+     "loc": 22,
+     "kind": "echo_map",
+     "a": 8,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "2201": "origin"
+     },
+     "delta": {
+      "ruin": 22,
+      "place": "храм",
+      "artifact": "Дубовый щит",
+      "rescue": 0,
+      "difficulty": 12
+     },
+     "affected": [],
+     "day": 3600
+    },
+    {
+     "id": 19052,
+     "t": 40,
+     "loc": 22,
+     "kind": "vow",
+     "a": 8,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "19051": "cause"
+     },
+     "delta": {
+      "drive": "adventure",
+      "value": 63,
+      "intensity": 83,
+      "impressions": 1,
+      "age": 23,
+      "coins": 73,
+      "rank": 33
+     },
+     "affected": [],
+     "day": 3600
+    },
+    {
+     "id": 19077,
+     "t": 40,
+     "loc": 22,
+     "kind": "descent",
+     "a": 8,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "2234": "key",
+      "19052": "vow",
+      "19075": "previous",
+      "19076": "risk"
+     },
+     "delta": {
+      "ruin": 22,
+      "skill": 4,
+      "cost": 10,
+      "risk": 40,
+      "roll": 96
+     },
+     "affected": [
+      8
+     ],
+     "day": 3600
+    },
+    {
+     "id": 19078,
+     "t": 40,
+     "loc": 22,
+     "kind": "vault_open",
+     "a": 8,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "19077": "origin",
+      "19052": "vow"
+     },
+     "delta": {
+      "ruin": 22,
+      "artifact": "Дубовый щит",
+      "amount": 210
+     },
+     "affected": [],
+     "day": 3600
+    },
+    {
+     "id": 34878,
+     "t": 75,
+     "loc": 0,
+     "kind": "epic_call",
+     "a": 446,
+     "b": 0,
+     "c": 0,
+     "why": "undying",
+     "refs": {
+      "19078": "origin"
+     },
+     "delta": {
+      "feat": "undying",
+      "place": 22
+     },
+     "affected": [],
+     "day": 6750
+    },
+    {
+     "id": 34879,
+     "t": 75,
+     "loc": 0,
+     "kind": "vow",
+     "a": 446,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "34878": "cause"
+     },
+     "delta": {
+      "drive": "immortality",
+      "feat": "undying",
+      "value": 98,
+      "ruin": 22,
+      "intensity": 95,
+      "age": 68,
+      "coins": 545,
+      "rank": 100,
+      "impressions": 1
+     },
+     "affected": [],
+     "day": 6750
+    },
+    {
+     "id": 36432,
+     "t": 77,
+     "loc": 22,
+     "kind": "ash_trial",
+     "a": 446,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "34879": "vow",
+      "36431": "previous",
+      "36430": "risk"
+     },
+     "delta": {
+      "feat": "undying",
+      "roll": 56,
+      "chance": 77,
+      "success": true
+     },
+     "affected": [],
+     "day": 6990
+    },
+    {
+     "id": 36433,
+     "t": 77,
+     "loc": 22,
+     "kind": "epic_oath",
+     "a": 446,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "36432": "result",
+      "34879": "vow",
+      "36430": "risk"
+     },
+     "delta": {
+      "feat": "undying",
+      "place": 22
+     },
+     "affected": [],
+     "day": 6990
+    },
+    {
+     "id": 36434,
+     "t": 77,
+     "loc": 22,
+     "kind": "maim",
+     "a": 446,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "36433": "cause",
+      "34879": "vow"
+     },
+     "delta": {
+      "loss": "sleep",
+      "trouble": "sleep",
+      "origin_type": "magic"
+     },
+     "affected": [],
+     "day": 6990
+    },
+    {
+     "id": 36435,
+     "t": 77,
+     "loc": 22,
+     "kind": "epic_win",
+     "a": 446,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "36433": "result",
+      "19078": "origin",
+      "34879": "vow",
+      "36434": "previous"
+     },
+     "delta": {
+      "feat": "undying",
+      "place": 22,
+      "count": 0,
+      "cost": 240,
+      "reason": "victory"
+     },
+     "affected": [],
+     "day": 6990
+    }
+   ]
+  }
+ },
+ {
+  "key": "1fc8ce0e1c32e89b",
+  "seed": 24511,
+  "checksum": "3be4cb3946cb21eb8c9ab43c85883ee57a4ef293d455e4cfb389321e5d0588cb",
+  "left": {
+   "text": "Вор Сирвит вырастил дракона из яйца. Теперь они вдвоём работают в поле.",
+   "trade": "вор",
+   "aim": "",
+   "lead": "Сирвит",
+   "topic": "hoard",
+   "end": "ремесло",
+   "family": "спутник",
+   "bonus": 0,
+   "names": [
+    536
+   ],
+   "used": [
+    53422,
+    55478,
+    125625
+   ],
+   "hero": 536,
+   "root": 55478,
+   "finish": 125625,
+   "witness": 55591,
+   "turn": 59416,
+   "seed": 24511,
+   "side": 0,
+   "source": "search",
+   "score": 21.176,
+   "proof": [
+    55478,
+    55591,
+    56812,
+    59416,
+    60892,
+    62161,
+    63695,
+    65059,
+    66669,
+    67896,
+    69382,
+    70619,
+    70620,
+    70833,
+    71872,
+    72947,
+    74139,
+    75279,
+    76441,
+    77411,
+    78381,
+    79304,
+    80235,
+    81182,
+    82134,
+    83426,
+    84486,
+    85426,
+    86377,
+    89189,
+    90060,
+    93917,
+    123970,
+    125625
+   ],
+   "facts": [
+    {
+     "id": 53422,
+     "t": 120,
+     "loc": 13,
+     "kind": "egg_found",
+     "a": 536,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "53087": "vow",
+      "53421": "previous"
+     },
+     "delta": {
+      "feat": "egg",
+      "place": 13
+     },
+     "affected": [],
+     "day": 10800
+    },
+    {
+     "id": 55478,
+     "t": 124,
+     "loc": 13,
+     "kind": "egg_hatch",
+     "a": 536,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "53422": "origin",
+      "53087": "vow",
+      "55477": "previous"
+     },
+     "delta": {
+      "power": 8
+     },
+     "affected": [],
+     "day": 11220
+    },
+    {
+     "id": 55591,
+     "t": 125,
+     "loc": 13,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "mine",
+     "refs": {
+      "55478": "source"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": "",
+        "paid": 20
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 65,
+      "urgency": 47,
+      "alternatives": {
+       "mine": 65
+      },
+      "price": 20,
+      "fine": false,
+      "supplies": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 11250
+    },
+    {
+     "id": 56812,
+     "t": 129,
+     "loc": 22,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "farm",
+     "refs": {
+      "56188": "need",
+      "55478": "source",
+      "55591": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 79,
+      "urgency": 79,
+      "alternatives": {
+       "farm": 79,
+       "mine": 77
+      },
+      "price": 0,
+      "gain": 4,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 11610
+    },
+    {
+     "id": 59416,
+     "t": 136,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 48,
+     "why": "guard",
+     "refs": {
+      "57513": "need",
+      "55478": "source",
+      "56812": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 93,
+      "urgency": 90,
+      "alternatives": {
+       "guard": 93,
+       "supply": 42
+      },
+      "price": 0,
+      "bonus": 4,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 12240
+    },
+    {
+     "id": 60892,
+     "t": 140,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "60707": "need",
+      "55478": "source",
+      "59416": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 12600
+    },
+    {
+     "id": 62161,
+     "t": 144,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "61921": "need",
+      "55478": "source",
+      "60892": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 12960
+    },
+    {
+     "id": 63695,
+     "t": 148,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 48,
+     "why": "guard",
+     "refs": {
+      "63658": "need",
+      "55478": "source",
+      "62161": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 83,
+      "urgency": 55,
+      "alternatives": {
+       "guard": 83,
+       "supply": 42
+      },
+      "price": 0,
+      "bonus": 4,
+      "memory_score": 25
+     },
+     "affected": [],
+     "day": 13320
+    },
+    {
+     "id": 65059,
+     "t": 152,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "64812": "need",
+      "55478": "source",
+      "63695": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 13680
+    },
+    {
+     "id": 66669,
+     "t": 156,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "66499": "need",
+      "55478": "source",
+      "65059": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 14040
+    },
+    {
+     "id": 67896,
+     "t": 160,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "67652": "need",
+      "55478": "source",
+      "66669": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 14400
+    },
+    {
+     "id": 69382,
+     "t": 164,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "69176": "need",
+      "55478": "source",
+      "67896": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 14760
+    },
+    {
+     "id": 70619,
+     "t": 168,
+     "loc": 16,
+     "kind": "magic_forge",
+     "a": 179,
+     "b": 179,
+     "c": 670,
+     "why": "forge",
+     "refs": {
+      "55478": "source",
+      "58579": "source",
+      "69382": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 179,
+        "owner": 179,
+        "kind": "hand",
+        "name": "",
+        "powers": {
+         "force": 4,
+         "forging": 100
+        },
+        "source": 58579,
+        "spent": 0,
+        "wage": 10,
+        "old": "",
+        "paid": 22
+       },
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": "",
+        "paid": 13
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 8,
+       "forging": 100
+      },
+      "score": 94,
+      "urgency": 60,
+      "alternatives": {
+       "forge": 94,
+       "supply": 42
+      },
+      "price": 60,
+      "quality": 3,
+      "old": "лук",
+      "supplies": 25,
+      "memory_score": 32
+     },
+     "affected": [
+      536
+     ],
+     "day": 15120
+    },
+    {
+     "id": 70620,
+     "t": 168,
+     "loc": 16,
+     "kind": "old_vow",
+     "a": 536,
+     "b": 670,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "66253": "identity",
+      "70619": "evidence",
+      "65557": "memory"
+     },
+     "delta": {
+      "identity": 66253,
+      "person": 536,
+      "job": "forge"
+     },
+     "affected": [],
+     "day": 15120
+    },
+    {
+     "id": 70833,
+     "t": 168,
+     "loc": 16,
+     "kind": "recognition",
+     "a": 536,
+     "b": 670,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "66253": "identity",
+      "70619": "evidence",
+      "65557": "memory"
+     },
+     "delta": {
+      "identity": 66253,
+      "person": 536,
+      "relation": "grateful"
+     },
+     "affected": [],
+     "day": 15150
+    },
+    {
+     "id": 71872,
+     "t": 172,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "71653": "need",
+      "55478": "source",
+      "70619": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 15480
+    },
+    {
+     "id": 72947,
+     "t": 176,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "72769": "need",
+      "55478": "source",
+      "71872": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 15840
+    },
+    {
+     "id": 74139,
+     "t": 180,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "73964": "need",
+      "55478": "source",
+      "72947": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 16200
+    },
+    {
+     "id": 75279,
+     "t": 184,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "75078": "need",
+      "55478": "source",
+      "74139": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 16560
+    },
+    {
+     "id": 76441,
+     "t": 188,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "76249": "need",
+      "55478": "source",
+      "75279": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 16920
+    },
+    {
+     "id": 77411,
+     "t": 192,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "77240": "need",
+      "55478": "source",
+      "76441": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 17280
+    },
+    {
+     "id": 78381,
+     "t": 196,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "78211": "need",
+      "55478": "source",
+      "77411": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 17640
+    },
+    {
+     "id": 79304,
+     "t": 200,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "79142": "need",
+      "55478": "source",
+      "78381": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 18000
+    },
+    {
+     "id": 80235,
+     "t": 204,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "80071": "need",
+      "55478": "source",
+      "79304": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 18360
+    },
+    {
+     "id": 81182,
+     "t": 208,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "81025": "need",
+      "55478": "source",
+      "80235": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 18720
+    },
+    {
+     "id": 82134,
+     "t": 212,
+     "loc": 16,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "81914": "need",
+      "55478": "source",
+      "81182": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 19080
+    },
+    {
+     "id": 83426,
+     "t": 216,
+     "loc": 17,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "83262": "need",
+      "55478": "source",
+      "82134": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 19440
+    },
+    {
+     "id": 84486,
+     "t": 220,
+     "loc": 17,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "84334": "need",
+      "55478": "source",
+      "83426": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 19800
+    },
+    {
+     "id": 85426,
+     "t": 224,
+     "loc": 24,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "85290": "need",
+      "55478": "source",
+      "84486": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 42
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 20160
+    },
+    {
+     "id": 86377,
+     "t": 228,
+     "loc": 24,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "farm",
+     "refs": {
+      "86242": "need",
+      "55478": "source",
+      "85426": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 78,
+      "urgency": 78,
+      "alternatives": {
+       "farm": 78
+      },
+      "price": 0,
+      "gain": 4,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 20520
+    },
+    {
+     "id": 89189,
+     "t": 240,
+     "loc": 24,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "89059": "need",
+      "55478": "source",
+      "86377": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 43
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 21600
+    },
+    {
+     "id": 90060,
+     "t": 244,
+     "loc": 24,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "supply",
+     "refs": {
+      "89932": "need",
+      "55478": "source",
+      "89189": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 42,
+      "urgency": 42,
+      "alternatives": {
+       "supply": 43
+      },
+      "price": 0,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 21960
+    },
+    {
+     "id": 93917,
+     "t": 257,
+     "loc": 0,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 536,
+     "why": "guard",
+     "refs": {
+      "93842": "need",
+      "55478": "source",
+      "90060": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 66,
+      "urgency": 55,
+      "alternatives": {
+       "guard": 120
+      },
+      "price": 0,
+      "bonus": 4,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 23130
+    },
+    {
+     "id": 123970,
+     "t": 344,
+     "loc": 0,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "farm",
+     "refs": {
+      "123655": "need",
+      "55478": "source",
+      "93917": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 87,
+      "urgency": 87,
+      "alternatives": {
+       "farm": 87
+      },
+      "price": 0,
+      "gain": 4,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 30960
+    },
+    {
+     "id": 125625,
+     "t": 348,
+     "loc": 0,
+     "kind": "magic_work",
+     "a": 536,
+     "b": 536,
+     "c": 0,
+     "why": "farm",
+     "refs": {
+      "125433": "need",
+      "55478": "source",
+      "123970": "experience"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 536,
+        "owner": 536,
+        "kind": "dragon",
+        "name": "дракончик",
+        "powers": {
+         "heat": 5,
+         "flight": 4,
+         "force": 4
+        },
+        "source": 55478,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "heat": 5,
+       "flight": 4,
+       "force": 4
+      },
+      "score": 94,
+      "urgency": 94,
+      "alternatives": {
+       "farm": 94
+      },
+      "price": 0,
+      "gain": 4,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 31320
+    }
+   ]
+  },
+  "right": {
+   "text": "Певец Борн начал икать без передышки. Из-за проклятия Борн пропускал работу и не смог спеть ни для одного из 19 слушателей.",
+   "trade": "певец",
+   "aim": "",
+   "lead": "Борн",
+   "topic": "hiccup",
+   "end": "утрата ремесла",
+   "family": "голос",
+   "bonus": 0,
+   "names": [
+    7
+   ],
+   "used": [
+    20977,
+    21502,
+    21504,
+    21506,
+    22125,
+    22566,
+    22568,
+    22570,
+    23883,
+    23885,
+    23887,
+    24234,
+    25313,
+    25315,
+    25317,
+    26156,
+    27431,
+    27433,
+    27435,
+    27957,
+    29881,
+    30039,
+    30041,
+    30043,
+    30482,
+    30484,
+    30486,
+    31228,
+    31863,
+    31865,
+    31867,
+    32374,
+    32376,
+    32378,
+    32589,
+    32711,
+    32713,
+    32715,
+    32871,
+    32873,
+    32875,
+    33988,
+    33990,
+    33992,
+    34270,
+    34272,
+    34274,
+    34451,
+    34707,
+    34709,
+    34711,
+    35051,
+    35053,
+    35055,
+    35481,
+    35483,
+    35485,
+    35673
+   ],
+   "hero": 7,
+   "root": 20977,
+   "finish": 35673,
+   "witness": 35055,
+   "turn": 35485,
+   "seed": 24511,
+   "side": 1,
+   "source": "echo",
+   "score": 18,
+   "proof": [
+    19100,
+    19259,
+    20975,
+    20977,
+    35055,
+    35481,
+    35483,
+    35485,
+    35673
+   ],
+   "facts": [
+    {
+     "id": 19100,
+     "t": 34,
+     "loc": 16,
+     "kind": "vault_open",
+     "a": 48,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "19099": "origin",
+      "17658": "vow"
+     },
+     "delta": {
+      "ruin": 16,
+      "artifact": "Северный ветер",
+      "amount": 530
+     },
+     "affected": [],
+     "day": 3060
+    },
+    {
+     "id": 19259,
+     "t": 34,
+     "loc": 16,
+     "kind": "gate_open",
+     "a": 48,
+     "b": 0,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "19100": "origin"
+     },
+     "delta": {
+      "ruin": 16,
+      "artifact": "Северный ветер"
+     },
+     "affected": [],
+     "day": 3090
+    },
+    {
+     "id": 20975,
+     "t": 37,
+     "loc": 16,
+     "kind": "fiend",
+     "a": 524,
+     "b": 7,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "19259": "origin"
+     },
+     "delta": {
+      "count": 1
+     },
+     "affected": [],
+     "day": 3330
+    },
+    {
+     "id": 20977,
+     "t": 37,
+     "loc": 16,
+     "kind": "hex",
+     "a": 7,
+     "b": 524,
+     "c": 0,
+     "why": "fiend",
+     "refs": {
+      "20975": "cause"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "curse": "seal",
+      "past": {
+       "person": 7,
+       "trade": "song",
+       "rank": 42,
+       "family": [
+        5,
+        6,
+        542,
+        4,
+        8
+       ],
+       "spouse": 4,
+       "children": [
+        542
+       ],
+       "friends": [
+        205,
+        106,
+        4
+       ],
+       "grudges": {
+        "404": 2626,
+        "307": 9518
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {},
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 3330
+    },
+    {
+     "id": 21502,
+     "t": 38,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 271,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "21501": "response",
+      "20977": "burden",
+      "21061": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3420
+    },
+    {
+     "id": 21504,
+     "t": 38,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "21503": "response",
+      "20977": "burden",
+      "21502": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3420
+    },
+    {
+     "id": 21506,
+     "t": 38,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 48,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "21505": "response",
+      "20977": "burden",
+      "21504": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3420
+    },
+    {
+     "id": 22125,
+     "t": 40,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "22124": "response",
+      "20977": "burden",
+      "21506": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 3600
+    },
+    {
+     "id": 22566,
+     "t": 40,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 276,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "22565": "response",
+      "20977": "burden",
+      "22125": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3606
+    },
+    {
+     "id": 22568,
+     "t": 40,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 70,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "22567": "response",
+      "20977": "burden",
+      "22566": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3606
+    },
+    {
+     "id": 22570,
+     "t": 40,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 468,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "22569": "response",
+      "20977": "burden",
+      "22568": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3606
+    },
+    {
+     "id": 23883,
+     "t": 43,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 378,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "23882": "response",
+      "20977": "burden",
+      "22570": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3870
+    },
+    {
+     "id": 23885,
+     "t": 43,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 271,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "23884": "response",
+      "20977": "burden",
+      "23883": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3870
+    },
+    {
+     "id": 23887,
+     "t": 43,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 165,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "23886": "response",
+      "20977": "burden",
+      "23885": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 3870
+    },
+    {
+     "id": 24234,
+     "t": 44,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "24233": "response",
+      "20977": "burden",
+      "23887": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 3960
+    },
+    {
+     "id": 25313,
+     "t": 45,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 271,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "25312": "response",
+      "20977": "burden",
+      "24234": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 4050
+    },
+    {
+     "id": 25315,
+     "t": 45,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 168,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "25314": "response",
+      "20977": "burden",
+      "25313": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 4050
+    },
+    {
+     "id": 25317,
+     "t": 45,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 165,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "25316": "response",
+      "20977": "burden",
+      "25315": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 4050
+    },
+    {
+     "id": 26156,
+     "t": 48,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "26155": "response",
+      "20977": "burden",
+      "25317": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 4320
+    },
+    {
+     "id": 27431,
+     "t": 50,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 363,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "27430": "response",
+      "20977": "burden",
+      "26156": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 4500
+    },
+    {
+     "id": 27433,
+     "t": 50,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "27432": "response",
+      "20977": "burden",
+      "27431": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 4500
+    },
+    {
+     "id": 27435,
+     "t": 50,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 48,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "27434": "response",
+      "20977": "burden",
+      "27433": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 4500
+    },
+    {
+     "id": 27957,
+     "t": 52,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "27956": "response",
+      "20977": "burden",
+      "27435": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 4680
+    },
+    {
+     "id": 29881,
+     "t": 56,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "29880": "response",
+      "20977": "burden",
+      "27957": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 5040
+    },
+    {
+     "id": 30039,
+     "t": 56,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 165,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "30038": "response",
+      "20977": "burden",
+      "29881": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5040
+    },
+    {
+     "id": 30041,
+     "t": 56,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 98,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "30040": "response",
+      "20977": "burden",
+      "30039": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5040
+    },
+    {
+     "id": 30043,
+     "t": 56,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 168,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "30042": "response",
+      "20977": "burden",
+      "30041": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5040
+    },
+    {
+     "id": 30482,
+     "t": 57,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 465,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "30481": "response",
+      "20977": "burden",
+      "30043": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5130
+    },
+    {
+     "id": 30484,
+     "t": 57,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 98,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "30483": "response",
+      "20977": "burden",
+      "30482": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5130
+    },
+    {
+     "id": 30486,
+     "t": 57,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "30485": "response",
+      "20977": "burden",
+      "30484": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5130
+    },
+    {
+     "id": 31228,
+     "t": 60,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "31227": "response",
+      "20977": "burden",
+      "30486": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 5400
+    },
+    {
+     "id": 31863,
+     "t": 61,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 483,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "31862": "response",
+      "20977": "burden",
+      "31228": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5490
+    },
+    {
+     "id": 31865,
+     "t": 61,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 363,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "31864": "response",
+      "20977": "burden",
+      "31863": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5490
+    },
+    {
+     "id": 31867,
+     "t": 61,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "31866": "response",
+      "20977": "burden",
+      "31865": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5490
+    },
+    {
+     "id": 32374,
+     "t": 63,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 165,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32373": "response",
+      "20977": "burden",
+      "31867": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5670
+    },
+    {
+     "id": 32376,
+     "t": 63,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 48,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32375": "response",
+      "20977": "burden",
+      "32374": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5670
+    },
+    {
+     "id": 32378,
+     "t": 63,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 168,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32377": "response",
+      "20977": "burden",
+      "32376": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5670
+    },
+    {
+     "id": 32589,
+     "t": 64,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "32588": "response",
+      "20977": "burden",
+      "32378": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 5760
+    },
+    {
+     "id": 32711,
+     "t": 64,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 363,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32710": "response",
+      "20977": "burden",
+      "32589": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5760
+    },
+    {
+     "id": 32713,
+     "t": 64,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32712": "response",
+      "20977": "burden",
+      "32711": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5760
+    },
+    {
+     "id": 32715,
+     "t": 64,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 168,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32714": "response",
+      "20977": "burden",
+      "32713": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5760
+    },
+    {
+     "id": 32871,
+     "t": 64,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 534,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32870": "response",
+      "20977": "burden",
+      "32715": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5766
+    },
+    {
+     "id": 32873,
+     "t": 64,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 264,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32872": "response",
+      "20977": "burden",
+      "32871": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5766
+    },
+    {
+     "id": 32875,
+     "t": 64,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 468,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "32874": "response",
+      "20977": "burden",
+      "32873": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5766
+    },
+    {
+     "id": 33988,
+     "t": 66,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 76,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "33987": "response",
+      "20977": "burden",
+      "32875": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5940
+    },
+    {
+     "id": 33990,
+     "t": 66,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "33989": "response",
+      "20977": "burden",
+      "33988": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5940
+    },
+    {
+     "id": 33992,
+     "t": 66,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 165,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "33991": "response",
+      "20977": "burden",
+      "33990": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 5940
+    },
+    {
+     "id": 34270,
+     "t": 67,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "34269": "response",
+      "20977": "burden",
+      "33992": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6030
+    },
+    {
+     "id": 34272,
+     "t": 67,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 168,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "34271": "response",
+      "20977": "burden",
+      "34270": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6030
+    },
+    {
+     "id": 34274,
+     "t": 67,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 165,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "34273": "response",
+      "20977": "burden",
+      "34272": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6030
+    },
+    {
+     "id": 34451,
+     "t": 68,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "34450": "response",
+      "20977": "burden",
+      "34274": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 6120
+    },
+    {
+     "id": 34707,
+     "t": 68,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 278,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "34706": "response",
+      "20977": "burden",
+      "34451": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6126
+    },
+    {
+     "id": 34709,
+     "t": 68,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 259,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "34708": "response",
+      "20977": "burden",
+      "34707": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6126
+    },
+    {
+     "id": 34711,
+     "t": 68,
+     "loc": 15,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 550,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "34710": "response",
+      "20977": "burden",
+      "34709": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6126
+    },
+    {
+     "id": 35051,
+     "t": 69,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 76,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "35050": "response",
+      "20977": "burden",
+      "34711": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6210
+    },
+    {
+     "id": 35053,
+     "t": 69,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "35052": "response",
+      "20977": "burden",
+      "35051": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6210
+    },
+    {
+     "id": 35055,
+     "t": 69,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 271,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "35054": "response",
+      "20977": "burden",
+      "35053": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6210
+    },
+    {
+     "id": 35481,
+     "t": 71,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 48,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "35480": "response",
+      "20977": "burden",
+      "35055": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6390
+    },
+    {
+     "id": 35483,
+     "t": 71,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 380,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "35482": "response",
+      "20977": "burden",
+      "35481": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6390
+    },
+    {
+     "id": 35485,
+     "t": 71,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 465,
+     "c": 0,
+     "why": "silent",
+     "refs": {
+      "35484": "response",
+      "20977": "burden",
+      "35483": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977
+     },
+     "affected": [],
+     "day": 6390
+    },
+    {
+     "id": 35673,
+     "t": 72,
+     "loc": 16,
+     "kind": "harm_choice",
+     "a": 7,
+     "b": 0,
+     "c": 0,
+     "why": "miss_work",
+     "refs": {
+      "35672": "response",
+      "20977": "burden",
+      "35485": "consequence"
+     },
+     "delta": {
+      "trouble": "hiccup",
+      "source": 20977,
+      "trade": "song"
+     },
+     "affected": [],
+     "day": 6480
+    }
+   ]
+  }
+ },
+ {
+  "key": "f066cfced2a7566c",
+  "seed": 24514,
+  "checksum": "984dcae0dd6c7b020b7e46acc9d69143c040351f55b9a0de0e9b58416d83f5af",
+  "left": {
+   "text": "Следопыт Симон попал под проклятие, которое не давало умереть, пока есть долги. Он занял денег у Хильды, и долг в 5 монет спас его от смерти.",
+   "trade": "следопыт",
+   "aim": "",
+   "lead": "Симон",
+   "topic": "долг",
+   "end": "отсрочка смерти",
+   "family": "деньги",
+   "bonus": 0,
+   "names": [
+    83,
+    549
+   ],
+   "used": [
+    52703,
+    52708,
+    57106
+   ],
+   "hero": 83,
+   "root": 52703,
+   "finish": 57106,
+   "witness": 52708,
+   "turn": 52708,
+   "seed": 24514,
+   "side": 1,
+   "source": "echo",
+   "score": 18,
+   "proof": [
+    45182,
+    45460,
+    52694,
+    52695,
+    52702,
+    52703,
+    52708,
+    57106
+   ],
+   "facts": [
+    {
+     "id": 45182,
+     "t": 100,
+     "loc": 15,
+     "kind": "peril",
+     "a": 718,
+     "b": 272,
+     "c": 0,
+     "why": "sleep",
+     "refs": {
+      "45006": "history"
+     },
+     "delta": {
+      "level": 1,
+      "previous": 1,
+      "days": 4,
+      "mode": "march"
+     },
+     "affected": [],
+     "day": 9000
+    },
+    {
+     "id": 45460,
+     "t": 100,
+     "loc": 16,
+     "kind": "hex",
+     "a": 272,
+     "b": 718,
+     "c": 0,
+     "why": "peril",
+     "refs": {
+      "45182": "cause"
+     },
+     "delta": {
+      "trouble": "debt",
+      "curse": "sleep",
+      "past": {
+       "person": 272,
+       "trade": "cloth",
+       "rank": 72,
+       "family": [
+        269,
+        270,
+        633,
+        694,
+        715,
+        79,
+        271
+       ],
+       "spouse": 79,
+       "children": [
+        633,
+        694,
+        715
+       ],
+       "friends": [
+        79,
+        363
+       ],
+       "grudges": {
+        "81": 31298
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "363": 31484
+       },
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 9029
+    },
+    {
+     "id": 52694,
+     "t": 120,
+     "loc": 24,
+     "kind": "win",
+     "a": 83,
+     "b": 272,
+     "c": 0,
+     "why": "raid",
+     "refs": {
+      "52692": "contest",
+      "52693": "support",
+      "6820": "training",
+      "10856": "kit",
+      "30286": "kit",
+      "46664": "kit",
+      "45460": "affliction",
+      "6821": "training",
+      "37836": "title",
+      "24601": "kit",
+      "38020": "kit",
+      "52316": "kit",
+      "50325": "practice",
+      "20078": "training",
+      "39715": "kit"
+     },
+     "delta": {
+      "left": 4.45664,
+      "right": 29.348208799999995,
+      "probability": 0.022539847287328368,
+      "roll": 0.39281649591442147,
+      "attacker": 272,
+      "winner": 83,
+      "hits": [
+       {
+        "actor": 272,
+        "target": 83,
+        "damage": "physical",
+        "attack": 5.14,
+        "lot": 0,
+        "weapon": "топор",
+        "quality": 2,
+        "armor": "мантия",
+        "defense": 2,
+        "resist": 0.024,
+        "block": 0.5599999999999999,
+        "net": 4.45664
+       },
+       {
+        "actor": 83,
+        "target": 272,
+        "damage": "magic",
+        "attack": 16.9,
+        "lot": 0,
+        "weapon": "посох",
+        "quality": 4,
+        "armor": "кольчуга",
+        "defense": 2,
+        "resist": 0.09920000000000001,
+        "block": 0.5599999999999999,
+        "net": 14.663519999999998,
+        "relic_attack": 24601
+       },
+       {
+        "actor": 749,
+        "target": 272,
+        "damage": "physical",
+        "attack": 16.923499999999997,
+        "lot": 0,
+        "weapon": "без оружия",
+        "quality": null,
+        "armor": "кольчуга",
+        "defense": 2,
+        "resist": 0.09920000000000001,
+        "block": 0.5599999999999999,
+        "net": 14.684688799999998
+       }
+      ]
+     },
+     "affected": [],
+     "day": 10830
+    },
+    {
+     "id": 52695,
+     "t": 120,
+     "loc": 24,
+     "kind": "kill",
+     "a": 83,
+     "b": 272,
+     "c": 0,
+     "why": "raid",
+     "refs": {
+      "52694": "blow"
+     },
+     "delta": {
+      "dead": 272
+     },
+     "affected": [],
+     "day": 10830
+    },
+    {
+     "id": 52702,
+     "t": 120,
+     "loc": 24,
+     "kind": "curse_pass",
+     "a": 83,
+     "b": 272,
+     "c": 0,
+     "why": "curse_pass",
+     "refs": {
+      "45460": "burden",
+      "52695": "cause"
+     },
+     "delta": {
+      "origin": 52695,
+      "trouble": "debt"
+     },
+     "affected": [],
+     "day": 10830
+    },
+    {
+     "id": 52703,
+     "t": 120,
+     "loc": 24,
+     "kind": "hex",
+     "a": 83,
+     "b": 272,
+     "c": 0,
+     "why": "curse_pass",
+     "refs": {
+      "52702": "cause"
+     },
+     "delta": {
+      "trouble": "debt",
+      "curse": "blood",
+      "past": {
+       "person": 83,
+       "trade": "hunting",
+       "rank": 77,
+       "family": [
+        81,
+        82,
+        624,
+        656,
+        702,
+        740,
+        284,
+        84
+       ],
+       "spouse": 284,
+       "children": [
+        624,
+        656,
+        702,
+        740
+       ],
+       "friends": [
+        284,
+        84,
+        184
+       ],
+       "grudges": {
+        "184": 6221,
+        "199": 13288,
+        "81": 15684,
+        "76": 46077,
+        "264": 47390,
+        "272": 52692
+       },
+       "killer": 0,
+       "vow": 0,
+       "benefactors": {
+        "84": 47436,
+        "749": 52693
+       },
+       "death": 0
+      },
+      "form": "hex"
+     },
+     "affected": [],
+     "day": 10830
+    },
+    {
+     "id": 52708,
+     "t": 120,
+     "loc": 24,
+     "kind": "harm_choice",
+     "a": 83,
+     "b": 549,
+     "c": 0,
+     "why": "borrow",
+     "refs": {
+      "52707": "response",
+      "52703": "burden"
+     },
+     "delta": {
+      "trouble": "debt",
+      "source": 52703,
+      "owed": 5,
+      "payer": 549,
+      "payee": 83,
+      "before": [
+       1471,
+       1265
+      ],
+      "after": [
+       1467,
+       1269
+      ]
+     },
+     "affected": [],
+     "day": 10830
+    },
+    {
+     "id": 57106,
+     "t": 131,
+     "loc": 24,
+     "kind": "harm_effect",
+     "a": 83,
+     "b": 0,
+     "c": 0,
+     "why": "reprieve",
+     "refs": {
+      "57105": "response",
+      "52703": "burden",
+      "52708": "consequence"
+     },
+     "delta": {
+      "trouble": "debt",
+      "source": 52703
+     },
+     "affected": [],
+     "day": 11790
+    }
+   ]
+  },
+  "right": {
+   "text": "Плотник Курт выпил приворотное зелье и влюбился в Горону, но та отказала ему. Даже став василиском, Курт узнал Горону и не тронул её.",
+   "trade": "плотник",
+   "aim": "",
+   "lead": "Курт",
+   "topic": "приворот",
+   "end": "узнавание",
+   "family": "любовь",
+   "bonus": 15,
+   "names": [
+    787,
+    855
+   ],
+   "used": [
+    101014,
+    101015,
+    101042,
+    121392,
+    121824
+   ],
+   "hero": 855,
+   "root": 101014,
+   "finish": 121824,
+   "witness": 101015,
+   "turn": 121824,
+   "seed": 24514,
+   "side": 0,
+   "source": "search",
+   "score": 53.653,
+   "proof": [
+    101014,
+    101015,
+    101016,
+    101042,
+    102207,
+    102740,
+    102743,
+    102781,
+    121824
+   ],
+   "facts": [
+    {
+     "id": 101014,
+     "t": 260,
+     "loc": 24,
+     "kind": "drink",
+     "a": 855,
+     "b": 633,
+     "c": 0,
+     "why": "drink",
+     "refs": {},
+     "delta": {
+      "origin": 0,
+      "paid": 10,
+      "payer": 855,
+      "payee": 633,
+      "before": [
+       470,
+       1442
+      ],
+      "after": [
+       460,
+       1452
+      ]
+     },
+     "affected": [],
+     "day": 23400
+    },
+    {
+     "id": 101015,
+     "t": 260,
+     "loc": 24,
+     "kind": "spellbound",
+     "a": 855,
+     "b": 787,
+     "c": 0,
+     "why": "spellbound",
+     "refs": {
+      "101014": "cause"
+     },
+     "delta": {
+      "origin": 101014,
+      "married": 0,
+      "fortune": 306,
+      "calculation": false
+     },
+     "affected": [],
+     "day": 23400
+    },
+    {
+     "id": 101016,
+     "t": 260,
+     "loc": 24,
+     "kind": "rival",
+     "a": 855,
+     "b": 792,
+     "c": 787,
+     "why": "rival",
+     "refs": {
+      "96081": "origin",
+      "101015": "cause"
+     },
+     "delta": {
+      "origin": 101015
+     },
+     "affected": [],
+     "day": 23400
+    },
+    {
+     "id": 101042,
+     "t": 260,
+     "loc": 24,
+     "kind": "deny",
+     "a": 855,
+     "b": 787,
+     "c": 0,
+     "why": "family",
+     "refs": {
+      "101015": "origin"
+     },
+     "delta": {
+      "request": "marry",
+      "refused": 855
+     },
+     "affected": [],
+     "day": 23400
+    },
+    {
+     "id": 102207,
+     "t": 265,
+     "loc": 24,
+     "kind": "old_enemy",
+     "a": 855,
+     "b": 787,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "102041": "identity",
+      "101042": "evidence"
+     },
+     "delta": {
+      "identity": 102041,
+      "person": 855,
+      "relation": "enemy"
+     },
+     "affected": [],
+     "day": 23880
+    },
+    {
+     "id": 102740,
+     "t": 268,
+     "loc": 24,
+     "kind": "rival",
+     "a": 856,
+     "b": 855,
+     "c": 787,
+     "why": "rival",
+     "refs": {
+      "101015": "origin",
+      "102739": "cause"
+     },
+     "delta": {
+      "origin": 102739
+     },
+     "affected": [],
+     "day": 24133
+    },
+    {
+     "id": 102743,
+     "t": 268,
+     "loc": 24,
+     "kind": "jilted",
+     "a": 855,
+     "b": 856,
+     "c": 787,
+     "why": "jilted",
+     "refs": {
+      "101015": "origin",
+      "102742": "cause",
+      "102741": "vow"
+     },
+     "delta": {
+      "origin": 102742
+     },
+     "affected": [],
+     "day": 24133
+    },
+    {
+     "id": 102781,
+     "t": 268,
+     "loc": 24,
+     "kind": "old_enemy",
+     "a": 856,
+     "b": 855,
+     "c": 0,
+     "why": "hex",
+     "refs": {
+      "93362": "identity",
+      "102743": "evidence"
+     },
+     "delta": {
+      "identity": 93362,
+      "person": 856,
+      "relation": "enemy"
+     },
+     "affected": [],
+     "day": 24150
+    },
+    {
+     "id": 121392,
+     "t": 332,
+     "loc": 18,
+     "kind": "form_sign",
+     "a": 855,
+     "b": 0,
+     "c": 0,
+     "why": "basilisk",
+     "refs": {
+      "121390": "trigger"
+     },
+     "delta": {
+      "trade": "timber",
+      "rank": 62,
+      "vow": 0
+     },
+     "affected": [],
+     "day": 29910
+    },
+    {
+     "id": 121824,
+     "t": 334,
+     "loc": 18,
+     "kind": "form_mercy",
+     "a": 855,
+     "b": 787,
+     "c": 0,
+     "why": "basilisk",
+     "refs": {
+      "121822": "previous",
+      "121392": "change",
+      "101015": "proof"
+     },
+     "delta": {
+      "sign": 121392,
+      "relation": "beloved"
+     },
+     "affected": [],
+     "day": 30060
+    }
+   ]
+  }
+ },
+ {
+  "key": "019b4834f28f25e0",
+  "seed": 24516,
+  "checksum": "dc350beb2ca6f537c5d8492c264a096c3948cce8e383ff4f22c84a0459972330",
+  "left": {
+   "text": "Чтобы спасти близкого, колдунья Мариса заключила сделку с дьяволом и отдала ему дар колдовать. Прежнее ремесло пришлось бросить, и Мариса начала торговать.",
+   "trade": "колдунья",
+   "aim": "save",
+   "lead": "Мариса",
+   "topic": "сделка/magic",
+   "end": "новое ремесло",
+   "family": "дьявол",
+   "bonus": 0,
+   "names": [
+    434
+   ],
+   "used": [
+    15136,
+    16927,
+    16928,
+    18080
+   ],
+   "hero": 434,
+   "root": 15136,
+   "finish": 18080,
+   "witness": 15387,
+   "turn": 15387,
+   "seed": 24516,
+   "side": 0,
+   "source": "search",
+   "score": 43.873,
+   "proof": [
+    15136,
+    15387,
+    16927,
+    16928,
+    16932,
+    16933,
+    18079,
+    18080
+   ],
+   "facts": [
+    {
+     "id": 15136,
+     "t": 32,
+     "loc": 8,
+     "kind": "pact",
+     "a": 434,
+     "b": 524,
+     "c": 0,
+     "why": "save",
+     "refs": {
+      "14288": "vow",
+      "15115": "previous"
+     },
+     "delta": {
+      "due": 3270,
+      "bonus": 8,
+      "price": "magic",
+      "price_name": "дар колдовать"
+     },
+     "affected": [],
+     "day": 2910
+    },
+    {
+     "id": 15387,
+     "t": 33,
+     "loc": 8,
+     "kind": "magic_work",
+     "a": 434,
+     "b": 434,
+     "c": 25,
+     "why": "guard",
+     "refs": {
+      "15323": "need",
+      "15136": "source"
+     },
+     "delta": {
+      "team": [
+       {
+        "worker": 434,
+        "owner": 434,
+        "kind": "pact",
+        "name": "дар дьявола",
+        "powers": {
+         "force": 6,
+         "heat": 2
+        },
+        "source": 15136,
+        "spent": 0,
+        "wage": 0,
+        "old": ""
+       }
+      ],
+      "powers": {
+       "force": 6,
+       "heat": 2
+      },
+      "score": 60,
+      "urgency": 55,
+      "alternatives": {
+       "guard": 60,
+       "forge": 59
+      },
+      "price": 0,
+      "bonus": 5,
+      "memory_score": 0
+     },
+     "affected": [],
+     "day": 2970
+    },
+    {
+     "id": 16927,
+     "t": 36,
+     "loc": 8,
+     "kind": "pact_due",
+     "a": 434,
+     "b": 524,
+     "c": 0,
+     "why": "save",
+     "refs": {
+      "15136": "cause",
+      "14288": "vow",
+      "16419": "previous"
+     },
+     "delta": {
+      "loss": "magic"
+     },
+     "affected": [],
+     "day": 3270
+    },
+    {
+     "id": 16928,
+     "t": 36,
+     "loc": 8,
+     "kind": "maim",
+     "a": 434,
+     "b": 0,
+     "c": 0,
+     "why": "save",
+     "refs": {
+      "16927": "cause",
+      "14288": "vow"
+     },
+     "delta": {
+      "loss": "magic",
+      "trouble": "magic",
+      "origin_type": "pact"
+     },
+     "affected": [],
+     "day": 3270
+    },
+    {
+     "id": 16932,
+     "t": 36,
+     "loc": 8,
+     "kind": "harm_trigger",
+     "a": 434,
+     "b": 0,
+     "c": 0,
+     "why": "buy",
+     "refs": {
+      "16928": "burden"
+     },
+     "delta": {
+      "trouble": "magic"
+     },
+     "affected": [],
+     "day": 3270
+    },
+    {
+     "id": 16933,
+     "t": 36,
+     "loc": 8,
+     "kind": "harm_choice",
+     "a": 434,
+     "b": 0,
+     "c": 0,
+     "why": "buy",
+     "refs": {
+      "16932": "response",
+      "16928": "burden"
+     },
+     "delta": {
+      "trouble": "magic",
+      "source": 16928,
+      "item": "amulet",
+      "paid": 10
+     },
+     "affected": [],
+     "day": 3270
+    },
+    {
+     "id": 18079,
+     "t": 39,
+     "loc": 8,
+     "kind": "harm_trigger",
+     "a": 434,
+     "b": 0,
+     "c": 0,
+     "why": "retrain",
+     "refs": {
+      "16928": "burden"
+     },
+     "delta": {
+      "trouble": "magic"
+     },
+     "affected": [],
+     "day": 3510
+    },
+    {
+     "id": 18080,
+     "t": 39,
+     "loc": 8,
+     "kind": "harm_choice",
+     "a": 434,
+     "b": 0,
+     "c": 0,
+     "why": "retrain",
+     "refs": {
+      "18079": "response",
+      "16928": "burden",
+      "16933": "consequence"
+     },
+     "delta": {
+      "trouble": "magic",
+      "source": 16928,
+      "old": "magic",
+      "trade": "trade"
+     },
+     "affected": [],
+     "day": 3510
+    }
+   ]
+  },
+  "right": {
+   "text": "Среди людей, которых волшебница Галора вывела из проклятой долины, был и её сын. Пока они уходили, Галора держала перевал.",
+   "trade": "волшебница",
+   "aim": "",
+   "lead": "Эмма",
+   "topic": "evacuate",
+   "end": "спасение близкого",
+   "family": "семья",
+   "bonus": 0,
+   "names": [
+    138
+   ],
+   "used": [
+    2822,
+    3510,
+    3834,
+    3835,
+    4490
+   ],
+   "hero": 138,
+   "root": 2822,
+   "finish": 4490,
+   "witness": 3510,
+   "turn": 3510,
+   "seed": 24516,
+   "side": 1,
+   "source": "echo",
+   "score": 18,
+   "proof": [
+    2110,
+    2559,
+    2560,
+    2701,
+    2822,
+    3509,
+    3510,
+    4490
+   ],
+   "facts": [
+    {
+     "id": 2110,
+     "t": 4,
+     "loc": 10,
+     "kind": "vow",
+     "a": 44,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "2109": "cause"
+     },
+     "delta": {
+      "drive": "adventure",
+      "value": 83,
+      "intensity": 89,
+      "impressions": 1,
+      "age": 19,
+      "coins": 67,
+      "rank": 12
+     },
+     "affected": [],
+     "day": 360
+    },
+    {
+     "id": 2559,
+     "t": 4,
+     "loc": 10,
+     "kind": "descent",
+     "a": 44,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "2557": "key",
+      "2110": "vow",
+      "2558": "risk"
+     },
+     "delta": {
+      "ruin": 10,
+      "skill": 0,
+      "cost": 10,
+      "risk": 47,
+      "roll": 51
+     },
+     "affected": [
+      44,
+      443
+     ],
+     "day": 390
+    },
+    {
+     "id": 2560,
+     "t": 4,
+     "loc": 10,
+     "kind": "vault_open",
+     "a": 44,
+     "b": 0,
+     "c": 0,
+     "why": "explore",
+     "refs": {
+      "2559": "origin",
+      "2110": "vow"
+     },
+     "delta": {
+      "ruin": 10,
+      "artifact": "Кубок памяти",
+      "amount": 550
+     },
+     "affected": [],
+     "day": 390
+    },
+    {
+     "id": 2701,
+     "t": 4,
+     "loc": 10,
+     "kind": "gate_open",
+     "a": 44,
+     "b": 0,
+     "c": 0,
+     "why": "seal",
+     "refs": {
+      "2560": "origin"
+     },
+     "delta": {
+      "ruin": 10,
+      "artifact": "Кубок памяти"
+     },
+     "affected": [],
+     "day": 420
+    },
+    {
+     "id": 2822,
+     "t": 5,
+     "loc": 9,
+     "kind": "cursed_land",
+     "a": 340,
+     "b": 0,
+     "c": 0,
+     "why": "cleanse",
+     "refs": {
+      "2701": "origin"
+     },
+     "delta": {
+      "region": 9
+     },
+     "affected": [],
+     "day": 450
+    },
+    {
+     "id": 3509,
+     "t": 7,
+     "loc": 8,
+     "kind": "epic_call",
+     "a": 138,
+     "b": 0,
+     "c": 0,
+     "why": "evacuate",
+     "refs": {
+      "2822": "origin"
+     },
+     "delta": {
+      "feat": "evacuate",
+      "place": 9
+     },
+     "affected": [],
+     "day": 630
+    },
+    {
+     "id": 3510,
+     "t": 7,
+     "loc": 8,
+     "kind": "vow",
+     "a": 138,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "3509": "cause"
+     },
+     "delta": {
+      "drive": "family",
+      "feat": "evacuate",
+      "value": 100,
+      "ruin": 9,
+      "intensity": 93,
+      "age": 53,
+      "coins": 24,
+      "rank": 66,
+      "impressions": 1
+     },
+     "affected": [],
+     "day": 630
+    },
+    {
+     "id": 3834,
+     "t": 8,
+     "loc": 9,
+     "kind": "refugees",
+     "a": 138,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "3510": "vow",
+      "3826": "previous",
+      "3827": "risk"
+     },
+     "delta": {
+      "place": 8
+     },
+     "affected": [
+      38,
+      139,
+      337,
+      440,
+      40,
+      140
+     ],
+     "day": 720
+    },
+    {
+     "id": 3835,
+     "t": 8,
+     "loc": 9,
+     "kind": "hold_pass",
+     "a": 138,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "3834": "rescue",
+      "3510": "vow"
+     },
+     "delta": {
+      "days": 7,
+      "paid": 7,
+      "place": 9
+     },
+     "affected": [],
+     "day": 720
+    },
+    {
+     "id": 4490,
+     "t": 8,
+     "loc": 9,
+     "kind": "epic_win",
+     "a": 138,
+     "b": 0,
+     "c": 0,
+     "why": "epic",
+     "refs": {
+      "2822": "origin",
+      "3510": "vow",
+      "3835": "previous"
+     },
+     "delta": {
+      "feat": "evacuate",
+      "place": 9,
+      "count": 6,
+      "cost": 38,
+      "reason": "evacuation"
+     },
+     "affected": [],
+     "day": 750
+    }
+   ]
+  }
+ }
+]
