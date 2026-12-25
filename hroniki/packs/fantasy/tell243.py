@@ -19,7 +19,7 @@ from .phrases236 import CREATURES
 from .read234 import LOSSES, cap, years
 from .russian import form
 
-BEAST = {**CREATURES, 'frost': 'ледяной великан'}
+BEAST = {**CREATURES, 'frost': 'ледяной великан', 'skeleton': 'скелет'}
 # Склонение двухсловных чудовищ: общий `form` склоняет только одно слово.
 CASES = {'spider': dict(n='гигантский паук', g='гигантского паука', a='гигантского паука', d='гигантскому пауку', i='гигантским пауком'),
          'frost': dict(n='ледяной великан', g='ледяного великана', a='ледяного великана', d='ледяному великану', i='ледяным великаном'),
@@ -54,6 +54,19 @@ LUCK = 40        # шанс испытания из журнала (ash_trial.ch
 
 
 class Teller(Cards):
+    # Ключ главы -> метод t_*. Следующие круги дописывают сюда свои главы (`tell244`).
+    NAMES = {
+        'своя душа': 'soul', 'подвиг': 'quest', 'сделка': 'pact', 'месть': 'revenge', 'чудовище': 'slay',
+        'дань дракону': 'tribute', 'плен': 'captive', 'выручил': 'rescue', 'проклятие': 'curse',
+        'стал чудовищем': 'organ', 'великий некромант': 'lord', 'стал личом': 'lich',
+        'поднял мертвеца': 'raise_', 'поднят из могилы': 'raised', 'зелье': 'potion', 'свадьба': 'wed',
+        'трон': 'throne', 'свергнут': 'fallen', 'предал': 'betray', 'предан': 'betrayed',
+        'открыл врата ада': 'gate', 'отказ': 'denied', 'убит': 'killed', 'отомстили за героя': 'avenged',
+        'своя смерть': 'natural', 'камень': 'stone', 'украли славу': 'glory', 'увечье': 'hurt',
+        'исцеление': 'heal', 'оловянная корона': 'tin', 'побег': 'run', 'запрет родителей': 'veto',
+        'любовь ушла': 'lost', 'чума': 'plague', 'завал': 'ruin', 'сокровище': 'vault',
+    }
+
     def v(self, i, stem):
         if i in self.p and self.p[i].beast:
             return PAST.get(stem, super().v(i, stem)) if self.p[i].beast in ('guardian', 'firebird') else stem
@@ -97,15 +110,7 @@ class Teller(Cards):
         self.crew = [c.cast for c in book['chapters']]
         for n, c in enumerate(book['chapters']):
             self.now = n
-            name = {'своя душа': 'soul', 'подвиг': 'quest', 'сделка': 'pact', 'месть': 'revenge', 'чудовище': 'slay',
-                    'дань дракону': 'tribute', 'плен': 'captive', 'выручил': 'rescue', 'проклятие': 'curse',
-                    'стал чудовищем': 'organ', 'великий некромант': 'lord', 'стал личом': 'lich',
-                    'поднял мертвеца': 'raise_', 'поднят из могилы': 'raised', 'зелье': 'potion', 'свадьба': 'wed',
-                    'трон': 'throne', 'свергнут': 'fallen', 'предал': 'betray', 'предан': 'betrayed',
-                    'открыл врата ада': 'gate', 'отказ': 'denied', 'убит': 'killed', 'отомстили за героя': 'avenged',
-                    'своя смерть': 'natural', 'камень': 'stone', 'украли славу': 'glory', 'увечье': 'hurt',
-                    'исцеление': 'heal', 'оловянная корона': 'tin', 'побег': 'run', 'запрет родителей': 'veto',
-                    'любовь ушла': 'lost', 'чума': 'plague', 'завал': 'ruin', 'сокровище': 'vault'}[c.key]
+            name = self.NAMES[c.key]
             for e, text in getattr(self, 't_'+name)(c.d):
                 steps.append((e.id, len(steps), n, e, text))
         steps.sort(key=lambda s: s[:2])
@@ -319,7 +324,7 @@ class Teller(Cards):
     def t_slay(self, d):
         e = d['kill']
         yield e, lambda: (f'{self.H} {self.v(self.h, "вышел")} {"против "+self.who(e.b, "g") if self.p[e.b].beast in GREAT else "на охоту"} и {self.v(self.h, "убил")} {"его" if self.p[e.b].beast in GREAT else self.who(e.b, "a")}' if e.why == 'hunt' else
-                          f'{cap(self.who(e.b))} {self.v(e.b, "напал")} из засады, но {self.H} {self.v(self.h, "убил")} {"его" if self.v(e.b, "напал") == "напал" else "её"}')
+                          f'{self.who(e.b)} {self.v(e.b, "напал")} из засады, но {self.H} {self.v(self.h, "убил")} {"его" if self.v(e.b, "напал") == "напал" else "её"}')
 
     def t_tribute(self, d):
         h, v = self.h, self.v
