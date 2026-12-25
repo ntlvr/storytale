@@ -464,6 +464,12 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                 if change>0 and (d['roll']<p)!=(d['roll']<d['probability']):
                     yield e.id,m,user,side,p
 
+    def shift_order(self):
+        return self.p.values()
+
+    def shift_delay(self,x):
+        return 2+(x.id*41+self.t*7)%240
+
     def year(self):
         for s in self.s.values():
             loss=self.log[self.ice[s.id][1]].delta['loss'] if s.id in self.ice else 0
@@ -478,7 +484,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         self.routes.clear()
         super().year()
         workers=[]
-        for x in self.p.values():
+        for x in self.shift_order():
             if x.beast or not x.alive or x.prisoner or self.t-x.born<60 or x.id in self.trips:
                 continue
             self.outfit(x)
@@ -489,7 +495,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             if x.service and self.market.random()<.3:
                 continue
             if x.career.trade in self.d.STATIONS:
-                self.schedule(2+(x.id*41+self.t*7)%240,self.shift,x)
+                self.schedule(self.shift_delay(x),self.shift,x)
             else:
                 self.regular_shift(x,x.home)
         self.wilderness(workers)

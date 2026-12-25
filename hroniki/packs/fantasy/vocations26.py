@@ -226,7 +226,7 @@ class Vocations:
         x.master, x.school = tutor, proof if tutor else 0
         x.hero = BattleRole(x, x.innate_quirk)
         n = self.record('profession',x.id,tutor,why=reason,
-                refs=because((proof,'cause'),(prior.entry,'former'),(craft.last,'experience')),
+                refs=because((craft.last,'experience'),(prior.entry,'former'),(proof,'cause')),
                 old=prior.key,new=key,job=index,trade=craft.trade,rank=craft.rank,
                 old_rank=prior.rank,teacher=tutor,effective=effective or len(self.log))
         craft.last = craft.entry = n

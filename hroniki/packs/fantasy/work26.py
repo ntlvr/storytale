@@ -40,7 +40,18 @@ class Work:
         self._taxable = Counter()
         self._regular_year = {}
         self._local_sales = Counter()
+        self._market_size = {}
+        self.queue_rng = Random(f'orders/{seed}')
         super().__init__(seed, **kw)
+
+    def shift_order(self):
+        # A stable order by person ID gives the first households a lifelong monopoly.
+        queue = list(self.p.values())
+        self.queue_rng.shuffle(queue)
+        return queue
+
+    def shift_delay(self, x):
+        return self.queue_rng.randrange(2,242)
 
     def can_work(self, x):
         if (x.beast or not x.alive or x.prisoner or self.t-x.born < 60
@@ -167,7 +178,7 @@ class Work:
             # The village cannot buy limitless batches from the same craft.
             # A small settlement and a crowd of competitors limit sales.
             lot = (self.day//YEAR,place,key)
-            capacity = max(8,2*len(self.s[place].people))
+            capacity = self._market_size.setdefault(lot,max(8,2*len(self.s[place].people)))
             batches = min(batches,max(0,capacity-self._local_sales[lot]))
             self._local_sales[lot] += batches
         data = dict(profession=key,activity=PRODUCT[key],trade=c.trade,rank=c.rank,

@@ -39,6 +39,21 @@ class WorkCases(unittest.TestCase):
         self.assertEqual(w.trade_year(x,w.g[x.clan]),d['gain'])
         self.assertFalse(w.trade_year(x,w.g[x.clan]))
 
+    def test_queue_changes_each_year_but_replays_for_same_seed(self):
+        a,b=self.w,world(2,years=1,stage=26)
+        def orders(w):
+            return [[x.id for x in w.shift_order()] for _ in range(3)]
+        queues=orders(a)
+        self.assertEqual(queues,orders(b))
+        self.assertNotEqual(queues[0],queues[1])
+        self.assertEqual(set(queues[0]),set(a.p))
+        x=self.specialist('cook')
+        first=a.log[a.regular_shift(x,x.home)].delta
+        y=self.specialist('cook')
+        second=a.log[a.regular_shift(y,y.home)].delta
+        self.assertEqual(first['capacity'],second['capacity'])
+        self.assertLessEqual(second['sold'],first['capacity'])
+
     def test_saturated_market_and_missed_shifts_are_not_paid(self):
         w = self.w
         x = self.specialist('cook')
