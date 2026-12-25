@@ -9,6 +9,8 @@
 то, что стало с героем после смерти) -> `weave244` -> `tell244.Teller`, который
 спрашивает `strength`, `fight`, `song` и `afterlife`.
 """
+from collections import defaultdict
+
 from .chapters243 import Life as Old
 
 # Кому не нужно объяснять, откуда умение драться.
@@ -23,13 +25,15 @@ class Life(Old):
     def chapters(self, h):
         out = super().chapters(h)
         out.extend(self.robbery())
+        out.extend(self.hunted())
         for c in out:
             # Сходить за душой матери, очистить поле от порчи, продать дьяволу смех
             # ради сына — волшебная, но личная забота. Эпика начинается там, где
             # войско, дракон, поход в ад за чужими душами или трон.
             if c.key in OWN or c.key == 'подвиг' and c.d['feat'] in HOME:
                 c.epic = False
-        out.sort(key=lambda c: (c.a, c.z))
+        # Порядок по концу главы: месть, тянувшаяся 15 лет, завершается после сделки внутри неё.
+        out.sort(key=lambda c: (c.z, c.a))
         return out
 
     def robbery(self):
@@ -44,6 +48,32 @@ class Life(Old):
             won = bool(win) and win.delta['winner'] == self.h
             yield self.ch('ограблен', [e, goes[0], win], [e.a], mass=1.5,
                           d=dict(rob=e, go=goes[0], win=win, won=won, times=sum(x.a == e.a for x in raids[:n+1])))
+
+    def hunted(self):
+        """Герою приходили мстить, а он отбился. lie — мститель поверил ложному слуху.
+
+        news.delta.fact — само убийство, belief — на кого подумали, true — кто виноват.
+        """
+        groups = defaultdict(list)
+        for e in self.mine:
+            if e.kind == 'attack' and e.why == 'avenge' and e.b == self.h and self.human(e.a):
+                news = self.ref(e, 'motive')
+                if news and news.kind == 'news' and 'fact' in news.delta and self.L[news.delta['fact']].kind == 'kill':
+                    groups[e.a, news.id].append(e)
+        for (foe, n), raids in groups.items():
+            wins = [self.kid(e, 'win') for e in raids]
+            if not all(x and x.delta['winner'] == self.h for x in wins):
+                continue
+            dead = self.L[self.L[n].delta['fact']]
+            fates = [next((x for x in self.kids[x.id] if x.kind in ('kill', 'spare', 'capture') and x.a == self.h and x.b == foe), None) for x in wins]
+            lie = dead.a != self.h
+            yield self.ch('мстили герою', [*raids, *wins, *fates], [foe, dead.b], mass=3 if lie else 1.5,
+                          d=dict(raids=raids, wins=wins, fates=fates, dead=dead, lie=lie, foe=foe))
+
+    def later(self, ids, foes):
+        """Развязка, которую книга скрыла бы: герой и враг из foes убили друг друга, а в ids этого нет."""
+        return next((e for e in self.of[self.h] if e.kind == 'kill' and e.id not in ids
+                     and (e.a == self.h and e.b in foes or e.b == self.h and e.a in foes)), None)
 
     # ---------- справки для рассказчика ----------
     def strength(self, h, before):
@@ -83,10 +113,15 @@ class Life(Old):
         return risk.delta.get('expected') if risk and risk.a == self.h else None
 
     def scent(self, kill):
-        """Рана, на запах крови которой пришло чудовище (peril.wounded). None — пришло само."""
+        """Рана, на запах крови которой пришло чудовище (peril.wounded): (кто ранил, событие) или None."""
         blow = self.ref(kill, 'blow')
-        hurt = blow.delta.get('wounded') if blow and blow.kind == 'peril' else 0
-        return self.L[hurt] if hurt else None
+        n = blow.delta.get('wounded') if blow and blow.kind == 'peril' else 0
+        if not n:
+            return None
+        e = self.L[n]
+        # У укуса виновник a, у раны в бою (wound, relic_will) a — раненый, b — кто ранил.
+        by = e.a if e.kind == 'harm_choice' else e.b if e.kind in ('wound', 'relic_will') else 0
+        return (by, e) if by else None
 
     def freed(self, cell):
         """Как герой вышел из плена cell (capture): ransom, release, free или его победа при побеге."""

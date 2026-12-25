@@ -113,6 +113,7 @@ class Teller(Cards):
             name = self.NAMES[c.key]
             for e, text in getattr(self, 't_'+name)(c.d):
                 steps.append((e.id, len(steps), n, e, text))
+        steps.extend((at, len(steps)+i, n, e, text) for i, (at, n, e, text) in enumerate(self.asides(steps)))
         steps.sort(key=lambda s: s[:2])
         last = None
         for _, _, n, e, text in steps:
@@ -129,13 +130,17 @@ class Teller(Cards):
                 self.named.add(j)
             else:
                 gap = (e.day-last.day)//360
-                if gap:
+                if gap > 0:
                     line = 'через '+('год' if gap == 1 else years(gap))+(', ' if line.startswith('чтобы') else ' ')+line
-            last = e
+            last = e if last is None or e.day > last.day else last
             self.say(line, e)
         names = [self.p[i].name for i in self.named if not self.p[i].beast]
         book['namesakes'] = len(names) != len(set(names))
         return self.out
+
+    def asides(self, steps):
+        """Карточки вне глав: [(место по номеру события, номер главы, событие, фраза)]. См. `tell244`."""
+        return []
 
     def lose(self, scar):
         """Чего лишился: винительный падеж из таблицы потерь мира."""
