@@ -31,12 +31,38 @@ PATHS = {
 FIGHTS = {'подвиг', 'сделка', 'месть', 'чудовище', 'ограблен', 'выручил', 'трон', 'мстили герою', 'великий некромант'}
 
 
+# Потери, вред которых сам не виден (PV: «потеряла чувство страха, разве это плохо?»).
+# Смысл — поле effect в troubles_data.LOSSES и порог риска в courage21 (без страха он .08 вместо
+# примерно .5, то есть человек лезет почти в любой бой). {o} он/она, {e} его/её, {l} лез/лезла.
+HARM = dict(fear='Теперь {o} {l} в любую драку, даже безнадёжную', shadow='Теперь {e} боялись и не брали в отряд',
+            laugh='Друзья стали {e} сторониться')
+
+
 class Teller(Old):
     NAMES = Old.NAMES | {'ограблен': 'robbed', 'мстили герою': 'hunted'}
 
     def tell(self, book):
+        self.harmed = set()
         self.after = self.life.afterlife(book['hero']) if 'поднят из могилы' not in book['tags'] else None
         return super().tell(book)
+
+    def lose(self, scar):
+        """Потеря и, если вред неочевиден, чем она плоха. Второй раз за книгу не объясняем."""
+        text, kind = super().lose(scar), scar.delta['loss']
+        if scar.kind == 'restore' or kind not in HARM or kind in self.harmed:
+            return text
+        self.harmed.add(kind)
+        return text+'. '+HARM[kind].format(o=self.pro(self.h), e=self.pro(self.h, 'a'), l=self.sex(self.h, 'лез', 'лезла'))
+
+    def lament(self, d):
+        """Чью душу герой возвращает. Мир зовёт в этот поход только ради родителей, детей и
+        друзей (`epics._epic_choices`), поэтому не родня — значит, друг, и читатель должен это знать."""
+        text, i = super().lament(d), d['vow'].b
+        if not self.life_human(i) or self.kin(i, self.h, d['vow'].id):
+            return text
+        head, soul, tail = text.partition(' душу ')
+        name = self.n(i, 'g')
+        return head+soul+self.sex(i, 'друга ', 'подруги ')+name+tail.partition(name)[2]
 
     # ---------- рост героя ----------
     def asides(self, steps):
@@ -107,7 +133,12 @@ class Teller(Old):
             slain = next((x for x in self.life.kids[o.id] if x.kind == 'kill' and x.a == h and x.b == other), None)
             if dead and dead.kind == 'kill' and dead.a != h:
                 # Мстили по ложному слуху (news.belief — герой, news.true — другой).
-                line = f'{self.who(other, at=o.id)} {v(other, "поверил")} слуху, будто {H} {v(h, "убил")} {self.who(dead.b, "a", subj=other, at=o.id)}, и {v(other, "пришёл")} мстить. {H} {v(h, "отбился")}'
+                mercy = any(x.kind == 'spare' and x.a == h and x.b == other and x.id < o.id for x in self.life.of[h])
+                back = mercy and any(c.tag == 'подвиг:underworld' and c.d['vow'].b == other for c in self.book)
+                # Пощада сделала их друзьями: без этого непонятно, зачем герой потом идёт за душой врага.
+                old = f'{H} {v(h, "пощадил")} в бою {self.who(other, "a", at=o.id)}, и они подружились. ' if back else ''
+                self.named |= {other} if back else set()
+                line = old+f'{self.who(other, at=o.id)} {v(other, "поверил")} слуху, будто {H} {v(h, "убил")} {self.who(dead.b, "a", subj=other, at=o.id)}, и {v(other, "пришёл")} мстить. {H} {v(h, "отбился")}'
                 return line+(f' и {v(h, "убил")} {self.pro(other, "a")}' if slain else '')+f'. Так {self.pro(h)} {now}'
             why = (f'{self.who(other, at=o.id)} {v(other, "напал")} на {self.n(h, "a")}, но {H} {v(h, "отбился")}' if fight and fight.a != h else
                    f'{H} {v(h, "победил")} в бою {self.who(other, "a", at=o.id)}')
@@ -243,8 +274,15 @@ class Teller(Old):
         for k, (win, fate) in enumerate(zip(d['wins'], d['fates'])):
             if k and k < len(d['wins'])-1:
                 continue                       # средние нападения ничего не меняют
-            again = f'{self.n(foe)} {v(foe, "вернулся")}, и ' if k else ''
+            # Пощада в этом мире делает врагов друзьями (`conflict`, событие spare). Говорим об
+            # этом, если дальше герой идёт за душой этого человека: иначе непонятно зачем.
+            friend = fate and fate.kind == 'spare' and any(c.tag == 'подвиг:underworld' and c.d['vow'].b == foe for c in self.book)
+            made = any(x and x.kind == 'spare' for x in d['fates'][:k]) and any(c.tag == 'подвиг:underworld' and c.d['vow'].b == foe for c in self.book)
+            again = (f'{self.n(foe)} всё равно {v(foe, "вернулся")} мстить, и ' if made else f'{self.n(foe)} {v(foe, "вернулся")}, и ') if k else ''
             end = {'kill': 'убил', 'spare': 'пощадил', 'capture': ''}.get(fate.kind if fate else '', '')
+            if friend:
+                yield fate, lambda again=again: again+f'{H} {v(h, "победил")}, {v(h, "пощадил")} {self.pro(foe, "a")}, и они подружились'
+                continue
             yield fate or win, lambda again=again, end=end: again+f'{H} {v(h, "победил")}'+(f' и {v(h, end)} {self.pro(foe, "a")}' if end else '')
 
     def t_robbed(self, d):

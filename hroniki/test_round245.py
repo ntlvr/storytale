@@ -72,6 +72,15 @@ class Round245(unittest.TestCase):
         done = Chapter('месть', 5, 30, {5, 30}, set(), d=dict(foe=2))
         self.assertFalse(unfinished(life, [pact, done]))
 
+    def test_loss_is_explained_once(self):
+        # PV: «потеряла чувство страха, разве это плохо?»
+        t = teller('гончар', [])
+        t.harmed = set()
+        scar = N(kind='maim', delta=dict(loss='fear'))
+        self.assertIn('Теперь она лезла', t.lose(scar))
+        self.assertNotIn('Теперь', t.lose(scar))
+        self.assertNotIn('.', t.lose(N(kind='maim', delta=dict(loss='hand'))))
+
 
 if __name__ == '__main__':
     unittest.main()
