@@ -78,6 +78,16 @@ class WarCouncil(TestCase):
         self.assertEqual(battle.refs[war.id], 'cause')
         self.assertEqual((war.day, war.loc), (battle.day, battle.loc))
 
+    def test_the_war_keeps_its_target_after_supply_costs(self):
+        w=self.w
+        select=w.campaign_site
+        with patch.object(w.r,'random',return_value=0), \
+             patch.object(w,'campaign_site',side_effect=select) as selected:
+            w.war_round()
+        self.assertEqual(selected.call_count,1)
+        war=self.attacker.war
+        self.assertEqual(w.log[war].loc,w.log[w.campaigns[war]].loc)
+
     def test_all_declarations_have_a_battle_and_the_census_balances(self):
         w = world(10, 6, 26).run()
         declared = {e.id for e in w.log[1:] if e.kind == 'war'}

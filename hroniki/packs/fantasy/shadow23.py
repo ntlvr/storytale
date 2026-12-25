@@ -517,7 +517,10 @@ class Shadow:
                 continue
             for host in (u,v):
                 self.upkeep_host(host)
-            p=self.campaign_site(other)
+            # Recruitment and rations change population and wealth. Do not
+            # re-rank the lands after the armies have already been sent out.
+            p=(self.provinces[self.log[g.war].loc] if self.field_calendar
+               else self.campaign_site(other))
             if not p:
                 continue
             n=self.battle23(u,v,p,g.war)

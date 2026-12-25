@@ -134,7 +134,13 @@ class Professions(unittest.TestCase):
         self.assertEqual(len(spells),3)
         self.assertEqual(w.profession(x),'cook')
         o=spells[0]
+        # The village cannot automatically re-enlist a retired specialist to
+        # guard a stranger for free. A personal stake changes the decision.
+        self.assertIs(w.execute_work(w.s[x.home],Need('guard',60,target=y.id),
+                                     [o],o.powers,60,{}),False)
+        x.friends[y.id]=0
         spell=w.execute_work(w.s[x.home],Need('guard',60,target=y.id),[o],o.powers,60,{})
+        self.assertEqual(w.log[x.career.entry].delta['motive'],'friend')
         self.assertEqual((w.profession(x),x.career.rank,x.skills[:2]),('mage',96,old))
         self.assertEqual(w.log[spell].kind,'magic_work')
         self.assertEqual(w.job_at(x,spell),JOBS['mage'])

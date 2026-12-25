@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from engine.runtime import YEAR
+from milestones26 import milestones, oath_text
 from packs.fantasy.epics import FEATS
 from packs.fantasy.guild_reader import coins
 from packs.fantasy.russian import Reader, form, years
@@ -33,6 +34,13 @@ def life(r, birth, number):
     relatives = {j: 'мать' if w.p[j].female else 'отец' for j in x.parents}
     marriages = {}
     last_seen = {}
+    school = defaultdict(list)
+    unwed = {}
+    for ev in w.log[1:death.id]:
+        if ev.kind in ('apprenticeship','graduation','lesson_lost'):
+            school[ev.a].append(ev)
+        if ev.kind == 'unwed_heir' and i in (ev.b,ev.c):
+            unwed[ev.a] = ev
     for ev in w.log[birth.id:death.id+1]:
         if i in (ev.a,ev.b,ev.c):
             for j in (ev.a,ev.b,ev.c):
@@ -46,6 +54,10 @@ def life(r, birth, number):
         role = r.role(j, 0, event.id)
         if w.p[j].beast:
             return form(role, case)
+        if role in ('ученик','ученица'):
+            last = next((v for v in reversed(school[j]) if v.id <= event.id),None)
+            if not last or last.kind != 'apprenticeship':
+                return form(r.names[j], case)
         if role.endswith('шая') and case in ('g','i'):
             return f"{role[:-2]}ей {form(r.names[j], case)}"
         return f'{form(role, case)} {form(r.names[j], case)}'
@@ -92,7 +104,7 @@ def life(r, birth, number):
                 else f'{who}, {prior}, сменил профессию. Теперь {title}. {reason}',
                 source(w,proof,'training'),proof)
         else:
-            why = {'oath':'клятва щадить людей', 'pact':'сделка и учёба у дьявола',
+            why = {'oath':oath_text(proof), 'pact':'сделка и учёба у дьявола',
                    'return':'возвращение к прежнему делу', 'dubbing':'посвящение правителем',
                    'beast':'победа над чудовищем', 'forgot':'утрата памяти о ремесле',
                    'remember':'восстановление памяти о ремесле'}.get(e.why,'причина неизвестна')
@@ -154,7 +166,7 @@ def life(r, birth, number):
             action = 'посвятила' if w.p[proof.a].female else 'посвятил'
             add(e, f'В рыцари {action} {lord} {r.names[proof.a]}', proof, source(w, proof, 'deed'))
         else:
-            why = {'oath':'клятва щадить людей', 'pact':'обучение у дьявола после сделки',
+            why = {'oath':oath_text(proof), 'pact':'обучение у дьявола после сделки',
                    'forgot':'утрата памяти о ремесле', 'remember':'возвращение утраченного умения',
                    'beast':'победа над чудовищем',
                    'return':{'mage':'применение заклинания', 'thief':'кража',
@@ -192,11 +204,18 @@ def life(r, birth, number):
                 and not (k == 'profession' and a in relatives)):
             continue
         if k == 'born' and i in (a, b):
-            group(('children', b if a == i else a), e)
+            other = b if a == i else a
+            group(('children', other, c in unwed), e)
         elif k == 'marry' and i in (a, b):
             mate = b if a == i else a
             relatives[mate] = 'жена' if w.p[mate].female else 'муж'
-            add(e, f"{'Жена' if w.p[mate].female else 'Муж'} — {person(mate, e)}")
+            text = f"{'Жена' if w.p[mate].female else 'Муж'} — {person(mate, e)}"
+            origin, earlier = source(w,e,'origin'), source(w,e,'retry')
+            if earlier and earlier.kind == 'deny' and earlier.delta.get('request')=='marry':
+                text += '. На этот раз ' + ('предложение приняли' if a==i else verb('принял')+' предложение')
+            if origin and origin.delta.get('calculation'):
+                text += '. Сватовство было по расчёту'
+            add(e, text, origin, earlier)
             n = w.p[mate].death
             if e.id < n < death.id:
                 widowhood(n, mate)
@@ -252,16 +271,8 @@ def life(r, birth, number):
             add(e, f"{verb('Вернул')} {coins(d['coins'])} после поражения в схватке")
         elif k == 'poaching' and a == i:
             group(('fine',), e, d['paid'])
-        elif k == 'capture' and d.get('prisoner') == i:
-            add(e, f"{verb('Попал')} в плен. В плен {'взяла' if w.p[a].female else 'взял'} {person(a,e)}")
-        elif k in ('ransom', 'release','free','bribe') and d.get('free') == i:
-            add(e, verb('Вышел','Вышла')+' на свободу'+(' за выкуп' if k=='ransom' else ''))
-        elif k == 'ransom' and a == i and c and c != i:
-            add(e, f"{verb('Выкупил')} из плена {person(c,e,'a')} за {coins(d['paid'])}")
         elif k == 'kill' and a == i:
             add(e, f"{verb('Убил')} {person(b,e,'a')}")
-        elif k == 'pact' and a == i:
-            add(e, f"{verb('Заключил')} сделку с дьяволом. Цена — {d.get('price_name','неизвестна')}")
         elif k == 'bind_body' and a == i:
             add(e, f"{verb('Поднял')} из могилы {person(b,e,'a')}")
         elif k == 'magic_forge' and c == i:
@@ -388,6 +399,11 @@ def life(r, birth, number):
         elif kind == 'children':
             children = ['дочь ' + r.names[v.c] if w.p[v.c].female else 'сын ' + r.names[v.c] for v in events]
             text = ('Родились ' if count > 1 else ('Родилась ' if w.p[e.c].female else 'Родился ')) + ', '.join(children)
+            if key[2]:
+                parent = 'Отец' if x.female else 'Мать'
+                text += f" вне брака. {parent} — {person(key[1],e)}"
+                add(e, text, *(unwed[v.c] for v in events), series=events)
+                continue
         elif kind == 'cures':
             times = 'раза' if count%10 in (2,3,4) and count%100 not in (12,13,14) else 'раз'
             text = f"{verb('Снял')} проклятие с {person(e.a,e,'g')}" if count == 1 else f"{verb('Снял')} проклятия {count} {times}"
@@ -395,6 +411,7 @@ def life(r, birth, number):
                 text += f" и {verb('получил')} {coins(total)}"
         add(e, text, series=events)
 
+    milestones(r,birth,marriages,person,verb,add)
     ending(death)
     title = f"## {number}. {r.names[i]} · {birth.day//YEAR+1}–{death.day//YEAR+1} гг."
     lines, refs = [title, ''], []

@@ -525,13 +525,42 @@ class Vocations:
         return (self.known_job(x,'mage') and self.profession(x)!='novice'
                 and self.day-self.log[x.career.entry].day>=PRACTICE_TERM)
 
+    def spell_motive(self,x,job,target,cause,reward):
+        # Eligibility is not willingness. A village's ordinary queue cannot
+        # volunteer a former specialist solely because the waiting time elapsed.
+        if reward>0:
+            return 'order',target
+        if job in ('farm','thaw','rescue'):
+            explicit = self.log[cause].affected if cause else ()
+            if job=='farm':
+                explicit = [z.id for z in self.relief_queue(cause)] if cause else ()
+            if job=='rescue':
+                explicit = [i for i in explicit if self.below.get(i)==cause]
+            people = explicit
+        elif job in ('guard','feed','mend','dispel') and target:
+            people = (target,)
+        else:
+            return
+        family = self.kin(x)
+        for i in people:
+            if not self.p[i].alive:
+                continue
+            if x.id==i:
+                return 'self',i
+            if i in family:
+                return 'kin',i
+            if i in x.friends:
+                return 'friend',i
+
     def execute_work(self,s,need,group,p,score,alternatives):
         # Revalidate the assembled bid before any member spends money or binds
         # a body. A different bid may have changed an occupation already.
         for part in group:
             x = self.p[part.owner]
-            if part.cost and part.kind in SPELLS and not self.may_cast(x):
-                return False
+            if part.cost and part.kind in SPELLS and self.profession(x)!='mage':
+                if not self.may_cast(x) or not self.spell_motive(
+                        x,need.job,need.target,need.cause,need.reward):
+                    return False
             if part.kind=='grave' and x.hero.oath and not self.oath_emergency(x,need):
                 return False
         return super().execute_work(s,need,group,p,score,alternatives)
@@ -566,7 +595,7 @@ class Vocations:
         if key=='mage' and not self.may_cast(x):
             return
         if self.profession(x)!=key and self.known_job(x,key):
-            self._change(x,key,'return',e.id,effective=e.id)
+            return self._change(x,key,'return',e.id,effective=e.id)
 
     record_kinds = {'born','rob','bind_body','magic_work','magic_forge','magic_shift','magic_rescue',
                     'no_trip','work','hire'}
@@ -594,4 +623,11 @@ class Vocations:
             for part in e.delta['team']:
                 # Предмет с тем же эффектом бесплатен, обряд требует расхода.
                 if part['spent'] and part['kind'] in SPELLS:
-                    self._return_by_act(self.p[part['owner']],'mage',e)
+                    x = self.p[part['owner']]
+                    if self.profession(x)!='mage':
+                        cause = next((n for n,k in e.refs.items() if k=='need'),0)
+                        reason = self.spell_motive(x,e.why,e.c,cause,e.delta['price'])
+                        if reason:
+                            change = self._return_by_act(x,'mage',e)
+                            if change:
+                                self.log[change].delta.update(motive=reason[0],beneficiary=reason[1])
