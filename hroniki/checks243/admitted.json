@@ -1,0 +1,11133 @@
+[
+ {
+  "seed": 24901,
+  "hero": 27,
+  "name": "Игнат",
+  "score": 33.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "сделка",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24901,
+  "hero": 36,
+  "name": "Эльза",
+  "score": 22.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24901,
+  "hero": 39,
+  "name": "Глеб",
+  "score": 34.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24901,
+  "hero": 238,
+  "name": "Лиса",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24901,
+  "hero": 250,
+  "name": "Орена",
+  "score": 22.8,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "своя душа",
+   "отказ",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24901,
+  "hero": 376,
+  "name": "Ратуна",
+  "score": 41.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "открыл врата ада",
+   "подвиг:cleanse",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24901,
+  "hero": 410,
+  "name": "Келила",
+  "score": 29.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "подвиг:cleanse",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24901,
+  "hero": 444,
+  "name": "Желара",
+  "score": 42.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "предан",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24901,
+  "hero": 447,
+  "name": "Ленвин",
+  "score": 26.8,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "камень",
+   "чудовище:spirit",
+   "свадьба",
+   "проклятие:dread"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24901,
+  "hero": 471,
+  "name": "Зардан",
+  "score": 18.0,
+  "epic": false,
+  "end": "гибнет от врага",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24901,
+  "hero": 476,
+  "name": "Желора",
+  "score": 24.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24901,
+  "hero": 490,
+  "name": "Леняна",
+  "score": 20.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сокровище",
+   "сделка",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24901,
+  "hero": 551,
+  "name": "Инга",
+  "score": 22.0,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "камень",
+   "свадьба",
+   "проклятие:dread"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24901,
+  "hero": 559,
+  "name": "Аланд",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24901,
+  "hero": 618,
+  "name": "Нора",
+  "score": 18.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24901,
+  "hero": 632,
+  "name": "Мартин",
+  "score": 27.8,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:frost",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24901,
+  "hero": 656,
+  "name": "Савуна",
+  "score": 27.9,
+  "epic": true,
+  "end": "гибнет от врага",
+  "tags": [
+   "запрет родителей",
+   "плен",
+   "выручил",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24901,
+  "hero": 656,
+  "name": "Савуна",
+  "score": 20.6,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "запрет родителей",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24901,
+  "hero": 674,
+  "name": "Фрол",
+  "score": 54.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "подвиг:cleanse",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24901,
+  "hero": 720,
+  "name": "Валик",
+  "score": 22.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "побег",
+   "свадьба",
+   "проклятие:dread"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24901,
+  "hero": 802,
+  "name": "Сарвин",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "отказ",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24901,
+  "hero": 860,
+  "name": "Арус",
+  "score": 25.3,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "предан",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24901,
+  "hero": 890,
+  "name": "Егор",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24901,
+  "hero": 897,
+  "name": "Берта",
+  "score": 30.6,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "побег",
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24901,
+  "hero": 913,
+  "name": "Инна",
+  "score": 33.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 17,
+  "name": "Том",
+  "score": 37.9,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24902,
+  "hero": 32,
+  "name": "Лада",
+  "score": 31.0,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:cleanse",
+   "камень",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 48,
+  "name": "Яна",
+  "score": 24.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24902,
+  "hero": 56,
+  "name": "Марина",
+  "score": 17.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "отказ",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24902,
+  "hero": 71,
+  "name": "Рудольф",
+  "score": 30.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "месть",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 128,
+  "name": "Келина",
+  "score": 33.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "исцеление",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24902,
+  "hero": 136,
+  "name": "Дарена",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 138,
+  "name": "Желила",
+  "score": 21.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:necromancer",
+   "поднят из могилы",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 141,
+  "name": "Арен",
+  "score": 29.6,
+  "epic": true,
+  "end": "удар по близкому",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "проклятие:moon"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 148,
+  "name": "Арона",
+  "score": 56.4,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:undying",
+   "своя душа",
+   "подвиг:souls",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24902,
+  "hero": 185,
+  "name": "Далман",
+  "score": 27.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "украли славу",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 255,
+  "name": "Даром",
+  "score": 33.4,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "выручил",
+   "чудовище:basilisk",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24902,
+  "hero": 313,
+  "name": "Дитрих",
+  "score": 36.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:seal",
+   "сделка",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24902,
+  "hero": 371,
+  "name": "Себастьян",
+  "score": 15.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 439,
+  "name": "Сирдан",
+  "score": 42.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:cleanse",
+   "сделка",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24902,
+  "hero": 561,
+  "name": "Инга",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 609,
+  "name": "Марина",
+  "score": 16.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "отказ",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24902,
+  "hero": 610,
+  "name": "Дитрих",
+  "score": 26.6,
+  "epic": true,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 612,
+  "name": "Ханс",
+  "score": 28.0,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:cleanse"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 669,
+  "name": "Брун",
+  "score": 29.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24902,
+  "hero": 681,
+  "name": "Генрих",
+  "score": 15.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 700,
+  "name": "Ранис",
+  "score": 26.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24902,
+  "hero": 732,
+  "name": "Мирора",
+  "score": 21.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 734,
+  "name": "Вареда",
+  "score": 23.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:seal",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24902,
+  "hero": 787,
+  "name": "Ратиса",
+  "score": 22.8,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "своя душа",
+   "отказ",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 792,
+  "name": "Гримин",
+  "score": 53.1,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:cleanse",
+   "своя душа",
+   "отказ",
+   "трон",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24902,
+  "hero": 798,
+  "name": "Желанд",
+  "score": 30.3,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24902,
+  "hero": 830,
+  "name": "Дордан",
+  "score": 35.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "запрет родителей",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:seal",
+   "убит"
+  ],
+  "namesakes": true,
+  "cards": 9
+ },
+ {
+  "seed": 24902,
+  "hero": 841,
+  "name": "Анна",
+  "score": 15.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "побег",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24902,
+  "hero": 905,
+  "name": "Ханс",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24902,
+  "hero": 945,
+  "name": "Брун",
+  "score": 26.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 84,
+  "name": "Эмма",
+  "score": 17.8,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "предал",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 139,
+  "name": "Каром",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 155,
+  "name": "Зорис",
+  "score": 17.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 225,
+  "name": "Веран",
+  "score": 41.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "открыл врата ада",
+   "исцеление",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24903,
+  "hero": 238,
+  "name": "Элуна",
+  "score": 28.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 240,
+  "name": "Элиса",
+  "score": 40.3,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "чудовище:ghoul",
+   "украли славу",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24903,
+  "hero": 244,
+  "name": "Ратона",
+  "score": 22.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "увечье",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24903,
+  "hero": 260,
+  "name": "Фарида",
+  "score": 30.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:cleanse",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24903,
+  "hero": 270,
+  "name": "Инга",
+  "score": 42.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "отказ",
+   "подвиг:necromancer",
+   "стал чудовищем:spider",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24903,
+  "hero": 296,
+  "name": "Эльза",
+  "score": 34.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24903,
+  "hero": 391,
+  "name": "Нарин",
+  "score": 62.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:cleanse",
+   "подвиг:souls",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24903,
+  "hero": 399,
+  "name": "Равман",
+  "score": 21.0,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "своя смерть",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24903,
+  "hero": 429,
+  "name": "Яник",
+  "score": 18.5,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:undying",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 431,
+  "name": "Савмир",
+  "score": 30.6,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "сделка",
+   "предал",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 472,
+  "name": "Ярана",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 473,
+  "name": "Варанд",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 486,
+  "name": "Тириса",
+  "score": 22.3,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "свадьба",
+   "плен",
+   "подвиг:underworld"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 533,
+  "name": "Русора",
+  "score": 33.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "своя душа",
+   "плен",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24903,
+  "hero": 536,
+  "name": "Тардан",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 545,
+  "name": "Равил",
+  "score": 22.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:seal",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 556,
+  "name": "Янест",
+  "score": 17.1,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "предан",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 557,
+  "name": "Марта",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 576,
+  "name": "Роза",
+  "score": 27.6,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "любовь ушла",
+   "проклятие:dread",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24903,
+  "hero": 664,
+  "name": "Оскар",
+  "score": 29.9,
+  "epic": true,
+  "end": "ожил",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "выручил",
+   "камень"
+  ],
+  "namesakes": true,
+  "cards": 7
+ },
+ {
+  "seed": 24903,
+  "hero": 694,
+  "name": "Лисена",
+  "score": 22.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 704,
+  "name": "Миреда",
+  "score": 33.2,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "своя душа",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24903,
+  "hero": 705,
+  "name": "Аруна",
+  "score": 35.1,
+  "epic": true,
+  "end": "ожил",
+  "tags": [
+   "увечье",
+   "подвиг:underworld",
+   "подвиг:seal",
+   "украли славу",
+   "камень"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24903,
+  "hero": 710,
+  "name": "Дором",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 743,
+  "name": "Зорис",
+  "score": 21.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "зелье",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 748,
+  "name": "Далина",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24903,
+  "hero": 769,
+  "name": "Орела",
+  "score": 21.0,
+  "epic": true,
+  "end": "гибнет от врага",
+  "tags": [
+   "свадьба",
+   "дань дракону",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 842,
+  "name": "Янест",
+  "score": 66.4,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:cleanse",
+   "плен",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24903,
+  "hero": 880,
+  "name": "Арк",
+  "score": 19.5,
+  "epic": true,
+  "end": "свадьба",
+  "tags": [
+   "подвиг:seal",
+   "камень",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24903,
+  "hero": 968,
+  "name": "Генрих",
+  "score": 19.1,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "чудовище:basilisk",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 4,
+  "name": "Хильда",
+  "score": 29.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "плен",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 64,
+  "name": "Ирма",
+  "score": 16.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "плен",
+   "отказ",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 143,
+  "name": "Лисдан",
+  "score": 29.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "проклятие:pilgrim",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 156,
+  "name": "Эрила",
+  "score": 26.9,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "выручил",
+   "чудовище:basilisk",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24904,
+  "hero": 163,
+  "name": "Валик",
+  "score": 38.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "увечье",
+   "исцеление",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24904,
+  "hero": 183,
+  "name": "Лисвин",
+  "score": 18.8,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "увечье",
+   "чудовище:spirit",
+   "проклятие:moon"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 197,
+  "name": "Рендан",
+  "score": 20.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:frost",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 211,
+  "name": "Дарас",
+  "score": 49.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:cleanse",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24904,
+  "hero": 226,
+  "name": "Гореда",
+  "score": 30.7,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 230,
+  "name": "Дарона",
+  "score": 25.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 243,
+  "name": "Элман",
+  "score": 23.3,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 252,
+  "name": "Орвина",
+  "score": 18.5,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 259,
+  "name": "Дордан",
+  "score": 19.9,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 322,
+  "name": "Злата",
+  "score": 39.1,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24904,
+  "hero": 340,
+  "name": "Лиза",
+  "score": 44.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24904,
+  "hero": 343,
+  "name": "Данил",
+  "score": 21.9,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "завал",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24904,
+  "hero": 355,
+  "name": "Фрол",
+  "score": 58.9,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "плен",
+   "подвиг:tribute",
+   "чудовище:hoard",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24904,
+  "hero": 355,
+  "name": "Фрол",
+  "score": 22.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 383,
+  "name": "Нарид",
+  "score": 39.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24904,
+  "hero": 431,
+  "name": "Лендан",
+  "score": 36.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "проклятие:moon",
+   "предан",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24904,
+  "hero": 432,
+  "name": "Валяна",
+  "score": 25.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "убит",
+   "поднят из могилы",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24904,
+  "hero": 443,
+  "name": "Эрвит",
+  "score": 30.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:tribute",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24904,
+  "hero": 476,
+  "name": "Горета",
+  "score": 30.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "исцеление",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24904,
+  "hero": 552,
+  "name": "Элета",
+  "score": 22.5,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "проклятие:dust",
+   "стал чудовищем:basilisk",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 556,
+  "name": "Алас",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 568,
+  "name": "Ург",
+  "score": 33.9,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "стал чудовищем:basilisk",
+   "убит",
+   "отомстили за героя",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 576,
+  "name": "Яков",
+  "score": 19.9,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "месть",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 606,
+  "name": "Гелла",
+  "score": 32.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:cleanse",
+   "исцеление",
+   "подвиг:souls",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24904,
+  "hero": 623,
+  "name": "Рада",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 672,
+  "name": "Радела",
+  "score": 43.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "стал чудовищем:firebird",
+   "чудовище:spider",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24904,
+  "hero": 712,
+  "name": "Янета",
+  "score": 18.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24904,
+  "hero": 815,
+  "name": "Элета",
+  "score": 22.5,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "убит",
+   "поднят из могилы",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24904,
+  "hero": 826,
+  "name": "Инга",
+  "score": 27.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24904,
+  "hero": 836,
+  "name": "Соня",
+  "score": 18.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "украли славу",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24905,
+  "hero": 8,
+  "name": "Анна",
+  "score": 23.5,
+  "epic": false,
+  "end": "гибнет от врага",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24905,
+  "hero": 24,
+  "name": "Алла",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24905,
+  "hero": 60,
+  "name": "Ирина",
+  "score": 19.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24905,
+  "hero": 169,
+  "name": "Арор",
+  "score": 46.0,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "стал чудовищем:hoard",
+   "подвиг:underworld",
+   "чудовище:guardian",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24905,
+  "hero": 224,
+  "name": "Равила",
+  "score": 29.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "выручил",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24905,
+  "hero": 265,
+  "name": "Равор",
+  "score": 51.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сокровище",
+   "открыл врата ада",
+   "подвиг:cleanse",
+   "подвиг:undying",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24905,
+  "hero": 271,
+  "name": "Ург",
+  "score": 19.4,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24905,
+  "hero": 292,
+  "name": "Лада",
+  "score": 24.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:undying",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24905,
+  "hero": 295,
+  "name": "Эрик",
+  "score": 19.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24905,
+  "hero": 335,
+  "name": "Роберт",
+  "score": 36.3,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24905,
+  "hero": 397,
+  "name": "Арус",
+  "score": 22.1,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "сделка",
+   "украли славу",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24905,
+  "hero": 470,
+  "name": "Харета",
+  "score": 44.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:egg",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24905,
+  "hero": 478,
+  "name": "Ленина",
+  "score": 17.3,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "стал чудовищем:spider",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24905,
+  "hero": 495,
+  "name": "Алон",
+  "score": 29.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "отказ",
+   "трон",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24905,
+  "hero": 529,
+  "name": "Желдан",
+  "score": 45.7,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:seal",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "предал",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24905,
+  "hero": 586,
+  "name": "Эрик",
+  "score": 26.1,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:underworld",
+   "чудовище:spirit",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24905,
+  "hero": 592,
+  "name": "Феликс",
+  "score": 59.7,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "чудовище:ghoul",
+   "отказ",
+   "плен",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24905,
+  "hero": 604,
+  "name": "Мила",
+  "score": 47.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "сделка",
+   "подвиг:underworld",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24905,
+  "hero": 640,
+  "name": "Дарина",
+  "score": 22.9,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "сделка",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24905,
+  "hero": 654,
+  "name": "Инна",
+  "score": 55.9,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "выручил",
+   "сделка",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 13
+ },
+ {
+  "seed": 24905,
+  "hero": 687,
+  "name": "Фара",
+  "score": 31.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "чудовище:devil",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24905,
+  "hero": 709,
+  "name": "Гримор",
+  "score": 16.0,
+  "epic": false,
+  "end": "пощада",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24905,
+  "hero": 879,
+  "name": "Эрик",
+  "score": 35.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:undying",
+   "подвиг:necromancer"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24905,
+  "hero": 902,
+  "name": "Дитрих",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24905,
+  "hero": 937,
+  "name": "Симон",
+  "score": 18.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "запрет родителей",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24905,
+  "hero": 1045,
+  "name": "Гориса",
+  "score": 19.1,
+  "epic": false,
+  "end": "гибнет от врага",
+  "tags": [
+   "побег",
+   "запрет родителей",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 5,
+  "name": "Ург",
+  "score": 36.4,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 7,
+  "name": "Борн",
+  "score": 39.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "открыл врата ада",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 45,
+  "name": "Карл",
+  "score": 32.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 47,
+  "name": "Дитрих",
+  "score": 31.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:tribute",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 83,
+  "name": "Симон",
+  "score": 18.3,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "предал",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 84,
+  "name": "Эмма",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "плен",
+   "отказ",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 130,
+  "name": "Келана",
+  "score": 20.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "увечье",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24906,
+  "hero": 134,
+  "name": "Савена",
+  "score": 20.4,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "выручил",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 144,
+  "name": "Элара",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24906,
+  "hero": 180,
+  "name": "Руса",
+  "score": 40.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24906,
+  "hero": 210,
+  "name": "Эреда",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24906,
+  "hero": 279,
+  "name": "Мирон",
+  "score": 34.1,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "выручил",
+   "месть",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 295,
+  "name": "Эрик",
+  "score": 15.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 300,
+  "name": "Мила",
+  "score": 15.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 316,
+  "name": "Ганна",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 338,
+  "name": "Лиза",
+  "score": 36.8,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "стал чудовищем:spider",
+   "убит",
+   "поднят из могилы",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 368,
+  "name": "Ренида",
+  "score": 45.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "увечье",
+   "стал чудовищем:basilisk",
+   "исцеление",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24906,
+  "hero": 376,
+  "name": "Торяна",
+  "score": 46.4,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "своя душа",
+   "сделка",
+   "плен",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24906,
+  "hero": 388,
+  "name": "Келана",
+  "score": 18.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 398,
+  "name": "Зариса",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24906,
+  "hero": 407,
+  "name": "Орик",
+  "score": 39.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:cleanse",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 419,
+  "name": "Нарил",
+  "score": 28.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "отказ",
+   "трон",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 439,
+  "name": "Русас",
+  "score": 57.3,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:seal",
+   "своя душа",
+   "исцеление",
+   "подвиг:cleanse",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24906,
+  "hero": 467,
+  "name": "Ярвин",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 487,
+  "name": "Орис",
+  "score": 35.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "свадьба",
+   "стал чудовищем:spider",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24906,
+  "hero": 496,
+  "name": "Тора",
+  "score": 16.3,
+  "epic": false,
+  "end": "пощада",
+  "tags": [
+   "любовь ушла",
+   "увечье",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 543,
+  "name": "Зарас",
+  "score": 23.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 554,
+  "name": "Фарон",
+  "score": 21.7,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:ink",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 568,
+  "name": "Яков",
+  "score": 16.0,
+  "epic": false,
+  "end": "месть",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 579,
+  "name": "Рольф",
+  "score": 51.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "подвиг:undying",
+   "подвиг:souls",
+   "открыл врата ада",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24906,
+  "hero": 611,
+  "name": "Ханс",
+  "score": 21.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 612,
+  "name": "Рагнар",
+  "score": 22.4,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "предан",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24906,
+  "hero": 671,
+  "name": "Русест",
+  "score": 35.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "проклятие:moon",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24906,
+  "hero": 683,
+  "name": "Валом",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 706,
+  "name": "Савена",
+  "score": 42.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:seal",
+   "подвиг:undying",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24906,
+  "hero": 712,
+  "name": "Радас",
+  "score": 15.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 719,
+  "name": "Ларис",
+  "score": 23.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 720,
+  "name": "Зарида",
+  "score": 29.9,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "плен",
+   "предан",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24906,
+  "hero": 733,
+  "name": "Ярвина",
+  "score": 21.3,
+  "epic": false,
+  "end": "слуга после смерти",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 766,
+  "name": "Ронила",
+  "score": 18.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 831,
+  "name": "Ратом",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24906,
+  "hero": 841,
+  "name": "Зарас",
+  "score": 25.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "подвиг:seal",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24906,
+  "hero": 895,
+  "name": "Ханс",
+  "score": 50.9,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "исцеление",
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24906,
+  "hero": 938,
+  "name": "Эльвира",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24906,
+  "hero": 967,
+  "name": "Галин",
+  "score": 27.0,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "сделка",
+   "камень",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24907,
+  "hero": 4,
+  "name": "Хильда",
+  "score": 27.4,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24907,
+  "hero": 4,
+  "name": "Хильда",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 55,
+  "name": "Лучан",
+  "score": 52.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:underworld",
+   "камень",
+   "стал чудовищем:basilisk",
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24907,
+  "hero": 133,
+  "name": "Лисид",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 148,
+  "name": "Арида",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 192,
+  "name": "Торила",
+  "score": 56.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "стал чудовищем:spider",
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24907,
+  "hero": 267,
+  "name": "Курт",
+  "score": 28.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "увечье",
+   "камень",
+   "проклятие:mirror",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24907,
+  "hero": 291,
+  "name": "Платон",
+  "score": 18.0,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 392,
+  "name": "Барета",
+  "score": 37.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "поднят из могилы",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24907,
+  "hero": 394,
+  "name": "Аряна",
+  "score": 15.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 439,
+  "name": "Савил",
+  "score": 43.2,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "чудовище:troll",
+   "стал чудовищем:troll",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24907,
+  "hero": 444,
+  "name": "Янора",
+  "score": 16.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "выручил",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24907,
+  "hero": 448,
+  "name": "Зориса",
+  "score": 64.6,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "месть",
+   "сделка",
+   "подвиг:underworld",
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24907,
+  "hero": 448,
+  "name": "Зориса",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24907,
+  "hero": 472,
+  "name": "Зоруна",
+  "score": 18.1,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "любовь ушла",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24907,
+  "hero": 480,
+  "name": "Рана",
+  "score": 20.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "убит",
+   "отомстили за героя",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24907,
+  "hero": 529,
+  "name": "Фарор",
+  "score": 21.0,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "камень",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 543,
+  "name": "Горела",
+  "score": 21.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "камень",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 551,
+  "name": "Гриман",
+  "score": 18.0,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "увечье",
+   "камень",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 556,
+  "name": "Янил",
+  "score": 33.8,
+  "epic": false,
+  "end": "пощада",
+  "tags": [
+   "свадьба",
+   "предан",
+   "плен",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24907,
+  "hero": 562,
+  "name": "Эран",
+  "score": 18.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "выручил",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 564,
+  "name": "Курт",
+  "score": 37.7,
+  "epic": true,
+  "end": "ожил",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "выручил",
+   "проклятие:cold",
+   "камень"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24907,
+  "hero": 571,
+  "name": "Ольга",
+  "score": 25.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "побег",
+   "свадьба",
+   "проклятие:door"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 581,
+  "name": "Том",
+  "score": 20.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 587,
+  "name": "Рольф",
+  "score": 27.1,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:souls",
+   "предан",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24907,
+  "hero": 587,
+  "name": "Рольф",
+  "score": 20.1,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "предан",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 598,
+  "name": "Дина",
+  "score": 33.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24907,
+  "hero": 619,
+  "name": "Злата",
+  "score": 19.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 621,
+  "name": "Люба",
+  "score": 26.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "стал чудовищем:spider",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 639,
+  "name": "Роберт",
+  "score": 20.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "оловянная корона",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 670,
+  "name": "Роман",
+  "score": 49.9,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:souls",
+   "подвиг:underworld",
+   "сделка",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 13
+ },
+ {
+  "seed": 24907,
+  "hero": 671,
+  "name": "Гордон",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 693,
+  "name": "Лисора",
+  "score": 56.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "камень",
+   "проклятие:mirror",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24907,
+  "hero": 700,
+  "name": "Доруна",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:necromancer",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 713,
+  "name": "Алмир",
+  "score": 25.8,
+  "epic": true,
+  "end": "оловянная корона",
+  "tags": [
+   "отказ",
+   "сделка",
+   "оловянная корона"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 728,
+  "name": "Желик",
+  "score": 30.9,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "побег",
+   "проклятие:dread",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24907,
+  "hero": 764,
+  "name": "Ронета",
+  "score": 31.8,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 765,
+  "name": "Тарела",
+  "score": 26.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:underworld",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 787,
+  "name": "Рана",
+  "score": 38.1,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "отказ",
+   "сделка",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24907,
+  "hero": 814,
+  "name": "Тириса",
+  "score": 64.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "подвиг:souls",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24907,
+  "hero": 814,
+  "name": "Тириса",
+  "score": 22.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "предал",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 824,
+  "name": "Горела",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24907,
+  "hero": 830,
+  "name": "Хильда",
+  "score": 45.2,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "сделка",
+   "поднял мертвеца",
+   "подвиг:necromancer",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24907,
+  "hero": 880,
+  "name": "Егор",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24907,
+  "hero": 883,
+  "name": "Эрик",
+  "score": 15.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 23,
+  "name": "Егор",
+  "score": 43.9,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:cleanse",
+   "проклятие:years",
+   "стал чудовищем:firebird",
+   "чудовище:ghoul",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24908,
+  "hero": 71,
+  "name": "Рудольф",
+  "score": 29.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "стал чудовищем:spider",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24908,
+  "hero": 82,
+  "name": "Ника",
+  "score": 19.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "выручил",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24908,
+  "hero": 100,
+  "name": "Дана",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24908,
+  "hero": 134,
+  "name": "Фарина",
+  "score": 29.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 180,
+  "name": "Сарона",
+  "score": 36.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:egg",
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24908,
+  "hero": 183,
+  "name": "Радик",
+  "score": 59.9,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24908,
+  "hero": 188,
+  "name": "Равела",
+  "score": 26.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:troll",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 200,
+  "name": "Нарила",
+  "score": 18.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "побег",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 239,
+  "name": "Доранд",
+  "score": 27.6,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24908,
+  "hero": 243,
+  "name": "Горил",
+  "score": 30.6,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "запрет родителей",
+   "подвиг:underworld",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24908,
+  "hero": 338,
+  "name": "Лиза",
+  "score": 39.4,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "чудовище:frost",
+   "сделка",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24908,
+  "hero": 364,
+  "name": "Гарида",
+  "score": 17.1,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "предал",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 368,
+  "name": "Сирора",
+  "score": 50.9,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "открыл врата ада",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24908,
+  "hero": 431,
+  "name": "Рикен",
+  "score": 22.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "свадьба",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 455,
+  "name": "Савор",
+  "score": 27.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 456,
+  "name": "Вериса",
+  "score": 23.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "завал",
+   "подвиг:cleanse",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24908,
+  "hero": 465,
+  "name": "Равман",
+  "score": 31.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:cleanse",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24908,
+  "hero": 469,
+  "name": "Дарон",
+  "score": 36.4,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24908,
+  "hero": 476,
+  "name": "Ренила",
+  "score": 55.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "зелье",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "украли славу",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24908,
+  "hero": 537,
+  "name": "Доранд",
+  "score": 39.1,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:souls",
+   "сделка",
+   "исцеление",
+   "подвиг:seal",
+   "своя душа",
+   "выручил"
+  ],
+  "namesakes": true,
+  "cards": 11
+ },
+ {
+  "seed": 24908,
+  "hero": 549,
+  "name": "Горис",
+  "score": 32.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24908,
+  "hero": 562,
+  "name": "Марта",
+  "score": 28.4,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "украли славу",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24908,
+  "hero": 586,
+  "name": "Ида",
+  "score": 21.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "плен",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 591,
+  "name": "Том",
+  "score": 42.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:souls",
+   "подвиг:underworld",
+   "исцеление",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24908,
+  "hero": 598,
+  "name": "Яна",
+  "score": 49.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "открыл врата ада",
+   "плен",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24908,
+  "hero": 615,
+  "name": "Фриц",
+  "score": 22.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:souls",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 617,
+  "name": "Фред",
+  "score": 50.0,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "чудовище:devil",
+   "подвиг:souls",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24908,
+  "hero": 688,
+  "name": "Барида",
+  "score": 35.8,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "подвиг:cleanse",
+   "подвиг:necromancer",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24908,
+  "hero": 709,
+  "name": "Марела",
+  "score": 18.0,
+  "epic": false,
+  "end": "гибнет от врага",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 763,
+  "name": "Зорида",
+  "score": 24.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "месть",
+   "плен",
+   "отказ",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24908,
+  "hero": 785,
+  "name": "Нарис",
+  "score": 20.5,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 792,
+  "name": "Нарила",
+  "score": 24.5,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "увечье",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24908,
+  "hero": 858,
+  "name": "Рольф",
+  "score": 19.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 872,
+  "name": "Света",
+  "score": 44.2,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:undying",
+   "чудовище:skeleton",
+   "подвиг:necromancer",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24908,
+  "hero": 935,
+  "name": "Диана",
+  "score": 21.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 940,
+  "name": "Альберт",
+  "score": 27.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24908,
+  "hero": 973,
+  "name": "Аледа",
+  "score": 24.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:undying",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24909,
+  "hero": 34,
+  "name": "Роза",
+  "score": 23.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "чудовище:frost",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24909,
+  "hero": 85,
+  "name": "Филипп",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24909,
+  "hero": 144,
+  "name": "Харона",
+  "score": 24.6,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24909,
+  "hero": 146,
+  "name": "Янета",
+  "score": 49.4,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "подвиг:souls",
+   "чудовище:firebird",
+   "стал чудовищем:firebird",
+   "подвиг:undying",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24909,
+  "hero": 252,
+  "name": "Вариса",
+  "score": 37.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "открыл врата ада",
+   "стал чудовищем:spider",
+   "подвиг:souls",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24909,
+  "hero": 277,
+  "name": "Мирон",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24909,
+  "hero": 324,
+  "name": "Ирма",
+  "score": 33.0,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24909,
+  "hero": 413,
+  "name": "Сирор",
+  "score": 19.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сокровище",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24909,
+  "hero": 539,
+  "name": "Барена",
+  "score": 21.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "своя душа",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24909,
+  "hero": 577,
+  "name": "Мирон",
+  "score": 30.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24909,
+  "hero": 681,
+  "name": "Келяна",
+  "score": 23.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24909,
+  "hero": 708,
+  "name": "Ларета",
+  "score": 20.3,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24909,
+  "hero": 749,
+  "name": "Ярида",
+  "score": 41.4,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "поднят из могилы",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24909,
+  "hero": 800,
+  "name": "Дорета",
+  "score": 21.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24909,
+  "hero": 810,
+  "name": "Бенор",
+  "score": 21.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": true,
+  "cards": 4
+ },
+ {
+  "seed": 24909,
+  "hero": 823,
+  "name": "Каранд",
+  "score": 40.3,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:cleanse",
+   "исцеление",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24909,
+  "hero": 826,
+  "name": "Норанд",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 7,
+  "name": "Борн",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24910,
+  "hero": 11,
+  "name": "Яков",
+  "score": 30.4,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 36,
+  "name": "Эльза",
+  "score": 27.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:underworld",
+   "подвиг:frost",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24910,
+  "hero": 93,
+  "name": "Никлас",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 114,
+  "name": "Горона",
+  "score": 30.4,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "месть",
+   "проклятие:moon",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24910,
+  "hero": 134,
+  "name": "Бенора",
+  "score": 24.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:egg",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 176,
+  "name": "Желара",
+  "score": 24.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:hoard",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 180,
+  "name": "Лисора",
+  "score": 46.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:cleanse",
+   "исцеление",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24910,
+  "hero": 200,
+  "name": "Верора",
+  "score": 18.6,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 279,
+  "name": "Мирон",
+  "score": 47.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "месть",
+   "сделка",
+   "проклятие:honest",
+   "стал чудовищем:basilisk",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24910,
+  "hero": 289,
+  "name": "Егор",
+  "score": 25.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "сокровище",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24910,
+  "hero": 291,
+  "name": "Платон",
+  "score": 43.1,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "плен",
+   "чудовище:hoard",
+   "исцеление",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24910,
+  "hero": 291,
+  "name": "Платон",
+  "score": 34.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "плен",
+   "исцеление",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24910,
+  "hero": 343,
+  "name": "Данил",
+  "score": 19.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 358,
+  "name": "Зоя",
+  "score": 18.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 416,
+  "name": "Аряна",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 472,
+  "name": "Радена",
+  "score": 20.6,
+  "epic": false,
+  "end": "оловянная корона",
+  "tags": [
+   "отказ",
+   "предал",
+   "оловянная корона"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24910,
+  "hero": 531,
+  "name": "Сарест",
+  "score": 15.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 535,
+  "name": "Ронил",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 540,
+  "name": "Радела",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24910,
+  "hero": 542,
+  "name": "Яриса",
+  "score": 18.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "свадьба",
+   "плен",
+   "проклятие:moon"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24910,
+  "hero": 556,
+  "name": "Норар",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 642,
+  "name": "Тихон",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 658,
+  "name": "Дана",
+  "score": 31.3,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24910,
+  "hero": 669,
+  "name": "Адам",
+  "score": 18.6,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 676,
+  "name": "Никлас",
+  "score": 20.5,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 692,
+  "name": "Малест",
+  "score": 23.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24910,
+  "hero": 695,
+  "name": "Бенора",
+  "score": 21.8,
+  "epic": true,
+  "end": "славу вернули",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 714,
+  "name": "Ронис",
+  "score": 18.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 722,
+  "name": "Галан",
+  "score": 19.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24910,
+  "hero": 732,
+  "name": "Бенус",
+  "score": 46.5,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "поднял мертвеца",
+   "плен",
+   "предал",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24910,
+  "hero": 737,
+  "name": "Радвин",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 752,
+  "name": "Желис",
+  "score": 27.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 807,
+  "name": "Маром",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 865,
+  "name": "Том",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24910,
+  "hero": 892,
+  "name": "Фриц",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24910,
+  "hero": 914,
+  "name": "Нора",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 55,
+  "name": "Лучан",
+  "score": 21.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 67,
+  "name": "Емельян",
+  "score": 24.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 99,
+  "name": "Гордон",
+  "score": 24.4,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24911,
+  "hero": 99,
+  "name": "Гордон",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 112,
+  "name": "Арина",
+  "score": 18.3,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "зелье",
+   "любовь ушла",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 148,
+  "name": "Нара",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 154,
+  "name": "Зорида",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "завал",
+   "подвиг:undying",
+   "подвиг:necromancer",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24911,
+  "hero": 155,
+  "name": "Галвин",
+  "score": 30.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 174,
+  "name": "Тирора",
+  "score": 57.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:cleanse",
+   "подвиг:undying",
+   "сделка",
+   "подвиг:souls",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 13
+ },
+ {
+  "seed": 24911,
+  "hero": 254,
+  "name": "Руса",
+  "score": 36.4,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24911,
+  "hero": 256,
+  "name": "Ярана",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 283,
+  "name": "Том",
+  "score": 23.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "плен",
+   "подвиг:underworld"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24911,
+  "hero": 288,
+  "name": "Анита",
+  "score": 17.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "запрет родителей",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 322,
+  "name": "Злата",
+  "score": 27.8,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "открыл врата ада",
+   "украли славу",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 331,
+  "name": "Тихон",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 344,
+  "name": "Эмма",
+  "score": 35.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "свергнут",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 370,
+  "name": "Радиса",
+  "score": 56.6,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:souls",
+   "подвиг:seal",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24911,
+  "hero": 437,
+  "name": "Радман",
+  "score": 46.4,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "сделка",
+   "трон",
+   "поднял мертвеца",
+   "поднят из могилы",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24911,
+  "hero": 444,
+  "name": "Лисуна",
+  "score": 21.1,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "подвиг:souls",
+   "чудовище:basilisk",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24911,
+  "hero": 445,
+  "name": "Харис",
+  "score": 64.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls",
+   "подвиг:cleanse",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24911,
+  "hero": 480,
+  "name": "Вара",
+  "score": 51.4,
+  "epic": true,
+  "end": "ожил",
+  "tags": [
+   "свадьба",
+   "подвиг:undying",
+   "подвиг:bridge",
+   "подвиг:underworld",
+   "выручил",
+   "камень"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24911,
+  "hero": 487,
+  "name": "Марон",
+  "score": 46.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:seal",
+   "стал чудовищем:basilisk",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24911,
+  "hero": 568,
+  "name": "Алис",
+  "score": 35.3,
+  "epic": true,
+  "end": "оловянная корона",
+  "tags": [
+   "трон",
+   "свергнут",
+   "оловянная корона"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24911,
+  "hero": 593,
+  "name": "Эрик",
+  "score": 21.1,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "любовь ушла",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24911,
+  "hero": 597,
+  "name": "Ян",
+  "score": 17.8,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "отказ",
+   "запрет родителей",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 602,
+  "name": "Ида",
+  "score": 23.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 610,
+  "name": "Ульяна",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 613,
+  "name": "Лучан",
+  "score": 32.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "стал чудовищем:spider",
+   "исцеление",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 621,
+  "name": "Тихон",
+  "score": 14.7,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "проклятие:silver",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 622,
+  "name": "Ада",
+  "score": 31.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "отказ",
+   "плен",
+   "сделка",
+   "поднял мертвеца",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24911,
+  "hero": 628,
+  "name": "Ульрих",
+  "score": 40.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:souls",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24911,
+  "hero": 642,
+  "name": "Адам",
+  "score": 27.6,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24911,
+  "hero": 695,
+  "name": "Желас",
+  "score": 26.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24911,
+  "hero": 702,
+  "name": "Ренила",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 716,
+  "name": "Харела",
+  "score": 52.1,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24911,
+  "hero": 720,
+  "name": "Ленвин",
+  "score": 29.3,
+  "epic": true,
+  "end": "ожил",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "камень"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 728,
+  "name": "Равела",
+  "score": 33.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "предан",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 732,
+  "name": "Сирон",
+  "score": 22.1,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:underworld",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24911,
+  "hero": 732,
+  "name": "Сирон",
+  "score": 16.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 734,
+  "name": "Ронела",
+  "score": 34.9,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:souls",
+   "сделка",
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24911,
+  "hero": 734,
+  "name": "Ронела",
+  "score": 16.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 754,
+  "name": "Веряна",
+  "score": 18.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 763,
+  "name": "Норид",
+  "score": 57.4,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "подвиг:seal",
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24911,
+  "hero": 763,
+  "name": "Норид",
+  "score": 22.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 788,
+  "name": "Зореда",
+  "score": 34.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "подвиг:souls",
+   "камень",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24911,
+  "hero": 796,
+  "name": "Эрона",
+  "score": 24.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "отказ",
+   "великий некромант",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24911,
+  "hero": 803,
+  "name": "Элин",
+  "score": 17.5,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "проклятие:liar",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 810,
+  "name": "Лисар",
+  "score": 42.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24911,
+  "hero": 810,
+  "name": "Лисар",
+  "score": 22.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24911,
+  "hero": 819,
+  "name": "Ларон",
+  "score": 38.5,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "сделка",
+   "подвиг:seal",
+   "чудовище:spider",
+   "украли славу",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24911,
+  "hero": 868,
+  "name": "Януна",
+  "score": 38.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 45,
+  "name": "Карл",
+  "score": 19.8,
+  "epic": true,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "сделка",
+   "исцеление",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 89,
+  "name": "Фрол",
+  "score": 24.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "сокровище",
+   "украли славу",
+   "подвиг:undying",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24912,
+  "hero": 156,
+  "name": "Даруна",
+  "score": 44.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "сделка",
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24912,
+  "hero": 156,
+  "name": "Даруна",
+  "score": 24.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 187,
+  "name": "Лармир",
+  "score": 19.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "запрет родителей",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 230,
+  "name": "Барела",
+  "score": 23.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сокровище",
+   "открыл врата ада",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24912,
+  "hero": 254,
+  "name": "Эрена",
+  "score": 40.2,
+  "epic": true,
+  "end": "удар по близкому",
+  "tags": [
+   "выручил",
+   "чудовище:basilisk",
+   "стал чудовищем:basilisk",
+   "украли славу",
+   "проклятие:door"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24912,
+  "hero": 276,
+  "name": "Нина",
+  "score": 19.1,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 284,
+  "name": "Света",
+  "score": 46.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:cleanse",
+   "сделка",
+   "исцеление",
+   "поднял мертвеца",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24912,
+  "hero": 295,
+  "name": "Эрик",
+  "score": 27.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24912,
+  "hero": 307,
+  "name": "Фриц",
+  "score": 19.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "подвиг:cleanse",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 384,
+  "name": "Дарена",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 419,
+  "name": "Желан",
+  "score": 26.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:underworld",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 429,
+  "name": "Малвин",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 443,
+  "name": "Зарест",
+  "score": 25.8,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "проклятие:pilgrim",
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24912,
+  "hero": 552,
+  "name": "Грета",
+  "score": 25.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 554,
+  "name": "Эланд",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 569,
+  "name": "Нина",
+  "score": 45.1,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "увечье",
+   "сделка",
+   "исцеление",
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24912,
+  "hero": 569,
+  "name": "Нина",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24912,
+  "hero": 570,
+  "name": "Соня",
+  "score": 18.1,
+  "epic": false,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "побег",
+   "любовь ушла",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24912,
+  "hero": 634,
+  "name": "Ника",
+  "score": 24.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 686,
+  "name": "Малора",
+  "score": 14.7,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "проклятие:silk",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 708,
+  "name": "Орета",
+  "score": 39.2,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24912,
+  "hero": 727,
+  "name": "Бареда",
+  "score": 49.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:seal",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24912,
+  "hero": 742,
+  "name": "Тирид",
+  "score": 39.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:undying",
+   "исцеление",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24912,
+  "hero": 786,
+  "name": "Русуна",
+  "score": 56.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:underworld",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24912,
+  "hero": 806,
+  "name": "Браник",
+  "score": 19.9,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "сделка",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24912,
+  "hero": 806,
+  "name": "Браник",
+  "score": 17.6,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "плен",
+   "поднял мертвеца",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24912,
+  "hero": 829,
+  "name": "Эрена",
+  "score": 18.6,
+  "epic": true,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24912,
+  "hero": 868,
+  "name": "Лада",
+  "score": 18.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:souls",
+   "украли славу",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 41,
+  "name": "Фриц",
+  "score": 19.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "предан",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 71,
+  "name": "Рудольф",
+  "score": 19.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "месть",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24913,
+  "hero": 78,
+  "name": "Клара",
+  "score": 33.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "сокровище",
+   "открыл врата ада",
+   "украли славу",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24913,
+  "hero": 120,
+  "name": "Ленона",
+  "score": 31.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "отказ",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 123,
+  "name": "Валон",
+  "score": 30.0,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "свадьба",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 123,
+  "name": "Валон",
+  "score": 23.0,
+  "epic": false,
+  "end": "слуга после смерти",
+  "tags": [
+   "свадьба",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24913,
+  "hero": 143,
+  "name": "Каром",
+  "score": 80.3,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:cleanse",
+   "подвиг:seal",
+   "подвиг:souls",
+   "подвиг:necromancer"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24913,
+  "hero": 176,
+  "name": "Арела",
+  "score": 44.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24913,
+  "hero": 180,
+  "name": "Гарена",
+  "score": 25.3,
+  "epic": true,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "подвиг:frost",
+   "исцеление",
+   "плен",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24913,
+  "hero": 182,
+  "name": "Янида",
+  "score": 22.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24913,
+  "hero": 222,
+  "name": "Оряна",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24913,
+  "hero": 224,
+  "name": "Марида",
+  "score": 17.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "предан",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24913,
+  "hero": 258,
+  "name": "Радяна",
+  "score": 30.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24913,
+  "hero": 327,
+  "name": "Ивар",
+  "score": 33.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "отказ",
+   "свадьба",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 449,
+  "name": "Малил",
+  "score": 48.4,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:seal",
+   "сделка",
+   "своя душа",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24913,
+  "hero": 553,
+  "name": "Норман",
+  "score": 24.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24913,
+  "hero": 598,
+  "name": "Яна",
+  "score": 35.2,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "выручил",
+   "проклятие:debt",
+   "поднял мертвеца",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24913,
+  "hero": 598,
+  "name": "Яна",
+  "score": 19.1,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "плен",
+   "поднял мертвеца",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24913,
+  "hero": 609,
+  "name": "Влас",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 627,
+  "name": "Нора",
+  "score": 22.5,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "проклятие:bare",
+   "стал чудовищем:basilisk",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24913,
+  "hero": 675,
+  "name": "Ленона",
+  "score": 20.5,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 698,
+  "name": "Сарида",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24913,
+  "hero": 710,
+  "name": "Раввит",
+  "score": 33.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24913,
+  "hero": 719,
+  "name": "Лисета",
+  "score": 31.3,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "стал чудовищем:spider",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24913,
+  "hero": 820,
+  "name": "Стана",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24913,
+  "hero": 849,
+  "name": "Тиранд",
+  "score": 17.0,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "подвиг:undying",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24913,
+  "hero": 901,
+  "name": "Игнат",
+  "score": 40.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "увечье",
+   "сделка",
+   "подвиг:underworld",
+   "чудовище:ghoul",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24913,
+  "hero": 909,
+  "name": "Влас",
+  "score": 25.9,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "запрет родителей",
+   "предан",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24913,
+  "hero": 960,
+  "name": "Ленона",
+  "score": 33.7,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "подвиг:underworld",
+   "поднял мертвеца",
+   "подвиг:necromancer",
+   "исцеление"
+  ],
+  "namesakes": true,
+  "cards": 9
+ },
+ {
+  "seed": 24914,
+  "hero": 35,
+  "name": "Феликс",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24914,
+  "hero": 44,
+  "name": "Ульяна",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 47,
+  "name": "Дитрих",
+  "score": 15.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 72,
+  "name": "Берта",
+  "score": 19.8,
+  "epic": false,
+  "end": "не отпустил мертвеца",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 76,
+  "name": "Дарина",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24914,
+  "hero": 184,
+  "name": "Доряна",
+  "score": 53.5,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 13
+ },
+ {
+  "seed": 24914,
+  "hero": 207,
+  "name": "Русанд",
+  "score": 41.1,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:souls",
+   "чудовище:devil",
+   "увечье",
+   "подвиг:undying",
+   "украли славу",
+   "подвиг:necromancer"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24914,
+  "hero": 230,
+  "name": "Рикина",
+  "score": 23.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 256,
+  "name": "Дорета",
+  "score": 30.6,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:undying",
+   "увечье",
+   "чудовище:dryad",
+   "проклятие:hiccup",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24914,
+  "hero": 256,
+  "name": "Дорета",
+  "score": 15.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 291,
+  "name": "Платон",
+  "score": 58.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "открыл врата ада",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24914,
+  "hero": 332,
+  "name": "Ива",
+  "score": 22.1,
+  "epic": true,
+  "end": "не отпустил мертвеца",
+  "tags": [
+   "своя душа",
+   "сделка",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24914,
+  "hero": 334,
+  "name": "Дарина",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 352,
+  "name": "Зина",
+  "score": 31.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "выручил",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24914,
+  "hero": 411,
+  "name": "Ранас",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24914,
+  "hero": 446,
+  "name": "Кариса",
+  "score": 39.3,
+  "epic": true,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "отказ",
+   "сделка",
+   "своя душа",
+   "проклятие:hiccup",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24914,
+  "hero": 468,
+  "name": "Равида",
+  "score": 32.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "открыл врата ада",
+   "украли славу",
+   "своя душа",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 593,
+  "name": "Том",
+  "score": 40.6,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:seal",
+   "исцеление",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24914,
+  "hero": 606,
+  "name": "Феликс",
+  "score": 21.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 614,
+  "name": "Ирма",
+  "score": 29.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:seal",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24914,
+  "hero": 617,
+  "name": "Люба",
+  "score": 56.9,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:undying",
+   "выручил",
+   "камень",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24914,
+  "hero": 619,
+  "name": "Нора",
+  "score": 19.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "выручил",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 640,
+  "name": "Зина",
+  "score": 23.5,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "камень",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 656,
+  "name": "Бара",
+  "score": 21.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "свадьба",
+   "плен",
+   "проклятие:moon"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 673,
+  "name": "Генрих",
+  "score": 19.5,
+  "epic": true,
+  "end": "свадьба",
+  "tags": [
+   "подвиг:cleanse",
+   "камень",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 675,
+  "name": "Карвин",
+  "score": 41.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "своя душа",
+   "свадьба",
+   "стал чудовищем:troll",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24914,
+  "hero": 726,
+  "name": "Валуна",
+  "score": 29.3,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:souls",
+   "украли славу",
+   "камень",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24914,
+  "hero": 727,
+  "name": "Риквит",
+  "score": 26.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "зелье",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24914,
+  "hero": 736,
+  "name": "Ратом",
+  "score": 23.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "любовь ушла",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24914,
+  "hero": 738,
+  "name": "Ярвин",
+  "score": 18.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "камень",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 772,
+  "name": "Дариса",
+  "score": 21.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "выручил",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 782,
+  "name": "Зорик",
+  "score": 24.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "побег",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 797,
+  "name": "Зорина",
+  "score": 27.8,
+  "epic": true,
+  "end": "свергнут",
+  "tags": [
+   "отказ",
+   "трон",
+   "свергнут"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24914,
+  "hero": 839,
+  "name": "Ормир",
+  "score": 17.2,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "проклятие:ink",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24914,
+  "hero": 864,
+  "name": "Роза",
+  "score": 28.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:seal",
+   "чудовище:spirit",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24914,
+  "hero": 881,
+  "name": "Феликс",
+  "score": 26.4,
+  "epic": false,
+  "end": "месть",
+  "tags": [
+   "плен",
+   "выручил",
+   "проклятие:moon",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24914,
+  "hero": 884,
+  "name": "Агата",
+  "score": 51.4,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:seal",
+   "месть",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24914,
+  "hero": 884,
+  "name": "Агата",
+  "score": 23.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 914,
+  "name": "Тихон",
+  "score": 21.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24914,
+  "hero": 1043,
+  "name": "Ренина",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24914,
+  "hero": 1046,
+  "name": "Зорвит",
+  "score": 25.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "украли славу",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 35,
+  "name": "Феликс",
+  "score": 32.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "украли славу",
+   "подвиг:cleanse"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24915,
+  "hero": 41,
+  "name": "Фриц",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 56,
+  "name": "Марина",
+  "score": 19.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "завал",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 67,
+  "name": "Емельян",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 71,
+  "name": "Рудольф",
+  "score": 25.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "побег",
+   "свадьба",
+   "проклятие:dread"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 79,
+  "name": "Альберт",
+  "score": 21.1,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "любовь ушла",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 103,
+  "name": "Генрих",
+  "score": 32.4,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "предал",
+   "сделка",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24915,
+  "hero": 103,
+  "name": "Генрих",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 108,
+  "name": "Раведа",
+  "score": 31.3,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "стал чудовищем:troll",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 163,
+  "name": "Савман",
+  "score": 43.7,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:underworld",
+   "сделка",
+   "предан",
+   "поднял мертвеца",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24915,
+  "hero": 171,
+  "name": "Ренмир",
+  "score": 17.3,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "стал чудовищем:troll",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 180,
+  "name": "Леняна",
+  "score": 26.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "предан",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 183,
+  "name": "Сирин",
+  "score": 38.5,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "открыл врата ада",
+   "проклятие:wax",
+   "стал чудовищем:basilisk",
+   "завал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24915,
+  "hero": 257,
+  "name": "Дарор",
+  "score": 19.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 271,
+  "name": "Ург",
+  "score": 35.5,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "отказ",
+   "сделка",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 275,
+  "name": "Гык",
+  "score": 23.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 319,
+  "name": "Мартин",
+  "score": 56.6,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "подвиг:underworld",
+   "сделка",
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:seal",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24915,
+  "hero": 324,
+  "name": "Ирма",
+  "score": 31.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24915,
+  "hero": 382,
+  "name": "Янила",
+  "score": 24.8,
+  "epic": false,
+  "end": "гибнет от врага",
+  "tags": [
+   "зелье",
+   "проклятие:moon",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24915,
+  "hero": 384,
+  "name": "Дорида",
+  "score": 30.0,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 422,
+  "name": "Ориса",
+  "score": 36.4,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24915,
+  "hero": 442,
+  "name": "Эла",
+  "score": 23.3,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "сделка",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 540,
+  "name": "Верона",
+  "score": 18.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "камень",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 566,
+  "name": "Галон",
+  "score": 27.8,
+  "epic": true,
+  "end": "свергнут",
+  "tags": [
+   "отказ",
+   "трон",
+   "свергнут"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 567,
+  "name": "Вера",
+  "score": 21.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24915,
+  "hero": 571,
+  "name": "Ганс",
+  "score": 30.8,
+  "epic": true,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24915,
+  "hero": 573,
+  "name": "Ург",
+  "score": 40.4,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "увечье",
+   "месть",
+   "подвиг:underworld",
+   "чудовище:devil",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24915,
+  "hero": 573,
+  "name": "Ург",
+  "score": 25.9,
+  "epic": false,
+  "end": "исцеление",
+  "tags": [
+   "увечье",
+   "месть",
+   "чудовище:devil",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 648,
+  "name": "Эмма",
+  "score": 30.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24915,
+  "hero": 652,
+  "name": "Оскар",
+  "score": 24.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 664,
+  "name": "Никлас",
+  "score": 23.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 680,
+  "name": "Ярида",
+  "score": 17.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 689,
+  "name": "Янила",
+  "score": 28.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 714,
+  "name": "Дореда",
+  "score": 22.3,
+  "epic": true,
+  "end": "свергнут",
+  "tags": [
+   "свадьба",
+   "предан",
+   "свергнут"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 745,
+  "name": "Сава",
+  "score": 48.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "увечье",
+   "стал чудовищем:spider",
+   "свадьба",
+   "предан",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24915,
+  "hero": 785,
+  "name": "Рика",
+  "score": 26.0,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:cleanse",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 787,
+  "name": "Орела",
+  "score": 43.9,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "подвиг:seal",
+   "своя душа",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24915,
+  "hero": 793,
+  "name": "Зорид",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24915,
+  "hero": 799,
+  "name": "Русела",
+  "score": 18.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 806,
+  "name": "Далона",
+  "score": 19.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 823,
+  "name": "Верона",
+  "score": 31.3,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "своя душа",
+   "открыл врата ада",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24915,
+  "hero": 952,
+  "name": "Никлас",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24915,
+  "hero": 1152,
+  "name": "Мира",
+  "score": 25.5,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 6,
+  "name": "Лиана",
+  "score": 39.1,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24916,
+  "hero": 27,
+  "name": "Игнат",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 34,
+  "name": "Роза",
+  "score": 29.3,
+  "epic": true,
+  "end": "ожил",
+  "tags": [
+   "подвиг:frost",
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "камень"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24916,
+  "hero": 43,
+  "name": "Фред",
+  "score": 37.0,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:cleanse",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24916,
+  "hero": 79,
+  "name": "Альберт",
+  "score": 16.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "плен",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 167,
+  "name": "Тарик",
+  "score": 20.3,
+  "epic": false,
+  "end": "гибнет от врага",
+  "tags": [
+   "свадьба",
+   "плен",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 236,
+  "name": "Мирана",
+  "score": 43.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24916,
+  "hero": 298,
+  "name": "Мира",
+  "score": 41.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:undying",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24916,
+  "hero": 311,
+  "name": "Карл",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24916,
+  "hero": 312,
+  "name": "Агата",
+  "score": 24.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:basilisk",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 403,
+  "name": "Савид",
+  "score": 17.7,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "проклятие:cold",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 411,
+  "name": "Торвин",
+  "score": 35.3,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "подвиг:cleanse",
+   "предан",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 411,
+  "name": "Торвин",
+  "score": 25.3,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "предан",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24916,
+  "hero": 431,
+  "name": "Далис",
+  "score": 30.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:souls",
+   "увечье",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 431,
+  "name": "Далис",
+  "score": 20.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24916,
+  "hero": 467,
+  "name": "Ронар",
+  "score": 22.3,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "предал",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24916,
+  "hero": 594,
+  "name": "Яна",
+  "score": 19.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:souls",
+   "свергнут",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 595,
+  "name": "Том",
+  "score": 29.7,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "поднял мертвеца",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 609,
+  "name": "Олаф",
+  "score": 31.5,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "подвиг:undying",
+   "камень",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24916,
+  "hero": 609,
+  "name": "Олаф",
+  "score": 21.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "камень",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 620,
+  "name": "Ива",
+  "score": 24.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "побег",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24916,
+  "hero": 636,
+  "name": "Мартин",
+  "score": 22.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:souls",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 697,
+  "name": "Ордан",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24916,
+  "hero": 706,
+  "name": "Вала",
+  "score": 18.6,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 795,
+  "name": "Ориса",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 869,
+  "name": "Игнат",
+  "score": 18.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24916,
+  "hero": 875,
+  "name": "Эрик",
+  "score": 36.7,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:souls",
+   "украли славу",
+   "запрет родителей",
+   "побег",
+   "свадьба",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24916,
+  "hero": 875,
+  "name": "Эрик",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 27,
+  "name": "Игнат",
+  "score": 28.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 43,
+  "name": "Фред",
+  "score": 15.3,
+  "epic": false,
+  "end": "месть",
+  "tags": [
+   "свадьба",
+   "плен",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 63,
+  "name": "Степан",
+  "score": 28.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "побег",
+   "свадьба",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 65,
+  "name": "Тихон",
+  "score": 36.0,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сокровище",
+   "открыл врата ада",
+   "подвиг:cleanse",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 68,
+  "name": "Рада",
+  "score": 19.1,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24917,
+  "hero": 82,
+  "name": "Ника",
+  "score": 63.0,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "чудовище:troll",
+   "стал чудовищем:troll",
+   "подвиг:underworld",
+   "отказ",
+   "выручил",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24917,
+  "hero": 83,
+  "name": "Симон",
+  "score": 18.6,
+  "epic": true,
+  "end": "свергнут",
+  "tags": [
+   "выручил",
+   "плен",
+   "свергнут"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 106,
+  "name": "Сиреда",
+  "score": 53.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "свадьба",
+   "своя смерть",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24917,
+  "hero": 144,
+  "name": "Галена",
+  "score": 22.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 167,
+  "name": "Сарман",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 191,
+  "name": "Эрдан",
+  "score": 19.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "запрет родителей",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 199,
+  "name": "Хармир",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24917,
+  "hero": 247,
+  "name": "Орик",
+  "score": 19.8,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "своя душа",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 255,
+  "name": "Мирид",
+  "score": 24.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:seal",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 372,
+  "name": "Ренина",
+  "score": 24.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24917,
+  "hero": 396,
+  "name": "Эряна",
+  "score": 15.6,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 458,
+  "name": "Желида",
+  "score": 27.0,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:seal",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 471,
+  "name": "Харид",
+  "score": 26.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "стал чудовищем:spider",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24917,
+  "hero": 494,
+  "name": "Ярана",
+  "score": 68.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:cleanse",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24917,
+  "hero": 496,
+  "name": "Далена",
+  "score": 31.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24917,
+  "hero": 543,
+  "name": "Орик",
+  "score": 51.6,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "свадьба",
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:underworld",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24917,
+  "hero": 544,
+  "name": "Сирест",
+  "score": 58.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "подвиг:seal",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "предал",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24917,
+  "hero": 570,
+  "name": "Курт",
+  "score": 18.6,
+  "epic": true,
+  "end": "гибнет от врага",
+  "tags": [
+   "сделка",
+   "плен",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24917,
+  "hero": 589,
+  "name": "Том",
+  "score": 38.1,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "сделка",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24917,
+  "hero": 593,
+  "name": "Арк",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24917,
+  "hero": 598,
+  "name": "Игнат",
+  "score": 19.5,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "увечье",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24917,
+  "hero": 614,
+  "name": "Фриц",
+  "score": 49.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "оловянная корона",
+   "увечье",
+   "подвиг:undying",
+   "своя душа",
+   "сделка",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24917,
+  "hero": 619,
+  "name": "Дитрих",
+  "score": 17.9,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 632,
+  "name": "Тихон",
+  "score": 37.6,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:seal",
+   "плен",
+   "подвиг:underworld",
+   "исцеление",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24917,
+  "hero": 661,
+  "name": "Никлас",
+  "score": 32.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "исцеление",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 673,
+  "name": "Себастьян",
+  "score": 26.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:troll",
+   "проклятие:rust",
+   "исцеление",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24917,
+  "hero": 693,
+  "name": "Гаранд",
+  "score": 26.1,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24917,
+  "hero": 695,
+  "name": "Гарета",
+  "score": 30.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24917,
+  "hero": 705,
+  "name": "Рикман",
+  "score": 35.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:undying",
+   "исцеление",
+   "подвиг:necromancer",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24917,
+  "hero": 815,
+  "name": "Оран",
+  "score": 31.6,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "подвиг:seal",
+   "своя душа",
+   "свадьба",
+   "плен",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24917,
+  "hero": 815,
+  "name": "Оран",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24917,
+  "hero": 958,
+  "name": "Адам",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 90,
+  "name": "Инна",
+  "score": 49.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "отказ",
+   "подвиг:egg",
+   "подвиг:souls",
+   "подвиг:undying",
+   "трон",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24918,
+  "hero": 106,
+  "name": "Ярана",
+  "score": 24.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:bridge",
+   "стал чудовищем:troll",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 140,
+  "name": "Беняна",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24918,
+  "hero": 178,
+  "name": "Орета",
+  "score": 42.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:underworld",
+   "подвиг:cleanse",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24918,
+  "hero": 215,
+  "name": "Савин",
+  "score": 15.6,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 242,
+  "name": "Стана",
+  "score": 15.5,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "увечье",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 296,
+  "name": "Мира",
+  "score": 26.7,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "камень",
+   "проклятие:oath",
+   "свадьба",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24918,
+  "hero": 296,
+  "name": "Мира",
+  "score": 17.2,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "проклятие:oath",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 355,
+  "name": "Фрол",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 385,
+  "name": "Карест",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 387,
+  "name": "Таранд",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24918,
+  "hero": 416,
+  "name": "Верела",
+  "score": 63.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:cleanse",
+   "подвиг:seal",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24918,
+  "hero": 426,
+  "name": "Радона",
+  "score": 17.5,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "проклятие:mirror",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 440,
+  "name": "Маруна",
+  "score": 51.4,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:cleanse",
+   "подвиг:underworld",
+   "плен",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24918,
+  "hero": 462,
+  "name": "Ореда",
+  "score": 22.5,
+  "epic": true,
+  "end": "не отпустил мертвеца",
+  "tags": [
+   "сделка",
+   "отказ",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 473,
+  "name": "Ранис",
+  "score": 18.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 484,
+  "name": "Русида",
+  "score": 23.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "стал чудовищем:basilisk",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 530,
+  "name": "Ренина",
+  "score": 29.6,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "свадьба",
+   "предан",
+   "плен",
+   "проклятие:moon"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24918,
+  "hero": 531,
+  "name": "Бениса",
+  "score": 34.9,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24918,
+  "hero": 549,
+  "name": "Марта",
+  "score": 32.2,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24918,
+  "hero": 554,
+  "name": "Станом",
+  "score": 23.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "сделка",
+   "проклятие:hiccup",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24918,
+  "hero": 598,
+  "name": "Егор",
+  "score": 22.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:bridge",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 614,
+  "name": "Марина",
+  "score": 51.4,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "сделка",
+   "исцеление",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24918,
+  "hero": 614,
+  "name": "Марина",
+  "score": 19.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 631,
+  "name": "Нестор",
+  "score": 19.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:seal",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 632,
+  "name": "Ларс",
+  "score": 24.3,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "проклятие:moon",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 661,
+  "name": "Никлас",
+  "score": 65.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls",
+   "подвиг:seal",
+   "подвиг:cleanse",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24918,
+  "hero": 671,
+  "name": "Горона",
+  "score": 41.2,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "своя душа",
+   "сделка",
+   "трон",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24918,
+  "hero": 678,
+  "name": "Келора",
+  "score": 50.2,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24918,
+  "hero": 682,
+  "name": "Яреда",
+  "score": 16.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 689,
+  "name": "Карест",
+  "score": 17.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 712,
+  "name": "Зарона",
+  "score": 17.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 719,
+  "name": "Рикета",
+  "score": 18.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "зелье",
+   "отказ",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 720,
+  "name": "Лариса",
+  "score": 41.4,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24918,
+  "hero": 759,
+  "name": "Малена",
+  "score": 19.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "плен",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 793,
+  "name": "Русора",
+  "score": 19.1,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "проклятие:moon",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24918,
+  "hero": 803,
+  "name": "Сарман",
+  "score": 32.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "проклятие:moon",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24918,
+  "hero": 805,
+  "name": "Гримом",
+  "score": 36.8,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "своя душа",
+   "подвиг:seal",
+   "подвиг:souls",
+   "подвиг:necromancer"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24918,
+  "hero": 838,
+  "name": "Дарест",
+  "score": 38.4,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "проклятие:moon",
+   "месть",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24918,
+  "hero": 847,
+  "name": "Курт",
+  "score": 19.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "предан",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24918,
+  "hero": 871,
+  "name": "Ольга",
+  "score": 16.4,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "выручил",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 2,
+  "name": "Грета",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 7,
+  "name": "Борн",
+  "score": 23.3,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "сделка",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24919,
+  "hero": 46,
+  "name": "Дина",
+  "score": 25.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "отказ",
+   "сделка",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 67,
+  "name": "Емельян",
+  "score": 41.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "выручил",
+   "подвиг:underworld",
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24919,
+  "hero": 82,
+  "name": "Ника",
+  "score": 20.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 108,
+  "name": "Желяна",
+  "score": 27.8,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "выручил",
+   "камень",
+   "проклятие:door"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24919,
+  "hero": 113,
+  "name": "Дарон",
+  "score": 22.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 190,
+  "name": "Варила",
+  "score": 22.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24919,
+  "hero": 270,
+  "name": "Марта",
+  "score": 20.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сделка",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 288,
+  "name": "Рита",
+  "score": 25.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "сделка",
+   "отказ",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 298,
+  "name": "Ида",
+  "score": 31.0,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "отказ",
+   "сделка",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 314,
+  "name": "Марина",
+  "score": 35.6,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "отказ",
+   "подвиг:underworld",
+   "сделка",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24919,
+  "hero": 340,
+  "name": "Ника",
+  "score": 21.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 367,
+  "name": "Раймонд",
+  "score": 22.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "отказ",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 392,
+  "name": "Карета",
+  "score": 17.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 416,
+  "name": "Харида",
+  "score": 18.0,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "свадьба",
+   "отказ",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 424,
+  "name": "Горона",
+  "score": 40.1,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:cleanse",
+   "исцеление",
+   "украли славу",
+   "подвиг:souls",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24919,
+  "hero": 457,
+  "name": "Русвин",
+  "score": 36.0,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "сокровище",
+   "открыл врата ада",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24919,
+  "hero": 463,
+  "name": "Гордан",
+  "score": 22.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 493,
+  "name": "Келик",
+  "score": 58.5,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "сделка",
+   "подвиг:cleanse",
+   "стал чудовищем:troll",
+   "подвиг:underworld",
+   "чудовище:ember",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24919,
+  "hero": 532,
+  "name": "Элдан",
+  "score": 19.8,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "побег",
+   "свадьба",
+   "подвиг:underworld"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 560,
+  "name": "Фарис",
+  "score": 35.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:underworld",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24919,
+  "hero": 566,
+  "name": "Ганс",
+  "score": 26.5,
+  "epic": true,
+  "end": "спасение",
+  "tags": [
+   "отказ",
+   "сделка",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 575,
+  "name": "Анита",
+  "score": 25.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "побег",
+   "свадьба",
+   "выручил",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 576,
+  "name": "Рита",
+  "score": 22.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 581,
+  "name": "Гык",
+  "score": 37.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "подвиг:souls",
+   "исцеление",
+   "чудовище:devil",
+   "украли славу",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24919,
+  "hero": 593,
+  "name": "Дина",
+  "score": 18.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 655,
+  "name": "Роберт",
+  "score": 30.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24919,
+  "hero": 692,
+  "name": "Раймонд",
+  "score": 28.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 692,
+  "name": "Раймонд",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 700,
+  "name": "Вериса",
+  "score": 18.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 704,
+  "name": "Дарон",
+  "score": 30.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:underworld",
+   "подвиг:necromancer",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24919,
+  "hero": 710,
+  "name": "Далвин",
+  "score": 35.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "увечье",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "убит",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24919,
+  "hero": 756,
+  "name": "Горида",
+  "score": 23.6,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "плен",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24919,
+  "hero": 763,
+  "name": "Роном",
+  "score": 26.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24919,
+  "hero": 770,
+  "name": "Дарор",
+  "score": 34.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:souls",
+   "плен",
+   "подвиг:underworld",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24919,
+  "hero": 780,
+  "name": "Ратан",
+  "score": 17.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24919,
+  "hero": 815,
+  "name": "Радяна",
+  "score": 22.8,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "увечье",
+   "свадьба",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24919,
+  "hero": 864,
+  "name": "Далвит",
+  "score": 23.3,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:underworld",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24919,
+  "hero": 958,
+  "name": "Адам",
+  "score": 30.6,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "плен",
+   "предал",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 74,
+  "name": "Ива",
+  "score": 22.4,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "чудовище:basilisk",
+   "стал чудовищем:basilisk",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 80,
+  "name": "Лиза",
+  "score": 74.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:underworld",
+   "подвиг:souls",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 24920,
+  "hero": 84,
+  "name": "Эмма",
+  "score": 22.0,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 91,
+  "name": "Брун",
+  "score": 23.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 95,
+  "name": "Антон",
+  "score": 33.4,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "украли славу",
+   "исцеление",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24920,
+  "hero": 154,
+  "name": "Бенеда",
+  "score": 39.8,
+  "epic": true,
+  "end": "отомстили за героя",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 179,
+  "name": "Галанд",
+  "score": 30.7,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "свадьба",
+   "проклятие:dread",
+   "плен",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 24920,
+  "hero": 200,
+  "name": "Эрора",
+  "score": 21.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "свадьба",
+   "выручил",
+   "проклятие:dread"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24920,
+  "hero": 286,
+  "name": "Лада",
+  "score": 36.4,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24920,
+  "hero": 299,
+  "name": "Ян",
+  "score": 26.1,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "своя душа",
+   "подвиг:underworld",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24920,
+  "hero": 314,
+  "name": "Ирина",
+  "score": 19.8,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "сделка",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 340,
+  "name": "Эльвира",
+  "score": 22.3,
+  "epic": false,
+  "end": "удар по близкому",
+  "tags": [
+   "побег",
+   "свадьба",
+   "проклятие:dread"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 347,
+  "name": "Оскар",
+  "score": 18.8,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "побег",
+   "свадьба",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 360,
+  "name": "Баряна",
+  "score": 40.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24920,
+  "hero": 360,
+  "name": "Баряна",
+  "score": 14.4,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "запрет родителей",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 382,
+  "name": "Келара",
+  "score": 33.8,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "подвиг:egg",
+   "отказ",
+   "сделка",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24920,
+  "hero": 384,
+  "name": "Гаруна",
+  "score": 18.3,
+  "epic": true,
+  "end": "исцеление",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "исцеление"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 439,
+  "name": "Рикид",
+  "score": 65.4,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:cleanse",
+   "своя душа",
+   "сделка",
+   "подвиг:souls",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 11
+ },
+ {
+  "seed": 24920,
+  "hero": 460,
+  "name": "Ронила",
+  "score": 42.8,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "завал",
+   "своя душа",
+   "оловянная корона",
+   "сделка",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 24920,
+  "hero": 471,
+  "name": "Далест",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 555,
+  "name": "Марта",
+  "score": 24.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24920,
+  "hero": 575,
+  "name": "Платон",
+  "score": 22.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24920,
+  "hero": 576,
+  "name": "Алла",
+  "score": 16.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "плен",
+   "увечье",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 607,
+  "name": "Ульяна",
+  "score": 22.5,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:cleanse",
+   "исцеление",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 658,
+  "name": "Дана",
+  "score": 26.8,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "своя душа",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 24920,
+  "hero": 690,
+  "name": "Арида",
+  "score": 18.9,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 694,
+  "name": "Келик",
+  "score": 32.6,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "подвиг:underworld",
+   "своя душа",
+   "подвиг:souls",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 24920,
+  "hero": 724,
+  "name": "Фарман",
+  "score": 20.2,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "проклятие:threshold",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 740,
+  "name": "Малуна",
+  "score": 18.1,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "любовь ушла",
+   "побег",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24920,
+  "hero": 781,
+  "name": "Фарета",
+  "score": 18.8,
+  "epic": false,
+  "end": "месть",
+  "tags": [
+   "выручил",
+   "увечье",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 24920,
+  "hero": 824,
+  "name": "Эрман",
+  "score": 48.2,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:underworld",
+   "подвиг:seal",
+   "своя душа",
+   "чудовище:ghoul",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 12
+ },
+ {
+  "seed": 24920,
+  "hero": 835,
+  "name": "Анита",
+  "score": 19.0,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "свадьба",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 3
+ },
+ {
+  "seed": 24920,
+  "hero": 882,
+  "name": "Рольф",
+  "score": 21.3,
+  "epic": true,
+  "end": "слава досталась другому",
+  "tags": [
+   "свадьба",
+   "подвиг:underworld",
+   "украли славу"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 961,
+  "name": "Гора",
+  "score": 18.6,
+  "epic": false,
+  "end": "свадьба",
+  "tags": [
+   "камень",
+   "любовь ушла",
+   "свадьба"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 1009,
+  "name": "Желиса",
+  "score": 21.8,
+  "epic": false,
+  "end": "отомстили за героя",
+  "tags": [
+   "плен",
+   "убит",
+   "отомстили за героя"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 24920,
+  "hero": 1104,
+  "name": "Желмир",
+  "score": 26.3,
+  "epic": true,
+  "end": "трон",
+  "tags": [
+   "отказ",
+   "подвиг:underworld",
+   "трон"
+  ],
+  "namesakes": false,
+  "cards": 4
+ }
+]
