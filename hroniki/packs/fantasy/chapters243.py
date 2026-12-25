@@ -204,7 +204,8 @@ class Life:
                 continue
             foe = tries[-1].b
             hurt = cause.b if cause.kind in ('kill', 'harm_choice') else 0
-            fate = next((x for x in self.kids[win.id] if x.kind in ('kill', 'spare', 'capture')), None)
+            # Исход именно этих двоих: в том же бою мог погибнуть и чужой помощник.
+            fate = next((x for x in self.kids[win.id] if x.kind in ('kill', 'spare', 'capture') and {x.a, x.b} == {self.h, foe}), None)
             if not fate or cause.a != foe or (hurt != self.h and not self.kin(self.h, hurt, tries[0].id)):
                 continue
             end = ('месть' if fate.kind == 'kill' and fate.a == self.h else

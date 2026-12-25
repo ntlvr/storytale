@@ -1,0 +1,97 @@
+"""Круг 24.3. Главы жизни с причинами: откуда у мирного человека сила и за что дрались.
+
+Зачем. PV о книгах 24.2: «он же плотник, как он так долго вывозил? прокачался?» и
+«почему сыроварка однорукая вообще в бою участвовала?» Журнал это знал: плотник
+Каром к тому времени стал паладином, а сыроварку Желару трижды грабила одна и та
+же женщина. Книга этого не говорила. Здесь добавлены недостающие главы и справки.
+
+Поток данных: журнал -> `Life(w).chapters(h)` (как в `chapters243`, плюс грабёж и
+то, что стало с героем после смерти) -> `weave244` -> `tell244.Teller`, который
+спрашивает `strength`, `fight`, `song` и `afterlife`.
+"""
+from .chapters243 import Life as Old
+
+# Кому не нужно объяснять, откуда умение драться.
+FIGHTERS = ('воин', 'воительница', 'рыцарь', 'стражник', 'стражница', 'всадник', 'всадница', 'наездник', 'наездница',
+            'охотник', 'охотница', 'лучник', 'лучница', 'маг', 'чародей', 'колдунья', 'волшебница', 'следопыт', 'следопытка')
+HOME = ('underworld', 'cleanse', 'bridge', 'egg', 'undying')
+OWN = ('сделка', 'своя душа', 'стал чудовищем')
+AFTER = 5       # лет после смерти: позже читатель героя уже забыл
+
+
+class Life(Old):
+    def chapters(self, h):
+        out = super().chapters(h)
+        out.extend(self.robbery())
+        for c in out:
+            # Сходить за душой матери, очистить поле от порчи, продать дьяволу смех
+            # ради сына — волшебная, но личная забота. Эпика начинается там, где
+            # войско, дракон, поход в ад за чужими душами или трон.
+            if c.key in OWN or c.key == 'подвиг' and c.d['feat'] in HOME:
+                c.epic = False
+        out.sort(key=lambda c: (c.a, c.z))
+        return out
+
+    def robbery(self):
+        """Героя ограбили, и он пошёл за своим (attack/recover). Прошлые грабежи — числом."""
+        raids = [e for e in self.mine if e.kind == 'rob' and e.b == self.h and self.human(e.a)]
+        for n, e in enumerate(raids):
+            goes = [x for x in self.mine if x.kind == 'attack' and x.why == 'recover' and x.a == self.h and x.b == e.a
+                    and self.ref(x, 'motive') is e]
+            if not goes:
+                continue
+            win = self.kid(goes[0], 'win')
+            won = bool(win) and win.delta['winner'] == self.h
+            yield self.ch('ограблен', [e, goes[0], win], [e.a], mass=1.5,
+                          d=dict(rob=e, go=goes[0], win=win, won=won, times=sum(x.a == e.a for x in raids[:n+1])))
+
+    # ---------- справки для рассказчика ----------
+    def strength(self, h, before):
+        """Последнее звание героя до события before (hero_promotion). None — его нет.
+
+        why — путь (knight, mage, hunter, paladin, barbarian, necromancer), delta.rank —
+        ступень 1–3, delta.origin — поступок, за который звание получено.
+        """
+        return next((e for e in reversed(self.of[h]) if e.id < before and e.kind == 'hero_promotion' and e.a == h), None)
+
+    def fight(self, e):
+        """Начало боя (attack), к которому относится измена, пленение или убийство."""
+        for tag in ('contest', 'blow', 'result'):
+            x = self.ref(e, tag)
+            if x and x.kind == 'attack':
+                return x
+            if x and x.kind == 'win':
+                return self.fight(x)
+        return None
+
+    def song(self, vow):
+        """Песня о чужом подвиге, после которой герой решился (legend_inspire)."""
+        call = self.ref(vow, 'cause')
+        song = self.ref(call, 'cause') if call and call.kind == 'epic_call' else None
+        return song if song and song.kind == 'legend_inspire' and song.why != 'epic_fail' else None
+
+    def afterlife(self, h):
+        """Мёртвого героя забрали в войско мертвецов не позже AFTER лет."""
+        end = self.died.get(h)
+        rise = next((e for e in self.of[h] if end and e.id > end.id and e.kind == 'dead_rise' and e.b == h), None)
+        return rise if rise and rise.day-end.day <= AFTER*360 else None
+
+    def odds(self, end):
+        """Во что герой оценил свои шансы перед боем (risk.expected, 0–1), который кончился событием end."""
+        start = self.fight(end)
+        risk = self.ref(start, 'risk') if start else None
+        return risk.delta.get('expected') if risk and risk.a == self.h else None
+
+    def scent(self, kill):
+        """Рана, на запах крови которой пришло чудовище (peril.wounded). None — пришло само."""
+        blow = self.ref(kill, 'blow')
+        hurt = blow.delta.get('wounded') if blow and blow.kind == 'peril' else 0
+        return self.L[hurt] if hurt else None
+
+    def freed(self, cell):
+        """Как герой вышел из плена cell (capture): ransom, release, free или его победа при побеге."""
+        for e in self.of[self.h]:
+            if e.id > cell.id and (e.kind in ('ransom', 'release', 'free') and e.delta.get('free') == self.h
+                                   or e.kind == 'win' and e.why == 'escape' and e.delta['winner'] == self.h):
+                return e
+        return None

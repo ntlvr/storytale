@@ -47,11 +47,12 @@ NEED = 3          # меньше этого глава только занима
 SAME = 1          # глав одного вида в книге: повторы и были жалобой PV
 
 
-def echo(x, y):
-    return max(ECHO.get((a, b), 0) for a in (x.key, x.tag) for b in (y.key, y.tag))
+def echo(x, y, more={}):
+    """Вес перевёртыша. more — добавочная таблица следующих кругов (`weave244.ECHO`)."""
+    return max(max(t.get((a, b), 0) for t in (ECHO, more)) for a in (x.key, x.tag) for b in (y.key, y.tag))
 
 
-def links(life, chapters):
+def links(life, chapters, more={}):
     """Веса связей между главами: {(i, j): (вес, почему)}, i раньше j."""
     roots = [life.roots(c.ids) for c in chapters]
     out = {}
@@ -65,7 +66,7 @@ def links(life, chapters):
         both = {p for p in x.cast & y.cast}
         if both:
             size, why = size+LINK, why+['тот же человек']
-        back = echo(x, y)
+        back = echo(x, y, more)
         if back:
             size, why = size+back, why+['перевёртыш']
         # Поднять могут любого мёртвого. Это ответ на прежнюю жизнь, только если

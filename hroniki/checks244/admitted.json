@@ -1,0 +1,1465 @@
+[
+ {
+  "seed": 25101,
+  "hero": 220,
+  "name": "Ронина",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25101,
+  "hero": 249,
+  "name": "Лисик",
+  "score": 79.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:tribute",
+   "чудовище:hoard",
+   "подвиг:necromancer",
+   "стал чудовищем:hoard",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 25101,
+  "hero": 338,
+  "name": "Ника",
+  "score": 34.9,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25101,
+  "hero": 413,
+  "name": "Тиранд",
+  "score": 25.5,
+  "epic": false,
+  "end": "расплата",
+  "tags": [
+   "отказ",
+   "оловянная корона",
+   "проклятие:bare",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25101,
+  "hero": 732,
+  "name": "Тормир",
+  "score": 72.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:necromancer",
+   "проклятие:moon",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25101,
+  "hero": 732,
+  "name": "Тормир",
+  "score": 34.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "подвиг:undying",
+   "проклятие:moon",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25102,
+  "hero": 325,
+  "name": "Ларс",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25102,
+  "hero": 675,
+  "name": "Тарина",
+  "score": 55.2,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25102,
+  "hero": 675,
+  "name": "Тарина",
+  "score": 50.9,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "свадьба",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "подвиг:undying",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25102,
+  "hero": 686,
+  "name": "Ариса",
+  "score": 64.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "сделка",
+   "подвиг:seal",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 25102,
+  "hero": 686,
+  "name": "Ариса",
+  "score": 38.2,
+  "epic": false,
+  "end": "месть",
+  "tags": [
+   "своя душа",
+   "сделка",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25102,
+  "hero": 755,
+  "name": "Беник",
+  "score": 21.8,
+  "epic": false,
+  "end": "цена подвига",
+  "tags": [
+   "месть",
+   "сделка",
+   "подвиг:underworld"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25103,
+  "hero": 74,
+  "name": "Ива",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25103,
+  "hero": 204,
+  "name": "Фарона",
+  "score": 48.1,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:troll",
+   "подвиг:undying",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25103,
+  "hero": 268,
+  "name": "Анна",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25103,
+  "hero": 275,
+  "name": "Гык",
+  "score": 34.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25103,
+  "hero": 701,
+  "name": "Ранеда",
+  "score": 39.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "стал чудовищем:spider",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25103,
+  "hero": 701,
+  "name": "Ранеда",
+  "score": 29.8,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "подвиг:undying",
+   "стал чудовищем:spider",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25103,
+  "hero": 947,
+  "name": "Адам",
+  "score": 45.4,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "своя душа",
+   "подвиг:necromancer",
+   "сделка",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 25104,
+  "hero": 153,
+  "name": "Горанд",
+  "score": 64.3,
+  "epic": true,
+  "end": "победа над чудовищем",
+  "tags": [
+   "подвиг:egg",
+   "подвиг:tribute",
+   "подвиг:necromancer",
+   "чудовище:hoard"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25104,
+  "hero": 578,
+  "name": "Годрик",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25105,
+  "hero": 23,
+  "name": "Егор",
+  "score": 29.0,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "плен",
+   "сделка",
+   "проклятие:dread",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 25105,
+  "hero": 45,
+  "name": "Карл",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25105,
+  "hero": 71,
+  "name": "Рудольф",
+  "score": 25.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "поднял мертвеца",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25105,
+  "hero": 190,
+  "name": "Гаруна",
+  "score": 57.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "подвиг:undying",
+   "плен",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25105,
+  "hero": 323,
+  "name": "Нестор",
+  "score": 32.8,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25105,
+  "hero": 497,
+  "name": "Яном",
+  "score": 36.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:tribute",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25105,
+  "hero": 710,
+  "name": "Желета",
+  "score": 39.7,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "поднял мертвеца",
+   "отказ",
+   "трон",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25105,
+  "hero": 800,
+  "name": "Горид",
+  "score": 54.6,
+  "epic": true,
+  "end": "убит",
+  "tags": [
+   "своя душа",
+   "сделка",
+   "подвиг:undying",
+   "подвиг:souls",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 25105,
+  "hero": 800,
+  "name": "Горид",
+  "score": 24.1,
+  "epic": false,
+  "end": "оловянная корона",
+  "tags": [
+   "своя душа",
+   "сделка",
+   "оловянная корона"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25106,
+  "hero": 47,
+  "name": "Дитрих",
+  "score": 45.6,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "проклятие:third",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25106,
+  "hero": 234,
+  "name": "Гареда",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25106,
+  "hero": 371,
+  "name": "Себастьян",
+  "score": 49.1,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "запрет родителей",
+   "открыл врата ада",
+   "украли славу",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 9
+ },
+ {
+  "seed": 25106,
+  "hero": 371,
+  "name": "Себастьян",
+  "score": 22.8,
+  "epic": false,
+  "end": "подвиг",
+  "tags": [
+   "запрет родителей",
+   "своя душа",
+   "подвиг:underworld"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25106,
+  "hero": 803,
+  "name": "Дорен",
+  "score": 35.1,
+  "epic": false,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 25106,
+  "hero": 812,
+  "name": "Дорид",
+  "score": 24.1,
+  "epic": false,
+  "end": "пощада",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "свадьба",
+   "месть"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25106,
+  "hero": 854,
+  "name": "Саванд",
+  "score": 19.3,
+  "epic": false,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "сделка",
+   "плен",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25107,
+  "hero": 149,
+  "name": "Тарин",
+  "score": 34.8,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "свадьба",
+   "подвиг:souls",
+   "подвиг:underworld",
+   "подвиг:necromancer"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25107,
+  "hero": 214,
+  "name": "Горида",
+  "score": 33.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25107,
+  "hero": 366,
+  "name": "Норена",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25108,
+  "hero": 110,
+  "name": "Желиса",
+  "score": 37.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25108,
+  "hero": 131,
+  "name": "Таран",
+  "score": 22.8,
+  "epic": false,
+  "end": "расплата",
+  "tags": [
+   "отказ",
+   "своя душа",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25108,
+  "hero": 285,
+  "name": "Рольф",
+  "score": 39.5,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "чудовище:troll",
+   "стал чудовищем:troll",
+   "подвиг:necromancer",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25108,
+  "hero": 744,
+  "name": "Бенара",
+  "score": 23.2,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "сделка",
+   "поднял мертвеца",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25109,
+  "hero": 62,
+  "name": "Злата",
+  "score": 44.3,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "подвиг:undying",
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25109,
+  "hero": 197,
+  "name": "Савдан",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25109,
+  "hero": 455,
+  "name": "Зорик",
+  "score": 22.8,
+  "epic": false,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "сделка",
+   "зелье",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25109,
+  "hero": 492,
+  "name": "Рава",
+  "score": 50.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25110,
+  "hero": 34,
+  "name": "Роза",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25110,
+  "hero": 89,
+  "name": "Фрол",
+  "score": 52.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25110,
+  "hero": 296,
+  "name": "Эльза",
+  "score": 53.7,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25110,
+  "hero": 319,
+  "name": "Мартин",
+  "score": 44.8,
+  "epic": true,
+  "end": "гибнет на подвиге",
+  "tags": [
+   "сокровище",
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25110,
+  "hero": 630,
+  "name": "Ханс",
+  "score": 25.0,
+  "epic": false,
+  "end": "расплата",
+  "tags": [
+   "отказ",
+   "оловянная корона",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 25110,
+  "hero": 814,
+  "name": "Яном",
+  "score": 25.3,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "стал чудовищем:spider",
+   "подвиг:undying",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 25111,
+  "hero": 37,
+  "name": "Влас",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25111,
+  "hero": 303,
+  "name": "Влас",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25111,
+  "hero": 719,
+  "name": "Верман",
+  "score": 38.9,
+  "epic": false,
+  "end": "расплата",
+  "tags": [
+   "завал",
+   "своя душа",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25111,
+  "hero": 823,
+  "name": "Тарида",
+  "score": 46.2,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "сделка",
+   "подвиг:seal",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25112,
+  "hero": 133,
+  "name": "Эрвит",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25113,
+  "hero": 70,
+  "name": "Нора",
+  "score": 30.7,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25113,
+  "hero": 77,
+  "name": "Данил",
+  "score": 18.4,
+  "epic": false,
+  "end": "слуга после смерти",
+  "tags": [
+   "поднял мертвеца",
+   "предал",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25113,
+  "hero": 91,
+  "name": "Брун",
+  "score": 27.1,
+  "epic": false,
+  "end": "отпустил мертвеца",
+  "tags": [
+   "свадьба",
+   "своя душа",
+   "сделка",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25113,
+  "hero": 116,
+  "name": "Ранета",
+  "score": 27.6,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25113,
+  "hero": 188,
+  "name": "Торяна",
+  "score": 20.6,
+  "epic": false,
+  "end": "не отпустил мертвеца",
+  "tags": [
+   "сделка",
+   "своя душа",
+   "поднял мертвеца"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25113,
+  "hero": 200,
+  "name": "Роняна",
+  "score": 37.9,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:tribute",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25113,
+  "hero": 387,
+  "name": "Каранд",
+  "score": 33.9,
+  "epic": false,
+  "end": "расплата",
+  "tags": [
+   "своя душа",
+   "свадьба",
+   "месть",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25113,
+  "hero": 407,
+  "name": "Яном",
+  "score": 56.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:tribute",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25113,
+  "hero": 485,
+  "name": "Галид",
+  "score": 39.8,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:necromancer",
+   "подвиг:souls",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25114,
+  "hero": 132,
+  "name": "Ларона",
+  "score": 45.9,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "чума",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25114,
+  "hero": 212,
+  "name": "Дарена",
+  "score": 51.7,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "подвиг:undying",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25115,
+  "hero": 240,
+  "name": "Миряна",
+  "score": 36.3,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25115,
+  "hero": 417,
+  "name": "Орест",
+  "score": 32.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25115,
+  "hero": 434,
+  "name": "Желила",
+  "score": 36.9,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25115,
+  "hero": 554,
+  "name": "Инга",
+  "score": 70.1,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "открыл врата ада",
+   "подвиг:seal",
+   "своя душа",
+   "подвиг:souls",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 25115,
+  "hero": 554,
+  "name": "Инга",
+  "score": 27.1,
+  "epic": false,
+  "end": "расплата",
+  "tags": [
+   "свадьба",
+   "своя душа",
+   "подвиг:underworld",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25115,
+  "hero": 687,
+  "name": "Себастьян",
+  "score": 31.8,
+  "epic": false,
+  "end": "оловянная корона",
+  "tags": [
+   "отказ",
+   "сделка",
+   "оловянная корона"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 25116,
+  "hero": 44,
+  "name": "Ульяна",
+  "score": 28.3,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25116,
+  "hero": 216,
+  "name": "Тирила",
+  "score": 21.1,
+  "epic": false,
+  "end": "спасение",
+  "tags": [
+   "зелье",
+   "проклятие:moon",
+   "выручил"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25116,
+  "hero": 249,
+  "name": "Ронвин",
+  "score": 50.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:souls",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25116,
+  "hero": 266,
+  "name": "Лиана",
+  "score": 41.3,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25116,
+  "hero": 728,
+  "name": "Фарор",
+  "score": 54.6,
+  "epic": true,
+  "end": "подвиг",
+  "tags": [
+   "своя душа",
+   "подвиг:necromancer",
+   "открыл врата ада",
+   "подвиг:souls"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25117,
+  "hero": 342,
+  "name": "Эмма",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25117,
+  "hero": 813,
+  "name": "Мирена",
+  "score": 44.6,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25118,
+  "hero": 260,
+  "name": "Вариса",
+  "score": 50.7,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25118,
+  "hero": 268,
+  "name": "Анна",
+  "score": 53.1,
+  "epic": true,
+  "end": "цена подвига",
+  "tags": [
+   "сделка",
+   "подвиг:necromancer",
+   "открыл врата ада",
+   "подвиг:souls",
+   "подвиг:seal"
+  ],
+  "namesakes": false,
+  "cards": 10
+ },
+ {
+  "seed": 25118,
+  "hero": 412,
+  "name": "Торона",
+  "score": 41.3,
+  "epic": true,
+  "end": "расплата",
+  "tags": [
+   "открыл врата ада",
+   "своя душа",
+   "подвиг:seal",
+   "сделка"
+  ],
+  "namesakes": false,
+  "cards": 7
+ },
+ {
+  "seed": 25118,
+  "hero": 530,
+  "name": "Верен",
+  "score": 36.0,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 25119,
+  "hero": 240,
+  "name": "Норета",
+  "score": 52.4,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "поднял мертвеца",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 8
+ },
+ {
+  "seed": 25119,
+  "hero": 344,
+  "name": "Эмма",
+  "score": 35.9,
+  "epic": false,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:undying",
+   "чудовище:spider",
+   "стал чудовищем:spider",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25119,
+  "hero": 456,
+  "name": "Желета",
+  "score": 63.1,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "стал чудовищем:basilisk",
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25119,
+  "hero": 601,
+  "name": "Олаф",
+  "score": 32.5,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:souls",
+   "подвиг:necromancer",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 6
+ },
+ {
+  "seed": 25119,
+  "hero": 625,
+  "name": "Ирма",
+  "score": 36.0,
+  "epic": true,
+  "end": "слуга после смерти",
+  "tags": [
+   "подвиг:necromancer",
+   "убит",
+   "поднят из могилы"
+  ],
+  "namesakes": false,
+  "cards": 4
+ },
+ {
+  "seed": 25120,
+  "hero": 144,
+  "name": "Ярона",
+  "score": 31.8,
+  "epic": true,
+  "end": "своя смерть",
+  "tags": [
+   "великий некромант",
+   "стал личом",
+   "своя смерть"
+  ],
+  "namesakes": false,
+  "cards": 5
+ },
+ {
+  "seed": 25120,
+  "hero": 615,
+  "name": "Роберт",
+  "score": 35.7,
+  "epic": false,
+  "end": "убит",
+  "tags": [
+   "выручил",
+   "подвиг:undying",
+   "подвиг:underworld",
+   "убит"
+  ],
+  "namesakes": false,
+  "cards": 7
+ }
+]
