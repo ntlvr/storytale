@@ -1,0 +1,817 @@
+diff --git a/bench_round13.py b/bench_round13.py
+new file mode 100644
+--- /dev/null
++++ b/bench_round13.py
+@@ -0,0 +1,86 @@
++"""Столетние миры круга 13. Каждый замер в новом процессе, без записи книг."""
++import argparse
++from functools import partial
++from engine.batch import run_worlds
++import gc
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++from time import perf_counter, process_time
++
++
++def sample(seed, freeze):
++    from chapters import world_type
++    from run import digest
++    cls = world_type(13)
++    gc.collect()
++    spent = [0., 0., 0.]
++    calls = [0, 0, 0]
++    start_gc = 0.
++    def watch(phase, info):
++        nonlocal start_gc
++        if phase == "start":
++            start_gc = perf_counter()
++        else:
++            g = info["generation"]
++            spent[g] += perf_counter() - start_gc
++            calls[g] += 1
++    gc.callbacks.append(watch)
++    start = perf_counter()
++    cpu = process_time()
++    try:
++        w = cls(seed)
++        if freeze:
++            gc.freeze()
++        w.run()
++        elapsed = perf_counter()-start
++        cpu = process_time()-cpu
++    finally:
++        gc.callbacks.remove(watch)
++        if freeze:
++            gc.unfreeze()
++    return dict(seed=seed, pid=os.getpid(), seconds=round(elapsed,4), cpu=round(cpu,4),
++                gc_seconds=[round(t,5) for t in spent], gc_calls=calls,
++                events=len(w.log)-1, books=len(w.arcs), sha256=digest(w))
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--seeds", nargs="+", type=int, default=[1,314159,11])
++    parser.add_argument("--jobs", type=int, default=1)
++    parser.add_argument("--freeze", action="store_true")
++    parser.add_argument("--worker", type=int, help=argparse.SUPPRESS)
++    parser.add_argument("--output", type=Path)
++    parser.add_argument("--compare", type=Path)
++    args = parser.parse_args()
++    if args.worker is not None:
++        print(json.dumps(sample(args.worker,args.freeze)))
++        return
++    def measure(seed):
++        cmd = [sys.executable, __file__, "--worker", str(seed)]
++        if args.freeze:
++            cmd.append("--freeze")
++        return json.loads(subprocess.check_output(cmd))
++    start = perf_counter()
++    if args.jobs > 1:
++        rows = run_worlds(partial(sample, freeze=args.freeze), args.seeds, jobs=args.jobs)
++    else:
++        rows = [measure(seed) for seed in args.seeds]
++    result = dict(python=sys.version.split()[0], jobs=args.jobs, freeze=args.freeze,
++                  wall_with_digest=round(perf_counter()-start,4), samples=rows)
++    text = json.dumps(result,indent=2)
++    print(text)
++    if args.output:
++        args.output.write_text(text+"\n", encoding="utf8")
++    if args.compare:
++        previous = json.loads(args.compare.read_text(encoding="utf8"))["samples"]
++        expected = {r["seed"]:r["sha256"] for r in previous}
++        for row in rows:
++            if expected[row["seed"]] != row["sha256"]:
++                raise SystemExit(f"Journal differs for {row['seed']}")
++
++
++if __name__ == "__main__":
++    main()
+--- a/craft_run.py
++++ b/craft_run.py
+@@ -205,55 +205,64 @@
+                 herd=sum(x.alive and x.beast=='herd' for x in w.p.values()),sha256=digest(w))
+ 
+ 
+-def main():
++def run_seed(seed):
+     from chapters import world_type
+     from cycles import save
+-    current=world_type(13)
++    if hasattr(sys.stdout,'reconfigure'):
++        sys.stdout.reconfigure(encoding='utf-8')
++    start=perf_counter()
++    w=world_type(13)(seed).run()
++    elapsed=perf_counter()-start
++    r=TradeReader(w)
++    normal=search(w,r)
++    audit(w,normal)
++    inspect(w,r)
++    save(w,r,normal,OUT/"biographies")
++    result=stats(w,r,elapsed)
++    result['market']=measures(w)
++    result['travel']=summary(w)
++    result['information']=information(w)
++    result['beasts']=beast_report.stats(w)
++    write(f'adventures-{seed}.txt',beast_report.books(w,r))
++    write(f'beasts-{seed}.tsv',beast_report.ledger(w,r))
++    write(f'news-{seed}.txt',consequences(w,r))
++    write(f'post-{seed}.tsv',dispatches(w,r))
++    write(f'roads-{seed}.tsv',roads(w,r))
++    write(f'shipments-{seed}.tsv',shipments(w,r))
++    write(f'rescues-{seed}.txt',rescues(w,r))
++    write(f'market-{seed}.txt',report(w,r,result['market']))
++    write(f'equipment-{seed}.tsv',outfitted(w,r))
++    write(f'crowns-{seed}.tsv',crowns(w,r))
++    write(f'battles-{seed}.txt',battles(w,r))
++    if seed!=1:
++        write(f'conflicts-{seed}.txt',books(r))
++    print(seed,result['events'],result['horns'],result['changes'])
++    if seed==1:
++        write('20.txt',shelf(normal[0]))
++        write('conflicts.txt',books(r))
++        write('lineages.txt',proof(w,r))
++        write('journal.jsonl',raw(w))
++        write('lots.jsonl',(encode(asdict(t)) for t in w.goods.values()))
++        write('people.tsv',['ID\tИмя\tРемесло\tНарод\tМастерство\tНавык\tСмены\tСмерть']+[
++            f'{i}\t{r.names[i]}\t{r.role(i,0)}\t{w.d.PEOPLES[x.career.folk][0]}\t{x.career.rank}\t'
++            f'{w.d.LABELS[x.career.trade]}\t{x.career.shifts}\t{x.death}' for i,x in w.p.items() if not x.beast])
++    return result
++
++
++def main():
++    import argparse
++    from chapters import world_type
++    from engine.batch import run_worlds
++    parser=argparse.ArgumentParser()
++    parser.add_argument('--jobs',type=int,default=3)
++    args=parser.parse_args()
+     if hasattr(sys.stdout,'reconfigure'):
+         sys.stdout.reconfigure(encoding='utf-8')
+     OUT.mkdir(exist_ok=True)
+     units()
+-    summaries=[]
+-    for seed in (1,2,3):
+-        start=perf_counter()
+-        w=current(seed).run()
+-        elapsed=perf_counter()-start
+-        r=TradeReader(w)
+-        normal=search(w,r)
+-        audit(w,normal)
+-        inspect(w,r)
+-        save(w,r,normal,OUT/"biographies")
+-        result=stats(w,r,elapsed)
+-        result['market']=measures(w)
+-        result['travel']=summary(w)
+-        result['information']=information(w)
+-        result['beasts']=beast_report.stats(w)
+-        write(f'adventures-{seed}.txt',beast_report.books(w,r))
+-        write(f'beasts-{seed}.tsv',beast_report.ledger(w,r))
+-        write(f'news-{seed}.txt',consequences(w,r))
+-        write(f'post-{seed}.tsv',dispatches(w,r))
+-        write(f'roads-{seed}.tsv',roads(w,r))
+-        write(f'shipments-{seed}.tsv',shipments(w,r))
+-        write(f'rescues-{seed}.txt',rescues(w,r))
+-        write(f'market-{seed}.txt',report(w,r,result['market']))
+-        write(f'equipment-{seed}.tsv',outfitted(w,r))
+-        write(f'crowns-{seed}.tsv',crowns(w,r))
+-        write(f'battles-{seed}.txt',battles(w,r))
+-        if seed!=1:
+-            write(f'conflicts-{seed}.txt',books(r))
+-        summaries.append(result)
+-        print(seed,result['events'],result['horns'],result['changes'])
+-        if seed==1:
+-            write('20.txt',shelf(normal[0]))
+-            write('conflicts.txt',books(r))
+-            write('lineages.txt',proof(w,r))
+-            write('journal.jsonl',raw(w))
+-            write('lots.jsonl',(encode(asdict(t)) for t in w.goods.values()))
+-            write('people.tsv',['ID\tИмя\tРемесло\tНарод\tМастерство\tНавык\tСмены\tСмерть']+[
+-                f'{i}\t{r.names[i]}\t{r.role(i,0)}\t{w.d.PEOPLES[x.career.folk][0]}\t{x.career.rank}\t'
+-                f'{w.d.LABELS[x.career.trade]}\t{x.career.shifts}\t{x.death}' for i,x in w.p.items() if not x.beast])
++    summaries=run_worlds(run_seed,(1,2,3),jobs=args.jobs)
+     write('stats.json',[json.dumps(summaries,ensure_ascii=False,indent=2)])
+-    repeat=current(1).run()
++    repeat=world_type(13)(1).run()
+     assert digest(repeat)==summaries[0]['sha256']
+     assert (OUT/'conflicts.txt').read_text(encoding='utf-8')=='\n'.join(books(TradeReader(repeat)))+'\n'
+     print('Проверки прошли. Журнал и карточки споров при повторе совпали.')
+--- a/cycles.py
++++ b/cycles.py
+@@ -3,7 +3,8 @@
+ from collections import Counter
+ import argparse
+ import json
+-import gc
++from functools import partial
++from engine.batch import run_worlds
+ import re
+ from chapters import world_type,extensions
+ from dataclasses import asdict
+@@ -113,11 +114,14 @@
+     save(w,r,old)
+ 
+ 
++def run_seed(seed, *, stage):
++    # Класс круга создаётся динамически и не передаётся между процессами.
++    simulate(world_type(stage),seed)
++
++
+ if __name__=='__main__':
+     cli=argparse.ArgumentParser()
+     cli.add_argument('round',type=int,choices=range(1,14))
+-    stage=cli.parse_args().round
+-    cls=world_type(stage)
+-    for seed in SEEDS:
+-        simulate(cls,seed)
+-        gc.collect()
++    cli.add_argument('--jobs',type=int,default=2)
++    args=cli.parse_args()
++    run_worlds(partial(run_seed,stage=args.round),SEEDS,jobs=args.jobs)
+diff --git a/engine/batch.py b/engine/batch.py
+new file mode 100644
+--- /dev/null
++++ b/engine/batch.py
+@@ -0,0 +1,20 @@
++"""Один процесс на мир. В родительский процесс возвращаются только итоги."""
++from concurrent.futures import ProcessPoolExecutor
++from multiprocessing import get_context
++import os
++
++
++def run_worlds(worker, seeds, *, jobs=3):
++    seeds = tuple(seeds)
++    if not seeds:
++        return []
++    if len(set(seeds)) != len(seeds):
++        raise ValueError("Для параллельной записи нужны разные зёрна")
++    if jobs < 1:
++        raise ValueError("Количество процессов должно быть положительным")
++    count = min(jobs, len(seeds), os.cpu_count() or 1)
++    if count == 1:
++        return [worker(seed) for seed in seeds]
++    with ProcessPoolExecutor(max_workers=count, mp_context=get_context("spawn"),
++                             max_tasks_per_child=1) as pool:
++        return list(pool.map(worker, seeds))
+--- a/engine/runtime.py
++++ b/engine/runtime.py
+@@ -64,7 +64,7 @@
+         refs = dict(refs or {})
+         if loc is None:
+             loc = self.p[a or b].home
+-        if any(not 0 < j < n for j in refs):
++        if refs and (min(refs) <= 0 or max(refs) >= n):
+             raise ValueError("Ссылка на отсутствующее событие")
+         self.log.append(Event(n, self.t, loc, k, a, b, c, why, refs, delta, list(many)))
+         if self.daily_log:
+@@ -73,8 +73,9 @@
+         return n
+ 
+     def begin_goal(self,x,k,b,c,n,val):
+-        if any(g.key==k and g.b==b and g.c==c and not (g.cancelled or g.end) for g in x.goals):
+-            return
++        for g in x.goals:
++            if g.key==k and g.b==b and g.c==c and not (g.cancelled or g.end):
++                return
+         g=Goal(x.id,k,b,c,n,x.level,val)
+         x.goals.append(g)
+         self.goals.append(g)
+@@ -86,9 +87,11 @@
+ 
+     def kin(self,x):
+         # Порядок важен при равных правах. set не управляет случайным выбором.
+-        sib=[i for p in x.parents for i in self.p[p].children]
+-        return list(dict.fromkeys(i for i in [x.spouse,*x.children,*x.parents,*sib]
+-                                 if i and i!=x.id and self.p[i].alive))
++        p,me=self.p,x.id
++        order=[x.spouse,*x.children,*x.parents]
++        for j in x.parents:
++            order.extend(p[j].children)
++        return [i for i in dict.fromkeys(order) if i and i!=me and p[i].alive]
+ 
+     def schedule(self,days,callback,*args):
+         assert days>0
+--- a/market_check.py
++++ b/market_check.py
+@@ -9,21 +9,30 @@
+ from craft_run import TradeReader, inspect, search, audit, measures, OUT
+ 
+ 
++def run_seed(seed):
++    w=world_type(7)(seed).run()
++    r=TradeReader(w)
++    inspect(w,r)
++    audit(w,search(w,r))
++    m=measures(w)
++    assert m['preserved']==m['forged']
++    (OUT/f'market-sample-{seed}.json').write_text(json.dumps(m,indent=2),encoding='utf-8')
++    sales=list(e.delta['price'] for e in w.log[1:] if e.kind=='sale' and e.why=='arm')
++    row=dict(seed=seed,travel=summary(w),information=information(w),beasts=beast_report.stats(w),**m)
++    print(seed,m['forged'],m['cached'],m['found'],flush=True)
++    return row,sales
++
++
+ def main():
++    import argparse
++    from engine.batch import run_worlds
++    parser=argparse.ArgumentParser()
++    parser.add_argument('--jobs',type=int,default=3)
++    args=parser.parse_args()
+     OUT.mkdir(exist_ok=True)
+-    report=[]
+-    sales=[]
+-    for seed in (*range(1,14),314159):
+-        w=world_type(7)(seed).run()
+-        r=TradeReader(w)
+-        inspect(w,r)
+-        audit(w,search(w,r))
+-        m=measures(w)
+-        assert m['preserved']==m['forged']
+-        (OUT/f'market-sample-{seed}.json').write_text(json.dumps(m,indent=2),encoding='utf-8')
+-        sales.extend(e.delta['price'] for e in w.log[1:] if e.kind=='sale' and e.why=='arm')
+-        report.append(dict(seed=seed,travel=summary(w),information=information(w),beasts=beast_report.stats(w),**m))
+-        print(seed,m['forged'],m['cached'],m['found'],flush=True)
++    samples=run_worlds(run_seed,(*range(1,14),314159),jobs=args.jobs)
++    report=[r for r,_ in samples]
++    sales=[price for _,prices in samples for price in prices]
+     print('forged',sum(m['forged'] for m in report),'histogram',Counter(m['forged'] for m in report))
+     if sales:
+         print('prices',min(sales),median(sales),max(sales))
+--- a/packs/fantasy/arcana.py
++++ b/packs/fantasy/arcana.py
+@@ -36,12 +36,11 @@
+         self.spirits_by_site=defaultdict(list)
+         super().__init__(seed,**kw)
+ 
+-    def record(self,*args,**kw):
+-        n=super().record(*args,**kw)
+-        e=self.log[n]
+-        if e.kind in ('restless','fiend','gate_open','attack','breach','peril'):
+-            self.last_alarm[e.loc]=n
+-        return n
++    record_kinds = {'restless','fiend','gate_open','attack','breach','peril'}
++
++    def after_record(self, e):
++        n = e.id
++        self.last_alarm[e.loc] = n
+ 
+     def local(self,x,loc):
+         return x.alive and x.home==loc and not x.prisoner and self.present(x.id)
+@@ -271,6 +270,7 @@
+         base={'forge':{'heat':2}} if loc in self.d.STATIONS['forging'] else {}
+         plans=options(needs,sources,base)
+         bids=[]
++        families={}
+         for need,group,p in plans:
+             if any(o.kind=='grave' and any(other.worker==o.owner or
+                     (other!=o and other.owner==o.owner) for other in group) for o in group):
+@@ -288,7 +288,9 @@
+                         score+=18
+                     if x.food and need.job in ('farm','feed'):
+                         score+=16
+-                    if need.target and (need.target==x.id or need.target in self.kin(x)):
++                    if x.id not in families:
++                        families[x.id]=set(self.kin(x))
++                    if need.target and (need.target==x.id or need.target in families[x.id]):
+                         score+=8
+                     if need.job=='guard':
+                         score+=x.traits[0]
+--- a/packs/fantasy/arts.py
++++ b/packs/fantasy/arts.py
+@@ -82,7 +82,13 @@
+ 
+ 
+ def fits(job,powers):
+-    return any(all(powers.get(prop,0)>=n for prop,n in rule.items()) for rule in RECIPES[job])
++    for rule in RECIPES[job]:
++        for prop,n in rule.items():
++            if powers.get(prop,0)<n:
++                break
++        else:
++            return True
++    return False
+ 
+ 
+ def options(needs,offers,base=None):
+--- a/packs/fantasy/bonds.py
++++ b/packs/fantasy/bonds.py
+@@ -62,7 +62,9 @@
+     def kin(self,x):
+         family=super().kin(x)
+         for table in (self.guards_of,self.dependents):
+-            family.extend(i for i in table.get(x.id,()) if i not in family and self.p[i].alive)
++            extra=table.get(x.id)
++            if extra:
++                family.extend([i for i in extra if i not in family and self.p[i].alive])
+         return family
+ 
+     def feel(self,i,j,kind,amount,source):
+@@ -106,11 +108,11 @@
+                     score+=self.regard(x.id,g.c)
+             yield score,act,b,goal
+ 
+-    def record(self,*args,**kwargs):
+-        n=super().record(*args,**kwargs)
+-        if self.log[n].kind in NOTICES:
+-            self.impressions_due.append(n)
+-        return n
++    record_kinds = NOTICES
++
++    def after_record(self, e):
++        n = e.id
++        self.impressions_due.append(n)
+ 
+     def family_weight(self,x,j):
+         return (x.values['family']//2+x.traits[1]*4+3*self.regard(x.id,j)
+--- a/packs/fantasy/consequences.py
++++ b/packs/fantasy/consequences.py
+@@ -53,9 +53,11 @@
+             leader.history.append(n)
+         return n
+ 
+-    def record(self,*args,**kwargs):
+-        n=super().record(*args,**kwargs)
+-        e=self.log[n]
++    record_kinds = INJURY | CRIMES | {'attack','peril','need','last_coin','delay',
++                                        'no_trip','decline'}
++
++    def after_record(self, e):
++        n = e.id
+         if (e.kind in INJURY or e.kind in CRIMES or
+             e.kind=='attack' and e.delta.get('treason') or
+             e.kind=='peril' and e.b and e.why in ('bite','sleep','stone') or
+@@ -64,7 +66,6 @@
+             e.kind=='no_trip' and e.delta.get('reason')=='supplies' or
+             e.kind=='decline' and e.delta.get('blocked') and not e.delta.get('veto')):
+             self._incidents.append(n)
+-        return n
+ 
+     def _incidents_due(self):
+         batch,self._incidents=self._incidents,[]
+--- a/packs/fantasy/decisions.py
++++ b/packs/fantasy/decisions.py
+@@ -117,12 +117,13 @@
+             base-=32*(odd=='mercy')
+         if k in ('borrow','repay'):
+             base+=20*(x.fear=='ruin')
++        kin=set(self.kin(x)) if k in ('family','rich','repay','glory') else ()
+         def option(score,action,dst=b):
+             return base+score+r.randrange(14),action,dst,g
+         if k=='family':
+             # Супруги и близкая родня исключены. Смотрим и соседние места.
+             candidates=[y for y in near if y.female!=x.female and not y.spouse
+-                        and y.id not in self.kin(x) and self.t-y.born>=64
++                        and y.id not in kin and self.t-y.born>=64
+                         and abs(x.born-y.born)<72 and not set(x.parents).intersection(y.parents)]
+             if candidates:
+                 yield option(5,'marry',max(candidates,key=lambda y:y.money*greedy+10*y.skills[2]).id)
+@@ -155,14 +156,14 @@
+                 yield option(25,'settle' if k=='repay' else 'land')
+             else:
+                 yield option(8-brave,'work')
+-                victims=[y for y in near if y.money>=4 and y.id not in self.kin(x) and y.id!=b]
++                victims=[y for y in near if y.money>=4 and y.id not in kin and y.id!=b]
+                 if victims:
+                     victim=max(victims,key=lambda y:y.money)
+                     yield option(2*brave+greedy-loyal*2-16*(x.fear=='death')-15*(odd=='mercy'),'rob',victim.id)
+                 if k=='repay' and b in x.enemies:
+                     yield option(vengeful*3-loyal,'betray')
+         elif k=='glory':
+-            foes=[y for y in near if y.id not in self.kin(x)]
++            foes=[y for y in near if y.id not in kin]
+             if foes:
+                 yield option(brave,'duel',max(foes,key=lambda y:y.skills[2]).id)
+         else:
+--- a/packs/fantasy/epics.py
++++ b/packs/fantasy/epics.py
+@@ -71,12 +71,11 @@
+         self.nest=self.p[self.wyrm].home
+         self.giant=next(i for i in self.beasts if self.p[i].beast=='frost')
+ 
+-    def record(self,*args,**kw):
+-        n=super().record(*args,**kw)
+-        e=self.log[n]
+-        if e.kind in ('vault_open','pact','kill','peril','natural','heirloom','relic_found'):
+-            self.epic_queue.append(n)
+-        return n
++    record_kinds = {'vault_open','pact','kill','peril','natural','heirloom','relic_found'}
++
++    def after_record(self, e):
++        n = e.id
++        self.epic_queue.append(n)
+ 
+     def strength(self,x):
+         return (super().strength(x)+(min(len(self.legion),18) if x.id==self.lord else 0)
+--- a/packs/fantasy/heroes.py
++++ b/packs/fantasy/heroes.py
+@@ -99,9 +99,10 @@
+             a.history.append(n)
+         return n
+ 
+-    def record(self,*args,**kw):
+-        n=super().record(*args,**kw)
+-        e=self.log[n]
++    record_kinds = TRAINING | {'win'}
++
++    def after_record(self, e):
++        n = e.id
+         if e.kind=='win':
+             for hit in e.delta.get('hits',()):
+                 h=self.p[hit['actor']].hero
+@@ -112,7 +113,6 @@
+             x=self.p.get(e.b if e.kind=='cleanse' else e.a)
+             if x and not x.beast and x.alive and self.t-x.born>=52:
+                 self._hero_deed(x,e)
+-        return n
+ 
+     def _hero_deed(self,x,e):
+         h=x.hero
+--- a/packs/fantasy/kinship.py
++++ b/packs/fantasy/kinship.py
+@@ -93,10 +93,10 @@
+             return
+         if not self.adult(x) or x.spouse:
+             return
+-        candidates=[y for y in near if not y.spouse and self.adult(y) and self.present(y.id)
++        candidates=[y for y in near if (not g.b or y.id==g.b) and not y.spouse and self.adult(y) and self.present(y.id)
+                     and (x.id,y.id) not in self.rejected and (y.id,x.id) not in self.rejected
+-                    and self.unrelated(x,y) and (not g.b or y.id==g.b)
+-                    and (y.female!=x.female or self.loves.get(x.id,(0,))[0]==y.id)]
++                    and (y.female!=x.female or self.loves.get(x.id,(0,))[0]==y.id)
++                    and self.unrelated(x,y)]
+         for y in candidates:
+             wealth=min(45,y.money//max(1,self.d.JOB_PAY))*x.traits[2]//9
+             score=self.regard(x.id,y.id)+wealth+y.charm//4-self.distance(x,y.home)*5
+--- a/packs/fantasy/laws.py
++++ b/packs/fantasy/laws.py
+@@ -30,9 +30,10 @@
+             arc.history.append(n)
+         return n
+ 
+-    def record(self,*args,**kw):
+-        n=super().record(*args,**kw)
+-        e=self.log[n]
++    record_kinds = {'broken_word','legend_stolen','unbound'}
++
++    def after_record(self, e):
++        n = e.id
+         if e.kind=='broken_word' and self.p[e.a].alive:
+             promise=e.delta['promise']
+             m=self.law_note('law_weight',e.a,e.b,n,refs={promise:'promise'},
+@@ -43,7 +44,6 @@
+         elif e.kind=='unbound':
+             if e.b in self.law_strikes:
+                 e.refs[self.law_strikes.pop(e.b)]='strike'
+-        return n
+ 
+     def mode(self,x,action):
+         mode=super().mode(x,action)
+--- a/packs/fantasy/legends.py
++++ b/packs/fantasy/legends.py
+@@ -50,14 +50,14 @@
+         bonus=.09*(y.id in x.admirers)-.12*(y.id in x.jeers)
+         return min(.96,max(.01,base+bonus))
+ 
+-    def record(self,*args,**kwargs):
+-        n=super().record(*args,**kwargs)
+-        e=self.log[n]
++    record_kinds = DEEDS | {'arrive'}
++
++    def after_record(self, e):
++        n = e.id
+         if e.kind in DEEDS:
+             self.witness_song(e)
+         elif e.kind=='arrive' and e.why=='recital':
+             self.perform(self.p[e.a])
+-        return n
+ 
+     def witness_song(self,e):
+         """Песня начинается с человека поблизости, пока участники ещё здесь."""
+--- a/packs/fantasy/lives.py
++++ b/packs/fantasy/lives.py
+@@ -63,7 +63,10 @@
+         return min(.96,max(.02,p+bonus))
+ 
+     def ruler(self,i):
+-        return any(group.ruler==i for group in self.g.values())
++        for group in self.g.values():
++            if group.ruler==i:
++                return True
++        return False
+ 
+     def allow_support(self,z,x,y,attack):
+         return not (z.simple and ((self.log[attack].a==x.id and self.ruler(y.id)) or
+@@ -82,9 +85,10 @@
+             return
+         return super().fight(x,y,g,act,refs)
+ 
+-    def record(self,*args,**kwargs):
+-        n=super().record(*args,**kwargs)
+-        e=self.log[n]
++    record_kinds = {'attack','turn','aid','practice','hunger','plague','peril','need','treat'}
++
++    def after_record(self, e):
++        n = e.id
+         if e.kind=='attack' and self.ruler(e.b):
+             assert not getattr(self.p[e.a],'simple',False)
+         if e.kind in ('turn','aid') and e.delta['side']==self.log[next(
+@@ -93,7 +97,6 @@
+             assert not (self.ruler(attack.b) and getattr(self.p[e.a],'simple',False))
+         if e.kind in ('practice','hunger','plague','peril','need','treat'):
+             self.recall.append((n,list(self.targets(e.loc)) if e.kind=='peril' else None))
+-        return n
+ 
+     def aim(self,x,k,b,c,n,val):
+         g=super().aim(x,k,b,c,n,val)
+--- a/packs/fantasy/past.py
++++ b/packs/fantasy/past.py
+@@ -95,9 +95,14 @@
+             self.changes.get(previous,{}).pop('brand',None)
+             self.imprint(n,x.id,'brand')
+ 
+-    def record(self,*args,**kw):
+-        n=super().record(*args,**kw)
+-        e=self.log[n]
++    record_kinds = {
++        'bind_body','dead_rise','awaken','soul_return','hex','peril','revive','cleanse',
++        'treat','aid','spare','pulled_out','release','ransom','share','protect','cure',
++        'rob','wound','cheat','turn','attack'
++    }
++
++    def after_record(self, e):
++        n = e.id
+         k,i,j=e.kind,e.a,e.b
+         if k in ('bind_body','dead_rise'):
+             self.imprint(n,j,'risen' if k=='bind_body' else 'legion')
+@@ -125,7 +130,6 @@
+                     self.aided[i][maker.c or maker.a]=n
+         elif k in ('rob','wound','cheat','turn','attack') and i and j and i!=j:
+             self.wronged[j][i]=n
+-        return n
+ 
+     def past_note(self,kind,i,j,source,*,other=0,loc=None,proof=0,**details):
+         past=self.imprints[source]
+@@ -180,12 +184,20 @@
+ 
+     def links_at(self,source,loc):
+         p=self.imprints[source]
++        i=p['person']
++        known={p['killer'],*p['grudges'],*p['children'],*p['family'],*p['benefactors'],*p['friends']}
+         for j in self.targets(loc):
+-            if j!=p['person'] and self.relation(p,j)[0]:
+-                yield j
++            if j in known or i in self.p[j].enemies or i in self.p[j].friends:
++                if j!=i and self.relation(p,j)[0]:
++                    yield j
++            elif i in self.wronged.get(j,()) or i in self.aided.get(j,()):
++                if j!=i:
++                    yield j
+ 
+     def active_past(self,i):
+-        forms=self.changes.get(i,{})
++        forms=self.changes.get(i)
++        if not forms:
++            return None
+         return forms.get('stone') or forms.get('hex') or forms.get('brand')
+ 
+     def memory_for(self,o):
+--- a/packs/fantasy/relics.py
++++ b/packs/fantasy/relics.py
+@@ -59,9 +59,10 @@
+             arc.history.append(n)
+         return n
+ 
+-    def record(self,*args,**kw):
+-        n=super().record(*args,**kw)
+-        e=self.log[n]
++    record_kinds = {'kill','epic_win','sacrifice','release','pulled_out'}
++
++    def after_record(self, e):
++        n = e.id
+         if e.kind=='kill':
+             target=self.p[e.b]
+             if target.beast=='hoard':
+@@ -76,7 +77,6 @@
+             patient=e.delta.get('free') or e.b
+             if patient and patient!=e.a:
+                 self._relic_deed(e.a,n,'rescue',patient)
+-        return n
+ 
+     def _relic_deed(self,i,cause,why,patient=0):
+         x=self.p[i]
+--- a/packs/fantasy/travel.py
++++ b/packs/fantasy/travel.py
+@@ -38,11 +38,11 @@
+         self.trips={}
+         self.freight={}
+ 
+-    def record(self,*args,**kwargs):
+-        n=super().record(*args,**kwargs)
+-        if self.log[n].kind=='wound':
+-            self.blood[self.log[n].loc]=n
+-        return n
++    record_kinds = {'wound'}
++
++    def after_record(self, e):
++        n = e.id
++        self.blood[e.loc] = n
+ 
+     def run(self):
+         return Simulation.run(self)
+--- a/packs/fantasy/world.py
++++ b/packs/fantasy/world.py
+@@ -2,6 +2,7 @@
+ история целей. Поиск запускается снаружи и не участвует в принятии решений.
+ """
+ from collections import deque
++from functools import lru_cache
+ from .entities import Person, Site, Group
+ from engine.runtime import Simulation
+ from engine.model import because
+@@ -9,10 +10,23 @@
+ from .conflict import Conflict
+ 
+ 
++@lru_cache(None)
++def record_handlers(world_class):
++    """Сначала обрабатывает базовый слой, затем расширения в порядке возврата super().
++    Обработчик может синхронно создать вложенное событие до следующего обработчика.
++    """
++    handlers = {}
++    for layer in reversed(world_class.__mro__):
++        for kind in vars(layer).get("record_kinds", ()):
++            handlers.setdefault(kind, []).append(vars(layer)["after_record"])
++    return {kind: tuple(callbacks) for kind, callbacks in handlers.items()}
++
++
+ class World(Choices,Conflict,Simulation):
+     daily_log = False  # Архив первой сезонной пробы
+ 
+     def __init__(self,seed,data):
++        self._handlers = record_handlers(type(self))
+         super().__init__(seed,data)
+         self.captives,self.active = {},{}
+         self.births = 0
+@@ -75,13 +89,15 @@
+     def record(self,k,a,b=0,c=0,*,why,refs=None,loc=None,many=(),**delta):
+         """Единственное место создания события. До записи ещё доступны прежние
+         владелец, правитель и родство. Ссылки не достраиваются при чтении."""
+-        refs=dict(refs or {})
+-        if loc is None:
+-            # Продолжение боя происходит там же, даже если зачинщик
+-            # зарегистрирован в другом месте.
+-            loc=next((self.log[j].loc for j,r in refs.items() if r in ('blow','result','contest')),
+-                     self.p[a or b].home)
+-        return super().record(k,a,b,c,why=why,refs=refs,loc=loc,many=many,**delta)
++        if loc is None and refs:
++            for j, role in refs.items():
++                if role in ('blow','result','contest'):
++                    loc = self.log[j].loc
++                    break
++        n = super().record(k,a,b,c,why=why,refs=refs,loc=loc,many=many,**delta)
++        for callback in self._handlers.get(k, ()):
++            callback(self, self.log[n])
++        return n
+ 
+     def path(self,x,dest):
+         """Кратчайшая допустимая дорога. Третий элемент шага не нужен:
+diff --git a/test_dispatch.py b/test_dispatch.py
+new file mode 100644
+--- /dev/null
++++ b/test_dispatch.py
+@@ -0,0 +1,33 @@
++import unittest
++
++from chapters import world_type
++from packs.fantasy.world import record_handlers
++
++
++class DispatchTests(unittest.TestCase):
++    def test_order_and_optional_handlers(self):
++        original=record_handlers(world_type(12))
++        current=record_handlers(world_type(13))
++        handlers=[fn.__qualname__.split('.')[0] for fn in current['kill']]
++        self.assertEqual(handlers,['EpicMixin','HeroMixin','LegendMixin','RelicMixin'])
++        self.assertEqual(original['kill'],current['kill'][:-1])
++        self.assertEqual(record_handlers(world_type(13,('relics',)))['kill'],original['kill'])
++
++    def test_reentrant_event_runs_before_next_handler(self):
++        calls=[]
++        class First:
++            record_kinds={'outer','inner'}
++            def after_record(self,e):
++                calls.append(('first',e.kind))
++                if e.kind=='outer':
++                    self.record('inner',1,why='test',refs={e.id:'source'})
++        class Second:
++            record_kinds={'outer','inner'}
++            def after_record(self,e):
++                calls.append(('second',e.kind))
++        class World(Second,First,world_type(13)):
++            pass
++        w=World(1)
++        n=w.record('outer',1,why='test')
++        self.assertEqual(calls,[('first','outer'),('first','inner'),('second','inner'),('second','outer')])
++        self.assertEqual(w.log[n+1].refs,{n:'source'})

@@ -1,0 +1,11558 @@
+[
+ {
+  "no": 1,
+  "key": "1a14254e70aa47a1",
+  "checksum": "89f70bb30d29503ef1ed2b4a2982f75d8acc8a84c9c386fcc2d2565d268fb911",
+  "used": [
+   117270,
+   128395,
+   128441,
+   128443,
+   128444
+  ],
+  "issues": [],
+  "seed": 24306,
+  "hero": 544,
+  "opening": {
+   "job": "конюх",
+   "event": 117270,
+   "role": "resident"
+  },
+  "root": 128395,
+  "witness": 128441,
+  "property": "binding",
+  "evidence": {
+   "128441": "binding",
+   "128444": "binding"
+  },
+  "turn": 128444,
+  "finish": 128444,
+  "actions": [
+   128441,
+   128444
+  ],
+  "post": [
+   128440,
+   128441,
+   128442,
+   128443,
+   128444
+  ],
+  "pre": [
+   26515,
+   103063,
+   104777,
+   105099,
+   105215,
+   107667,
+   112576,
+   113252,
+   116244,
+   116645,
+   117265,
+   117269,
+   117270
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 26515,
+    "t": 57,
+    "loc": 10,
+    "kind": "news",
+    "a": 544,
+    "b": 207,
+    "c": 148,
+    "why": "rumor",
+    "refs": {
+     "26079": "report",
+     "26514": "chain"
+    },
+    "delta": {
+     "fact": 26079,
+     "true": 1,
+     "belief": 207,
+     "original": 207,
+     "speaker": 54,
+     "confidence": 55,
+     "accepted": true,
+     "changed": false,
+     "age": 46,
+     "mirror": "",
+     "place": 0
+    },
+    "affected": [],
+    "day": 5175
+   },
+   {
+    "id": 103063,
+    "t": 241,
+    "loc": 16,
+    "kind": "attack",
+    "a": 594,
+    "b": 544,
+    "c": 0,
+    "why": "claim",
+    "refs": {
+     "98756": "title",
+     "99560": "freedom",
+     "103062": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "claim",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 21750
+   },
+   {
+    "id": 104777,
+    "t": 248,
+    "loc": 16,
+    "kind": "attack",
+    "a": 520,
+    "b": 544,
+    "c": 0,
+    "why": "ambush",
+    "refs": {
+     "104776": "peril",
+     "104775": "activity"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "ambush",
+     "treason": false,
+     "item": null,
+     "activity": "herd",
+     "job": 6,
+     "trade": "horses",
+     "species": "wood_spirit",
+     "place": 16
+    },
+    "affected": [],
+    "day": 22320
+   },
+   {
+    "id": 105099,
+    "t": 248,
+    "loc": 16,
+    "kind": "attack",
+    "a": 738,
+    "b": 544,
+    "c": 0,
+    "why": "raid",
+    "refs": {
+     "104687": "motive",
+     "104852": "departure_risk",
+     "104696": "heard",
+     "105097": "arrival",
+     "105098": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "raid",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 22359
+   },
+   {
+    "id": 105215,
+    "t": 248,
+    "loc": 16,
+    "kind": "wound",
+    "a": 592,
+    "b": 544,
+    "c": 0,
+    "why": "raid",
+    "refs": {
+     "105214": "result"
+    },
+    "delta": {
+     "injured": 592
+    },
+    "affected": [],
+    "day": 22389
+   },
+   {
+    "id": 107667,
+    "t": 254,
+    "loc": 16,
+    "kind": "attack",
+    "a": 731,
+    "b": 544,
+    "c": 0,
+    "why": "raid",
+    "refs": {
+     "104687": "motive",
+     "107568": "departure_risk",
+     "104696": "heard",
+     "107664": "arrival",
+     "107665": "access",
+     "107666": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "raid",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 22869
+   },
+   {
+    "id": 112576,
+    "t": 266,
+    "loc": 16,
+    "kind": "wolf_answer",
+    "a": 544,
+    "b": 571,
+    "c": 544,
+    "why": "avenge",
+    "refs": {
+     "112575": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 23954
+   },
+   {
+    "id": 113252,
+    "t": 268,
+    "loc": 16,
+    "kind": "treat",
+    "a": 348,
+    "b": 544,
+    "c": 0,
+    "why": "medicine",
+    "refs": {
+     "113123": "wound",
+     "53424": "practice"
+    },
+    "delta": {
+     "healed": 544
+    },
+    "affected": [],
+    "day": 24120
+   },
+   {
+    "id": 116244,
+    "t": 274,
+    "loc": 16,
+    "kind": "rob",
+    "a": 826,
+    "b": 544,
+    "c": 0,
+    "why": "rob",
+    "refs": {
+     "116243": "result"
+    },
+    "delta": {
+     "stolen": 7
+    },
+    "affected": [],
+    "day": 24660
+   },
+   {
+    "id": 116645,
+    "t": 276,
+    "loc": 16,
+    "kind": "treat",
+    "a": 692,
+    "b": 544,
+    "c": 0,
+    "why": "medicine",
+    "refs": {
+     "116567": "wound",
+     "115462": "practice"
+    },
+    "delta": {
+     "healed": 544
+    },
+    "affected": [],
+    "day": 24840
+   },
+   {
+    "id": 117265,
+    "t": 277,
+    "loc": 16,
+    "kind": "attack",
+    "a": 544,
+    "b": 647,
+    "c": 639,
+    "why": "save",
+    "refs": {
+     "117178": "motive",
+     "117264": "risk",
+     "117179": "heard"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "save",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 24960
+   },
+   {
+    "id": 117269,
+    "t": 277,
+    "loc": 16,
+    "kind": "win",
+    "a": 647,
+    "b": 544,
+    "c": 0,
+    "why": "save",
+    "refs": {
+     "117265": "contest",
+     "116308": "training",
+     "98756": "title",
+     "117223": "wound",
+     "104781": "kit",
+     "112791": "kit",
+     "89707": "kit",
+     "59372": "training",
+     "52316": "training",
+     "104995": "training",
+     "105569": "kit",
+     "110071": "kit",
+     "116679": "kit",
+     "115061": "affliction",
+     "99561": "training",
+     "117130": "escort",
+     "117268": "training"
+    },
+    "delta": {
+     "left": 11.05828,
+     "right": 18.476999999999997,
+     "probability": 0.2637254472205759,
+     "roll": 0.9461637509128606,
+     "attacker": 544,
+     "winner": 647,
+     "hits": [
+      {
+       "actor": 544,
+       "target": 647,
+       "damage": "physical",
+       "attack": 15.702499999999999,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 4,
+       "armor": "кольчуга",
+       "defense": 4,
+       "resist": 0.248,
+       "block": 0.75,
+       "net": 11.05828,
+       "relic_attack": 104781,
+       "relic_guard": 110071
+      },
+      {
+       "actor": 647,
+       "target": 544,
+       "damage": "physical",
+       "attack": 21.049999999999997,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 4,
+       "armor": "мантия",
+       "defense": 4,
+       "resist": 0.06,
+       "block": 1.31,
+       "net": 18.476999999999997,
+       "relic_attack": 105569,
+       "relic_guard": 112791
+      }
+     ]
+    },
+    "affected": [],
+    "day": 24960
+   },
+   {
+    "id": 117270,
+    "t": 277,
+    "loc": 16,
+    "kind": "kill",
+    "a": 647,
+    "b": 544,
+    "c": 0,
+    "why": "save",
+    "refs": {
+     "117269": "blow"
+    },
+    "delta": {
+     "dead": 544
+    },
+    "affected": [],
+    "day": 24960
+   },
+   {
+    "id": 128395,
+    "t": 305,
+    "loc": 16,
+    "kind": "dead_rise",
+    "a": 668,
+    "b": 544,
+    "c": 0,
+    "why": "necromancer",
+    "refs": {
+     "117270": "dead",
+     "121629": "origin"
+    },
+    "delta": {
+     "army": 12,
+     "past": {
+      "person": 544,
+      "trade": "horses",
+      "rank": 92,
+      "family": [
+       148,
+       43,
+       639,
+       594,
+       647
+      ],
+      "spouse": 639,
+      "children": [],
+      "friends": [
+       639,
+       594,
+       348,
+       692,
+       146
+      ],
+      "grudges": {
+       "207": 26515,
+       "571": 112576,
+       "647": 117270,
+       "826": 116244,
+       "594": 103063,
+       "520": 104777,
+       "738": 105099,
+       "592": 105215,
+       "731": 107667
+      },
+      "killer": 647,
+      "vow": 0,
+      "benefactors": {
+       "348": 113252,
+       "692": 116645
+      },
+      "death": 117270
+     },
+     "form": "legion",
+     "shadow": 2168
+    },
+    "affected": [],
+    "day": 27450
+   },
+   {
+    "id": 128440,
+    "t": 305,
+    "loc": 16,
+    "kind": "old_enemy",
+    "a": 544,
+    "b": 647,
+    "c": 0,
+    "why": "legion",
+    "refs": {
+     "128395": "identity",
+     "117270": "evidence"
+    },
+    "delta": {
+     "identity": 128395,
+     "person": 544,
+     "relation": "killer"
+    },
+    "affected": [],
+    "day": 27450
+   },
+   {
+    "id": 128441,
+    "t": 305,
+    "loc": 16,
+    "kind": "bind_struggle",
+    "a": 544,
+    "b": 668,
+    "c": 647,
+    "why": "legion",
+    "refs": {
+     "128395": "identity",
+     "128440": "evidence"
+    },
+    "delta": {
+     "resistance": 17
+    },
+    "affected": [],
+    "day": 27450
+   },
+   {
+    "id": 128442,
+    "t": 305,
+    "loc": 16,
+    "kind": "bind_counter",
+    "a": 668,
+    "b": 544,
+    "c": 647,
+    "why": "legion",
+    "refs": {
+     "128441": "contest"
+    },
+    "delta": {
+     "command": 21,
+     "ward": 22,
+     "force": 27,
+     "held": false
+    },
+    "affected": [],
+    "day": 27450
+   },
+   {
+    "id": 128443,
+    "t": 305,
+    "loc": 16,
+    "kind": "bind_price",
+    "a": 647,
+    "b": 544,
+    "c": 668,
+    "why": "relic",
+    "refs": {
+     "128441": "contest",
+     "128442": "opposition",
+     "105569": "kit"
+    },
+    "delta": {
+     "gear": "топор",
+     "title": "Оса 2",
+     "relic_id": 105569
+    },
+    "affected": [],
+    "day": 27450
+   },
+   {
+    "id": 128444,
+    "t": 305,
+    "loc": 16,
+    "kind": "leave_legion",
+    "a": 544,
+    "b": 647,
+    "c": 668,
+    "why": "legion",
+    "refs": {
+     "128395": "identity",
+     "128440": "evidence",
+     "128441": "contest",
+     "128442": "opposition",
+     "128443": "price"
+    },
+    "delta": {
+     "identity": 128395,
+     "person": 544
+    },
+    "affected": [],
+    "day": 27450
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "key": "20cd57a28e9085f1",
+  "checksum": "a8213b8e408bf92553a01538f79f49f49a976ba0b1fdd4af5618ef5134c960ec",
+  "used": [
+   9112,
+   9114,
+   11141,
+   13876,
+   13878
+  ],
+  "issues": [],
+  "seed": 24321,
+  "hero": 61,
+  "opening": {
+   "job": "травник",
+   "event": 9069,
+   "role": "resident"
+  },
+  "root": 9112,
+  "witness": 9114,
+  "property": "afterlife",
+  "evidence": {
+   "9114": "afterlife",
+   "11138": "binding",
+   "11140": "afterlife",
+   "11141": "binding",
+   "11913": "afterlife",
+   "11914": "binding",
+   "11915": "binding",
+   "13029": "afterlife",
+   "13030": "binding",
+   "13508": "afterlife",
+   "13509": "binding",
+   "13862": "afterlife",
+   "13864": "binding",
+   "13876": "binding",
+   "13878": "binding"
+  },
+  "turn": 11141,
+  "finish": 13878,
+  "actions": [
+   9114,
+   11138,
+   11140,
+   11141,
+   11913,
+   11914,
+   11915,
+   12989,
+   13029,
+   13030,
+   13508,
+   13509,
+   13862,
+   13864
+  ],
+  "post": [
+   9113,
+   9114,
+   9115,
+   9127,
+   11138,
+   11139,
+   11140,
+   11141,
+   11913,
+   11914,
+   11915,
+   12989,
+   13029,
+   13030,
+   13508,
+   13509,
+   13862,
+   13863,
+   13864,
+   13876,
+   13877,
+   13878
+  ],
+  "pre": [
+   2048,
+   5983,
+   8084,
+   8471,
+   9066,
+   9069
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 2048,
+    "t": 4,
+    "loc": 24,
+    "kind": "war",
+    "a": 61,
+    "b": 81,
+    "c": 0,
+    "why": "land",
+    "refs": {},
+    "delta": {
+     "term": 14,
+     "realm": 3
+    },
+    "affected": [],
+    "day": 360
+   },
+   {
+    "id": 5983,
+    "t": 12,
+    "loc": 15,
+    "kind": "practice",
+    "a": 61,
+    "b": 0,
+    "c": 0,
+    "why": "medicine",
+    "refs": {},
+    "delta": {
+     "rank": 77,
+     "shifts": 6,
+     "trade": "medicine"
+    },
+    "affected": [],
+    "day": 1080
+   },
+   {
+    "id": 8084,
+    "t": 16,
+    "loc": 15,
+    "kind": "wolf_answer",
+    "a": 61,
+    "b": 474,
+    "c": 61,
+    "why": "guard",
+    "refs": {
+     "8083": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 1484
+   },
+   {
+    "id": 8471,
+    "t": 17,
+    "loc": 15,
+    "kind": "wolf_answer",
+    "a": 61,
+    "b": 62,
+    "c": 61,
+    "why": "guard",
+    "refs": {
+     "8470": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 1544
+   },
+   {
+    "id": 9066,
+    "t": 19,
+    "loc": 15,
+    "kind": "peril",
+    "a": 551,
+    "b": 61,
+    "c": 0,
+    "why": "bite",
+    "refs": {
+     "8714": "history",
+     "8365": "trigger"
+    },
+    "delta": {
+     "level": 1,
+     "previous": 1,
+     "wounded": 9049
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 9069,
+    "t": 19,
+    "loc": 15,
+    "kind": "kill",
+    "a": 551,
+    "b": 61,
+    "c": 0,
+    "why": "blood",
+    "refs": {
+     "9066": "blow"
+    },
+    "delta": {
+     "dead": 61
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 9112,
+    "t": 19,
+    "loc": 15,
+    "kind": "bind_body",
+    "a": 263,
+    "b": 61,
+    "c": 0,
+    "why": "service",
+    "refs": {
+     "9069": "dead",
+     "2048": "need",
+     "5983": "practice"
+    },
+    "delta": {
+     "trade": "medicine",
+     "rank": 78,
+     "cost": 10,
+     "force": 3,
+     "past": {
+      "person": 61,
+      "trade": "medicine",
+      "rank": 78,
+      "family": [
+       63,
+       64,
+       531,
+       540,
+       62
+      ],
+      "spouse": 62,
+      "children": [
+       63,
+       64,
+       531,
+       540
+      ],
+      "friends": [],
+      "grudges": {
+       "474": 8084,
+       "62": 8471,
+       "551": 9069
+      },
+      "killer": 551,
+      "vow": 0,
+      "benefactors": {},
+      "death": 9069
+     },
+     "form": "risen"
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 9113,
+    "t": 19,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 61,
+    "b": 63,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "9112": "identity"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 9114,
+    "t": 19,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 263,
+    "b": 61,
+    "c": 63,
+    "why": "guard",
+    "refs": {
+     "2048": "need",
+     "9112": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 61,
+       "owner": 263,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 3,
+        "medicine": 78
+       },
+       "source": 9112,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "force": 3,
+      "medicine": 78
+     },
+     "score": 146,
+     "urgency": 90,
+     "alternatives": {
+      "guard": 146
+     },
+     "price": 0,
+     "bonus": 3,
+     "memory_score": 54
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 9115,
+    "t": 19,
+    "loc": 15,
+    "kind": "old_help",
+    "a": 61,
+    "b": 63,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "9114": "evidence"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "job": "guard",
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 9127,
+    "t": 19,
+    "loc": 15,
+    "kind": "old_enemy",
+    "a": 61,
+    "b": 161,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "2199": "evidence"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 1710
+   },
+   {
+    "id": 11138,
+    "t": 21,
+    "loc": 15,
+    "kind": "bind_struggle",
+    "a": 61,
+    "b": 263,
+    "c": 161,
+    "why": "service",
+    "refs": {
+     "9112": "identity",
+     "9127": "evidence"
+    },
+    "delta": {
+     "resistance": 15
+    },
+    "affected": [],
+    "day": 1890
+   },
+   {
+    "id": 11139,
+    "t": 21,
+    "loc": 15,
+    "kind": "bind_counter",
+    "a": 263,
+    "b": 61,
+    "c": 161,
+    "why": "service",
+    "refs": {
+     "11138": "contest"
+    },
+    "delta": {
+     "command": 15,
+     "ward": 22,
+     "force": 19,
+     "held": true
+    },
+    "affected": [],
+    "day": 1890
+   },
+   {
+    "id": 11140,
+    "t": 21,
+    "loc": 15,
+    "kind": "magic_shift",
+    "a": 263,
+    "b": 61,
+    "c": 161,
+    "why": "mend",
+    "refs": {
+     "11054": "need",
+     "9112": "source",
+     "9114": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 61,
+       "owner": 263,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 3,
+        "medicine": 78
+       },
+       "source": 9112,
+       "spent": 0,
+       "wage": 0,
+       "old": "guard"
+      }
+     ],
+     "powers": {
+      "force": 3,
+      "medicine": 78
+     },
+     "score": 71,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 71
+     },
+     "price": 0,
+     "memory_score": -14
+    },
+    "affected": [],
+    "day": 1890
+   },
+   {
+    "id": 11141,
+    "t": 21,
+    "loc": 15,
+    "kind": "forced_service",
+    "a": 61,
+    "b": 161,
+    "c": 263,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "11140": "evidence",
+     "11138": "contest",
+     "11139": "opposition"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "relation": "enemy",
+     "job": "mend"
+    },
+    "affected": [],
+    "day": 1890
+   },
+   {
+    "id": 11913,
+    "t": 23,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 263,
+    "b": 61,
+    "c": 161,
+    "why": "mend",
+    "refs": {
+     "11859": "need",
+     "9112": "source",
+     "11140": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 61,
+       "owner": 263,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 3,
+        "medicine": 78
+       },
+       "source": 9112,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 3,
+      "medicine": 78
+     },
+     "score": 71,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 71
+     },
+     "price": 0,
+     "memory_score": -14
+    },
+    "affected": [],
+    "day": 2070
+   },
+   {
+    "id": 11914,
+    "t": 23,
+    "loc": 15,
+    "kind": "forced_service",
+    "a": 61,
+    "b": 161,
+    "c": 263,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "11913": "evidence",
+     "11138": "contest",
+     "11139": "opposition"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "relation": "enemy",
+     "job": "mend"
+    },
+    "affected": [],
+    "day": 2070
+   },
+   {
+    "id": 11915,
+    "t": 23,
+    "loc": 15,
+    "kind": "law_strike",
+    "a": 263,
+    "b": 61,
+    "c": 62,
+    "why": "magic_work",
+    "refs": {
+     "11913": "cause",
+     "9112": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 11913,
+     "shifts": 3,
+     "amount": 10,
+     "due": 2250
+    },
+    "affected": [],
+    "day": 2070
+   },
+   {
+    "id": 12989,
+    "t": 25,
+    "loc": 15,
+    "kind": "law_wage",
+    "a": 263,
+    "b": 61,
+    "c": 62,
+    "why": "law_strike",
+    "refs": {
+     "11915": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 11915,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 2250
+   },
+   {
+    "id": 13029,
+    "t": 25,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 263,
+    "b": 61,
+    "c": 161,
+    "why": "mend",
+    "refs": {
+     "12929": "need",
+     "9112": "source",
+     "11913": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 61,
+       "owner": 263,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 3,
+        "medicine": 78
+       },
+       "source": 9112,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 3,
+      "medicine": 78
+     },
+     "score": 71,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 71
+     },
+     "price": 0,
+     "memory_score": -14
+    },
+    "affected": [],
+    "day": 2250
+   },
+   {
+    "id": 13030,
+    "t": 25,
+    "loc": 15,
+    "kind": "forced_service",
+    "a": 61,
+    "b": 161,
+    "c": 263,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "13029": "evidence",
+     "11138": "contest",
+     "11139": "opposition"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "relation": "enemy",
+     "job": "mend"
+    },
+    "affected": [],
+    "day": 2250
+   },
+   {
+    "id": 13508,
+    "t": 26,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 263,
+    "b": 61,
+    "c": 161,
+    "why": "mend",
+    "refs": {
+     "13425": "need",
+     "9112": "source",
+     "13029": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 61,
+       "owner": 263,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 3,
+        "medicine": 78
+       },
+       "source": 9112,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 3,
+      "medicine": 78
+     },
+     "score": 71,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 71
+     },
+     "price": 0,
+     "memory_score": -14
+    },
+    "affected": [],
+    "day": 2340
+   },
+   {
+    "id": 13509,
+    "t": 26,
+    "loc": 15,
+    "kind": "forced_service",
+    "a": 61,
+    "b": 161,
+    "c": 263,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "13508": "evidence",
+     "11138": "contest",
+     "11139": "opposition"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "relation": "enemy",
+     "job": "mend"
+    },
+    "affected": [],
+    "day": 2340
+   },
+   {
+    "id": 13862,
+    "t": 27,
+    "loc": 15,
+    "kind": "magic_shift",
+    "a": 263,
+    "b": 61,
+    "c": 63,
+    "why": "guard",
+    "refs": {
+     "13818": "need",
+     "9112": "source",
+     "13508": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 61,
+       "owner": 263,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 3,
+        "medicine": 78
+       },
+       "source": 9112,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 3,
+      "medicine": 78
+     },
+     "score": 122,
+     "urgency": 55,
+     "alternatives": {
+      "mend": 71,
+      "guard": 122
+     },
+     "price": 0,
+     "bonus": 3,
+     "memory_score": 54
+    },
+    "affected": [],
+    "day": 2430
+   },
+   {
+    "id": 13863,
+    "t": 27,
+    "loc": 15,
+    "kind": "old_help",
+    "a": 61,
+    "b": 63,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "13862": "evidence"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "job": "guard",
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 2430
+   },
+   {
+    "id": 13864,
+    "t": 27,
+    "loc": 15,
+    "kind": "law_strike",
+    "a": 263,
+    "b": 61,
+    "c": 62,
+    "why": "magic_shift",
+    "refs": {
+     "13862": "cause",
+     "9112": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 13862,
+     "shifts": 6,
+     "amount": 10,
+     "due": 2610
+    },
+    "affected": [],
+    "day": 2430
+   },
+   {
+    "id": 13876,
+    "t": 27,
+    "loc": 15,
+    "kind": "ask_rest",
+    "a": 63,
+    "b": 61,
+    "c": 263,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "9113": "evidence"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "child": true
+    },
+    "affected": [],
+    "day": 2430
+   },
+   {
+    "id": 13877,
+    "t": 27,
+    "loc": 15,
+    "kind": "rest_granted",
+    "a": 263,
+    "b": 61,
+    "c": 63,
+    "why": "risen",
+    "refs": {
+     "9112": "identity",
+     "13876": "evidence"
+    },
+    "delta": {
+     "identity": 9112,
+     "person": 61,
+     "mercy": 97,
+     "keep": 64,
+     "paid": 0,
+     "love": 0
+    },
+    "affected": [],
+    "day": 2430
+   },
+   {
+    "id": 13878,
+    "t": 27,
+    "loc": 15,
+    "kind": "unbound",
+    "a": 263,
+    "b": 61,
+    "c": 0,
+    "why": "rest",
+    "refs": {
+     "9112": "binding",
+     "13877": "cause",
+     "13864": "strike"
+    },
+    "delta": {
+     "shifts": 6
+    },
+    "affected": [],
+    "day": 2430
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "key": "3ff7c4178388fd3d",
+  "checksum": "e9e2065b6a4a971fd6ce11f431c23044e93ce89591c267d71ed2a73886e87a4c",
+  "used": [
+   31717,
+   31782,
+   31784,
+   31785
+  ],
+  "issues": [],
+  "seed": 24303,
+  "hero": 553,
+  "opening": {
+   "job": "маг",
+   "event": 31318,
+   "role": "resident"
+  },
+  "root": 31717,
+  "witness": 31782,
+  "property": "binding",
+  "evidence": {
+   "31782": "binding",
+   "31785": "binding"
+  },
+  "turn": 31785,
+  "finish": 31785,
+  "actions": [
+   31782,
+   31785
+  ],
+  "post": [
+   31781,
+   31782,
+   31783,
+   31784,
+   31785
+  ],
+  "pre": [
+   30380,
+   30708,
+   30821,
+   30823,
+   31312,
+   31315,
+   31318
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 30380,
+    "t": 61,
+    "loc": 17,
+    "kind": "attack",
+    "a": 70,
+    "b": 553,
+    "c": 69,
+    "why": "avenge",
+    "refs": {
+     "30329": "motive",
+     "30379": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 5520
+   },
+   {
+    "id": 30708,
+    "t": 62,
+    "loc": 17,
+    "kind": "attack",
+    "a": 169,
+    "b": 553,
+    "c": 170,
+    "why": "avenge",
+    "refs": {
+     "30648": "motive",
+     "30707": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 5610
+   },
+   {
+    "id": 30821,
+    "t": 62,
+    "loc": 17,
+    "kind": "attack",
+    "a": 372,
+    "b": 553,
+    "c": 370,
+    "why": "avenge",
+    "refs": {
+     "30742": "motive",
+     "30820": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 5640
+   },
+   {
+    "id": 30823,
+    "t": 62,
+    "loc": 17,
+    "kind": "aid",
+    "a": 116,
+    "b": 553,
+    "c": 372,
+    "why": "bond",
+    "refs": {
+     "30821": "contest",
+     "30710": "bond"
+    },
+    "delta": {
+     "side": 553
+    },
+    "affected": [],
+    "day": 5640
+   },
+   {
+    "id": 31312,
+    "t": 64,
+    "loc": 17,
+    "kind": "attack",
+    "a": 370,
+    "b": 553,
+    "c": 370,
+    "why": "avenge",
+    "refs": {
+     "30740": "motive",
+     "30966": "preparation",
+     "31311": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 31315,
+    "t": 64,
+    "loc": 17,
+    "kind": "win",
+    "a": 370,
+    "b": 553,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "31312": "contest",
+     "30829": "training",
+     "30966": "kit",
+     "25638": "kit",
+     "30187": "affliction"
+    },
+    "delta": {
+     "left": 7.125,
+     "right": 3.1795199999999997,
+     "probability": 0.8339326158716821,
+     "roll": 0.2577950104436716,
+     "attacker": 370,
+     "winner": 370,
+     "hits": [
+      {
+       "actor": 370,
+       "target": 553,
+       "damage": "physical",
+       "attack": 7.125,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 3,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 7.125
+      },
+      {
+       "actor": 553,
+       "target": 370,
+       "damage": "magic",
+       "attack": 4.319999999999999,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "мантия",
+       "defense": 2,
+       "resist": 0.264,
+       "block": 0,
+       "net": 3.1795199999999997
+      }
+     ]
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 31318,
+    "t": 64,
+    "loc": 17,
+    "kind": "kill",
+    "a": 370,
+    "b": 553,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "31315": "blow",
+     "31317": "decision"
+    },
+    "delta": {
+     "dead": 553
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 31717,
+    "t": 65,
+    "loc": 17,
+    "kind": "dead_rise",
+    "a": 193,
+    "b": 553,
+    "c": 0,
+    "why": "necromancer",
+    "refs": {
+     "31318": "dead",
+     "4914": "origin"
+    },
+    "delta": {
+     "army": 25,
+     "past": {
+      "person": 553,
+      "trade": "magic",
+      "rank": 0,
+      "family": [
+       116,
+       415,
+       644
+      ],
+      "spouse": 0,
+      "children": [],
+      "friends": [
+       116,
+       372
+      ],
+      "grudges": {
+       "370": 31318,
+       "70": 30380,
+       "169": 30708,
+       "372": 30821
+      },
+      "killer": 370,
+      "vow": 0,
+      "benefactors": {
+       "116": 30823
+      },
+      "death": 31318
+     },
+     "form": "legion",
+     "shadow": 1014
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31781,
+    "t": 65,
+    "loc": 17,
+    "kind": "recognition",
+    "a": 553,
+    "b": 116,
+    "c": 0,
+    "why": "legion",
+    "refs": {
+     "31717": "identity"
+    },
+    "delta": {
+     "identity": 31717,
+     "person": 553,
+     "relation": "family"
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31782,
+    "t": 65,
+    "loc": 17,
+    "kind": "bind_struggle",
+    "a": 553,
+    "b": 193,
+    "c": 116,
+    "why": "legion",
+    "refs": {
+     "31717": "identity",
+     "31781": "evidence"
+    },
+    "delta": {
+     "resistance": 26
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31783,
+    "t": 65,
+    "loc": 17,
+    "kind": "bind_counter",
+    "a": 193,
+    "b": 553,
+    "c": 116,
+    "why": "legion",
+    "refs": {
+     "31782": "contest"
+    },
+    "delta": {
+     "command": 26,
+     "ward": 34,
+     "force": 36,
+     "held": false
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31784,
+    "t": 65,
+    "loc": 17,
+    "kind": "bind_price",
+    "a": 116,
+    "b": 553,
+    "c": 193,
+    "why": "relic",
+    "refs": {
+     "31782": "contest",
+     "31783": "opposition",
+     "26879": "kit"
+    },
+    "delta": {
+     "gear": "латы",
+     "title": "Рассвет",
+     "relic_id": 26879
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31785,
+    "t": 65,
+    "loc": 17,
+    "kind": "leave_legion",
+    "a": 553,
+    "b": 116,
+    "c": 193,
+    "why": "legion",
+    "refs": {
+     "31717": "identity",
+     "31781": "evidence",
+     "31782": "contest",
+     "31783": "opposition",
+     "31784": "price"
+    },
+    "delta": {
+     "identity": 31717,
+     "person": 553
+    },
+    "affected": [],
+    "day": 5850
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "key": "2aceacacc06050f1",
+  "checksum": "55a0dbd3dbe9f0a96341abebb58e03e95e6e169b023f2578e24830b6e64375fe",
+  "used": [
+   16457,
+   16465,
+   16472,
+   16473,
+   16616,
+   16617,
+   17096
+  ],
+  "issues": [],
+  "seed": 24315,
+  "hero": 35,
+  "opening": {
+   "job": "свинопас",
+   "event": 3833,
+   "role": "resident"
+  },
+  "root": 16473,
+  "witness": 16616,
+  "property": "compulsion",
+  "evidence": {
+   "16616": "compulsion",
+   "17033": "compulsion"
+  },
+  "turn": 16617,
+  "finish": 17096,
+  "actions": [
+   16617,
+   17092,
+   17095,
+   17096
+  ],
+  "post": [
+   16615,
+   16616,
+   16617,
+   16618,
+   17032,
+   17033,
+   17092,
+   17094,
+   17095,
+   17096
+  ],
+  "pre": [
+   3833,
+   16349,
+   16457
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 3833,
+    "t": 8,
+    "loc": 8,
+    "kind": "deny",
+    "a": 336,
+    "b": 35,
+    "c": 0,
+    "why": "family",
+    "refs": {
+     "3561": "motive",
+     "3832": "origin"
+    },
+    "delta": {
+     "request": "marry",
+     "refused": 336
+    },
+    "affected": [],
+    "day": 720
+   },
+   {
+    "id": 16349,
+    "t": 33,
+    "loc": 8,
+    "kind": "wolf_answer",
+    "a": 336,
+    "b": 34,
+    "c": 35,
+    "why": "avenge",
+    "refs": {
+     "16347": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 2984
+   },
+   {
+    "id": 16457,
+    "t": 33,
+    "loc": 8,
+    "kind": "aid",
+    "a": 35,
+    "b": 336,
+    "c": 34,
+    "why": "bond",
+    "refs": {
+     "16454": "contest",
+     "14645": "bond",
+     "16348": "enemy"
+    },
+    "delta": {
+     "side": 336
+    },
+    "affected": [],
+    "day": 3000
+   },
+   {
+    "id": 16465,
+    "t": 33,
+    "loc": 8,
+    "kind": "kill",
+    "a": 336,
+    "b": 34,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "16463": "blow",
+     "16464": "decision"
+    },
+    "delta": {
+     "dead": 34
+    },
+    "affected": [],
+    "day": 3000
+   },
+   {
+    "id": 16472,
+    "t": 33,
+    "loc": 8,
+    "kind": "curse_pass",
+    "a": 336,
+    "b": 34,
+    "c": 0,
+    "why": "curse_pass",
+    "refs": {
+     "16172": "burden",
+     "16465": "cause"
+    },
+    "delta": {
+     "origin": 16465,
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 3000
+   },
+   {
+    "id": 16473,
+    "t": 33,
+    "loc": 8,
+    "kind": "hex",
+    "a": 336,
+    "b": 34,
+    "c": 0,
+    "why": "curse_pass",
+    "refs": {
+     "16472": "cause"
+    },
+    "delta": {
+     "trouble": "moon",
+     "curse": "blood",
+     "past": {
+      "person": 336,
+      "trade": "guard",
+      "rank": 31,
+      "family": [
+       333,
+       334,
+       35,
+       335
+      ],
+      "spouse": 35,
+      "children": [],
+      "friends": [
+       35
+      ],
+      "grudges": {
+       "35": 3833,
+       "34": 16349
+      },
+      "killer": 0,
+      "vow": 0,
+      "benefactors": {
+       "35": 16457
+      },
+      "death": 0
+     },
+     "form": "hex"
+    },
+    "affected": [],
+    "day": 3000
+   },
+   {
+    "id": 16615,
+    "t": 33,
+    "loc": 8,
+    "kind": "harm_trigger",
+    "a": 336,
+    "b": 35,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "16473": "burden"
+    },
+    "delta": {
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 3044
+   },
+   {
+    "id": 16616,
+    "t": 33,
+    "loc": 8,
+    "kind": "harm_choice",
+    "a": 336,
+    "b": 35,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "16615": "response",
+     "16473": "burden",
+     "16547": "consequence"
+    },
+    "delta": {
+     "trouble": "moon",
+     "source": 16473
+    },
+    "affected": [],
+    "day": 3044
+   },
+   {
+    "id": 16617,
+    "t": 33,
+    "loc": 8,
+    "kind": "wolf_answer",
+    "a": 35,
+    "b": 336,
+    "c": 35,
+    "why": "avenge",
+    "refs": {
+     "16616": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 3044
+   },
+   {
+    "id": 16618,
+    "t": 33,
+    "loc": 8,
+    "kind": "wolf_answer",
+    "a": 33,
+    "b": 336,
+    "c": 35,
+    "why": "guard",
+    "refs": {
+     "16616": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 3044
+   },
+   {
+    "id": 17032,
+    "t": 34,
+    "loc": 8,
+    "kind": "harm_trigger",
+    "a": 336,
+    "b": 35,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "16473": "burden"
+    },
+    "delta": {
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 3104
+   },
+   {
+    "id": 17033,
+    "t": 34,
+    "loc": 8,
+    "kind": "harm_choice",
+    "a": 336,
+    "b": 35,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "17032": "response",
+     "16473": "burden",
+     "16892": "consequence"
+    },
+    "delta": {
+     "trouble": "moon",
+     "source": 16473
+    },
+    "affected": [],
+    "day": 3104
+   },
+   {
+    "id": 17092,
+    "t": 34,
+    "loc": 8,
+    "kind": "attack",
+    "a": 35,
+    "b": 336,
+    "c": 35,
+    "why": "avenge",
+    "refs": {
+     "16617": "motive",
+     "17091": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 3120
+   },
+   {
+    "id": 17094,
+    "t": 34,
+    "loc": 8,
+    "kind": "win",
+    "a": 35,
+    "b": 336,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "17092": "contest",
+     "17033": "wound",
+     "5149": "kit",
+     "9035": "injury",
+     "16561": "pact",
+     "16798": "training",
+     "13743": "kit",
+     "11805": "practice",
+     "16473": "affliction",
+     "14753": "training",
+     "16741": "escort",
+     "17093": "training"
+    },
+    "delta": {
+     "left": 8.0477875,
+     "right": 11.170359999999997,
+     "probability": 0.3416987245231733,
+     "roll": 0.252116021712828,
+     "attacker": 35,
+     "winner": 35,
+     "hits": [
+      {
+       "actor": 35,
+       "target": 336,
+       "damage": "physical",
+       "attack": 9.9975,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 2,
+       "armor": "латы",
+       "defense": 1,
+       "resist": 0.115,
+       "block": 0.8,
+       "net": 8.0477875
+      },
+      {
+       "actor": 336,
+       "target": 35,
+       "damage": "physical",
+       "attack": 12.505714285714284,
+       "lot": 0,
+       "weapon": "копьё",
+       "quality": 1,
+       "armor": "кольчуга",
+       "defense": 1,
+       "resist": 0.062,
+       "block": 0.5599999999999999,
+       "net": 11.170359999999997
+      }
+     ]
+    },
+    "affected": [],
+    "day": 3120
+   },
+   {
+    "id": 17095,
+    "t": 34,
+    "loc": 8,
+    "kind": "judgement",
+    "a": 35,
+    "b": 336,
+    "c": 35,
+    "why": "spare",
+    "refs": {
+     "17094": "result",
+     "16800": "bond",
+     "16617": "motive"
+    },
+    "delta": {
+     "scores": {
+      "kill": -6,
+      "spare": 21,
+      "payment": 14,
+      "court": 15
+     },
+     "kin": true,
+     "debt": false,
+     "former_friend": true
+    },
+    "affected": [],
+    "day": 3120
+   },
+   {
+    "id": 17096,
+    "t": 34,
+    "loc": 8,
+    "kind": "spare",
+    "a": 35,
+    "b": 336,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "17095": "cause",
+     "17094": "result"
+    },
+    "delta": {
+     "spared": 336
+    },
+    "affected": [],
+    "day": 3120
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "key": "48e3d96e448e80fc",
+  "checksum": "96fb2b66999357dd89834779677dc53df31553f68ba8ab73f43b851e570ef807",
+  "used": [
+   27920,
+   27925,
+   29622,
+   31728,
+   31730
+  ],
+  "issues": [],
+  "seed": 24327,
+  "hero": 429,
+  "opening": {
+   "job": "кузнец",
+   "event": 26804,
+   "role": "resident"
+  },
+  "root": 27920,
+  "witness": 27922,
+  "property": "binding",
+  "evidence": {
+   "27922": "binding",
+   "27924": "afterlife",
+   "27925": "binding",
+   "28862": "afterlife",
+   "29622": "afterlife",
+   "29624": "binding",
+   "31096": "afterlife",
+   "31724": "afterlife",
+   "31728": "binding",
+   "31730": "binding"
+  },
+  "turn": 27925,
+  "finish": 31730,
+  "actions": [
+   27922,
+   27924,
+   27925,
+   28862,
+   29622,
+   29624,
+   30633,
+   31096,
+   31724
+  ],
+  "post": [
+   27921,
+   27922,
+   27923,
+   27924,
+   27925,
+   27934,
+   28862,
+   29622,
+   29623,
+   29624,
+   30633,
+   31096,
+   31724,
+   31725,
+   31728,
+   31729,
+   31730
+  ],
+  "pre": [
+   9079,
+   16281,
+   16433,
+   16976,
+   24536,
+   26804
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 9079,
+    "t": 16,
+    "loc": 7,
+    "kind": "deny",
+    "a": 429,
+    "b": 229,
+    "c": 432,
+    "why": "save",
+    "refs": {
+     "8413": "motive",
+     "8907": "reason",
+     "8682": "heard",
+     "9078": "arrival"
+    },
+    "delta": {
+     "request": "ransom",
+     "refused": 429
+    },
+    "affected": [],
+    "day": 1480
+   },
+   {
+    "id": 16281,
+    "t": 32,
+    "loc": 7,
+    "kind": "wish",
+    "a": 229,
+    "b": 21,
+    "c": 0,
+    "why": "serve",
+    "refs": {},
+    "delta": {
+     "goal": "serve",
+     "job": 26,
+     "trade": "guard",
+     "rank": 90,
+     "skills": [
+      7,
+      1,
+      3,
+      1
+     ],
+     "traits": [
+      2,
+      2,
+      3,
+      6
+     ],
+     "inspiration": 0,
+     "unusual": false
+    },
+    "affected": [],
+    "day": 2880
+   },
+   {
+    "id": 16433,
+    "t": 32,
+    "loc": 5,
+    "kind": "serve",
+    "a": 229,
+    "b": 21,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "16281": "motive",
+     "8607": "heard",
+     "16432": "arrival"
+    },
+    "delta": {
+     "service": 21
+    },
+    "affected": [],
+    "day": 2894
+   },
+   {
+    "id": 16976,
+    "t": 33,
+    "loc": 5,
+    "kind": "old_enemy",
+    "a": 430,
+    "b": 429,
+    "c": 0,
+    "why": "hex",
+    "refs": {
+     "16749": "identity",
+     "16814": "evidence"
+    },
+    "delta": {
+     "identity": 16749,
+     "person": 430,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 3000
+   },
+   {
+    "id": 24536,
+    "t": 49,
+    "loc": 5,
+    "kind": "practice",
+    "a": 429,
+    "b": 0,
+    "c": 0,
+    "why": "forging",
+    "refs": {
+     "13966": "practice"
+    },
+    "delta": {
+     "rank": 80,
+     "shifts": 9,
+     "trade": "forging"
+    },
+    "affected": [],
+    "day": 4487
+   },
+   {
+    "id": 26804,
+    "t": 56,
+    "loc": 5,
+    "kind": "natural",
+    "a": 429,
+    "b": 0,
+    "c": 0,
+    "why": "age",
+    "refs": {},
+    "delta": {
+     "dead": 429
+    },
+    "affected": [],
+    "day": 5040
+   },
+   {
+    "id": 27920,
+    "t": 57,
+    "loc": 5,
+    "kind": "bind_body",
+    "a": 401,
+    "b": 429,
+    "c": 0,
+    "why": "service",
+    "refs": {
+     "26804": "dead",
+     "16433": "need",
+     "24536": "practice"
+    },
+    "delta": {
+     "trade": "forging",
+     "rank": 81,
+     "cost": 10,
+     "force": 4,
+     "past": {
+      "person": 429,
+      "trade": "forging",
+      "rank": 81,
+      "family": [
+       431,
+       432,
+       430
+      ],
+      "spouse": 430,
+      "children": [
+       431,
+       432
+      ],
+      "friends": [
+       132,
+       232
+      ],
+      "grudges": {
+       "229": 9079,
+       "430": 16976
+      },
+      "killer": 0,
+      "vow": 0,
+      "benefactors": {},
+      "death": 26804
+     },
+     "form": "risen"
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 27921,
+    "t": 57,
+    "loc": 5,
+    "kind": "old_enemy",
+    "a": 429,
+    "b": 229,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "27920": "identity",
+     "9079": "evidence"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 27922,
+    "t": 57,
+    "loc": 5,
+    "kind": "bind_struggle",
+    "a": 429,
+    "b": 401,
+    "c": 229,
+    "why": "service",
+    "refs": {
+     "27920": "identity",
+     "27921": "evidence"
+    },
+    "delta": {
+     "resistance": 25
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 27923,
+    "t": 57,
+    "loc": 5,
+    "kind": "bind_counter",
+    "a": 401,
+    "b": 429,
+    "c": 229,
+    "why": "service",
+    "refs": {
+     "27922": "contest"
+    },
+    "delta": {
+     "command": 22,
+     "ward": 30,
+     "force": 29,
+     "held": true
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 27924,
+    "t": 57,
+    "loc": 5,
+    "kind": "magic_forge",
+    "a": 401,
+    "b": 429,
+    "c": 229,
+    "why": "forge",
+    "refs": {
+     "16433": "need",
+     "27920": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 429,
+       "owner": 401,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 81
+       },
+       "source": 27920,
+       "spent": 0,
+       "wage": 0,
+       "old": "",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 81
+     },
+     "score": 51,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 51
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "копьё",
+     "supplies": 25,
+     "memory_score": -14
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 27925,
+    "t": 57,
+    "loc": 5,
+    "kind": "forced_service",
+    "a": 429,
+    "b": 229,
+    "c": 401,
+    "why": "risen",
+    "refs": {
+     "27920": "identity",
+     "27924": "evidence",
+     "27922": "contest",
+     "27923": "opposition"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "relation": "enemy",
+     "job": "forge"
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 27934,
+    "t": 57,
+    "loc": 5,
+    "kind": "recognition",
+    "a": 429,
+    "b": 432,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "27920": "identity"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 5130
+   },
+   {
+    "id": 28862,
+    "t": 60,
+    "loc": 5,
+    "kind": "magic_shift",
+    "a": 401,
+    "b": 429,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "28642": "need",
+     "27920": "source",
+     "27924": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 429,
+       "owner": 401,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 81
+       },
+       "source": 27920,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 81
+     },
+     "score": 85,
+     "urgency": 79,
+     "alternatives": {
+      "farm": 85
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 5400
+   },
+   {
+    "id": 29622,
+    "t": 61,
+    "loc": 5,
+    "kind": "magic_forge",
+    "a": 401,
+    "b": 429,
+    "c": 432,
+    "why": "forge",
+    "refs": {
+     "25502": "need",
+     "27920": "source",
+     "28862": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 429,
+       "owner": 401,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 81
+       },
+       "source": 27920,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 81
+     },
+     "score": 130,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 130
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "копьё",
+     "supplies": 30,
+     "memory_score": 54
+    },
+    "affected": [],
+    "day": 5490
+   },
+   {
+    "id": 29623,
+    "t": 61,
+    "loc": 5,
+    "kind": "old_help",
+    "a": 429,
+    "b": 432,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "27920": "identity",
+     "29622": "evidence"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "job": "forge",
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 5490
+   },
+   {
+    "id": 29624,
+    "t": 61,
+    "loc": 5,
+    "kind": "law_strike",
+    "a": 401,
+    "b": 429,
+    "c": 430,
+    "why": "magic_forge",
+    "refs": {
+     "29622": "cause",
+     "27920": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 29622,
+     "shifts": 3,
+     "amount": 10,
+     "due": 5670
+    },
+    "affected": [],
+    "day": 5490
+   },
+   {
+    "id": 30633,
+    "t": 63,
+    "loc": 5,
+    "kind": "law_wage",
+    "a": 401,
+    "b": 429,
+    "c": 430,
+    "why": "law_strike",
+    "refs": {
+     "29624": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 29624,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 5670
+   },
+   {
+    "id": 31096,
+    "t": 64,
+    "loc": 5,
+    "kind": "magic_shift",
+    "a": 401,
+    "b": 429,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "30871": "need",
+     "27920": "source",
+     "29622": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 429,
+       "owner": 401,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 81
+       },
+       "source": 27920,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 81
+     },
+     "score": 83,
+     "urgency": 77,
+     "alternatives": {
+      "farm": 83
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 31724,
+    "t": 65,
+    "loc": 5,
+    "kind": "magic_forge",
+    "a": 401,
+    "b": 429,
+    "c": 431,
+    "why": "forge",
+    "refs": {
+     "4959": "need",
+     "27920": "source",
+     "31096": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 429,
+       "owner": 401,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 81
+       },
+       "source": 27920,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 81
+     },
+     "score": 130,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 130
+     },
+     "price": 60,
+     "quality": 1,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 54
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31725,
+    "t": 65,
+    "loc": 5,
+    "kind": "old_help",
+    "a": 429,
+    "b": 431,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "27920": "identity",
+     "31724": "evidence"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "job": "forge",
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31728,
+    "t": 65,
+    "loc": 5,
+    "kind": "ask_rest",
+    "a": 432,
+    "b": 429,
+    "c": 401,
+    "why": "risen",
+    "refs": {
+     "27920": "identity",
+     "27934": "evidence"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "child": true
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31729,
+    "t": 65,
+    "loc": 5,
+    "kind": "rest_granted",
+    "a": 401,
+    "b": 429,
+    "c": 432,
+    "why": "risen",
+    "refs": {
+     "27920": "identity",
+     "31728": "evidence"
+    },
+    "delta": {
+     "identity": 27920,
+     "person": 429,
+     "mercy": 86,
+     "keep": 64,
+     "paid": 0,
+     "love": 0
+    },
+    "affected": [],
+    "day": 5850
+   },
+   {
+    "id": 31730,
+    "t": 65,
+    "loc": 5,
+    "kind": "unbound",
+    "a": 401,
+    "b": 429,
+    "c": 0,
+    "why": "rest",
+    "refs": {
+     "27920": "binding",
+     "31729": "cause"
+    },
+    "delta": {
+     "shifts": 5
+    },
+    "affected": [],
+    "day": 5850
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "key": "88ac1e375812e070",
+  "checksum": "4e9e37a54daced22a300069c393b3e2ce2b28a5bb83cf1c23f4c704ec21e555b",
+  "used": [
+   49788,
+   49801,
+   49808,
+   49809,
+   49929,
+   49930,
+   49931
+  ],
+  "issues": [
+   "финал фиксирует только намерение, исход не доказан"
+  ],
+  "seed": 24324,
+  "hero": 242,
+  "opening": {
+   "job": "летописица",
+   "event": 43116,
+   "role": "resident"
+  },
+  "root": 49809,
+  "witness": 49929,
+  "property": "compulsion",
+  "evidence": {
+   "49929": "compulsion"
+  },
+  "turn": 49930,
+  "finish": 49931,
+  "actions": [
+   49930
+  ],
+  "post": [
+   49928,
+   49929,
+   49930,
+   49931
+  ],
+  "pre": [
+   15130,
+   19141,
+   42151,
+   43116,
+   43345,
+   48534,
+   49756,
+   49788
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 15130,
+    "t": 29,
+    "loc": 10,
+    "kind": "deny",
+    "a": 244,
+    "b": 151,
+    "c": 0,
+    "why": "family",
+    "refs": {
+     "7274": "motive",
+     "8962": "retry",
+     "8961": "origin"
+    },
+    "delta": {
+     "request": "marry",
+     "refused": 244
+    },
+    "affected": [],
+    "day": 2610
+   },
+   {
+    "id": 19141,
+    "t": 37,
+    "loc": 10,
+    "kind": "deny",
+    "a": 244,
+    "b": 41,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "15939": "motive",
+     "15950": "heard"
+    },
+    "delta": {
+     "request": "serve",
+     "refused": 244
+    },
+    "affected": [],
+    "day": 3360
+   },
+   {
+    "id": 42151,
+    "t": 84,
+    "loc": 10,
+    "kind": "deny",
+    "a": 244,
+    "b": 44,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "41620": "motive",
+     "41904": "heard",
+     "42150": "arrival"
+    },
+    "delta": {
+     "request": "serve",
+     "refused": 244
+    },
+    "affected": [],
+    "day": 7596
+   },
+   {
+    "id": 43116,
+    "t": 86,
+    "loc": 11,
+    "kind": "vow",
+    "a": 244,
+    "b": 42,
+    "c": 242,
+    "why": "save",
+    "refs": {
+     "43115": "cause"
+    },
+    "delta": {
+     "drive": "family",
+     "value": 76,
+     "intensity": 81,
+     "impressions": 1,
+     "age": 39,
+     "coins": 512,
+     "rank": 57
+    },
+    "affected": [],
+    "day": 7748
+   },
+   {
+    "id": 43345,
+    "t": 86,
+    "loc": 11,
+    "kind": "news",
+    "a": 244,
+    "b": 552,
+    "c": 243,
+    "why": "rumor",
+    "refs": {
+     "43275": "report",
+     "43344": "chain"
+    },
+    "delta": {
+     "fact": 43275,
+     "true": 552,
+     "belief": 552,
+     "original": 552,
+     "speaker": 452,
+     "confidence": 55,
+     "accepted": true,
+     "changed": false,
+     "age": 6,
+     "mirror": "",
+     "place": 10
+    },
+    "affected": [],
+    "day": 7789
+   },
+   {
+    "id": 48534,
+    "t": 100,
+    "loc": 11,
+    "kind": "magic_work",
+    "a": 244,
+    "b": 244,
+    "c": 244,
+    "why": "guard",
+    "refs": {
+     "41620": "need",
+     "37366": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 244,
+       "owner": 244,
+       "kind": "ghost",
+       "name": "дух хранителя",
+       "powers": {
+        "insight": 4,
+        "ward": 3,
+        "path": 2,
+        "food": 96
+       },
+       "source": 37366,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "insight": 4,
+      "ward": 3,
+      "path": 2,
+      "food": 96
+     },
+     "score": 155,
+     "urgency": 90,
+     "alternatives": {
+      "guard": 155
+     },
+     "price": 0,
+     "bonus": 3,
+     "memory_score": 54
+    },
+    "affected": [],
+    "day": 9000
+   },
+   {
+    "id": 49756,
+    "t": 103,
+    "loc": 10,
+    "kind": "wolf_answer",
+    "a": 244,
+    "b": 42,
+    "c": 242,
+    "why": "avenge",
+    "refs": {
+     "49755": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 9284
+   },
+   {
+    "id": 49788,
+    "t": 103,
+    "loc": 10,
+    "kind": "remembered_aid",
+    "a": 242,
+    "b": 244,
+    "c": 156,
+    "why": "hex",
+    "refs": {
+     "45882": "identity",
+     "49787": "evidence",
+     "43116": "memory"
+    },
+    "delta": {
+     "identity": 45882,
+     "person": 244,
+     "paid": 30,
+     "payer": 242,
+     "payee": 156,
+     "before": [
+      1019,
+      440
+     ],
+     "after": [
+      989,
+      470
+     ]
+    },
+    "affected": [],
+    "day": 9300
+   },
+   {
+    "id": 49801,
+    "t": 103,
+    "loc": 10,
+    "kind": "kill",
+    "a": 244,
+    "b": 42,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "49799": "blow",
+     "49800": "decision"
+    },
+    "delta": {
+     "dead": 42
+    },
+    "affected": [],
+    "day": 9300
+   },
+   {
+    "id": 49808,
+    "t": 103,
+    "loc": 10,
+    "kind": "curse_pass",
+    "a": 244,
+    "b": 42,
+    "c": 0,
+    "why": "curse_pass",
+    "refs": {
+     "42730": "burden",
+     "49801": "cause"
+    },
+    "delta": {
+     "origin": 49801,
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 9300
+   },
+   {
+    "id": 49809,
+    "t": 103,
+    "loc": 10,
+    "kind": "hex",
+    "a": 244,
+    "b": 42,
+    "c": 0,
+    "why": "curse_pass",
+    "refs": {
+     "49808": "cause"
+    },
+    "delta": {
+     "trouble": "moon",
+     "curse": "blood",
+     "past": {
+      "person": 244,
+      "trade": "forging",
+      "rank": 68,
+      "family": [
+       241,
+       242,
+       567,
+       601,
+       626,
+       443
+      ],
+      "spouse": 443,
+      "children": [
+       567,
+       601,
+       626
+      ],
+      "friends": [
+       443,
+       241,
+       242
+      ],
+      "grudges": {
+       "151": 15130,
+       "41": 19141,
+       "44": 42151,
+       "42": 49756,
+       "552": 43345
+      },
+      "killer": 0,
+      "vow": 43116,
+      "benefactors": {
+       "241": 48534,
+       "242": 49788
+      },
+      "death": 0
+     },
+     "form": "hex"
+    },
+    "affected": [],
+    "day": 9300
+   },
+   {
+    "id": 49928,
+    "t": 103,
+    "loc": 10,
+    "kind": "harm_trigger",
+    "a": 244,
+    "b": 242,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "49809": "burden"
+    },
+    "delta": {
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 9344
+   },
+   {
+    "id": 49929,
+    "t": 103,
+    "loc": 10,
+    "kind": "harm_choice",
+    "a": 244,
+    "b": 242,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "49928": "response",
+     "49809": "burden",
+     "49872": "consequence"
+    },
+    "delta": {
+     "trouble": "moon",
+     "source": 49809
+    },
+    "affected": [],
+    "day": 9344
+   },
+   {
+    "id": 49930,
+    "t": 103,
+    "loc": 10,
+    "kind": "wolf_answer",
+    "a": 242,
+    "b": 244,
+    "c": 242,
+    "why": "avenge",
+    "refs": {
+     "49929": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 9344
+   },
+   {
+    "id": 49931,
+    "t": 103,
+    "loc": 10,
+    "kind": "wolf_answer",
+    "a": 537,
+    "b": 244,
+    "c": 242,
+    "why": "guard",
+    "refs": {
+     "49929": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 9344
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "key": "0da40f6c33f7170d",
+  "checksum": "273b670139820194adeaf4a283c8cc7eb2badf4064977435b2ced65b2d557d64",
+  "used": [
+   41042,
+   85409,
+   85972
+  ],
+  "issues": [],
+  "seed": 24333,
+  "hero": 354,
+  "opening": {
+   "job": "оружейница",
+   "event": 34929,
+   "role": "resident"
+  },
+  "root": 85409,
+  "witness": 85972,
+  "property": "dead_claim",
+  "evidence": {
+   "85972": "dead_claim"
+  },
+  "turn": 85972,
+  "finish": 85972,
+  "actions": [
+   85972
+  ],
+  "post": [
+   85972
+  ],
+  "pre": [
+   10764,
+   13659,
+   16584,
+   16867,
+   17506,
+   17520,
+   22615,
+   27255,
+   31742,
+   33910,
+   34929,
+   41042,
+   41043,
+   42565,
+   42839,
+   43959,
+   44377,
+   44599,
+   47286,
+   48447,
+   48645,
+   48774,
+   49546,
+   50034,
+   50622,
+   50798,
+   50856,
+   51055,
+   51868,
+   52112,
+   52935,
+   53053,
+   54346,
+   55756,
+   56829,
+   58029,
+   59039,
+   59225,
+   59506,
+   59637,
+   60971,
+   61528,
+   61556,
+   61738,
+   62270,
+   62933,
+   63115,
+   63743,
+   64063,
+   64252,
+   64765,
+   65152,
+   65374,
+   65998,
+   66273,
+   66446,
+   67103,
+   68477,
+   69727,
+   70893,
+   72035,
+   73102,
+   74284,
+   75785,
+   77235,
+   77584,
+   77757,
+   78481,
+   79564,
+   79785,
+   79967,
+   80569,
+   81888,
+   82035,
+   83263,
+   84354,
+   85408
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 10764,
+    "t": 20,
+    "loc": 5,
+    "kind": "war",
+    "a": 143,
+    "b": 21,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "5376": "title"
+    },
+    "delta": {
+     "term": 5,
+     "realm": 2
+    },
+    "affected": [],
+    "day": 1800
+   },
+   {
+    "id": 13659,
+    "t": 24,
+    "loc": 10,
+    "kind": "serve",
+    "a": 52,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "10764": "motive",
+     "11275": "heard",
+     "13658": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 2204
+   },
+   {
+    "id": 16584,
+    "t": 30,
+    "loc": 10,
+    "kind": "serve",
+    "a": 347,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "11025": "motive",
+     "15363": "heard",
+     "16583": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 2748
+   },
+   {
+    "id": 16867,
+    "t": 32,
+    "loc": 20,
+    "kind": "war",
+    "a": 143,
+    "b": 81,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "5376": "title"
+    },
+    "delta": {
+     "term": 9,
+     "realm": 2
+    },
+    "affected": [],
+    "day": 2880
+   },
+   {
+    "id": 17506,
+    "t": 32,
+    "loc": 10,
+    "kind": "serve",
+    "a": 244,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "16867": "motive",
+     "16868": "heard",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 2910
+   },
+   {
+    "id": 17520,
+    "t": 32,
+    "loc": 10,
+    "kind": "serve",
+    "a": 344,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "16867": "motive",
+     "16868": "heard",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 2910
+   },
+   {
+    "id": 22615,
+    "t": 44,
+    "loc": 10,
+    "kind": "serve",
+    "a": 156,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "10764": "motive",
+     "17394": "heard",
+     "22614": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 3976
+   },
+   {
+    "id": 27255,
+    "t": 56,
+    "loc": 10,
+    "kind": "practice",
+    "a": 354,
+    "b": 0,
+    "c": 0,
+    "why": "forging",
+    "refs": {
+     "24971": "practice"
+    },
+    "delta": {
+     "rank": 85,
+     "shifts": 13,
+     "trade": "forging"
+    },
+    "affected": [],
+    "day": 5068
+   },
+   {
+    "id": 31742,
+    "t": 68,
+    "loc": 10,
+    "kind": "war",
+    "a": 21,
+    "b": 143,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "5376": "title"
+    },
+    "delta": {
+     "term": 16,
+     "realm": 1
+    },
+    "affected": [],
+    "day": 6120
+   },
+   {
+    "id": 33910,
+    "t": 72,
+    "loc": 10,
+    "kind": "serve",
+    "a": 538,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "31742": "motive",
+     "32033": "heard",
+     "33909": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 6498
+   },
+   {
+    "id": 34929,
+    "t": 76,
+    "loc": 10,
+    "kind": "natural",
+    "a": 354,
+    "b": 0,
+    "c": 0,
+    "why": "age",
+    "refs": {},
+    "delta": {
+     "dead": 354
+    },
+    "affected": [],
+    "day": 6840
+   },
+   {
+    "id": 41042,
+    "t": 89,
+    "loc": 10,
+    "kind": "bind_body",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "service",
+    "refs": {
+     "34929": "dead",
+     "33910": "need",
+     "27255": "practice"
+    },
+    "delta": {
+     "trade": "forging",
+     "rank": 92,
+     "cost": 10,
+     "force": 4,
+     "past": {
+      "person": 354,
+      "trade": "forging",
+      "rank": 92,
+      "family": [
+       355,
+       356,
+       39
+      ],
+      "spouse": 39,
+      "children": [
+       355,
+       356
+      ],
+      "friends": [
+       355,
+       39
+      ],
+      "grudges": {},
+      "killer": 0,
+      "vow": 0,
+      "benefactors": {},
+      "death": 34929
+     },
+     "form": "risen"
+    },
+    "affected": [],
+    "day": 8010
+   },
+   {
+    "id": 41043,
+    "t": 89,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 538,
+    "why": "forge",
+    "refs": {
+     "33910": "need",
+     "41042": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 66,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 66
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 8010
+   },
+   {
+    "id": 42565,
+    "t": 94,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 444,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "41043": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "посох",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 8460
+   },
+   {
+    "id": 42839,
+    "t": 96,
+    "loc": 10,
+    "kind": "war",
+    "a": 1,
+    "b": 143,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "5376": "title"
+    },
+    "delta": {
+     "term": 21,
+     "realm": 0
+    },
+    "affected": [],
+    "day": 8640
+   },
+   {
+    "id": 43959,
+    "t": 98,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 242,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "42565": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "посох",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 8820
+   },
+   {
+    "id": 44377,
+    "t": 100,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "44376": "cause"
+    },
+    "delta": {
+     "short": 5
+    },
+    "affected": [
+     1,
+     605,
+     702,
+     600,
+     672
+    ],
+    "day": 9000
+   },
+   {
+    "id": 44599,
+    "t": 100,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "44377": "need",
+     "41042": "source",
+     "43959": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 83,
+     "urgency": 77,
+     "alternatives": {
+      "farm": 83
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 9000
+   },
+   {
+    "id": 47286,
+    "t": 108,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 349,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "44599": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 9720
+   },
+   {
+    "id": 48447,
+    "t": 112,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "48446": "cause"
+    },
+    "delta": {
+     "short": 20
+    },
+    "affected": [
+     702,
+     651,
+     686,
+     694,
+     701,
+     635,
+     664,
+     663,
+     600,
+     605,
+     672,
+     589,
+     590,
+     579,
+     342,
+     572,
+     556,
+     451,
+     39,
+     24
+    ],
+    "day": 10080
+   },
+   {
+    "id": 48645,
+    "t": 112,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "48447": "need",
+     "41042": "source",
+     "47286": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 98,
+     "urgency": 92,
+     "alternatives": {
+      "farm": 98,
+      "forge": 77
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 10080
+   },
+   {
+    "id": 48774,
+    "t": 112,
+    "loc": 10,
+    "kind": "serve",
+    "a": 606,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "42839": "motive",
+     "43034": "heard",
+     "48773": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 10086
+   },
+   {
+    "id": 49546,
+    "t": 114,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 347,
+    "why": "forge",
+    "refs": {
+     "16584": "need",
+     "41042": "source",
+     "48645": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 10260
+   },
+   {
+    "id": 50034,
+    "t": 116,
+    "loc": 10,
+    "kind": "serve",
+    "a": 615,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "42839": "motive",
+     "43167": "heard",
+     "50033": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 10454
+   },
+   {
+    "id": 50622,
+    "t": 118,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 577,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "49546": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 10620
+   },
+   {
+    "id": 50798,
+    "t": 118,
+    "loc": 10,
+    "kind": "attack",
+    "a": 410,
+    "b": 143,
+    "c": 0,
+    "why": "raid",
+    "refs": {
+     "42839": "motive",
+     "50631": "departure_risk",
+     "43029": "heard",
+     "50795": "arrival",
+     "50796": "access",
+     "50797": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "raid",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 10706
+   },
+   {
+    "id": 50856,
+    "t": 119,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 242,
+    "why": "guard",
+    "refs": {
+     "50798": "need",
+     "41042": "source",
+     "50622": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 84,
+     "urgency": 55,
+     "alternatives": {
+      "guard": 84
+     },
+     "price": 0,
+     "bonus": 4,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 10710
+   },
+   {
+    "id": 51055,
+    "t": 120,
+    "loc": 20,
+    "kind": "war",
+    "a": 21,
+    "b": 83,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "38197": "title"
+    },
+    "delta": {
+     "term": 7,
+     "realm": 1
+    },
+    "affected": [],
+    "day": 10800
+   },
+   {
+    "id": 51868,
+    "t": 120,
+    "loc": 10,
+    "kind": "serve",
+    "a": 447,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "10764": "motive",
+     "12521": "retry",
+     "51362": "heard",
+     "51867": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 10848
+   },
+   {
+    "id": 52112,
+    "t": 121,
+    "loc": 10,
+    "kind": "magic_work",
+    "a": 143,
+    "b": 354,
+    "c": 242,
+    "why": "guard",
+    "refs": {
+     "51055": "need",
+     "41042": "source",
+     "50856": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "guard"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 119,
+     "urgency": 90,
+     "alternatives": {
+      "guard": 119
+     },
+     "price": 0,
+     "bonus": 4,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 10890
+   },
+   {
+    "id": 52935,
+    "t": 124,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 606,
+    "why": "forge",
+    "refs": {
+     "48774": "need",
+     "41042": "source",
+     "52112": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "guard",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "посох",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 11160
+   },
+   {
+    "id": 53053,
+    "t": 124,
+    "loc": 10,
+    "kind": "serve",
+    "a": 636,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "52971": "motive",
+     "51398": "heard",
+     "53052": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 11169
+   },
+   {
+    "id": 54346,
+    "t": 128,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 615,
+    "why": "forge",
+    "refs": {
+     "50034": "need",
+     "41042": "source",
+     "52935": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 11520
+   },
+   {
+    "id": 55756,
+    "t": 132,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 600,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "54346": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 11880
+   },
+   {
+    "id": 56829,
+    "t": 136,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 636,
+    "why": "forge",
+    "refs": {
+     "53053": "need",
+     "41042": "source",
+     "55756": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "посох",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 12240
+   },
+   {
+    "id": 58029,
+    "t": 140,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 242,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "56829": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "farm": 88,
+      "forge": 92
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "меч",
+     "supplies": 25,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 12600
+   },
+   {
+    "id": 59039,
+    "t": 144,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "59038": "cause"
+    },
+    "delta": {
+     "short": 3
+    },
+    "affected": [
+     738,
+     686,
+     694
+    ],
+    "day": 12960
+   },
+   {
+    "id": 59225,
+    "t": 144,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "59039": "need",
+     "41042": "source",
+     "58029": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 81,
+     "urgency": 75,
+     "alternatives": {
+      "farm": 81,
+      "forge": 77
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 12960
+   },
+   {
+    "id": 59506,
+    "t": 144,
+    "loc": 5,
+    "kind": "serve",
+    "a": 39,
+    "b": 23,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "59296": "motive",
+     "54647": "heard",
+     "59505": "arrival",
+     "57829": "title"
+    },
+    "delta": {
+     "service": 23
+    },
+    "affected": [],
+    "day": 13013
+   },
+   {
+    "id": 59637,
+    "t": 145,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 588,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "59225": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 13050
+   },
+   {
+    "id": 60971,
+    "t": 149,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 605,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "59637": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 13410
+   },
+   {
+    "id": 61528,
+    "t": 152,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "61527": "cause"
+    },
+    "delta": {
+     "short": 24
+    },
+    "affected": [
+     738,
+     702,
+     728,
+     741,
+     694,
+     754,
+     664,
+     734,
+     750,
+     755,
+     701,
+     687,
+     344,
+     577,
+     580,
+     324,
+     52,
+     579,
+     447,
+     636,
+     240,
+     242,
+     359,
+     252
+    ],
+    "day": 13680
+   },
+   {
+    "id": 61556,
+    "t": 152,
+    "loc": 20,
+    "kind": "war",
+    "a": 143,
+    "b": 83,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "5376": "title",
+     "38197": "title"
+    },
+    "delta": {
+     "term": 17,
+     "realm": 2
+    },
+    "affected": [],
+    "day": 13680
+   },
+   {
+    "id": 61738,
+    "t": 152,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "61528": "need",
+     "41042": "source",
+     "60971": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 100,
+     "urgency": 94,
+     "alternatives": {
+      "farm": 100
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 13680
+   },
+   {
+    "id": 62270,
+    "t": 153,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 579,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "61738": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 13770
+   },
+   {
+    "id": 62933,
+    "t": 156,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "62932": "cause"
+    },
+    "delta": {
+     "short": 5
+    },
+    "affected": [
+     702,
+     687,
+     728,
+     755,
+     701
+    ],
+    "day": 14040
+   },
+   {
+    "id": 63115,
+    "t": 156,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "62933": "need",
+     "41042": "source",
+     "62270": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 83,
+     "urgency": 77,
+     "alternatives": {
+      "farm": 83
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 14040
+   },
+   {
+    "id": 63743,
+    "t": 158,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 589,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "63115": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 14220
+   },
+   {
+    "id": 64063,
+    "t": 160,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "64062": "cause"
+    },
+    "delta": {
+     "short": 6
+    },
+    "affected": [
+     754,
+     750,
+     755,
+     771,
+     770,
+     769
+    ],
+    "day": 14400
+   },
+   {
+    "id": 64252,
+    "t": 160,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "64063": "need",
+     "41042": "source",
+     "63743": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 84,
+     "urgency": 78,
+     "alternatives": {
+      "farm": 84
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 64765,
+    "t": 162,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 590,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "64252": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 1,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 14580
+   },
+   {
+    "id": 65152,
+    "t": 164,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "65151": "cause"
+    },
+    "delta": {
+     "short": 7
+    },
+    "affected": [
+     738,
+     755,
+     771,
+     728,
+     754,
+     734,
+     741
+    ],
+    "day": 14760
+   },
+   {
+    "id": 65374,
+    "t": 164,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "65152": "need",
+     "41042": "source",
+     "64765": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 85,
+     "urgency": 79,
+     "alternatives": {
+      "farm": 85
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 14760
+   },
+   {
+    "id": 65998,
+    "t": 166,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 447,
+    "why": "forge",
+    "refs": {
+     "51868": "need",
+     "41042": "source",
+     "65374": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "копьё",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 14940
+   },
+   {
+    "id": 66273,
+    "t": 168,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "66272": "cause"
+    },
+    "delta": {
+     "short": 19
+    },
+    "affected": [
+     734,
+     738,
+     754,
+     755,
+     769,
+     771,
+     781,
+     728,
+     770,
+     750,
+     741,
+     52,
+     240,
+     663,
+     143,
+     600,
+     615,
+     564,
+     589
+    ],
+    "day": 15120
+   },
+   {
+    "id": 66446,
+    "t": 168,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "66273": "need",
+     "41042": "source",
+     "65998": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 113,
+     "urgency": 91,
+     "alternatives": {
+      "farm": 113
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 67103,
+    "t": 170,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 344,
+    "why": "forge",
+    "refs": {
+     "17520": "need",
+     "41042": "source",
+     "66446": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "посох",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 15300
+   },
+   {
+    "id": 68477,
+    "t": 174,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 600,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "67103": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 92
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "меч",
+     "supplies": 25,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 15660
+   },
+   {
+    "id": 69727,
+    "t": 178,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 244,
+    "why": "forge",
+    "refs": {
+     "17506": "need",
+     "41042": "source",
+     "68477": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 85,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 85
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 16020
+   },
+   {
+    "id": 70893,
+    "t": 182,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 611,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "69727": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "копьё",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 16380
+   },
+   {
+    "id": 72035,
+    "t": 186,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 588,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "70893": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 92
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "меч",
+     "supplies": 30,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 16740
+   },
+   {
+    "id": 73102,
+    "t": 190,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 52,
+    "why": "forge",
+    "refs": {
+     "13659": "need",
+     "41042": "source",
+     "72035": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "посох",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 17100
+   },
+   {
+    "id": 74284,
+    "t": 194,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 579,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "73102": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 92
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "меч",
+     "supplies": 30,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 17460
+   },
+   {
+    "id": 75785,
+    "t": 198,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 39,
+    "why": "forge",
+    "refs": {
+     "59506": "need",
+     "41042": "source",
+     "74284": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 109,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 109
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 32
+    },
+    "affected": [],
+    "day": 17820
+   },
+   {
+    "id": 77235,
+    "t": 202,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 589,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "75785": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 92
+     },
+     "price": 60,
+     "quality": 3,
+     "old": "меч",
+     "supplies": 30,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 18180
+   },
+   {
+    "id": 77584,
+    "t": 204,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "77583": "cause"
+    },
+    "delta": {
+     "short": 9
+    },
+    "affected": [
+     835,
+     754,
+     781,
+     828,
+     825,
+     755,
+     797,
+     770,
+     807
+    ],
+    "day": 18360
+   },
+   {
+    "id": 77757,
+    "t": 204,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "77584": "need",
+     "41042": "source",
+     "77235": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 87,
+     "urgency": 81,
+     "alternatives": {
+      "farm": 87
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 18360
+   },
+   {
+    "id": 78481,
+    "t": 206,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 590,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "77757": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 92
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "меч",
+     "supplies": 25,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 18540
+   },
+   {
+    "id": 79564,
+    "t": 210,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 156,
+    "why": "forge",
+    "refs": {
+     "22615": "need",
+     "41042": "source",
+     "78481": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 18900
+   },
+   {
+    "id": 79785,
+    "t": 212,
+    "loc": 10,
+    "kind": "hunger",
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "why": "crop",
+    "refs": {
+     "79784": "cause"
+    },
+    "delta": {
+     "short": 9
+    },
+    "affected": [
+     769,
+     771,
+     807,
+     808,
+     825,
+     798,
+     781,
+     833,
+     770
+    ],
+    "day": 19080
+   },
+   {
+    "id": 79967,
+    "t": 212,
+    "loc": 10,
+    "kind": "magic_shift",
+    "a": 143,
+    "b": 354,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "79785": "need",
+     "41042": "source",
+     "79564": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "forging": 92
+     },
+     "score": 87,
+     "urgency": 81,
+     "alternatives": {
+      "farm": 87
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 19080
+   },
+   {
+    "id": 80569,
+    "t": 214,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 734,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "79967": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 85,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 85
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "посох",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 19260
+   },
+   {
+    "id": 81888,
+    "t": 218,
+    "loc": 10,
+    "kind": "serve",
+    "a": 703,
+    "b": 143,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "61556": "motive",
+     "67688": "heard",
+     "81887": "arrival",
+     "5376": "title"
+    },
+    "delta": {
+     "service": 143
+    },
+    "affected": [],
+    "day": 19626
+   },
+   {
+    "id": 82035,
+    "t": 219,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 703,
+    "why": "forge",
+    "refs": {
+     "81888": "need",
+     "41042": "source",
+     "80569": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 19710
+   },
+   {
+    "id": 83263,
+    "t": 223,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 611,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "82035": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 92,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 92
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "меч",
+     "supplies": 25,
+     "memory_score": 15
+    },
+    "affected": [],
+    "day": 20070
+   },
+   {
+    "id": 84354,
+    "t": 227,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 755,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "83263": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 30
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 60,
+     "quality": 2,
+     "old": "топор",
+     "supplies": 30,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 20430
+   },
+   {
+    "id": 85408,
+    "t": 231,
+    "loc": 10,
+    "kind": "magic_forge",
+    "a": 143,
+    "b": 354,
+    "c": 240,
+    "why": "forge",
+    "refs": {
+     "41042": "source",
+     "84354": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 354,
+       "owner": 143,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 92
+       },
+       "source": 41042,
+       "spent": 0,
+       "wage": 0,
+       "old": "forge",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 92
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "топор",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 20790
+   },
+   {
+    "id": 85409,
+    "t": 231,
+    "loc": 10,
+    "kind": "law_strike",
+    "a": 143,
+    "b": 354,
+    "c": 355,
+    "why": "magic_forge",
+    "refs": {
+     "85408": "cause",
+     "41042": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 85408,
+     "shifts": 45,
+     "amount": 10,
+     "due": 20970
+    },
+    "affected": [],
+    "day": 20790
+   },
+   {
+    "id": 85972,
+    "t": 233,
+    "loc": 10,
+    "kind": "law_wage",
+    "a": 143,
+    "b": 354,
+    "c": 355,
+    "why": "law_strike",
+    "refs": {
+     "85409": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 85409,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 20970
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "key": "585fbbf6b7c33de2",
+  "checksum": "f802ad6ab8c565d7e2cf96f4819fd52b520684830de716b9307fca1403cadcfd",
+  "used": [
+   127003,
+   127004,
+   127304,
+   127306,
+   136302,
+   136303
+  ],
+  "issues": [],
+  "seed": 24335,
+  "hero": 767,
+  "opening": {
+   "job": "рудокопка",
+   "event": 127002,
+   "role": "resident"
+  },
+  "root": 127003,
+  "witness": 127304,
+  "property": "foreign_tissue",
+  "evidence": {
+   "127304": "foreign_tissue"
+  },
+  "turn": 127306,
+  "finish": 136303,
+  "actions": [
+   127306,
+   131745,
+   136302
+  ],
+  "post": [
+   127005,
+   127304,
+   127306,
+   131745,
+   136302,
+   136303
+  ],
+  "pre": [
+   120858,
+   126636,
+   126672,
+   126948,
+   126952,
+   126954,
+   126961,
+   127002
+  ],
+  "costs": [
+   127004
+  ],
+  "events": [
+   {
+    "id": 120858,
+    "t": 344,
+    "loc": 3,
+    "kind": "practice",
+    "a": 908,
+    "b": 0,
+    "c": 0,
+    "why": "medicine",
+    "refs": {
+     "112016": "practice"
+    },
+    "delta": {
+     "rank": 50,
+     "shifts": 14,
+     "trade": "medicine"
+    },
+    "affected": [],
+    "day": 30960
+   },
+   {
+    "id": 126636,
+    "t": 361,
+    "loc": 3,
+    "kind": "peril",
+    "a": 1140,
+    "b": 566,
+    "c": 0,
+    "why": "ambush",
+    "refs": {
+     "124545": "history",
+     "126623": "trigger"
+    },
+    "delta": {
+     "level": 1,
+     "previous": 1,
+     "activity": "bridge"
+    },
+    "affected": [],
+    "day": 32512
+   },
+   {
+    "id": 126672,
+    "t": 361,
+    "loc": 3,
+    "kind": "vow",
+    "a": 1003,
+    "b": 1140,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "126636": "cause"
+    },
+    "delta": {
+     "drive": "adventure",
+     "value": 79,
+     "intensity": 82,
+     "impressions": 1,
+     "age": 17,
+     "coins": 1849,
+     "rank": 11
+    },
+    "affected": [],
+    "day": 32520
+   },
+   {
+    "id": 126948,
+    "t": 362,
+    "loc": 3,
+    "kind": "attack",
+    "a": 1003,
+    "b": 1140,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "126636": "motive",
+     "126680": "preparation",
+     "126942": "risk",
+     "126672": "vow",
+     "126947": "decision"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "hunt",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 32610
+   },
+   {
+    "id": 126952,
+    "t": 362,
+    "loc": 3,
+    "kind": "win",
+    "a": 1003,
+    "b": 1140,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "126948": "contest",
+     "123315": "kit",
+     "126949": "support",
+     "90438": "kit",
+     "102783": "kit",
+     "93720": "training",
+     "126950": "support",
+     "126951": "training"
+    },
+    "delta": {
+     "left": 28.192332142857147,
+     "right": 11.998893749999997,
+     "probability": 0.846637879709872,
+     "roll": 0.5749909193606136,
+     "attacker": 1003,
+     "winner": 1003,
+     "hits": [
+      {
+       "actor": 1003,
+       "target": 1140,
+       "damage": "physical",
+       "attack": 10.804285714285715,
+       "lot": 0,
+       "weapon": "копьё",
+       "quality": 2,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 10.804285714285715
+      },
+      {
+       "actor": 767,
+       "target": 1140,
+       "damage": "physical",
+       "attack": 9.35,
+       "lot": 0,
+       "weapon": "меч",
+       "quality": 3,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 9.35
+      },
+      {
+       "actor": 1006,
+       "target": 1140,
+       "damage": "physical",
+       "attack": 4.85,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 1,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 4.85
+      },
+      {
+       "actor": 1140,
+       "target": 1003,
+       "damage": "physical",
+       "attack": 18.4195,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "латы",
+       "defense": 3,
+       "resist": 0.28750000000000003,
+       "block": 1.125,
+       "net": 11.998893749999997
+      }
+     ],
+     "wild": {
+      "species": "troll",
+      "level": 1,
+      "qualified": true,
+      "team": [
+       767,
+       1006
+      ],
+      "training": 0,
+      "multiplier": 1.1275000000000002
+     }
+    },
+    "affected": [],
+    "day": 32610
+   },
+   {
+    "id": 126954,
+    "t": 362,
+    "loc": 3,
+    "kind": "kill",
+    "a": 1003,
+    "b": 1140,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "126952": "blow"
+    },
+    "delta": {
+     "dead": 1140
+    },
+    "affected": [],
+    "day": 32610
+   },
+   {
+    "id": 126961,
+    "t": 362,
+    "loc": 3,
+    "kind": "organ_taken",
+    "a": 1003,
+    "b": 1140,
+    "c": 0,
+    "why": "harvest",
+    "refs": {
+     "126954": "dead"
+    },
+    "delta": {
+     "organ": 22,
+     "species": "troll"
+    },
+    "affected": [],
+    "day": 32610
+   },
+   {
+    "id": 127002,
+    "t": 362,
+    "loc": 3,
+    "kind": "organ_sale",
+    "a": 1003,
+    "b": 767,
+    "c": 0,
+    "why": "graft",
+    "refs": {
+     "126961": "origin"
+    },
+    "delta": {
+     "organ": 22,
+     "species": "troll",
+     "paid": 198,
+     "limit": 210,
+     "ask": 140,
+     "second": 197,
+     "payer": 767,
+     "payee": 1003,
+     "before": [
+      6060,
+      1851
+     ],
+     "after": [
+      5862,
+      2049
+     ]
+    },
+    "affected": [],
+    "day": 32640
+   },
+   {
+    "id": 127003,
+    "t": 362,
+    "loc": 3,
+    "kind": "organ_graft",
+    "a": 767,
+    "b": 908,
+    "c": 0,
+    "why": "power",
+    "refs": {
+     "127002": "origin",
+     "120858": "practice"
+    },
+    "delta": {
+     "organ": 22,
+     "species": "troll",
+     "rank": 50,
+     "cost": null,
+     "price": "smell"
+    },
+    "affected": [],
+    "day": 32640
+   },
+   {
+    "id": 127004,
+    "t": 362,
+    "loc": 3,
+    "kind": "maim",
+    "a": 767,
+    "b": 0,
+    "c": 0,
+    "why": "organ_graft",
+    "refs": {
+     "127003": "cause"
+    },
+    "delta": {
+     "loss": "smell",
+     "trouble": "smell",
+     "origin_type": "graft"
+    },
+    "affected": [],
+    "day": 32640
+   },
+   {
+    "id": 127005,
+    "t": 362,
+    "loc": 3,
+    "kind": "form_sign",
+    "a": 767,
+    "b": 0,
+    "c": 0,
+    "why": "troll",
+    "refs": {
+     "127003": "trigger"
+    },
+    "delta": {
+     "trade": "mining",
+     "rank": 84,
+     "vow": 0
+    },
+    "affected": [],
+    "day": 32640
+   },
+   {
+    "id": 127304,
+    "t": 364,
+    "loc": 3,
+    "kind": "form_change",
+    "a": 767,
+    "b": 0,
+    "c": 0,
+    "why": "troll",
+    "refs": {
+     "127005": "change"
+    },
+    "delta": {
+     "sign": 127005,
+     "anchors": []
+    },
+    "affected": [],
+    "day": 32760
+   },
+   {
+    "id": 127306,
+    "t": 364,
+    "loc": 3,
+    "kind": "form_mercy",
+    "a": 767,
+    "b": 1003,
+    "c": 0,
+    "why": "troll",
+    "refs": {
+     "127304": "previous",
+     "127005": "change"
+    },
+    "delta": {
+     "sign": 127005,
+     "relation": "child"
+    },
+    "affected": [],
+    "day": 32760
+   },
+   {
+    "id": 131745,
+    "t": 376,
+    "loc": 3,
+    "kind": "form_take",
+    "a": 767,
+    "b": 822,
+    "c": 0,
+    "why": "troll",
+    "refs": {
+     "127306": "previous",
+     "127005": "change"
+    },
+    "delta": {
+     "sign": 127005,
+     "stolen": 20
+    },
+    "affected": [],
+    "day": 33840
+   },
+   {
+    "id": 136302,
+    "t": 388,
+    "loc": 3,
+    "kind": "form_take",
+    "a": 767,
+    "b": 928,
+    "c": 0,
+    "why": "troll",
+    "refs": {
+     "131745": "previous",
+     "127005": "change"
+    },
+    "delta": {
+     "sign": 127005,
+     "stolen": 20
+    },
+    "affected": [],
+    "day": 34920
+   },
+   {
+    "id": 136303,
+    "t": 388,
+    "loc": 3,
+    "kind": "form_challenge",
+    "a": 928,
+    "b": 767,
+    "c": 0,
+    "why": "troll",
+    "refs": {
+     "136302": "previous",
+     "127005": "change"
+    },
+    "delta": {
+     "sign": 127005
+    },
+    "affected": [],
+    "day": 34920
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "key": "3a58f94673341db7",
+  "checksum": "3a3948f31fd9d5ec137f052395e904b98d6520fbb905a635d2cd5944f3e49c78",
+  "used": [
+   100657,
+   103078,
+   115497,
+   148971,
+   149714
+  ],
+  "issues": [],
+  "seed": 24317,
+  "hero": 375,
+  "opening": {
+   "job": "алхимик",
+   "event": 75320,
+   "role": "resident"
+  },
+  "root": 100657,
+  "witness": 100658,
+  "property": "afterlife",
+  "evidence": {
+   "100658": "afterlife",
+   "102438": "afterlife",
+   "103078": "binding",
+   "103080": "binding",
+   "109385": "afterlife",
+   "109386": "binding",
+   "115494": "binding",
+   "115496": "afterlife",
+   "115497": "binding",
+   "116225": "afterlife",
+   "120468": "afterlife",
+   "120469": "binding",
+   "123970": "afterlife",
+   "133048": "afterlife",
+   "133049": "binding",
+   "144257": "afterlife",
+   "147314": "afterlife",
+   "148970": "afterlife",
+   "148971": "binding"
+  },
+  "turn": 115497,
+  "finish": 149714,
+  "actions": [
+   100658,
+   102438,
+   109385,
+   109386,
+   109835,
+   115494,
+   115496,
+   115497,
+   116225,
+   120468,
+   120469,
+   122063,
+   123970,
+   133048,
+   133049,
+   133878,
+   144257,
+   147314,
+   148970,
+   148971,
+   149714
+  ],
+  "post": [
+   100658,
+   100659,
+   100660,
+   102438,
+   102442,
+   103078,
+   103079,
+   103080,
+   109385,
+   109386,
+   109392,
+   109835,
+   115494,
+   115495,
+   115496,
+   115497,
+   116225,
+   116227,
+   120468,
+   120469,
+   122063,
+   123970,
+   123974,
+   133048,
+   133049,
+   133051,
+   133878,
+   144257,
+   144265,
+   147314,
+   147319,
+   148970,
+   148971,
+   149714
+  ],
+  "pre": [
+   44746,
+   48326,
+   73625,
+   75320
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 44746,
+    "t": 109,
+    "loc": 15,
+    "kind": "old_enemy",
+    "a": 175,
+    "b": 375,
+    "c": 0,
+    "why": "hex",
+    "refs": {
+     "44587": "identity",
+     "35804": "evidence"
+    },
+    "delta": {
+     "identity": 44587,
+     "person": 175,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 9840
+   },
+   {
+    "id": 48326,
+    "t": 119,
+    "loc": 15,
+    "kind": "magic_forge",
+    "a": 583,
+    "b": 370,
+    "c": 375,
+    "why": "forge",
+    "refs": {
+     "39329": "need",
+     "46498": "source",
+     "46987": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 370,
+       "owner": 583,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "forging": 94
+       },
+       "source": 46498,
+       "spent": 0,
+       "wage": 0,
+       "old": "guard",
+       "paid": 25
+      }
+     ],
+     "powers": {
+      "heat": 2,
+      "force": 4,
+      "forging": 94
+     },
+     "score": 77,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 77
+     },
+     "price": 50,
+     "quality": 3,
+     "old": "посох",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 10710
+   },
+   {
+    "id": 73625,
+    "t": 184,
+    "loc": 15,
+    "kind": "practice",
+    "a": 375,
+    "b": 0,
+    "c": 0,
+    "why": "medicine",
+    "refs": {
+     "69214": "practice"
+    },
+    "delta": {
+     "rank": 100,
+     "shifts": 41,
+     "trade": "medicine"
+    },
+    "affected": [],
+    "day": 16560
+   },
+   {
+    "id": 75320,
+    "t": 188,
+    "loc": 15,
+    "kind": "natural",
+    "a": 375,
+    "b": 0,
+    "c": 0,
+    "why": "age",
+    "refs": {},
+    "delta": {
+     "dead": 375
+    },
+    "affected": [],
+    "day": 16920
+   },
+   {
+    "id": 100657,
+    "t": 269,
+    "loc": 15,
+    "kind": "bind_body",
+    "a": 163,
+    "b": 375,
+    "c": 0,
+    "why": "service",
+    "refs": {
+     "75320": "dead",
+     "100295": "need",
+     "73625": "practice"
+    },
+    "delta": {
+     "trade": "medicine",
+     "rank": 100,
+     "cost": 10,
+     "force": 4,
+     "past": {
+      "person": 375,
+      "trade": "medicine",
+      "rank": 100,
+      "family": [
+       373,
+       374,
+       585,
+       615,
+       820,
+       694,
+       376
+      ],
+      "spouse": 694,
+      "children": [
+       585,
+       615,
+       820
+      ],
+      "friends": [
+       68,
+       694
+      ],
+      "grudges": {
+       "175": 44746
+      },
+      "killer": 0,
+      "vow": 0,
+      "benefactors": {
+       "370": 48326
+      },
+      "death": 75320
+     },
+     "form": "risen"
+    },
+    "affected": [],
+    "day": 24210
+   },
+   {
+    "id": 100658,
+    "t": 269,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 786,
+    "why": "mend",
+    "refs": {
+     "100295": "need",
+     "100657": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 77,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 77
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 24210
+   },
+   {
+    "id": 100659,
+    "t": 269,
+    "loc": 15,
+    "kind": "old_enemy",
+    "a": 375,
+    "b": 694,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "63157": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 24210
+   },
+   {
+    "id": 100660,
+    "t": 269,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 786,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "100658": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 24210
+   },
+   {
+    "id": 102438,
+    "t": 275,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 583,
+    "why": "mend",
+    "refs": {
+     "102324": "need",
+     "100657": "source",
+     "100658": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 24750
+   },
+   {
+    "id": 102442,
+    "t": 275,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 583,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "102438": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 24750
+   },
+   {
+    "id": 103078,
+    "t": 277,
+    "loc": 15,
+    "kind": "ask_rest",
+    "a": 694,
+    "b": 375,
+    "c": 163,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "100659": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "child": false
+    },
+    "affected": [],
+    "day": 24930
+   },
+   {
+    "id": 103079,
+    "t": 277,
+    "loc": 15,
+    "kind": "village_plea",
+    "a": 583,
+    "b": 375,
+    "c": 694,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "102438": "evidence",
+     "103078": "petition"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "support": 2,
+     "trade": "medicine"
+    },
+    "affected": [
+     786
+    ],
+    "day": 24930
+   },
+   {
+    "id": 103080,
+    "t": 277,
+    "loc": 15,
+    "kind": "keep_bound",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "103078": "evidence",
+     "103079": "opposition"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "mercy": 71,
+     "keep": 94,
+     "paid": 0,
+     "love": 0
+    },
+    "affected": [],
+    "day": 24930
+   },
+   {
+    "id": 109385,
+    "t": 294,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 363,
+    "why": "mend",
+    "refs": {
+     "108586": "need",
+     "100657": "source",
+     "102438": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 26460
+   },
+   {
+    "id": 109386,
+    "t": 294,
+    "loc": 15,
+    "kind": "law_strike",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "magic_work",
+    "refs": {
+     "109385": "cause",
+     "100657": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 109385,
+     "shifts": 3,
+     "amount": 10,
+     "due": 26640
+    },
+    "affected": [],
+    "day": 26460
+   },
+   {
+    "id": 109392,
+    "t": 294,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 363,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "109385": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 26460
+   },
+   {
+    "id": 109835,
+    "t": 296,
+    "loc": 15,
+    "kind": "law_wage",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "law_strike",
+    "refs": {
+     "109386": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 109386,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 26640
+   },
+   {
+    "id": 115494,
+    "t": 312,
+    "loc": 15,
+    "kind": "bind_struggle",
+    "a": 375,
+    "b": 163,
+    "c": 694,
+    "why": "service",
+    "refs": {
+     "100657": "identity",
+     "100659": "evidence"
+    },
+    "delta": {
+     "resistance": 17
+    },
+    "affected": [],
+    "day": 28080
+   },
+   {
+    "id": 115495,
+    "t": 312,
+    "loc": 15,
+    "kind": "bind_counter",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "service",
+    "refs": {
+     "115494": "contest"
+    },
+    "delta": {
+     "command": 20,
+     "ward": 24,
+     "force": 17,
+     "held": true
+    },
+    "affected": [],
+    "day": 28080
+   },
+   {
+    "id": 115496,
+    "t": 312,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "mend",
+    "refs": {
+     "115450": "need",
+     "100657": "source",
+     "109385": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 74,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 74,
+      "supply": 43
+     },
+     "price": 0,
+     "memory_score": -14
+    },
+    "affected": [],
+    "day": 28080
+   },
+   {
+    "id": 115497,
+    "t": 312,
+    "loc": 15,
+    "kind": "forced_service",
+    "a": 375,
+    "b": 694,
+    "c": 163,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "115496": "evidence",
+     "115494": "contest",
+     "115495": "opposition"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "enemy",
+     "job": "mend"
+    },
+    "affected": [],
+    "day": 28080
+   },
+   {
+    "id": 116225,
+    "t": 313,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 727,
+    "why": "mend",
+    "refs": {
+     "116107": "need",
+     "100657": "source",
+     "115496": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 28170
+   },
+   {
+    "id": 116227,
+    "t": 313,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 727,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "116225": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 28170
+   },
+   {
+    "id": 120468,
+    "t": 324,
+    "loc": 15,
+    "kind": "magic_shift",
+    "a": 163,
+    "b": 375,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "120317": "need",
+     "100657": "source",
+     "116225": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 84,
+     "urgency": 78,
+     "alternatives": {
+      "farm": 84
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 29160
+   },
+   {
+    "id": 120469,
+    "t": 324,
+    "loc": 15,
+    "kind": "law_strike",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "magic_shift",
+    "refs": {
+     "120468": "cause",
+     "100657": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 120468,
+     "shifts": 6,
+     "amount": 10,
+     "due": 29340
+    },
+    "affected": [],
+    "day": 29160
+   },
+   {
+    "id": 122063,
+    "t": 326,
+    "loc": 15,
+    "kind": "law_wage",
+    "a": 163,
+    "b": 375,
+    "c": 694,
+    "why": "law_strike",
+    "refs": {
+     "120469": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 120469,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 29340
+   },
+   {
+    "id": 123970,
+    "t": 331,
+    "loc": 15,
+    "kind": "magic_shift",
+    "a": 163,
+    "b": 375,
+    "c": 998,
+    "why": "mend",
+    "refs": {
+     "123935": "need",
+     "100657": "source",
+     "120468": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "farm"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 29790
+   },
+   {
+    "id": 123974,
+    "t": 331,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 998,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "123970": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 29790
+   },
+   {
+    "id": 133048,
+    "t": 353,
+    "loc": 15,
+    "kind": "magic_shift",
+    "a": 163,
+    "b": 375,
+    "c": 1041,
+    "why": "mend",
+    "refs": {
+     "132905": "need",
+     "100657": "source",
+     "124262": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "remedy"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 31770
+   },
+   {
+    "id": 133049,
+    "t": 353,
+    "loc": 15,
+    "kind": "law_strike",
+    "a": 163,
+    "b": 375,
+    "c": 820,
+    "why": "magic_shift",
+    "refs": {
+     "133048": "cause",
+     "100657": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 133048,
+     "shifts": 9,
+     "amount": 10,
+     "due": 31950
+    },
+    "affected": [],
+    "day": 31770
+   },
+   {
+    "id": 133051,
+    "t": 353,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 1041,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "133048": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 31770
+   },
+   {
+    "id": 133878,
+    "t": 355,
+    "loc": 15,
+    "kind": "law_wage",
+    "a": 163,
+    "b": 375,
+    "c": 820,
+    "why": "law_strike",
+    "refs": {
+     "133049": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 133049,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 31950
+   },
+   {
+    "id": 144257,
+    "t": 382,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 782,
+    "why": "mend",
+    "refs": {
+     "144009": "need",
+     "100657": "source",
+     "133048": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 34380
+   },
+   {
+    "id": 144265,
+    "t": 382,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 782,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "144257": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 34380
+   },
+   {
+    "id": 147314,
+    "t": 392,
+    "loc": 15,
+    "kind": "magic_work",
+    "a": 163,
+    "b": 375,
+    "c": 966,
+    "why": "mend",
+    "refs": {
+     "147258": "need",
+     "100657": "source",
+     "144257": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 88,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 88
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 35280
+   },
+   {
+    "id": 147319,
+    "t": 392,
+    "loc": 15,
+    "kind": "recognition",
+    "a": 375,
+    "b": 966,
+    "c": 0,
+    "why": "risen",
+    "refs": {
+     "100657": "identity",
+     "147314": "evidence"
+    },
+    "delta": {
+     "identity": 100657,
+     "person": 375,
+     "relation": "grateful"
+    },
+    "affected": [],
+    "day": 35280
+   },
+   {
+    "id": 148970,
+    "t": 396,
+    "loc": 15,
+    "kind": "magic_shift",
+    "a": 163,
+    "b": 375,
+    "c": 0,
+    "why": "farm",
+    "refs": {
+     "148797": "need",
+     "100657": "source",
+     "147314": "assignment"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 375,
+       "owner": 163,
+       "kind": "dead",
+       "name": "",
+       "powers": {
+        "force": 4,
+        "medicine": 100
+       },
+       "source": 100657,
+       "spent": 0,
+       "wage": 0,
+       "old": "mend"
+      }
+     ],
+     "powers": {
+      "force": 4,
+      "medicine": 100
+     },
+     "score": 100,
+     "urgency": 94,
+     "alternatives": {
+      "farm": 100
+     },
+     "price": 0,
+     "gain": 4,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 35640
+   },
+   {
+    "id": 148971,
+    "t": 396,
+    "loc": 15,
+    "kind": "law_strike",
+    "a": 163,
+    "b": 375,
+    "c": 820,
+    "why": "magic_shift",
+    "refs": {
+     "148970": "cause",
+     "100657": "binding"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 148970,
+     "shifts": 12,
+     "amount": 10,
+     "due": 35820
+    },
+    "affected": [],
+    "day": 35640
+   },
+   {
+    "id": 149714,
+    "t": 398,
+    "loc": 15,
+    "kind": "law_wage",
+    "a": 163,
+    "b": 375,
+    "c": 820,
+    "why": "law_strike",
+    "refs": {
+     "148971": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 148971,
+     "amount": 10
+    },
+    "affected": [],
+    "day": 35820
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "key": "f769c1fbcb6176df",
+  "checksum": "5fd793042cdb0e7b02246f84e56917166d528524c0df24039ac824bd15718871",
+  "used": [
+   131979,
+   131980,
+   132221
+  ],
+  "issues": [],
+  "seed": 24325,
+  "hero": 687,
+  "opening": {
+   "job": "певица",
+   "event": 131978,
+   "role": "resident"
+  },
+  "root": 131979,
+  "witness": 132221,
+  "property": "mute",
+  "evidence": {
+   "132221": "mute"
+  },
+  "turn": 132221,
+  "finish": 132221,
+  "actions": [
+   132221
+  ],
+  "post": [
+   131980,
+   132221
+  ],
+  "pre": [
+   81437,
+   82282,
+   82284,
+   82285,
+   82287,
+   131978
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 81437,
+    "t": 208,
+    "loc": 5,
+    "kind": "war",
+    "a": 311,
+    "b": 23,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "22557": "title",
+     "36989": "title"
+    },
+    "delta": {
+     "term": 16,
+     "realm": 0
+    },
+    "affected": [],
+    "day": 18720
+   },
+   {
+    "id": 82282,
+    "t": 208,
+    "loc": 2,
+    "kind": "attack",
+    "a": 424,
+    "b": 311,
+    "c": 0,
+    "why": "raid",
+    "refs": {
+     "81437": "motive",
+     "81911": "departure_risk",
+     "81804": "heard",
+     "82280": "arrival",
+     "82281": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "raid",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 18804
+   },
+   {
+    "id": 82284,
+    "t": 208,
+    "loc": 2,
+    "kind": "win",
+    "a": 311,
+    "b": 424,
+    "c": 0,
+    "why": "raid",
+    "refs": {
+     "82282": "contest",
+     "82283": "support",
+     "23183": "training",
+     "38505": "training",
+     "78747": "kit",
+     "29273": "kit",
+     "44053": "kit",
+     "15300": "injury",
+     "38506": "training",
+     "22557": "title",
+     "44187": "kit",
+     "70718": "kit",
+     "27749": "blade",
+     "28143": "delivery",
+     "23653": "injury",
+     "27932": "training"
+    },
+    "delta": {
+     "left": 9.927599999999998,
+     "right": 31.163735999999993,
+     "probability": 0.09213233072837539,
+     "roll": 0.8827357789517779,
+     "attacker": 424,
+     "winner": 311,
+     "hits": [
+      {
+       "actor": 424,
+       "target": 311,
+       "damage": "physical",
+       "attack": 12.29,
+       "lot": 0,
+       "weapon": "меч",
+       "quality": 4,
+       "armor": "мантия",
+       "defense": 4,
+       "resist": 0.06,
+       "block": 1.625,
+       "net": 9.927599999999998,
+       "relic_guard": 44187
+      },
+      {
+       "actor": 311,
+       "target": 424,
+       "damage": "magic",
+       "attack": 19.9,
+       "lot": 6,
+       "weapon": "легендарный меч",
+       "quality": 5,
+       "armor": "мантия",
+       "defense": 2,
+       "resist": 0.264,
+       "block": 0,
+       "net": 14.646399999999998,
+       "spare": 11.223999999999998
+      },
+      {
+       "actor": 764,
+       "target": 424,
+       "damage": "physical",
+       "attack": 16.923499999999997,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "мантия",
+       "defense": 2,
+       "resist": 0.024,
+       "block": 0,
+       "net": 16.517335999999997
+      }
+     ]
+    },
+    "affected": [],
+    "day": 18804
+   },
+   {
+    "id": 82285,
+    "t": 208,
+    "loc": 2,
+    "kind": "kill",
+    "a": 424,
+    "b": 764,
+    "c": 0,
+    "why": "aid",
+    "refs": {
+     "82284": "blow"
+    },
+    "delta": {
+     "dead": 764
+    },
+    "affected": [],
+    "day": 18804
+   },
+   {
+    "id": 82287,
+    "t": 208,
+    "loc": 2,
+    "kind": "legend_origin",
+    "a": 424,
+    "b": 687,
+    "c": 0,
+    "why": "kill",
+    "refs": {
+     "82285": "origin"
+    },
+    "delta": {
+     "fact": 82285,
+     "origin_vow": 0,
+     "credit": 424,
+     "win": true,
+     "distorted": false,
+     "depth": 0
+    },
+    "affected": [],
+    "day": 18804
+   },
+   {
+    "id": 131978,
+    "t": 351,
+    "loc": 2,
+    "kind": "legend_stolen",
+    "a": 687,
+    "b": 910,
+    "c": 424,
+    "why": "kill",
+    "refs": {
+     "82287": "origin",
+     "113898": "chain"
+    },
+    "delta": {
+     "fact": 82285,
+     "origin_vow": 0,
+     "credit": 687,
+     "win": true,
+     "distorted": true,
+     "depth": 3,
+     "bard": true,
+     "posthumous": true
+    },
+    "affected": [],
+    "day": 31590
+   },
+   {
+    "id": 131979,
+    "t": 351,
+    "loc": 2,
+    "kind": "law_bell",
+    "a": 687,
+    "b": 910,
+    "c": 424,
+    "why": "legend_stolen",
+    "refs": {
+     "131978": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 131978,
+     "fact": 82285
+    },
+    "affected": [],
+    "day": 31590
+   },
+   {
+    "id": 131980,
+    "t": 351,
+    "loc": 2,
+    "kind": "law_clang",
+    "a": 687,
+    "b": 837,
+    "c": 0,
+    "why": "law_bell",
+    "refs": {
+     "131979": "cause"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 131979
+    },
+    "affected": [],
+    "day": 31590
+   },
+   {
+    "id": 132221,
+    "t": 352,
+    "loc": 2,
+    "kind": "law_confess",
+    "a": 687,
+    "b": 910,
+    "c": 424,
+    "why": "law_bell",
+    "refs": {
+     "131979": "cause",
+     "131978": "lie",
+     "131980": "silence"
+    },
+    "delta": {
+     "origin_vow": 0,
+     "source": 131979,
+     "fact": 82285
+    },
+    "affected": [],
+    "day": 31680
+   }
+  ]
+ },
+ {
+  "no": 11,
+  "key": "df72a4fb2adc380d",
+  "checksum": "54b1c252cb477a55de66c6d88459c16e39b817f8cf48fc738925e4474c11e9fd",
+  "used": [
+   122202,
+   123675,
+   123679,
+   123680,
+   124001,
+   124002,
+   124216
+  ],
+  "issues": [],
+  "seed": 24318,
+  "hero": 571,
+  "opening": {
+   "job": "пекарь",
+   "event": 123060,
+   "role": "resident"
+  },
+  "root": 123680,
+  "witness": 124001,
+  "property": "compulsion",
+  "evidence": {
+   "124001": "compulsion"
+  },
+  "turn": 124002,
+  "finish": 124216,
+  "actions": [
+   124002,
+   124209
+  ],
+  "post": [
+   124000,
+   124001,
+   124002,
+   124003,
+   124004,
+   124176,
+   124179,
+   124185,
+   124186,
+   124209,
+   124212,
+   124214,
+   124215,
+   124216
+  ],
+  "pre": [
+   99425,
+   122202,
+   123426,
+   123670
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 99425,
+    "t": 237,
+    "loc": 5,
+    "kind": "remembered_aid",
+    "a": 23,
+    "b": 793,
+    "c": 439,
+    "why": "hex",
+    "refs": {
+     "99254": "identity",
+     "99424": "evidence"
+    },
+    "delta": {
+     "identity": 99254,
+     "person": 793,
+     "paid": 30,
+     "payer": 23,
+     "payee": 439,
+     "before": [
+      1588,
+      1358
+     ],
+     "after": [
+      1558,
+      1388
+     ]
+    },
+    "affected": [],
+    "day": 21360
+   },
+   {
+    "id": 122202,
+    "t": 289,
+    "loc": 5,
+    "kind": "remembered_aid",
+    "a": 571,
+    "b": 793,
+    "c": 646,
+    "why": "hex",
+    "refs": {
+     "121928": "identity",
+     "122201": "evidence"
+    },
+    "delta": {
+     "identity": 121928,
+     "person": 793,
+     "paid": 30,
+     "payer": 571,
+     "payee": 646,
+     "before": [
+      1380,
+      308
+     ],
+     "after": [
+      1350,
+      338
+     ]
+    },
+    "affected": [],
+    "day": 26040
+   },
+   {
+    "id": 123060,
+    "t": 292,
+    "loc": 5,
+    "kind": "practice",
+    "a": 571,
+    "b": 0,
+    "c": 0,
+    "why": "food",
+    "refs": {
+     "109997": "practice"
+    },
+    "delta": {
+     "rank": 96,
+     "shifts": 45,
+     "trade": "food"
+    },
+    "affected": [],
+    "day": 26280
+   },
+   {
+    "id": 123426,
+    "t": 292,
+    "loc": 5,
+    "kind": "wolf_answer",
+    "a": 793,
+    "b": 620,
+    "c": 571,
+    "why": "avenge",
+    "refs": {
+     "123424": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 26294
+   },
+   {
+    "id": 123670,
+    "t": 292,
+    "loc": 5,
+    "kind": "aid",
+    "a": 636,
+    "b": 793,
+    "c": 620,
+    "why": "bond",
+    "refs": {
+     "123667": "contest",
+     "97373": "bond"
+    },
+    "delta": {
+     "side": 793
+    },
+    "affected": [],
+    "day": 26310
+   },
+   {
+    "id": 123675,
+    "t": 292,
+    "loc": 5,
+    "kind": "kill",
+    "a": 793,
+    "b": 620,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "123673": "blow",
+     "123674": "decision"
+    },
+    "delta": {
+     "dead": 620
+    },
+    "affected": [],
+    "day": 26310
+   },
+   {
+    "id": 123679,
+    "t": 292,
+    "loc": 5,
+    "kind": "curse_pass",
+    "a": 793,
+    "b": 620,
+    "c": 0,
+    "why": "curse_pass",
+    "refs": {
+     "70259": "burden",
+     "123675": "cause"
+    },
+    "delta": {
+     "origin": 123675,
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 26310
+   },
+   {
+    "id": 123680,
+    "t": 292,
+    "loc": 5,
+    "kind": "hex",
+    "a": 793,
+    "b": 620,
+    "c": 0,
+    "why": "curse_pass",
+    "refs": {
+     "123679": "cause"
+    },
+    "delta": {
+     "trouble": "moon",
+     "curse": "blood",
+     "past": {
+      "person": 793,
+      "trade": "forging",
+      "rank": 49,
+      "family": [
+       553,
+       571,
+       958,
+       979,
+       636,
+       753
+      ],
+      "spouse": 636,
+      "children": [
+       958,
+       979
+      ],
+      "friends": [
+       571,
+       636,
+       23
+      ],
+      "grudges": {
+       "620": 123426
+      },
+      "killer": 0,
+      "vow": 0,
+      "benefactors": {
+       "571": 122202,
+       "23": 99425,
+       "636": 123670
+      },
+      "death": 0
+     },
+     "form": "hex"
+    },
+    "affected": [],
+    "day": 26310
+   },
+   {
+    "id": 124000,
+    "t": 292,
+    "loc": 5,
+    "kind": "harm_trigger",
+    "a": 793,
+    "b": 571,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "123680": "burden"
+    },
+    "delta": {
+     "trouble": "moon"
+    },
+    "affected": [],
+    "day": 26354
+   },
+   {
+    "id": 124001,
+    "t": 292,
+    "loc": 5,
+    "kind": "harm_choice",
+    "a": 793,
+    "b": 571,
+    "c": 0,
+    "why": "beast",
+    "refs": {
+     "124000": "response",
+     "123680": "burden",
+     "123904": "consequence"
+    },
+    "delta": {
+     "trouble": "moon",
+     "source": 123680
+    },
+    "affected": [],
+    "day": 26354
+   },
+   {
+    "id": 124002,
+    "t": 292,
+    "loc": 5,
+    "kind": "wolf_answer",
+    "a": 571,
+    "b": 793,
+    "c": 571,
+    "why": "avenge",
+    "refs": {
+     "124001": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 26354
+   },
+   {
+    "id": 124003,
+    "t": 292,
+    "loc": 5,
+    "kind": "wolf_answer",
+    "a": 753,
+    "b": 793,
+    "c": 571,
+    "why": "avenge",
+    "refs": {
+     "124001": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 26354
+   },
+   {
+    "id": 124004,
+    "t": 292,
+    "loc": 5,
+    "kind": "wolf_answer",
+    "a": 727,
+    "b": 793,
+    "c": 571,
+    "why": "guard",
+    "refs": {
+     "124001": "cause"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 26354
+   },
+   {
+    "id": 124176,
+    "t": 293,
+    "loc": 5,
+    "kind": "attack",
+    "a": 753,
+    "b": 793,
+    "c": 571,
+    "why": "avenge",
+    "refs": {
+     "124003": "motive",
+     "124175": "risk"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124179,
+    "t": 293,
+    "loc": 5,
+    "kind": "aid",
+    "a": 685,
+    "b": 753,
+    "c": 793,
+    "why": "bond",
+    "refs": {
+     "124176": "contest",
+     "118589": "bond"
+    },
+    "delta": {
+     "side": 753
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124185,
+    "t": 293,
+    "loc": 5,
+    "kind": "win",
+    "a": 753,
+    "b": 793,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "124176": "contest",
+     "124179": "support",
+     "77108": "training",
+     "123698": "training",
+     "111780": "kit",
+     "112613": "injury",
+     "77109": "training",
+     "112612": "graft",
+     "112958": "body",
+     "97549": "training",
+     "117578": "training",
+     "106531": "kit",
+     "123680": "affliction",
+     "92196": "training",
+     "117633": "training",
+     "122365": "training",
+     "66088": "weapon",
+     "76200": "kit",
+     "101715": "kit",
+     "119333": "kit",
+     "117948": "practice",
+     "124180": "training",
+     "124183": "training",
+     "124184": "training"
+    },
+    "delta": {
+     "left": 43.00780454545454,
+     "right": 9.3313408,
+     "probability": 0.95,
+     "roll": 0.4579736271457071,
+     "attacker": 753,
+     "winner": 753,
+     "hits": [
+      {
+       "actor": 753,
+       "target": 793,
+       "damage": "physical",
+       "attack": 21.599090909090908,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 2,
+       "armor": "мантия",
+       "defense": 1,
+       "resist": 0.015,
+       "block": 0,
+       "net": 21.275104545454543
+      },
+      {
+       "actor": 685,
+       "target": 793,
+       "damage": "magic",
+       "attack": 26.997142857142858,
+       "lot": 0,
+       "weapon": "посох",
+       "quality": 2,
+       "armor": "мантия",
+       "defense": 1,
+       "resist": 0.195,
+       "block": 0,
+       "net": 21.732699999999998
+      },
+      {
+       "actor": 793,
+       "target": 753,
+       "damage": "physical",
+       "attack": 9.5608,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 1,
+       "armor": "мантия",
+       "defense": 2,
+       "resist": 0.024,
+       "block": 0,
+       "net": 9.3313408
+      }
+     ]
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124186,
+    "t": 293,
+    "loc": 5,
+    "kind": "judgement",
+    "a": 753,
+    "b": 793,
+    "c": 571,
+    "why": "spare",
+    "refs": {
+     "124185": "result",
+     "124003": "motive"
+    },
+    "delta": {
+     "scores": {
+      "kill": 1,
+      "spare": 12,
+      "payment": 7,
+      "court": 10
+     },
+     "kin": true,
+     "debt": false,
+     "former_friend": false
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124209,
+    "t": 293,
+    "loc": 5,
+    "kind": "attack",
+    "a": 571,
+    "b": 793,
+    "c": 571,
+    "why": "avenge",
+    "refs": {
+     "124002": "motive",
+     "124208": "risk",
+     "84348": "access"
+    },
+    "delta": {
+     "route": 1,
+     "goal": "avenge",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124212,
+    "t": 293,
+    "loc": 5,
+    "kind": "aid",
+    "a": 636,
+    "b": 793,
+    "c": 571,
+    "why": "bond",
+    "refs": {
+     "124209": "contest",
+     "97373": "bond"
+    },
+    "delta": {
+     "side": 793
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124214,
+    "t": 293,
+    "loc": 5,
+    "kind": "win",
+    "a": 793,
+    "b": 571,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "124209": "contest",
+     "124212": "support",
+     "58095": "training",
+     "93095": "kit",
+     "108257": "kit",
+     "121207": "training",
+     "97549": "training",
+     "117578": "training",
+     "106531": "kit",
+     "123680": "affliction",
+     "92196": "training",
+     "119007": "training",
+     "63106": "kit",
+     "111187": "kit",
+     "111769": "kit",
+     "118773": "practice",
+     "111185": "training",
+     "122617": "kit",
+     "124213": "training"
+    },
+    "delta": {
+     "left": 12.30265,
+     "right": 22.906777782857144,
+     "probability": 0.2238731620808101,
+     "roll": 0.5981250475432385,
+     "attacker": 571,
+     "winner": 793,
+     "hits": [
+      {
+       "actor": 571,
+       "target": 793,
+       "damage": "physical",
+       "attack": 12.49,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 2,
+       "armor": "мантия",
+       "defense": 1,
+       "resist": 0.015,
+       "block": 0,
+       "net": 12.30265
+      },
+      {
+       "actor": 793,
+       "target": 571,
+       "damage": "physical",
+       "attack": 9.5608,
+       "lot": 0,
+       "weapon": "топор",
+       "quality": 1,
+       "armor": "кольчуга",
+       "defense": 2,
+       "resist": 0.09920000000000001,
+       "block": 0,
+       "net": 8.612368640000001
+      },
+      {
+       "actor": 636,
+       "target": 571,
+       "damage": "magic",
+       "attack": 15.868571428571428,
+       "lot": 0,
+       "weapon": "посох",
+       "quality": 2,
+       "armor": "кольчуга",
+       "defense": 2,
+       "resist": 0.09920000000000001,
+       "block": 0,
+       "net": 14.294409142857143
+      }
+     ]
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124215,
+    "t": 293,
+    "loc": 5,
+    "kind": "relic_will",
+    "a": 636,
+    "b": 571,
+    "c": 0,
+    "why": "guard",
+    "refs": {
+     "124214": "blow",
+     "122617": "previous"
+    },
+    "delta": {
+     "relic_id": 111187,
+     "gear": "мантия",
+     "title": "Отвага 5",
+     "slot": "armor",
+     "origin": 124214,
+     "power": 4,
+     "will": "guard",
+     "charge": 0,
+     "saved": 636
+    },
+    "affected": [],
+    "day": 26370
+   },
+   {
+    "id": 124216,
+    "t": 293,
+    "loc": 5,
+    "kind": "kill",
+    "a": 793,
+    "b": 571,
+    "c": 0,
+    "why": "avenge",
+    "refs": {
+     "124214": "blow"
+    },
+    "delta": {
+     "dead": 571
+    },
+    "affected": [],
+    "day": 26370
+   }
+  ]
+ },
+ {
+  "no": 12,
+  "key": "b8365a5b4c155174",
+  "checksum": "dc3d9d18719072c6871c78f165cfbfbda22f984ce3702462e695ee496e52df81",
+  "used": [
+   70812,
+   70813,
+   71529,
+   71531,
+   98967
+  ],
+  "issues": [],
+  "seed": 24337,
+  "hero": 36,
+  "opening": {
+   "job": "торговка",
+   "event": 70754,
+   "role": "resident"
+  },
+  "root": 71529,
+  "witness": 71531,
+  "property": "other_body",
+  "evidence": {
+   "71531": "other_body",
+   "76427": "other_body",
+   "81805": "other_body",
+   "98967": "other_body"
+  },
+  "turn": 98967,
+  "finish": 98967,
+  "actions": [
+   71531,
+   76427,
+   81805,
+   98967
+  ],
+  "post": [
+   71531,
+   71532,
+   71533,
+   71690,
+   76427,
+   76428,
+   76617,
+   78353,
+   81805,
+   81806,
+   81807,
+   98967
+  ],
+  "pre": [
+   67111,
+   70751,
+   70753,
+   70754,
+   70757,
+   70812,
+   70814
+  ],
+  "costs": [
+   70813
+  ],
+  "events": [
+   {
+    "id": 67111,
+    "t": 150,
+    "loc": 22,
+    "kind": "practice",
+    "a": 665,
+    "b": 0,
+    "c": 0,
+    "why": "magic",
+    "refs": {
+     "66733": "practice"
+    },
+    "delta": {
+     "rank": 100,
+     "shifts": 43,
+     "trade": "magic"
+    },
+    "affected": [],
+    "day": 13534
+   },
+   {
+    "id": 70751,
+    "t": 159,
+    "loc": 16,
+    "kind": "attack",
+    "a": 36,
+    "b": 787,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "70712": "motive",
+     "70750": "risk",
+     "70711": "bounty"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "hunt",
+     "treason": false,
+     "item": null,
+     "patron": 63,
+     "bounty": 70711,
+     "promised": 470,
+     "reward": 470
+    },
+    "affected": [],
+    "day": 14310
+   },
+   {
+    "id": 70753,
+    "t": 159,
+    "loc": 16,
+    "kind": "win",
+    "a": 36,
+    "b": 787,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "70751": "contest",
+     "44310": "training",
+     "16264": "kit",
+     "43573": "kit",
+     "61516": "kit",
+     "53854": "injury",
+     "62716": "affliction",
+     "53853": "spirit",
+     "34268": "training",
+     "70748": "escort",
+     "44255": "kit",
+     "70752": "training"
+    },
+    "delta": {
+     "left": 29.11776,
+     "right": 12.5134632,
+     "probability": 0.8441039686408421,
+     "roll": 0.13722776712103257,
+     "attacker": 36,
+     "winner": 36,
+     "hits": [
+      {
+       "actor": 36,
+       "target": 787,
+       "damage": "magic",
+       "attack": 24.2648,
+       "lot": 0,
+       "weapon": "посох",
+       "quality": 4,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 24.2648,
+       "relic_attack": 16264
+      },
+      {
+       "actor": 787,
+       "target": 36,
+       "damage": "physical",
+       "attack": 13.891499999999999,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "кольчуга",
+       "defense": 2,
+       "resist": 0.09920000000000001,
+       "block": 0,
+       "net": 12.5134632
+      }
+     ],
+     "wild": {
+      "species": "spider",
+      "level": 1,
+      "qualified": true,
+      "team": [],
+      "training": 0,
+      "multiplier": 1.2
+     }
+    },
+    "affected": [],
+    "day": 14310
+   },
+   {
+    "id": 70754,
+    "t": 159,
+    "loc": 16,
+    "kind": "kill",
+    "a": 36,
+    "b": 787,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "70753": "blow"
+    },
+    "delta": {
+     "dead": 787
+    },
+    "affected": [],
+    "day": 14310
+   },
+   {
+    "id": 70757,
+    "t": 159,
+    "loc": 16,
+    "kind": "organ_taken",
+    "a": 36,
+    "b": 787,
+    "c": 0,
+    "why": "harvest",
+    "refs": {
+     "70754": "dead"
+    },
+    "delta": {
+     "organ": 15,
+     "species": "spider"
+    },
+    "affected": [],
+    "day": 14310
+   },
+   {
+    "id": 70812,
+    "t": 159,
+    "loc": 16,
+    "kind": "organ_graft",
+    "a": 36,
+    "b": 665,
+    "c": 0,
+    "why": "power",
+    "refs": {
+     "70757": "origin",
+     "67111": "practice"
+    },
+    "delta": {
+     "organ": 15,
+     "species": "spider",
+     "rank": 100,
+     "cost": null,
+     "price": "shadow"
+    },
+    "affected": [],
+    "day": 14340
+   },
+   {
+    "id": 70813,
+    "t": 159,
+    "loc": 16,
+    "kind": "maim",
+    "a": 36,
+    "b": 0,
+    "c": 0,
+    "why": "organ_graft",
+    "refs": {
+     "70812": "cause"
+    },
+    "delta": {
+     "loss": "shadow",
+     "trouble": "shadow",
+     "origin_type": "graft"
+    },
+    "affected": [],
+    "day": 14340
+   },
+   {
+    "id": 70814,
+    "t": 159,
+    "loc": 16,
+    "kind": "form_sign",
+    "a": 36,
+    "b": 0,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "70812": "trigger"
+    },
+    "delta": {
+     "trade": "trade",
+     "rank": 95,
+     "vow": 0
+    },
+    "affected": [],
+    "day": 14340
+   },
+   {
+    "id": 71529,
+    "t": 161,
+    "loc": 16,
+    "kind": "form_change",
+    "a": 36,
+    "b": 0,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814,
+     "anchors": []
+    },
+    "affected": [],
+    "day": 14490
+   },
+   {
+    "id": 71531,
+    "t": 161,
+    "loc": 16,
+    "kind": "form_still",
+    "a": 36,
+    "b": 665,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "71529": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814,
+     "until": 162
+    },
+    "affected": [],
+    "day": 14490
+   },
+   {
+    "id": 71532,
+    "t": 161,
+    "loc": 16,
+    "kind": "form_challenge",
+    "a": 665,
+    "b": 36,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "71531": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814
+    },
+    "affected": [],
+    "day": 14490
+   },
+   {
+    "id": 71533,
+    "t": 161,
+    "loc": 16,
+    "kind": "vow",
+    "a": 665,
+    "b": 36,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "71532": "cause"
+    },
+    "delta": {
+     "drive": "adventure",
+     "value": 97,
+     "intensity": 94,
+     "impressions": 1,
+     "age": 22,
+     "coins": 68,
+     "rank": 100
+    },
+    "affected": [],
+    "day": 14490
+   },
+   {
+    "id": 71690,
+    "t": 161,
+    "loc": 16,
+    "kind": "old_enemy",
+    "a": 36,
+    "b": 665,
+    "c": 0,
+    "why": "hex",
+    "refs": {
+     "62716": "identity",
+     "71531": "evidence"
+    },
+    "delta": {
+     "identity": 62716,
+     "person": 36,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 14520
+   },
+   {
+    "id": 76427,
+    "t": 173,
+    "loc": 16,
+    "kind": "form_still",
+    "a": 36,
+    "b": 15,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "71532": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814,
+     "until": 174
+    },
+    "affected": [],
+    "day": 15570
+   },
+   {
+    "id": 76428,
+    "t": 173,
+    "loc": 16,
+    "kind": "form_challenge",
+    "a": 15,
+    "b": 36,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "76427": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814
+    },
+    "affected": [],
+    "day": 15570
+   },
+   {
+    "id": 76617,
+    "t": 173,
+    "loc": 16,
+    "kind": "old_enemy",
+    "a": 36,
+    "b": 15,
+    "c": 0,
+    "why": "hex",
+    "refs": {
+     "62716": "identity",
+     "76427": "evidence"
+    },
+    "delta": {
+     "identity": 62716,
+     "person": 36,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 15600
+   },
+   {
+    "id": 78353,
+    "t": 177,
+    "loc": 16,
+    "kind": "old_enemy",
+    "a": 15,
+    "b": 36,
+    "c": 0,
+    "why": "hex",
+    "refs": {
+     "78193": "identity",
+     "76427": "evidence"
+    },
+    "delta": {
+     "identity": 78193,
+     "person": 15,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 15960
+   },
+   {
+    "id": 81805,
+    "t": 185,
+    "loc": 16,
+    "kind": "form_still",
+    "a": 36,
+    "b": 15,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "76428": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814,
+     "until": 186
+    },
+    "affected": [],
+    "day": 16650
+   },
+   {
+    "id": 81806,
+    "t": 185,
+    "loc": 16,
+    "kind": "form_challenge",
+    "a": 15,
+    "b": 36,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "81805": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814
+    },
+    "affected": [],
+    "day": 16650
+   },
+   {
+    "id": 81807,
+    "t": 185,
+    "loc": 16,
+    "kind": "vow",
+    "a": 15,
+    "b": 36,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "81806": "cause"
+    },
+    "delta": {
+     "drive": "adventure",
+     "value": 77,
+     "intensity": 100,
+     "impressions": 2,
+     "age": 58,
+     "coins": 452,
+     "rank": 100
+    },
+    "affected": [],
+    "day": 16650
+   },
+   {
+    "id": 98967,
+    "t": 233,
+    "loc": 17,
+    "kind": "form_mercy",
+    "a": 36,
+    "b": 471,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "81806": "previous",
+     "70814": "change"
+    },
+    "delta": {
+     "sign": 70814,
+     "relation": "friend"
+    },
+    "affected": [],
+    "day": 20970
+   }
+  ]
+ },
+ {
+  "no": 13,
+  "key": "91b9995bfcf7b7ae",
+  "checksum": "c21e36abd31d3982bacacffe73f7e26539215dc226d6bdcef3a8b49c36b60f02",
+  "used": [
+   15659,
+   17465,
+   17474,
+   33913,
+   44581,
+   44582
+  ],
+  "issues": [
+   "ещё одно чудо в развязке, №29647",
+   "ещё одно чудо в развязке, №33912"
+  ],
+  "seed": 24309,
+  "hero": 353,
+  "opening": {
+   "job": "рыцарь",
+   "event": 15648,
+   "role": "resident"
+  },
+  "root": 15659,
+  "witness": 15687,
+  "property": "debt_magic",
+  "evidence": {
+   "15687": "debt_magic",
+   "17465": "pledged"
+  },
+  "turn": 17474,
+  "finish": 44582,
+  "actions": [
+   15687,
+   17473,
+   17474,
+   30370,
+   34364
+  ],
+  "post": [
+   15687,
+   17465,
+   17466,
+   17472,
+   17473,
+   17474,
+   17475,
+   17490,
+   29648,
+   29650,
+   29651,
+   30369,
+   30370,
+   33913,
+   34364,
+   36939,
+   44582
+  ],
+  "pre": [
+   15648
+  ],
+  "costs": [
+   17465
+  ],
+  "events": [
+   {
+    "id": 15648,
+    "t": 30,
+    "loc": 21,
+    "kind": "vow",
+    "a": 353,
+    "b": 501,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "15647": "cause"
+    },
+    "delta": {
+     "drive": "adventure",
+     "value": 93,
+     "intensity": 97,
+     "impressions": 1,
+     "age": 53,
+     "coins": 1032,
+     "rank": 84
+    },
+    "affected": [],
+    "day": 2700
+   },
+   {
+    "id": 15659,
+    "t": 30,
+    "loc": 21,
+    "kind": "pact",
+    "a": 353,
+    "b": 524,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "15648": "vow",
+     "15657": "previous"
+    },
+    "delta": {
+     "due": 3060,
+     "bonus": 8,
+     "price": "shadow",
+     "price_name": "тень"
+    },
+    "affected": [],
+    "day": 2700
+   },
+   {
+    "id": 15687,
+    "t": 30,
+    "loc": 21,
+    "kind": "magic_work",
+    "a": 353,
+    "b": 353,
+    "c": 434,
+    "why": "guard",
+    "refs": {
+     "7816": "need",
+     "15659": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 353,
+       "owner": 353,
+       "kind": "pact",
+       "name": "дар дьявола",
+       "powers": {
+        "force": 6,
+        "heat": 2
+       },
+       "source": 15659,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "force": 6,
+      "heat": 2
+     },
+     "score": 92,
+     "urgency": 90,
+     "alternatives": {
+      "guard": 92,
+      "forge": 58
+     },
+     "price": 0,
+     "bonus": 5,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 2700
+   },
+   {
+    "id": 17465,
+    "t": 34,
+    "loc": 21,
+    "kind": "pact_due",
+    "a": 353,
+    "b": 524,
+    "c": 0,
+    "why": "pact",
+    "refs": {
+     "15659": "cause"
+    },
+    "delta": {
+     "loss": "shadow"
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 17466,
+    "t": 34,
+    "loc": 21,
+    "kind": "maim",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "pact_due",
+    "refs": {
+     "17465": "cause"
+    },
+    "delta": {
+     "loss": "shadow",
+     "trouble": "shadow",
+     "origin_type": "pact"
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 17472,
+    "t": 34,
+    "loc": 21,
+    "kind": "harm_trigger",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "withdraw",
+    "refs": {
+     "17466": "burden"
+    },
+    "delta": {
+     "trouble": "shadow"
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 17473,
+    "t": 34,
+    "loc": 21,
+    "kind": "harm_choice",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "withdraw",
+    "refs": {
+     "17472": "response",
+     "17466": "burden"
+    },
+    "delta": {
+     "trouble": "shadow",
+     "source": 17466,
+     "goal": "serve"
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 17474,
+    "t": 34,
+    "loc": 21,
+    "kind": "redirect",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "learn",
+    "refs": {
+     "12186": "abandoned",
+     "17473": "cause"
+    },
+    "delta": {
+     "former": "serve"
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 17475,
+    "t": 34,
+    "loc": 21,
+    "kind": "vow",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "learn",
+    "refs": {
+     "17474": "cause"
+    },
+    "delta": {
+     "drive": "knowledge",
+     "value": 72,
+     "intensity": 100,
+     "impressions": 1,
+     "age": 54,
+     "coins": 1101,
+     "rank": 84
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 17490,
+    "t": 34,
+    "loc": 21,
+    "kind": "obsession",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "learn",
+    "refs": {
+     "17475": "vow"
+    },
+    "delta": {
+     "intensity": 100
+    },
+    "affected": [],
+    "day": 3060
+   },
+   {
+    "id": 29648,
+    "t": 64,
+    "loc": 21,
+    "kind": "maim",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "learn",
+    "refs": {
+     "29647": "cause",
+     "17475": "vow",
+     "17490": "previous"
+    },
+    "delta": {
+     "loss": "sight",
+     "trouble": "sight",
+     "origin_type": "graft"
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 29650,
+    "t": 64,
+    "loc": 21,
+    "kind": "harm_trigger",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "buy",
+    "refs": {
+     "29648": "burden"
+    },
+    "delta": {
+     "trouble": "sight"
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 29651,
+    "t": 64,
+    "loc": 21,
+    "kind": "harm_choice",
+    "a": 353,
+    "b": 0,
+    "c": 0,
+    "why": "buy",
+    "refs": {
+     "29650": "response",
+     "29648": "burden"
+    },
+    "delta": {
+     "trouble": "sight",
+     "source": 29648,
+     "item": "cane",
+     "paid": 10
+    },
+    "affected": [],
+    "day": 5760
+   },
+   {
+    "id": 30369,
+    "t": 66,
+    "loc": 21,
+    "kind": "harm_trigger",
+    "a": 353,
+    "b": 485,
+    "c": 0,
+    "why": "helper",
+    "refs": {
+     "29648": "burden"
+    },
+    "delta": {
+     "trouble": "sight"
+    },
+    "affected": [],
+    "day": 5940
+   },
+   {
+    "id": 30370,
+    "t": 66,
+    "loc": 21,
+    "kind": "harm_choice",
+    "a": 353,
+    "b": 485,
+    "c": 0,
+    "why": "helper",
+    "refs": {
+     "30369": "response",
+     "29648": "burden",
+     "29651": "consequence"
+    },
+    "delta": {
+     "trouble": "sight",
+     "source": 29648,
+     "payer": 353,
+     "payee": 485,
+     "before": [
+      732,
+      345
+     ],
+     "after": [
+      712,
+      365
+     ]
+    },
+    "affected": [],
+    "day": 5940
+   },
+   {
+    "id": 33913,
+    "t": 76,
+    "loc": 21,
+    "kind": "spellbound",
+    "a": 353,
+    "b": 88,
+    "c": 0,
+    "why": "spellbound",
+    "refs": {
+     "33912": "cause",
+     "17475": "vow"
+    },
+    "delta": {
+     "origin": 33912,
+     "married": 285,
+     "fortune": 198,
+     "calculation": false
+    },
+    "affected": [],
+    "day": 6840
+   },
+   {
+    "id": 34364,
+    "t": 77,
+    "loc": 21,
+    "kind": "form_mercy",
+    "a": 353,
+    "b": 88,
+    "c": 0,
+    "why": "hoard",
+    "refs": {
+     "30098": "previous",
+     "29649": "change",
+     "33913": "proof"
+    },
+    "delta": {
+     "sign": 29649,
+     "relation": "beloved"
+    },
+    "affected": [],
+    "day": 6930
+   },
+   {
+    "id": 36939,
+    "t": 86,
+    "loc": 21,
+    "kind": "rival",
+    "a": 288,
+    "b": 353,
+    "c": 88,
+    "why": "rival",
+    "refs": {
+     "33913": "origin",
+     "36938": "cause"
+    },
+    "delta": {
+     "origin": 36938
+    },
+    "affected": [],
+    "day": 7740
+   },
+   {
+    "id": 44581,
+    "t": 112,
+    "loc": 22,
+    "kind": "marry",
+    "a": 288,
+    "b": 88,
+    "c": 0,
+    "why": "family",
+    "refs": {
+     "36938": "origin",
+     "44580": "arrival"
+    },
+    "delta": {
+     "union": [
+      288,
+      88
+     ]
+    },
+    "affected": [],
+    "day": 10088
+   },
+   {
+    "id": 44582,
+    "t": 112,
+    "loc": 21,
+    "kind": "jilted",
+    "a": 353,
+    "b": 288,
+    "c": 88,
+    "why": "jilted",
+    "refs": {
+     "33913": "origin",
+     "44581": "cause"
+    },
+    "delta": {
+     "origin": 44581
+    },
+    "affected": [],
+    "day": 10088
+   }
+  ]
+ },
+ {
+  "no": 14,
+  "key": "c21ea142534e0b03",
+  "checksum": "ba5efe957ab5a3b7be7d6f41548993c5d5211f828e5a8d1fdff4643b2993fc47",
+  "used": [
+   57195,
+   57196,
+   57317,
+   65936,
+   65983,
+   65984,
+   123361
+  ],
+  "issues": [
+   "ещё одно чудо в развязке, №65936"
+  ],
+  "seed": 24322,
+  "hero": 636,
+  "opening": {
+   "job": "охотница",
+   "event": 57059,
+   "role": "resident"
+  },
+  "root": 57195,
+  "witness": 57196,
+  "property": "enchantment",
+  "evidence": {
+   "57196": "enchantment"
+  },
+  "turn": 123361,
+  "finish": 123361,
+  "actions": [
+   65984
+  ],
+  "post": [
+   57196,
+   57316,
+   57318,
+   65983,
+   65984,
+   65985,
+   123361
+  ],
+  "pre": [
+   56866
+  ],
+  "costs": [],
+  "events": [
+   {
+    "id": 56866,
+    "t": 139,
+    "loc": 11,
+    "kind": "vow",
+    "a": 644,
+    "b": 151,
+    "c": 0,
+    "why": "epic",
+    "refs": {
+     "56865": "cause"
+    },
+    "delta": {
+     "drive": "family",
+     "feat": "underworld",
+     "value": 31,
+     "ruin": 12,
+     "intensity": 89,
+     "age": 17,
+     "coins": 102,
+     "rank": 8,
+     "impressions": 1
+    },
+    "affected": [],
+    "day": 12510
+   },
+   {
+    "id": 57059,
+    "t": 140,
+    "loc": 11,
+    "kind": "wish",
+    "a": 636,
+    "b": 0,
+    "c": 0,
+    "why": "family",
+    "refs": {},
+    "delta": {
+     "goal": "family",
+     "job": 22,
+     "trade": "hunting",
+     "rank": 11,
+     "skills": [
+      4,
+      1,
+      1,
+      4
+     ],
+     "traits": [
+      4,
+      9,
+      3,
+      5
+     ],
+     "inspiration": 0,
+     "unusual": false
+    },
+    "affected": [],
+    "day": 12600
+   },
+   {
+    "id": 57195,
+    "t": 140,
+    "loc": 12,
+    "kind": "drink",
+    "a": 644,
+    "b": 447,
+    "c": 0,
+    "why": "drink",
+    "refs": {
+     "56866": "vow"
+    },
+    "delta": {
+     "origin": 0,
+     "paid": 10,
+     "payer": 644,
+     "payee": 447,
+     "before": [
+      93,
+      1112
+     ],
+     "after": [
+      83,
+      1122
+     ]
+    },
+    "affected": [],
+    "day": 12600
+   },
+   {
+    "id": 57196,
+    "t": 140,
+    "loc": 12,
+    "kind": "spellbound",
+    "a": 644,
+    "b": 345,
+    "c": 0,
+    "why": "spellbound",
+    "refs": {
+     "57195": "cause",
+     "56866": "vow"
+    },
+    "delta": {
+     "origin": 57195,
+     "married": 0,
+     "fortune": 926,
+     "calculation": false
+    },
+    "affected": [],
+    "day": 12600
+   },
+   {
+    "id": 57316,
+    "t": 140,
+    "loc": 12,
+    "kind": "rival",
+    "a": 636,
+    "b": 644,
+    "c": 345,
+    "why": "rival",
+    "refs": {
+     "57196": "origin",
+     "57315": "cause"
+    },
+    "delta": {
+     "origin": 57315
+    },
+    "affected": [],
+    "day": 12608
+   },
+   {
+    "id": 57317,
+    "t": 140,
+    "loc": 12,
+    "kind": "marry",
+    "a": 636,
+    "b": 345,
+    "c": 0,
+    "why": "family",
+    "refs": {
+     "57059": "motive",
+     "57314": "arrival",
+     "57315": "origin"
+    },
+    "delta": {
+     "union": [
+      636,
+      345
+     ]
+    },
+    "affected": [],
+    "day": 12608
+   },
+   {
+    "id": 57318,
+    "t": 140,
+    "loc": 12,
+    "kind": "jilted",
+    "a": 644,
+    "b": 636,
+    "c": 345,
+    "why": "jilted",
+    "refs": {
+     "57196": "origin",
+     "57317": "cause"
+    },
+    "delta": {
+     "origin": 57317
+    },
+    "affected": [],
+    "day": 12608
+   },
+   {
+    "id": 65936,
+    "t": 165,
+    "loc": 0,
+    "kind": "dead_rise",
+    "a": 271,
+    "b": 636,
+    "c": 0,
+    "why": "necromancer",
+    "refs": {
+     "65727": "dead",
+     "29769": "origin"
+    },
+    "delta": {
+     "army": 54,
+     "past": {
+      "person": 636,
+      "trade": "hunting",
+      "rank": 28,
+      "family": [
+       48,
+       151,
+       345,
+       644
+      ],
+      "spouse": 345,
+      "children": [],
+      "friends": [
+       345
+      ],
+      "grudges": {
+       "794": 65727
+      },
+      "killer": 794,
+      "vow": 0,
+      "benefactors": {},
+      "death": 65727
+     },
+     "form": "legion",
+     "shadow": 5061
+    },
+    "affected": [],
+    "day": 14850
+   },
+   {
+    "id": 65983,
+    "t": 165,
+    "loc": 0,
+    "kind": "old_enemy",
+    "a": 636,
+    "b": 644,
+    "c": 0,
+    "why": "legion",
+    "refs": {
+     "65936": "identity",
+     "57318": "evidence"
+    },
+    "delta": {
+     "identity": 65936,
+     "person": 636,
+     "relation": "enemy"
+    },
+    "affected": [],
+    "day": 14850
+   },
+   {
+    "id": 65984,
+    "t": 165,
+    "loc": 0,
+    "kind": "bind_struggle",
+    "a": 636,
+    "b": 271,
+    "c": 644,
+    "why": "legion",
+    "refs": {
+     "65936": "identity",
+     "65983": "evidence"
+    },
+    "delta": {
+     "resistance": 22
+    },
+    "affected": [],
+    "day": 14850
+   },
+   {
+    "id": 65985,
+    "t": 165,
+    "loc": 0,
+    "kind": "bind_counter",
+    "a": 271,
+    "b": 636,
+    "c": 644,
+    "why": "legion",
+    "refs": {
+     "65984": "contest"
+    },
+    "delta": {
+     "command": 35,
+     "ward": 38,
+     "force": 22,
+     "held": true
+    },
+    "affected": [],
+    "day": 14850
+   },
+   {
+    "id": 123361,
+    "t": 324,
+    "loc": 0,
+    "kind": "bind_freed",
+    "a": 636,
+    "b": 271,
+    "c": 644,
+    "why": "legion",
+    "refs": {
+     "65936": "identity",
+     "65984": "contest",
+     "65985": "opposition",
+     "123346": "dead"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 29160
+   }
+  ]
+ },
+ {
+  "no": 15,
+  "key": "3d72f3e98c842339",
+  "checksum": "91e3e6dc6c37774a42c19e63f601e0d4d820146193d61c021a844722724f2183",
+  "used": [
+   67068,
+   67069,
+   67422,
+   71961,
+   71984,
+   79313,
+   79826,
+   79827
+  ],
+  "issues": [
+   "ещё одно чудо в развязке, №79313",
+   "в пересказ не вошёл отдельный поворот, №67424"
+  ],
+  "seed": 24339,
+  "hero": 625,
+  "opening": {
+   "job": "колдунья",
+   "event": 67067,
+   "role": "resident"
+  },
+  "root": 67068,
+  "witness": 67422,
+  "property": "foreign_tissue",
+  "evidence": {
+   "67422": "foreign_tissue"
+  },
+  "turn": 67424,
+  "finish": 79827,
+  "actions": [
+   67424,
+   71961
+  ],
+  "post": [
+   67070,
+   67422,
+   67424,
+   71961,
+   71962,
+   71963,
+   71977,
+   71978,
+   71980,
+   71983,
+   71984,
+   71992,
+   79313,
+   79315,
+   79826,
+   79827
+  ],
+  "pre": [
+   36019,
+   61596,
+   65487,
+   66824,
+   66826,
+   66827,
+   66839,
+   67067
+  ],
+  "costs": [
+   67069
+  ],
+  "events": [
+   {
+    "id": 36019,
+    "t": 74,
+    "loc": 6,
+    "kind": "practice",
+    "a": 34,
+    "b": 0,
+    "c": 0,
+    "why": "hunting",
+    "refs": {
+     "26428": "practice"
+    },
+    "delta": {
+     "rank": 100,
+     "shifts": 21,
+     "trade": "hunting"
+    },
+    "affected": [],
+    "day": 6704
+   },
+   {
+    "id": 61596,
+    "t": 135,
+    "loc": 22,
+    "kind": "vow",
+    "a": 34,
+    "b": 673,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "61595": "cause"
+    },
+    "delta": {
+     "drive": "adventure",
+     "value": 76,
+     "intensity": 94,
+     "impressions": 2,
+     "age": 81,
+     "coins": 583,
+     "rank": 100
+    },
+    "affected": [],
+    "day": 12150
+   },
+   {
+    "id": 65487,
+    "t": 144,
+    "loc": 19,
+    "kind": "practice",
+    "a": 475,
+    "b": 0,
+    "c": 0,
+    "why": "medicine",
+    "refs": {
+     "58305": "practice"
+    },
+    "delta": {
+     "rank": 86,
+     "shifts": 38,
+     "trade": "medicine"
+    },
+    "affected": [],
+    "day": 12960
+   },
+   {
+    "id": 66824,
+    "t": 146,
+    "loc": 22,
+    "kind": "attack",
+    "a": 34,
+    "b": 673,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "61595": "motive",
+     "66724": "departure_risk",
+     "61596": "vow",
+     "66730": "decision",
+     "66822": "arrival",
+     "66823": "risk",
+     "34429": "bounty"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "hunt",
+     "treason": false,
+     "item": null,
+     "patron": 83,
+     "bounty": 34429,
+     "promised": 470,
+     "reward": 470
+    },
+    "affected": [],
+    "day": 13171
+   },
+   {
+    "id": 66826,
+    "t": 146,
+    "loc": 22,
+    "kind": "win",
+    "a": 34,
+    "b": 673,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "66824": "contest",
+     "33107": "training",
+     "16422": "kit",
+     "34717": "kit",
+     "36019": "practice",
+     "30182": "injury",
+     "48850": "injury",
+     "48849": "spirit",
+     "12997": "training",
+     "66825": "training"
+    },
+    "delta": {
+     "left": 26.696948051948052,
+     "right": 16.5502456,
+     "probability": 0.7223797152512101,
+     "roll": 0.37338154624687925,
+     "attacker": 34,
+     "winner": 34,
+     "hits": [
+      {
+       "actor": 34,
+       "target": 673,
+       "damage": "physical",
+       "attack": 18.411688311688312,
+       "lot": 0,
+       "weapon": "лук",
+       "quality": 2,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 18.411688311688312
+      },
+      {
+       "actor": 673,
+       "target": 34,
+       "damage": "magic",
+       "attack": 18.9945,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "кольчуга",
+       "defense": 2,
+       "resist": 0.09920000000000001,
+       "block": 0.5599999999999999,
+       "net": 16.5502456
+      }
+     ],
+     "wild": {
+      "species": "basilisk",
+      "level": 1,
+      "qualified": true,
+      "team": [],
+      "training": 0,
+      "multiplier": 1.45
+     }
+    },
+    "affected": [],
+    "day": 13171
+   },
+   {
+    "id": 66827,
+    "t": 146,
+    "loc": 22,
+    "kind": "kill",
+    "a": 34,
+    "b": 673,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "66826": "blow"
+    },
+    "delta": {
+     "dead": 673
+    },
+    "affected": [],
+    "day": 13171
+   },
+   {
+    "id": 66839,
+    "t": 146,
+    "loc": 22,
+    "kind": "organ_taken",
+    "a": 34,
+    "b": 673,
+    "c": 0,
+    "why": "harvest",
+    "refs": {
+     "66827": "dead"
+    },
+    "delta": {
+     "organ": 16,
+     "species": "basilisk"
+    },
+    "affected": [],
+    "day": 13171
+   },
+   {
+    "id": 67067,
+    "t": 147,
+    "loc": 19,
+    "kind": "organ_sale",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "graft",
+    "refs": {
+     "66839": "origin"
+    },
+    "delta": {
+     "organ": 16,
+     "species": "basilisk",
+     "paid": 301,
+     "limit": 310,
+     "ask": 240,
+     "second": 300,
+     "payer": 625,
+     "payee": 34,
+     "before": [
+      345,
+      1180
+     ],
+     "after": [
+      44,
+      1481
+     ]
+    },
+    "affected": [],
+    "day": 13230
+   },
+   {
+    "id": 67068,
+    "t": 147,
+    "loc": 19,
+    "kind": "organ_graft",
+    "a": 625,
+    "b": 475,
+    "c": 0,
+    "why": "power",
+    "refs": {
+     "67067": "origin",
+     "65487": "practice"
+    },
+    "delta": {
+     "organ": 16,
+     "species": "basilisk",
+     "rank": 86,
+     "cost": null,
+     "price": "craft"
+    },
+    "affected": [],
+    "day": 13230
+   },
+   {
+    "id": 67069,
+    "t": 147,
+    "loc": 19,
+    "kind": "maim",
+    "a": 625,
+    "b": 0,
+    "c": 0,
+    "why": "organ_graft",
+    "refs": {
+     "67068": "cause"
+    },
+    "delta": {
+     "loss": "craft",
+     "trouble": "craft",
+     "origin_type": "graft"
+    },
+    "affected": [],
+    "day": 13230
+   },
+   {
+    "id": 67070,
+    "t": 147,
+    "loc": 19,
+    "kind": "form_sign",
+    "a": 625,
+    "b": 0,
+    "c": 0,
+    "why": "basilisk",
+    "refs": {
+     "67068": "trigger"
+    },
+    "delta": {
+     "trade": "magic",
+     "rank": 26,
+     "vow": 0
+    },
+    "affected": [],
+    "day": 13230
+   },
+   {
+    "id": 67422,
+    "t": 148,
+    "loc": 19,
+    "kind": "form_change",
+    "a": 625,
+    "b": 0,
+    "c": 0,
+    "why": "basilisk",
+    "refs": {
+     "67070": "change"
+    },
+    "delta": {
+     "sign": 67070,
+     "anchors": []
+    },
+    "affected": [],
+    "day": 13320
+   },
+   {
+    "id": 67424,
+    "t": 148,
+    "loc": 19,
+    "kind": "form_mercy",
+    "a": 625,
+    "b": 275,
+    "c": 0,
+    "why": "basilisk",
+    "refs": {
+     "67422": "previous",
+     "67070": "change",
+     "60469": "proof"
+    },
+    "delta": {
+     "sign": 67070,
+     "relation": "spouse"
+    },
+    "affected": [],
+    "day": 13320
+   },
+   {
+    "id": 71961,
+    "t": 160,
+    "loc": 19,
+    "kind": "form_still",
+    "a": 625,
+    "b": 34,
+    "c": 0,
+    "why": "basilisk",
+    "refs": {
+     "67424": "previous",
+     "67070": "change"
+    },
+    "delta": {
+     "sign": 67070,
+     "until": 162
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71962,
+    "t": 160,
+    "loc": 19,
+    "kind": "form_challenge",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "basilisk",
+    "refs": {
+     "71961": "previous",
+     "67070": "change"
+    },
+    "delta": {
+     "sign": 67070
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71963,
+    "t": 160,
+    "loc": 19,
+    "kind": "vow",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "71962": "cause"
+    },
+    "delta": {
+     "drive": "adventure",
+     "value": 76,
+     "intensity": 94,
+     "impressions": 3,
+     "age": 88,
+     "coins": 1272,
+     "rank": 100
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71977,
+    "t": 160,
+    "loc": 19,
+    "kind": "choice",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "71963": "vow",
+     "71976": "previous"
+    },
+    "delta": {
+     "action": "hunt",
+     "wealth": 1272,
+     "attempt": 1
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71978,
+    "t": 160,
+    "loc": 19,
+    "kind": "attack",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "71961": "motive",
+     "71975": "risk",
+     "71963": "vow",
+     "71977": "decision"
+    },
+    "delta": {
+     "route": 0,
+     "goal": "hunt",
+     "treason": false,
+     "item": null
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71980,
+    "t": 160,
+    "loc": 19,
+    "kind": "aid",
+    "a": 654,
+    "b": 34,
+    "c": 625,
+    "why": "bond",
+    "refs": {
+     "71978": "contest",
+     "67517": "bond"
+    },
+    "delta": {
+     "side": 34
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71983,
+    "t": 160,
+    "loc": 19,
+    "kind": "win",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "71978": "contest",
+     "71980": "support",
+     "33107": "training",
+     "66829": "kit",
+     "68691": "kit",
+     "34717": "kit",
+     "36019": "practice",
+     "30182": "injury",
+     "48850": "injury",
+     "48849": "spirit",
+     "12997": "training",
+     "51838": "training",
+     "56815": "kit",
+     "67069": "injury",
+     "51839": "training",
+     "67422": "body",
+     "64002": "kit",
+     "71981": "training",
+     "71982": "training"
+    },
+    "delta": {
+     "left": 30.143247792207788,
+     "right": 12.959999999999999,
+     "probability": 0.8439855189586616,
+     "roll": 0.07359606127552354,
+     "attacker": 34,
+     "winner": 34,
+     "hits": [
+      {
+       "actor": 34,
+       "target": 625,
+       "damage": "physical",
+       "attack": 22.81168831168831,
+       "lot": 0,
+       "weapon": "лук",
+       "quality": 4,
+       "armor": "мантия",
+       "defense": 2,
+       "resist": 0.024,
+       "block": 0.35,
+       "net": 21.91420779220779,
+       "relic_attack": 66829
+      },
+      {
+       "actor": 654,
+       "target": 625,
+       "damage": "physical",
+       "attack": 8.79,
+       "lot": 0,
+       "weapon": "меч",
+       "quality": 2,
+       "armor": "мантия",
+       "defense": 2,
+       "resist": 0.024,
+       "block": 0.35,
+       "net": 8.22904
+      },
+      {
+       "actor": 625,
+       "target": 34,
+       "damage": "magic",
+       "attack": 16.0,
+       "lot": 0,
+       "weapon": "посох",
+       "quality": 2,
+       "armor": "кольчуга",
+       "defense": 3,
+       "resist": 0.155,
+       "block": 0.5599999999999999,
+       "net": 12.959999999999999
+      }
+     ]
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71984,
+    "t": 160,
+    "loc": 19,
+    "kind": "kill",
+    "a": 34,
+    "b": 625,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "71983": "blow"
+    },
+    "delta": {
+     "dead": 625
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 71992,
+    "t": 160,
+    "loc": 19,
+    "kind": "form_end",
+    "a": 625,
+    "b": 34,
+    "c": 0,
+    "why": "basilisk",
+    "refs": {
+     "71962": "previous",
+     "67070": "change",
+     "71984": "proof"
+    },
+    "delta": {
+     "sign": 67070,
+     "changed": true
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 79313,
+    "t": 180,
+    "loc": 19,
+    "kind": "soul_return",
+    "a": 236,
+    "b": 625,
+    "c": 0,
+    "why": "epic",
+    "refs": {
+     "71984": "dead",
+     "78625": "vow",
+     "79312": "previous"
+    },
+    "delta": {
+     "feat": "underworld",
+     "past": {
+      "person": 625,
+      "trade": "trade",
+      "rank": 15,
+      "family": [
+       236,
+       431,
+       818,
+       275,
+       581
+      ],
+      "spouse": 275,
+      "children": [
+       818
+      ],
+      "friends": [
+       275
+      ],
+      "grudges": {
+       "34": 71984
+      },
+      "killer": 34,
+      "vow": 0,
+      "benefactors": {},
+      "death": 71984
+     },
+     "form": "ghost"
+    },
+    "affected": [],
+    "day": 16260
+   },
+   {
+    "id": 79315,
+    "t": 180,
+    "loc": 19,
+    "kind": "epic_win",
+    "a": 236,
+    "b": 625,
+    "c": 0,
+    "why": "epic",
+    "refs": {
+     "79312": "result",
+     "71984": "origin",
+     "78625": "vow",
+     "79314": "previous"
+    },
+    "delta": {
+     "feat": "underworld",
+     "place": 19,
+     "count": 0,
+     "cost": 40,
+     "reason": "victory"
+    },
+    "affected": [],
+    "day": 16260
+   },
+   {
+    "id": 79826,
+    "t": 182,
+    "loc": 19,
+    "kind": "recoil",
+    "a": 625,
+    "b": 236,
+    "c": 0,
+    "why": "ghost",
+    "refs": {
+     "79313": "identity"
+    },
+    "delta": {
+     "identity": 79313,
+     "person": 625,
+     "relation": "family"
+    },
+    "affected": [],
+    "day": 16380
+   },
+   {
+    "id": 79827,
+    "t": 182,
+    "loc": 19,
+    "kind": "reject_aid",
+    "a": 625,
+    "b": 236,
+    "c": 0,
+    "why": "ghost",
+    "refs": {
+     "79313": "identity",
+     "79826": "evidence"
+    },
+    "delta": {
+     "identity": 79313,
+     "person": 625,
+     "job": "guard"
+    },
+    "affected": [],
+    "day": 16380
+   }
+  ]
+ }
+]

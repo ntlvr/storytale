@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Вычитка 23.3</title>
+<style>
+:root{--ink:#202f2a;--faint:#69685e;--green:#215544;--red:#934733;--rule:#d7ceba}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f0e5;color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:30px 32px 42px}
+header,footer,nav,.row,.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px}
+h1{font:normal 32px Georgia,serif;margin:0;letter-spacing:-1.2px}
+small,#save,footer{font-size:14px;color:var(--faint)}
+#count{font-variant-numeric:tabular-nums}
+button{color:inherit;border-radius:6px;padding:10px 15px;border:1px solid var(--rule);font:inherit;background:transparent;cursor:pointer;transition:background .15s}
+button:hover{background:#e8e2d3}
+button:focus-visible,textarea:focus-visible{outline:3px solid #ac793e;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+nav{margin:20px 0 0;display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+nav button{font-size:14px;min-height:37px;padding:5px 0}
+nav button[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px;font-weight:700}
+button[data-v=read]{background:#d7e8d8;color:#154032;border-color:#9db89e}
+button[data-v=pass]{background:#efdcd2;color:#823b26;border-color:#ccad9f}
+article{margin:26px 0 18px;border:1px solid var(--rule);border-radius:10px;background:#fffdf6;box-shadow:0 4px 18px #4c3d1910;padding:30px 48px}
+.row button{font-size:14px;padding:7px 14px}
+#num{font:600 12px "Segoe UI",sans-serif;color:var(--faint);letter-spacing:2px;text-transform:uppercase}
+#story{font:clamp(23px,3.4vw,32px)/1.46 Georgia,serif;min-height:7.3em;margin:30px 0;text-wrap:pretty}
+.actions{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.actions button{font-size:18px;font-weight:600;padding:15px 10px;border-color:var(--green);color:var(--green)}
+#pass{color:var(--red);border-color:var(--red)}
+#read:is(:hover,[aria-pressed=true]){background:var(--green);color:white}
+#pass:is(:hover,[aria-pressed=true]){background:var(--red);color:white}
+label{display:block;color:var(--faint);margin:21px 0 6px;font-size:14px}
+textarea{resize:vertical;width:100%;min-height:54px;border:1px solid var(--rule);border-radius:5px;background:#fffdf6;font:inherit;padding:9px;color:inherit}
+#mark{margin:14px 0 0;font-size:14px;color:var(--green)}
+#mark:empty{display:none}
+.tools{gap:6px}
+#export{background:var(--ink);color:white;border-color:var(--ink)}
+#export:hover{background:var(--green)}
+@media(max-width:620px){
+main{padding:18px 14px}nav{grid-template-columns:repeat(8,1fr);gap:7px}
+h1{font-size:28px}article{padding:17px 14px;margin-top:18px}
+#story{font-size:22px;margin:20px 0;min-height:0}
+.actions button{font-size:16px;padding:13px 5px}
+.row button{padding:6px 8px}
+#num{letter-spacing:1px}.tools{width:100%}}
+</style>
+<body>
+<main>
+<header><div><h1>Чернила</h1><small>Хроники · Вычитка 23.3</small></div><span id="count"></span></header>
+<nav aria-label="Все истории" id="jump"></nav>
+<article>
+<div class="row"><button id="prev">← Назад</button><span id="num"></span><button id="next">Дальше →</button></div>
+<p id="story" aria-live="polite"></p>
+<div class="actions"><button id="read">Хочу прочитать</button><button id="pass">Мимо</button></div>
+<p id="mark" role="status"></p>
+<label for="note">Комментарий по желанию</label>
+<textarea id="note" rows="2"></textarea>
+</article>
+<footer><span id="save" role="status"></span><div class="tools"><button id="import">Загрузить ответы</button><input id="file" type="file" accept=".json" hidden><button id="export">Скачать ответы</button></div></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stories=JSON.parse($('data').textContent), N=stories.length;
+const version='chernila:23.3:__HASH__', labels={read:'Хочу прочитать',pass:'Мимо'};
+let current=0,answers=stories.map(s=>({key:s.key,vote:null,comment:''}));
+function snapshot(){return {round:'23.3',version,current,reviewed:answers.filter(a=>a.vote).length,stories:answers.map(a=>({...a}))}}
+function persist(){
+ try{localStorage.setItem(version,JSON.stringify(snapshot()));$('save').textContent='Сохранено в этом браузере'}
+ catch{$('save').textContent='Автосохранение недоступно. Скачайте ответы.'}
+}
+function restore(d){
+ if(d.round!=='23.3'||d.version!==version||!Array.isArray(d.stories)||d.stories.length!==N||
+ d.stories.some((a,i)=>a.key!==stories[i].key||![null,'read','pass'].includes(a.vote)||typeof a.comment!=='string'))throw Error('Не тот выпуск или повреждён файл');
+ answers=d.stories.map(({key,vote,comment})=>({key,vote,comment}));
+ current=Number.isInteger(d.current)&&d.current>=0&&d.current<N?d.current:0;
+ show();
+}
+const selectors=stories.map((s,i)=>{
+ const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);$('jump').append(b);return b;
+});
+function show(){
+ const row=answers[current],total=snapshot().reviewed;
+ $('count').textContent='Ответов '+total+' из '+N;
+ $('num').textContent='История '+(current+1);
+ $('story').textContent=stories[current].text;
+ $('prev').disabled=current===0;$('next').disabled=current===N-1;
+ for(const v of ['read','pass'])$(v).setAttribute('aria-pressed',row.vote===v);
+ $('note').value=row.comment;
+ $('mark').textContent=total===N?'Все ответы готовы. Скачайте файл для передачи.':row.vote?'Выбрано «'+labels[row.vote]+'»':'';
+ selectors.forEach((b,i)=>{const v=answers[i].vote;b.dataset.v=v||'';b.setAttribute('aria-current',current===i);b.title='История '+(i+1)+' · '+(labels[v]||'Без ответа');b.setAttribute('aria-label',b.title)});
+}
+function go(i){if(i>=0&&i<N){current=i;show();persist()}}
+for(const v of ['read','pass'])$(v).onclick=()=>{answers[current].vote=v;show();persist()};
+$('note').oninput=()=>{answers[current].comment=$('note').value;persist()};
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1)});
+$('export').onclick=()=>{
+ const d=snapshot(),a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+ a.href=url;a.download='PV-23-3-'+d.reviewed+'-of-'+N+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());
+ if(answers.some(a=>a.vote||a.comment)&&!confirm('Заменить текущие ответы данными из файла?'))return;
+ restore(d);persist()}catch{$('save').textContent='Не удалось загрузить ответы. Проверьте выпуск.'}finally{e.target.value=''}
+};
+show();
+try{const prior=localStorage.getItem(version);if(prior)restore(JSON.parse(prior));$('save').textContent='Ответы сохраняются в этом браузере'}
+catch{$('save').textContent='Скачайте ответы перед закрытием страницы'}
+</script>
+</body>
+</html>

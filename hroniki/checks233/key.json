@@ -1,0 +1,422 @@
+[
+ {
+  "no": 1,
+  "key": "1a14254e70aa47a1",
+  "group": "верх",
+  "score": 98.861,
+  "seed": 24306,
+  "kind": "войско мёртвых",
+  "flags": {
+   "irony": [
+    117270,
+    128444
+   ],
+   "reversal": [
+    128395,
+    128444
+   ],
+   "price": [
+    128395,
+    128441
+   ],
+   "reach": [
+    128443
+   ]
+  },
+  "frequency": [
+   5,
+   16,
+   1576
+  ],
+  "context": "dead_rise//bearer",
+  "result": "leave_legion>leave_legion"
+ },
+ {
+  "no": 2,
+  "key": "20cd57a28e9085f1",
+  "group": "верх",
+  "score": 101.584,
+  "seed": 24321,
+  "kind": "поднятие из могилы",
+  "flags": {
+   "reversal": [
+    9112,
+    11141
+   ],
+   "irony": [
+    9112,
+    11141
+   ],
+   "reach": [
+    9114
+   ],
+   "price": [
+    9112,
+    13876
+   ]
+  },
+  "frequency": [
+   1,
+   16,
+   464
+  ],
+  "context": "bind_body//bearer",
+  "result": "forced_service>unbound"
+ },
+ {
+  "no": 3,
+  "key": "3ff7c4178388fd3d",
+  "group": "верх",
+  "score": 62.861,
+  "seed": 24303,
+  "kind": "войско мёртвых",
+  "flags": {
+   "reversal": [
+    31717,
+    31785
+   ],
+   "price": [
+    31717,
+    31782
+   ],
+   "reach": [
+    31784
+   ]
+  },
+  "frequency": [
+   5,
+   16,
+   1576
+  ],
+  "context": "dead_rise//bearer",
+  "result": "leave_legion>leave_legion"
+ },
+ {
+  "no": 4,
+  "key": "2aceacacc06050f1",
+  "group": "верх",
+  "score": 96.823,
+  "seed": 24315,
+  "kind": "проклятие",
+  "flags": {
+   "irony": [
+    3833,
+    16617
+   ],
+   "reversal": [
+    3833,
+    17096
+   ],
+   "price": [
+    16473,
+    16617
+   ],
+   "reach": [
+    16618
+   ]
+  },
+  "frequency": [
+   3,
+   5,
+   6902
+  ],
+  "context": "hex/moon/kin",
+  "result": "wolf_answer/avenge>spare"
+ },
+ {
+  "no": 5,
+  "key": "48e3d96e448e80fc",
+  "group": "верх",
+  "score": 101.584,
+  "seed": 24327,
+  "kind": "поднятие из могилы",
+  "flags": {
+   "reversal": [
+    9079,
+    27924
+   ],
+   "irony": [
+    27920,
+    27925
+   ],
+   "reach": [
+    27924
+   ],
+   "price": [
+    27920,
+    31728
+   ]
+  },
+  "frequency": [
+   1,
+   16,
+   464
+  ],
+  "context": "bind_body//bearer",
+  "result": "forced_service>unbound"
+ },
+ {
+  "no": 6,
+  "key": "88ac1e375812e070",
+  "group": "верх",
+  "score": 96.823,
+  "seed": 24324,
+  "kind": "проклятие",
+  "flags": {
+   "reversal": [
+    49788,
+    49929
+   ],
+   "irony": [
+    49788,
+    49929
+   ],
+   "price": [
+    49809,
+    49930
+   ],
+   "reach": [
+    49931
+   ]
+  },
+  "frequency": [
+   3,
+   5,
+   6902
+  ],
+  "context": "hex/moon/kin",
+  "result": "wolf_answer/avenge>wolf_answer/guard"
+ },
+ {
+  "no": 7,
+  "key": "0da40f6c33f7170d",
+  "group": "случайная",
+  "score": 2.079,
+  "seed": 24333,
+  "kind": "закон о плате мёртвым",
+  "flags": {},
+  "frequency": [
+   16,
+   16,
+   952
+  ],
+  "context": "law_strike//target",
+  "result": "law_wage>law_wage"
+ },
+ {
+  "no": 8,
+  "key": "585fbbf6b7c33de2",
+  "group": "случайная",
+  "score": 42.728,
+  "seed": 24335,
+  "kind": "превращение",
+  "flags": {
+   "reach": [
+    127306
+   ],
+   "price": [
+    127003,
+    127004
+   ]
+  },
+  "frequency": [
+   9,
+   15,
+   204
+  ],
+  "context": "organ_graft/troll/actor",
+  "result": "form_mercy>form_challenge"
+ },
+ {
+  "no": 9,
+  "key": "3a58f94673341db7",
+  "group": "верх",
+  "score": 102.932,
+  "seed": 24317,
+  "kind": "поднятие из могилы",
+  "flags": {
+   "reversal": [
+    100657,
+    115497
+   ],
+   "irony": [
+    100657,
+    115497
+   ],
+   "reach": [
+    100658
+   ],
+   "price": [
+    100657,
+    103078
+   ]
+  },
+  "frequency": [
+   0,
+   16,
+   464
+  ],
+  "context": "bind_body//bearer",
+  "result": "forced_service>law_wage"
+ },
+ {
+  "no": 10,
+  "key": "f769c1fbcb6176df",
+  "group": "случайная",
+  "score": 37.869,
+  "seed": 24325,
+  "kind": "украденная слава",
+  "flags": {
+   "irony": [
+    131979,
+    132221
+   ]
+  },
+  "frequency": [
+   16,
+   16,
+   1476
+  ],
+  "context": "law_bell/legend_stolen/actor",
+  "result": "law_confess>law_confess"
+ },
+ {
+  "no": 11,
+  "key": "df72a4fb2adc380d",
+  "group": "верх",
+  "score": 97.238,
+  "seed": 24318,
+  "kind": "проклятие",
+  "flags": {
+   "reversal": [
+    122202,
+    124001
+   ],
+   "irony": [
+    122202,
+    124001
+   ],
+   "price": [
+    123680,
+    124002
+   ],
+   "reach": [
+    124003
+   ]
+  },
+  "frequency": [
+   2,
+   5,
+   6902
+  ],
+  "context": "hex/moon/kin",
+  "result": "wolf_answer/avenge>kill"
+ },
+ {
+  "no": 12,
+  "key": "b8365a5b4c155174",
+  "group": "случайная",
+  "score": 44.197,
+  "seed": 24337,
+  "kind": "превращение",
+  "flags": {
+   "reach": [
+    71531
+   ],
+   "price": [
+    70812,
+    70813
+   ]
+  },
+  "frequency": [
+   4,
+   16,
+   204
+  ],
+  "context": "form_change/spider/actor",
+  "result": "form_mercy>form_mercy"
+ },
+ {
+  "no": 13,
+  "key": "91b9995bfcf7b7ae",
+  "group": "верх",
+  "score": 82.894,
+  "seed": 24309,
+  "kind": "сделка с дьяволом",
+  "flags": {
+   "reach": [
+    15687
+   ],
+   "price": [
+    17465
+   ],
+   "irony": [
+    15659,
+    44582
+   ]
+  },
+  "frequency": [
+   0,
+   14,
+   243
+  ],
+  "context": "pact/hunt/actor",
+  "result": "redirect/learn>jilted"
+ },
+ {
+  "no": 14,
+  "key": "c21ea142534e0b03",
+  "group": "верх",
+  "score": 64.595,
+  "seed": 24322,
+  "kind": "любовное зелье",
+  "flags": {
+   "reversal": [
+    57195,
+    57318
+   ],
+   "price": [
+    57195,
+    57318
+   ],
+   "reach": [
+    57318
+   ]
+  },
+  "frequency": [
+   0,
+   8,
+   1565
+  ],
+  "context": "drink//kin",
+  "result": "bind_freed>bind_freed"
+ },
+ {
+  "no": 15,
+  "key": "3d72f3e98c842339",
+  "group": "верх",
+  "score": 67.157,
+  "seed": 24339,
+  "kind": "превращение",
+  "flags": {
+   "reach": [
+    67424
+   ],
+   "price": [
+    67068,
+    79826
+   ],
+   "reversal": [
+    67068,
+    79827
+   ]
+  },
+  "frequency": [
+   0,
+   15,
+   204
+  ],
+  "context": "organ_graft/basilisk/actor",
+  "result": "form_mercy>reject_aid"
+ }
+]

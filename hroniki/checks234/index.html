@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Что хочется прочитать?</title>
+<style>
+:root{--ink:#242e29;--accent:#22533f;--line:#d5cbb8;--muted:#696354;--paper:#fffcf3;--gold:#9b5339}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f3eee2;font:16px/1.42 'Segoe UI',sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 32px}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+h1{font:normal 34px Georgia,serif;letter-spacing:-1px;display:inline;margin:0 16px 0 0}
+small,.muted,footer,label{font-size:14px;color:var(--muted)}
+button{background:transparent;border:1px solid var(--line);border-radius:5px;font:inherit;color:inherit;cursor:pointer;min-height:38px;padding:7px 15px}
+button:hover{border-color:var(--accent);background:#e7ecdf}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(20,1fr);gap:7px;margin:18px 0 24px}
+nav button{font-size:14px;padding:0}
+nav [data-done=true]{background:#d7e3d2;color:#204335;border-color:#b1c6ad}
+nav [aria-current=true]{outline:2px solid var(--accent);outline-offset:2px;font-weight:700}
+.bar{margin-bottom:18px}
+.bar h2{font:normal 23px Georgia,serif;margin:0}
+.spread,.answers,.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{position:relative;background:var(--paper);border:1px solid var(--line);padding:26px 32px 30px;border-radius:7px;box-shadow:0 3px 10px #49331709}
+article h3{font:600 12px 'Segoe UI',sans-serif;letter-spacing:2.4px;margin:0 0 16px;text-transform:uppercase;color:var(--gold)}
+article p{font:clamp(21px,2.15vw,26px)/1.48 Georgia,serif;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+article.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#question{text-align:center;font:normal 21px Georgia,serif;margin:23px 0 14px}
+.answers{grid-template-columns:repeat(4,1fr);gap:12px}
+.answers button{padding:12px 7px;font-weight:600;background:#fff9ed;color:var(--accent);border-color:#aba892}
+.answers button:hover{border-color:var(--accent);background:#e7ecdf}
+.answers [aria-pressed=true],.answers [aria-pressed=true]:hover,#export{background:var(--accent);border-color:var(--accent);color:white}
+.notes{margin:19px 0 22px;align-items:center;grid-template-columns:1fr auto}
+footer{padding:14px 0;border-top:1px solid var(--line)}
+textarea{font:16px 'Segoe UI',sans-serif;color:var(--ink);resize:vertical;display:block;width:100%;padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:5px}
+#advance{align-self:end;min-height:54px;border-color:var(--accent);color:var(--accent)}
+#export:hover{background:#123e2e}
+#status{font-size:14px;min-height:20px;color:var(--accent);margin:10px 0 0}
+.single article{grid-column:1/-1}
+.single .answers{grid-template-columns:repeat(2,1fr)}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ main{padding:18px 16px}nav{grid-template-columns:repeat(10,1fr)}article{padding:21px}
+}
+@media(max-width:660px){
+ main{padding:15px 12px}h1{font-size:28px}header{gap:4px}header small{display:block;font-size:13px}
+ .spread{grid-template-columns:1fr;gap:10px}article{padding:14px 17px}
+ article p{font-size:19px;line-height:1.38}article h3{margin-bottom:7px;font-size:10px}
+ .bar h2{font-size:19px}.bar button{font-size:14px;padding:6px 9px}
+ nav{gap:6px;margin:14px 0 16px}nav button{min-height:30px;font-size:12px}
+ .answers{grid-template-columns:1fr 1fr;gap:8px}.answers button{padding:10px 5px}
+ #question{margin:16px 0 10px;font-size:19px}
+ .notes{margin-top:14px;grid-template-columns:1fr;gap:8px}
+ #advance{min-height:42px}.tools{width:100%;gap:6px}.tools button{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Чернила</h1><small>Хроники · Слепой турнир</small></div><span id="count"></span></header>
+<nav id="nav" aria-label="Пары историй"></nav>
+<div class="bar"><button id="prev">← Назад</button><h2 id="number"></h2><button id="next">Дальше →</button></div>
+<section id="board">
+<div class="spread" aria-live="polite">
+<article id="left"><h3 id="lt"></h3><p id="lp"></p></article>
+<article id="right"><h3 id="rt"></h3><p id="rp"></p></article>
+</div>
+<h2 id="question"></h2>
+<div class="answers" id="votes"></div>
+</section>
+<div class="notes">
+<label>Комментарий по желанию<textarea rows="2" id="note"></textarea></label>
+<button id="advance">К следующей без ответа →</button>
+</div>
+<footer><div class="muted" id="save"></div><div class="tools"><button id="load">Загрузить ответы</button><input type="file" accept=".json" id="file" hidden><button id="export">Скачать ответы</button></div></footer>
+<div id="status" role="status"></div>
+</main>
+<script type="application/json" id="data">[{"key":"b6d64dc6168448db","mode":"pair","left":"Когда оружейницу Галу прокляли, муж заплатил за снятие чар. Но новые чары меняли черты Галы после каждой поездки, и однажды муж не узнал её.","right":"Дочь вернула из царства мёртвых дух конюха Эрика. Жена Эрика испугалась и отказалась от защиты покойного."},{"key":"7816d5d2b2cd6462","mode":"pair","left":"Каменщик Ленан при жизни не смог поступить на службу к Ториде, зато после смерти та подняла его из могилы и заставила служить. Один из его сыновей просил вернуть отца в могилу, но Ленан остался на службе и охранял другого.","right":"Некромант убил вора Русана, а потом поднял его из могилы. Брат Русана уговорил некроманта вернуть его в могилу."},{"key":"a4dbba45985d699a","mode":"pair","left":"Колдунья Келиса подняла из могилы свинопаса Зорена, а потом стала личом. Когда Келиса должна была погибнуть, вместо неё рассыпался в прах Зорен.","right":"Некромант Борн поднял из могилы вора Фардана и забрал в своё войско, и даже встреча с женой не помогла Фардану вырваться на волю. За свободу Фардана его брат навсегда утратил страх."},{"key":"aec1d924cabcc1f3","mode":"pair","left":"Проклятие превратило в репу все деньги наездницы Ирмы — 722 монеты. Ирма заняла у мужа 4 монеты, в репу превратились ещё 4 монеты, а вернуть пришлось 5 монет.","right":"Рыцаря Желдана подняла из могилы его дочь, и он охранял жену. Жена Желдана просила вернуть его в могилу, но дочь отказала, и лишь со смертью дочери Желдан обрёл покой."},{"key":"f10fcd24efe57da1","mode":"pair","left":"Некромантка Грета подняла из могилы оружейницу Элилу, заставила её ковать оружие и влюбилась в неё. Элила бросила работу и вернулась к ней, лишь когда Грета заплатила мужу Элилы 10 монет.","right":"Муж вернул из царства мёртвых дух рудокопки Савоны. Но он сам испугался и отказался от защиты Савоны."},{"key":"aa21d05e1ba9b3c3","mode":"pair","left":"Некромантка убила швею Хильду, а потом подняла её из могилы. Хильда пыталась ослушаться, но чары заставили её охранять свою убийцу.","right":"Некромантка Ратела подняла из могилы кузнечиху Ольгу и заставила её ковать оружие для жены. За 63 года мёртвая Ольга выковала оружие для 44 жителей."},{"key":"b1f0d0407097402d","mode":"pair","left":"Колдунья Сируна пересадила оружейнику Лисвиту глаз василиска, и Лисвит потерял тень и стал василиском. Лисвит обратил в камень Сируну на полгода, но впоследствии та убила его.","right":"Пастух Рудольф убил оборотня, унаследовал его проклятие и в полнолуние напал на жену. Жена Рудольфа решила в следующее полнолуние не спускать с него глаз."},{"key":"9e5a94d1eda779ae","mode":"pair","left":"Повар Яром просился на службу к Курту, а получив отказ, позднее стал оборотнем и в полнолуние напал на Курта. Сын Курта решил отомстить, а дочь решила в следующее полнолуние стеречь оборотня.","right":"Лекарь Фред стал оборотнем и в полнолуние напал на отца. Отец решил отомстить, но, одолев Фреда, пощадил его."},{"key":"ac01e2ff1ef25e64","mode":"pair","left":"Травник Зорис предложил Ронисе брак, но получил отказ. Позже Рониса подняла из могилы мать Зориса, но на этот раз уступила его просьбе и отпустила покойную.","right":"Когда кузнечиху Русину прокляли, муж заплатил за снятие чар. Новые чары внушали страх каждому, кого Русина любила, и теперь муж боялся её."},{"key":"a1f954d23e99e774","mode":"pair","left":"Гончарка Анита стала оборотнем и в полнолуние напала на брата, но в одно из следующих полнолуний брат сумел удержать её. Когда следопытка Ника убила Аниту, проклятие перешло к ней.","right":"Маг Ярдан заплатил за снятие проклятия с жены, а потом сам стал оборотнем и в полнолуние напал на неё. Жена решила отомстить, но, одолев Ярдана, пощадила его."},{"key":"a2eb49379b132d90","mode":"pair","left":"Лучница Ульяна попала под проклятие, которое не позволяло прощать обидчиков, и поссорилась с мужем. Когда лодочница Дарона убила Ульяну, проклятие перешло к ней.","right":"Рыцаря Гримаса поднял из могилы его сын, и Гримас охранял шахтёра. Когда жена Гримаса попросила вернуть его в могилу, шахтёр воспротивился, и сын оставил Гримаса на службе."},{"key":"ac5ff1161efc2046","mode":"pair","left":"Некромант убил оружейницу Риту, а потом поднял её из могилы, и она охраняла мужа. Муж Риты просил вернуть её в могилу, но некромант отказал, и лишь со смертью хозяина Рита обрела покой.","right":"Некромант убил рыбачку Дарину, а потом поднял её из могилы и забрал в своё войско. При встрече с дочерью Дарина попыталась разорвать чары, но свободу получила лишь со смертью хозяина."},{"key":"c9a3c80f473d6159","mode":"pair","left":"Рыбак Рендан стал оборотнем и в полнолуние напал на сына, который прежде пощадил его. Сын пришёл мстить, но Рендан победил и пощадил его.","right":"Мельничиха Мила убила оборотня, унаследовала его проклятие и в полнолуние напала на мужа, но в одно из следующих полнолуний муж сумел удержать её. Мила не смогла выпросить покой для поднятого из могилы мужа, а после её гибели проклятие досталось её убийце."},{"key":"996f3217389fd6f4","mode":"pair","left":"Некромантка Ника подняла из могилы свинопаса Карона и заставила его охранять сына. Жена Карона уговорила Нику вернуть его в могилу.","right":"Знахарка Дала освободила из плена мать, и её латы запомнили это спасение, а позже Дала сама взяла её в плен. Когда мать попыталась бежать, латы не дали Дале убить её."},{"key":"2181078abd3f0acc","mode":"pair","left":"Некромантка Ганна подняла из могилы пекаря Ганса и влюбилась в него. Сын Ганса попросил вернуть его в могилу, но Ганна даже заплатила 20 монет, чтобы не расставаться с Гансом.","right":"Когда рыбака Алеста прокляли, жена заплатила за снятие чар. Новое проклятие обращало приветствия в оскорбления, и Алест поссорился с женой."},{"key":"0d273ca9f53f5505","mode":"pair","left":"Некромант Влас поднял из могилы кузнеца Арка. Жена Арка испугалась и отказалась от защиты покойного.","right":"Некромант Егор поднял из могилы кузнечиху Желану, и она ковала оружие для мужа. Муж Желаны просил вернуть её в могилу, но некромант отказал, и лишь со смертью Егора Желана обрела покой."},{"key":"5fe561bbae5be55d","mode":"pair","left":"Некромант Станор поднял из могилы кузнеца Эрика и заставил его ковать оружие для давнего врага. Сын Эрика просил вернуть его в могилу, но даже через 33 года после поднятия Эрик продолжал ковать оружие для других жителей.","right":"Следопыт Леном стал оборотнем и за время действия проклятия 17 раз нападал на мать. Мать напала на Ленома в отместку и победила, но так и не убила сына."},{"key":"14608e3e4777b470","mode":"pair","left":"Алхимика Тома подняла из могилы его дочь, и Том охранял охотника. Когда сын Тома попросил вернуть его в могилу, охотник воспротивился, и дочь оставила Тома на службе.","right":"Проклятие грозило каждую зиму сжигать половину сбережений всадницы Любы, и она отдала часть денег сыну. Дочь Любы заплатила за снятие чар, и проклятие отступило."},{"key":"25b67bf6a6393c10","mode":"pair","left":"Некромантка Грета подняла из могилы мага Ульриха и забрала в своё войско. За свободу Ульриха его жена навсегда лишилась сна.","right":"Маг Дорик стал оборотнем и в полнолуние напал на жену. Жена решила отомстить, но, одолев Дорика, пощадила его."},{"key":"ddaaa042e028fce8","mode":"pair","left":"Пекарь Платон взял в жёны Симу. Проклятие действовало безотказно — стоило Платону выйти за дверь, и жена тут же забывала его.","right":"Рыбачка Мариса хотела создать семью, но после проклятия все, кого она любила, начинали её бояться. Мариса решила разбогатеть, а позднее сумела снять проклятие."}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pairs=JSON.parse($('data').textContent),N=pairs.length;
+const version='chernila:duel:c35440dbf415bfd4',round='23.3-tournament', labels={left:'Левая',right:'Правая',both:'Обе',neither:'Ни одна',yes:'Хочу прочитать',no:'Мимо',skip:'Нет историй'};
+let current=0,answers=pairs.map(p=>({key:p.key,vote:p.mode==='empty'?'skip':null,comment:''}));
+const options=m=>m==='pair'?['left','right','both','neither']:m==='empty'?['skip']:['yes','no'];
+const selectors=pairs.map((p,i)=>{
+ const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);$('nav').append(b);return b
+});
+function snapshot(){return {round,version,current,reviewed:answers.filter(r=>r.vote).length,pairs:answers.map(r=>({...r}))}}
+function persist(){try{localStorage.setItem(version,JSON.stringify(snapshot()));$('save').textContent='Ответы сохранены в этом браузере'}
+catch{$('save').textContent='Автосохранение недоступно. Скачайте файл ответов.'}}
+function restore(d){
+ if(!d||d.round!==round||d.version!==version||!Array.isArray(d.pairs)||d.pairs.length!==N||
+ d.pairs.some((a,i)=>!a||a.key!==pairs[i].key||typeof a.comment!=='string'||!(a.vote===null||options(pairs[i].mode).includes(a.vote))))throw Error('wrong file');
+ answers=d.pairs.map(({key,vote,comment})=>({key,vote,comment}));
+ current=Number.isInteger(d.current)&&d.current>=0&&d.current<N?d.current:0;show()
+}
+function paint(){
+ const v=answers[current].vote,total=snapshot().reviewed;
+ $('count').textContent='Ответов '+total+' из '+N;
+ for(const b of $('votes').children)b.setAttribute('aria-pressed',v===b.value);
+ for(const side of ['left','right'])$(side).classList.toggle('chosen',v===side||v==='both'||v==='yes');
+ selectors.forEach((b,i)=>{
+  const row=answers[i];b.dataset.done=!!row.vote;b.setAttribute('aria-current',current===i);
+  b.title='Пара '+(i+1)+' · '+(labels[row.vote]||'Без ответа');b.setAttribute('aria-label',b.title)
+ });
+ $('advance').disabled=total===N;
+ $('status').textContent=total===N?'Все ответы готовы. Скачайте файл для передачи.':v?'Ответ можно изменить.':'';
+}
+function show(){
+ const p=pairs[current],single=p.mode!=='pair';
+ $('board').classList.toggle('single',single);$('right').hidden=single;
+ $('lt').textContent=single?(p.mode==='same'?'Оба поиска выбрали одну историю':'Одна история'):'Левая';
+ $('rt').textContent='Правая';$('lp').textContent=p.left;$('rp').textContent=p.right||'';
+ $('number').textContent='Пара '+(current+1)+' из '+N;
+ $('question').textContent=single?'Хочется прочитать?':'Какую историю хочется прочитать?';
+ $('prev').disabled=current===0;$('next').disabled=current===N-1;
+ $('votes').replaceChildren();
+ for(const v of options(p.mode)){
+  const b=document.createElement('button');b.textContent=labels[v];b.value=v;
+  b.onclick=()=>{answers[current].vote=v;paint();persist()};$('votes').append(b)
+ }
+ $('note').value=answers[current].comment;paint()
+}
+function go(i){if(i>=0&&i<N){current=i;show();persist();if(innerWidth<661)$('number').scrollIntoView({block:'center'})}}
+$('advance').onclick=()=>{for(let n=1;n<=N;n++){const i=(current+n)%N;if(!answers[i].vote)return go(i)}};
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('note').oninput=()=>{answers[current].comment=$('note').value;persist()};
+document.addEventListener('keydown',e=>{
+ if(e.target=== $('note')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);
+});
+function download(){const d=snapshot();return {name:'PV-23-3-duel-'+d.reviewed+'-of-'+N+'.json',body:JSON.stringify(d,null,2)}}
+$('export').onclick=()=>{
+ const d=download(),a=document.createElement('a'),url=URL.createObjectURL(new Blob([d.body],{type:'application/json'}));
+ a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());
+ if(answers.some(a=>a.vote||a.comment)&&!confirm('Заменить текущие ответы данными из файла?'))return;
+ restore(d);persist()}catch{$('save').textContent='Не удалось загрузить ответы. Проверьте выпуск.'}finally{e.target.value=''}
+};
+show();
+try{const saved=localStorage.getItem(version);if(saved)restore(JSON.parse(saved));$('save').textContent='Ответы сохраняются в этом браузере'}
+catch{$('save').textContent='Скачайте ответы перед закрытием страницы'}
+</script>
+</body>
+</html>

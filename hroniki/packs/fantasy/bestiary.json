@@ -1,0 +1,481 @@
+{
+  "hoard": {
+    "source": "cr_dragon",
+    "names": [
+      "Гром"
+    ],
+    "period": 4,
+    "rest": 0,
+    "sites": [],
+    "limit": 0,
+    "title": "дракон",
+    "strength": 5,
+    "trait": "pr_seeks_gold",
+    "want": "подбирать даже крошки настоящего золота",
+    "note": "Золото узнаёт по запаху даже под слоем краски.",
+    "weakness": [
+      "pr_golden",
+      "pr_sedative"
+    ],
+    "responses": {
+      "noise": "накрывает клад брюхом",
+      "light": "разглядывает блики",
+      "food": "поджаривает на выдохе",
+      "threat": "расправляет крылья"
+    },
+    "props": [
+      "flies",
+      "warm",
+      "can_fight",
+      "keen_smell",
+      "greedy",
+      "magic",
+      "true_name",
+      "guards_nest",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "speaks",
+      "understands_common",
+      "can_bargain",
+      "seeks_gold"
+    ],
+    "other": "creature.dragon.toll_dragon"
+  },
+  "frost": {
+    "source": "Hroniki.frost",
+    "names": [
+      "Стын"
+    ],
+    "period": 4,
+    "rest": 0,
+    "sites": [],
+    "limit": 0,
+    "title": "великан",
+    "strength": 5,
+    "props": [
+      "magic"
+    ],
+    "want": "сковать льдом окрестные земли",
+    "note": "Пока жив великан, зима наступает и на соседние земли."
+  },
+  "troll": {
+    "source": "cr_troll",
+    "names": [
+      "Брук",
+      "Рогат",
+      "Крам",
+      "Борт",
+      "Хват",
+      "Тумак",
+      "Острог"
+    ],
+    "period": 3,
+    "rest": 14,
+    "sites": [
+      3,
+      8,
+      17,
+      21
+    ],
+    "limit": 1,
+    "title": "тролль",
+    "strength": 4,
+    "trait": "pr_seeks_gold",
+    "want": "брать золотом плату за всякий переход",
+    "note": "Принимает любой золотой предмет за монету без проверки веса.",
+    "weakness": [
+      "pr_golden",
+      "pr_official"
+    ],
+    "responses": {
+      "noise": "считает шаги",
+      "light": "щурится",
+      "food": "требует вторую порцию",
+      "threat": "садится посреди пути"
+    },
+    "props": [
+      "literal",
+      "grips",
+      "bribable",
+      "accepts_promises",
+      "counts_as_person",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "speaks",
+      "understands_common",
+      "can_bargain",
+      "seeks_gold",
+      "can_fight"
+    ]
+  },
+  "spider": {
+    "source": "cr_spider",
+    "names": [
+      "Ткач",
+      "Моток",
+      "Шелест",
+      "Клубок",
+      "Силок",
+      "Путник",
+      "Хруст"
+    ],
+    "period": 2,
+    "rest": 10,
+    "sites": [
+      11,
+      12,
+      15,
+      18,
+      16
+    ],
+    "limit": 2,
+    "title": "паук",
+    "strength": 3,
+    "trait": "pr_guards_nest",
+    "want": "стягивать паутиной подступы к гнезду",
+    "note": "Сонный яд годится для живой добычи любого размера.",
+    "weakness": [
+      "pr_light_source",
+      "pr_sharp"
+    ],
+    "responses": {
+      "noise": "дёргает нить",
+      "light": "отступает",
+      "food": "опутывает",
+      "threat": "впрыскивает яд"
+    },
+    "props": [
+      "poisonous",
+      "climbs",
+      "night_vision",
+      "fears_light",
+      "sedative",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "understands_beasts",
+      "guards_nest"
+    ]
+  },
+  "wood_spirit": {
+    "source": "cr_wood_spirit",
+    "names": [
+      "Мох",
+      "Сучок",
+      "Пень",
+      "Лист",
+      "Шорох",
+      "Корень",
+      "Туман"
+    ],
+    "period": 3,
+    "rest": 16,
+    "sites": [
+      6,
+      12,
+      16,
+      23,
+      24
+    ],
+    "limit": 1,
+    "title": "леший",
+    "strength": 4,
+    "trait": "pr_guards_nest",
+    "want": "скрывать тропы у своего логова",
+    "note": "Даже в людском обличье оставляет задом наперёд поставленные следы.",
+    "weakness": [
+      "pr_reflective",
+      "pr_true_name"
+    ],
+    "responses": {
+      "noise": "аукает",
+      "light": "прячется за дерево",
+      "food": "принимает лесные дары",
+      "threat": "меняет облик"
+    },
+    "props": [
+      "magic",
+      "shapechanger",
+      "mimics",
+      "grips",
+      "understands_beasts",
+      "hears",
+      "sees",
+      "speaks",
+      "understands_common",
+      "can_bargain",
+      "guards_nest"
+    ]
+  },
+  "basilisk": {
+    "source": "cr_basilisk",
+    "names": [
+      "Аспид",
+      "Кремень",
+      "Сланец",
+      "Змей",
+      "Жадеит",
+      "Гранит",
+      "Смрад"
+    ],
+    "period": 4,
+    "rest": 22,
+    "sites": [
+      4,
+      13,
+      15,
+      18,
+      22
+    ],
+    "limit": 1,
+    "title": "василиск",
+    "strength": 3,
+    "trait": "pr_fears_noise",
+    "want": "убегать от громкого крика",
+    "note": "Взгляд обращает живое в камень и опасен для самого василиска в зеркале.",
+    "weakness": [
+      "pr_reflective",
+      "pr_audible"
+    ],
+    "responses": {
+      "noise": "отшатывается",
+      "light": "вглядывается в блики",
+      "food": "проверяет взглядом",
+      "threat": "смотрит в глаза"
+    },
+    "props": [
+      "poisonous",
+      "magic",
+      "can_fight",
+      "climbs",
+      "frightened",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "understands_beasts",
+      "fears_noise"
+    ]
+  },
+  "ghoul": {
+    "source": "cr_ghoul",
+    "names": [
+      "Глод",
+      "Клык",
+      "Сумрак",
+      "Нокт",
+      "Морок",
+      "Ворон",
+      "Мрак"
+    ],
+    "period": 1,
+    "rest": 10,
+    "sites": [],
+    "limit": 2,
+    "title": "упырь",
+    "strength": 3,
+    "trait": "pr_thirsty",
+    "want": "чувствовать запах свежей крови издалека",
+    "note": "Ищет кровь по запаху независимо от того, кому она принадлежит.",
+    "weakness": [
+      "pr_light_source",
+      "pr_burning"
+    ],
+    "responses": {
+      "noise": "крадётся к звуку",
+      "light": "закрывается плащом",
+      "food": "ищет кровь",
+      "threat": "лезет на крышу"
+    },
+    "props": [
+      "can_fight",
+      "night_vision",
+      "climbs",
+      "keen_smell",
+      "fears_light",
+      "hears",
+      "sees",
+      "understands_beasts",
+      "thirsty"
+    ]
+  },
+  "skeleton": {
+    "source": "cr_skeleton",
+    "names": [
+      "Костолом"
+    ],
+    "period": 2,
+    "rest": 12,
+    "sites": [],
+    "limit": 2,
+    "title": "скелет",
+    "strength": 2,
+    "trait": "pr_keeps_word",
+    "want": "соблюдать старую клятву до последнего слова",
+    "note": "Продолжает нести службу и после смерти.",
+    "weakness": [
+      "pr_dispels",
+      "pr_binding"
+    ],
+    "responses": {
+      "noise": "стучит зубами",
+      "light": "закрывает глазницы",
+      "food": "роняет еду сквозь рёбра",
+      "threat": "встаёт поперёк дороги"
+    },
+    "props": [
+      "bound",
+      "can_fight",
+      "grips",
+      "sworn",
+      "enchanted",
+      "literal",
+      "audible",
+      "hears",
+      "sees",
+      "speaks",
+      "understands_common",
+      "can_bargain",
+      "keeps_word",
+      "counts_as_person"
+    ]
+  },
+  "firebird": {
+    "source": "cr_firebird",
+    "names": [
+      "Заря"
+    ],
+    "period": 2,
+    "rest": 0,
+    "sites": [
+      0,
+      6,
+      13,
+      16,
+      24
+    ],
+    "limit": 1,
+    "title": "жар-птица",
+    "strength": 2,
+    "trait": "pr_seeks_gold",
+    "want": "собирать золото для выстилки гнезда",
+    "note": "Даже одно её перо годится для освещения дороги.",
+    "weakness": [
+      "pr_golden",
+      "pr_sedative"
+    ],
+    "responses": {
+      "noise": "взмывает",
+      "light": "распускает хвост",
+      "food": "клюёт спелые плоды",
+      "threat": "роняет горячие перья"
+    },
+    "props": [
+      "magic",
+      "light_source",
+      "warm",
+      "flies",
+      "healing",
+      "first_beauty",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "understands_beasts",
+      "seeks_gold"
+    ]
+  },
+  "herd": {
+    "source": "cr_unicorn",
+    "names": [
+      "Снег"
+    ],
+    "period": 0,
+    "rest": 0,
+    "sites": [],
+    "limit": 0,
+    "title": "единорог",
+    "strength": 4,
+    "trait": "pr_courts_beauty",
+    "want": "добиваться благосклонности первой красавицы",
+    "note": "Звание красавицы ценит выше родства с лошадьми.",
+    "weakness": [
+      "pr_first_beauty",
+      "pr_reflective"
+    ],
+    "responses": {
+      "noise": "вскакивает на дыбы",
+      "light": "поворачивает рог к солнцу",
+      "food": "принимает только с ладони",
+      "threat": "опускает рог"
+    },
+    "props": [
+      "magic",
+      "healing",
+      "proud",
+      "protects_from_magic",
+      "understands_common",
+      "true_name",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "understands_beasts",
+      "courts_beauty"
+    ]
+  },
+  "guardian": {
+    "source": "cr_fairy",
+    "names": [
+      "Искра"
+    ],
+    "period": 0,
+    "rest": 0,
+    "sites": [],
+    "limit": 0,
+    "title": "фея",
+    "strength": 0,
+    "trait": "pr_vain",
+    "want": "получать похвалу за каждую услугу",
+    "note": "Считает похвалу платой, если в ней нет сравнения.",
+    "weakness": [
+      "pr_reflective",
+      "pr_sticky"
+    ],
+    "responses": {
+      "noise": "прячется в бутон",
+      "light": "сушит крылышки",
+      "food": "собирает сладкие капли",
+      "threat": "уменьшается"
+    },
+    "props": [
+      "magic",
+      "flies",
+      "dispels",
+      "grants_wish",
+      "scented",
+      "true_name",
+      "first_beauty",
+      "hears",
+      "sees",
+      "alive",
+      "breathes",
+      "can_sleep",
+      "speaks",
+      "understands_common",
+      "can_bargain",
+      "vain"
+    ]
+  }
+}

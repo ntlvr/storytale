@@ -1,0 +1,122 @@
+[
+  {
+    "stage": 1,
+    "seed": 1,
+    "bloodless": 7,
+    "peaceful": 2,
+    "text_no_kill": 7,
+    "text_no_battle": 6,
+    "sha256": "d5a1248f4cca8143b450df2edfc84bf0a64258b747a86996116afe2666813387",
+    "dreams": {
+      "escape": 2,
+      "master": 3,
+      "hunt": 2,
+      "save": 2,
+      "grain": 1
+    },
+    "length": {
+      "4": 6,
+      "6": 4
+    }
+  },
+  {
+    "stage": 1,
+    "seed": 314159,
+    "bloodless": 7,
+    "peaceful": 4,
+    "text_no_kill": 7,
+    "text_no_battle": 5,
+    "sha256": "2595efff464b4095cf25c5950bc26403fd1448690e73cd95694a76c943b283e3",
+    "dreams": {
+      "grain": 4,
+      "save": 2,
+      "hunt": 3,
+      "escape": 1
+    },
+    "length": {
+      "4": 5,
+      "6": 5
+    }
+  },
+  {
+    "stage": 2,
+    "seed": 1,
+    "bloodless": 4,
+    "peaceful": 3,
+    "text_no_kill": 4,
+    "text_no_battle": 4,
+    "sha256": "e6564b4430ba10b0322f63e7d0ddb29199c80f85ad3bda967c4f41d393576a26",
+    "dreams": {
+      "escape": 2,
+      "master": 2,
+      "hunt": 2,
+      "grain": 2,
+      "save": 2
+    },
+    "length": {
+      "4": 1,
+      "6": 5,
+      "8": 4
+    }
+  },
+  {
+    "stage": 2,
+    "seed": 314159,
+    "bloodless": 7,
+    "peaceful": 5,
+    "text_no_kill": 7,
+    "text_no_battle": 7,
+    "sha256": "159efc273bca32ae6b654d2149abe3c671e0d525959f921f325933a5cbbcf9db",
+    "dreams": {
+      "grain": 7,
+      "save": 3
+    },
+    "length": {
+      "6": 5,
+      "8": 2,
+      "4": 3
+    }
+  },
+  {
+    "stage": 3,
+    "seed": 1,
+    "bloodless": 6,
+    "peaceful": 3,
+    "text_no_kill": 6,
+    "text_no_battle": 6,
+    "sha256": "ced9d45735a18b8164eded17f27bce8aee9daf90ff08fe65435741fd96b7412c",
+    "dreams": {
+      "escape": 2,
+      "master": 2,
+      "hunt": 2,
+      "grain": 2,
+      "save": 2
+    },
+    "length": {
+      "4": 4,
+      "6": 2,
+      "8": 4
+    }
+  },
+  {
+    "stage": 3,
+    "seed": 314159,
+    "bloodless": 6,
+    "peaceful": 5,
+    "text_no_kill": 6,
+    "text_no_battle": 5,
+    "sha256": "ec963765c57c97223bc0e9a6f4d667e39b0a5a9b4b69bbbda44f02b34de561a1",
+    "dreams": {
+      "grain": 6,
+      "avenge": 1,
+      "revolt": 1,
+      "save": 1,
+      "hunt": 1
+    },
+    "length": {
+      "6": 3,
+      "8": 5,
+      "4": 2
+    }
+  }
+]

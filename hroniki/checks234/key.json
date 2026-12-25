@@ -1,0 +1,165 @@
+{
+ "version": "chernila:duel:c35440dbf415bfd4",
+ "pairs": [
+  {
+   "key": "b6d64dc6168448db",
+   "no": 1,
+   "seed": 24517,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "7816d5d2b2cd6462",
+   "no": 2,
+   "seed": 24504,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "a4dbba45985d699a",
+   "no": 3,
+   "seed": 24519,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "aec1d924cabcc1f3",
+   "no": 4,
+   "seed": 24512,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "f10fcd24efe57da1",
+   "no": 5,
+   "seed": 24507,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "aa21d05e1ba9b3c3",
+   "no": 6,
+   "seed": 24514,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "b1f0d0407097402d",
+   "no": 7,
+   "seed": 24505,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "9e5a94d1eda779ae",
+   "no": 8,
+   "seed": 24516,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "ac01e2ff1ef25e64",
+   "no": 9,
+   "seed": 24511,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "a1f954d23e99e774",
+   "no": 10,
+   "seed": 24513,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "a2eb49379b132d90",
+   "no": 11,
+   "seed": 24515,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "ac5ff1161efc2046",
+   "no": 12,
+   "seed": 24509,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "c9a3c80f473d6159",
+   "no": 13,
+   "seed": 24502,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "996f3217389fd6f4",
+   "no": 14,
+   "seed": 24518,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "2181078abd3f0acc",
+   "no": 15,
+   "seed": 24501,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "0d273ca9f53f5505",
+   "no": 16,
+   "seed": 24508,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "5fe561bbae5be55d",
+   "no": 17,
+   "seed": 24520,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "14608e3e4777b470",
+   "no": 18,
+   "seed": 24503,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  },
+  {
+   "key": "25b67bf6a6393c10",
+   "no": 19,
+   "seed": 24510,
+   "mode": "pair",
+   "experiment": "right",
+   "single": null
+  },
+  {
+   "key": "ddaaa042e028fce8",
+   "no": 20,
+   "seed": 24506,
+   "mode": "pair",
+   "experiment": "left",
+   "single": null
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Что хочется прочитать?</title>
+<style>
+:root{--ink:#242e29;--accent:#22533f;--line:#d5cbb8;--muted:#696354;--paper:#fffcf3;--gold:#9b5339}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f3eee2;font:16px/1.42 'Segoe UI',sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 32px}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+h1{font:normal 34px Georgia,serif;letter-spacing:-1px;display:inline;margin:0 16px 0 0}
+small,.muted,footer,label{font-size:14px;color:var(--muted)}
+button{background:transparent;border:1px solid var(--line);border-radius:5px;font:inherit;color:inherit;cursor:pointer;min-height:38px;padding:7px 15px}
+button:hover{border-color:var(--accent);background:#e7ecdf}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(var(--pairs),1fr);gap:7px;margin:18px 0 24px}
+nav button{font-size:14px;padding:0}
+nav [data-done=true]{background:#d7e3d2;color:#204335;border-color:#b1c6ad}
+nav [aria-current=true]{outline:2px solid var(--accent);outline-offset:2px;font-weight:700}
+.bar{margin-bottom:18px}
+.bar h2{font:normal 23px Georgia,serif;margin:0}
+.spread,.answers,.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{position:relative;background:var(--paper);border:1px solid var(--line);padding:26px 32px 30px;border-radius:7px;box-shadow:0 3px 10px #49331709}
+article h3{font:600 12px 'Segoe UI',sans-serif;letter-spacing:2.4px;margin:0 0 16px;text-transform:uppercase;color:var(--gold)}
+article p{font:clamp(21px,2.15vw,26px)/1.48 Georgia,serif;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+.known{display:flex;align-items:center;gap:7px;width:fit-content;cursor:pointer;margin-top:16px}.known input{accent-color:var(--accent);margin:0;width:16px;height:16px}.known:has(:checked){color:var(--accent)}
+article.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#question{text-align:center;font:normal 21px Georgia,serif;margin:23px 0 14px}
+.answers{grid-template-columns:repeat(4,1fr);gap:12px}
+.answers button{padding:12px 7px;font-weight:600;background:#fff9ed;color:var(--accent);border-color:#aba892}
+.answers button:hover{border-color:var(--accent);background:#e7ecdf}
+.answers [aria-pressed=true],.answers [aria-pressed=true]:hover,#export{background:var(--accent);border-color:var(--accent);color:white}
+.notes{margin:19px 0 22px;align-items:center;grid-template-columns:1fr auto}
+footer{padding:14px 0;border-top:1px solid var(--line)}
+textarea{font:16px 'Segoe UI',sans-serif;color:var(--ink);resize:vertical;display:block;width:100%;padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:5px}
+#advance{align-self:end;min-height:54px;border-color:var(--accent);color:var(--accent)}
+#export:hover{background:#123e2e}
+#status{font-size:14px;min-height:20px;color:var(--accent);margin:10px 0 0}
+.single article{grid-column:1/-1}
+.single .answers{grid-template-columns:repeat(2,1fr)}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ main{padding:18px 16px}nav{grid-template-columns:repeat(10,1fr)}article{padding:21px}
+}
+@media(max-width:660px){
+ main{padding:15px 12px}h1{font-size:28px}header{gap:4px}header small{display:block;font-size:13px}
+ .spread{grid-template-columns:1fr;gap:10px}article{padding:14px 17px}
+ article p{font-size:19px;line-height:1.38}article h3{margin-bottom:7px;font-size:10px}
+ .bar h2{font-size:19px}.bar button{font-size:14px;padding:6px 9px}
+ nav{gap:6px;margin:14px 0 16px}nav button{min-height:30px;font-size:12px}
+ .answers{grid-template-columns:1fr 1fr;gap:8px}.answers button{padding:10px 5px}
+ #question{margin:16px 0 10px;font-size:19px}
+ .notes{margin-top:14px;grid-template-columns:1fr;gap:8px}
+ #advance{min-height:42px}.tools{width:100%;gap:6px}.tools button{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Чернила</h1><small>Хроники · Слепой турнир · II</small></div><span id="count"></span></header>
+<nav id="nav" aria-label="Пары историй"></nav>
+<div class="bar"><button id="prev">← Назад</button><h2 id="number"></h2><button id="next">Дальше →</button></div>
+<section id="board">
+<div class="spread" aria-live="polite">
+<article id="left"><h3 id="lt"></h3><p id="lp"></p><label class="known"><input type="checkbox" id="seen_left"> Уже встречалось</label></article>
+<article id="right"><h3 id="rt"></h3><p id="rp"></p><label class="known"><input type="checkbox" id="seen_right"> Уже встречалось</label></article>
+</div>
+<h2 id="question"></h2>
+<div class="answers" id="votes"></div>
+</section>
+<div class="notes">
+<label>Комментарий по желанию<textarea rows="2" id="note"></textarea></label>
+<button id="advance">К следующей без ответа →</button>
+</div>
+<footer><div class="muted" id="save"></div><div class="tools"><button id="load">Загрузить ответы</button><input type="file" accept=".json" id="file" hidden><button id="export">Скачать ответы</button></div></footer>
+<div id="status" role="status"></div>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pairs=JSON.parse($('data').textContent),N=pairs.length;
+const version='chernila:duel235:__HASH__',round='23.3-variety', labels={left:'Левая',right:'Правая',both:'Обе',neither:'Ни одна',yes:'Хочу прочитать',no:'Мимо',skip:'Нет историй'};
+document.documentElement.style.setProperty('--pairs',N);
+let current=0,answers=pairs.map(p=>({key:p.key,vote:p.mode==='empty'?'skip':null,comment:'',leftSeen:false,rightSeen:false}));
+const options=m=>m==='pair'?['left','right','both','neither']:m==='empty'?['skip']:['yes','no'];
+const selectors=pairs.map((p,i)=>{
+ const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);$('nav').append(b);return b
+});
+function snapshot(){return {round,version,current,reviewed:answers.filter(r=>r.vote).length,pairs:answers.map(r=>({...r}))}}
+function persist(){try{localStorage.setItem(version,JSON.stringify(snapshot()));$('save').textContent='Ответы сохранены в этом браузере'}
+catch{$('save').textContent='Автосохранение недоступно. Скачайте файл ответов.'}}
+function restore(d){
+ if(!d||d.round!==round||d.version!==version||!Array.isArray(d.pairs)||d.pairs.length!==N||
+ d.pairs.some((a,i)=>!a||a.key!==pairs[i].key||typeof a.comment!=='string'||!(a.vote===null||options(pairs[i].mode).includes(a.vote))))throw Error('wrong file');
+ answers=d.pairs.map(({key,vote,comment,leftSeen,rightSeen})=>({key,vote,comment,leftSeen:!!leftSeen,rightSeen:!!rightSeen}));
+ current=Number.isInteger(d.current)&&d.current>=0&&d.current<N?d.current:0;show()
+}
+function paint(){
+ const v=answers[current].vote,total=snapshot().reviewed;
+ $('count').textContent='Ответов '+total+' из '+N;
+ for(const b of $('votes').children)b.setAttribute('aria-pressed',v===b.value);
+ for(const side of ['left','right'])$(side).classList.toggle('chosen',v===side||v==='both'||v==='yes');
+ selectors.forEach((b,i)=>{
+  const row=answers[i];b.dataset.done=!!row.vote;b.setAttribute('aria-current',current===i);
+  b.title='Пара '+(i+1)+' · '+(labels[row.vote]||'Без ответа');b.setAttribute('aria-label',b.title)
+ });
+ $('advance').disabled=total===N;
+ $('status').textContent=total===N?'Все ответы готовы. Скачайте файл для передачи.':v?'Ответ можно изменить.':'';
+}
+function show(){
+ const p=pairs[current],single=p.mode!=='pair';
+ $('board').classList.toggle('single',single);$('right').hidden=single;
+ $('lt').textContent=single?(p.mode==='same'?'Оба поиска выбрали одну историю':'Одна история'):'Левая';
+ $('rt').textContent='Правая';$('lp').textContent=p.left;$('rp').textContent=p.right||'';
+ $('number').textContent='Пара '+(current+1)+' из '+N;
+ $('question').textContent=single?'Хочется прочитать?':'Какую историю хочется прочитать?';
+ $('prev').disabled=current===0;$('next').disabled=current===N-1;
+ $('votes').replaceChildren();
+ for(const v of options(p.mode)){
+  const b=document.createElement('button');b.textContent=labels[v];b.value=v;
+  b.onclick=()=>{answers[current].vote=v;paint();persist()};$('votes').append(b)
+ }
+ for(const side of ['left','right']){
+  const box=$('seen_'+side);
+  box.checked=answers[current][side+'Seen'];
+  box.onchange=()=>{answers[current][side+'Seen']=box.checked;persist()};
+ }
+ $('note').value=answers[current].comment;paint()
+}
+function go(i){if(i>=0&&i<N){current=i;show();persist();if(innerWidth<661)$('number').scrollIntoView({block:'center'})}}
+$('advance').onclick=()=>{for(let n=1;n<=N;n++){const i=(current+n)%N;if(!answers[i].vote)return go(i)}};
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('note').oninput=()=>{answers[current].comment=$('note').value;persist()};
+document.addEventListener('keydown',e=>{
+ if(e.target=== $('note')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);
+});
+function download(){const d=snapshot();return {name:'PV-23-3-variety-'+d.reviewed+'-of-'+N+'.json',body:JSON.stringify(d,null,2)}}
+$('export').onclick=()=>{
+ const d=download(),a=document.createElement('a'),url=URL.createObjectURL(new Blob([d.body],{type:'application/json'}));
+ a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());
+ if(answers.some(a=>a.vote||a.comment||a.leftSeen||a.rightSeen)&&!confirm('Заменить текущие ответы данными из файла?'))return;
+ restore(d);persist()}catch{$('save').textContent='Не удалось загрузить ответы. Проверьте выпуск.'}finally{e.target.value=''}
+};
+show();
+try{const saved=localStorage.getItem(version);if(saved)restore(JSON.parse(saved));$('save').textContent='Ответы сохраняются в этом браузере'}
+catch{$('save').textContent='Скачайте ответы перед закрытием страницы'}
+</script>
+</body>
+</html>

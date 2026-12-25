@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чернила · Хроники · Слепой турнир</title>
+<style>
+:root{--ink:#242e29;--accent:#22533f;--line:#d5cbb8;--muted:#696354;--paper:#fffcf3;--gold:#9b5339}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f3eee2;font:16px/1.42 'Segoe UI',sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 32px}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+h1{font:normal 34px Georgia,serif;letter-spacing:-1px;display:inline;margin:0 16px 0 0}
+small,.muted,footer,label{font-size:14px;color:var(--muted)}
+button{background:transparent;border:1px solid var(--line);border-radius:5px;font:inherit;color:inherit;cursor:pointer;min-height:38px;padding:7px 15px}
+button:hover{border-color:var(--accent);background:#e7ecdf}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(var(--pairs),1fr);gap:7px;margin:18px 0 24px}
+nav button{font-size:14px;padding:0}
+nav [data-done=true]{background:#d7e3d2;color:#204335;border-color:#b1c6ad}
+nav [aria-current=true]{outline:2px solid var(--accent);outline-offset:2px;font-weight:700}
+.bar{margin-bottom:18px}
+.bar h2{font:normal 23px Georgia,serif;margin:0}
+.spread,.answers,.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{position:relative;background:var(--paper);border:1px solid var(--line);padding:26px 32px 30px;border-radius:7px;box-shadow:0 3px 10px #49331709}
+article h3{font:600 12px 'Segoe UI',sans-serif;letter-spacing:2.4px;margin:0 0 16px;text-transform:uppercase;color:var(--gold)}
+article p{font:clamp(21px,2.15vw,26px)/1.48 Georgia,serif;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+.known{display:flex;align-items:center;gap:7px;width:fit-content;cursor:pointer;margin-top:16px}.known input{accent-color:var(--accent);margin:0;width:16px;height:16px}.known:has(:checked){color:var(--accent)}
+article.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#question{text-align:center;font:normal 21px Georgia,serif;margin:23px 0 14px}
+.answers{grid-template-columns:repeat(4,1fr);gap:12px}
+.answers button{padding:12px 7px;font-weight:600;background:#fff9ed;color:var(--accent);border-color:#aba892}
+.answers button:hover{border-color:var(--accent);background:#e7ecdf}
+.answers [aria-pressed=true],.answers [aria-pressed=true]:hover,#export{background:var(--accent);border-color:var(--accent);color:white}
+.notes{margin:19px 0 22px;align-items:center;grid-template-columns:1fr auto}
+footer{padding:14px 0;border-top:1px solid var(--line)}
+textarea{font:16px 'Segoe UI',sans-serif;color:var(--ink);resize:vertical;display:block;width:100%;padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:5px}
+#advance{align-self:end;min-height:54px;border-color:var(--accent);color:var(--accent)}
+#export:hover{background:#123e2e}
+#status{font-size:14px;min-height:20px;color:var(--accent);margin:10px 0 0}
+.single article{grid-column:1/-1}
+.single .answers{grid-template-columns:repeat(2,1fr)}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ main{padding:18px 16px}nav{grid-template-columns:repeat(10,1fr)}article{padding:21px}
+}
+@media(max-width:660px){
+ main{padding:15px 12px}h1{font-size:28px}header{gap:4px}header small{display:block;font-size:13px}
+ .spread{grid-template-columns:1fr;gap:10px}article{padding:14px 17px}
+ article p{font-size:19px;line-height:1.38}article h3{margin-bottom:7px;font-size:10px}
+ .bar h2{font-size:19px}.bar button{font-size:14px;padding:6px 9px}
+ nav{gap:6px;margin:14px 0 16px}nav button{min-height:30px;font-size:12px}
+ .answers{grid-template-columns:1fr 1fr;gap:8px}.answers button{padding:10px 5px}
+ #question{margin:16px 0 10px;font-size:19px}
+ .notes{margin-top:14px;grid-template-columns:1fr;gap:8px}
+ #advance{min-height:42px}.tools{width:100%;gap:6px}.tools button{padding:8px}
+}
+
+main{max-width:1220px}
+.spread{gap:24px;align-items:start}
+article{background:linear-gradient(115deg,#fffcf3,#fcf7eb);padding:24px 28px;border-radius:4px;box-shadow:0 3px #f8f2e7,0 4px #d4c8b3,0 9px 16px #47382d10;min-width:0}
+article h3{margin:0;display:flex;align-items:center;gap:14px}
+article h3:after{content:'';flex:1;border-top:1px solid #c7ad7b}
+article h4{font:normal 36px Georgia,serif;margin:4px 0 12px;color:var(--accent)}
+ol{list-style:none;padding:0;margin:0;counter-reset:turn}
+li{position:relative;border-top:1px solid #ded5c3;padding:13px 0 13px 34px;counter-increment:turn}
+li:before{position:absolute;left:0;top:16px;content:counter(turn,decimal-leading-zero);color:#975639;font:italic 16px Georgia,serif}
+li p{font:clamp(18px,1.67vw,21px)/1.42 Georgia,serif;text-wrap:pretty;margin:0}
+time{display:block;color:#885236;font:italic 16px Georgia,serif;margin:2px 0 5px}
+details{font-size:13px;color:#695e49;margin-top:6px;overflow-wrap:anywhere}
+summary{cursor:pointer;width:fit-content}
+.log{display:none}
+.journal .log{display:block}
+#prefs{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#prefs label{display:flex;align-items:center;gap:5px;cursor:pointer}
+input{accent-color:var(--accent)}
+.known{border-top:1px solid var(--line);width:100%;margin:0;padding-top:14px}
+#question{margin-top:34px}
+:focus-visible{outline:2px solid #9b5339;outline-offset:3px}
+@media(max-width:850px){article{padding:18px}.spread{gap:15px}li{padding-left:28px}}
+@media(max-width:660px){.spread{gap:22px}article h4{font-size:30px}li p{font-size:19px}header{gap:12px}#prefs{justify-content:space-between;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Чернила</h1><small>Хроники · Слепой турнир · Книги</small></div><div id="prefs"><label><input type="checkbox" id="refs"> Номера событий</label><span id="count"></span></div></header>
+<nav id="nav" aria-label="Пары историй"></nav>
+<div class="bar"><button id="prev">← Назад</button><h2 id="number"></h2><button id="next">Дальше →</button></div>
+<section id="board">
+<div class="spread" aria-live="polite">
+<article id="left"><h3 id="lt"></h3><h4 id="lname"></h4><ol id="lp"></ol><label class="known"><input type="checkbox" id="seen_left"> Уже встречалось</label></article>
+<article id="right"><h3 id="rt"></h3><h4 id="rname"></h4><ol id="rp"></ol><label class="known"><input type="checkbox" id="seen_right"> Уже встречалось</label></article>
+</div>
+<h2 id="question"></h2>
+<div class="answers" id="votes"></div>
+</section>
+<div class="notes">
+<label>Комментарий по желанию<textarea rows="2" id="note"></textarea></label>
+<button id="advance">К следующей без ответа →</button>
+</div>
+<footer><div class="muted" id="save"></div><div class="tools"><button id="load">Загрузить ответы</button><input type="file" accept=".json" id="file" hidden><button id="export">Скачать ответы</button></div></footer>
+<div id="status" role="status"></div>
+</main>
+<script type="application/json" id="data">[{"key":"025c178530317a81","left":{"title":"Станар","cards":[{"id":78342,"day":16380,"events":[78342],"text":"Василиск обратил в камень кузнеца Станара."},{"id":94281,"day":20430,"events":[94279,94281],"text":"Единорог расколдовал Станара. Камень снова стал плотью.","gap":"11 лет спустя"},{"id":113694,"day":24660,"events":[113691,113694],"text":"При новой встрече василиск проклял его. Без приглашения Станар не мог войти в чужой дом.","gap":"11 лет спустя"},{"id":122585,"day":27180,"events":[94279,96457,112232,113691,115095,116036,122585],"text":"К тому времени василиск успел ещё 3 раза обратить Станара в камень. И каждый раз единороги снимали эти чары.","gap":"7 лет спустя"},{"id":122624,"day":27180,"events":[122624],"text":"Станар хотел поступить на службу, но там, куда надо было ехать, некому было его пригласить. Пришлось остаться дома."},{"id":122625,"day":27180,"events":[122625],"text":"Станар отказался от прежнего замысла и решил выучиться ремеслу."},{"id":134003,"day":29999,"events":[124048,131781,134003],"text":"Чары ещё 3 раза не пустили Станара в дорогу.","gap":"7 лет спустя"},{"id":135088,"day":30270,"events":[135088],"text":"Станар заплатил 30 монет, и чары рассеялись."}]},"right":{"title":"Рена","cards":[{"id":213,"day":0,"events":[211,212,213],"text":"Леший убил свинопаса у стада."},{"id":214,"day":0,"events":[213,214],"text":"Об этом сложили песню. Первым её услышал певец."},{"id":10722,"day":1800,"events":[10722],"text":"Певец Беном спел эту песню рыбачке Рене.","gap":"5 лет спустя"},{"id":15347,"day":2520,"events":[213,15347],"text":"Пересказывая песню оружейнику Филиппу, Рена сказала, будто свинопаса убила она сама.","gap":"2 года спустя"},{"id":15348,"day":2520,"events":[15348],"text":"За кражу чужой славы язык Рены превратился в колокол."},{"id":15569,"day":2529,"events":[15569],"text":"Рена открыла рот, но вместо слов раздался звон."},{"id":16143,"day":2610,"events":[16143],"text":"Рена призналась Филиппу в обмане. Голос вернулся."}]}},{"key":"0aca9c0f46fb4396","left":{"title":"Платон","cards":[{"id":84674,"day":21390,"events":[84671,84673,84674],"text":"Рыцарь Платон уверенно одолел и убил гигантского паука."},{"id":84679,"day":21390,"events":[84679],"text":"Платон забрал у гигантского паука железу."},{"id":84767,"day":21420,"events":[84767],"text":"Колдунья Диана пересадила Платону железу паука."},{"id":84768,"day":21420,"events":[84768],"text":"После операции Платон потерял память о близком."},{"id":84769,"day":21420,"events":[84769],"text":"У Платона из пальцев потянулась паутина."},{"id":84966,"day":21510,"events":[84966],"text":"Платон превратился в гигантского паука."},{"id":88235,"day":22590,"events":[88235],"text":"Платон опутал паутиной Диану.","gap":"3 года спустя"},{"id":88236,"day":22590,"events":[88236],"text":"Диана объявила охоту на Платона."},{"id":91717,"day":23670,"events":[91717],"text":"Платон снова поймал Диану в паутину.","gap":"3 года спустя"},{"id":91758,"day":23700,"events":[91755,91758],"text":"Диана взяла с собой знахарку Нину. С такой подмогой она оценила свои шансы в 77%."},{"id":91761,"day":23700,"events":[91758,91760,91761],"text":"Диана уверенно победила и убила Платона."}]},"right":{"title":"Лисуна","cards":[{"id":26684,"day":5490,"events":[26684],"text":"Василиск обратил сыроварку Лисуну в камень."},{"id":26685,"day":5490,"events":[26685],"text":"Лисуна объявила охоту на василиска."},{"id":26741,"day":5490,"events":[26734,26740,26741],"text":"Василиск уверенно одолел Лисуну, но пощадил её."},{"id":27751,"day":5790,"events":[27751],"text":"Лисуна заключила сделку с дьяволом. В обмен на силу пришлось пообещать ему зрение."},{"id":28254,"day":5940,"events":[28254],"text":"С помощью дьявольского дара Лисуна защищала портного."},{"id":28976,"day":6150,"events":[28976],"text":"Настал срок платить. Дьявол забрал у Лисуны зрение."},{"id":28983,"day":6150,"events":[28983],"text":"Лисуна заплатила 10 монет за трость."},{"id":29758,"day":6390,"events":[29752,29757,29758],"text":"Лисуна оценила свои шансы в 43% и отказалась от новой попытки."},{"id":35061,"day":7920,"events":[35061],"text":"Джинн вернул Лисуне зрение. В уплату ушли все сбережения — 1317 монет.","gap":"4 года спустя"}]}},{"key":"ac06d03540e6d710","left":{"title":"Савил","cards":[{"id":8759,"day":1500,"events":[8543,8759],"text":"Стоило мельничихе достать из сокровищницы реликвию «Лунный рог», как в руинах открылись врата."},{"id":18229,"day":2970,"events":[8759,18229],"text":"Порча от врат добралась до селения.","gap":"4 года спустя"},{"id":18230,"day":2970,"events":[18229,18230],"text":"Чары обязывали писаря Савила каждый месяц кормить первого встречного."},{"id":18280,"day":2970,"events":[18280],"text":"Первой на пути Савила оказалась оружейница Дана. Савил дал ей монету на еду."},{"id":18557,"day":3000,"events":[18557],"text":"И в следующий раз первой попалась Дана. Ещё одна монета досталась ей."},{"id":18565,"day":3000,"events":[18565],"text":"Дана и Савил теперь были друзьями."},{"id":18566,"day":3000,"events":[18566],"text":"Дана заплатила за снятие чар с Савила 30 монет."},{"id":18567,"day":3000,"events":[18567],"text":"Чары рассеялись. Савил больше не должен был кормить каждого встречного."}]},"right":{"title":"Келина","cards":[{"id":48356,"day":9360,"events":[22866,48356],"text":"Ткач Элик взял в плен дочь воительницы Келины после поединка."},{"id":48602,"day":9390,"events":[22866,48601,48602],"text":"Келина пошла выручать дочь. Свои шансы на победу она оценила в 65%."},{"id":48609,"day":9390,"events":[22866,48602,48606,48608,48609],"text":"На помощь Келине пришёл чародей. Келина без труда одолела Элика и освободила дочь."},{"id":48612,"day":9390,"events":[48609,48612],"text":"Об этом сложили песню. Первой её услышала певица."},{"id":60329,"day":12246,"events":[60329],"text":"Песню помнили уже 19 человек. Пока хоть один из них помнил её, она могла спасти Келину от смерти.","gap":"7 лет спустя"},{"id":93653,"day":19080,"events":[93653],"text":"Когда Келина должна была умереть от старости, песня сохранила ей жизнь.","gap":"18 лет спустя"},{"id":125045,"day":25560,"events":[100221,102131,117726,121109,125045],"text":"Песня спасла Келину ещё 5 раз. В последний раз её всё ещё помнили 18 человек.","gap":"18 лет спустя"}]}},{"key":"423450f9b462a87e","left":{"title":"Харас","cards":[{"id":105651,"day":25667,"events":[74860,105552,105651],"text":"В бою погиб отец плотника Хараса. За убийцу молва выдала Ренвита."},{"id":111049,"day":27479,"events":[74860,105651,111049],"text":"Харас пошёл мстить Ренвиту за гибель отца.","gap":"5 лет спустя"},{"id":111051,"day":27479,"events":[111051],"text":"Певица Дара предала Хараса и перешла на сторону Ренвита."},{"id":111055,"day":27479,"events":[111049,111054,111055],"text":"Ренвит без труда одолел Хараса, но пощадил его."},{"id":121446,"day":30870,"events":[121446],"text":"Гигантский паук усыпил в дороге плотника Хараса на 12 дней.","gap":"9 лет спустя"},{"id":121463,"day":30899,"events":[121446,121463],"text":"Паук оставил проклятие. Каждую зиму у Хараса должна была сгорать половина сбережений."},{"id":121465,"day":30899,"events":[70618,74860,121465],"text":"Харас отдал сестре 55 монет — половину всего, что у него было."},{"id":121490,"day":30919,"events":[121489,121490],"text":"Харас вызвал Дару на бой за предательство. Свои шансы он оценил в 64%."},{"id":121492,"day":30919,"events":[121490,121491,121492],"text":"Дара вопреки всему победила и убила Хараса."},{"id":121502,"day":30919,"events":[121502],"text":"Вместе с победой Даре досталось и проклятие Хараса."}]},"right":{"title":"Карас","cards":[{"id":99787,"day":23790,"events":[99787],"text":"Следопыт Карас взял в жёны Зорилу."},{"id":107502,"day":26328,"events":[107502],"text":"Гигантский паук усыпил в дороге следопыта Караса на 12 дней.","gap":"7 лет спустя"},{"id":107519,"day":26339,"events":[107502,107519],"text":"Паук проклял Караса. Теперь он не мог отказать тому, кто просил трижды."},{"id":107573,"day":26370,"events":[99787,107573],"text":"Жена Зорила попросила у Караса денег."},{"id":107716,"day":26430,"events":[99787,107573,107682,107714,107716],"text":"На третью просьбу Карас отдал ей монету."},{"id":109124,"day":26880,"events":[107573,107682,107714,107716,107762,107850,107887,107889,107911,107987,107989,107991,108158,108557,108717,108719,108758,108860,108892,108894,108954,109062,109122,109124],"text":"Всего Зорила попросила денег 18 раз и получила 6 монет.","gap":"Год спустя"},{"id":109212,"day":26910,"events":[99787,109211,109212],"text":"А сняла чары с Караса сама жена Зорила."}]}},{"key":"450952485e401972","left":{"title":"Ян","cards":[{"id":16807,"day":2880,"events":[16807],"text":"Кузнец Ян решил поискать сокровища в руинах."},{"id":17681,"day":2940,"events":[17681],"text":"Ян спустился в подземелье."},{"id":17682,"day":2940,"events":[17682],"text":"Ян вскрыл сокровищницу и нашёл реликвию «Янтарный глаз»."},{"id":17848,"day":2970,"events":[17682,17848],"text":"В руинах открылись врата, через которые в мир проникали бесы."},{"id":38510,"day":6570,"events":[17864,20028,22191,23990,26252,28818,30809,32885,35186,36762,38510],"text":"За это время жертвами бесов стали 11 человек.","gap":"10 лет спустя"},{"id":44072,"day":7830,"events":[44072],"text":"Ян поклялся запечатать врата изнутри.","gap":"3 года спустя"},{"id":44175,"day":7856,"events":[44175],"text":"Ян добрался до тех самых врат."},{"id":44508,"day":7920,"events":[44508],"text":"Перед испытанием Ян оценил свои шансы на успех в 55%."},{"id":44509,"day":7920,"events":[44508,44509],"text":"Ян выдержал испытание и прошёл за врата."},{"id":44515,"day":7920,"events":[44511,44515],"text":"Врата закрылись. Ян погиб, оставшись по ту сторону."}]},"right":{"title":"Эра","cards":[{"id":57584,"day":10514,"events":[57584],"text":"В полнолуние мельничиха Сирила обернулась волком и напала на кузнечиху Эру."},{"id":57811,"day":10530,"events":[57586,57805,57809,57811],"text":"Каменщик Зормир отомстил за жену и убил Сирилу."},{"id":57821,"day":10530,"events":[57821],"text":"Вместе с победой Зормиру досталось и проклятие Сирилы."},{"id":57822,"day":10530,"events":[57821,57822],"text":"При полной луне Зормир превращался в волка, а наутро ничего не помнил."},{"id":58100,"day":10574,"events":[58100],"text":"Теперь на Эру напал сам муж."},{"id":58102,"day":10574,"events":[58102],"text":"Сын Харест решил стеречь оборотня в следующее полнолуние."},{"id":58214,"day":10590,"events":[58101,58214],"text":"Эра решила отомстить за нападение и выступила против мужа."},{"id":58218,"day":10590,"events":[58216,58217,58218],"text":"С помощью сына Эра одолела мужа и взяла с него 20 монет отступных."},{"id":58272,"day":10604,"events":[58272],"text":"В следующее полнолуние Зормир вновь стал волком. Харест удержал его."},{"id":60183,"day":10964,"events":[58514,58628,58734,58888,58973,59025,59400,59603,59728,60007,60107,60183],"text":"Но и после расплаты Зормир ещё 12 раз нападал на жену в полнолуние.","gap":"Год спустя"}]}},{"key":"8453bf7081e86bcf","left":{"title":"Дарус","cards":[{"id":104998,"day":23600,"events":[104998],"text":"Шахтёр Дарус взял в жёны Роняну."},{"id":106018,"day":23850,"events":[106018],"text":"Из врат вышел бес и проклял Даруса."},{"id":106020,"day":23850,"events":[106018,106020],"text":"Звери теперь шли за Дарусом, куда бы он ни шёл."},{"id":106468,"day":23970,"events":[106468],"text":"Первым за Дарусом увязался единорог."},{"id":128071,"day":29220,"events":[106468,107790,109402,111051,111857,114826,116477,118216,119477,119943,121737,122368,123018,123402,124850,125008,126583,126926,128071],"text":"Теперь по следам Даруса ходили уже три единорога.","gap":"14 лет спустя"},{"id":131215,"day":29993,"events":[104998,128071,130786,131215],"text":"За 40 монет жену Даруса наняли убить одного из этих единорогов.","gap":"2 года спустя"},{"id":131220,"day":29993,"events":[104998,131215,131217,131219,131220],"text":"Дарус помог жене убить единорога, который шёл за ним."},{"id":132889,"day":30390,"events":[106468,107790,109402,111051,111857,114826,116477,118216,119477,119943,121737,122368,123018,123402,124850,125008,126583,126926,128071,128547,128795,129870,130166,130928,131961,132889],"text":"И после этого единороги продолжали идти за Дарусом.","gap":"Год спустя"}]},"right":{"title":"Мирела","cards":[{"id":5313,"day":840,"events":[5311,5312,5313],"text":"Колдунья Мирела уверенно одолела и убила жар-птицу."},{"id":5316,"day":840,"events":[5316],"text":"Мирела забрала у жар-птицы сердце."},{"id":5431,"day":870,"events":[5431],"text":"Целительница пересадила Миреле сердце жар-птицы."},{"id":5432,"day":870,"events":[5432],"text":"После операции Мирела потеряла обоняние."},{"id":5433,"day":870,"events":[5433],"text":"У Мирелы в волосах загорелись перья."},{"id":5824,"day":990,"events":[5824],"text":"Мирела превратилась в жар-птицу."},{"id":33485,"day":6120,"events":[33483,33484,33485],"text":"Гигантский паук ранил лесника Сарана на лесной делянке.","gap":"14 лет спустя"},{"id":34986,"day":6390,"events":[33485,34986],"text":"В новом обличье Мирела смогла исцелить Сарана, спалив 30 монет."},{"id":38024,"day":7110,"events":[37774,38013,38023,38024],"text":"Гигантский паук ранил лучницу Ронету на охоте.","gap":"2 года спустя"},{"id":39593,"day":7470,"events":[38024,39593],"text":"Чтобы вылечить Ронету, Мирела сожгла ещё 30 монет. Раны затянулись.","gap":"Год спустя"}]}},{"key":"4ff8667674e1a196","left":{"title":"Мирил","cards":[{"id":141719,"day":28536,"events":[141719],"text":"Кузнец Эрик взял в плен алхимика во время ограбления."},{"id":141901,"day":28579,"events":[141899,141901],"text":"Конюх Мирил выступил на стороне Эрика, когда пленника попытались освободить."},{"id":145714,"day":29160,"events":[145714],"text":"Василиск обратил в камень кузнеца Эрика.","gap":"Год спустя"},{"id":145735,"day":29160,"events":[145735],"text":"Мирил заплатил целителю 60 монет, и Эрик снова стал человеком."},{"id":145740,"day":29160,"events":[145714,145740],"text":"Теперь друзья слышали оскорбление в каждом приветствии Эрика."},{"id":146131,"day":29190,"events":[146131],"text":"Мирил испугался того, кого недавно спас."},{"id":147076,"day":29340,"events":[146131,147076],"text":"Из-за этого страха Эрик так и не выковал оружие для Мирила."},{"id":159533,"day":31410,"events":[159532,159533],"text":"На Эрика легло новое проклятие. Теперь каждое его слово было ложью.","gap":"5 лет спустя"},{"id":160353,"day":31590,"events":[159774,160353],"text":"И снова Мирил побоялся принять помощь Эрика."}]},"right":{"title":"Маруна","cards":[{"id":19078,"day":3600,"events":[19078],"text":"Воровка Анна вскрыла сокровищницу и нашла реликвию «Дубовый щит»."},{"id":34878,"day":6750,"events":[34878],"text":"В тех самых руинах обнаружился след вечной молодости.","gap":"8 лет спустя"},{"id":34879,"day":6750,"events":[34879],"text":"В 68 лет алхимичка Маруна решила победить старость."},{"id":34971,"day":6779,"events":[34971],"text":"Маруна добралась до руин."},{"id":36429,"day":6990,"events":[34977,35018,35255,35601,35825,36026,36288,36429],"text":"На поиски Маруна потратила 240 монет."},{"id":36430,"day":6990,"events":[36430],"text":"Перед испытанием Маруна оценила свои шансы на успех в 70%."},{"id":36432,"day":6990,"events":[36430,36432],"text":"Маруна выдержала испытание и открыла тайну вечной молодости."},{"id":36435,"day":6990,"events":[36434,36435],"text":"В обмен на вечную молодость Маруна отдала сон."},{"id":37331,"day":7200,"events":[36570,36927,37331],"text":"Без сна Маруна выбилась из сил. Пришлось 3 раза прерывать дела ради отдыха."},{"id":37333,"day":7200,"events":[37333],"text":"Маруна наняла помощника за 20 монет."}]}},{"key":"1fc8ce0e1c32e89b","left":{"title":"Сирвит","cards":[{"id":53087,"day":10710,"events":[53087],"text":"Вор Сирвит решил вырастить собственного дракона."},{"id":53422,"day":10800,"events":[53422],"text":"Сирвит нашёл драконье яйцо."},{"id":55349,"day":11190,"events":[53423,53862,53970,54291,54523,54557,54672,54927,55349],"text":"Месяц за месяцем Сирвит ухаживал за яйцом.","gap":"Год спустя"},{"id":55478,"day":11220,"events":[55478],"text":"Из яйца вылупился дракон."},{"id":55591,"day":11250,"events":[55591],"text":"Сирвит взял дракона с собой в шахту."},{"id":59416,"day":12240,"events":[59416],"text":"Вор и дракон вместе несли караул.","gap":"2 года спустя"},{"id":90060,"day":21960,"events":[60892,62161,65059,66669,67896,69382,71872,72947,74139,75279,76441,77411,78381,79304,80235,81182,82134,83426,84486,85426,89189,90060],"text":"За эти годы они 22 раза доставляли припасы.","gap":"27 лет спустя"},{"id":125433,"day":31320,"events":[125433],"text":"В селении не хватало хлеба.","gap":"26 лет спустя"},{"id":125625,"day":31320,"events":[125625],"text":"Сирвит вышел в поле вместе с драконом. Вдвоём они прибавили к урожаю 4 меры зерна."}]},"right":{"title":"Борн","cards":[{"id":19259,"day":3090,"events":[19100,19259],"text":"В руинах открылись врата. Это случилось, когда из сокровищницы вынесли реликвию «Северный ветер»."},{"id":20975,"day":3330,"events":[20975],"text":"Из врат вышел бес и проклял певца Борна."},{"id":20977,"day":3330,"events":[20975,20977],"text":"Борн с тех пор без конца икал. Икота не давала петь."},{"id":21502,"day":3420,"events":[21502],"text":"Борн попытался спеть для Урга, но не смог."},{"id":35673,"day":6480,"events":[22125,24234,26156,27957,29881,31228,32589,34451,35673],"text":"Из-за икоты Борн 9 раз пропустил работу.","gap":"8 лет спустя"},{"id":36554,"day":6570,"events":[21502,21504,21506,22566,22568,22570,23883,23885,23887,25313,25315,25317,27431,27433,27435,30039,30041,30043,30482,30484,30486,31863,31865,31867,32374,32376,32378,32711,32713,32715,32871,32873,32875,33988,33990,33992,34270,34272,34274,34707,34709,34711,35051,35053,35055,35481,35483,35485,36550,36552,36554],"text":"Борн так и не смог спеть ни для одного из 19 слушателей."},{"id":36764,"day":6600,"events":[36761,36764],"text":"Вор Гык снял проклятие со всего края. Икота прошла."},{"id":36897,"day":6660,"events":[30476,36897],"text":"Борн снова запел. На этот раз — о том, как всадница вывела людей из опасной долины."}]}},{"key":"f066cfced2a7566c","left":{"title":"Симон","cards":[{"id":52695,"day":10830,"events":[52692,52694,52695],"text":"Швея Вера напала на следопыта Симона. Симон без труда победил и убил Веру."},{"id":52702,"day":10830,"events":[52702],"text":"Вместе с победой Симону досталось и проклятие Веры."},{"id":52703,"day":10830,"events":[52702,52703],"text":"Пока у Симона оставался хоть один долг, смерть не могла забрать его."},{"id":52708,"day":10830,"events":[52708],"text":"Симон занял у Хильды 4 монеты. Вернуть предстояло 5 монет."},{"id":52762,"day":10830,"events":[52762],"text":"Во время другого набега следопытка Дарина взяла Симона в плен."},{"id":57094,"day":11790,"events":[57093,57094],"text":"Симон решился на побег от отчаяния. Шанс одолеть Дарину он оценил всего в 13%.","gap":"2 года спустя"},{"id":57106,"day":11790,"events":[57104,57105,57106],"text":"Дарина победила. Симон остался жив лишь потому, что ещё не вернул долг."},{"id":60267,"day":12420,"events":[60267],"text":"Симон вернул Хильде все 5 монет. Этот долг больше не защищал его.","gap":"Год спустя"}]},"right":{"title":"Курт","cards":[{"id":101014,"day":23400,"events":[101014],"text":"Плотник Курт купил за 10 монет приворотное зелье и выпил его."},{"id":101015,"day":23400,"events":[101015],"text":"Под действием зелья Курт влюбился в лесничую Горону."},{"id":101042,"day":23400,"events":[101042],"text":"Курт предложил Гороне пожениться. Горона отказалась."},{"id":102742,"day":24133,"events":[102742],"text":"Горона вышла за другого. Курт возненавидел соперника.","gap":"2 года спустя"},{"id":121389,"day":29910,"events":[121389],"text":"Курт купил глаз василиска за 240 монет.","gap":"16 лет спустя"},{"id":121390,"day":29910,"events":[121390],"text":"Целитель пересадил Курту глаз василиска."},{"id":121391,"day":29910,"events":[121391],"text":"После операции Курт потерял обоняние."},{"id":121392,"day":29910,"events":[121392],"text":"Вместо глаз Курт увидел в зеркале два блестящих камня."},{"id":121822,"day":30060,"events":[121822],"text":"Курт превратился в василиска."},{"id":121824,"day":30060,"events":[121824],"text":"Но даже в этом обличье Курт узнал Горону и не тронул её."}]}},{"key":"019b4834f28f25e0","left":{"title":"Мариса","cards":[{"id":14282,"day":2790,"events":[14282],"text":"Дракон забрал в плен дочь колдуньи Марисы — Рениду."},{"id":14288,"day":2790,"events":[14284,14288],"text":"Мариса видела всё сама и поклялась спасти дочь."},{"id":14375,"day":2790,"events":[14366,14375],"text":"Мариса пошла выручать дочь. Свои шансы на победу она оценила в 27%."},{"id":14381,"day":2790,"events":[6426,14380,14381],"text":"Дракон победил. Мариса была личом, и вместо неё рассыпался в прах один из мертвецов её войска."},{"id":15136,"day":2910,"events":[15136],"text":"Мариса заключила сделку с дьяволом. В обмен на силу пришлось пообещать ему дар колдовать."},{"id":16927,"day":3270,"events":[16927],"text":"Настал срок платить. Дьявол забрал у Марисы дар колдовать.","gap":"Год спустя"},{"id":18080,"day":3510,"events":[18080],"text":"Мариса оставила прежнее ремесло и начала торговать."},{"id":19639,"day":3750,"events":[19638,19639],"text":"От дани дракону край избавила волшебница Галора. Ренида вышла на свободу."}]},"right":{"title":"Галора","cards":[{"id":2701,"day":420,"events":[2560,2701],"text":"Рыбачка открыла сокровищницу. Вместе с ней открылись и врата в мир бесов."},{"id":2822,"day":450,"events":[2701,2822],"text":"Порча от врат добралась до селения."},{"id":3510,"day":630,"events":[3510],"text":"Волшебница Галора поклялась вывести людей из проклятой долины."},{"id":3557,"day":641,"events":[3557],"text":"Галора добралась до проклятой долины."},{"id":3827,"day":720,"events":[3827],"text":"Галора боялась погибнуть, но ради спасения людей решилась на риск."},{"id":3833,"day":720,"events":[3827,3829,3833],"text":"Вместе с беженцами ушли и дети Галоры — сын и дочь."},{"id":3834,"day":720,"events":[3827,3834],"text":"Галора вывела из долины 6 человек."},{"id":3835,"day":720,"events":[3835],"text":"Пока они уходили, Галора держала перевал 7 дней."},{"id":4490,"day":750,"events":[4140,4142,4144,4146,4148,4150,4490],"text":"Все добрались до соседнего селения. Дети Галоры были в безопасности."}]}}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pairs=JSON.parse($('data').textContent),N=pairs.length;
+const version='chernila:cards236:24749e9b22458dfc',round='23.6-cards', labels={left:'Левая',right:'Правая',both:'Обе',neither:'Ни одна',yes:'Хочу прочитать',no:'Мимо',skip:'Нет историй'};
+document.documentElement.style.setProperty('--pairs',N);
+let current=0,answers=pairs.map(p=>({key:p.key,vote:null,comment:'',leftSeen:false,rightSeen:false}));
+const options=()=>['left','right','both','neither'];
+const selectors=pairs.map((p,i)=>{
+ const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);$('nav').append(b);return b
+});
+function snapshot(){return {round,version,current,reviewed:answers.filter(r=>r.vote).length,pairs:answers.map(r=>({...r}))}}
+function persist(){try{localStorage.setItem(version,JSON.stringify(snapshot()));$('save').textContent='Ответы сохранены в этом браузере'}
+catch{$('save').textContent='Автосохранение недоступно. Скачайте файл ответов.'}}
+function restore(d){
+ if(!d||d.round!==round||d.version!==version||!Array.isArray(d.pairs)||d.pairs.length!==N||
+ d.pairs.some((a,i)=>!a||a.key!==pairs[i].key||typeof a.comment!=='string'||!(a.vote===null||options().includes(a.vote))))throw Error('wrong file');
+ answers=d.pairs.map(({key,vote,comment,leftSeen,rightSeen})=>({key,vote,comment,leftSeen:!!leftSeen,rightSeen:!!rightSeen}));
+ current=Number.isInteger(d.current)&&d.current>=0&&d.current<N?d.current:0;show()
+}
+function paint(){
+ const v=answers[current].vote,total=snapshot().reviewed;
+ $('count').textContent='Ответов '+total+' из '+N;
+ for(const b of $('votes').children)b.setAttribute('aria-pressed',v===b.value);
+ for(const side of ['left','right'])$(side).classList.toggle('chosen',v===side||v==='both'||v==='yes');
+ selectors.forEach((b,i)=>{
+  const row=answers[i];b.dataset.done=!!row.vote;b.setAttribute('aria-current',current===i);
+  b.title='Пара '+(i+1)+' · '+(labels[row.vote]||'Без ответа');b.setAttribute('aria-label',b.title)
+ });
+ $('advance').disabled=total===N;
+ $('status').textContent=total===N?'Все ответы готовы. Скачайте файл для передачи.':v?'Ответ можно изменить.':'';
+}
+$('refs').onchange=()=>document.body.classList.toggle('journal',$('refs').checked);
+function book(id,side,story){
+ $(id+'t').textContent=labels[side];
+ $(id+'name').textContent=story.title;
+ const list=$(id+'p');list.replaceChildren();
+ for(const c of story.cards){
+  const li=document.createElement('li');
+  if(c.gap){const gap=document.createElement('time');gap.textContent=c.gap;li.append(gap)}
+  const line=document.createElement('p');line.textContent=c.text;li.append(line);
+  const log=document.createElement(c.events.length>1?'details':'div');log.className='log';
+  const code=document.createElement(c.events.length>1?'summary':'small');code.textContent='№ '+c.id;
+  log.append(code);
+  if(c.events.length>1)log.append('Связанные события · '+c.events.filter(x=>x!==c.id).join(', '));
+  li.append(log);list.append(li)
+ }
+}
+function show(){
+ const p=pairs[current];
+ book('l','left',p.left);book('r','right',p.right);
+ $('number').textContent='Пара '+(current+1)+' из '+N;
+ $('question').textContent='Какая история понравилась больше?';
+ $('prev').disabled=current===0;$('next').disabled=current===N-1;
+ $('votes').replaceChildren();
+ for(const v of options()){
+  const b=document.createElement('button');b.textContent=labels[v]+(p[v]?' · '+p[v].title:'');b.value=v;
+  b.onclick=()=>{answers[current].vote=v;paint();persist()};$('votes').append(b)
+ }
+ for(const side of ['left','right']){
+  const box=$('seen_'+side);
+  box.checked=answers[current][side+'Seen'];
+  box.onchange=()=>{answers[current][side+'Seen']=box.checked;persist()};
+ }
+ $('note').value=answers[current].comment;paint()
+}
+function go(i){if(i>=0&&i<N){current=i;show();persist();window.scrollTo(0,0)}}
+$('advance').onclick=()=>{for(let n=1;n<=N;n++){const i=(current+n)%N;if(!answers[i].vote)return go(i)}};
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('note').oninput=()=>{answers[current].comment=$('note').value;persist()};
+document.addEventListener('keydown',e=>{
+ if(e.target=== $('note')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);
+});
+function download(){const d=snapshot();return {name:'PV-23-6-cards-'+d.reviewed+'-of-'+N+'.json',body:JSON.stringify(d,null,2)}}
+$('export').onclick=()=>{
+ const d=download(),a=document.createElement('a'),url=URL.createObjectURL(new Blob([d.body],{type:'application/json'}));
+ a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());
+ if(answers.some(a=>a.vote||a.comment||a.leftSeen||a.rightSeen)&&!confirm('Заменить текущие ответы данными из файла?'))return;
+ restore(d);persist()}catch{$('save').textContent='Не удалось загрузить ответы. Проверьте выпуск.'}finally{e.target.value=''}
+};
+show();
+try{const saved=localStorage.getItem(version);if(saved)restore(JSON.parse(saved));$('save').textContent='Ответы сохраняются в этом браузере'}
+catch{$('save').textContent='Скачайте ответы перед закрытием страницы'}
+</script>
+</body>
+</html>

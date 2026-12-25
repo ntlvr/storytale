@@ -1,0 +1,65 @@
+{
+  "python": "3.12.10",
+  "jobs": 3,
+  "freeze": false,
+  "wall_with_digest": 9.9269,
+  "samples": [
+    {
+      "seed": 1,
+      "pid": 41032,
+      "seconds": 8.1881,
+      "cpu": 8.0469,
+      "gc_seconds": [
+        0.04465,
+        0.03744,
+        0.16699
+      ],
+      "gc_calls": [
+        1097,
+        99,
+        7
+      ],
+      "events": 146772,
+      "books": 586,
+      "sha256": "36f2077e1f4995abcefecc152262f30f4241da1626ba3b8e7291ebc6fe27d578"
+    },
+    {
+      "seed": 314159,
+      "pid": 26492,
+      "seconds": 7.3395,
+      "cpu": 7.2031,
+      "gc_seconds": [
+        0.04028,
+        0.03529,
+        0.17585
+      ],
+      "gc_calls": [
+        1014,
+        92,
+        7
+      ],
+      "events": 133313,
+      "books": 500,
+      "sha256": "dc9ed17962bcca7fa663cbbec7690ec034bc9fd5582c1c8a5a2aeb57ac7920c6"
+    },
+    {
+      "seed": 11,
+      "pid": 25156,
+      "seconds": 8.5315,
+      "cpu": 8.4219,
+      "gc_seconds": [
+        0.04837,
+        0.04152,
+        0.23091
+      ],
+      "gc_calls": [
+        1188,
+        108,
+        8
+      ],
+      "events": 147353,
+      "books": 571,
+      "sha256": "03d121e0819f99f0e3e4731d29db05236429e8265024c281697b9351e9bdbc6b"
+    }
+  ]
+}

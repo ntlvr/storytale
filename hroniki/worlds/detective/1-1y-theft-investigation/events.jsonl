@@ -1,0 +1,83 @@
+{"id": 1, "t": 0, "loc": 1, "kind": "theft.take", "a": 16, "b": 14, "c": 20, "why": "greed", "refs": {}, "delta": {"amount": 4200}, "affected": [], "day": 0}
+{"id": 2, "t": 0, "loc": 2, "kind": "theft.take", "a": 22, "b": 24, "c": 29, "why": "greed", "refs": {}, "delta": {"amount": 2800}, "affected": [], "day": 0}
+{"id": 3, "t": 0, "loc": 1, "kind": "case.open", "a": 12, "b": 14, "c": 0, "why": "complaint", "refs": {"1": "loss"}, "delta": {}, "affected": [], "day": 0}
+{"id": 4, "t": 0, "loc": 2, "kind": "case.open", "a": 21, "b": 24, "c": 0, "why": "complaint", "refs": {"2": "loss"}, "delta": {}, "affected": [], "day": 0}
+{"id": 5, "t": 0, "loc": 2, "kind": "case.statement", "a": 29, "b": 21, "c": 22, "why": "witness", "refs": {"2": "seen", "4": "inquiry"}, "delta": {}, "affected": [], "day": 8}
+{"id": 6, "t": 0, "loc": 1, "kind": "case.silence", "a": 20, "b": 12, "c": 0, "why": "loyalty", "refs": {"1": "seen", "3": "inquiry"}, "delta": {}, "affected": [], "day": 9}
+{"id": 7, "t": 0, "loc": 1, "kind": "case.miss", "a": 12, "b": 0, "c": 0, "why": "examine", "refs": {"3": "inquiry"}, "delta": {"fee": 500}, "affected": [], "day": 9}
+{"id": 8, "t": 0, "loc": 2, "kind": "case.verdict", "a": 21, "b": 0, "c": 24, "why": "doubt", "refs": {"4": "inquiry", "5": "basis"}, "delta": {}, "affected": [], "day": 11}
+{"id": 9, "t": 0, "loc": 2, "kind": "case.cost", "a": 24, "b": 21, "c": 0, "why": "loss", "refs": {"8": "verdict"}, "delta": {}, "affected": [], "day": 11}
+{"id": 10, "t": 0, "loc": 1, "kind": "case.verdict", "a": 12, "b": 0, "c": 14, "why": "unknown", "refs": {"3": "inquiry", "6": "review", "7": "review"}, "delta": {}, "affected": [], "day": 12}
+{"id": 11, "t": 0, "loc": 1, "kind": "case.cost", "a": 14, "b": 12, "c": 0, "why": "loss", "refs": {"10": "verdict"}, "delta": {}, "affected": [], "day": 12}
+{"id": 12, "t": 0, "loc": 1, "kind": "theft.take", "a": 16, "b": 18, "c": 0, "why": "greed", "refs": {}, "delta": {"amount": 2800}, "affected": [], "day": 30}
+{"id": 13, "t": 0, "loc": 1, "kind": "theft.trace", "a": 16, "b": 0, "c": 0, "why": "contact", "refs": {"12": "origin"}, "delta": {"trace": "отпечаток пальца"}, "affected": [], "day": 30}
+{"id": 14, "t": 0, "loc": 2, "kind": "theft.take", "a": 22, "b": 29, "c": 0, "why": "greed", "refs": {}, "delta": {"amount": 700}, "affected": [], "day": 30}
+{"id": 15, "t": 0, "loc": 2, "kind": "theft.trace", "a": 22, "b": 0, "c": 0, "why": "contact", "refs": {"14": "origin"}, "delta": {"trace": "запись камеры"}, "affected": [], "day": 30}
+{"id": 16, "t": 0, "loc": 1, "kind": "case.open", "a": 12, "b": 18, "c": 0, "why": "complaint", "refs": {"12": "loss"}, "delta": {}, "affected": [], "day": 30}
+{"id": 17, "t": 0, "loc": 2, "kind": "case.open", "a": 21, "b": 29, "c": 0, "why": "complaint", "refs": {"14": "loss"}, "delta": {}, "affected": [], "day": 30}
+{"id": 18, "t": 0, "loc": 1, "kind": "case.found", "a": 12, "b": 16, "c": 0, "why": "examine", "refs": {"16": "inquiry", "13": "sample"}, "delta": {"trace": "отпечаток пальца", "exhibit": 1, "fee": 500}, "affected": [], "day": 33}
+{"id": 19, "t": 0, "loc": 2, "kind": "case.found", "a": 21, "b": 22, "c": 0, "why": "examine", "refs": {"17": "inquiry", "15": "sample"}, "delta": {"trace": "запись камеры", "exhibit": 2, "fee": 500}, "affected": [], "day": 35}
+{"id": 20, "t": 0, "loc": 1, "kind": "case.verdict", "a": 12, "b": 16, "c": 18, "why": "charge", "refs": {"16": "inquiry", "18": "basis"}, "delta": {}, "affected": [], "day": 36}
+{"id": 21, "t": 0, "loc": 1, "kind": "case.return", "a": 16, "b": 18, "c": 0, "why": "solved", "refs": {"1": "funds", "20": "verdict"}, "delta": {"amount": 2800, "owing": 0}, "affected": [], "day": 36}
+{"id": 22, "t": 0, "loc": 2, "kind": "case.verdict", "a": 21, "b": 22, "c": 29, "why": "charge", "refs": {"17": "inquiry", "19": "basis"}, "delta": {}, "affected": [], "day": 38}
+{"id": 23, "t": 0, "loc": 2, "kind": "case.return", "a": 22, "b": 29, "c": 0, "why": "solved", "refs": {"22": "verdict"}, "delta": {"amount": 700, "owing": 0}, "affected": [], "day": 38}
+{"id": 24, "t": 0, "loc": 2, "kind": "theft.take", "a": 22, "b": 25, "c": 28, "why": "greed", "refs": {}, "delta": {"amount": 700}, "affected": [], "day": 60}
+{"id": 25, "t": 0, "loc": 2, "kind": "theft.trace", "a": 22, "b": 0, "c": 0, "why": "contact", "refs": {"24": "origin"}, "delta": {"trace": "отпечаток пальца"}, "affected": [], "day": 60}
+{"id": 26, "t": 0, "loc": 2, "kind": "case.open", "a": 21, "b": 25, "c": 0, "why": "complaint", "refs": {"24": "loss"}, "delta": {}, "affected": [], "day": 60}
+{"id": 27, "t": 0, "loc": 2, "kind": "case.statement", "a": 28, "b": 21, "c": 22, "why": "witness", "refs": {"24": "seen", "26": "inquiry"}, "delta": {}, "affected": [], "day": 64}
+{"id": 28, "t": 0, "loc": 2, "kind": "case.found", "a": 21, "b": 22, "c": 0, "why": "examine", "refs": {"26": "inquiry", "25": "sample"}, "delta": {"trace": "отпечаток пальца", "exhibit": 3, "fee": 500}, "affected": [], "day": 64}
+{"id": 29, "t": 0, "loc": 2, "kind": "case.verdict", "a": 21, "b": 22, "c": 25, "why": "charge", "refs": {"26": "inquiry", "28": "basis", "27": "review"}, "delta": {}, "affected": [], "day": 67}
+{"id": 30, "t": 0, "loc": 2, "kind": "case.return", "a": 22, "b": 25, "c": 0, "why": "solved", "refs": {"29": "verdict"}, "delta": {"amount": 700, "owing": 0}, "affected": [], "day": 67}
+{"id": 31, "t": 1, "loc": 0, "kind": "theft.take", "a": 6, "b": 1, "c": 0, "why": "greed", "refs": {}, "delta": {"amount": 700}, "affected": [], "day": 90}
+{"id": 32, "t": 1, "loc": 0, "kind": "theft.trace", "a": 6, "b": 0, "c": 0, "why": "contact", "refs": {"31": "origin"}, "delta": {"trace": "отпечаток пальца"}, "affected": [], "day": 90}
+{"id": 33, "t": 1, "loc": 0, "kind": "case.open", "a": 2, "b": 1, "c": 0, "why": "complaint", "refs": {"31": "loss"}, "delta": {}, "affected": [], "day": 90}
+{"id": 34, "t": 1, "loc": 0, "kind": "case.found", "a": 2, "b": 6, "c": 0, "why": "examine", "refs": {"33": "inquiry", "32": "sample"}, "delta": {"trace": "отпечаток пальца", "exhibit": 4, "fee": 500}, "affected": [], "day": 99}
+{"id": 35, "t": 1, "loc": 0, "kind": "case.verdict", "a": 2, "b": 6, "c": 1, "why": "charge", "refs": {"33": "inquiry", "34": "basis"}, "delta": {}, "affected": [], "day": 102}
+{"id": 36, "t": 1, "loc": 0, "kind": "case.return", "a": 6, "b": 1, "c": 0, "why": "solved", "refs": {"35": "verdict"}, "delta": {"amount": 700, "owing": 0}, "affected": [], "day": 102}
+{"id": 37, "t": 1, "loc": 3, "kind": "theft.take", "a": 39, "b": 32, "c": 35, "why": "need", "refs": {}, "delta": {"amount": 4200}, "affected": [], "day": 150}
+{"id": 38, "t": 1, "loc": 3, "kind": "theft.trace", "a": 39, "b": 0, "c": 0, "why": "contact", "refs": {"37": "origin"}, "delta": {"trace": "запись камеры"}, "affected": [], "day": 150}
+{"id": 39, "t": 1, "loc": 3, "kind": "case.open", "a": 31, "b": 32, "c": 0, "why": "complaint", "refs": {"37": "loss"}, "delta": {}, "affected": [], "day": 150}
+{"id": 40, "t": 1, "loc": 3, "kind": "case.statement", "a": 35, "b": 31, "c": 39, "why": "loyalty", "refs": {"37": "seen", "39": "inquiry"}, "delta": {}, "affected": [], "day": 154}
+{"id": 41, "t": 1, "loc": 3, "kind": "case.miss", "a": 31, "b": 0, "c": 0, "why": "examine", "refs": {"39": "inquiry"}, "delta": {"fee": 500}, "affected": [], "day": 154}
+{"id": 42, "t": 1, "loc": 3, "kind": "case.verdict", "a": 31, "b": 39, "c": 32, "why": "charge", "refs": {"39": "inquiry", "40": "basis", "41": "review"}, "delta": {}, "affected": [], "day": 157}
+{"id": 43, "t": 1, "loc": 3, "kind": "case.return", "a": 39, "b": 32, "c": 0, "why": "solved", "refs": {"37": "funds", "42": "verdict"}, "delta": {"amount": 4200, "owing": 0}, "affected": [], "day": 157}
+{"id": 44, "t": 2, "loc": 0, "kind": "theft.take", "a": 3, "b": 7, "c": 2, "why": "need", "refs": {}, "delta": {"amount": 3500}, "affected": [], "day": 180}
+{"id": 45, "t": 2, "loc": 0, "kind": "theft.trace", "a": 3, "b": 0, "c": 0, "why": "contact", "refs": {"44": "origin"}, "delta": {"trace": "след ботинка"}, "affected": [], "day": 180}
+{"id": 46, "t": 2, "loc": 1, "kind": "theft.take", "a": 11, "b": 14, "c": 18, "why": "greed", "refs": {}, "delta": {"amount": 2250}, "affected": [], "day": 180}
+{"id": 47, "t": 2, "loc": 1, "kind": "theft.trace", "a": 11, "b": 0, "c": 0, "why": "contact", "refs": {"46": "origin"}, "delta": {"trace": "след ботинка"}, "affected": [], "day": 180}
+{"id": 48, "t": 2, "loc": 2, "kind": "theft.take", "a": 22, "b": 29, "c": 0, "why": "greed", "refs": {}, "delta": {"amount": 1050}, "affected": [], "day": 180}
+{"id": 49, "t": 2, "loc": 2, "kind": "theft.trace", "a": 22, "b": 0, "c": 0, "why": "contact", "refs": {"48": "origin"}, "delta": {"trace": "след ботинка"}, "affected": [], "day": 180}
+{"id": 50, "t": 2, "loc": 3, "kind": "theft.take", "a": 39, "b": 31, "c": 0, "why": "need", "refs": {}, "delta": {"amount": 700}, "affected": [], "day": 180}
+{"id": 51, "t": 2, "loc": 0, "kind": "case.open", "a": 1, "b": 7, "c": 0, "why": "complaint", "refs": {"44": "loss"}, "delta": {}, "affected": [], "day": 180}
+{"id": 52, "t": 2, "loc": 1, "kind": "case.open", "a": 12, "b": 14, "c": 0, "why": "complaint", "refs": {"46": "loss"}, "delta": {}, "affected": [], "day": 180}
+{"id": 53, "t": 2, "loc": 2, "kind": "case.open", "a": 21, "b": 29, "c": 0, "why": "complaint", "refs": {"48": "loss"}, "delta": {}, "affected": [], "day": 180}
+{"id": 54, "t": 2, "loc": 3, "kind": "case.open", "a": 32, "b": 31, "c": 0, "why": "complaint", "refs": {"50": "loss"}, "delta": {}, "affected": [], "day": 180}
+{"id": 55, "t": 2, "loc": 1, "kind": "case.statement", "a": 18, "b": 12, "c": 15, "why": "loyalty", "refs": {"46": "seen", "52": "inquiry"}, "delta": {}, "affected": [], "day": 184}
+{"id": 56, "t": 2, "loc": 3, "kind": "case.miss", "a": 32, "b": 0, "c": 0, "why": "examine", "refs": {"54": "inquiry"}, "delta": {"fee": 500}, "affected": [], "day": 184}
+{"id": 57, "t": 2, "loc": 0, "kind": "case.silence", "a": 2, "b": 1, "c": 0, "why": "witness", "refs": {"44": "seen", "51": "inquiry"}, "delta": {}, "affected": [], "day": 185}
+{"id": 58, "t": 2, "loc": 0, "kind": "case.miss", "a": 1, "b": 0, "c": 0, "why": "examine", "refs": {"51": "inquiry"}, "delta": {"fee": 500}, "affected": [], "day": 185}
+{"id": 59, "t": 2, "loc": 2, "kind": "case.found", "a": 21, "b": 22, "c": 0, "why": "examine", "refs": {"53": "inquiry", "49": "sample"}, "delta": {"trace": "след ботинка", "exhibit": 8, "fee": 500}, "affected": [], "day": 186}
+{"id": 60, "t": 2, "loc": 1, "kind": "case.verdict", "a": 12, "b": 0, "c": 14, "why": "doubt", "refs": {"52": "inquiry", "55": "basis"}, "delta": {}, "affected": [], "day": 187}
+{"id": 61, "t": 2, "loc": 1, "kind": "case.cost", "a": 14, "b": 12, "c": 0, "why": "loss", "refs": {"60": "verdict"}, "delta": {}, "affected": [], "day": 187}
+{"id": 62, "t": 2, "loc": 3, "kind": "case.verdict", "a": 32, "b": 0, "c": 31, "why": "unknown", "refs": {"54": "inquiry", "56": "review"}, "delta": {}, "affected": [], "day": 187}
+{"id": 63, "t": 2, "loc": 3, "kind": "case.cost", "a": 31, "b": 32, "c": 0, "why": "loss", "refs": {"62": "verdict"}, "delta": {}, "affected": [], "day": 187}
+{"id": 64, "t": 2, "loc": 0, "kind": "case.verdict", "a": 1, "b": 0, "c": 7, "why": "unknown", "refs": {"51": "inquiry", "57": "review", "58": "review"}, "delta": {}, "affected": [], "day": 188}
+{"id": 65, "t": 2, "loc": 0, "kind": "case.cost", "a": 7, "b": 1, "c": 0, "why": "loss", "refs": {"64": "verdict"}, "delta": {}, "affected": [], "day": 188}
+{"id": 66, "t": 2, "loc": 2, "kind": "case.verdict", "a": 21, "b": 22, "c": 29, "why": "charge", "refs": {"53": "inquiry", "59": "basis"}, "delta": {}, "affected": [], "day": 189}
+{"id": 67, "t": 2, "loc": 2, "kind": "case.return", "a": 22, "b": 29, "c": 0, "why": "solved", "refs": {"66": "verdict"}, "delta": {"amount": 1050, "owing": 0}, "affected": [], "day": 189}
+{"id": 68, "t": 2, "loc": 3, "kind": "theft.take", "a": 38, "b": 31, "c": 39, "why": "greed", "refs": {}, "delta": {"amount": 2800}, "affected": [], "day": 210}
+{"id": 69, "t": 2, "loc": 3, "kind": "theft.trace", "a": 38, "b": 0, "c": 0, "why": "contact", "refs": {"68": "origin"}, "delta": {"trace": "запись камеры"}, "affected": [], "day": 210}
+{"id": 70, "t": 2, "loc": 3, "kind": "case.open", "a": 32, "b": 31, "c": 0, "why": "complaint", "refs": {"68": "loss"}, "delta": {}, "affected": [], "day": 210}
+{"id": 71, "t": 2, "loc": 3, "kind": "case.statement", "a": 39, "b": 32, "c": 35, "why": "witness", "refs": {"68": "seen", "70": "inquiry"}, "delta": {}, "affected": [], "day": 219}
+{"id": 72, "t": 2, "loc": 3, "kind": "case.found", "a": 32, "b": 38, "c": 0, "why": "examine", "refs": {"70": "inquiry", "69": "sample"}, "delta": {"trace": "запись камеры", "exhibit": 9, "fee": 500}, "affected": [], "day": 219}
+{"id": 73, "t": 2, "loc": 3, "kind": "case.verdict", "a": 32, "b": 38, "c": 31, "why": "charge", "refs": {"70": "inquiry", "72": "basis", "71": "review"}, "delta": {}, "affected": [], "day": 222}
+{"id": 74, "t": 2, "loc": 3, "kind": "case.return", "a": 38, "b": 31, "c": 0, "why": "solved", "refs": {"73": "verdict"}, "delta": {"amount": 2800, "owing": 0}, "affected": [], "day": 222}
+{"id": 75, "t": 2, "loc": 2, "kind": "theft.take", "a": 22, "b": 21, "c": 28, "why": "greed", "refs": {}, "delta": {"amount": 3500}, "affected": [], "day": 240}
+{"id": 76, "t": 2, "loc": 2, "kind": "theft.trace", "a": 22, "b": 0, "c": 0, "why": "contact", "refs": {"75": "origin"}, "delta": {"trace": "отпечаток пальца"}, "affected": [], "day": 240}
+{"id": 77, "t": 3, "loc": 3, "kind": "theft.take", "a": 38, "b": 37, "c": 31, "why": "need", "refs": {}, "delta": {"amount": 3500}, "affected": [], "day": 330}
+{"id": 78, "t": 3, "loc": 3, "kind": "theft.trace", "a": 38, "b": 0, "c": 0, "why": "contact", "refs": {"77": "origin"}, "delta": {"trace": "след ботинка"}, "affected": [], "day": 330}
+{"id": 79, "t": 3, "loc": 3, "kind": "case.open", "a": 32, "b": 37, "c": 0, "why": "complaint", "refs": {"77": "loss"}, "delta": {}, "affected": [], "day": 330}
+{"id": 80, "t": 3, "loc": 3, "kind": "case.silence", "a": 31, "b": 32, "c": 0, "why": "witness", "refs": {"77": "seen", "79": "inquiry"}, "delta": {}, "affected": [], "day": 338}
+{"id": 81, "t": 3, "loc": 3, "kind": "case.miss", "a": 32, "b": 0, "c": 0, "why": "examine", "refs": {"79": "inquiry"}, "delta": {"fee": 500}, "affected": [], "day": 338}
+{"id": 82, "t": 3, "loc": 3, "kind": "case.verdict", "a": 32, "b": 0, "c": 37, "why": "unknown", "refs": {"79": "inquiry", "80": "review", "81": "review"}, "delta": {}, "affected": [], "day": 341}
+{"id": 83, "t": 3, "loc": 3, "kind": "case.cost", "a": 37, "b": 32, "c": 0, "why": "loss", "refs": {"82": "verdict"}, "delta": {}, "affected": [], "day": 341}
