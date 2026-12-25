@@ -5,7 +5,9 @@
 `weave243`, здесь новые перевёртыши и проверка готовой книги `fits`.
 Зовёт `round244.books`.
 """
-from .weave243 import FEW, FINAL, LINK, WHOLE, grow, links
+from .chapters243 import NOISE
+from . import weave243
+from .weave243 import ANCHORED, FEW, FINAL, LINK, WHOLE, grow, links
 
 # Герой растёт: победил одного — полез на сильнейшего. Образец PV — плотник,
 # который одолел дьявола и пошёл на некромантку.
@@ -22,6 +24,9 @@ MAGIC = {'своя душа', 'подвиг', 'сделка', 'чудовище'
          'стал личом', 'поднял мертвеца', 'поднят из могилы', 'зелье', 'открыл врата ада', 'камень', 'исцеление', 'оловянная корона'}
 # Герой сам решил: здесь начинается арка.
 WILL = {'подвиг', 'сделка', 'месть', 'великий некромант', 'поднял мертвеца', 'зелье', 'открыл врата ада', 'оловянная корона'}
+# Тоже решения, но засчитываются, только если и финал — поступок героя. «Стал пауком, и за
+# это убили» (Лисора) — ещё не арка, а «стал троллем и отнял трон» (Ника) — уже она.
+STEP = {'стал чудовищем', 'трон', 'чудовище', 'отказ'}
 # В домашней истории решение скромнее: сбежать с любимым, жениться, выручить своего.
 # Такая книга годится, только если дальше всё ломает волшебство (`fits`).
 HOMEWILL = {'побег', 'свадьба', 'выручил'}
@@ -43,8 +48,45 @@ def loss(c):
 
 
 def answered(bonds):
-    """Связи сильнее голой причины: вернулся человек или событие крепко перевернулось."""
-    return {ij for ij, (size, why) in bonds.items() if 'тот же человек' in why or turned(size, why)}
+    """Крепкие связи: вернулся человек, событие перевернулось или одно прямо сделало возможным другое."""
+    return {ij for ij, (size, why) in bonds.items() if {'тот же человек', 'прямая причина'} & set(why) or turned(size, why)}
+
+
+# Ссылки журнала, по которым одно дело помогло другому: облик и звание решают бой.
+HELP = {'body', 'spirit'}
+
+
+def direct(life, x, y):
+    """Глава x прямо сделала возможной y: до её события не больше трёх ссылок.
+
+    Пример — Ника: сила тролля (`body`) и рыцарство за убитого дракона (`training` на
+    hero_promotion) стоят среди причин победы над сыном. Дальняя «причина» из
+    `Life.roots` (пять шагов) бывает случайной, она крепкой не считается.
+    """
+    front = set(y.ids)
+    for _ in range(3):
+        step = set()
+        for n in front:
+            for r, tag in life.L[n].refs.items():
+                e = life.L[r]
+                if tag not in NOISE or tag in HELP or tag == 'training' and e.kind == 'hero_promotion':
+                    step.add(r)
+        if step & x.ids:
+            return True
+        front = step
+    return False
+
+
+def ties(life, chapters):
+    """Связи `weave243.links` с пометкой «прямая причина». Вес и порядок те же."""
+    bonds = links(life, chapters, ECHO)
+    for i, x in enumerate(chapters):
+        for j in range(i+1, len(chapters)):
+            y = chapters[j]
+            size, why = bonds.get((i, j), (0, []))
+            if y.a > x.a and y.z > x.z and not x.ids & y.ids and y.key not in ANCHORED and y.key != 'поднят из могилы' and direct(life, x, y):
+                bonds[i, j] = (size if 'причина' in why else size+LINK), [r for r in why if r != 'причина']+['прямая причина']
+    return bonds
 
 
 def turned(size, why):
@@ -100,7 +142,8 @@ def fits(book, bonds):
         if steps:
             far[i] = max(steps)+1
     will = WILL | HOMEWILL if home and magic[-1] else WILL
-    return any(book[i].key in will and (n >= 2 or (i, last) in sharp and len(book) > 3 or home and i in far and len(book) >= FEW) for i, n in far.items())
+    acts = book[-1].key not in FATE | {'убит', 'поднят из могилы', 'своя смерть', 'отомстили за героя', 'украли славу'}
+    return any(n >= 2 and (book[i].key in will or acts and book[i].key in STEP) or book[i].key in will and ((i, last) in sharp and len(book) > 3 or home and i in far and len(book) >= FEW) for i, n in far.items())
 
 
 def weave(life, h, plain=False):
@@ -117,7 +160,7 @@ def weave(life, h, plain=False):
         chapters = [c for c in chapters if not c.epic]
     if len(chapters) < FEW:
         return None
-    bonds = links(life, chapters, ECHO)
+    bonds = ties(life, chapters)
     best = None
     diets = (lambda c: True, lambda c: c.key not in HEART, lambda c: magical(c) or c.key in WILL)
     for last, c in enumerate(chapters):
@@ -139,3 +182,8 @@ def weave(life, h, plain=False):
                             tags=[x.tag for x in picked], end=picked[-1].end, chapters=picked,
                             bonds=[[i, j, *b] for (i, j), b in inner.items()])
     return best
+
+
+def shelf(books, size=10):
+    """Полка `weave243.shelf`, но с разными началами: три «вскрыл сокровищницу» подряд — одна история."""
+    return weave243.shelf(books, size, fresh=True)

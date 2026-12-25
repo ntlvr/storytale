@@ -6,7 +6,7 @@ from types import SimpleNamespace as N
 
 from packs.fantasy.chapters243 import Chapter
 from packs.fantasy.weave243 import SHORT, shelf
-from packs.fantasy.weave244 import HEART, MAGIC, WILL, fits, prune
+from packs.fantasy.weave244 import HEART, MAGIC, WILL, direct, fits, prune
 from round244 import OUT, read
 
 
@@ -61,6 +61,21 @@ class Round244(unittest.TestCase):
         book.insert(0, ch('открыл врата ада', 0, epic=True))
         self.assertTrue(fits(book, {(0, 1): turn, (1, 2): turn, (2, 3): turn}))
         self.assertFalse(fits(book, {(0, 1): turn, (1, 2): turn, (2, 3): CAUSE}))
+
+    def test_help_is_direct_cause(self):
+        # Ника: облик тролля (2) стоит среди причин победы (4), а победа дала корону (5).
+        log = [None]+[N(kind=k, refs=r) for k, r in (('hunt', {}), ('form_change', {}), ('kit', {}), ('win', {2: 'body', 3: 'kit'}), ('crown', {4: 'vacant'}))]
+        life = N(L=log)
+        self.assertTrue(direct(life, ch('стал чудовищем', 2), ch('трон', 5)))
+        self.assertFalse(direct(life, ch('чудовище', 3), ch('трон', 5)))
+
+    def test_monster_takes_throne(self):
+        # Поступок ведёт к поступку — арка есть. Тот же герой, просто убитый охотником, — нет (Лисора).
+        helped = (3, ['прямая причина'])
+        way = {(0, 1): (6, ['перевёртыш']), (1, 2): helped}
+        start = [ch('чудовище', 1, epic=True), ch('стал чудовищем', 2)]
+        self.assertTrue(fits(start+[ch('трон', 3, 'трон', epic=True)], way))
+        self.assertFalse(fits(start+[ch('убит', 3, 'убит')], way))
 
     def test_same_loss_twice(self):
         scar = N(delta=dict(loss='sight'))

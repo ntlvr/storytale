@@ -95,3 +95,15 @@ class Life(Old):
                                    or e.kind == 'win' and e.why == 'escape' and e.delta['winner'] == self.h):
                 return e
         return None
+
+    def reign(self, crown):
+        """Чем кончилось правление героя, добытое силой: (прошлая неудачная попытка, наследник).
+
+        Наследник — событие crown/inheritance, если герой умер не позже AFTER лет после победы.
+        """
+        lost = next((e for e in self.of[self.h] if e.id < crown.id and e.kind == 'win' and e.why == 'revolt'
+                     and e.a == crown.b and e.b == self.h), None)
+        heir = next((e for e in self.of[self.h] if e.id > crown.id and e.kind == 'crown'), None)
+        if not heir or heir.why != 'inheritance' or heir.b != self.h or heir.day-crown.day > AFTER*360:
+            heir = None
+        return lost, heir
