@@ -408,6 +408,13 @@ class Things43:
         return next((y for loc in (x.home,*self.s[x.home].links) for y in self.adults42(loc)
                      if y is not x and y.career.trade=='magic' and y.id not in x.enemies),None)
 
+    def breaks43(self,x,t):
+        """По силам ли x сломать вещь. Слабую сломает любой, сильную (сила 2–3)
+        только мастер камня, металла или чар: 25 мастерства на единицу
+        силы. Поэтому реликвии живут долго и переходят из рук в руки."""
+        might=self.power43(t)
+        return t.kind in BREAKABLE and (might==1 or x.career.trade in ('forging','magic','stone') and x.career.rank>=25*might)
+
     def ways_out43(self,x,t):
         """Что x сделал бы с вредной вещью в руках: строки (ответ, вес).
         Характер даёт 0..3, случай 0..4 — поэтому одинаковые люди в разных
@@ -415,7 +422,7 @@ class Things43:
         brave,loyal,greedy,cruel=x.traits
         wits=x.intellect
         chance=lambda what:4*self.guess41(x.id,what,t.origin)
-        if t.kind in BREAKABLE and (self.power43(t)<3 or x.career.trade in ('forging','magic','stone') or brave>=7):
+        if self.breaks43(x,t):
             yield 'destroy',1.5+brave/3+chance('destroy')
         if t.kind not in LOOSE:
             if t.kind=='gear' and self.knows_chest43(x,t):
@@ -557,7 +564,8 @@ class Things43:
         if z and z.alive and z.home==x.home and self.log[n].why=='steal':
             bids['hide']=1.5+(9-brave)/3+chance('hide')
             if t.kind=='wonder':
-                bids['destroy']=.5+cruel/3+chance('destroy')
+                if self.breaks43(x,t):
+                    bids['destroy']=.5+cruel/3+chance('destroy')
         if self.travel41(x) and x.id not in self.current:
             bids['peddle']=1+greedy/3+chance('peddle')
         dear=self.p.get(x.spouse)
@@ -580,7 +588,7 @@ class Things43:
             if got:
                 way=max(self.ways_out43(lead,t),key=lambda v:v[1],default=('',0))[0]
                 if not way or not self.act43(lead,t,way,got):
-                    self.consume40(lead,t,'destroy',got)
+                    self.act43(lead,t,'destroy' if self.breaks43(lead,t) else 'bury',got)
                 return
         super().dispose42(lead,h,t,n)
 
