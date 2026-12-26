@@ -6,6 +6,36 @@ from .people27 import link
 from .troubles import HARMS
 
 
+# Польза от беды -> кому она нужна и насколько (очки той же шкалы, что в reasons39).
+GAINS = dict(
+    force=lambda w,x: x.values['adventure']//2+4*x.traits[0]+20*bool(x.enemies),
+    truth=lambda w,x: 0 if 'voice' in w.scars.get(x.id,{}) else x.values['justice']//2+x.leadership//2+16*bool(x.service),
+    guile=lambda w,x: x.values['wealth']//3+3*x.traits[2]+15*bool(x.plots),
+    time=lambda w,x: x.values['immortality']//2+30*(x.fear=='death')+w.age_years(x)//3,
+    food=lambda w,x: 55*bool(x.food)+x.values['family']//4,
+    daring=lambda w,x: x.values['adventure']//2+5*x.traits[0],
+    beasts=lambda w,x: x.career.rank if x.career.trade in ('hunting','horses') else 10*(x.odd=='beast'),
+    company=lambda w,x: x.values['fame']//2+x.charm//2 if x.odd=='crowd' or x.charm>=60 else 0,
+    rescue=lambda w,x: x.values['family'] if any(w.p[j].prisoner for j in w.kin(x)) else 0,
+    frost=lambda w,x: x.career.rank if x.career.trade=='food' else 0,
+    healing=lambda w,x: x.career.rank if x.career.trade=='medicine' else 0,
+    veil=lambda w,x: 12*len(x.enemies)+15*bool(x.plots)+4*x.traits[2] if x.enemies or x.plots or x.traits[1]<=3 else 0,
+    dread=lambda w,x: x.values['authority']//2+12*bool(x.enemies)+2*x.traits[3],
+    solitude=lambda w,x: 60*(x.odd=='lone')+x.values['knowledge']//3*(x.career.trade in ('letters','magic')),
+    road=lambda w,x: x.values['freedom']//2+20*(x.career.trade in ('trade','scout')),
+    night=lambda w,x: x.values['wealth']//2+20*(x.career.trade in ('guard','letters','food')),
+    calm=lambda w,x: 55 if x.career.trade in ('mining','forging','timber') else 0,
+    alarm=lambda w,x: 55 if x.career.trade=='guard' or w.guarding(x) else 0)
+# Кому из соседей такая польза пригодится за деньги (ответ hire в respond39).
+HIRES = dict(
+    force=lambda z: z.enemies or z.food, truth=lambda z: z.debts or z.plots, guile=lambda z: z.debts or z.plots,
+    veil=lambda z: z.plots or z.enemies, dread=lambda z: z.enemies or z.debts, daring=lambda z: z.enemies,
+    beasts=lambda z: z.career.trade in ('hunting','horses','food'), frost=lambda z: z.career.trade in ('food','trade'),
+    healing=lambda z: z.hurt, night=lambda z: z.career.trade in ('guard','trade','food'),
+    road=lambda z: z.career.trade=='trade', calm=lambda z: z.career.trade in ('mining','forging'),
+    alarm=lambda z: z.service or z.enemies, company=lambda z: z.career.trade in ('food','song'))
+
+
 class Burdens:
     def __init__(self,*a,**kw):
         self.pending39 = {}
@@ -72,26 +102,10 @@ class Burdens:
                 self.choose39(x,e)
 
     def gain39(self,x,key):
-        v=x.values
-        if key=='moon':
-            return v['adventure']//2+4*x.traits[0]+20*bool(x.enemies)
-        if key=='honest' and 'voice' not in self.scars.get(x.id,{}):
-            return v['justice']//2+x.leadership//2+16*bool(x.service)
-        if key in ('years','debt'):
-            return v['immortality']//2+30*(x.fear=='death')+self.age_years(x)//3
-        if key=='turnips':
-            return 55*bool(x.food)+v['family']//4
-        if key=='fear':
-            return v['adventure']//2+5*x.traits[0]
-        if key=='herd' and x.career.trade=='hunting':
-            return x.career.rank
-        if key=='sleepwalk' and x.fear in ('death','cell') and x.enemies:
-            return v['adventure']//2+v['justice']//2
-        if key=='guest' and x.odd=='crowd':
-            return v['fame']//2+x.charm
-        if key=='oath' and any(self.p[j].prisoner for j in self.kin(x)):
-            return v['family']
-        return 0
+        """Сколько пользы x видит в беде key: польза записана в данных (Harm.boon),
+        а нужна ли она именно ему, решают GAINS. 0 — пользы нет."""
+        rule=GAINS.get(HARMS[key].boon) if key in HARMS else None
+        return max(0,rule(self,x)) if rule else 0
 
     def strength(self,x):
         base=super().strength(x)
@@ -180,7 +194,7 @@ class Burdens:
         shame=(v['fame']+v['authority'])//3+15*(x.fear=='creature')
         culprit,proof=self.choice_sources39(x,n)
         gain=self.gain39(x,key)
-        scores={'endure':40+x.traits[1]*2+v['wealth']//8}
+        scores={'endure':36+x.traits[1]*2+v['wealth']//8}
         if e.kind=='hex' or work or key in ('hand','leg','sight','magic','voice'):
             scores['cure']=26+v['freedom']//3+26*work+12*threat+10*bool(x.food)
         event=self.consequence39.get(n)
@@ -209,11 +223,27 @@ class Burdens:
         if (culprit and culprit in self.dangers and self.p[culprit].alive and
                 not self.ban(i,'attack') and not x.simple and not self.ruler(i)):
             scores['revenge']=v['justice']//2+4*x.traits[0]+15*(x.odd=='feud')
-        decision=max(scores,key=scores.get)
+        near=[self.p[j] for j in self.targets(x.home) if j!=i and self.adult(self.p[j]) and self.together(x,self.p[j])
+              and not self.transformed(self.p[j])]
+        # К кому пойти выговориться: самый дорогой из тех, кто рядом.
+        friend=max((z for z in near if (z.id in self.kin(x) or z.id in x.friends) and z.id not in x.enemies),
+                   key=lambda z:(self.regard(i,z.id),z.traits[1]),default=None)
+        # Кого винить без доказательств: недруга, а ещё чужака и колдуна.
+        blamed=max((z for z in near if z.id not in self.kin(x) and z.id not in x.friends),
+                   key=lambda z:(z.id in x.enemies,z.career.trade in ('magic','necromancy'),-self.regard(i,z.id),-z.id),default=None)
+        if friend:
+            scores['solace']=22+v['family']//4+x.traits[1]+12*(x.fear=='alone')
+        if near and 'voice' not in self.scars.get(i,{}) and not self.ban(i,'speech'):
+            scores['boast']=8+v['fame']//3+2*x.traits[0]
+        if blamed:
+            scores['blame']=10+3*x.traits[3]+3*(9-x.intellect)
+        if self.can_work(x) and not work:
+            scores['labour']=18+v['wealth']//6+v['knowledge']//6
+        decision=self.answer(x,'burden',scores)
         if self.stance39.get(n)==decision:
             return
         self.stance39[n]=decision
-        m=self.record('burden_choice',i,culprit,why=decision,
+        m=self.record('burden_choice',i,friend.id if decision=='solace' else blamed.id if decision=='blame' else culprit,why=decision,
                       refs=because((n,'burden'),(proof,'incident'),(self.care39.get(n),'previous'),(event or self.journal_tail.get(n),'effect')),
                       trouble=key,values=scores,trade=x.career.trade,fear=x.fear)
         self.care39[n]=m
@@ -231,6 +261,20 @@ class Burdens:
             kept=self.record('safekeeping',i,custodian.id,why=key,refs={m:'choice'},amount=amount)
             self._move_cash(x,custodian,kept,amount)
             self.feel(custodian.id,i,'gratitude',50,kept)
+        elif decision=='solace':
+            # Выговорился близкому: оба стали друг другу дороже.
+            self.feel(i,friend.id,'friendship',30,m)
+            self.feel(friend.id,i,'friendship',20,m)
+        elif decision=='boast':
+            # Носит беду как медаль: смелым это нравится, злым нет.
+            for z in sorted(near,key=lambda z:-z.values['fame'])[:3]:
+                self.feel(z.id,i,'friendship' if z.traits[0]>=z.traits[3] else 'rivalry',20,m)
+        elif decision=='blame':
+            self.feel(i,blamed.id,'hatred',45,m)
+            self.feel(blamed.id,i,'hatred',20,m)
+        elif decision=='labour':
+            # Ушёл в работу с головой: мастерство растёт как за два лишних года.
+            x.career.rank=min(100,x.career.rank+4)
         elif decision=='cure' and e.kind=='maim' and work:
             self.adapt(x,n)
         if visible or work or gain or decision in ('cure','entrust'):
@@ -273,12 +317,12 @@ class Burdens:
                 bids['avoid']=fear
                 if close and z.traits[1]<4 and self.veil39.get(i,0)>self.day:
                     bids['expose']=fear+z.values['justice']//2
-            if (key in ('honest','moon') and self.budget(z)>=self.d.JOB_PAY
+            boon=HARMS[key].boon if key in HARMS else ''
+            if (choice=='use' and boon in HIRES and HIRES[boon](z) and self.budget(z)>=self.d.JOB_PAY
                     and not x.beast and not x.prisoner and i not in z.enemies and x.blocked<=self.t
-                    and not self.ban(i,'money') and not self.ruler(i) and not self.guarding(x)
-                    and ((key=='honest' and (z.debts or z.plots)) or (key=='moon' and (z.enemies or z.food)))):
+                    and not self.ban(i,'money') and not self.ruler(i) and not self.guarding(x)):
                 bids['hire']=z.values['wealth']//2+z.traits[2]*4
-            act=max(bids,key=bids.get)
+            act=self.answer(z,'witness',bids)
             if act=='ignore':
                 continue
             m=self.record('witness_choice',j,i,why=act,refs={n:'reason'},family=j in kin,
