@@ -580,10 +580,10 @@ class Front:
             d.heir=max(possible,key=lambda i:self.p[i].traits[1]+5*(i in x.children))
             d.remember(self.record('designate',x.id,d.heir,why='child' if d.heir in x.children else 'lieutenant',
                 refs=because((d.last,'power'),(d.clients.get(d.heir),'service'))))
-        elif not getattr(d,'quest',0) and 'life' not in x.goods:
+        elif not getattr(d,'quest',0) and not self.means(x,'death'):
             d.quest=d.remember(self.record('seek_life',x.id,why='age',refs={d.last:'power'}))
-            if self.items.get('life'):
-                self.aim(x,'relic',self.items['life'],0,d.quest,85)
+            if cure:=self.cheats_death(x):
+                self.aim(x,'relic',cure,0,d.quest,85)
 
     def die(self,y,n,killer=None):
         d=self.powers.get(y.id)

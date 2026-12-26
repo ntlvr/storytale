@@ -92,7 +92,7 @@ class Wonders:
                     continue
                 yield (y,'restore',i,0,n,69+max(y.values['knowledge'],y.values['freedom'])//5
                        + 9*trade,'livelihood' if trade else 'disabled')
-            if (i in self.undying or 'life' in y.goods or y.fear!='death'
+            if (i in self.undying or self.means(y,'death') or y.fear!='death'
                     or y.values['immortality']<75):
                 continue
             age=self.age_years(y)

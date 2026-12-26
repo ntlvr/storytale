@@ -139,7 +139,7 @@ class Devastation:
         for i in list(self.targets(loc)):
             y=self.p[i]
             if (i==x.id or i not in self.displaced33 or y.domicile!=loc or self.active_guard(y)
-                or 'ward' in y.goods or not self.local(y,loc) or self.siege_rng.randrange(200)>=percent):
+                or self.means(y,'ruin') or not self.local(y,loc) or self.siege_rng.randrange(200)>=percent):
                 continue
             y.hurt=self.record('wound',i,x.id,why=method,loc=loc,refs={n:'ruin'},injured=i)
             self.wakeup(y)

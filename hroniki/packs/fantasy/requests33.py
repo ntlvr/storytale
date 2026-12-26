@@ -87,11 +87,11 @@ class Requests:
                 return False
             price=d.level
         elif x.beast=='wood_spirit' and d.edge==dest:
-            if 'truth' in y.goods or y.career.trade in ('timber','scout'):
+            if self.slips_past(y,'maze'):
                 return False
             days=4+3*d.level
         elif x.beast=='spider' and not self.lit(x.home) and previous.kind!='awaken':
-            if 'ward' in y.goods or y.career.trade=='hunting' and y.career.rank>=50:
+            if self.slips_past(y,'web'):
                 return False
             days=2*d.level+2
         else:

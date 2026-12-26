@@ -188,7 +188,7 @@ class EpicMixin:
                 continue
             self.demon_horde[loc]+=1
             targets=[i for i in self.targets(loc) if i not in self.souls and i not in self.saved_souls
-                     and 'ward' not in self.p[i].goods and self.t-self.p[i].born>=64]
+                     and not self.means(self.p[i],'curse') and self.t-self.p[i].born>=64]
             if targets:
                 i=self.saga.choice(targets)
                 attack=self.record('fiend',self.devil.id,i,why='seal',loc=loc,refs={n:'origin'},

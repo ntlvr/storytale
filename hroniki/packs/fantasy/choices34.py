@@ -34,7 +34,7 @@ class Choices:
         state=(site,injury,x.traits,tuple(z.id for z in team),self.qualified(x),
                int(self.strength(x)+sum(self.strength(z) for z in team)),
                int(self.strength(y)),self.training21[x.id],self.fought[x.id],
-               'truth' in x.goods,self.budget(x)>=4*self.d.JOB_PAY)
+               bool(self.thing_for(x,'reflect')),self.budget(x)>=4*self.d.JOB_PAY)
         if self.claims34.get(pair)==state:
             return False
         self.claims34[pair]=state

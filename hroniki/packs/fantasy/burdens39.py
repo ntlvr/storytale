@@ -413,7 +413,7 @@ class Burdens:
                 and x.values['wealth']>x.values['justice']):
             successor=next((z for j in self.targets(x.home) if j not in (x.id,healer.id)
                 and j not in self.hexes and j not in self.stone and (z:=self.p[j])
-                and self.adult(z) and not self.transformed(z) and 'ward' not in z.goods
+                and self.adult(z) and not self.transformed(z) and not self.means(z,'curse')
                 and self.gain39(z,key)>70+z.values['freedom']//6
                 and z.id not in x.enemies and x.id not in z.enemies),None)
         if successor:

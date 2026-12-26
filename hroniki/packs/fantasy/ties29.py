@@ -200,12 +200,12 @@ class Ties:
                 return False
             saved=d.level if y.money>=d.level else 0
         elif x.beast=='spider':
-            if (self.lit(x.home) or previous.kind=='awaken' or 'ward' in y.goods
-                or y.career.trade=='hunting' and y.career.rank>=50):
+            if (self.lit(x.home) or previous.kind=='awaken'
+                or self.slips_past(y,'web')):
                 return False
             saved=0
         elif x.beast=='wood_spirit':
-            if d.edge!=dest or 'truth' in y.goods or y.career.trade in ('timber','scout'):
+            if d.edge!=dest or self.slips_past(y,'maze'):
                 return False
             saved=0
         else:

@@ -56,15 +56,23 @@ GIFTS={
     'dragon':dict(heat=5,flight=4,force=4), 'ghost':dict(insight=4,ward=3,path=2),
     'pact':dict(force=6,heat=2), 'lore':dict(insight=4,magic=80),
     'might':dict(force=5), 'path':dict(path=4,insight=2,flight=1),
-    'wing':dict(flight=5,path=3), 'power':dict(force=5,heat=2),
-    'bread':dict(food_magic=3,life=1), 'truth':dict(insight=4,ward=2),
-    'ward':dict(ward=3,life=2), 'life':dict(life=5,ward=2),
-    'gold':dict(insight=2,path=1), 'curse':dict(cold=3),
     'blade':dict(heat=4,force=3), 'blessing':dict(ward=3,life=3),
     'flame':dict(heat=4,ward=1), 'rime':dict(cold=4,ward=1),
     'wind':dict(flight=3,force=3), 'spring':dict(life=3,growth=3),
     'runes':dict(ward=3,insight=3), 'force':dict(force=5),
 }
+# Чем свойство вещи (properties40.P) полезно в работе, на языке нужд Need.
+# Сила работы = сила вещи 1..3 + 2: слабая вещь стоит наёмного работника.
+WORK=dict(cold=('cold',),warm=('heat',),light=('insight',),heal=('life','growth','food_magic'),
+    flight=('flight','path'),truth=('insight',),ward=('ward',),force=('force',),sharp=('force',),
+    veil=('path',),mirror=('ward',),sleep=('life',))
+
+
+def work_powers(props,might):
+    """Свойства вещи -> силы для Offer. Зовёт arcana.person_gifts."""
+    return {p:might+2 for k in props for p in WORK.get(k,())}
+
+
 NAMES=dict(dryad='дриада',guardian='фея',firebird='жар-птица',ember='феникс',
     spirit='джинн',herd='единорог',frost='ледяной великан',dragon='дракончик',ghost='дух хранителя',
     pact='дар дьявола',lore='реликвия мудрости',might='реликвия силы',path='реликвия пути',

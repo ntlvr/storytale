@@ -133,7 +133,7 @@ class Ways43:
         v=x.values
         kin=next((self.p[j] for j in dict.fromkeys((*x.children,x.spouse,*x.parents,*self.kin(x))) if j in self.p
                   and self.p[j].alive and not self.p[j].beast and j not in self.souls and j not in self.saved_souls
-                  and 'ward' not in self.p[j].goods and self.present(j)),None)
+                  and not self.means(self.p[j],'curse') and self.present(j)),None)
         scars=self.scars.get(x.id,{})
         need=dict(forging='hand',mining='hand',timber='hand',stone='hand',song='voice',letters='sight',hunting='sight',
                   scout='leg',guard='hand',magic='magic').get(x.career.trade,'face')

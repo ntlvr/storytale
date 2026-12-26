@@ -12,7 +12,6 @@ class Conflict:
         if not x.beast and self.profession(x) not in ('mage','necromancer'):
             b=0
         total=max(a,b)+min(a,b)*.35+.35*d+.15*c
-        total+=6*('power' in x.goods)-2*('curse' in x.goods)
         if x.beast=='hoard':
             total+=x.money/7
         if x.beast=='frost':
@@ -25,7 +24,6 @@ class Conflict:
 
     def power_refs(self,x):
         refs=because((x.school,'training'),(x.oath,'training'),(x.reign,'title'),
-                     (x.goods.get('power'),'weapon'),(x.goods.get('curse'),'burden'),
                      (x.capture,'cell'))
         if x.hurt and self.t-self.log[x.hurt].t<8:
             refs[x.hurt]='wound'
@@ -79,9 +77,9 @@ class Conflict:
 
     def kill_or_save(self,x,y,n,why):
         """Бессмертие отменяет гибель независимо от профессии и роли."""
-        if 'life' in y.goods:
-            m=self.record('survive',y.id,x.id,why=why,refs=because((n,'blow'),(y.goods['life'],'held')),
-                          saved=y.id,item='life')
+        if t:=self.thing_for(y,'death'):
+            m=self.record('survive',y.id,x.id,why=why,refs=because((n,'blow'),(t.last,'held')),
+                          saved=y.id,item=t.key,carrier=t.origin)
             y.hurt=m
             return m
         m=self.record('kill',x.id,y.id,why=why,refs={n:'blow'},dead=y.id)

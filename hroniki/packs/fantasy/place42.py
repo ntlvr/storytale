@@ -342,7 +342,7 @@ class Place42:
         loc=s.id
         cost=self.bread_price42(loc)
         folk=self.adults42(loc)
-        buyers=[x for x in folk if x.id in self.hosts42[loc] and 'bread' not in x.goods]
+        buyers=[x for x in folk if x.id in self.hosts42[loc] and not self.means(x,'food')]
         sellers=[x for x in folk if x.id not in self.hosts42[loc]]
         if cost>=BREAD+10:
             self.news42[loc]['dear']=self.record('dear_bread',0,why='shortage',loc=loc,

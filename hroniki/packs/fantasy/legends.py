@@ -238,7 +238,7 @@ class LegendMixin:
 
     def remembered(self,x,source=0,reason='age'):
         fact=self.wards_by_song.get(x.id)
-        if not fact or not x.alive or 'life' in x.goods:
+        if not fact or not x.alive or self.means(x,'death'):
             return 0
         keepers=self.supporters(x,fact)
         if not keepers:

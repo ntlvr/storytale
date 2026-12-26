@@ -1,7 +1,7 @@
 """Дополнение к пакету Фэнтези. Производственные возможности и потребности,
 без назначенных владельцев, заранее известных сделок и правил для имён."""
 from .fantasy import (JOBS as OLD, BEASTS as ORIGINAL, POP, YEARS, GATES, SUPPLY,
-                     EDGES, ITEMS, LANDS, PLACES, QUIRKS, DREAMS, FEARS)
+                     EDGES, ITEMS, RELICS_AT_START, LANDS, PLACES, QUIRKS, DREAMS, FEARS)
 
 JOBS=OLD+[
     ('охотник','охотница',4,1,1,1), ('алхимик','алхимичка',1,4,1,1),
@@ -72,5 +72,8 @@ RARE_PREMIUM=800*JOB_PAY
 # металл для легендарного оружия. Сама плавка не создаёт клинок.
 FINE_STEEL_RATE=.006
 RARE_BASE={'ash':65,'horn':145,'heart':300,'scale':450}
-RELIC_PRICE={'life':1500,'curse':1,'power':650,'truth':320,'wing':480,
-             'bread':360,'gold':550,'ward':310}
+# Цена реликвии = сумма по свойствам: полезное стоит WORTH, вредное ничего,
+# и всё умножается на силу в квадрате (сильная вещь — редкость).
+WORTH=dict(heal=110,flight=120,gold=80,ward=75,truth=60,mirror=50,force=60,sharp=50,
+           warm=45,veil=55,light=35,lure=30,noise=15,sleep=20)
+RELIC_PRICE={k:max(1,v[3]**2*sum(WORTH.get(p,0) for p in v[2])) for k,v in ITEMS.items()}

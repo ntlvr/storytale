@@ -39,7 +39,7 @@ class PastMixin:
         self.recall_by_vow=defaultdict(list)
         super().__init__(seed,**kw)
         for x in self.p.values():
-            if 'curse' in x.goods and not x.beast:
+            if not x.beast and any(self.evil(k) for k in x.goods):
                 n=self.record('old_brand',x.id,why='curse')
                 self.imprint(n,x.id,'brand')
 
@@ -91,7 +91,7 @@ class PastMixin:
     def give(self,item,x,n):
         previous=self.items.get(item)
         super().give(item,x,n)
-        if item=='curse' and n:
+        if n and self.evil(item):
             self.changes.get(previous,{}).pop('brand',None)
             self.imprint(n,x.id,'brand')
 
@@ -528,7 +528,7 @@ class PastMixin:
             for form,n in list(forms.items()):
                 if form=='hex' and self.hexes.get(i)!=n or form=='stone' and self.stone.get(i)!=n:
                     forms.pop(form,None)
-                elif form!='brand' or 'curse' in self.p[i].goods:
+                elif form!='brand' or any(self.evil(k) for k in self.p[i].goods):
                     self.visit_changed(i,n)
             if not forms:
                 self.changes.pop(i,None)

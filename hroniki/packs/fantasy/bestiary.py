@@ -238,7 +238,7 @@ class Bestiary:
         if not ids:
             return
         residents=[self.p[i] for i in ids]
-        mirror=next((y for y in residents if 'truth' in y.goods),None)
+        mirror=next((y for y in residents if self.thing_for(y,'reflect')),None)
         if mirror:
             self.reflect(mirror,x,d.last)
             return
@@ -249,8 +249,7 @@ class Bestiary:
             n=self.record('repel',singer.id,x.id,why='noise',refs={d.last:'peril'},rank=singer.career.rank)
             self.depart(x,self.fauna.choice(self.s[x.home].links),'roam',refs={n:'noise'})
             return
-        victims=[p for p in residents if 'ward' not in p.goods and 'life' not in p.goods
-                 and not self.guarding(p)]
+        victims=[p for p in residents if not self.guarding(p)]
         if victims:
             self.petrify(x,self.fauna.choice(victims),d.last)
 
@@ -264,12 +263,13 @@ class Bestiary:
         return n
 
     def reflect(self,x,y,source):
+        t=self.thing_for(x,'reflect')
         m=self.record('reflect',x.id,y.id,why='mirror',
-                      refs=because((source,'peril'),(x.goods['truth'],'check')),item='truth')
+                      refs=because((source,'peril'),(t.last,'check')),item=t.key,carrier=t.origin)
         return self.kill_or_save(x,y,m,'mirror')
 
     def fight(self,x,y,g,act,refs):
-        if y.beast=='basilisk' and 'truth' in x.goods:
+        if y.beast=='basilisk' and self.thing_for(x,'reflect'):
             n=self.reflect(x,y,g.start)
             self.begin(x,g,n)
             self.finish(x,g,n)
@@ -407,13 +407,13 @@ class Bestiary:
         if x.beast=='spider' and not self.lit(a):
             if previous.kind=='awaken':
                 return 0
-            if y and (y.career.trade=='hunting' and y.career.rank>=50 or 'ward' in y.goods):
+            if y and self.slips_past(y,'web'):
                 return 0
             delay=2*d.level+2
             self.danger(x,'sleep',y.id if y else 0,days=delay,mode=mode)
             return delay
         if x.beast=='wood_spirit' and d.edge==b:
-            if y and ('truth' in y.goods or y.career.trade in ('timber','scout')):
+            if y and self.slips_past(y,'maze'):
                 return 0
             delay=4+3*d.level
             self.danger(x,'lost_path',y.id if y else 0,days=delay,mode=mode)

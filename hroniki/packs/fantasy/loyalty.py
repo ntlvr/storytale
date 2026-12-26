@@ -120,7 +120,7 @@ class Fellowship(Expedition):
     def kill_or_save(self,x,y,n,why):
         # Только участник именно этого боя может заслонить проигравшего.
         e=self.log[n]
-        if e.kind=='win' and e.b==y.id and 'life' not in y.goods and self.teams.get(y.id):
+        if e.kind=='win' and e.b==y.id and not self.means(y,'death') and self.teams.get(y.id):
             a=self.current[y.id]
             defenders={self.log[j].a for j in e.refs if self.log[j].kind=='aid' and self.log[j].b==y.id}
             for i,m in sorted(self.teams[y.id].items(),key=lambda p:-p[1].loyalty):

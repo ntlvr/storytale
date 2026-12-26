@@ -98,7 +98,7 @@ class Courage:
         own,support,foe,noticed=self.perceive(x,y,act,own,support,foe,team,rumour)
         bias=self.caution.uniform(-error,error)+(.13 if pride else 0)
         estimate=chance((own+support)*(1+bias),foe) if base is None else base+bias*.4
-        if y and y.beast=='basilisk' and 'truth' in x.goods:
+        if y and y.beast=='basilisk' and self.thing_for(x,'reflect'):
             estimate=.98
         estimate=max(.002,min(.99,estimate))
         hazard='creature' if y and y.beast else 'death' if x.fear=='death' else 'cell' if x.fear=='cell' else 'defeat'

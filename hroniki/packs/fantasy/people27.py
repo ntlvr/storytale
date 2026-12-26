@@ -273,7 +273,7 @@ class People:
     def approach(self,x,y,g):
         # Сеть требует времени и материалов. Зеркало уже работает в bestiary.
         method,fee='strength',0
-        if y.beast=='basilisk' and 'truth' in x.goods:
+        if y.beast=='basilisk' and self.thing_for(x,'reflect'):
             method='mirror'
         elif self.together(x,y) and self.budget(x)>=self.d.JOB_PAY:
             if self.profession(x) in ('hunter','tracker','fisher','weaver') and x.career.rank>=15:
@@ -284,7 +284,7 @@ class People:
                 fee=self.d.JOB_PAY
                 x.spend(fee)
         return self.record('approach',x.id,y.id,why=method,refs=because((g.start,'motive'),
-            (x.career.last,'practice'),(x.goods.get('truth') if method=='mirror' else 0,'tool')),
+            (x.career.last,'practice'),(self.means(x,'reflect') if method=='mirror' else 0,'tool')),
             paid=fee,skill=x.career.rank)
 
     def sides(self,left,right):

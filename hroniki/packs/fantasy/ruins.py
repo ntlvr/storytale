@@ -349,7 +349,7 @@ class ExplorationMixin:
             trip=self.trips.pop(i)
             self.record('arrive',i,why='underground',refs={trip.last:'road'},journey=trip.start,
                         dest=z.home,days=self.day-old.day,reason='')
-            if (not rescuer and 'life' not in z.goods and self.exploring.random()<.4
+            if (not rescuer and not self.means(z,'death') and self.exploring.random()<.4
                     and not (hasattr(self,'debt_guard') and self.debt_guard(z,buried))):
                 m=self.record('natural',i,why='hunger',refs={buried:'cause'},dead=i)
                 self.die(z,m)

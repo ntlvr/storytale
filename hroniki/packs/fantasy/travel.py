@@ -71,7 +71,7 @@ class Travel:
                 self.decide(x)
 
     def mode(self,x,action):
-        if 'wing' in x.goods or x.beast in ('guardian','spirit','ember','hoard','firebird'):
+        if self.means(x,'flight') or x.beast in ('guardian','spirit','ember','hoard','firebird'):
             return 'flight'
         if action=='raid':
             return 'march'

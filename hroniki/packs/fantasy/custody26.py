@@ -116,7 +116,7 @@ class Custody:
         """The finite talismans in Person.goods, separate from gear and lots."""
         e=self.log[n]
         dest=self.accessible_heir(y,n)
-        if e.kind!='sealed_inside' and killer and self.local(killer,e.loc) and (item=='curse' or not dest):
+        if e.kind!='sealed_inside' and killer and self.local(killer,e.loc) and (self.evil(item) or not dest):
             dest=killer.id
         refs=because((n,'dead'),(old,'held'))
         if dest:
@@ -127,7 +127,7 @@ class Custody:
                                                item=item,sealed=e.kind=='sealed_inside')
             y.goods.pop(item)
             self.items.pop(item)
-            if item=='curse':
+            if self.evil(item):
                 self.changes.get(y.id,{}).pop('brand',None)
 
     def recover_blades(self,workers):

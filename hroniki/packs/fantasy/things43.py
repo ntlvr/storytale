@@ -30,7 +30,7 @@
 from collections import Counter, defaultdict
 from engine.model import because
 from engine.runtime import YEAR, SEASON
-from .properties40 import P, NATIVE, DRAW, AURA
+from .properties40 import P, NATIVE, DRAW
 from .place42 import THROUGH
 
 # Свойство -> для силы 1, 2, 3: (множитель урожая за сезон, прибавка к жизни).
@@ -61,9 +61,6 @@ PLACE43 = dict(
 # Что проходит сквозь доски сундука. К списку place42 добавлено то, что слышно
 # и чем дышат. Остальное (свет, блеск, зеркало, сила…) крышка держит честно.
 THROUGH43 = THROUGH|{'noise','poison','sleep','blood'}
-# Чем реликвия остаётся сама собой: первое свойство не меняется, потому что к
-# нему привязаны старые правила (меч спасает от смерти, крылья несут).
-CORE = dict(truth='truth',gold='gold',power='force',life='heal',wing='flight',bread='heal',ward='ward')
 # Как выглядит диковина. Нужно только читателю, на правила не влияет.
 FORMS = dict(cold='ведро гребень подкова',warm='уголёк котёл рукавица',light='фонарь свеча бусина',
     noise='колокол трещотка барабан',sleep='подушка колыбель гребень',poison='кубок шпилька склянка',
@@ -104,23 +101,18 @@ class Things43:
 
     # ---------- 1. Вещи ----------
     def aura40(self,key):
-        """Свойства стартовой реликвии key в ЭТОМ мире (зовёт matter40)."""
-        rest=sorted(P,key=lambda k:self.guess41(0,'aura/'+key,k))
-        if key=='curse':
-            # Клеймо всегда злое, но в каждом мире по-своему.
-            bad=[k for k in rest if PLACE43[k][1][1]<0]
-            return tuple(bad[:1+(self.guess41(0,'aura','two')<.5)])
-        if key not in CORE:
-            return AURA[key]
-        extra=[k for k in rest if k!=CORE[key]][:1] if self.guess41(0,'aura',key)<.6 else []
-        return (CORE[key],*extra)
+        """Свойства реликвии key из каталога fantasy.ITEMS (зовёт matter40)."""
+        return self.d.ITEMS[key][2]
 
     def power43(self,t):
         """Сила вещи 1..3. Слабых половина, средних треть, сильных шестая
         часть. Чары на человеке всегда средние, пересаженный орган слабый."""
         if t.origin not in self.might43:
             q=self.guess41(0,'might',t.origin)
-            self.might43[t.origin]=(2 if t.kind=='hex' or t.key=='curse' else 1 if t.kind=='graft'
+            if t.kind=='item':
+                self.might43[t.origin]=self.d.ITEMS[t.key][3]
+                return self.might43[t.origin]
+            self.might43[t.origin]=(2 if t.kind=='hex' else 1 if t.kind=='graft'
                                     else 1 if q<.45 else 2 if q<.8 else 3)
         return self.might43[t.origin]
 
@@ -228,16 +220,17 @@ class Things43:
     def strength(self,x):
         """Диковина в руках помогает в драке: сила и остриё по 2 за ступень
         (реликвия силы даёт 6, conflict.strength), яд, страх и огонь по 1.
+        Холод, гниль и липкое мешают самому хозяину.
         Действует любая такая вещь: смотрим на свойство, а не на имя."""
-        return super().strength(x)+max(2*self.bears43(x,'force','sharp'),self.bears43(x,'poison','fear','warm'))
+        return (super().strength(x)+max(2*self.bears43(x,'force','sharp'),self.bears43(x,'poison','fear','warm'))
+                -self.bears43(x,'cold','rot','sticky'))
 
     def bears43(self,x,*keys):
         """Общий вопрос «есть ли у x вещь с таким свойством» — по свойству, а
         не по имени. Выход: сила лучшей диковины 1..3 или 0. Спрятанная,
-        закопанная и потраченная не считаются. Старые реликвии сюда не
-        входят: их пока учитывают прежние проверки по имени (goods)."""
+        закопанная и потраченная не считаются. Нужда словами — means.thing_for."""
         return max((self.power43(t) for t in self.held40.get(x.id,{}).values()
-                    if t.kind=='wonder' and not t.hidden and self.usable40(t) and set(keys)&set(t.props)),default=0)
+                    if t.kind in LOOSE and not t.hidden and self.usable40(t) and set(keys)&set(t.props)),default=0)
 
     # ---------- 2. Село ----------
     def climate42(self,k,loc):

@@ -49,7 +49,7 @@ class HarvestMixin:
     def settle_harvest(self,s,ids):
         # Единица урожая — доля годового урожая на одного жителя.
         # Владельцу волшебной скатерти не требуется доля из общего амбара.
-        need=[i for i in ids if 'bread' not in self.p[i].goods]
+        need=[i for i in ids if not self.means(self.p[i],'food')]
         fresh=s.crop
         stock=self.stores[s.id]
         chilled=self.chilled.pop(s.id,0)
@@ -99,13 +99,13 @@ class HarvestMixin:
         e=self.log[source]
         return sorted((self.p[i] for i in e.affected if self.p[i].alive and self.p[i].food==source
                        and self.p[i].home==e.loc and self.present(i) and not self.p[i].prisoner
-                       and 'bread' not in self.p[i].goods),
+                       and not self.means(self.p[i],'food')),
                       key=lambda x:(self.t-x.born>=60,x.money,x.id))
 
     def hunger_check(self,source):
         for i in self.log[source].affected:
             x=self.p[i]
-            if not x.alive or x.food!=source or 'bread' in x.goods or 'life' in x.goods:
+            if not x.alive or x.food!=source or self.means(x,'food') or self.means(x,'death'):
                 continue
             price=self.price(x,'buy')
             if self.present(i) and not x.prisoner:

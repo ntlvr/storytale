@@ -156,7 +156,7 @@ class ConsequenceMixin:
         return refs
 
     def hex_person(self,x,source):
-        if x.beast or not x.alive or 'ward' in x.goods or x.id in self.hexes:
+        if x.beast or not x.alive or x.id in self.hexes or self.means(x,'curse'):
             return
         e=self.log[source]
         self.hexes[x.id]=self._mark(x,'hex',e.a,source,curse=e.why)

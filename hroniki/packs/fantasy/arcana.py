@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from random import Random
-from .arts import GIFTS, NAMES, SPELLS, Offer, Need, options
+from .arts import work_powers, GIFTS, NAMES, SPELLS, Offer, Need, options
 from engine.model import because
 from .gear import Item
 from .travel import YEAR,SEASON
@@ -110,9 +110,12 @@ class ArcanaMixin:
         i=x.id
         def gift(kind,n=0,cost=0,name=''):
             return Offer(i,i,kind,GIFTS[kind],n,cost,name or NAMES.get(kind,''))
-        for kind,n in x.goods.items():
-            if kind in GIFTS:
-                yield gift(kind,n,name=self.d.ITEMS[kind][0])
+        for t in self.held40.get(i,{}).values():
+            # Любая вещь при себе помогает в работе своими свойствами.
+            if t.kind in ('item','wonder') and not t.hidden and self.usable40(t):
+                powers=work_powers(t.props,self.power43(t))
+                if powers:
+                    yield Offer(i,i,t.key,powers,t.last,0,self.d.ITEMS[t.key][0] if t.kind=='item' else t.key)
         if i in self.armed:
             yield gift('blade',self.goods[self.armed[i]].last)
         for slot in ('weapon','armor','accessory','tool'):

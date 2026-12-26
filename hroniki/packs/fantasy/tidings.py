@@ -246,11 +246,11 @@ class Tidings:
             refs[old]='previous'
         level={'witness':100,'letter':90,'rumor':55}[m.channel]
         claim=m.claim
-        checked=murder and m.channel=='rumor' and 'truth' in x.goods
+        checked=murder and m.channel=='rumor' and self.means(x,'lie')
         if checked:
             level=100
             claim=fact.a
-            refs.update(because((x.goods['truth'],'check')))
+            refs.update(because((self.means(x,'lie'),'check')))
         if m.channel=='rumor' and not checked:
             level+=10*(m.speaker in x.friends)-35*(m.speaker in x.enemies)
             if (loss:=self.scars.get(x.id,{}).get('gullible')):

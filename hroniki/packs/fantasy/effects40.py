@@ -34,8 +34,8 @@ class Effects40:
 
     def path(self,x,dest):
         if x.home!=dest and self.mode(x,'move')=='flight':
-            return 1,[self.active40(x.id,'flight') or x.goods.get('wing',0)]
-        if 'wing' in x.goods and self.weather40(x.home):
+            return 1,[self.active40(x.id,'flight') or self.means(x,'flight')]
+        if self.weather40(x.home) and self.means(x,'flight'):
             days,route=self.itinerary(x,x.home,dest,'foot')
             return (len(route)-1,[]) if route else (99,[])
         return super().path(x,dest)

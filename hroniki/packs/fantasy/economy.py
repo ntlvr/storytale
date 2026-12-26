@@ -26,7 +26,7 @@ class Market:
         return self.d.JOB_PAY*(50+x.career.rank)//100
 
     def provisions(self,x,days):
-        return 0 if x.beast or 'bread' in x.goods else (days or 0)*self.d.LOAF
+        return 0 if x.beast or self.means(x,'food') else (days or 0)*self.d.LOAF
 
     def contract(self,z,danger,days):
         """Фиксированная цена одного похода, независимо от кошелька заказчика.

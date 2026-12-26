@@ -232,10 +232,10 @@ class Natures:
             if action=='withdraw':
                 return True
         if action=='stone':
-            if 'truth' in z.goods:
+            if self.thing_for(z,'reflect'):
                 self.reflect(z,x,n)
                 return True
-            protection=z.goods.get('life') or z.goods.get('ward')
+            protection=self.means(z,'death') or self.means(z,'curse')
             if protection:
                 self.record('rescue_blocked',z.id,x.id,y.id,why=action,
                     refs={n:'attempt',protection:'item'})
@@ -243,9 +243,9 @@ class Natures:
             self.petrify(x,z,n)
             return self.free32(x,y,z,z.capture,action)
         if action in ('web','path'):
-            if 'ward' in z.goods or 'truth' in z.goods:
+            if trick:=self.means(z,'guile'):
                 self.record('rescue_blocked',z.id,x.id,y.id,why=action,
-                    refs=because((n,'attempt'),(z.goods.get('ward') or z.goods.get('truth'),'item')))
+                    refs=because((n,'attempt'),(trick,'item')))
                 return True
             z.blocked=max(z.blocked,self.t+1)
             m=self.record('captor_bound',x.id,z.id,y.id,why=action,refs={n:'attempt'},until=z.blocked)

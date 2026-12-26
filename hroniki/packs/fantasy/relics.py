@@ -153,7 +153,7 @@ class RelicMixin:
         return hit
 
     def kill_or_save(self,x,y,n,why):
-        if not y.beast and not y.remembered_by_song and 'life' not in y.goods and x.beast!='basilisk':
+        if not y.beast and not y.remembered_by_song and not self.means(y,'death') and x.beast!='basilisk':
             # Чары вспыхивают только один раз за всю историю вещи. Латы
             # помнят и спасённого человека, даже если владелец сменился.
             armor=self._worn(x.equipment['armor'])

@@ -73,7 +73,7 @@ class Desires:
                 continue
             if x.values['justice']<65 and x.odd!='feud':
                 continue
-            if j in x.enemies or 'truth' in x.goods:
+            if j in x.enemies or self.means(x,'lie'):
                 continue
             urgency=48+x.values['justice']//3+x.values['family']//5+6*(x.odd=='feud')
             yield Need(x,'revelation',0,j,n,urgency,'no_witness',proof=report or fact)

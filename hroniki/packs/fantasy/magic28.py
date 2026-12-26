@@ -266,7 +266,7 @@ class Magic:
         # общее заклинание требует только одного местного свидетельства.
         notes=self.observations.get(n,(0,0))[0]
         need=12 if super().bound_hex(n) else 9
-        if 'ward' in self.p[i].goods:
+        if self.means(self.p[i],'curse'):
             need=3
         return (self.hexes.get(i)==n and self.local(self.p[i],self.p[i].home)
                 and notes>=need)

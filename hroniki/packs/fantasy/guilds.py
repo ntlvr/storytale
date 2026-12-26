@@ -81,7 +81,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
     def distance(self,x,loc):
         # Дом и принадлежность входят в ключ. В начале каждого года сбрасываем
         # пути, так как гарнизоны могли потерять контроль над проходами.
-        key=x.home,x.clan,bool(x.beast),'wing' in x.goods,loc
+        key=x.home,x.clan,bool(x.beast),bool(self.means(x,'flight')),loc
         if key not in self.routes:
             self.routes[key]=self.path(x,loc)[0]
         return self.routes[key]
@@ -193,8 +193,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             self.equip_blade(y,lot,n)
 
     def kill_or_save(self,x,y,n,why):
-        if (x.beast=='basilisk' and not y.beast and 'life' not in y.goods
-                and 'ward' not in y.goods and not self.guarding(y)):
+        if (x.beast=='basilisk' and not y.beast and not self.means(y,'death')
+                and not self.guarding(y)):
             return self.petrify(x,y,n)
         if y.beast=='herd' and not self.eligible(x):
             return self.record('evade',y.id,x.id,why='guard',refs={n:'contest'},escaped=y.id)

@@ -1,7 +1,7 @@
 """Один словарь физических действий. Названия из старых пакетов — входные данные."""
 from dataclasses import dataclass
 from .bestiary import SPECIES
-from .arts import GIFTS
+from .fantasy import ITEMS
 
 
 @dataclass(frozen=True)
@@ -67,10 +67,8 @@ NATIVE['spider']+=('sticky',)
 NATIVE.update(frost=('cold','force'),wolf=('fear','blood'),lich=('fear','forget'),
               devil=('fear','forget'),ogre=('force','fear'),dryad=('heal','lure'),
               spirit=('flight','veil'),ember=('warm','flight','heal'))
-AURA={k:canonical(v) for k,v in GIFTS.items()}
-AURA.update(truth=('mirror','truth'),gold=('gold','lure'),power=('force','noise'),
-            life=('sharp','heal'),wing=('flight',),bread=('heal',),ward=('ward',),
-            curse=('cold','rot'),blade=('sharp','warm'),rime=('cold',),ghost=('veil','truth'))
+# Реликвии: свойства записаны в каталоге fantasy.ITEMS.
+AURA={k:v[2] for k,v in ITEMS.items()}
 # Реальные носители, не готовые пары событий.
 HEX=dict(moon='force blood',honest='truth',door='forget',hiccup='noise',
          dread='lure fear',herd='lure',mirror='blood',

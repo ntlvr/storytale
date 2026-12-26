@@ -1,6 +1,7 @@
 """Сезонный мир. Вход — зерно и пакет. Результат — состояние, журнал и
 история целей. Поиск запускается снаружи и не участвует в принятии решений.
 """
+from random import Random
 from collections import deque
 from functools import lru_cache
 from .entities import Person, Site, Group
@@ -82,7 +83,7 @@ class World(Choices,Conflict,Simulation):
         for g in self.g.values():
             g.ruler=next(iter(self.s[g.seat].people))
             self.p[g.ruler].skills[3]+=4
-        for item in self.d.ITEMS:
+        for item in self.start_relics():
             x=self.p[self.r.randint(1,len(self.p))]
             self.give(item,x,0)
         for key in self.d.BEASTS:
@@ -91,6 +92,11 @@ class World(Choices,Conflict,Simulation):
             x.receive(18-x.money)
             x.wake=self.r.randint(6,26)
             self.beasts.append(x.id)
+
+    def start_relics(self):
+        """Какие реликвии из каталога d.ITEMS достались этому миру."""
+        deck=Random(f'relics/{self.seed}')
+        return deck.sample(sorted(self.d.ITEMS),deck.randint(*self.d.RELICS_AT_START))
 
     def record(self,k,a,b=0,c=0,*,why,refs=None,loc=None,many=(),**delta):
         """Единственное место создания события. До записи ещё доступны прежние
@@ -108,8 +114,8 @@ class World(Choices,Conflict,Simulation):
     def path(self,x,dest):
         """Кратчайшая допустимая дорога. Третий элемент шага не нужен:
         в очередь кладём только длину и открывшие путь разрушения."""
-        if 'wing' in x.goods:
-            return 1,[x.goods['wing']]
+        if wing:=self.means(x,'flight'):
+            return 1,[wing]
         q=deque([(x.home,0,[])])
         seen={x.home}
         while q:
@@ -200,7 +206,7 @@ class World(Choices,Conflict,Simulation):
             if hasattr(self,'inherit_token'):
                 self.inherit_token(y,n,item,old,killer)
                 continue
-            dest=(killer.id if killer and (item=='curse' or not heir or self.r.random()<.55)
+            dest=(killer.id if killer and (self.evil(item) or not heir or self.r.random()<.55)
                   else heir or (killer.id if killer else self.g[y.clan].ruler))
             if not dest or not self.p[dest].alive:
                 dest=next(i for i in self.p if self.p[i].alive)
@@ -260,7 +266,7 @@ class World(Choices,Conflict,Simulation):
                 s.famine=self.record('hunger',0,loc=s.id,many=hungry,why='crop',short=len(ids)-s.crop)
                 for i in hungry:
                     z=self.p[i]
-                    if 'bread' not in z.goods:
+                    if not self.means(z,'food'):
                         z.spend(min(z.money,2))
                         z.food=s.famine
                         self.wakeup(z)
@@ -270,23 +276,24 @@ class World(Choices,Conflict,Simulation):
             for i in residents:
                 x=self.p[i]
                 age=self.age_years(x) if hasattr(self,'age_years') else (self.t-x.born)//4
-                if 'gold' in x.goods:
-                    x.receive(2*getattr(self.d,'JOB_PAY',1),x.goods['gold'])
+                if (t:=self.thing_for(x,'income')):
+                    # Средняя вещь кормит как два заказа в год, сильная как три.
+                    x.receive(self.power43(t)*self.d.JOB_PAY,t.last)
                 if x.service and not self.p[x.service].alive:
                     x.service=x.oath=0
                 self.household_income(x,age)
                 # После 55 лет смертность растёт на 0,7 п.п. в год.
-                reason=('plague' if plague and self.present(i) and 'ward' not in x.goods and r.random()<.18 else
+                reason=('plague' if plague and self.present(i) and not self.means(x,'plague') and r.random()<.18 else
                         'hunger' if x.food==s.famine and s.famine and not x.money and
                                     not hasattr(self,'settle_harvest') and r.random()<.04 else
                         'age' if r.random()<max(0,age-55)*.007 else '')
-                if reason=='plague' and 'life' not in x.goods and self.prevent_plague(x,plague):
+                if reason=='plague' and not self.means(x,'death') and self.prevent_plague(x,plague):
                     continue
                 if reason=='age' and x.id in getattr(self,'undying',{}):
                     continue
-                if reason and 'life' not in x.goods and hasattr(self,'remembered') and self.remembered(x,reason=reason):
+                if reason and not self.means(x,'death') and hasattr(self,'remembered') and self.remembered(x,reason=reason):
                     continue
-                if reason and 'life' not in x.goods:
+                if reason and not self.means(x,'death'):
                     refs=because((plague if reason=='plague' else s.famine if reason=='hunger' else 0,'affliction'))
                     n=self.record('natural',i,why=reason,refs=refs,dead=i)
                     self.die(x,n)

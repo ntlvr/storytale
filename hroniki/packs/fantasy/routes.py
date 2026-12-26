@@ -15,7 +15,7 @@ class RouteMemo:
         return tuple(0 if s.group == clan else -1 if s.wall else s.breach+1 for s in self._forts)
 
     def path(self, x, dest):
-        if "wing" in x.goods:
+        if self.means(x,"flight"):
             return super().path(x,dest)
         key = (x.home, dest, self._border(x))
         if key not in self._steps:

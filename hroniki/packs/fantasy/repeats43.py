@@ -5,9 +5,9 @@
 Считает на живых мирах, без подложенных вещей, доли внутри каждой группы.
 
 Запуск из папки hroniki:
-    python -m packs.fantasy.repeats43 ЭТАП ЗЕРНО [ЗЕРНО ...]
+    python -m packs.fantasy.repeats43 ЗЕРНО [ЗЕРНО ...]
 Выход: таблица «группа → что встречается → доля» и пометка «ПОВТОР», если одно
-занимает больше LIMIT. Работает с этапа 40: читает только журнал.
+занимает больше LIMIT. Читает только журнал.
 """
 import sys
 from collections import Counter, defaultdict
@@ -65,8 +65,7 @@ def repeats(w):
 
 def one(job):
     from .courage21 import world
-    stage,seed=job
-    w=world(seed,100,stage)
+    w=world(job,100)
     w.run()
     return repeats(w)
 
@@ -85,10 +84,10 @@ def report(total):
 
 
 if __name__=='__main__':
-    stage,*seeds=map(int,sys.argv[1:])
+    seeds=list(map(int,sys.argv[1:]))
     total=defaultdict(Counter)
     with ProcessPoolExecutor(4) as pool:
-        for c in pool.map(one,[(stage,s) for s in seeds]):
+        for c in pool.map(one,seeds):
             for k,v in c.items():
                 total[k].update(v)
     report(total)

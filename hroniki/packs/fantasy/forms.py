@@ -172,7 +172,7 @@ class FormMixin:
     def remembered(self, x, source=0, reason="age"):
         m = self.living_forms.get(x.id)
         if (m and m.changed and m.kind=="lich" and x.id==self.lord and self.legion
-                and "life" not in x.goods):
+                and not self.means(x,"death")):
             # Ни одно тело не даёт двух спасений. Родного лич оставляет напоследок.
             remaining = [j for j in m.anchors if j in self.legion]
             if not remaining:
