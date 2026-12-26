@@ -96,6 +96,12 @@ def world_type(stage, disabled=()):
     if stage==29:
         from .ties29 import Ties
         return type("TiedWorld",(Ties,world_type(28,disabled)),{"stage":29})
+    if stage==30:
+        from .creatures30 import Creatures
+        from .quirks30 import Quirks
+        from .beliefs30 import Beliefs
+        from .customs30 import Customs
+        return type("CustomWorld",(Customs,Beliefs,Quirks,Creatures,world_type(29,disabled)),{"stage":30})
     raise ValueError(stage)
 
 

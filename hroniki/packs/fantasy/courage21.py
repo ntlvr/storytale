@@ -122,6 +122,9 @@ class Courage:
         if not take:
             why='survival'
         links=dict(refs or {})
+        if 'quirk_limit' in noticed:
+            # Сравниваем тот же замысел и ту же оценку сил до округления.
+            self.check_quirk(noticed,estimate,strong,resolve,take)
         if self.stage>=29 and 'obligation' in noticed:
             prior=noticed['prior_limit']
             without=estimate>=prior or bool(strong and estimate>=max(.025,prior-.19-.36*resolve))

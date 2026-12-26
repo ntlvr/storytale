@@ -261,7 +261,8 @@ class Ties:
                 bids.append((score,j,method,gift,price))
         if not bids:
             return
-        score,j,method,gift,price=max(bids,key=lambda t:t[0])
+        score,j,method,gift,price=(self.local_bid(x,want,bids) if hasattr(self,'local_bid')
+                                  else max(bids,key=lambda t:t[0]))
         h=self.p[j]
         past=self.wronged[i].get(j)
         key=('creature',i)
@@ -279,14 +280,19 @@ class Ties:
         # Недоверие к прежнему обидчику, дружба, удаль и цена уступки.
         willing=score+10*bool(ally)-20*bool(past)
         demand=38+3*x.traits[3]+3*self.dangers[i].level if i in self.dangers else 40+2*x.traits[3]
+        judgement=0
+        if hasattr(self,'judge_offer'):
+            willing,judgement=self.judge_offer(x,h,offer,willing,demand)
         if willing<demand:
-            self.record('beast_refusal',i,j,why='offer',refs={offer:'offer'},job=wish,
+            self.record('beast_refusal',i,j,why='offer',refs=because((offer,'offer'),
+                        (judgement,'judgement')),job=wish,
                         value=willing,demand=demand)
             return
         # Обман действует два сезона, договор от года до трёх. Уже
         # совершённое нападение никто не отменяет.
         duration=2*SEASON if method=='trick' else YEAR*(1+int(bool(ally))+int(craft))
-        n=self.record('accord',j,i,why=method,refs=because((offer,'offer'),(event,'threat'),(want,'wish')),
+        n=self.record('accord',j,i,why=method,refs=because((offer,'offer'),(event,'threat'),(want,'wish'),
+                      (judgement,'judgement')),
             gift=gift,need=wish,trade=self.profession(h),species=x.beast,until=self.day+duration,
             value=willing,demand=demand)
         self.grants[i]=n

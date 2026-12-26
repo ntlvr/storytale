@@ -35,7 +35,7 @@ def report(stage):
         # Подробные доказательства отдельно от краткого отчёта.
         with (out/f'{name}.json').open('w',encoding='utf8') as f:
             json.dump({x['row']['seed']:{k:v for k,v in x['details'].items() if k!='lives'}
-                       for x in after},f,ensure_ascii=False,indent=1)
+                       for x in after},f,ensure_ascii=False,indent=1 if stage<30 else None)
         if name=='fresh':
             (out/'lives.md').write_text('\n\n'.join(after[0]['details']['lives']),encoding='utf8')
         title='Контроль' if name=='control' else 'Новые миры'
@@ -68,6 +68,9 @@ def report(stage):
         if stage>=28:
             from witness28 import summary
             lines+=summary(stage,after)
+        if stage>=30:
+            from witness30 import overview
+            lines+=overview(after)
         print(title, times, threats, methods)
     (out/'numbers.md').write_text('\n'.join(lines),encoding='utf8')
 

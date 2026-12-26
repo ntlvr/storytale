@@ -254,6 +254,7 @@ class SocialWorld(Fellowship):
             owing=False
         # Если помощь уже пришла от другого человека, обещание теряет смысл.
         intentional=False
+        word_choice={}
         if not owing:
             outcome='lapsed_word'
         else:
@@ -264,10 +265,15 @@ class SocialWorld(Fellowship):
                 x.values['wealth']>x.values['family'] or (a and a.vow in self.passion))
             if a and a.status=='renounced':
                 intentional=False
+            if intentional and hasattr(self,'word_matters') and self.word_matters(x,y,e):
+                # Достаток, доступность и нужду проверили выше. Меняется
+                # только желание нарушить слово, никаких бесплатных выплат.
+                intentional=False
+                word_choice.update(quirk='word',quirk_changed=True,without_quirk='broken_word')
             outcome='kept_word' if can and not intentional else 'broken_word'
         payment=amount if outcome=='kept_word' else 0
         m=self.record(outcome,x.id,y.id,e.c,why=e.why,refs={n:'promise'},
-            origin_vow=e.delta['origin_vow'],promise=n,paid=payment,deliberate=bool(intentional))
+            origin_vow=e.delta['origin_vow'],promise=n,paid=payment,deliberate=bool(intentional),**word_choice)
         obligation.outcome=m
         if a and not a.after:
             a.history.append(m)
