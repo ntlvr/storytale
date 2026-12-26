@@ -112,6 +112,8 @@ class Courage:
             limit=.08
         if self.stage>=27:
             # Подтверждённая услуга может перевесить осторожность.
+            if self.stage>=31:
+                noticed['alone31']=not team
             limit=self.resolve_limit(x,y,act,ward,limit,noticed)
         afraid=estimate<limit
         resolve=(brave+x.traits[3 if strong=='revenge' else 1])/18
@@ -122,6 +124,8 @@ class Courage:
         if not take:
             why='survival'
         links=dict(refs or {})
+        if self.stage>=31:
+            self.check_condition(noticed,estimate,strong,resolve,take)
         if 'quirk_limit' in noticed:
             # Сравниваем тот же замысел и ту же оценку сил до округления.
             self.check_quirk(noticed,estimate,strong,resolve,take)

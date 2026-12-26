@@ -1,0 +1,9127 @@
+[
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 676,
+   "year": 1,
+   "kind": "wish",
+   "why": "glory",
+   "people": [
+    "Том (17)"
+   ],
+   "refs": {},
+   "delta": {
+    "goal": "glory",
+    "job": 26,
+    "trade": "guard",
+    "rank": 60,
+    "skills": [
+     6,
+     1,
+     2,
+     1
+    ],
+    "traits": [
+     4,
+     6,
+     4,
+     4
+    ],
+    "inspiration": 0,
+    "unusual": false
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 1588,
+    "year": 1,
+    "kind": "risk",
+    "why": "duel",
+    "people": [
+     "Том (17)",
+     "Мирон (13)"
+    ],
+    "refs": {
+     "676": "motive",
+     "1245": "preparation"
+    },
+    "delta": {
+     "own": 9.36,
+     "support": 0,
+     "enemy": 12,
+     "expected": 0.41688,
+     "threshold": 0.412,
+     "accept": true,
+     "fear": "defeat",
+     "afraid": false,
+     "cause": "strength",
+     "stake": "",
+     "rumour": false,
+     "proud": true,
+     "experience": 0,
+     "uncertainty": 0.054,
+     "team": [],
+     "trade": "guard",
+     "intellect": 10,
+     "basis": "estimate",
+     "quirk_limit": 0.532,
+     "quirk": "vanity",
+     "quirk_reason": 0,
+     "audience": 18,
+     "quirk_changed": true,
+     "without_quirk": false
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 2027,
+   "year": 1,
+   "kind": "offer_price",
+   "why": "sight",
+   "people": [
+    "Астар (524)",
+    "Гелла (50)"
+   ],
+   "refs": {
+    "2026": "wish"
+   },
+   "delta": {
+    "price_name": "зрение",
+    "person": 0,
+    "due": 540
+   },
+   "beast": "devil"
+  },
+  "path": [
+   {
+    "id": 2028,
+    "year": 1,
+    "kind": "pact",
+    "why": "hunt",
+    "people": [
+     "Гелла (50)",
+     "Астар (524)"
+    ],
+    "refs": {
+     "2027": "terms",
+     "2019": "vow"
+    },
+    "delta": {
+     "due": 540,
+     "bonus": 8,
+     "price": "sight",
+     "price_name": "зрение",
+     "person": 0,
+     "target": 521,
+     "ward": 0,
+     "urgency": 105,
+     "resistance": 110,
+     "quirk_changed": true,
+     "quirk": "curiosity",
+     "without_quirk": false,
+     "quirk_reason": 0,
+     "shift": 12,
+     "margin": -6
+    },
+    "beast": ""
+   },
+   {
+    "id": 2033,
+    "year": 1,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Гелла (50)",
+     "Гелла (50)"
+    ],
+    "refs": {
+     "265": "need",
+     "2028": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 50,
+       "owner": 50,
+       "kind": "pact",
+       "name": "дар дьявола",
+       "powers": {
+        "force": 6,
+        "heat": 2
+       },
+       "source": 2028,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "force": 6,
+      "heat": 2
+     },
+     "score": 73,
+     "urgency": 73,
+     "alternatives": {
+      "farm": 73,
+      "guard": 63
+     },
+     "price": 0,
+     "gain": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 676,
+   "year": 1,
+   "kind": "wish",
+   "why": "glory",
+   "people": [
+    "Том (17)"
+   ],
+   "refs": {},
+   "delta": {
+    "goal": "glory",
+    "job": 26,
+    "trade": "guard",
+    "rank": 60,
+    "skills": [
+     6,
+     1,
+     2,
+     1
+    ],
+    "traits": [
+     4,
+     6,
+     4,
+     4
+    ],
+    "inspiration": 0,
+    "unusual": false
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 2035,
+    "year": 1,
+    "kind": "risk",
+    "why": "duel",
+    "people": [
+     "Том (17)",
+     "Мирон (13)"
+    ],
+    "refs": {
+     "676": "motive",
+     "1245": "preparation",
+     "1588": "same_quirk"
+    },
+    "delta": {
+     "own": 9.36,
+     "support": 0,
+     "enemy": 12,
+     "expected": 0.4137,
+     "threshold": 0.412,
+     "accept": true,
+     "fear": "defeat",
+     "afraid": false,
+     "cause": "strength",
+     "stake": "",
+     "rumour": false,
+     "proud": true,
+     "experience": 0,
+     "uncertainty": 0.054,
+     "team": [],
+     "trade": "guard",
+     "intellect": 10,
+     "basis": "estimate",
+     "quirk_limit": 0.532,
+     "quirk": "vanity",
+     "quirk_reason": 0,
+     "audience": 18,
+     "quirk_changed": true,
+     "without_quirk": false
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 1521,
+   "year": 1,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "1520": "gift"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 1,
+    "favourite": 186,
+    "attachment": 1,
+    "taste": 1
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 2112,
+    "year": 1,
+    "kind": "beast_follow",
+    "why": "departure",
+    "people": [
+     "Брук (519)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "1521": "memory",
+     "2044": "trail"
+    },
+    "delta": {
+     "dest": 20,
+     "days": 6,
+     "species": "troll"
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 2113,
+    "year": 1,
+    "kind": "depart",
+    "why": "follow_friend",
+    "people": [
+     "Брук (519)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "2112": "purpose"
+    },
+    "delta": {
+     "lot": 0,
+     "dest": 20,
+     "mode": "foot",
+     "route": [
+      21,
+      20
+     ],
+     "estimate": 6,
+     "paid": 0,
+     "subsidy": 0
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 2139,
+    "year": 1,
+    "kind": "leg",
+    "why": "follow_friend",
+    "people": [
+     "Брук (519)"
+    ],
+    "refs": {
+     "2113": "road"
+    },
+    "delta": {
+     "journey": 2113,
+     "origin": 21,
+     "days": 6
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 2140,
+    "year": 1,
+    "kind": "arrive",
+    "why": "follow_friend",
+    "people": [
+     "Брук (519)"
+    ],
+    "refs": {
+     "2139": "road"
+    },
+    "delta": {
+     "journey": 2113,
+     "dest": 20,
+     "days": 6,
+     "reason": ""
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 2141,
+    "year": 1,
+    "kind": "beast_reunion",
+    "why": "found",
+    "people": [
+     "Брук (519)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "2113": "journey",
+     "2140": "arrival"
+    },
+    "delta": {
+     "dest": 20
+    },
+    "beast": "troll"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": null,
+  "path": [
+   {
+    "id": 2996,
+    "year": 2,
+    "kind": "proud_order",
+    "why": "tool",
+    "people": [
+     "Дорис (397)",
+     "Тихон (65)",
+     "Зорил (197)"
+    ],
+    "refs": {},
+    "delta": {
+     "quirk": "vanity",
+     "quirk_changed": true,
+     "without_quirk": 2,
+     "quality": 3,
+     "item": "хлебная лопата",
+     "price": 240,
+     "ordinary": 120
+    },
+    "beast": ""
+   },
+   {
+    "id": 2997,
+    "year": 2,
+    "kind": "outfit",
+    "why": "equipment",
+    "people": [
+     "Тихон (65)",
+     "Дорис (397)"
+    ],
+    "refs": {
+     "2996": "order"
+    },
+    "delta": {
+     "price": 240,
+     "slot": "tool",
+     "item": "хлебная лопата",
+     "quality": 3,
+     "wage": 120,
+     "supplies": 120,
+     "maker": "smith",
+     "purpose": "tool",
+     "client": "baker"
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 573,
+   "year": 1,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Снег (504)",
+    "Желом (489)"
+   ],
+   "refs": {
+    "572": "gift"
+   },
+   "delta": {
+    "species": "herd",
+    "visits": 1,
+    "favourite": 489,
+    "attachment": 1,
+    "taste": 1
+   },
+   "beast": "herd"
+  },
+  "path": [
+   {
+    "id": 3018,
+    "year": 2,
+    "kind": "creature_wish",
+    "why": "meal",
+    "people": [
+     "Снег (504)"
+    ],
+    "refs": {
+     "572": "last_gift",
+     "573": "memory"
+    },
+    "delta": {
+     "species": "herd",
+     "habit": true,
+     "baseline": "quiet",
+     "favourite": 489
+    },
+    "beast": "herd"
+   },
+   {
+    "id": 11006,
+    "year": 5,
+    "kind": "beast_offer",
+    "why": "gift",
+    "people": [
+     "Инна (90)",
+     "Снег (504)"
+    ],
+    "refs": {
+     "3018": "wish"
+    },
+    "delta": {
+     "gift": "meal",
+     "paid": 3,
+     "trade": "scribe",
+     "skill": 71,
+     "need": "meal"
+    },
+    "beast": ""
+   },
+   {
+    "id": 11007,
+    "year": 5,
+    "kind": "beast_refusal",
+    "why": "offer",
+    "people": [
+     "Снег (504)",
+     "Инна (90)"
+    ],
+    "refs": {
+     "11006": "offer"
+    },
+    "delta": {
+     "job": "meal",
+     "value": 51,
+     "demand": 54
+    },
+    "beast": "herd"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 577,
+   "year": 1,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Снег (505)",
+    "Зориса (478)"
+   ],
+   "refs": {
+    "576": "gift"
+   },
+   "delta": {
+    "species": "herd",
+    "visits": 1,
+    "favourite": 478,
+    "attachment": 1,
+    "taste": 1
+   },
+   "beast": "herd"
+  },
+  "path": [
+   {
+    "id": 3019,
+    "year": 2,
+    "kind": "creature_wish",
+    "why": "meal",
+    "people": [
+     "Снег (505)"
+    ],
+    "refs": {
+     "576": "last_gift",
+     "577": "memory"
+    },
+    "delta": {
+     "species": "herd",
+     "habit": true,
+     "baseline": "quiet",
+     "favourite": 478
+    },
+    "beast": "herd"
+   },
+   {
+    "id": 11008,
+    "year": 5,
+    "kind": "beast_offer",
+    "why": "gift",
+    "people": [
+     "Мира (298)",
+     "Снег (505)"
+    ],
+    "refs": {
+     "3019": "wish"
+    },
+    "delta": {
+     "gift": "meal",
+     "paid": 3,
+     "trade": "weaver",
+     "skill": 71,
+     "need": "meal"
+    },
+    "beast": ""
+   },
+   {
+    "id": 11009,
+    "year": 5,
+    "kind": "accord",
+    "why": "gift",
+    "people": [
+     "Мира (298)",
+     "Снег (505)"
+    ],
+    "refs": {
+     "11008": "offer",
+     "3019": "wish"
+    },
+    "delta": {
+     "gift": "meal",
+     "need": "meal",
+     "trade": "weaver",
+     "species": "herd",
+     "until": 2070,
+     "value": 50,
+     "demand": 40,
+     "witness31": 297
+    },
+    "beast": ""
+   },
+   {
+    "id": 13570,
+    "year": 6,
+    "kind": "magic_work",
+    "why": "preserve",
+    "people": [
+     "Снег (505)",
+     "Снег (505)"
+    ],
+    "refs": {
+     "11323": "need",
+     "11009": "experience"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 505,
+       "owner": 505,
+       "kind": "herd",
+       "name": "единорог",
+       "powers": {
+        "life": 4,
+        "ward": 2
+       },
+       "source": 0,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "life": 4,
+      "ward": 2
+     },
+     "score": 50,
+     "urgency": 38,
+     "alternatives": {
+      "preserve": 50
+     },
+     "price": 0,
+     "memory_score": 12
+    },
+    "beast": "herd"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "error",
+  "reason": {
+   "id": 3750,
+   "year": 2,
+   "kind": "deed_belief",
+   "why": "offer",
+   "people": [
+    "Эмма (84)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "3746": "evidence"
+   },
+   "delta": {
+    "fact": 3746,
+    "topic": "offer",
+    "claimed_win": false,
+    "true_actor": 186,
+    "true_win": true,
+    "mistaken": true,
+    "trust": 8,
+    "doubt": 9
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 3751,
+    "year": 2,
+    "kind": "belief_action",
+    "why": "rebuke",
+    "people": [
+     "Эмма (84)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "3750": "belief"
+    },
+    "delta": {
+     "paid": 0,
+     "topic": "offer",
+     "mistaken": true,
+     "earlier_injury": 0
+    },
+    "beast": ""
+   },
+   {
+    "id": 3752,
+    "year": 2,
+    "kind": "seek_proof",
+    "why": "offer",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)"
+    ],
+    "refs": {
+     "3750": "belief",
+     "3751": "action"
+    },
+    "delta": {
+     "fact": 3746
+    },
+    "beast": ""
+   },
+   {
+    "id": 4206,
+    "year": 2,
+    "kind": "present_proof",
+    "why": "safe_road",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)",
+     "Валета (184)"
+    ],
+    "refs": {
+     "3752": "inquiry",
+     "4016": "testimony"
+    },
+    "delta": {
+     "fact": 3746,
+     "credit": 186,
+     "win": true,
+     "disputed": true
+    },
+    "beast": ""
+   },
+   {
+    "id": 4207,
+    "year": 2,
+    "kind": "request_hearing",
+    "why": "slander",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "4206": "evidence",
+     "3849": "reply"
+    },
+    "delta": {},
+    "beast": ""
+   },
+   {
+    "id": 4208,
+    "year": 2,
+    "kind": "defamation_verdict",
+    "why": "damages",
+    "people": [
+     "Оскар (81)",
+     "Савона (186)",
+     "Эмма (84)"
+    ],
+    "refs": {
+     "4207": "petition",
+     "3751": "action"
+    },
+    "delta": {
+     "paid": 1,
+     "payer": 84,
+     "payee": 186,
+     "before": [
+      112,
+      360
+     ],
+     "after": [
+      111,
+      361
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 5534,
+   "year": 3,
+   "kind": "attack",
+   "why": "hunt",
+   "people": [
+    "Ара (182)",
+    "Аспид (522)"
+   ],
+   "refs": {
+    "5121": "motive",
+    "5532": "risk",
+    "5533": "approach",
+    "5055": "bounty"
+   },
+   "delta": {
+    "route": 0,
+    "goal": "hunt",
+    "treason": false,
+    "item": null,
+    "patron": 81,
+    "bounty": 5055,
+    "promised": 470,
+    "reward": 470,
+    "plan27": 5533,
+    "approach": "strength"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 5535,
+    "year": 3,
+    "kind": "risk",
+    "why": "aid",
+    "people": [
+     "Сарона (384)",
+     "Аспид (522)",
+     "Ара (182)"
+    ],
+    "refs": {
+     "5534": "motive"
+    },
+    "delta": {
+     "own": 2.12,
+     "support": 10.89,
+     "enemy": 14.55,
+     "expected": 0.37373,
+     "threshold": 0.338,
+     "accept": true,
+     "fear": "creature",
+     "afraid": false,
+     "cause": "companions",
+     "stake": "",
+     "rumour": false,
+     "proud": false,
+     "experience": 0,
+     "uncertainty": 0.3672,
+     "team": [
+      182
+     ],
+     "trade": "novice",
+     "intellect": 2,
+     "basis": "sight",
+     "quirk_limit": 0.478,
+     "quirk": "curiosity",
+     "quirk_reason": 0,
+     "audience": 0,
+     "quirk_changed": true,
+     "without_quirk": false
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "custom",
+  "reason": {
+   "id": 5110,
+   "year": 3,
+   "kind": "custom_adopt",
+   "why": "school",
+   "people": [
+    "Варин (391)",
+    "Инна (90)"
+   ],
+   "refs": {
+    "3056": "precedent",
+    "5109": "example"
+   },
+   "delta": {
+    "need": "mage",
+    "profession": "mage",
+    "supporters": [
+     391,
+     90,
+     289,
+     390,
+     489
+    ]
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 6443,
+    "year": 4,
+    "kind": "apprenticeship",
+    "why": "first",
+    "people": [
+     "Фарил (191)",
+     "Желом (489)"
+    ],
+    "refs": {
+     "5110": "custom"
+    },
+    "delta": {
+     "key": "mage",
+     "old": "novice",
+     "family": false,
+     "fee": 0,
+     "teacher_rank": 60,
+     "payer": 489,
+     "payee": 191,
+     "before": [
+      201,
+      59
+     ],
+     "after": [
+      200,
+      60
+     ],
+     "support": 1,
+     "other_teacher": 291,
+     "other_job": "tracker",
+     "origin_known": true,
+     "outcome_known": true
+    },
+    "beast": ""
+   },
+   {
+    "id": 11230,
+    "year": 6,
+    "kind": "graduation",
+    "why": "first",
+    "people": [
+     "Фарил (191)",
+     "Желом (489)"
+    ],
+    "refs": {
+     "6443": "training"
+    },
+    "delta": {
+     "key": "mage",
+     "duration": 720,
+     "family": false,
+     "teacher_rank": 69
+    },
+    "beast": ""
+   },
+   {
+    "id": 11232,
+    "year": 6,
+    "kind": "profession",
+    "why": "first",
+    "people": [
+     "Фарил (191)",
+     "Желом (489)"
+    ],
+    "refs": {
+     "11230": "cause"
+    },
+    "delta": {
+     "old": "novice",
+     "new": "mage",
+     "job": 12,
+     "trade": "magic",
+     "rank": 5,
+     "old_rank": 0,
+     "teacher": 489,
+     "effective": 11232
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 6769,
+    "year": 4,
+    "kind": "rust",
+    "why": "mason",
+    "people": [
+     "Зореда (166)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 0,
+     "missed": 2,
+     "before": 56,
+     "rank": 52
+    },
+    "beast": ""
+   },
+   {
+    "id": 6770,
+    "year": 4,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Зореда (166)"
+    ],
+    "refs": {
+     "6769": "practice"
+    },
+    "delta": {
+     "profession": "mason",
+     "activity": "каменная кладка",
+     "trade": "stone",
+     "rank": 54,
+     "shifts": 2,
+     "batches": 10,
+     "rate": 10,
+     "payer_kind": "market",
+     "capacity": 80,
+     "sold": 10,
+     "gain": 100,
+     "total": 136
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": null,
+  "path": [
+   {
+    "id": 7005,
+    "year": 4,
+    "kind": "proud_order",
+    "why": "weapon",
+    "people": [
+     "Том (17)",
+     "Зориса (218)",
+     "Зорид (117)"
+    ],
+    "refs": {
+     "2035": "same_quirk"
+    },
+    "delta": {
+     "quirk": "vanity",
+     "quirk_changed": true,
+     "without_quirk": 2,
+     "quality": 3,
+     "item": "копьё",
+     "price": 200,
+     "ordinary": 100
+    },
+    "beast": ""
+   },
+   {
+    "id": 7006,
+    "year": 4,
+    "kind": "outfit",
+    "why": "equipment",
+    "people": [
+     "Зориса (218)",
+     "Том (17)"
+    ],
+    "refs": {
+     "7005": "order"
+    },
+    "delta": {
+     "price": 200,
+     "slot": "weapon",
+     "item": "копьё",
+     "quality": 3,
+     "wage": 100,
+     "supplies": 100,
+     "maker": "smith",
+     "purpose": "profession",
+     "client": "warrior"
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 627,
+   "year": 1,
+   "kind": "magic_work",
+   "why": "farm",
+   "people": [
+    "Реняна (414)",
+    "Реняна (414)"
+   ],
+   "refs": {
+    "243": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 414,
+      "owner": 414,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 84,
+    "urgency": 73,
+    "alternatives": {
+     "farm": 84,
+     "mine": 60
+    },
+    "price": 0,
+    "gain": 5,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 7063,
+    "year": 4,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Реняна (414)",
+     "Реняна (414)"
+    ],
+    "refs": {
+     "627": "casting",
+     "3047": "casting",
+     "5104": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 414,
+       "owner": 414,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 42,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 42
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 628,
+   "year": 1,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Валиса (246)",
+    "Валиса (246)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 246,
+      "owner": 246,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 7065,
+    "year": 4,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Валиса (246)",
+     "Валиса (246)"
+    ],
+    "refs": {
+     "628": "casting",
+     "3049": "casting",
+     "5105": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 246,
+       "owner": 246,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 42,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 42
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 3749,
+   "year": 2,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "3748": "gift",
+    "1521": "previous"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 2,
+    "favourite": 186,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 7715,
+    "year": 4,
+    "kind": "creature_wish",
+    "why": "company",
+    "people": [
+     "Брук (519)"
+    ],
+    "refs": {
+     "3748": "last_gift",
+     "3717": "peril",
+     "3749": "memory"
+    },
+    "delta": {
+     "species": "troll",
+     "habit": true,
+     "baseline": "meal",
+     "favourite": 186
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 8109,
+    "year": 4,
+    "kind": "beast_offer",
+    "why": "accord",
+    "people": [
+     "Савона (186)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "7715": "wish",
+     "8084": "threat",
+     "3748": "friend"
+    },
+    "delta": {
+     "gift": "company",
+     "paid": 1,
+     "trade": "smith",
+     "skill": 59,
+     "need": "company"
+    },
+    "beast": ""
+   },
+   {
+    "id": 8111,
+    "year": 4,
+    "kind": "beast_demand",
+    "why": "spoiled",
+    "people": [
+     "Брук (519)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "1520": "generosity",
+     "3748": "generosity",
+     "8109": "offer",
+     "8110": "judgement"
+    },
+    "delta": {
+     "before": 129,
+     "value": 126,
+     "demand": 44,
+     "changed": false
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 8112,
+    "year": 4,
+    "kind": "accord",
+    "why": "accord",
+    "people": [
+     "Савона (186)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "8109": "offer",
+     "8084": "threat",
+     "7715": "wish",
+     "8111": "judgement"
+    },
+    "delta": {
+     "gift": "company",
+     "need": "company",
+     "trade": "smith",
+     "species": "troll",
+     "until": 1980,
+     "value": 126,
+     "demand": 44,
+     "witness31": 185
+    },
+    "beast": ""
+   },
+   {
+    "id": 8245,
+    "year": 4,
+    "kind": "safe_road",
+    "why": "troll",
+    "people": [
+     "Вариса (192)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "8112": "accord"
+    },
+    "delta": {
+     "saved": 2,
+     "dest": 21
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 3749,
+   "year": 2,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "3748": "gift",
+    "1521": "previous"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 2,
+    "favourite": 186,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 7789,
+    "year": 4,
+    "kind": "beast_levy",
+    "why": "threat",
+    "people": [
+     "Брук (519)",
+     "Вермир (381)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "3749": "memory"
+    },
+    "delta": {
+     "paid": 10,
+     "strength": 18.4195,
+     "defence": 5.55,
+     "payer": 381,
+     "payee": 519,
+     "before": [
+      12089,
+      16
+     ],
+     "after": [
+      12079,
+      26
+     ]
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 7790,
+    "year": 4,
+    "kind": "beast_gift",
+    "why": "levy",
+    "people": [
+     "Брук (519)",
+     "Савона (186)",
+     "Вермир (381)"
+    ],
+    "refs": {
+     "3749": "memory",
+     "7789": "levy"
+    },
+    "delta": {
+     "paid": 10,
+     "shortage": -379,
+     "payer": 519,
+     "payee": 186,
+     "before": [
+      26,
+      399
+     ],
+     "after": [
+      16,
+      409
+     ]
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 7791,
+    "year": 4,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Савона (186)",
+     "Вермир (381)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "7790": "gift",
+     "7789": "levy"
+    },
+    "delta": {
+     "justice": 123,
+     "need": 85,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 186,
+     "payee": 381,
+     "before": [
+      409,
+      12079
+     ],
+     "after": [
+      399,
+      12089
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 3749,
+   "year": 2,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "3748": "gift",
+    "1521": "previous"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 2,
+    "favourite": 186,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 7790,
+    "year": 4,
+    "kind": "beast_gift",
+    "why": "levy",
+    "people": [
+     "Брук (519)",
+     "Савона (186)",
+     "Вермир (381)"
+    ],
+    "refs": {
+     "3749": "memory",
+     "7789": "levy"
+    },
+    "delta": {
+     "paid": 10,
+     "shortage": -379,
+     "payer": 519,
+     "payee": 186,
+     "before": [
+      26,
+      399
+     ],
+     "after": [
+      16,
+      409
+     ]
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 7791,
+    "year": 4,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Савона (186)",
+     "Вермир (381)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "7790": "gift",
+     "7789": "levy"
+    },
+    "delta": {
+     "justice": 123,
+     "need": 85,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 186,
+     "payee": 381,
+     "before": [
+      409,
+      12079
+     ],
+     "after": [
+      399,
+      12089
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 7789,
+   "year": 4,
+   "kind": "beast_levy",
+   "why": "threat",
+   "people": [
+    "Брук (519)",
+    "Вермир (381)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "3749": "memory"
+   },
+   "delta": {
+    "paid": 10,
+    "strength": 18.4195,
+    "defence": 5.55,
+    "payer": 381,
+    "payee": 519,
+    "before": [
+     12089,
+     16
+    ],
+    "after": [
+     12079,
+     26
+    ]
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 7791,
+    "year": 4,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Савона (186)",
+     "Вермир (381)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "7790": "gift",
+     "7789": "levy"
+    },
+    "delta": {
+     "justice": 123,
+     "need": 85,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 186,
+     "payee": 381,
+     "before": [
+      409,
+      12079
+     ],
+     "after": [
+      399,
+      12089
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 679,
+   "year": 1,
+   "kind": "wish",
+   "why": "serve",
+   "people": [
+    "Борн (273)",
+    "Ивар (61)"
+   ],
+   "refs": {},
+   "delta": {
+    "goal": "serve",
+    "job": 18,
+    "trade": "food",
+    "rank": 55,
+    "skills": [
+     2,
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     7,
+     9,
+     5,
+     2
+    ],
+    "inspiration": 0,
+    "unusual": false
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 8255,
+    "year": 4,
+    "kind": "reconsider_offer",
+    "why": "serve",
+    "people": [
+     "Борн (273)",
+     "Ивар (61)"
+    ],
+    "refs": {
+     "679": "motive",
+     "1098": "retry",
+     "1654": "heard",
+     "8254": "arrival"
+    },
+    "delta": {
+     "quirk": "grudge",
+     "quirk_changed": true,
+     "without_quirk": "serve",
+     "quirk_reason": 1098
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 4398,
+   "year": 2,
+   "kind": "beast_habit",
+   "why": "fame",
+   "people": [
+    "Гром (501)",
+    "Мирон (13)"
+   ],
+   "refs": {
+    "4397": "gift"
+   },
+   "delta": {
+    "species": "hoard",
+    "visits": 1,
+    "favourite": 13,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "hoard"
+  },
+  "path": [
+   {
+    "id": 8523,
+    "year": 4,
+    "kind": "beast_levy",
+    "why": "threat",
+    "people": [
+     "Гром (501)",
+     "Рута (14)",
+     "Мирон (13)"
+    ],
+    "refs": {
+     "4398": "memory"
+    },
+    "delta": {
+     "paid": 10,
+     "strength": 46.68602362758249,
+     "defence": 5.200000000000001,
+     "payer": 14,
+     "payee": 501,
+     "before": [
+      12332,
+      138
+     ],
+     "after": [
+      12322,
+      148
+     ]
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 8524,
+    "year": 4,
+    "kind": "beast_gift",
+    "why": "levy",
+    "people": [
+     "Гром (501)",
+     "Мирон (13)",
+     "Рута (14)"
+    ],
+    "refs": {
+     "4398": "memory",
+     "8523": "levy"
+    },
+    "delta": {
+     "paid": 10,
+     "shortage": -332,
+     "payer": 501,
+     "payee": 13,
+     "before": [
+      148,
+      342
+     ],
+     "after": [
+      138,
+      352
+     ]
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 8525,
+    "year": 4,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Мирон (13)",
+     "Рута (14)",
+     "Гром (501)"
+    ],
+    "refs": {
+     "8524": "gift",
+     "8523": "levy"
+    },
+    "delta": {
+     "justice": 102,
+     "need": 70,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 13,
+     "payee": 14,
+     "before": [
+      352,
+      12322
+     ],
+     "after": [
+      342,
+      12332
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 4398,
+   "year": 2,
+   "kind": "beast_habit",
+   "why": "fame",
+   "people": [
+    "Гром (501)",
+    "Мирон (13)"
+   ],
+   "refs": {
+    "4397": "gift"
+   },
+   "delta": {
+    "species": "hoard",
+    "visits": 1,
+    "favourite": 13,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "hoard"
+  },
+  "path": [
+   {
+    "id": 8524,
+    "year": 4,
+    "kind": "beast_gift",
+    "why": "levy",
+    "people": [
+     "Гром (501)",
+     "Мирон (13)",
+     "Рута (14)"
+    ],
+    "refs": {
+     "4398": "memory",
+     "8523": "levy"
+    },
+    "delta": {
+     "paid": 10,
+     "shortage": -332,
+     "payer": 501,
+     "payee": 13,
+     "before": [
+      148,
+      342
+     ],
+     "after": [
+      138,
+      352
+     ]
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 8525,
+    "year": 4,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Мирон (13)",
+     "Рута (14)",
+     "Гром (501)"
+    ],
+    "refs": {
+     "8524": "gift",
+     "8523": "levy"
+    },
+    "delta": {
+     "justice": 102,
+     "need": 70,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 13,
+     "payee": 14,
+     "before": [
+      352,
+      12322
+     ],
+     "after": [
+      342,
+      12332
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 8523,
+   "year": 4,
+   "kind": "beast_levy",
+   "why": "threat",
+   "people": [
+    "Гром (501)",
+    "Рута (14)",
+    "Мирон (13)"
+   ],
+   "refs": {
+    "4398": "memory"
+   },
+   "delta": {
+    "paid": 10,
+    "strength": 46.68602362758249,
+    "defence": 5.200000000000001,
+    "payer": 14,
+    "payee": 501,
+    "before": [
+     12332,
+     138
+    ],
+    "after": [
+     12322,
+     148
+    ]
+   },
+   "beast": "hoard"
+  },
+  "path": [
+   {
+    "id": 8525,
+    "year": 4,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Мирон (13)",
+     "Рута (14)",
+     "Гром (501)"
+    ],
+    "refs": {
+     "8524": "gift",
+     "8523": "levy"
+    },
+    "delta": {
+     "justice": 102,
+     "need": 70,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 13,
+     "payee": 14,
+     "before": [
+      352,
+      12322
+     ],
+     "after": [
+      342,
+      12332
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 8801,
+    "year": 5,
+    "kind": "rust",
+    "why": "healer",
+    "people": [
+     "Нарвин (493)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 360,
+     "missed": 2,
+     "before": 58,
+     "rank": 54
+    },
+    "beast": ""
+   },
+   {
+    "id": 8802,
+    "year": 5,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Нарвин (493)"
+    ],
+    "refs": {
+     "8801": "practice"
+    },
+    "delta": {
+     "profession": "healer",
+     "activity": "лечение",
+     "trade": "medicine",
+     "rank": 57,
+     "shifts": 3,
+     "batches": 10,
+     "rate": 10,
+     "payer_kind": "market",
+     "capacity": 92,
+     "sold": 10,
+     "gain": 100,
+     "total": 240
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 2459,
+   "year": 2,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Ян (299)",
+    "Олаф (297)"
+   ],
+   "refs": {
+    "2458": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "mason",
+    "job": 27,
+    "trade": "stone",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 297,
+    "effective": 2459
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 8906,
+    "year": 5,
+    "kind": "rust",
+    "why": "mason",
+    "people": [
+     "Ян (299)"
+    ],
+    "refs": {
+     "2459": "practice"
+    },
+    "delta": {
+     "last_day": 360,
+     "missed": 2,
+     "before": 9,
+     "rank": 5
+    },
+    "beast": ""
+   },
+   {
+    "id": 8907,
+    "year": 5,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Ян (299)"
+    ],
+    "refs": {
+     "8906": "practice"
+    },
+    "delta": {
+     "profession": "mason",
+     "activity": "каменная кладка",
+     "trade": "stone",
+     "rank": 7,
+     "shifts": 2,
+     "batches": 10,
+     "rate": 5,
+     "payer_kind": "market",
+     "capacity": 92,
+     "sold": 10,
+     "gain": 50,
+     "total": 147
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 9185,
+    "year": 5,
+    "kind": "rust",
+    "why": "alchemist",
+    "people": [
+     "Адам (353)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 360,
+     "missed": 2,
+     "before": 65,
+     "rank": 61
+    },
+    "beast": ""
+   },
+   {
+    "id": 9186,
+    "year": 5,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Адам (353)"
+    ],
+    "refs": {
+     "9185": "practice"
+    },
+    "delta": {
+     "profession": "alchemist",
+     "activity": "зелья",
+     "trade": "medicine",
+     "rank": 63,
+     "shifts": 3,
+     "batches": 10,
+     "rate": 11,
+     "payer_kind": "market",
+     "capacity": 60,
+     "sold": 10,
+     "gain": 110,
+     "total": 303
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 627,
+   "year": 1,
+   "kind": "magic_work",
+   "why": "farm",
+   "people": [
+    "Реняна (414)",
+    "Реняна (414)"
+   ],
+   "refs": {
+    "243": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 414,
+      "owner": 414,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 84,
+    "urgency": 73,
+    "alternatives": {
+     "farm": 84,
+     "mine": 60
+    },
+    "price": 0,
+    "gain": 5,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 9275,
+    "year": 5,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Реняна (414)",
+     "Реняна (414)"
+    ],
+    "refs": {
+     "627": "casting",
+     "3047": "casting",
+     "5104": "casting",
+     "7063": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 414,
+       "owner": 414,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 628,
+   "year": 1,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Валиса (246)",
+    "Валиса (246)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 246,
+      "owner": 246,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 9277,
+    "year": 5,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Валиса (246)",
+     "Валиса (246)"
+    ],
+    "refs": {
+     "628": "casting",
+     "3049": "casting",
+     "5105": "casting",
+     "7065": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 246,
+       "owner": 246,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3057,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Желиса (492)",
+    "Желиса (492)"
+   ],
+   "refs": {
+    "2597": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 492,
+      "owner": 492,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 2597,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 60,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 60
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 9280,
+    "year": 5,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Желиса (492)",
+     "Желиса (492)"
+    ],
+    "refs": {
+     "8710": "need",
+     "2597": "source",
+     "3057": "casting",
+     "5108": "casting",
+     "7068": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 492,
+       "owner": 492,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 2597,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 92,
+     "urgency": 81,
+     "alternatives": {
+      "farm": 92
+     },
+     "price": 0,
+     "gain": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3056,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "farm",
+   "people": [
+    "Желом (489)",
+    "Желом (489)"
+   ],
+   "refs": {
+    "2647": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 489,
+      "owner": 489,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 68,
+    "urgency": 73,
+    "alternatives": {
+     "farm": 68,
+     "mine": 32
+    },
+    "price": 0,
+    "gain": 3,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 9281,
+    "year": 5,
+    "kind": "magic_work",
+    "why": "guard",
+    "people": [
+     "Желом (489)",
+     "Желом (489)",
+     "Карен (161)"
+    ],
+    "refs": {
+     "1566": "need",
+     "3056": "casting",
+     "5109": "casting",
+     "7069": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 489,
+       "owner": 489,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 0,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 92,
+     "urgency": 90,
+     "alternatives": {
+      "mine": 32,
+      "guard": 92,
+      "supply": 37
+     },
+     "price": 0,
+     "bonus": 3,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 5716,
+   "year": 3,
+   "kind": "beast_habit",
+   "why": "company",
+   "people": [
+    "Аспид (522)",
+    "Рольф (285)"
+   ],
+   "refs": {
+    "5715": "gift"
+   },
+   "delta": {
+    "species": "basilisk",
+    "visits": 1,
+    "favourite": 285,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "basilisk"
+  },
+  "path": [
+   {
+    "id": 9951,
+    "year": 5,
+    "kind": "beast_visit",
+    "why": "company",
+    "people": [
+     "Аспид (522)",
+     "Рольф (285)"
+    ],
+    "refs": {
+     "5716": "memory",
+     "9947": "wish"
+    },
+    "delta": {
+     "species": "basilisk"
+    },
+    "beast": "basilisk"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 10657,
+   "year": 5,
+   "kind": "capture",
+   "why": "tribute",
+   "people": [
+    "Гром (501)",
+    "Хильда (264)"
+   ],
+   "refs": {
+    "10656": "cause"
+   },
+   "delta": {
+    "prisoner": 264
+   },
+   "beast": "hoard"
+  },
+  "path": [
+   {
+    "id": 10945,
+    "year": 5,
+    "kind": "risk",
+    "why": "save",
+    "people": [
+     "Грета (262)",
+     "Гром (501)",
+     "Хильда (264)"
+    ],
+    "refs": {
+     "10657": "motive"
+    },
+    "delta": {
+     "own": 16.22,
+     "support": 0.0,
+     "enemy": 22,
+     "expected": 0.20816,
+     "threshold": 0.465,
+     "accept": true,
+     "fear": "creature",
+     "afraid": true,
+     "cause": "rescue",
+     "stake": "rescue",
+     "rumour": false,
+     "proud": false,
+     "experience": 0,
+     "uncertainty": 0.3672,
+     "team": [],
+     "trade": "hunting",
+     "intellect": 2,
+     "basis": "estimate",
+     "quirk_limit": 0.605,
+     "quirk": "curiosity",
+     "quirk_reason": 0,
+     "audience": 0,
+     "quirk_changed": true,
+     "without_quirk": false
+    },
+    "beast": ""
+   },
+   {
+    "id": 10946,
+    "year": 5,
+    "kind": "depart",
+    "why": "save",
+    "people": [
+     "Грета (262)",
+     "Гром (501)",
+     "Хильда (264)"
+    ],
+    "refs": {
+     "10657": "motive",
+     "10945": "risk",
+     "10868": "heard"
+    },
+    "delta": {
+     "lot": 0,
+     "dest": 3,
+     "mode": "horse",
+     "route": [
+      15,
+      16,
+      24,
+      0,
+      4,
+      3
+     ],
+     "estimate": 36,
+     "paid": 0,
+     "subsidy": 36
+    },
+    "beast": ""
+   },
+   {
+    "id": 10966,
+    "year": 5,
+    "kind": "leg",
+    "why": "save",
+    "people": [
+     "Грета (262)"
+    ],
+    "refs": {
+     "10946": "road"
+    },
+    "delta": {
+     "journey": 10946,
+     "origin": 15,
+     "days": 4
+    },
+    "beast": ""
+   },
+   {
+    "id": 10981,
+    "year": 5,
+    "kind": "leg",
+    "why": "save",
+    "people": [
+     "Грета (262)"
+    ],
+    "refs": {
+     "10966": "road"
+    },
+    "delta": {
+     "journey": 10946,
+     "origin": 16,
+     "days": 12
+    },
+    "beast": ""
+   },
+   {
+    "id": 10990,
+    "year": 5,
+    "kind": "leg",
+    "why": "save",
+    "people": [
+     "Грета (262)"
+    ],
+    "refs": {
+     "10981": "road"
+    },
+    "delta": {
+     "journey": 10946,
+     "origin": 24,
+     "days": 9
+    },
+    "beast": ""
+   },
+   {
+    "id": 11088,
+    "year": 5,
+    "kind": "leg",
+    "why": "save",
+    "people": [
+     "Грета (262)"
+    ],
+    "refs": {
+     "10990": "road"
+    },
+    "delta": {
+     "journey": 10946,
+     "origin": 0,
+     "days": 6
+    },
+    "beast": ""
+   },
+   {
+    "id": 11102,
+    "year": 5,
+    "kind": "leg",
+    "why": "save",
+    "people": [
+     "Грета (262)"
+    ],
+    "refs": {
+     "11088": "road"
+    },
+    "delta": {
+     "journey": 10946,
+     "origin": 4,
+     "days": 7
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3054,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "supply",
+   "people": [
+    "Курт (267)",
+    "Курт (267)"
+   ],
+   "refs": {
+    "2636": "need",
+    "2434": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 267,
+      "owner": 267,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 2434,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 37,
+    "urgency": 42,
+    "alternatives": {
+     "supply": 37
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 11061,
+    "year": 5,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Курт (267)",
+     "Курт (267)"
+    ],
+    "refs": {
+     "8704": "need",
+     "2434": "source",
+     "3054": "casting",
+     "6001": "casting",
+     "8518": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 267,
+       "owner": 267,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 2434,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 70,
+     "urgency": 75,
+     "alternatives": {
+      "farm": 70
+     },
+     "price": 0,
+     "gain": 3,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 4508,
+   "year": 3,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Дарина (76)",
+    "Жак (73)"
+   ],
+   "refs": {
+    "4507": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "tracker",
+    "job": 29,
+    "trade": "scout",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 73,
+    "effective": 4508
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 11596,
+    "year": 6,
+    "kind": "rust",
+    "why": "tracker",
+    "people": [
+     "Дарина (76)"
+    ],
+    "refs": {
+     "4508": "practice"
+    },
+    "delta": {
+     "last_day": 720,
+     "missed": 2,
+     "before": 10,
+     "rank": 6
+    },
+    "beast": ""
+   },
+   {
+    "id": 11597,
+    "year": 6,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Дарина (76)"
+    ],
+    "refs": {
+     "11596": "practice"
+    },
+    "delta": {
+     "profession": "tracker",
+     "activity": "поиск следов",
+     "trade": "scout",
+     "rank": 10,
+     "shifts": 2,
+     "batches": 10,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 122,
+     "sold": 20,
+     "gain": 60,
+     "total": 334
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 4575,
+   "year": 3,
+   "kind": "profession",
+   "why": "dubbing",
+   "people": [
+    "Раймонд (367)"
+   ],
+   "refs": {
+    "2509": "former",
+    "4574": "cause"
+   },
+   "delta": {
+    "old": "warrior",
+    "new": "knight",
+    "job": 20,
+    "trade": "guard",
+    "rank": 5,
+    "old_rank": 8,
+    "teacher": 0,
+    "effective": 4575
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 11605,
+    "year": 6,
+    "kind": "rust",
+    "why": "knight",
+    "people": [
+     "Раймонд (367)"
+    ],
+    "refs": {
+     "4575": "practice"
+    },
+    "delta": {
+     "last_day": 720,
+     "missed": 2,
+     "before": 8,
+     "rank": 5
+    },
+    "beast": ""
+   },
+   {
+    "id": 11606,
+    "year": 6,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Раймонд (367)"
+    ],
+    "refs": {
+     "11605": "practice"
+    },
+    "delta": {
+     "profession": "knight",
+     "activity": "охрана дорог",
+     "trade": "guard",
+     "rank": 7,
+     "shifts": 2,
+     "batches": 10,
+     "rate": 5,
+     "payer_kind": "market",
+     "capacity": 122,
+     "sold": 20,
+     "gain": 50,
+     "total": 102
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 2309,
+   "year": 2,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Берта (72)",
+    "Мирора (470)"
+   ],
+   "refs": {
+    "2308": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "healer",
+    "job": 5,
+    "trade": "medicine",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 470,
+    "effective": 2309
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 11755,
+    "year": 6,
+    "kind": "rust",
+    "why": "healer",
+    "people": [
+     "Берта (72)"
+    ],
+    "refs": {
+     "2309": "practice"
+    },
+    "delta": {
+     "last_day": 720,
+     "missed": 2,
+     "before": 15,
+     "rank": 11
+    },
+    "beast": ""
+   },
+   {
+    "id": 11756,
+    "year": 6,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Берта (72)"
+    ],
+    "refs": {
+     "11755": "practice"
+    },
+    "delta": {
+     "profession": "healer",
+     "activity": "лечение",
+     "trade": "medicine",
+     "rank": 15,
+     "shifts": 3,
+     "batches": 10,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 122,
+     "sold": 10,
+     "gain": 60,
+     "total": 257
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 2335,
+   "year": 2,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Равида (112)",
+    "Галона (110)"
+   ],
+   "refs": {
+    "2334": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "tailor",
+    "job": 21,
+    "trade": "cloth",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 110,
+    "effective": 2335
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 11890,
+    "year": 6,
+    "kind": "proud_order",
+    "why": "tool",
+    "people": [
+     "Равида (112)",
+     "Инга (10)",
+     "Гык (9)"
+    ],
+    "refs": {
+     "2335": "trade"
+    },
+    "delta": {
+     "quirk": "vanity",
+     "quirk_changed": true,
+     "without_quirk": 2,
+     "quality": 3,
+     "item": "иглы",
+     "price": 200,
+     "ordinary": 100
+    },
+    "beast": ""
+   },
+   {
+    "id": 11891,
+    "year": 6,
+    "kind": "outfit",
+    "why": "equipment",
+    "people": [
+     "Инга (10)",
+     "Равида (112)"
+    ],
+    "refs": {
+     "2335": "need",
+     "11890": "order"
+    },
+    "delta": {
+     "price": 200,
+     "slot": "tool",
+     "item": "иглы",
+     "quality": 3,
+     "wage": 100,
+     "supplies": 100,
+     "maker": "smith",
+     "purpose": "tool",
+     "client": "tailor"
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 8113,
+   "year": 4,
+   "kind": "beast_habit",
+   "why": "company",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "8112": "gift",
+    "3749": "place"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 3,
+    "favourite": 186,
+    "attachment": 2,
+    "taste": 1
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 11929,
+    "year": 6,
+    "kind": "beast_guard",
+    "why": "place",
+    "people": [
+     "Брук (519)",
+     "Симон (83)",
+     "Аспид (522)"
+    ],
+    "refs": {
+     "11928": "contest",
+     "8113": "memory"
+    },
+    "delta": {
+     "species": "troll",
+     "resolve": 14
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 11930,
+    "year": 6,
+    "kind": "win",
+    "why": "ambush",
+    "people": [
+     "Аспид (522)",
+     "Симон (83)"
+    ],
+    "refs": {
+     "11928": "contest",
+     "2312": "training",
+     "7794": "injury",
+     "11929": "support"
+    },
+    "delta": {
+     "left": 16.093,
+     "right": 20.078275,
+     "probability": 0.39114353038516303,
+     "roll": 0.32528557681614767,
+     "attacker": 522,
+     "winner": 522,
+     "hits": [
+      {
+       "actor": 522,
+       "target": 83,
+       "damage": "magic",
+       "attack": 16.443,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0.35,
+       "net": 16.093
+      },
+      {
+       "actor": 83,
+       "target": 522,
+       "damage": "physical",
+       "attack": 2.05,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 2.05
+      },
+      {
+       "actor": 519,
+       "target": 522,
+       "damage": "physical",
+       "attack": 21.571499999999997,
+       "lot": 0,
+       "weapon": "без оружия",
+       "quality": null,
+       "armor": "без доспеха",
+       "defense": null,
+       "resist": 0,
+       "block": 0,
+       "net": 21.571499999999997
+      }
+     ],
+     "wild": {
+      "species": "basilisk",
+      "level": 1,
+      "qualified": false,
+      "team": [
+       519
+      ],
+      "training": 0,
+      "multiplier": 0.8500000000000001
+     }
+    },
+    "beast": "basilisk"
+   },
+   {
+    "id": 11931,
+    "year": 6,
+    "kind": "wound",
+    "why": "ambush",
+    "people": [
+     "Симон (83)",
+     "Аспид (522)"
+    ],
+    "refs": {
+     "11930": "result"
+    },
+    "delta": {
+     "injured": 83
+    },
+    "beast": ""
+   },
+   {
+    "id": 12015,
+    "year": 6,
+    "kind": "magic_work",
+    "why": "mend",
+    "people": [
+     "Лада (292)",
+     "Лада (292)",
+     "Симон (83)"
+    ],
+    "refs": {
+     "11931": "need",
+     "6469": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 292,
+       "owner": 292,
+       "kind": "spring",
+       "name": "чары жизни",
+       "powers": {
+        "life": 3,
+        "growth": 3
+       },
+       "source": 6469,
+       "spent": 10,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "life": 3,
+      "growth": 3
+     },
+     "score": 65,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 65
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 627,
+   "year": 1,
+   "kind": "magic_work",
+   "why": "farm",
+   "people": [
+    "Реняна (414)",
+    "Реняна (414)"
+   ],
+   "refs": {
+    "243": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 414,
+      "owner": 414,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 84,
+    "urgency": 73,
+    "alternatives": {
+     "farm": 84,
+     "mine": 60
+    },
+    "price": 0,
+    "gain": 5,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 12007,
+    "year": 6,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Реняна (414)",
+     "Реняна (414)"
+    ],
+    "refs": {
+     "627": "casting",
+     "3047": "casting",
+     "5104": "casting",
+     "7063": "casting",
+     "9275": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 414,
+       "owner": 414,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 628,
+   "year": 1,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Валиса (246)",
+    "Валиса (246)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 246,
+      "owner": 246,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 12012,
+    "year": 6,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Валиса (246)",
+     "Валиса (246)"
+    ],
+    "refs": {
+     "628": "casting",
+     "3049": "casting",
+     "5105": "casting",
+     "7065": "casting",
+     "9277": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 246,
+       "owner": 246,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3056,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "farm",
+   "people": [
+    "Желом (489)",
+    "Желом (489)"
+   ],
+   "refs": {
+    "2647": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 489,
+      "owner": 489,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 68,
+    "urgency": 73,
+    "alternatives": {
+     "farm": 68,
+     "mine": 32
+    },
+    "price": 0,
+    "gain": 3,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 12017,
+    "year": 6,
+    "kind": "magic_work",
+    "why": "supply",
+    "people": [
+     "Желом (489)",
+     "Желом (489)"
+    ],
+    "refs": {
+     "11330": "need",
+     "3056": "casting",
+     "5109": "casting",
+     "7069": "casting",
+     "9281": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 489,
+       "owner": 489,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 0,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 36,
+     "urgency": 42,
+     "alternatives": {
+      "mine": 31,
+      "supply": 36
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 12145,
+   "year": 6,
+   "kind": "attack",
+   "why": "hunt",
+   "people": [
+    "Русен (181)",
+    "Аспид (522)"
+   ],
+   "refs": {
+    "11922": "motive",
+    "12137": "risk",
+    "11982": "vow",
+    "12143": "decision",
+    "12144": "approach",
+    "5055": "bounty"
+   },
+   "delta": {
+    "route": 0,
+    "goal": "hunt",
+    "treason": false,
+    "item": null,
+    "patron": 81,
+    "bounty": 5055,
+    "promised": 470,
+    "reward": 470,
+    "plan27": 12144,
+    "approach": "strength"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 12146,
+    "year": 6,
+    "kind": "risk",
+    "why": "aid",
+    "people": [
+     "Алуна (382)",
+     "Аспид (522)",
+     "Русен (181)"
+    ],
+    "refs": {
+     "12145": "motive"
+    },
+    "delta": {
+     "own": 1.4,
+     "support": 9.49,
+     "enemy": 15.66,
+     "expected": 0.38654,
+     "threshold": 0.365,
+     "accept": true,
+     "fear": "creature",
+     "afraid": false,
+     "cause": "companions",
+     "stake": "",
+     "rumour": false,
+     "proud": true,
+     "experience": 0,
+     "uncertainty": 0.054,
+     "team": [
+      181
+     ],
+     "trade": "cloth",
+     "intellect": 10,
+     "basis": "sight",
+     "quirk_limit": 0.505,
+     "quirk": "curiosity",
+     "quirk_reason": 0,
+     "audience": 0,
+     "quirk_changed": true,
+     "without_quirk": false
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 12145,
+   "year": 6,
+   "kind": "attack",
+   "why": "hunt",
+   "people": [
+    "Русен (181)",
+    "Аспид (522)"
+   ],
+   "refs": {
+    "11922": "motive",
+    "12137": "risk",
+    "11982": "vow",
+    "12143": "decision",
+    "12144": "approach",
+    "5055": "bounty"
+   },
+   "delta": {
+    "route": 0,
+    "goal": "hunt",
+    "treason": false,
+    "item": null,
+    "patron": 81,
+    "bounty": 5055,
+    "promised": 470,
+    "reward": 470,
+    "plan27": 12144,
+    "approach": "strength"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 12147,
+    "year": 6,
+    "kind": "risk",
+    "why": "aid",
+    "people": [
+     "Зорид (383)",
+     "Аспид (522)",
+     "Русен (181)"
+    ],
+    "refs": {
+     "12145": "motive"
+    },
+    "delta": {
+     "own": 6.08,
+     "support": 9.49,
+     "enemy": 16.44,
+     "expected": 0.52831,
+     "threshold": 0.47,
+     "accept": true,
+     "fear": "creature",
+     "afraid": false,
+     "cause": "companions",
+     "stake": "",
+     "rumour": false,
+     "proud": false,
+     "experience": 0,
+     "uncertainty": 0.2106,
+     "team": [
+      181
+     ],
+     "trade": "cloth",
+     "intellect": 6,
+     "basis": "sight",
+     "relation_source": 3532,
+     "trust_shift": 0.04,
+     "quirk_limit": 0.6,
+     "quirk": "mercy",
+     "quirk_reason": 0,
+     "audience": 0,
+     "quirk_changed": true,
+     "without_quirk": false
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 5125,
+   "year": 3,
+   "kind": "wish",
+   "why": "serve",
+   "people": [
+    "Ларина (258)",
+    "Фриц (41)"
+   ],
+   "refs": {},
+   "delta": {
+    "goal": "serve",
+    "job": 19,
+    "trade": "mining",
+    "rank": 67,
+    "skills": [
+     4,
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     4,
+     5,
+     2,
+     3
+    ],
+    "inspiration": 0,
+    "unusual": false
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 12456,
+    "year": 6,
+    "kind": "reconsider_offer",
+    "why": "serve",
+    "people": [
+     "Ларина (258)",
+     "Фриц (41)"
+    ],
+    "refs": {
+     "5125": "motive",
+     "5350": "retry",
+     "12455": "arrival"
+    },
+    "delta": {
+     "quirk": "grudge",
+     "quirk_changed": true,
+     "without_quirk": "serve",
+     "quirk_reason": 5350
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 11010,
+   "year": 5,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Снег (505)",
+    "Мира (298)"
+   ],
+   "refs": {
+    "11009": "gift"
+   },
+   "delta": {
+    "species": "herd",
+    "visits": 1,
+    "favourite": 478,
+    "attachment": 1,
+    "taste": 2
+   },
+   "beast": "herd"
+  },
+  "path": [
+   {
+    "id": 13292,
+    "year": 6,
+    "kind": "creature_wish",
+    "why": "meal",
+    "people": [
+     "Снег (505)"
+    ],
+    "refs": {
+     "11009": "last_gift",
+     "11010": "memory"
+    },
+    "delta": {
+     "species": "herd",
+     "habit": true,
+     "baseline": "quiet",
+     "favourite": 478
+    },
+    "beast": "herd"
+   },
+   {
+    "id": 19969,
+    "year": 9,
+    "kind": "beast_offer",
+    "why": "craft",
+    "people": [
+     "Гордон (365)",
+     "Снег (505)"
+    ],
+    "refs": {
+     "13292": "wish",
+     "18229": "practice"
+    },
+    "delta": {
+     "gift": "meal",
+     "paid": 1,
+     "trade": "merchant",
+     "skill": 81,
+     "need": "meal"
+    },
+    "beast": ""
+   },
+   {
+    "id": 19970,
+    "year": 9,
+    "kind": "beast_demand",
+    "why": "spoiled",
+    "people": [
+     "Снег (505)",
+     "Гордон (365)"
+    ],
+    "refs": {
+     "576": "generosity",
+     "11009": "generosity",
+     "19969": "offer"
+    },
+    "delta": {
+     "before": 75,
+     "value": 72,
+     "demand": 40,
+     "changed": false
+    },
+    "beast": "herd"
+   },
+   {
+    "id": 19971,
+    "year": 9,
+    "kind": "accord",
+    "why": "craft",
+    "people": [
+     "Гордон (365)",
+     "Снег (505)"
+    ],
+    "refs": {
+     "19969": "offer",
+     "13292": "wish",
+     "19970": "judgement"
+    },
+    "delta": {
+     "gift": "meal",
+     "need": "meal",
+     "trade": "merchant",
+     "species": "herd",
+     "until": 3870,
+     "value": 72,
+     "demand": 40
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 8113,
+   "year": 4,
+   "kind": "beast_habit",
+   "why": "company",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "8112": "gift",
+    "3749": "place"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 3,
+    "favourite": 186,
+    "attachment": 2,
+    "taste": 1
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 13315,
+    "year": 6,
+    "kind": "beast_levy",
+    "why": "threat",
+    "people": [
+     "Брук (519)",
+     "Вермир (381)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "8113": "memory"
+    },
+    "delta": {
+     "paid": 10,
+     "strength": 21.571499999999997,
+     "defence": 5.55,
+     "payer": 381,
+     "payee": 519,
+     "before": [
+      10643,
+      19
+     ],
+     "after": [
+      10633,
+      29
+     ]
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 13316,
+    "year": 6,
+    "kind": "beast_gift",
+    "why": "levy",
+    "people": [
+     "Брук (519)",
+     "Савона (186)",
+     "Вермир (381)"
+    ],
+    "refs": {
+     "8113": "memory",
+     "13315": "levy"
+    },
+    "delta": {
+     "paid": 10,
+     "shortage": -703,
+     "payer": 519,
+     "payee": 186,
+     "before": [
+      29,
+      716
+     ],
+     "after": [
+      19,
+      726
+     ]
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 13317,
+    "year": 6,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Савона (186)",
+     "Вермир (381)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "13316": "gift",
+     "13315": "levy"
+    },
+    "delta": {
+     "justice": 123,
+     "need": 85,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 186,
+     "payee": 381,
+     "before": [
+      726,
+      10633
+     ],
+     "after": [
+      716,
+      10643
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 8113,
+   "year": 4,
+   "kind": "beast_habit",
+   "why": "company",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "8112": "gift",
+    "3749": "place"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 3,
+    "favourite": 186,
+    "attachment": 2,
+    "taste": 1
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 13316,
+    "year": 6,
+    "kind": "beast_gift",
+    "why": "levy",
+    "people": [
+     "Брук (519)",
+     "Савона (186)",
+     "Вермир (381)"
+    ],
+    "refs": {
+     "8113": "memory",
+     "13315": "levy"
+    },
+    "delta": {
+     "paid": 10,
+     "shortage": -703,
+     "payer": 519,
+     "payee": 186,
+     "before": [
+      29,
+      716
+     ],
+     "after": [
+      19,
+      726
+     ]
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 13317,
+    "year": 6,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Савона (186)",
+     "Вермир (381)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "13316": "gift",
+     "13315": "levy"
+    },
+    "delta": {
+     "justice": 123,
+     "need": 85,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 186,
+     "payee": 381,
+     "before": [
+      726,
+      10633
+     ],
+     "after": [
+      716,
+      10643
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 13315,
+   "year": 6,
+   "kind": "beast_levy",
+   "why": "threat",
+   "people": [
+    "Брук (519)",
+    "Вермир (381)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "8113": "memory"
+   },
+   "delta": {
+    "paid": 10,
+    "strength": 21.571499999999997,
+    "defence": 5.55,
+    "payer": 381,
+    "payee": 519,
+    "before": [
+     10643,
+     19
+    ],
+    "after": [
+     10633,
+     29
+    ]
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 13317,
+    "year": 6,
+    "kind": "gift_choice",
+    "why": "return",
+    "people": [
+     "Савона (186)",
+     "Вермир (381)",
+     "Брук (519)"
+    ],
+    "refs": {
+     "13316": "gift",
+     "13315": "levy"
+    },
+    "delta": {
+     "justice": 123,
+     "need": 85,
+     "paid": 10,
+     "stolen": 0,
+     "payer": 186,
+     "payee": 381,
+     "before": [
+      726,
+      10633
+     ],
+     "after": [
+      716,
+      10643
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 1538,
+   "year": 1,
+   "kind": "magic_forge",
+   "why": "forge",
+   "people": [
+    "Ленанд (165)",
+    "Ленанд (165)",
+    "Янена (366)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 165,
+      "owner": 165,
+      "kind": "hand",
+      "name": "",
+      "powers": {
+       "force": 4,
+       "forging": 63
+      },
+      "source": 0,
+      "spent": 0,
+      "wage": 10,
+      "old": "",
+      "paid": 20,
+      "profession": "smith"
+     },
+     {
+      "worker": 265,
+      "owner": 265,
+      "kind": "flame",
+      "name": "огонь",
+      "powers": {
+       "heat": 4,
+       "ward": 1
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 10,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "heat": 4,
+     "ward": 1,
+     "force": 4,
+     "forging": 63
+    },
+    "score": 52,
+    "urgency": 60,
+    "alternatives": {
+     "forge": 52
+    },
+    "price": 50,
+    "quality": 3,
+    "old": "копьё",
+    "purpose": "profession",
+    "client": "warrior",
+    "supplies": 20,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 13569,
+    "year": 6,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Горен (265)",
+     "Горен (265)"
+    ],
+    "refs": {
+     "11319": "need",
+     "10622": "source",
+     "1538": "casting",
+     "7754": "casting",
+     "10013": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 265,
+       "owner": 265,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 10622,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 77,
+     "urgency": 82,
+     "alternatives": {
+      "farm": 77
+     },
+     "price": 0,
+     "gain": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 2474,
+   "year": 2,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Мартин (319)",
+    "Рагнар (317)"
+   ],
+   "refs": {
+    "2473": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "scribe",
+    "job": 17,
+    "trade": "letters",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 317,
+    "effective": 2474
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 13981,
+    "year": 7,
+    "kind": "rust",
+    "why": "scribe",
+    "people": [
+     "Мартин (319)"
+    ],
+    "refs": {
+     "2474": "practice"
+    },
+    "delta": {
+     "last_day": 1080,
+     "missed": 2,
+     "before": 15,
+     "rank": 11
+    },
+    "beast": ""
+   },
+   {
+    "id": 13982,
+    "year": 7,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Мартин (319)"
+    ],
+    "refs": {
+     "13981": "practice"
+    },
+    "delta": {
+     "profession": "scribe",
+     "activity": "переписка грамот",
+     "trade": "letters",
+     "rank": 14,
+     "shifts": 4,
+     "batches": 10,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 64,
+     "sold": 10,
+     "gain": 60,
+     "total": 261
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 14170,
+    "year": 7,
+    "kind": "rust",
+    "why": "miller",
+    "people": [
+     "Русела (170)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 1080,
+     "missed": 2,
+     "before": 71,
+     "rank": 67
+    },
+    "beast": ""
+   },
+   {
+    "id": 14171,
+    "year": 7,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Русела (170)"
+    ],
+    "refs": {
+     "14170": "practice"
+    },
+    "delta": {
+     "profession": "miller",
+     "activity": "помол зерна",
+     "trade": "food",
+     "rank": 70,
+     "shifts": 5,
+     "batches": 11,
+     "rate": 12,
+     "payer_kind": "market",
+     "capacity": 126,
+     "sold": 77,
+     "gain": 132,
+     "total": 391
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 1520,
+   "year": 1,
+   "kind": "accord",
+   "why": "gift",
+   "people": [
+    "Савона (186)",
+    "Брук (519)"
+   ],
+   "refs": {
+    "1519": "offer",
+    "1162": "threat",
+    "559": "wish"
+   },
+   "delta": {
+    "gift": "meal",
+    "need": "meal",
+    "trade": "smith",
+    "species": "troll",
+    "until": 450,
+    "value": 62,
+    "demand": 41,
+    "witness31": 185
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 14316,
+    "year": 7,
+    "kind": "heavy_rest",
+    "why": "meal",
+    "people": [
+     "Брук (519)"
+    ],
+    "refs": {
+     "1520": "meal",
+     "3748": "meal"
+    },
+    "delta": {
+     "weight": 2,
+     "until": 2250
+    },
+    "beast": "troll"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3047,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Реняна (414)",
+    "Реняна (414)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 414,
+      "owner": 414,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 14404,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Реняна (414)",
+     "Реняна (414)"
+    ],
+    "refs": {
+     "3047": "casting",
+     "5104": "casting",
+     "7063": "casting",
+     "9275": "casting",
+     "12007": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 414,
+       "owner": 414,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3049,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Валиса (246)",
+    "Валиса (246)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 246,
+      "owner": 246,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 14407,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Валиса (246)",
+     "Валиса (246)"
+    ],
+    "refs": {
+     "3049": "casting",
+     "5105": "casting",
+     "7065": "casting",
+     "9277": "casting",
+     "12012": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 246,
+       "owner": 246,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 0,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7066,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "feed",
+   "people": [
+    "Лада (292)",
+    "Лада (292)",
+    "Антон (95)"
+   ],
+   "refs": {
+    "6564": "need",
+    "6469": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 292,
+      "owner": 292,
+      "kind": "spring",
+      "name": "чары жизни",
+      "powers": {
+       "life": 3,
+       "growth": 3
+      },
+      "source": 6469,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "life": 3,
+     "growth": 3
+    },
+    "score": 100,
+    "urgency": 105,
+    "alternatives": {
+     "feed": 100,
+     "farm": 74
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 14409,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "feed",
+    "people": [
+     "Лада (292)",
+     "Лада (292)",
+     "Дарела (488)"
+    ],
+    "refs": {
+     "13718": "need",
+     "6469": "source",
+     "7066": "casting",
+     "9279": "casting",
+     "12015": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 292,
+       "owner": 292,
+       "kind": "spring",
+       "name": "чары жизни",
+       "powers": {
+        "life": 3,
+        "growth": 3
+       },
+       "source": 6469,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "life": 3,
+      "growth": 3
+     },
+     "score": 100,
+     "urgency": 105,
+     "alternatives": {
+      "feed": 100,
+      "farm": 71
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3056,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "farm",
+   "people": [
+    "Желом (489)",
+    "Желом (489)"
+   ],
+   "refs": {
+    "2647": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 489,
+      "owner": 489,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 68,
+    "urgency": 73,
+    "alternatives": {
+     "farm": 68,
+     "mine": 32
+    },
+    "price": 0,
+    "gain": 3,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 14411,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "supply",
+    "people": [
+     "Желом (489)",
+     "Желом (489)"
+    ],
+    "refs": {
+     "13723": "need",
+     "3056": "casting",
+     "5109": "casting",
+     "7069": "casting",
+     "9281": "casting",
+     "12017": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 489,
+       "owner": 489,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 0,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 36,
+     "urgency": 42,
+     "alternatives": {
+      "mine": 31,
+      "supply": 36
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 12736,
+   "year": 6,
+   "kind": "beast_habit",
+   "why": "company",
+   "people": [
+    "Аспид (522)",
+    "Рольф (285)"
+   ],
+   "refs": {
+    "12735": "gift",
+    "5716": "place"
+   },
+   "delta": {
+    "species": "basilisk",
+    "visits": 2,
+    "favourite": 285,
+    "attachment": 2,
+    "taste": 4
+   },
+   "beast": "basilisk"
+  },
+  "path": [
+   {
+    "id": 14412,
+    "year": 7,
+    "kind": "beast_gift",
+    "why": "own",
+    "people": [
+     "Аспид (522)",
+     "Рольф (285)"
+    ],
+    "refs": {
+     "12736": "memory",
+     "13718": "need"
+    },
+    "delta": {
+     "paid": 1,
+     "shortage": -509,
+     "payer": 522,
+     "payee": 285,
+     "before": [
+      2,
+      525
+     ],
+     "after": [
+      1,
+      526
+     ]
+    },
+    "beast": "basilisk"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 11930,
+   "year": 6,
+   "kind": "win",
+   "why": "ambush",
+   "people": [
+    "Аспид (522)",
+    "Симон (83)"
+   ],
+   "refs": {
+    "11928": "contest",
+    "2312": "training",
+    "7794": "injury",
+    "11929": "support"
+   },
+   "delta": {
+    "left": 16.093,
+    "right": 20.078275,
+    "probability": 0.39114353038516303,
+    "roll": 0.32528557681614767,
+    "attacker": 522,
+    "winner": 522,
+    "hits": [
+     {
+      "actor": 522,
+      "target": 83,
+      "damage": "magic",
+      "attack": 16.443,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0.35,
+      "net": 16.093
+     },
+     {
+      "actor": 83,
+      "target": 522,
+      "damage": "physical",
+      "attack": 2.05,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 2.05
+     },
+     {
+      "actor": 519,
+      "target": 522,
+      "damage": "physical",
+      "attack": 21.571499999999997,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 21.571499999999997
+     }
+    ],
+    "wild": {
+     "species": "basilisk",
+     "level": 1,
+     "qualified": false,
+     "team": [
+      519
+     ],
+     "training": 0,
+     "multiplier": 0.8500000000000001
+    }
+   },
+   "beast": "basilisk"
+  },
+  "path": [
+   {
+    "id": 14415,
+    "year": 7,
+    "kind": "risk",
+    "why": "join",
+    "people": [
+     "Симон (83)",
+     "Брук (519)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "14380": "motive",
+     "11930": "quirk_reason"
+    },
+    "delta": {
+     "own": 1.74,
+     "support": 5.87,
+     "enemy": 21.43,
+     "expected": 0.11733,
+     "threshold": 0.528,
+     "accept": false,
+     "fear": "creature",
+     "afraid": true,
+     "cause": "survival",
+     "stake": "family",
+     "rumour": false,
+     "proud": false,
+     "experience": 2,
+     "uncertainty": 0.1734,
+     "team": [
+      81
+     ],
+     "trade": "food",
+     "intellect": 5,
+     "basis": "sight",
+     "relation_source": 9960,
+     "trust_shift": 0.09,
+     "quirk_limit": 0.388,
+     "quirk": "omen",
+     "quirk_reason": 11930,
+     "audience": 0,
+     "quirk_changed": true,
+     "without_quirk": true
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 1158,
+   "year": 1,
+   "kind": "practice",
+   "why": "forging",
+   "people": [
+    "Тирен (185)"
+   ],
+   "refs": {},
+   "delta": {
+    "rank": 51,
+    "shifts": 1,
+    "trade": "forging"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 14724,
+    "year": 7,
+    "kind": "rust",
+    "why": "armorer",
+    "people": [
+     "Тирен (185)"
+    ],
+    "refs": {
+     "1158": "practice"
+    },
+    "delta": {
+     "last_day": 1096,
+     "missed": 2,
+     "before": 60,
+     "rank": 56
+    },
+    "beast": ""
+   },
+   {
+    "id": 14725,
+    "year": 7,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Тирен (185)"
+    ],
+    "refs": {
+     "14724": "practice"
+    },
+    "delta": {
+     "profession": "armorer",
+     "activity": "ковка доспехов",
+     "trade": "forging",
+     "rank": 59,
+     "shifts": 5,
+     "batches": 12,
+     "rate": 10,
+     "payer_kind": "market",
+     "capacity": 102,
+     "sold": 24,
+     "gain": 120,
+     "total": 793
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 11930,
+   "year": 6,
+   "kind": "win",
+   "why": "ambush",
+   "people": [
+    "Аспид (522)",
+    "Симон (83)"
+   ],
+   "refs": {
+    "11928": "contest",
+    "2312": "training",
+    "7794": "injury",
+    "11929": "support"
+   },
+   "delta": {
+    "left": 16.093,
+    "right": 20.078275,
+    "probability": 0.39114353038516303,
+    "roll": 0.32528557681614767,
+    "attacker": 522,
+    "winner": 522,
+    "hits": [
+     {
+      "actor": 522,
+      "target": 83,
+      "damage": "magic",
+      "attack": 16.443,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0.35,
+      "net": 16.093
+     },
+     {
+      "actor": 83,
+      "target": 522,
+      "damage": "physical",
+      "attack": 2.05,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 2.05
+     },
+     {
+      "actor": 519,
+      "target": 522,
+      "damage": "physical",
+      "attack": 21.571499999999997,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 21.571499999999997
+     }
+    ],
+    "wild": {
+     "species": "basilisk",
+     "level": 1,
+     "qualified": false,
+     "team": [
+      519
+     ],
+     "training": 0,
+     "multiplier": 0.8500000000000001
+    }
+   },
+   "beast": "basilisk"
+  },
+  "path": [
+   {
+    "id": 14921,
+    "year": 7,
+    "kind": "risk",
+    "why": "join",
+    "people": [
+     "Симон (83)",
+     "Брук (519)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "14914": "motive",
+     "11930": "quirk_reason",
+     "14415": "same_quirk"
+    },
+    "delta": {
+     "own": 1.74,
+     "support": 5.87,
+     "enemy": 21.43,
+     "expected": 0.08932,
+     "threshold": 0.528,
+     "accept": false,
+     "fear": "creature",
+     "afraid": true,
+     "cause": "survival",
+     "stake": "family",
+     "rumour": false,
+     "proud": false,
+     "experience": 2,
+     "uncertainty": 0.1734,
+     "team": [
+      81
+     ],
+     "trade": "food",
+     "intellect": 5,
+     "basis": "sight",
+     "relation_source": 9960,
+     "trust_shift": 0.09,
+     "quirk_limit": 0.388,
+     "quirk": "omen",
+     "quirk_reason": 11930,
+     "audience": 0,
+     "quirk_changed": true,
+     "without_quirk": true
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "error",
+  "reason": {
+   "id": 15013,
+   "year": 7,
+   "kind": "deed_belief",
+   "why": "offer",
+   "people": [
+    "Эмма (84)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "15008": "evidence"
+   },
+   "delta": {
+    "fact": 15008,
+    "topic": "offer",
+    "claimed_win": false,
+    "true_actor": 186,
+    "true_win": true,
+    "mistaken": true,
+    "trust": 7,
+    "doubt": 9
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 15014,
+    "year": 7,
+    "kind": "belief_action",
+    "why": "rebuke",
+    "people": [
+     "Эмма (84)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "15013": "belief"
+    },
+    "delta": {
+     "paid": 0,
+     "topic": "offer",
+     "mistaken": true,
+     "earlier_injury": 3751
+    },
+    "beast": ""
+   },
+   {
+    "id": 15015,
+    "year": 7,
+    "kind": "seek_proof",
+    "why": "offer",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)"
+    ],
+    "refs": {
+     "15013": "belief",
+     "15014": "action"
+    },
+    "delta": {
+     "fact": 15008
+    },
+    "beast": ""
+   },
+   {
+    "id": 15134,
+    "year": 7,
+    "kind": "present_proof",
+    "why": "accord",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)",
+     "Тирен (185)"
+    ],
+    "refs": {
+     "15015": "inquiry",
+     "15011": "testimony"
+    },
+    "delta": {
+     "fact": 15008,
+     "credit": 186,
+     "win": true,
+     "disputed": true
+    },
+    "beast": ""
+   },
+   {
+    "id": 15135,
+    "year": 7,
+    "kind": "reconsider_deed",
+    "why": "conceal",
+    "people": [
+     "Эмма (84)",
+     "Савона (186)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "15013": "belief",
+     "15134": "evidence",
+     "15014": "action",
+     "15118": "audience"
+    },
+    "delta": {
+     "topic": "offer",
+     "fact": 15008,
+     "acted": true,
+     "accepted": true,
+     "paid": 0,
+     "mistaken": true,
+     "corrected": true,
+     "quirk": "",
+     "quirk_changed": false,
+     "without_quirk": "",
+     "claimed_win": true,
+     "credit": 186,
+     "admission_cost": 8,
+     "public_count": 1,
+     "sunk": 0,
+     "loss_changed": false
+    },
+    "beast": ""
+   },
+   {
+    "id": 15136,
+    "year": 7,
+    "kind": "request_hearing",
+    "why": "slander",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "15134": "evidence",
+     "15135": "reply"
+    },
+    "delta": {},
+    "beast": ""
+   },
+   {
+    "id": 15137,
+    "year": 7,
+    "kind": "defamation_verdict",
+    "why": "damages",
+    "people": [
+     "Оскар (81)",
+     "Савона (186)",
+     "Эмма (84)"
+    ],
+    "refs": {
+     "15136": "petition",
+     "15014": "action"
+    },
+    "delta": {
+     "paid": 1,
+     "payer": 84,
+     "payee": 186,
+     "before": [
+      380,
+      873
+     ],
+     "after": [
+      379,
+      874
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "error",
+  "reason": {
+   "id": 15058,
+   "year": 7,
+   "kind": "deed_belief",
+   "why": "song",
+   "people": [
+    "Егор (289)",
+    "Карен (161)",
+    "Брана (490)"
+   ],
+   "refs": {
+    "15057": "evidence"
+   },
+   "delta": {
+    "fact": 10955,
+    "topic": "song",
+    "claimed_win": false,
+    "true_actor": 161,
+    "true_win": true,
+    "mistaken": true
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 15059,
+    "year": 7,
+    "kind": "belief_action",
+    "why": "rebuke",
+    "people": [
+     "Егор (289)",
+     "Карен (161)"
+    ],
+    "refs": {
+     "15058": "belief"
+    },
+    "delta": {
+     "paid": 0,
+     "topic": "song",
+     "mistaken": true,
+     "earlier_injury": 0
+    },
+    "beast": ""
+   },
+   {
+    "id": 15060,
+    "year": 7,
+    "kind": "seek_proof",
+    "why": "song",
+    "people": [
+     "Карен (161)",
+     "Егор (289)"
+    ],
+    "refs": {
+     "15058": "belief",
+     "15059": "action"
+    },
+    "delta": {
+     "fact": 10955
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 6304,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "preserve",
+   "people": [
+    "Вариса (452)",
+    "Вариса (452)"
+   ],
+   "refs": {
+    "4635": "need",
+    "2579": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 452,
+      "owner": 452,
+      "kind": "rime",
+      "name": "холод",
+      "powers": {
+       "cold": 4,
+       "ward": 1
+      },
+      "source": 2579,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "cold": 4,
+     "ward": 1
+    },
+    "score": 33,
+    "urgency": 38,
+    "alternatives": {
+     "preserve": 33
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 15724,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "preserve",
+    "people": [
+     "Вариса (452)",
+     "Вариса (452)"
+    ],
+    "refs": {
+     "13707": "need",
+     "2579": "source",
+     "6304": "casting",
+     "8516": "casting",
+     "11059": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 452,
+       "owner": 452,
+       "kind": "rime",
+       "name": "холод",
+       "powers": {
+        "cold": 4,
+        "ward": 1
+       },
+       "source": 2579,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "cold": 4,
+      "ward": 1
+     },
+     "score": 33,
+     "urgency": 38,
+     "alternatives": {
+      "preserve": 33
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7754,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "guard",
+   "people": [
+    "Горен (265)",
+    "Горен (265)",
+    "Ивар (61)"
+   ],
+   "refs": {
+    "1566": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 265,
+      "owner": 265,
+      "kind": "flame",
+      "name": "огонь",
+      "powers": {
+       "heat": 4,
+       "ward": 1
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "heat": 4,
+     "ward": 1
+    },
+    "score": 92,
+    "urgency": 90,
+    "alternatives": {
+     "guard": 92
+    },
+    "price": 0,
+    "bonus": 2,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 15726,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Горен (265)",
+     "Горен (265)"
+    ],
+    "refs": {
+     "13709": "need",
+     "10622": "source",
+     "7754": "casting",
+     "10013": "casting",
+     "13569": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 265,
+       "owner": 265,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 10622,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 81,
+     "urgency": 86,
+     "alternatives": {
+      "farm": 81
+     },
+     "price": 0,
+     "gain": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 3057,
+   "year": 2,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Желиса (492)",
+    "Желиса (492)"
+   ],
+   "refs": {
+    "2597": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 492,
+      "owner": 492,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 2597,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 60,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 60
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 15727,
+    "year": 7,
+    "kind": "magic_work",
+    "why": "guard",
+    "people": [
+     "Желиса (492)",
+     "Желиса (492)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "12805": "need",
+     "2597": "source",
+     "3057": "casting",
+     "5108": "casting",
+     "7068": "casting",
+     "9280": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 492,
+       "owner": 492,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 2597,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 89,
+     "urgency": 90,
+     "alternatives": {
+      "farm": 70,
+      "guard": 89
+     },
+     "price": 0,
+     "bonus": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 2440,
+   "year": 2,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Гык (275)",
+    "Рута (274)"
+   ],
+   "refs": {
+    "2439": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "potter",
+    "job": 13,
+    "trade": "pottery",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 274,
+    "effective": 2440
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16019,
+    "year": 8,
+    "kind": "rust",
+    "why": "potter",
+    "people": [
+     "Гык (275)"
+    ],
+    "refs": {
+     "2440": "practice"
+    },
+    "delta": {
+     "last_day": 1440,
+     "missed": 2,
+     "before": 20,
+     "rank": 16
+    },
+    "beast": ""
+   },
+   {
+    "id": 16020,
+    "year": 8,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Гык (275)"
+    ],
+    "refs": {
+     "16019": "practice"
+    },
+    "delta": {
+     "profession": "potter",
+     "activity": "глиняная посуда",
+     "trade": "pottery",
+     "rank": 20,
+     "shifts": 5,
+     "batches": 10,
+     "rate": 7,
+     "payer_kind": "market",
+     "capacity": 128,
+     "sold": 10,
+     "gain": 70,
+     "total": 221
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 16060,
+    "year": 8,
+    "kind": "rust",
+    "why": "herbalist",
+    "people": [
+     "Галанд (177)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 1440,
+     "missed": 2,
+     "before": 69,
+     "rank": 65
+    },
+    "beast": ""
+   },
+   {
+    "id": 16061,
+    "year": 8,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Галанд (177)"
+    ],
+    "refs": {
+     "16060": "practice"
+    },
+    "delta": {
+     "profession": "herbalist",
+     "activity": "лекарственные травы",
+     "trade": "medicine",
+     "rank": 67,
+     "shifts": 5,
+     "batches": 10,
+     "rate": 11,
+     "payer_kind": "market",
+     "capacity": 128,
+     "sold": 10,
+     "gain": 110,
+     "total": 924
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 4593,
+   "year": 3,
+   "kind": "profession",
+   "why": "dubbing",
+   "people": [
+    "Станон (423)"
+   ],
+   "refs": {
+    "2555": "former",
+    "4592": "cause"
+   },
+   "delta": {
+    "old": "guard",
+    "new": "knight",
+    "job": 20,
+    "trade": "guard",
+    "rank": 5,
+    "old_rank": 8,
+    "teacher": 0,
+    "effective": 4593
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16119,
+    "year": 8,
+    "kind": "rust",
+    "why": "knight",
+    "people": [
+     "Станон (423)"
+    ],
+    "refs": {
+     "4593": "practice"
+    },
+    "delta": {
+     "last_day": 1080,
+     "missed": 3,
+     "before": 10,
+     "rank": 5
+    },
+    "beast": ""
+   },
+   {
+    "id": 16120,
+    "year": 8,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Станон (423)"
+    ],
+    "refs": {
+     "16119": "practice"
+    },
+    "delta": {
+     "profession": "knight",
+     "activity": "охрана дорог",
+     "trade": "guard",
+     "rank": 8,
+     "shifts": 3,
+     "batches": 12,
+     "rate": 5,
+     "payer_kind": "market",
+     "capacity": 88,
+     "sold": 24,
+     "gain": 60,
+     "total": 308
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 16162,
+    "year": 8,
+    "kind": "rust",
+    "why": "tailor",
+    "people": [
+     "Малона (462)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 1440,
+     "missed": 2,
+     "before": 63,
+     "rank": 59
+    },
+    "beast": ""
+   },
+   {
+    "id": 16163,
+    "year": 8,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Малона (462)"
+    ],
+    "refs": {
+     "16162": "practice"
+    },
+    "delta": {
+     "profession": "tailor",
+     "activity": "пошив одежды",
+     "trade": "cloth",
+     "rank": 62,
+     "shifts": 6,
+     "batches": 10,
+     "rate": 11,
+     "payer_kind": "market",
+     "capacity": 128,
+     "sold": 30,
+     "gain": 110,
+     "total": 193
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": null,
+  "path": [
+   {
+    "id": 16250,
+    "year": 8,
+    "kind": "rust",
+    "why": "herbalist",
+    "people": [
+     "Кела (422)"
+    ],
+    "refs": {},
+    "delta": {
+     "last_day": 1080,
+     "missed": 3,
+     "before": 70,
+     "rank": 64
+    },
+    "beast": ""
+   },
+   {
+    "id": 16251,
+    "year": 8,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Кела (422)"
+    ],
+    "refs": {
+     "16250": "practice"
+    },
+    "delta": {
+     "profession": "herbalist",
+     "activity": "лекарственные травы",
+     "trade": "medicine",
+     "rank": 67,
+     "shifts": 5,
+     "batches": 8,
+     "rate": 11,
+     "payer_kind": "market",
+     "capacity": 88,
+     "sold": 88,
+     "gain": 88,
+     "total": 774
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 12706,
+   "year": 6,
+   "kind": "practice",
+   "why": "forging",
+   "people": [
+    "Инга (10)"
+   ],
+   "refs": {},
+   "delta": {
+    "rank": 76,
+    "shifts": 6,
+    "trade": "forging"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16435,
+    "year": 8,
+    "kind": "proud_order",
+    "why": "tool",
+    "people": [
+     "Харида (212)",
+     "Инга (10)",
+     "Гык (9)"
+    ],
+    "refs": {
+     "12706": "practice",
+     "14038": "trade"
+    },
+    "delta": {
+     "quirk": "vanity",
+     "quirk_changed": true,
+     "without_quirk": 2,
+     "quality": 3,
+     "item": "перо",
+     "price": 200,
+     "ordinary": 100
+    },
+    "beast": ""
+   },
+   {
+    "id": 16436,
+    "year": 8,
+    "kind": "outfit",
+    "why": "equipment",
+    "people": [
+     "Инга (10)",
+     "Харида (212)"
+    ],
+    "refs": {
+     "12706": "practice",
+     "14038": "need",
+     "16435": "order"
+    },
+    "delta": {
+     "price": 200,
+     "slot": "tool",
+     "item": "перо",
+     "quality": 3,
+     "wage": 100,
+     "supplies": 100,
+     "maker": "smith",
+     "purpose": "tool",
+     "client": "scribe"
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 9239,
+   "year": 5,
+   "kind": "beast_habit",
+   "why": "nest",
+   "people": [
+    "Ива (525)",
+    "Мира (298)"
+   ],
+   "refs": {
+    "9238": "gift",
+    "601": "place"
+   },
+   "delta": {
+    "species": "dryad",
+    "visits": 2,
+    "favourite": 298,
+    "attachment": 2,
+    "taste": 4
+   },
+   "beast": "dryad"
+  },
+  "path": [
+   {
+    "id": 16463,
+    "year": 8,
+    "kind": "creature_wish",
+    "why": "company",
+    "people": [
+     "Ива (525)"
+    ],
+    "refs": {
+     "9238": "last_gift",
+     "9239": "memory"
+    },
+    "delta": {
+     "species": "dryad",
+     "habit": true,
+     "baseline": "nest",
+     "favourite": 298
+    },
+    "beast": "dryad"
+   },
+   {
+    "id": 26884,
+    "year": 13,
+    "kind": "beast_offer",
+    "why": "accord",
+    "people": [
+     "Мира (298)",
+     "Ива (525)"
+    ],
+    "refs": {
+     "16463": "wish",
+     "9238": "friend"
+    },
+    "delta": {
+     "gift": "company",
+     "paid": 1,
+     "trade": "weaver",
+     "skill": 83,
+     "need": "company"
+    },
+    "beast": ""
+   },
+   {
+    "id": 26886,
+    "year": 13,
+    "kind": "accord",
+    "why": "accord",
+    "people": [
+     "Мира (298)",
+     "Ива (525)"
+    ],
+    "refs": {
+     "26884": "offer",
+     "16463": "wish",
+     "26885": "judgement"
+    },
+    "delta": {
+     "gift": "company",
+     "need": "company",
+     "trade": "weaver",
+     "species": "dryad",
+     "until": 5040,
+     "value": 94,
+     "demand": 54,
+     "witness31": 300
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 5104,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Реняна (414)",
+    "Реняна (414)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 414,
+      "owner": 414,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16539,
+    "year": 8,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Реняна (414)",
+     "Реняна (414)"
+    ],
+    "refs": {
+     "14697": "source",
+     "5104": "casting",
+     "7063": "casting",
+     "9275": "casting",
+     "12007": "casting",
+     "14404": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 414,
+       "owner": 414,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 14697,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 5105,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Валиса (246)",
+    "Валиса (246)"
+   ],
+   "refs": {},
+   "delta": {
+    "team": [
+     {
+      "worker": 246,
+      "owner": 246,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": "",
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16542,
+    "year": 8,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Валиса (246)",
+     "Валиса (246)"
+    ],
+    "refs": {
+     "14992": "source",
+     "5105": "casting",
+     "7065": "casting",
+     "9277": "casting",
+     "12012": "casting",
+     "14407": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 246,
+       "owner": 246,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 14992,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 6001,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "guard",
+   "people": [
+    "Курт (267)",
+    "Курт (267)",
+    "Ивар (61)"
+   ],
+   "refs": {
+    "1566": "need",
+    "2434": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 267,
+      "owner": 267,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 2434,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 93,
+    "urgency": 90,
+    "alternatives": {
+     "guard": 93
+    },
+    "price": 0,
+    "bonus": 3,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16543,
+    "year": 8,
+    "kind": "magic_work",
+    "why": "supply",
+    "people": [
+     "Курт (267)",
+     "Курт (267)"
+    ],
+    "refs": {
+     "15858": "need",
+     "2434": "source",
+     "6001": "casting",
+     "8518": "casting",
+     "11061": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 267,
+       "owner": 267,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 2434,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 37,
+     "urgency": 42,
+     "alternatives": {
+      "supply": 37
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 10997,
+   "year": 5,
+   "kind": "beast_habit",
+   "why": "fame",
+   "people": [
+    "Гром (501)",
+    "Мирон (13)"
+   ],
+   "refs": {
+    "10996": "gift",
+    "4398": "place"
+   },
+   "delta": {
+    "species": "hoard",
+    "visits": 2,
+    "favourite": 13,
+    "attachment": 2,
+    "taste": 4
+   },
+   "beast": "hoard"
+  },
+  "path": [
+   {
+    "id": 16545,
+    "year": 8,
+    "kind": "beast_follow",
+    "why": "departure",
+    "people": [
+     "Гром (501)",
+     "Мирон (13)"
+    ],
+    "refs": {
+     "10997": "memory",
+     "16523": "trail"
+    },
+    "delta": {
+     "dest": 7,
+     "days": 1,
+     "species": "hoard"
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 16546,
+    "year": 8,
+    "kind": "depart",
+    "why": "follow_friend",
+    "people": [
+     "Гром (501)",
+     "Мирон (13)"
+    ],
+    "refs": {
+     "16545": "purpose"
+    },
+    "delta": {
+     "lot": 0,
+     "dest": 7,
+     "mode": "flight",
+     "route": [
+      3,
+      7
+     ],
+     "estimate": 1,
+     "paid": 0,
+     "subsidy": 0
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 16673,
+    "year": 8,
+    "kind": "leg",
+    "why": "follow_friend",
+    "people": [
+     "Гром (501)"
+    ],
+    "refs": {
+     "16546": "road"
+    },
+    "delta": {
+     "journey": 16546,
+     "origin": 3,
+     "days": 1
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 16674,
+    "year": 8,
+    "kind": "arrive",
+    "why": "follow_friend",
+    "people": [
+     "Гром (501)"
+    ],
+    "refs": {
+     "16673": "road"
+    },
+    "delta": {
+     "journey": 16546,
+     "dest": 7,
+     "days": 1,
+     "reason": ""
+    },
+    "beast": "hoard"
+   },
+   {
+    "id": 16675,
+    "year": 8,
+    "kind": "beast_miss",
+    "why": "gone",
+    "people": [
+     "Гром (501)",
+     "Мирон (13)"
+    ],
+    "refs": {
+     "16546": "journey",
+     "16674": "arrival"
+    },
+    "delta": {
+     "dest": 7
+    },
+    "beast": "hoard"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "character",
+  "reason": {
+   "id": 664,
+   "year": 1,
+   "kind": "win",
+   "why": "duel",
+   "people": [
+    "Зоя (98)",
+    "Мира (298)"
+   ],
+   "refs": {
+    "663": "contest"
+   },
+   "delta": {
+    "left": 9.692857142857143,
+    "right": 1.4852500000000002,
+    "probability": 0.95,
+    "roll": 0.8127044681286552,
+    "attacker": 98,
+    "winner": 98,
+    "hits": [
+     {
+      "actor": 98,
+      "target": 298,
+      "damage": "physical",
+      "attack": 10.042857142857143,
+      "lot": 0,
+      "weapon": "лук",
+      "quality": 1,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0.35,
+      "net": 9.692857142857143
+     },
+     {
+      "actor": 298,
+      "target": 98,
+      "damage": "physical",
+      "attack": 1.6500000000000001,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "мантия",
+      "defense": 1,
+      "resist": 0.015,
+      "block": 0.13999999999999999,
+      "net": 1.4852500000000002
+     }
+    ]
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 16990,
+    "year": 8,
+    "kind": "reconsider_offer",
+    "why": "serve",
+    "people": [
+     "Мира (298)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "1566": "motive",
+     "12936": "heard",
+     "16989": "arrival",
+     "664": "quirk_reason"
+    },
+    "delta": {
+     "quirk": "omen",
+     "quirk_changed": true,
+     "without_quirk": "serve",
+     "quirk_reason": 664
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 5109,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "supply",
+   "people": [
+    "Желом (489)",
+    "Желом (489)"
+   ],
+   "refs": {
+    "4654": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 489,
+      "owner": 489,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 37,
+    "urgency": 42,
+    "alternatives": {
+     "mine": 32,
+     "supply": 37
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 17229,
+    "year": 8,
+    "kind": "magic_work",
+    "why": "guard",
+    "people": [
+     "Желом (489)",
+     "Желом (489)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "12805": "need",
+     "5109": "casting",
+     "7069": "casting",
+     "9281": "casting",
+     "12017": "casting",
+     "14411": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 489,
+       "owner": 489,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 0,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 91,
+     "urgency": 90,
+     "alternatives": {
+      "guard": 91
+     },
+     "price": 0,
+     "bonus": 3,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "custom",
+  "reason": {
+   "id": 11001,
+   "year": 5,
+   "kind": "custom_adopt",
+   "why": "craft",
+   "people": [
+    "Вермир (115)",
+    "Мирон (13)"
+   ],
+   "refs": {
+    "4401": "precedent",
+    "11000": "example"
+   },
+   "delta": {
+    "need": "fame",
+    "profession": "singer",
+    "supporters": [
+     115,
+     13,
+     213,
+     214,
+     313,
+     413,
+     414
+    ]
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 17845,
+    "year": 8,
+    "kind": "custom_share",
+    "why": "craft",
+    "people": [
+     "Вермир (115)",
+     "Мирон (13)",
+     "Гром (501)"
+    ],
+    "refs": {
+     "11001": "custom",
+     "17841": "accord"
+    },
+    "delta": {
+     "paid": 1,
+     "origin_known": true,
+     "outcome_known": true,
+     "payer": 115,
+     "payee": 13,
+     "before": [
+      313,
+      596
+     ],
+     "after": [
+      312,
+      597
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 6304,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "preserve",
+   "people": [
+    "Вариса (452)",
+    "Вариса (452)"
+   ],
+   "refs": {
+    "4635": "need",
+    "2579": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 452,
+      "owner": 452,
+      "kind": "rime",
+      "name": "холод",
+      "powers": {
+       "cold": 4,
+       "ward": 1
+      },
+      "source": 2579,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "cold": 4,
+     "ward": 1
+    },
+    "score": 33,
+    "urgency": 38,
+    "alternatives": {
+     "preserve": 33
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 17903,
+    "year": 8,
+    "kind": "magic_work",
+    "why": "preserve",
+    "people": [
+     "Вариса (452)",
+     "Вариса (452)"
+    ],
+    "refs": {
+     "15856": "need",
+     "2579": "source",
+     "6304": "casting",
+     "8516": "casting",
+     "11059": "casting",
+     "15724": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 452,
+       "owner": 452,
+       "kind": "rime",
+       "name": "холод",
+       "powers": {
+        "cold": 4,
+        "ward": 1
+       },
+       "source": 2579,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2
+      }
+     ],
+     "powers": {
+      "cold": 4,
+      "ward": 1
+     },
+     "score": 32,
+     "urgency": 38,
+     "alternatives": {
+      "preserve": 32
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   },
+   {
+    "id": 17904,
+    "year": 8,
+    "kind": "custom_adopt",
+    "why": "school",
+    "people": [
+     "Станон (157)",
+     "Эрена (458)"
+    ],
+    "refs": {
+     "15724": "precedent",
+     "17903": "example"
+    },
+    "delta": {
+     "need": "mage",
+     "profession": "mage",
+     "supporters": [
+      157,
+      458
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 5108,
+   "year": 3,
+   "kind": "magic_work",
+   "why": "guard",
+   "people": [
+    "Желиса (492)",
+    "Желиса (492)",
+    "Оскар (81)"
+   ],
+   "refs": {
+    "1566": "need",
+    "2597": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 492,
+      "owner": 492,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 2597,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 90,
+    "urgency": 90,
+    "alternatives": {
+     "farm": 71,
+     "guard": 90
+    },
+    "price": 0,
+    "bonus": 5,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 17906,
+    "year": 8,
+    "kind": "magic_work",
+    "why": "guard",
+    "people": [
+     "Желиса (492)",
+     "Желиса (492)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "12805": "need",
+     "2597": "source",
+     "5108": "casting",
+     "7068": "casting",
+     "9280": "casting",
+     "15727": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 492,
+       "owner": 492,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 2597,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 89,
+     "urgency": 90,
+     "alternatives": {
+      "guard": 89
+     },
+     "price": 0,
+     "bonus": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 8317,
+   "year": 4,
+   "kind": "profession",
+   "why": "pact",
+   "people": [
+    "Алла (284)",
+    "Астар (524)"
+   ],
+   "refs": {
+    "2449": "former",
+    "8316": "cause"
+   },
+   "delta": {
+    "old": "potter",
+    "new": "necromancer",
+    "job": 31,
+    "trade": "necromancy",
+    "rank": 5,
+    "old_rank": 15,
+    "teacher": 524,
+    "effective": 8317
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18219,
+    "year": 9,
+    "kind": "rust",
+    "why": "necromancer",
+    "people": [
+     "Алла (284)"
+    ],
+    "refs": {
+     "8317": "practice"
+    },
+    "delta": {
+     "last_day": 1800,
+     "missed": 2,
+     "before": 7,
+     "rank": 5
+    },
+    "beast": ""
+   },
+   {
+    "id": 18220,
+    "year": 9,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Алла (284)"
+    ],
+    "refs": {
+     "18219": "practice"
+    },
+    "delta": {
+     "profession": "necromancer",
+     "activity": "погребальный обряд",
+     "trade": "necromancy",
+     "rank": 7,
+     "shifts": 2,
+     "batches": 6,
+     "rate": 5,
+     "payer_kind": "market",
+     "capacity": 34,
+     "sold": 6,
+     "gain": 30,
+     "total": 225
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 11596,
+   "year": 6,
+   "kind": "rust",
+   "why": "tracker",
+   "people": [
+    "Дарина (76)"
+   ],
+   "refs": {
+    "4508": "practice"
+   },
+   "delta": {
+    "last_day": 720,
+    "missed": 2,
+    "before": 10,
+    "rank": 6
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18352,
+    "year": 9,
+    "kind": "rust",
+    "why": "tracker",
+    "people": [
+     "Дарина (76)"
+    ],
+    "refs": {
+     "11596": "practice"
+    },
+    "delta": {
+     "last_day": 1800,
+     "missed": 2,
+     "before": 10,
+     "rank": 6
+    },
+    "beast": ""
+   },
+   {
+    "id": 18353,
+    "year": 9,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Дарина (76)"
+    ],
+    "refs": {
+     "18352": "practice"
+    },
+    "delta": {
+     "profession": "tracker",
+     "activity": "поиск следов",
+     "trade": "scout",
+     "rank": 10,
+     "shifts": 3,
+     "batches": 10,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 138,
+     "sold": 20,
+     "gain": 60,
+     "total": 379
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 8658,
+   "year": 5,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Тирона (380)",
+    "Яков (277)"
+   ],
+   "refs": {
+    "8657": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "tracker",
+    "job": 29,
+    "trade": "scout",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 277,
+    "effective": 8658
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18580,
+    "year": 9,
+    "kind": "rust",
+    "why": "tracker",
+    "people": [
+     "Тирона (380)"
+    ],
+    "refs": {
+     "8658": "practice"
+    },
+    "delta": {
+     "last_day": 1800,
+     "missed": 2,
+     "before": 11,
+     "rank": 7
+    },
+    "beast": ""
+   },
+   {
+    "id": 18581,
+    "year": 9,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Тирона (380)"
+    ],
+    "refs": {
+     "18580": "practice"
+    },
+    "delta": {
+     "profession": "tracker",
+     "activity": "поиск следов",
+     "trade": "scout",
+     "rank": 9,
+     "shifts": 3,
+     "batches": 10,
+     "rate": 5,
+     "payer_kind": "market",
+     "capacity": 138,
+     "sold": 40,
+     "gain": 50,
+     "total": 105
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7063,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Реняна (414)",
+    "Реняна (414)"
+   ],
+   "refs": {
+    "627": "casting",
+    "3047": "casting",
+    "5104": "casting"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 414,
+      "owner": 414,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 11,
+      "wage": 0,
+      "old": "",
+      "extra": 1,
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18795,
+    "year": 9,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Реняна (414)",
+     "Реняна (414)"
+    ],
+    "refs": {
+     "14697": "source",
+     "7063": "casting",
+     "9275": "casting",
+     "12007": "casting",
+     "14404": "casting",
+     "16539": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 414,
+       "owner": 414,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 14697,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7065,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "mine",
+   "people": [
+    "Валиса (246)",
+    "Валиса (246)"
+   ],
+   "refs": {
+    "628": "casting",
+    "3049": "casting",
+    "5105": "casting"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 246,
+      "owner": 246,
+      "kind": "force",
+      "name": "чары силы",
+      "powers": {
+       "force": 5
+      },
+      "source": 0,
+      "spent": 11,
+      "wage": 0,
+      "old": "",
+      "extra": 1,
+      "paid": 20,
+      "profession": "mage"
+     }
+    ],
+    "powers": {
+     "force": 5
+    },
+    "score": 42,
+    "urgency": 47,
+    "alternatives": {
+     "mine": 42
+    },
+    "price": 20,
+    "fine": false,
+    "supplies": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18800,
+    "year": 9,
+    "kind": "magic_work",
+    "why": "mine",
+    "people": [
+     "Валиса (246)",
+     "Валиса (246)"
+    ],
+    "refs": {
+     "14992": "source",
+     "7065": "casting",
+     "9277": "casting",
+     "12012": "casting",
+     "14407": "casting",
+     "16542": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 246,
+       "owner": 246,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 14992,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3,
+       "paid": 20,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 41,
+     "urgency": 47,
+     "alternatives": {
+      "mine": 41
+     },
+     "price": 20,
+     "fine": false,
+     "supplies": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 9278,
+   "year": 5,
+   "kind": "magic_work",
+   "why": "feed",
+   "people": [
+    "Соня (280)",
+    "Соня (280)",
+    "Ленман (375)"
+   ],
+   "refs": {
+    "8704": "need",
+    "6465": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 280,
+      "owner": 280,
+      "kind": "spring",
+      "name": "чары жизни",
+      "powers": {
+       "life": 3,
+       "growth": 3
+      },
+      "source": 6465,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "life": 3,
+     "growth": 3
+    },
+    "score": 100,
+    "urgency": 105,
+    "alternatives": {
+     "feed": 100,
+     "farm": 70
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18801,
+    "year": 9,
+    "kind": "magic_work",
+    "why": "feed",
+    "people": [
+     "Соня (280)",
+     "Соня (280)",
+     "Тирора (468)"
+    ],
+    "refs": {
+     "18072": "need",
+     "6465": "source",
+     "9278": "casting",
+     "12014": "casting",
+     "14408": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 280,
+       "owner": 280,
+       "kind": "spring",
+       "name": "чары жизни",
+       "powers": {
+        "life": 3,
+        "growth": 3
+       },
+       "source": 6465,
+       "spent": 11,
+       "wage": 0,
+       "old": "",
+       "extra": 1
+      }
+     ],
+     "powers": {
+      "life": 3,
+      "growth": 3
+     },
+     "score": 100,
+     "urgency": 105,
+     "alternatives": {
+      "feed": 100,
+      "farm": 70
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7754,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "guard",
+   "people": [
+    "Горен (265)",
+    "Горен (265)",
+    "Ивар (61)"
+   ],
+   "refs": {
+    "1566": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 265,
+      "owner": 265,
+      "kind": "flame",
+      "name": "огонь",
+      "powers": {
+       "heat": 4,
+       "ward": 1
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "heat": 4,
+     "ward": 1
+    },
+    "score": 92,
+    "urgency": 90,
+    "alternatives": {
+     "guard": 92
+    },
+    "price": 0,
+    "bonus": 2,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18802,
+    "year": 9,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Горен (265)",
+     "Горен (265)"
+    ],
+    "refs": {
+     "18072": "need",
+     "10622": "source",
+     "7754": "casting",
+     "10013": "casting",
+     "13569": "casting",
+     "15726": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 265,
+       "owner": 265,
+       "kind": "force",
+       "name": "чары силы",
+       "powers": {
+        "force": 5
+       },
+       "source": 10622,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2
+      }
+     ],
+     "powers": {
+      "force": 5
+     },
+     "score": 69,
+     "urgency": 75,
+     "alternatives": {
+      "farm": 69
+     },
+     "price": 0,
+     "gain": 5,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7066,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "feed",
+   "people": [
+    "Лада (292)",
+    "Лада (292)",
+    "Антон (95)"
+   ],
+   "refs": {
+    "6564": "need",
+    "6469": "source"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 292,
+      "owner": 292,
+      "kind": "spring",
+      "name": "чары жизни",
+      "powers": {
+       "life": 3,
+       "growth": 3
+      },
+      "source": 6469,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "life": 3,
+     "growth": 3
+    },
+    "score": 100,
+    "urgency": 105,
+    "alternatives": {
+     "feed": 100,
+     "farm": 74
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 18803,
+    "year": 9,
+    "kind": "magic_work",
+    "why": "feed",
+    "people": [
+     "Лада (292)",
+     "Лада (292)",
+     "Арона (549)"
+    ],
+    "refs": {
+     "18081": "need",
+     "6469": "source",
+     "7066": "casting",
+     "9279": "casting",
+     "12015": "casting",
+     "14409": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 292,
+       "owner": 292,
+       "kind": "spring",
+       "name": "чары жизни",
+       "powers": {
+        "life": 3,
+        "growth": 3
+       },
+       "source": 6469,
+       "spent": 12,
+       "wage": 0,
+       "old": "",
+       "extra": 2
+      }
+     ],
+     "powers": {
+      "life": 3,
+      "growth": 3
+     },
+     "score": 99,
+     "urgency": 105,
+     "alternatives": {
+      "feed": 99,
+      "farm": 70
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 15012,
+   "year": 7,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "15011": "gift",
+    "8113": "place"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 4,
+    "favourite": 186,
+    "attachment": 3,
+    "taste": 3
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 19214,
+    "year": 9,
+    "kind": "creature_wish",
+    "why": "company",
+    "people": [
+     "Брук (519)"
+    ],
+    "refs": {
+     "15011": "last_gift",
+     "14881": "peril",
+     "15012": "memory"
+    },
+    "delta": {
+     "species": "troll",
+     "habit": true,
+     "baseline": "meal",
+     "favourite": 186
+    },
+    "beast": "troll"
+   },
+   {
+    "id": 19222,
+    "year": 9,
+    "kind": "beast_visit",
+    "why": "company",
+    "people": [
+     "Брук (519)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "15012": "memory",
+     "19214": "wish"
+    },
+    "delta": {
+     "species": "troll"
+    },
+    "beast": "troll"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "creature",
+  "reason": {
+   "id": 15012,
+   "year": 7,
+   "kind": "beast_habit",
+   "why": "meal",
+   "people": [
+    "Брук (519)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "15011": "gift",
+    "8113": "place"
+   },
+   "delta": {
+    "species": "troll",
+    "visits": 4,
+    "favourite": 186,
+    "attachment": 3,
+    "taste": 3
+   },
+   "beast": "troll"
+  },
+  "path": [
+   {
+    "id": 19222,
+    "year": 9,
+    "kind": "beast_visit",
+    "why": "company",
+    "people": [
+     "Брук (519)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "15012": "memory",
+     "19214": "wish"
+    },
+    "delta": {
+     "species": "troll"
+    },
+    "beast": "troll"
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 7069,
+   "year": 4,
+   "kind": "magic_work",
+   "why": "supply",
+   "people": [
+    "Желом (489)",
+    "Желом (489)"
+   ],
+   "refs": {
+    "6568": "need"
+   },
+   "delta": {
+    "team": [
+     {
+      "worker": 489,
+      "owner": 489,
+      "kind": "wind",
+      "name": "ветер",
+      "powers": {
+       "flight": 3,
+       "force": 3
+      },
+      "source": 0,
+      "spent": 10,
+      "wage": 0,
+      "old": ""
+     }
+    ],
+    "powers": {
+     "flight": 3,
+     "force": 3
+    },
+    "score": 37,
+    "urgency": 42,
+    "alternatives": {
+     "mine": 50,
+     "supply": 37
+    },
+    "price": 0,
+    "memory_score": 0
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 19265,
+    "year": 9,
+    "kind": "magic_work",
+    "why": "farm",
+    "people": [
+     "Желом (489)",
+     "Желом (489)"
+    ],
+    "refs": {
+     "18081": "need",
+     "17326": "source",
+     "7069": "casting",
+     "9281": "casting",
+     "12017": "casting",
+     "14411": "casting",
+     "17229": "casting"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 489,
+       "owner": 489,
+       "kind": "wind",
+       "name": "ветер",
+       "powers": {
+        "flight": 3,
+        "force": 3
+       },
+       "source": 17326,
+       "spent": 13,
+       "wage": 0,
+       "old": "",
+       "extra": 3
+      }
+     ],
+     "powers": {
+      "flight": 3,
+      "force": 3
+     },
+     "score": 70,
+     "urgency": 76,
+     "alternatives": {
+      "farm": 70
+     },
+     "price": 0,
+     "gain": 3,
+     "memory_score": 0
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "error",
+  "reason": {
+   "id": 19599,
+   "year": 9,
+   "kind": "deed_belief",
+   "why": "offer",
+   "people": [
+    "Эмма (84)",
+    "Савона (186)"
+   ],
+   "refs": {
+    "19594": "evidence"
+   },
+   "delta": {
+    "fact": 19594,
+    "topic": "offer",
+    "claimed_win": false,
+    "true_actor": 186,
+    "true_win": true,
+    "mistaken": true,
+    "trust": 6,
+    "doubt": 9
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 19600,
+    "year": 9,
+    "kind": "belief_action",
+    "why": "rebuke",
+    "people": [
+     "Эмма (84)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "19599": "belief"
+    },
+    "delta": {
+     "paid": 0,
+     "topic": "offer",
+     "mistaken": true,
+     "earlier_injury": 15014
+    },
+    "beast": ""
+   },
+   {
+    "id": 19601,
+    "year": 9,
+    "kind": "seek_proof",
+    "why": "offer",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)"
+    ],
+    "refs": {
+     "19599": "belief",
+     "19600": "action"
+    },
+    "delta": {
+     "fact": 19594
+    },
+    "beast": ""
+   },
+   {
+    "id": 19721,
+    "year": 9,
+    "kind": "present_proof",
+    "why": "accord",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)",
+     "Тирен (185)"
+    ],
+    "refs": {
+     "19601": "inquiry",
+     "19597": "testimony"
+    },
+    "delta": {
+     "fact": 19594,
+     "credit": 186,
+     "win": true,
+     "disputed": true
+    },
+    "beast": ""
+   },
+   {
+    "id": 19722,
+    "year": 9,
+    "kind": "reconsider_deed",
+    "why": "conceal",
+    "people": [
+     "Эмма (84)",
+     "Савона (186)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "19599": "belief",
+     "19721": "evidence",
+     "19600": "action",
+     "19672": "audience"
+    },
+    "delta": {
+     "topic": "offer",
+     "fact": 19594,
+     "acted": true,
+     "accepted": true,
+     "paid": 0,
+     "mistaken": true,
+     "corrected": true,
+     "quirk": "",
+     "quirk_changed": false,
+     "without_quirk": "",
+     "claimed_win": true,
+     "credit": 186,
+     "admission_cost": 8,
+     "public_count": 1,
+     "sunk": 0,
+     "loss_changed": false
+    },
+    "beast": ""
+   },
+   {
+    "id": 19723,
+    "year": 9,
+    "kind": "request_hearing",
+    "why": "slander",
+    "people": [
+     "Савона (186)",
+     "Эмма (84)",
+     "Оскар (81)"
+    ],
+    "refs": {
+     "19721": "evidence",
+     "19722": "reply"
+    },
+    "delta": {},
+    "beast": ""
+   },
+   {
+    "id": 19724,
+    "year": 9,
+    "kind": "defamation_verdict",
+    "why": "damages",
+    "people": [
+     "Оскар (81)",
+     "Савона (186)",
+     "Эмма (84)"
+    ],
+    "refs": {
+     "19723": "petition",
+     "19600": "action"
+    },
+    "delta": {
+     "paid": 1,
+     "payer": 84,
+     "payee": 186,
+     "before": [
+      439,
+      1090
+     ],
+     "after": [
+      438,
+      1091
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "error",
+  "reason": {
+   "id": 19685,
+   "year": 9,
+   "kind": "deed_belief",
+   "why": "offer",
+   "people": [
+    "Зорид (383)",
+    "Савона (186)",
+    "Малик (483)"
+   ],
+   "refs": {
+    "19684": "evidence"
+   },
+   "delta": {
+    "fact": 19594,
+    "topic": "offer",
+    "claimed_win": false,
+    "true_actor": 186,
+    "true_win": true,
+    "mistaken": true,
+    "depth31": 2
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 19686,
+    "year": 9,
+    "kind": "belief_action",
+    "why": "rebuke",
+    "people": [
+     "Зорид (383)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "19685": "belief"
+    },
+    "delta": {
+     "paid": 0,
+     "topic": "offer",
+     "mistaken": true,
+     "earlier_injury": 0
+    },
+    "beast": ""
+   },
+   {
+    "id": 19687,
+    "year": 9,
+    "kind": "seek_proof",
+    "why": "offer",
+    "people": [
+     "Савона (186)",
+     "Зорид (383)"
+    ],
+    "refs": {
+     "19685": "belief",
+     "19686": "action"
+    },
+    "delta": {
+     "fact": 19594
+    },
+    "beast": ""
+   },
+   {
+    "id": 19736,
+    "year": 9,
+    "kind": "present_proof",
+    "why": "accord",
+    "people": [
+     "Савона (186)",
+     "Зорид (383)",
+     "Тирен (185)"
+    ],
+    "refs": {
+     "19687": "inquiry",
+     "19597": "testimony"
+    },
+    "delta": {
+     "fact": 19594,
+     "credit": 186,
+     "win": true,
+     "disputed": true
+    },
+    "beast": ""
+   },
+   {
+    "id": 19737,
+    "year": 9,
+    "kind": "reconsider_deed",
+    "why": "repay",
+    "people": [
+     "Зорид (383)",
+     "Савона (186)",
+     "Савона (186)"
+    ],
+    "refs": {
+     "19685": "belief",
+     "19736": "evidence",
+     "19686": "action"
+    },
+    "delta": {
+     "topic": "offer",
+     "fact": 19594,
+     "acted": true,
+     "accepted": true,
+     "paid": 1,
+     "mistaken": true,
+     "corrected": true,
+     "quirk": "",
+     "quirk_changed": false,
+     "without_quirk": "",
+     "claimed_win": true,
+     "credit": 186,
+     "admission_cost": 0,
+     "public_count": 0,
+     "sunk": 0,
+     "loss_changed": false,
+     "payer": 383,
+     "payee": 186,
+     "before": [
+      318,
+      1091
+     ],
+     "after": [
+      317,
+      1092
+     ]
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 6411,
+   "year": 4,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Антон (95)",
+    "Диана (92)"
+   ],
+   "refs": {
+    "6410": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "forester",
+    "job": 4,
+    "trade": "timber",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 92,
+    "effective": 6411
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20334,
+    "year": 10,
+    "kind": "rust",
+    "why": "forester",
+    "people": [
+     "Антон (95)"
+    ],
+    "refs": {
+     "6411": "practice"
+    },
+    "delta": {
+     "last_day": 2160,
+     "missed": 2,
+     "before": 12,
+     "rank": 8
+    },
+    "beast": ""
+   },
+   {
+    "id": 20335,
+    "year": 10,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Антон (95)"
+    ],
+    "refs": {
+     "20334": "practice"
+    },
+    "delta": {
+     "profession": "forester",
+     "activity": "заготовка леса",
+     "trade": "timber",
+     "rank": 12,
+     "shifts": 3,
+     "batches": 10,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 120,
+     "sold": 20,
+     "gain": 60,
+     "total": 148
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 14211,
+   "year": 7,
+   "kind": "practice",
+   "why": "trade",
+   "people": [
+    "Гаруна (194)"
+   ],
+   "refs": {},
+   "delta": {
+    "rank": 75,
+    "shifts": 8,
+    "trade": "trade"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20348,
+    "year": 10,
+    "kind": "rust",
+    "why": "merchant",
+    "people": [
+     "Гаруна (194)"
+    ],
+    "refs": {
+     "14211": "practice"
+    },
+    "delta": {
+     "last_day": 2160,
+     "missed": 2,
+     "before": 75,
+     "rank": 71
+    },
+    "beast": ""
+   },
+   {
+    "id": 20349,
+    "year": 10,
+    "kind": "practice",
+    "why": "trade",
+    "people": [
+     "Гаруна (194)"
+    ],
+    "refs": {
+     "20348": "practice"
+    },
+    "delta": {
+     "rank": 75,
+     "shifts": 9,
+     "trade": "trade"
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 6422,
+   "year": 4,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Барор (139)",
+    "Равид (137)"
+   ],
+   "refs": {
+    "6421": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "fisher",
+    "job": 1,
+    "trade": "food",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 137,
+    "effective": 6422
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20377,
+    "year": 10,
+    "kind": "rust",
+    "why": "fisher",
+    "people": [
+     "Барор (139)"
+    ],
+    "refs": {
+     "6422": "practice"
+    },
+    "delta": {
+     "last_day": 2160,
+     "missed": 2,
+     "before": 15,
+     "rank": 11
+    },
+    "beast": ""
+   },
+   {
+    "id": 20378,
+    "year": 10,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Барор (139)"
+    ],
+    "refs": {
+     "20377": "practice"
+    },
+    "delta": {
+     "profession": "fisher",
+     "activity": "улов",
+     "trade": "food",
+     "rank": 13,
+     "shifts": 5,
+     "batches": 11,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 98,
+     "sold": 11,
+     "gain": 66,
+     "total": 93
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 4604,
+   "year": 3,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Харена (480)",
+    "Янман (477)"
+   ],
+   "refs": {
+    "4603": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "singer",
+    "job": 10,
+    "trade": "song",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 477,
+    "effective": 4604
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20394,
+    "year": 10,
+    "kind": "rust",
+    "why": "singer",
+    "people": [
+     "Харена (480)"
+    ],
+    "refs": {
+     "4604": "practice"
+    },
+    "delta": {
+     "last_day": 2160,
+     "missed": 2,
+     "before": 18,
+     "rank": 14
+    },
+    "beast": ""
+   },
+   {
+    "id": 20395,
+    "year": 10,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Харена (480)"
+    ],
+    "refs": {
+     "20394": "practice"
+    },
+    "delta": {
+     "profession": "singer",
+     "activity": "выступление",
+     "trade": "song",
+     "rank": 17,
+     "shifts": 5,
+     "batches": 10,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 146,
+     "sold": 10,
+     "gain": 60,
+     "total": 335
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 498,
+   "year": 1,
+   "kind": "practice",
+   "why": "letters",
+   "people": [
+    "Никлас (93)"
+   ],
+   "refs": {},
+   "delta": {
+    "rank": 50,
+    "shifts": 1,
+    "trade": "letters"
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20427,
+    "year": 10,
+    "kind": "rust",
+    "why": "scribe",
+    "people": [
+     "Никлас (93)"
+    ],
+    "refs": {
+     "498": "practice"
+    },
+    "delta": {
+     "last_day": 2160,
+     "missed": 2,
+     "before": 67,
+     "rank": 63
+    },
+    "beast": ""
+   },
+   {
+    "id": 20428,
+    "year": 10,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Никлас (93)"
+    ],
+    "refs": {
+     "20427": "practice"
+    },
+    "delta": {
+     "profession": "scribe",
+     "activity": "переписка грамот",
+     "trade": "letters",
+     "rank": 66,
+     "shifts": 8,
+     "batches": 10,
+     "rate": 11,
+     "payer_kind": "market",
+     "capacity": 120,
+     "sold": 20,
+     "gain": 110,
+     "total": 569
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 13670,
+   "year": 7,
+   "kind": "profession",
+   "why": "dubbing",
+   "people": [
+    "Сареда (376)"
+   ],
+   "refs": {
+    "2516": "former",
+    "13669": "cause"
+   },
+   "delta": {
+    "old": "warrior",
+    "new": "knight",
+    "job": 20,
+    "trade": "guard",
+    "rank": 5,
+    "old_rank": 17,
+    "teacher": 0,
+    "effective": 13670
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20460,
+    "year": 10,
+    "kind": "rust",
+    "why": "knight",
+    "people": [
+     "Сареда (376)"
+    ],
+    "refs": {
+     "13670": "practice"
+    },
+    "delta": {
+     "last_day": 2160,
+     "missed": 2,
+     "before": 7,
+     "rank": 5
+    },
+    "beast": ""
+   },
+   {
+    "id": 20461,
+    "year": 10,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Сареда (376)"
+    ],
+    "refs": {
+     "20460": "practice"
+    },
+    "delta": {
+     "profession": "knight",
+     "activity": "охрана дорог",
+     "trade": "guard",
+     "rank": 8,
+     "shifts": 2,
+     "batches": 10,
+     "rate": 5,
+     "payer_kind": "market",
+     "capacity": 146,
+     "sold": 10,
+     "gain": 50,
+     "total": 256
+    },
+    "beast": ""
+   }
+  ]
+ },
+ {
+  "seed": 916001,
+  "group": "body",
+  "reason": {
+   "id": 2289,
+   "year": 2,
+   "kind": "profession",
+   "why": "first",
+   "people": [
+    "Феликс (35)",
+    "Емельян (333)"
+   ],
+   "refs": {
+    "2288": "cause"
+   },
+   "delta": {
+    "old": "novice",
+    "new": "warrior",
+    "job": 26,
+    "trade": "guard",
+    "rank": 5,
+    "old_rank": 0,
+    "teacher": 333,
+    "effective": 2289
+   },
+   "beast": ""
+  },
+  "path": [
+   {
+    "id": 20517,
+    "year": 10,
+    "kind": "rust",
+    "why": "warrior",
+    "people": [
+     "Феликс (35)"
+    ],
+    "refs": {
+     "2289": "practice"
+    },
+    "delta": {
+     "last_day": 1800,
+     "missed": 3,
+     "before": 19,
+     "rank": 13
+    },
+    "beast": ""
+   },
+   {
+    "id": 20518,
+    "year": 10,
+    "kind": "work",
+    "why": "year",
+    "people": [
+     "Феликс (35)"
+    ],
+    "refs": {
+     "20517": "practice"
+    },
+    "delta": {
+     "profession": "warrior",
+     "activity": "охрана обоза",
+     "trade": "guard",
+     "rank": 16,
+     "shifts": 6,
+     "batches": 12,
+     "rate": 6,
+     "payer_kind": "market",
+     "capacity": 98,
+     "sold": 12,
+     "gain": 72,
+     "total": 922
+    },
+    "beast": ""
+   }
+  ]
+ }
+]

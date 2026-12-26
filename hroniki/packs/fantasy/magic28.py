@@ -52,10 +52,13 @@ class Magic:
         cost={'voice':12,'hand':16,'sight':20,'leg':14,'memory':10+x.values['family']//5}[price]
         resistance=79+x.values['freedom']//5+cost
         accept=urgency>resistance
+        choice={}
+        if self.stage>=31:
+            accept,choice=self.pact_choice31(x,a,price,urgency,resistance)
         n=self.step_of(a,'pact' if accept else 'refuse_pact',self.devil.id,
             refs={terms:'terms'},due=self.day+YEAR,bonus=8 if accept else 0,
             price=price,price_name=name,person=ward if price=='memory' else 0,
-            target=target,ward=ward,urgency=urgency,resistance=resistance)
+            target=target,ward=ward,urgency=urgency,resistance=resistance,**choice)
         if accept:
             self.promised[x.id]=price
             self.pacts[x.id]=n
@@ -372,8 +375,11 @@ class Magic:
             risk=0
         benefit=x.values['adventure']+4*x.traits[0]+25*bool(a)
         accept=benefit>=risk+x.values['family']//3
+        choice={}
+        if self.stage>=31:
+            accept,choice=self.graft_choice31(x,healer,benefit,risk)
         self.consents[pair]=self.record('graft_choice',x.id,healer.id,why=o.kind,
-            refs=because((o.last,'organ'),(a.vow if a else 0,'wish')),risk=risk,accept=accept)
+            refs=because((o.last,'organ'),(a.vow if a else 0,'wish')),risk=risk,accept=accept,**choice)
         return accept
 
     def graft_received(self,x,kind,n):

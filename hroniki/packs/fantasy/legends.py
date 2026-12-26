@@ -155,6 +155,7 @@ class LegendMixin:
         bard=speaker.career.trade=='song'
         truthful=speaker.taboo=='truth'
         kind='legend_told'
+        choice={}
         credit,win=src.credit,src.win
         if prior:
             if (src.depth!=0 or not prior.depth or
@@ -162,7 +163,8 @@ class LegendMixin:
                 return
             kind='legend_reclaimed'
         elif (not truthful and win and src.depth and speaker.id not in (hero,credit) and
-              speaker.traits[2]>=6 and speaker.values['fame']>=68 and self.voices.random()<.35):
+              speaker.traits[2]>=6 and speaker.values['fame']>=68 and
+              (self.steal_song31(speaker,choice) if hasattr(self,'steal_song31') else self.voices.random()<.35)):
             kind='legend_stolen'
             credit=speaker.id
             speaker.song_stolen+=1
@@ -174,7 +176,7 @@ class LegendMixin:
         refs=because((prior.event if prior else 0,'correction'))
         n=self.verse(kind,speaker.id,fact,listener.id,hero if kind=='legend_stolen' else credit,
                      prev=src.event,refs=refs,credit=credit,win=win,distorted=distorted,
-                     depth=src.depth+1,bard=bard,posthumous=not self.p[hero].alive)
+                     depth=src.depth+1,bard=bard,posthumous=not self.p[hero].alive,**choice)
         self.store_version(listener,n)
         if not self.p[hero].alive:
             self.p[hero].posthumous+=1

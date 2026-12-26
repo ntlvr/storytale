@@ -102,6 +102,13 @@ def world_type(stage, disabled=()):
         from .beliefs30 import Beliefs
         from .customs30 import Customs
         return type("CustomWorld",(Customs,Beliefs,Quirks,Creatures,world_type(29,disabled)),{"stage":30})
+    if stage==31:
+        from .condition31 import Condition
+        from .legacy31 import Legacy
+        from .character31 import Character
+        from .friends31 import Friends
+        from .rumours31 import Rumours
+        return type("LivingWorld",(Condition,Legacy,Character,Friends,Rumours,world_type(30,disabled)),{"stage":31})
     raise ValueError(stage)
 
 

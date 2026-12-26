@@ -17,6 +17,11 @@ def market(w,needs,sources,base):
     # Номер набора свойств позволяет не сравнивать словари в каждой паре.
     ids={}
     offers=[(o,ids.setdefault(tuple(o.powers.items()),len(ids))) for o in sources]
+    # В больших поселениях одно тело предлагают десятки некромантов
+    # десяткам клиентов. Для каждой работы полезные свойства одинаковы.
+    # Порядок исходных предложений и все проверки конкретных людей остаются.
+    lots={}
+    fast=getattr(w,'stage',0)>=31 and len(sources)>=80
     for need in needs:
         job=need.job
         site=base.get(job,{})
@@ -47,8 +52,32 @@ def market(w,needs,sources,base):
             bonus[key]=points
             return points
 
-        for o,k in offers:
-            if (o.wage>need.reward or not useful.intersection(o.powers)
+        if fast:
+            memories={}
+            owners={}
+            def separate(o):
+                if o.kind!='grave':
+                    return value(o)
+                if o.worker not in memories:
+                    memories[o.worker]=w.memory_score(need,(o,))
+                if o.owner not in owners:
+                    x=w.p[o.owner]
+                    if x.id not in families:
+                        families[x.id]=set(w.kin(x))
+                    owners[x.id]=(18*bool(need.reward and x.money<w.d.YEAR_INCOME)
+                        +16*bool(x.food and job in ('farm','feed'))
+                        +8*bool(need.target and (need.target==x.id or need.target in families[x.id]))
+                        +(x.traits[0] if job=='guard' else 0))
+                return memories[o.worker]+owners[o.owner]
+            score_for=separate
+            if job not in lots:
+                lots[job]=([(o,j) for o,j in offers if useful.intersection(o.powers)],{},{})
+            source,powers,pairs=lots[job]
+        else:
+            score_for=value
+            source=offers
+        for o,k in source:
+            if (o.wage>need.reward or (not fast and not useful.intersection(o.powers))
                     or job=='forge' and o.owner==need.target
                     or o.worker==need.target and job in ('mend','dispel','feed','forge')
                     or o.kind=='grave' and o.worker==o.owner):
@@ -60,9 +89,13 @@ def market(w,needs,sources,base):
             if p is None:
                 singles.append((o,k))
             elif o.kind!='hand':
-                score=need.urgency-(o.cost+o.wage)//2+value(o)+min(12,p.get(prop,0)//8)
+                score=need.urgency-(o.cost+o.wage)//2+score_for(o)+min(12,p.get(prop,0)//8)
                 bids.append((score,need,(o,),p))
 
+        # Отказываемся от перебора только когда даже сумма свойств
+        # всех одиночных кандидатов не даёт нужного результата.
+        if fast and len(singles)>40 and not fits(job,potential((o for o,_ in singles),site)):
+            continue
         for pos,(a,i) in enumerate(singles):
             cache=pairs.setdefault(i,{})
             grave=a.kind=='grave'
@@ -79,6 +112,6 @@ def market(w,needs,sources,base):
                 if pair:
                     p,extra=pair
                     cost=a.cost+a.wage+b.cost+b.wage
-                    score=need.urgency-cost//2-5+value(a)+value(b)+extra
+                    score=need.urgency-cost//2-5+score_for(a)+score_for(b)+extra
                     bids.append((score,need,(a,b),p))
     return bids

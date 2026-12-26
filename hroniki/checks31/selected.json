@@ -1,0 +1,1859 @@
+{
+ "916001": [
+  {
+   "year": 1,
+   "id": 2019,
+   "kind": "vow",
+   "why": "hunt",
+   "people": [
+    [
+     50,
+     "Гелла"
+    ],
+    [
+     521,
+     "Ткач"
+    ]
+   ],
+   "place": 12,
+   "refs": {
+    "2016": "cause"
+   },
+   "delta": {
+    "drive": "adventure",
+    "value": 77,
+    "intensity": 81,
+    "impressions": 1,
+    "age": 51,
+    "coins": 158,
+    "rank": 63
+   }
+  },
+  {
+   "year": 1,
+   "id": 2028,
+   "kind": "pact",
+   "why": "hunt",
+   "people": [
+    [
+     50,
+     "Гелла"
+    ],
+    [
+     524,
+     "Астар"
+    ]
+   ],
+   "place": 12,
+   "refs": {
+    "2027": "terms",
+    "2019": "vow"
+   },
+   "delta": {
+    "due": 540,
+    "bonus": 8,
+    "price": "sight",
+    "price_name": "зрение",
+    "person": 0,
+    "target": 521,
+    "ward": 0,
+    "urgency": 105,
+    "resistance": 110,
+    "quirk_changed": true,
+    "quirk": "curiosity",
+    "without_quirk": false,
+    "quirk_reason": 0,
+    "shift": 12,
+    "margin": -6
+   }
+  },
+  {
+   "year": 2,
+   "id": 3746,
+   "kind": "beast_offer",
+   "why": "gift",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "2185": "wish",
+    "3717": "threat",
+    "1520": "friend"
+   },
+   "delta": {
+    "gift": "meal",
+    "paid": 3,
+    "trade": "smith",
+    "skill": 59,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 2,
+   "id": 3748,
+   "kind": "accord",
+   "why": "gift",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "3746": "offer",
+    "3717": "threat",
+    "2185": "wish",
+    "3747": "judgement"
+   },
+   "delta": {
+    "gift": "meal",
+    "need": "meal",
+    "trade": "smith",
+    "species": "troll",
+    "until": 1170,
+    "value": 118,
+    "demand": 41
+   }
+  },
+  {
+   "year": 2,
+   "id": 3750,
+   "kind": "deed_belief",
+   "why": "offer",
+   "people": [
+    [
+     84,
+     "Эмма"
+    ],
+    [
+     186,
+     "Савона"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "3746": "evidence"
+   },
+   "delta": {
+    "fact": 3746,
+    "topic": "offer",
+    "claimed_win": false,
+    "true_actor": 186,
+    "true_win": true,
+    "mistaken": true,
+    "trust": 8,
+    "doubt": 9
+   }
+  },
+  {
+   "year": 2,
+   "id": 3849,
+   "kind": "reconsider_deed",
+   "why": "admit",
+   "people": [
+    [
+     84,
+     "Эмма"
+    ],
+    [
+     186,
+     "Савона"
+    ],
+    [
+     186,
+     "Савона"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "3750": "belief",
+    "3848": "evidence",
+    "3751": "action"
+   },
+   "delta": {
+    "topic": "offer",
+    "fact": 3746,
+    "acted": true,
+    "accepted": true,
+    "paid": 0,
+    "mistaken": true,
+    "corrected": true,
+    "quirk": "",
+    "quirk_changed": false,
+    "without_quirk": "",
+    "claimed_win": true,
+    "credit": 186,
+    "admission_cost": 0,
+    "public_count": 0,
+    "sunk": 0,
+    "loss_changed": false
+   }
+  },
+  {
+   "year": 2,
+   "id": 4016,
+   "kind": "safe_road",
+   "why": "troll",
+   "people": [
+    [
+     184,
+     "Валета"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "3748": "accord"
+   },
+   "delta": {
+    "saved": 1,
+    "dest": 21
+   }
+  },
+  {
+   "year": 3,
+   "id": 5535,
+   "kind": "risk",
+   "why": "aid",
+   "people": [
+    [
+     384,
+     "Сарона"
+    ],
+    [
+     522,
+     "Аспид"
+    ],
+    [
+     182,
+     "Ара"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "5534": "motive"
+   },
+   "delta": {
+    "own": 2.12,
+    "support": 10.89,
+    "enemy": 14.55,
+    "expected": 0.37373,
+    "threshold": 0.338,
+    "accept": true,
+    "fear": "creature",
+    "afraid": false,
+    "cause": "companions",
+    "stake": "",
+    "rumour": false,
+    "proud": false,
+    "experience": 0,
+    "uncertainty": 0.3672,
+    "team": [
+     182
+    ],
+    "trade": "novice",
+    "intellect": 2,
+    "basis": "sight",
+    "quirk_limit": 0.478,
+    "quirk": "curiosity",
+    "quirk_reason": 0,
+    "audience": 0,
+    "quirk_changed": true,
+    "without_quirk": false
+   }
+  },
+  {
+   "year": 6,
+   "id": 11930,
+   "kind": "win",
+   "why": "ambush",
+   "people": [
+    [
+     522,
+     "Аспид"
+    ],
+    [
+     83,
+     "Симон"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "11928": "contest",
+    "2312": "training",
+    "7794": "injury",
+    "11929": "support"
+   },
+   "delta": {
+    "left": 16.093,
+    "right": 20.078275,
+    "probability": 0.39114353038516303,
+    "roll": 0.32528557681614767,
+    "attacker": 522,
+    "winner": 522,
+    "hits": [
+     {
+      "actor": 522,
+      "target": 83,
+      "damage": "magic",
+      "attack": 16.443,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0.35,
+      "net": 16.093
+     },
+     {
+      "actor": 83,
+      "target": 522,
+      "damage": "physical",
+      "attack": 2.05,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 2.05
+     },
+     {
+      "actor": 519,
+      "target": 522,
+      "damage": "physical",
+      "attack": 21.571499999999997,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 21.571499999999997
+     }
+    ],
+    "wild": {
+     "species": "basilisk",
+     "level": 1,
+     "qualified": false,
+     "team": [
+      519
+     ],
+     "training": 0,
+     "multiplier": 0.8500000000000001
+    }
+   }
+  },
+  {
+   "year": 7,
+   "id": 14415,
+   "kind": "risk",
+   "why": "join",
+   "people": [
+    [
+     83,
+     "Симон"
+    ],
+    [
+     519,
+     "Брук"
+    ],
+    [
+     81,
+     "Оскар"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "14380": "motive",
+    "11930": "quirk_reason"
+   },
+   "delta": {
+    "own": 1.74,
+    "support": 5.87,
+    "enemy": 21.43,
+    "expected": 0.11733,
+    "threshold": 0.528,
+    "accept": false,
+    "fear": "creature",
+    "afraid": true,
+    "cause": "survival",
+    "stake": "family",
+    "rumour": false,
+    "proud": false,
+    "experience": 2,
+    "uncertainty": 0.1734,
+    "team": [
+     81
+    ],
+    "trade": "food",
+    "intellect": 5,
+    "basis": "sight",
+    "relation_source": 9960,
+    "trust_shift": 0.09,
+    "quirk_limit": 0.388,
+    "quirk": "omen",
+    "quirk_reason": 11930,
+    "audience": 0,
+    "quirk_changed": true,
+    "without_quirk": true
+   }
+  },
+  {
+   "year": 7,
+   "id": 14921,
+   "kind": "risk",
+   "why": "join",
+   "people": [
+    [
+     83,
+     "Симон"
+    ],
+    [
+     519,
+     "Брук"
+    ],
+    [
+     81,
+     "Оскар"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "14914": "motive",
+    "11930": "quirk_reason",
+    "14415": "same_quirk"
+   },
+   "delta": {
+    "own": 1.74,
+    "support": 5.87,
+    "enemy": 21.43,
+    "expected": 0.08932,
+    "threshold": 0.528,
+    "accept": false,
+    "fear": "creature",
+    "afraid": true,
+    "cause": "survival",
+    "stake": "family",
+    "rumour": false,
+    "proud": false,
+    "experience": 2,
+    "uncertainty": 0.1734,
+    "team": [
+     81
+    ],
+    "trade": "food",
+    "intellect": 5,
+    "basis": "sight",
+    "relation_source": 9960,
+    "trust_shift": 0.09,
+    "quirk_limit": 0.388,
+    "quirk": "omen",
+    "quirk_reason": 11930,
+    "audience": 0,
+    "quirk_changed": true,
+    "without_quirk": true
+   }
+  },
+  {
+   "year": 7,
+   "id": 15008,
+   "kind": "beast_offer",
+   "why": "gift",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "13286": "wish",
+    "14881": "threat",
+    "8112": "friend"
+   },
+   "delta": {
+    "gift": "meal",
+    "paid": 3,
+    "trade": "smith",
+    "skill": 72,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 7,
+   "id": 15011,
+   "kind": "accord",
+   "why": "gift",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "15008": "offer",
+    "14881": "threat",
+    "13286": "wish",
+    "15010": "judgement"
+   },
+   "delta": {
+    "gift": "meal",
+    "need": "meal",
+    "trade": "smith",
+    "species": "troll",
+    "until": 2970,
+    "value": 98,
+    "demand": 44,
+    "witness31": 185
+   }
+  },
+  {
+   "year": 7,
+   "id": 15135,
+   "kind": "reconsider_deed",
+   "why": "conceal",
+   "people": [
+    [
+     84,
+     "Эмма"
+    ],
+    [
+     186,
+     "Савона"
+    ],
+    [
+     186,
+     "Савона"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "15013": "belief",
+    "15134": "evidence",
+    "15014": "action",
+    "15118": "audience"
+   },
+   "delta": {
+    "topic": "offer",
+    "fact": 15008,
+    "acted": true,
+    "accepted": true,
+    "paid": 0,
+    "mistaken": true,
+    "corrected": true,
+    "quirk": "",
+    "quirk_changed": false,
+    "without_quirk": "",
+    "claimed_win": true,
+    "credit": 186,
+    "admission_cost": 8,
+    "public_count": 1,
+    "sunk": 0,
+    "loss_changed": false
+   }
+  },
+  {
+   "year": 9,
+   "id": 19594,
+   "kind": "beast_offer",
+   "why": "accord",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19214": "wish",
+    "19348": "threat",
+    "15011": "friend"
+   },
+   "delta": {
+    "gift": "company",
+    "paid": 1,
+    "trade": "smith",
+    "skill": 78,
+    "need": "company"
+   }
+  },
+  {
+   "year": 9,
+   "id": 19597,
+   "kind": "accord",
+   "why": "accord",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     519,
+     "Брук"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19594": "offer",
+    "19348": "threat",
+    "19214": "wish",
+    "19596": "judgement"
+   },
+   "delta": {
+    "gift": "company",
+    "need": "company",
+    "trade": "smith",
+    "species": "troll",
+    "until": 3780,
+    "value": 102,
+    "demand": 44,
+    "witness31": 185
+   }
+  },
+  {
+   "year": 9,
+   "id": 19672,
+   "kind": "deed_retold",
+   "why": "kin",
+   "people": [
+    [
+     84,
+     "Эмма"
+    ],
+    [
+     483,
+     "Малик"
+    ],
+    [
+     186,
+     "Савона"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19599": "belief",
+    "19600": "action"
+   },
+   "delta": {
+    "fact": 19594,
+    "credit": 186,
+    "win": false,
+    "trust": 15,
+    "doubt": 7,
+    "accepted": true,
+    "mistaken": true
+   }
+  },
+  {
+   "year": 9,
+   "id": 19684,
+   "kind": "deed_retold",
+   "why": "friend",
+   "people": [
+    [
+     483,
+     "Малик"
+    ],
+    [
+     383,
+     "Зорид"
+    ],
+    [
+     186,
+     "Савона"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19673": "belief"
+   },
+   "delta": {
+    "fact": 19594,
+    "credit": 186,
+    "win": false,
+    "trust": 6,
+    "doubt": 2,
+    "accepted": true,
+    "mistaken": true
+   }
+  },
+  {
+   "year": 9,
+   "id": 19685,
+   "kind": "deed_belief",
+   "why": "offer",
+   "people": [
+    [
+     383,
+     "Зорид"
+    ],
+    [
+     186,
+     "Савона"
+    ],
+    [
+     483,
+     "Малик"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19684": "evidence"
+   },
+   "delta": {
+    "fact": 19594,
+    "topic": "offer",
+    "claimed_win": false,
+    "true_actor": 186,
+    "true_win": true,
+    "mistaken": true,
+    "depth31": 2
+   }
+  },
+  {
+   "year": 9,
+   "id": 19721,
+   "kind": "present_proof",
+   "why": "accord",
+   "people": [
+    [
+     186,
+     "Савона"
+    ],
+    [
+     84,
+     "Эмма"
+    ],
+    [
+     185,
+     "Тирен"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19601": "inquiry",
+    "19597": "testimony"
+   },
+   "delta": {
+    "fact": 19594,
+    "credit": 186,
+    "win": true,
+    "disputed": true
+   }
+  },
+  {
+   "year": 9,
+   "id": 19737,
+   "kind": "reconsider_deed",
+   "why": "repay",
+   "people": [
+    [
+     383,
+     "Зорид"
+    ],
+    [
+     186,
+     "Савона"
+    ],
+    [
+     186,
+     "Савона"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "19685": "belief",
+    "19736": "evidence",
+    "19686": "action"
+   },
+   "delta": {
+    "topic": "offer",
+    "fact": 19594,
+    "acted": true,
+    "accepted": true,
+    "paid": 1,
+    "mistaken": true,
+    "corrected": true,
+    "quirk": "",
+    "quirk_changed": false,
+    "without_quirk": "",
+    "claimed_win": true,
+    "credit": 186,
+    "admission_cost": 0,
+    "public_count": 0,
+    "sunk": 0,
+    "loss_changed": false,
+    "payer": 383,
+    "payee": 186,
+    "before": [
+     318,
+     1091
+    ],
+    "after": [
+     317,
+     1092
+    ]
+   }
+  },
+  {
+   "year": 16,
+   "id": 33741,
+   "kind": "win",
+   "why": "save",
+   "people": [
+    [
+     276,
+     "Вера"
+    ],
+    [
+     83,
+     "Симон"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "33737": "contest",
+    "33740": "support",
+    "2312": "training",
+    "30616": "training",
+    "7794": "injury",
+    "33716": "escort",
+    "18021": "training",
+    "9773": "training",
+    "24739": "kit",
+    "33020": "training"
+   },
+   "delta": {
+    "left": 20.42857142857143,
+    "right": 5.800000000000001,
+    "probability": 0.9254046637245354,
+    "roll": 0.9268511863232365,
+    "attacker": 83,
+    "winner": 276,
+    "hits": [
+     {
+      "actor": 83,
+      "target": 276,
+      "damage": "physical",
+      "attack": 9.55,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 9.55
+     },
+     {
+      "actor": 190,
+      "target": 276,
+      "damage": "physical",
+      "attack": 10.878571428571428,
+      "lot": 0,
+      "weapon": "меч",
+      "quality": 1,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0,
+      "net": 10.878571428571428
+     },
+     {
+      "actor": 276,
+      "target": 83,
+      "damage": "physical",
+      "attack": 6.15,
+      "lot": 0,
+      "weapon": "без оружия",
+      "quality": null,
+      "armor": "без доспеха",
+      "defense": null,
+      "resist": 0,
+      "block": 0.35,
+      "net": 5.800000000000001
+     }
+    ]
+   }
+  },
+  {
+   "year": 17,
+   "id": 37430,
+   "kind": "accord",
+   "why": "accord",
+   "people": [
+    [
+     287,
+     "Арк"
+    ],
+    [
+     501,
+     "Гром"
+    ]
+   ],
+   "place": 21,
+   "refs": {
+    "37428": "offer",
+    "37087": "threat",
+    "32784": "wish",
+    "37429": "judgement"
+   },
+   "delta": {
+    "gift": "fame",
+    "need": "fame",
+    "trade": "healer",
+    "species": "hoard",
+    "until": 6390,
+    "value": 79,
+    "demand": 74,
+    "witness31": 88
+   }
+  },
+  {
+   "year": 17,
+   "id": 37431,
+   "kind": "beast_habit",
+   "why": "fame",
+   "people": [
+    [
+     501,
+     "Гром"
+    ],
+    [
+     287,
+     "Арк"
+    ]
+   ],
+   "place": 21,
+   "refs": {
+    "37430": "gift"
+   },
+   "delta": {
+    "species": "hoard",
+    "visits": 1,
+    "favourite": 287,
+    "attachment": 1,
+    "taste": 9
+   }
+  },
+  {
+   "year": 24,
+   "id": 49731,
+   "kind": "reconsider_offer",
+   "why": "marry",
+   "people": [
+    [
+     83,
+     "Симон"
+    ],
+    [
+     276,
+     "Вера"
+    ]
+   ],
+   "place": 20,
+   "refs": {
+    "49088": "motive",
+    "49729": "origin",
+    "33741": "quirk_reason",
+    "14921": "same_quirk"
+   },
+   "delta": {
+    "quirk": "omen",
+    "quirk_changed": true,
+    "without_quirk": "marry",
+    "quirk_reason": 33741
+   }
+  },
+  {
+   "year": 27,
+   "id": 56366,
+   "kind": "risk",
+   "why": "hunt",
+   "people": [
+    [
+     384,
+     "Сарона"
+    ],
+    [
+     520,
+     "Мох"
+    ]
+   ],
+   "place": 6,
+   "refs": {
+    "54501": "motive",
+    "5535": "same_quirk"
+   },
+   "delta": {
+    "own": 19.03,
+    "support": 0.0,
+    "enemy": 29.92,
+    "expected": 0.37789,
+    "threshold": 0.338,
+    "accept": true,
+    "fear": "creature",
+    "afraid": false,
+    "cause": "strength",
+    "stake": "",
+    "rumour": false,
+    "proud": false,
+    "experience": 1,
+    "uncertainty": 0.301,
+    "team": [],
+    "trade": "guard",
+    "intellect": 2,
+    "basis": "sight",
+    "quirk_limit": 0.478,
+    "quirk": "curiosity",
+    "quirk_reason": 0,
+    "audience": 0,
+    "quirk_changed": true,
+    "without_quirk": false
+   }
+  },
+  {
+   "year": 37,
+   "id": 73735,
+   "kind": "capture",
+   "why": "avenge",
+   "people": [
+    [
+     582,
+     "Годрик"
+    ],
+    [
+     287,
+     "Арк"
+    ]
+   ],
+   "place": 21,
+   "refs": {
+    "73734": "result"
+   },
+   "delta": {
+    "prisoner": 287
+   }
+  },
+  {
+   "year": 37,
+   "id": 73809,
+   "kind": "beast_ransom",
+   "why": "prison",
+   "people": [
+    [
+     501,
+     "Гром"
+    ],
+    [
+     287,
+     "Арк"
+    ],
+    [
+     582,
+     "Годрик"
+    ]
+   ],
+   "place": 21,
+   "refs": {
+    "37431": "memory",
+    "73735": "need"
+   },
+   "delta": {
+    "free": 287,
+    "paid": 70,
+    "payer": 501,
+    "payee": 582,
+    "before": [
+     1098,
+     322
+    ],
+    "after": [
+     1028,
+     392
+    ]
+   }
+  },
+  {
+   "year": 37,
+   "id": 73923,
+   "kind": "pact",
+   "why": "hunt",
+   "people": [
+    [
+     384,
+     "Сарона"
+    ],
+    [
+     524,
+     "Астар"
+    ]
+   ],
+   "place": 11,
+   "refs": {
+    "73922": "terms",
+    "73899": "vow",
+    "56366": "same_quirk"
+   },
+   "delta": {
+    "due": 13590,
+    "bonus": 8,
+    "price": "sight",
+    "price_name": "зрение",
+    "person": 0,
+    "target": 502,
+    "ward": 0,
+    "urgency": 115,
+    "resistance": 116,
+    "quirk_changed": true,
+    "quirk": "curiosity",
+    "without_quirk": false,
+    "quirk_reason": 0,
+    "shift": 12,
+    "margin": -2
+   }
+  },
+  {
+   "year": 38,
+   "id": 74911,
+   "kind": "risk",
+   "why": "hunt",
+   "people": [
+    [
+     384,
+     "Сарона"
+    ],
+    [
+     502,
+     "Стын"
+    ]
+   ],
+   "place": 8,
+   "refs": {
+    "73898": "motive",
+    "73962": "departure_risk",
+    "73899": "vow",
+    "73967": "decision",
+    "74909": "arrival",
+    "74910": "approach",
+    "73923": "same_quirk"
+   },
+   "delta": {
+    "own": 34.05,
+    "support": 0.0,
+    "enemy": 36.47,
+    "expected": 0.40239,
+    "threshold": 0.338,
+    "accept": true,
+    "fear": "creature",
+    "afraid": false,
+    "cause": "strength",
+    "stake": "",
+    "rumour": false,
+    "proud": false,
+    "experience": 3,
+    "uncertainty": 0.2212,
+    "team": [],
+    "trade": "guard",
+    "intellect": 2,
+    "basis": "sight",
+    "quirk_limit": 0.478,
+    "quirk": "curiosity",
+    "quirk_reason": 0,
+    "audience": 0,
+    "quirk_changed": true,
+    "without_quirk": false
+   }
+  }
+ ],
+ "916004": [
+  {
+   "year": 4,
+   "id": 8540,
+   "kind": "accord",
+   "why": "craft",
+   "people": [
+    [
+     169,
+     "Далвин"
+    ],
+    [
+     501,
+     "Гром"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "8539": "offer",
+    "7836": "threat",
+    "566": "wish"
+   },
+   "delta": {
+    "gift": "meal",
+    "need": "meal",
+    "trade": "baker",
+    "species": "hoard",
+    "until": 1890,
+    "value": 63,
+    "demand": 44,
+    "witness31": 171
+   }
+  },
+  {
+   "year": 4,
+   "id": 8542,
+   "kind": "pardon_captive",
+   "why": "meal",
+   "people": [
+    [
+     501,
+     "Гром"
+    ],
+    [
+     269,
+     "Ганс"
+    ],
+    [
+     169,
+     "Далвин"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "8540": "accord",
+    "7843": "cell"
+   },
+   "delta": {
+    "free": 269
+   }
+  },
+  {
+   "year": 7,
+   "id": 15495,
+   "kind": "accord",
+   "why": "craft",
+   "people": [
+    [
+     371,
+     "Себастьян"
+    ],
+    [
+     501,
+     "Гром"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15494": "offer",
+    "14967": "threat",
+    "13342": "wish"
+   },
+   "delta": {
+    "gift": "meal",
+    "need": "meal",
+    "trade": "baker",
+    "species": "hoard",
+    "until": 2970,
+    "value": 49,
+    "demand": 44,
+    "witness31": 76
+   }
+  },
+  {
+   "year": 7,
+   "id": 15497,
+   "kind": "pardon_captive",
+   "why": "meal",
+   "people": [
+    [
+     501,
+     "Гром"
+    ],
+    [
+     172,
+     "Ленина"
+    ],
+    [
+     371,
+     "Себастьян"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15495": "accord",
+    "14973": "cell"
+   },
+   "delta": {
+    "free": 172
+   }
+  },
+  {
+   "year": 7,
+   "id": 15498,
+   "kind": "custom_adopt",
+   "why": "craft",
+   "people": [
+    [
+     372,
+     "Ренуна"
+    ],
+    [
+     371,
+     "Себастьян"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "8542": "precedent",
+    "15497": "example"
+   },
+   "delta": {
+    "need": "meal",
+    "profession": "baker",
+    "supporters": [
+     372,
+     371,
+     76,
+     470,
+     69
+    ]
+   }
+  },
+  {
+   "year": 7,
+   "id": 16348,
+   "kind": "heavy_rest",
+   "why": "meal",
+   "people": [
+    [
+     501,
+     "Гром"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "8540": "meal",
+    "15495": "meal"
+   },
+   "delta": {
+    "weight": 2,
+    "until": 2430
+   }
+  },
+  {
+   "year": 20,
+   "id": 44306,
+   "kind": "graduation",
+   "why": "first",
+   "people": [
+    [
+     544,
+     "Торвит"
+    ],
+    [
+     76,
+     "Дарина"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "40450": "training"
+   },
+   "delta": {
+    "key": "baker",
+    "duration": 720,
+    "family": true,
+    "teacher_rank": 49
+   }
+  },
+  {
+   "year": 20,
+   "id": 44307,
+   "kind": "custom_learn",
+   "why": "craft",
+   "people": [
+    [
+     544,
+     "Торвит"
+    ],
+    [
+     76,
+     "Дарина"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "44306": "graduation"
+   },
+   "delta": {
+    "origin_known": false,
+    "outcome_known": true,
+    "generation": 1
+   }
+  },
+  {
+   "year": 23,
+   "id": 50952,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     544,
+     "Торвит"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "44307": "lesson"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": true,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 24,
+   "id": 52787,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     544,
+     "Торвит"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "44307": "lesson",
+    "50952": "previous_rite"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": true,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 30,
+   "id": 64581,
+   "kind": "kill",
+   "why": "hunt",
+   "people": [
+    [
+     204,
+     "Малида"
+    ],
+    [
+     501,
+     "Гром"
+    ]
+   ],
+   "place": 21,
+   "refs": {
+    "64580": "blow"
+   },
+   "delta": {
+    "dead": 501,
+    "liability": "murder"
+   }
+  },
+  {
+   "year": 33,
+   "id": 70073,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     626,
+     "Клара"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "63609": "lesson",
+    "52787": "previous_rite"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": false,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 34,
+   "id": 72058,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     626,
+     "Клара"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "63609": "lesson",
+    "70073": "previous_rite"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": false,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 35,
+   "id": 73818,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     626,
+     "Клара"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "63609": "lesson",
+    "72058": "previous_rite"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": false,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 36,
+   "id": 76239,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     626,
+     "Клара"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "63609": "lesson",
+    "73818": "previous_rite"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": false,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 37,
+   "id": 77970,
+   "kind": "custom_rite",
+   "why": "craft",
+   "people": [
+    [
+     626,
+     "Клара"
+    ]
+   ],
+   "place": 17,
+   "refs": {
+    "15498": "custom",
+    "63609": "lesson",
+    "76239": "previous_rite"
+   },
+   "delta": {
+    "paid": 3,
+    "origin_known": false,
+    "outcome_known": false,
+    "need": "meal"
+   }
+  },
+  {
+   "year": 43,
+   "id": 90052,
+   "kind": "proud_order",
+   "why": "weapon",
+   "people": [
+    [
+     296,
+     "Эльза"
+    ],
+    [
+     12,
+     "Марта"
+    ],
+    [
+     115,
+     "Русас"
+    ]
+   ],
+   "place": 0,
+   "refs": {
+    "84574": "practice",
+    "74224": "trade"
+   },
+   "delta": {
+    "quirk": "vanity",
+    "quirk_changed": true,
+    "without_quirk": 2,
+    "quality": 3,
+    "item": "меч",
+    "price": 240,
+    "ordinary": 120
+   }
+  },
+  {
+   "year": 44,
+   "id": 92627,
+   "kind": "legend_stolen",
+   "why": "kill",
+   "people": [
+    [
+     296,
+     "Эльза"
+    ],
+    [
+     251,
+     "Яром"
+    ],
+    [
+     152,
+     "Ярила"
+    ]
+   ],
+   "place": 0,
+   "refs": {
+    "27995": "origin",
+    "86862": "chain",
+    "90052": "same_quirk"
+   },
+   "delta": {
+    "fact": 27994,
+    "origin_vow": 27182,
+    "credit": 296,
+    "win": true,
+    "distorted": true,
+    "depth": 4,
+    "bard": false,
+    "posthumous": true,
+    "quirk": "vanity",
+    "quirk_changed": true,
+    "without_quirk": "legend_told",
+    "theft_roll": 0.4928440622015797
+   }
+  },
+  {
+   "year": 45,
+   "id": 93470,
+   "kind": "beast_remember",
+   "why": "loss",
+   "people": [
+    [
+     685,
+     "Путник"
+    ],
+    [
+     52,
+     "Агата"
+    ],
+    [
+     542,
+     "Торана"
+    ]
+   ],
+   "place": 10,
+   "refs": {
+    "93468": "death",
+    "92957": "memory"
+   },
+   "delta": {
+    "killer": 0
+   }
+  },
+  {
+   "year": 45,
+   "id": 93471,
+   "kind": "beast_kin",
+   "why": "kin",
+   "people": [
+    [
+     685,
+     "Путник"
+    ],
+    [
+     542,
+     "Торана"
+    ],
+    [
+     52,
+     "Агата"
+    ]
+   ],
+   "place": 10,
+   "refs": {
+    "93470": "loss"
+   },
+   "delta": {
+    "favourite": 542,
+    "visits": 1
+   }
+  },
+  {
+   "year": 47,
+   "id": 99646,
+   "kind": "beast_levy",
+   "why": "threat",
+   "people": [
+    [
+     685,
+     "Путник"
+    ],
+    [
+     548,
+     "Карон"
+    ],
+    [
+     542,
+     "Торана"
+    ]
+   ],
+   "place": 10,
+   "refs": {
+    "93471": "memory"
+   },
+   "delta": {
+    "paid": 10,
+    "strength": 20.775825,
+    "defence": 4.7,
+    "payer": 548,
+    "payee": 685,
+    "before": [
+     5134,
+     9
+    ],
+    "after": [
+     5124,
+     19
+    ]
+   }
+  },
+  {
+   "year": 47,
+   "id": 99647,
+   "kind": "beast_gift",
+   "why": "levy",
+   "people": [
+    [
+     685,
+     "Путник"
+    ],
+    [
+     542,
+     "Торана"
+    ],
+    [
+     548,
+     "Карон"
+    ]
+   ],
+   "place": 10,
+   "refs": {
+    "93471": "memory",
+    "99646": "levy"
+   },
+   "delta": {
+    "paid": 10,
+    "shortage": -1723,
+    "payer": 685,
+    "payee": 542,
+    "before": [
+     19,
+     1738
+    ],
+    "after": [
+     9,
+     1748
+    ]
+   }
+  },
+  {
+   "year": 47,
+   "id": 99648,
+   "kind": "gift_choice",
+   "why": "keep",
+   "people": [
+    [
+     542,
+     "Торана"
+    ],
+    [
+     548,
+     "Карон"
+    ],
+    [
+     685,
+     "Путник"
+    ]
+   ],
+   "place": 10,
+   "refs": {
+    "99647": "gift",
+    "99646": "levy"
+   },
+   "delta": {
+    "justice": 52,
+    "need": 65,
+    "paid": 0,
+    "stolen": 10
+   }
+  }
+ ]
+}

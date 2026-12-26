@@ -70,7 +70,15 @@ def report(stage):
             lines+=summary(stage,after)
         if stage>=30:
             from witness30 import overview
-            lines+=overview(after)
+            section=overview(after)
+            if stage>=31:
+                section=[line.replace('Передач обычая ученику','Передач обычая в семье и при обучении')
+                         .replace('Повлияли на выбор или траты','Повлияли на выбор учителя, предложения или разделение расходов')
+                         for line in section]
+            lines+=section
+        if stage>=31:
+            from witness31 import overview31
+            lines+=overview31(after)
         print(title, times, threats, methods)
     (out/'numbers.md').write_text('\n'.join(lines),encoding='utf8')
 

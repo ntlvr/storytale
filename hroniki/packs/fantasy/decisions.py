@@ -260,6 +260,8 @@ class Choices:
                 if g.tries>=2:
                     g.cancelled=True
                 return
+            if hasattr(self,'retract31') and self.retract31(x,y,g,act,refs):
+                return
         if act=='marry':
             n=emit(act,union=[i,b])
             x.spouse,y.spouse=b,i

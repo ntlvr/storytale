@@ -246,5 +246,7 @@ class Customs:
                 if n:
                     self.log[n].refs[rule]='custom'
                     self.log[n].delta.update(other_teacher=y.id,other_job=self.profession(y))
+                    if self.stage>=31:
+                        self.note_story(self.log[n],rule,self.bearers[rule][i])
                     return n
         return super().apprentice(x,y,reason,cause)

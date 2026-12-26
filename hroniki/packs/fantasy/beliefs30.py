@@ -163,6 +163,11 @@ class Beliefs:
         proud = bool(action and getattr(self, 'stubborn', lambda z: False)(x))
         admit = x.values['justice'] + 4*x.traits[1]
         shame = x.values['fame']//2 if action else 0
+        # В мире 31 у поступка бывают конкретные слушатели и убытки.
+        costs = {}
+        if hasattr(self, 'admission_cost31'):
+            costs = self.admission_cost31(belief, action, admit, shame + 30*proud)
+            shame += costs['admission_cost']
         deny = admit < shame + 30*proud
         changed = bool(proud and deny and admit >= shame)
         face = self.together(x, y) and (x.id, y.id) not in self.forgotten
@@ -185,7 +190,7 @@ class Beliefs:
                         quirk='stubborn' if changed else '', quirk_changed=changed,
                         without_quirk='accept' if changed else '',
                         claimed_win=old.delta['claimed_win'] if deny else success,
-                        credit=y.id if deny else actor)
+                        credit=y.id if deny else actor, **costs)
         self.opinions30[x.id, fact] = m
         if old.why == 'song':
             # Слушатель может помнить автора первой версии. При исправлении

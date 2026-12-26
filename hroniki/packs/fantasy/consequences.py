@@ -193,6 +193,8 @@ class ConsequenceMixin:
                     healer.career.trade not in ('medicine','magic') or healer.career.rank<60 or not self.can_work(healer) or
                     'magic' in self.scars.get(i,()) or i in self.hexes):
                 continue
+            if hasattr(self,'defer_cure31') and self.defer_cure31(x,healer,source,price):
+                return
             n=self._mark(x,'cleanse',i,source,paid=price,refs=because((healer.career.last,'practice')))
             self._move_cash(x,healer,n,price)
             del self.hexes[x.id]

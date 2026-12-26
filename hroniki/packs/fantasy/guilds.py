@@ -105,6 +105,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             return
         if not self.present(x.id) or self.distance(x,place)>4:
             return
+        if hasattr(self,'resume31'):
+            self.resume31(x)
         self.jobs[c.trade]+=1
         c.shifts+=1
         old=c.rank
