@@ -115,6 +115,11 @@ def world_type(stage, disabled=()):
         from .threats32 import Threats
         from .coherence32 import Coherence
         return type("WildWorld",(Natures,Affection,Threats,Coherence,world_type(31,disabled)),{"stage":32})
+    if stage==33:
+        from .requests33 import Requests
+        from .settlements33 import Settlements
+        from .ruin33 import Devastation
+        return type("BorderWorld",(Requests,Settlements,Devastation,world_type(32,disabled)),{"stage":33})
     raise ValueError(stage)
 
 

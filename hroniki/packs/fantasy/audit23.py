@@ -18,6 +18,15 @@ def replay(w):
         if k=='census':
             people[j]=d['living']
             graves[j]=d['graves']
+        elif k=='devastation':
+            people[j]-=d['loss']
+            graves[j]+=d['loss']
+            assert people[j]==d['living'] and 0<=d['after']<=d['before']
+        elif k=='relief_battle':
+            assert armies[d['host']]==d['size'] and 0<=d['loss']<=d['size']
+            assert (d['roll']<odds(d['power'],d['enemy']))==(e.why=='win')
+            armies[d['host']]-=d['loss']
+            graves[j]+=d['loss']
         elif k=='returns':
             people[j]+=d['births']-d['loss']
             graves[j]+=d['loss']-d['cleared']

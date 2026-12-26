@@ -81,7 +81,7 @@ def report(stage):
             section=overview31(after)
             if stage>=32:
                 section=[s.split(' Подарков ')[0] if ' Подарков ' in s else s for s in section]
-                section.append('- Поступки существ по новым правилам, включая лечение, см. в [проверке поступков](audit.md).')
+                section.append('- См. [проверку поступков](audit.md).' if stage==32 else '- См. [проверку поступков и разорений](audit.csv).')
             lines+=section
         print(title, times, threats, methods)
     (out/'numbers.md').write_text('\n'.join(lines),encoding='utf8')
