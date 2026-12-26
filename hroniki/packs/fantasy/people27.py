@@ -259,9 +259,10 @@ class People:
             evidence=x.reports.get(('murder',g.c))
             if evidence and self.log[evidence].b==y.id:
                 judge=self.court_officer(x,y)
-                if judge and (x.values['justice']+4*x.traits[1] >= 45+5*x.traits[3] or x.hero.oath):
+                if judge and (self.wants_court(x,y) if self.stage>=34 else
+                              x.values['justice']+4*x.traits[1] >= 45+5*x.traits[3] or x.hero.oath):
                     return self.trial(x,y,g,self.p[judge],evidence)
-        if act in ('hunt','avenge','save') and (y.beast or y.id==self.lord):
+        if act in ('hunt','avenge','save') and (y.beast or y.id==self.lord or self.stage>=34 and y.id in self.motives):
             plan=self.approach(x,y,g)
             self.boss_orders[x.id,y.id]=plan
             try:
@@ -318,12 +319,17 @@ class People:
             if not epic and (x.home!=site or self.ruler(i) or any(g.key=='hunt' and g.b==foe.id
                        and not (g.end or g.cancelled) for g in x.goals)):
                 continue
+            if self.stage>=34 and not self.fresh_claim(x,foe,proof,site,epic):
+                refused.add(i)
+                continue
             n=self.weigh(x,foe,'hunt',proof)
             accepted=self.log[n].delta['accept']
             choice=self.record('first_claim',i,foe.id,why='accept' if accepted else 'decline',
                 refs=because((proof,'personal'),(n,'risk'),(cause,'notice')))
             if accepted:
                 return x,choice
+            if self.stage>=34:
+                self.prepare_claim(x,foe,choice,n)
             refused.add(i)
         return (None,cause) if volunteer and volunteer.id in refused else (volunteer,cause)
 
@@ -339,11 +345,11 @@ class People:
         ward=attack.c if attack and attack.kind=='attack' else 0
         danger=bool(attack and attack.b==x.id and attack.a==y.id)
         scores={'mercy':14+x.traits[1]}
-        if why=='avenge' and (y.id in x.enemies or y.id in self.grievances[x.id]):
+        if (why=='avenge' or self.stage>=34 and y.id in self.grievances[x.id]) and (y.id in x.enemies or y.id in self.grievances[x.id]):
             scores['revenge']=7+2*x.traits[3]
-        if danger and x.fear=='death':
+        if danger and (x.fear=='death' or self.stage>=34 and x.fear=='cell' and y.id in self.grievances[x.id] and self.log[self.grievances[x.id][y.id]].kind=='capture'):
             scores['fear']=25-x.traits[0]
-        if ward and ward in self.kin(x) and attack.a==x.id and attack.why=='save':
+        if ward and (ward in self.kin(x) or self.stage>=34 and ward in x.friends) and attack.a==x.id and attack.why=='save' and (self.stage<34 or attack.b==y.id):
             scores['kin']=12+x.values['family']//10
         decision=max(scores,key=scores.get)
         m=self.record('oath_choice',x.id,y.id,ward,why=decision,

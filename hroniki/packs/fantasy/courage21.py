@@ -148,6 +148,8 @@ class Courage:
             before=estimate>=old_limit or bool(strong and estimate>=max(.025,old_limit-.19-.36*old_resolve))
             if strong=='despair' and act=='escape' and x.prisoner and old_brave>=7:
                 before=True
+            if self.stage>=34:
+                before=self.former_choice(x,y,act,ward,team,estimate,strong,data)
             if before!=take:
                 noticed.update(character_source=n,would_accept=before)
                 links.setdefault(n,'character')
@@ -205,7 +207,16 @@ class Courage:
                 for z in sorted(hunters,key=self.strength,reverse=True)[:3]:
                     if any(not t.end and not t.cancelled and t.b==y.id and t.key=='hunt' for t in z.goals):
                         continue
+                    if self.stage>=34:
+                        if (not self.together(x,z) or z.id in self.current or y.id in z.friends
+                                or x.id in z.enemies or self.ban(z.id,'attack') or z.blocked>self.t):
+                            continue
+                        consent=self.weigh(z,y,'hunt',g.start)
+                        if not self.log[consent].delta['accept']:
+                            continue
                     m=mark('hire',z.id,paid=4*fee)
+                    if self.stage>=34:
+                        self.log[m].refs[consent]='consent'
                     self._move_cash(x,z,m,4*fee)
                     self.aim(z,'hunt',y.id,0,m,78)
                     g.cancelled=True

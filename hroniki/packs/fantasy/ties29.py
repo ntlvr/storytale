@@ -69,6 +69,7 @@ class Ties:
             return
         if k=='judgement':
             proof=self.debts29.get(i,{}).get(j)
+            if self.stage>=34 and self.memory34(self.p[i],j)[1]<=0:proof=0
             if proof and 'spare' in e.delta['scores']:
                 e.refs[proof]='obligation'
                 if e.why=='spare':
@@ -89,12 +90,19 @@ class Ties:
         if k=='hero_oath' and e.why!='spare' or k=='attack':
             return
         j=e.delta.get('free') or j
+        if self.stage>=34 and k=='aid' and (proof:=self.debt34(i,j)):
+            # Возврат услуги не порождает встречного долга.
+            e.delta['obligation']=proof
+            e.refs[proof]='obligation'
+            del self.debts29[i][j]
+            return
         if i and j and i!=j and not self.p[i].beast and not self.p[j].beast:
             self.debts29[j].setdefault(i,e.id)
 
     def mercy_scores(self,x,y,scores):
         super().mercy_scores(x,y,scores)
-        if 'spare' in scores and y.id in self.debts29.get(x.id,{}):
+        if 'spare' in scores and y.id in self.debts29.get(x.id,{}) and (
+                self.stage<34 or self.memory34(x,y.id)[1]>0):
             # Долг весит примерно как дружба. Даже вместе они не всегда
             # пересилят мстительность. При пощаде долг считается оплаченным.
             scores['spare']+=6+x.traits[1]//2

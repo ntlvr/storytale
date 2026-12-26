@@ -202,7 +202,7 @@ class Choices:
         opts=[o for g in x.goals if self.valid(x,g) for o in self.options(x,g,near)]
         if not opts:
             return
-        score,act,b,g=max(opts,key=lambda z:z[0])
+        score,act,b,g=(self.preferred34(x,opts) if self.stage>=34 else max(opts,key=lambda z:z[0]))
         if score<24:
             return
         self.hits['choice_'+act]+=1

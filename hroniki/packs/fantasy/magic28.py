@@ -38,7 +38,8 @@ class Magic:
         choices=list(rates[a.key])
         if close and a.key in ('save','avenge') and (x.id,ward) not in self.excluded:
             choices.insert(0,'memory')
-        price=next((k for k in choices if k not in self.scars.get(x.id,{})),None)
+        price=(self.price34(x,a,close) if self.stage>=34 else
+               next((k for k in choices if k not in self.scars.get(x.id,{})),None))
         if not price:
             return
         self.offered.add(x.id)
@@ -49,7 +50,9 @@ class Magic:
         terms=self.record('offer_price',self.devil.id,x.id,ward,why=price,
             refs={ask:'wish'},price_name=name,person=ward if price=='memory' else 0,due=self.day+YEAR)
         urgency=a.intensity+8*a.failures+3*x.traits[0]+x.traits[3]
-        cost={'voice':12,'hand':16,'sight':20,'leg':14,'memory':10+x.values['family']//5}[price]
+        cost={'voice':12,'hand':16,'sight':20,'leg':14,'memory':10+x.values['family']//5,
+              'sleep':14,'magic':20,'eye':12,'hearing':14,'craft':18,'fear':14,'shadow':16,
+              'smell':12,'laugh':12}[price]
         resistance=79+x.values['freedom']//5+cost
         accept=urgency>resistance
         choice={}
@@ -223,6 +226,9 @@ class Magic:
                 n=self.bind(x,i,m)
                 if not n:
                     continue
+                if self.stage>=34:
+                    self.cost34(requester,x,y,past,m,n)
+                    break
                 killer=past['killer']
                 # Проситель получает ответ, хотя распоряжаться мертвецом
                 # продолжает поднявший. Цена оплачивается действием.

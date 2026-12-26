@@ -66,6 +66,8 @@ class Expedition(LifeWorld):
             if a.key=='master' and (z.career.trade!=x.career.trade or z.career.rank<=x.career.rank):
                 continue
             fit=self.strength(z) if danger else z.career.rank/5
+            if self.stage>=34 and self.debt34(i,x.id):
+                fit+=z.traits[1]
             eligible.append((fit+10*(i in self.kin(x))+7*(i in x.friends),i))
         days=0
         if danger:
@@ -88,6 +90,8 @@ class Expedition(LifeWorld):
             bond=('family' if x.id in kin else 'debt' if x.id in z.debts else
                   'rescue' if a.key=='save' and a.goal.c in kin else
                   'friend' if x.id in z.friends and z.traits[1]>=7 else '')
+            if self.stage>=34 and not bond and self.debt34(z.id,x.id):
+                bond='debt'
             volunteer=bool(danger and bond and self.budget(z)>=terms['food'])
             fee=0 if volunteer else quote
             yes,trust,loyalty,score,veto=self.propose(x,z,a,danger,fee)

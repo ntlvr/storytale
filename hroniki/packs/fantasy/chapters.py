@@ -120,6 +120,10 @@ def world_type(stage, disabled=()):
         from .settlements33 import Settlements
         from .ruin33 import Devastation
         return type("BorderWorld",(Requests,Settlements,Devastation,world_type(32,disabled)),{"stage":33})
+    if stage==34:
+        from .choices34 import Choices
+        from .prices34 import Prices
+        return type("FinalWorld",(Choices,Prices,world_type(33,disabled)),{"stage":34})
     raise ValueError(stage)
 
 

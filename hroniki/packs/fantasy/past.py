@@ -396,7 +396,7 @@ class PastMixin:
 
     def burial_request(self,z):
         owner=self.p[z.owner]
-        if not self.local(owner,z.site) or not z.shifts:
+        if not self.local(owner,z.site) or not z.shifts and not (self.stage>=34 and z.body in self.service34):
             return
         p=self.imprints[z.source]
         i=z.body

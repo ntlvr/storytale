@@ -19,8 +19,12 @@ def consequences(w,k,row,data):
     # с проверяемой прямой ссылкой, исключаем фоновые выплаты и возраст.
     old={}
     def used(n,e,path):
-        if n and e.day-w.log[n].day>=20*YEAR and n not in old:
-            old[n]=[w.log[n].kind,e.kind,(e.day-w.log[n].day)//YEAR,path]
+        if not n or n in old or e.day-w.log[n].day<20*YEAR:return
+        root=n
+        while root and w.log[root].kind=='old_obligation':
+            root=link(w.log[root],'service')
+        if root and w.log[root].kind in ('profession','graduation','apprenticeship','land','plot_inherit'):return
+        old[n]=[w.log[n].kind,e.kind,(e.day-w.log[n].day)//YEAR,path]
     for e in k['risk']:
         if e.delta.get('changed_by_past'):
             n=e.delta['obligation']
@@ -30,16 +34,14 @@ def consequences(w,k,row,data):
         if e.kind=='return_service' or e.why=='spare' and n and (
                 max(v for key,v in e.delta['scores'].items() if key!='spare')>e.delta['scores']['spare']-6):
             used(n,e,[n,e.id])
-    for e in k['graduation']:
-        lesson=w.log[link(e,'training')]
-        proof=link(lesson,'teacher')
-        if proof and w.log[proof].kind=='profession':
-            used(proof,lesson,[proof,lesson.id,e.id])
-    # Требуется реальное действие с переданным участком.
-    for e in k['plot_inherit']:
-        n=link(e,'title')
-        if n and w.log[n].kind in ('land','plot_inherit'):
-            used(n,e,[n,e.id])
+    for e in k['aid']:
+        n=e.delta.get('obligation')
+        if n:used(n,e,[n,e.id])
+    for e in k['remembered_choice']:
+        if not e.delta.get('changed_by_past'):
+            continue
+        n=link(e,'obligation')
+        used(n,e,[n,e.id])
     solved={}
     contacts=[]
     for e in k['accord']:

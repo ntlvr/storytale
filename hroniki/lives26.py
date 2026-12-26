@@ -21,6 +21,17 @@ def source(w, e, relation):
     return next((w.log[n] for n, role in e.refs.items() if role == relation), None)
 
 
+def revenge_text(w, e, decision, person):
+    if not decision or decision.kind != 'judgement' or not decision.c:
+        return ' из мести'
+    if decision.c == e.a:
+        return ' в отместку за нападение на себя'
+    death = w.p[decision.c].death
+    if death and death < e.id and w.log[death].kind == 'kill':
+        return f' в отместку за смерть {person(decision.c, e, "g")}'
+    return ' из мести'
+
+
 def period(first, last):
     return str(first) if first == last else f'{first}–{last}'
 
@@ -179,10 +190,8 @@ def life(r, birth, number):
             v = 'убила' if w.p[e.a].female else 'убил'
             text = f"{'Её' if x.female else 'Его'} {v} {person(e.a, e)}"
             decision = source(w, e, 'decision')
-            if e.why == 'avenge' and decision and decision.kind == 'judgement' and decision.c:
-                text += f' в отместку за смерть {person(decision.c, e, "g")}'
-            elif e.why == 'avenge':
-                text += ' из мести'
+            if e.why == 'avenge':
+                text += revenge_text(w, e, decision, person)
             elif e.why == 'ambush':
                 text += ' в засаде'
             add(e, text, decision)

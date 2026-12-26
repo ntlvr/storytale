@@ -40,7 +40,13 @@ class Conflict:
         # Помощников ищут среди друзей, родни и кредиторов. Сначала тех,
         # кого связывает личное обязательство. Нельзя помочь из заточения.
         candidates=[]
-        for i in dict.fromkeys([*x.friends,*self.kin(x),*x.debts]):
+        helpers=[*x.friends,*self.kin(x),*x.debts]
+        if getattr(self,'stage',0)>=34:
+            # Обратиться можно к присутствующему должнику. Он оценивает
+            # опасность наравне с остальными и может отказать.
+            helpers.extend(i for i in self.targets(x.home) if self.debt34(i,x.id)
+                           and self.together(self.p[i],x) and self.adult(self.p[i]))
+        for i in dict.fromkeys(helpers):
             z=self.p[i]
             if (i in (x.id,y.id,excluded) or z.prisoner or not z.alive or i==x.id
                 or self.t-z.born<60 or not self.can_help(z,x)):
@@ -48,6 +54,8 @@ class Conflict:
             if hasattr(self,'allow_support') and not self.allow_support(z,x,y,attack):
                 continue
             link=x.friends.get(i) or z.friends.get(x.id) or x.debts.get(i,(0,0))[1]
+            if getattr(self,'stage',0)>=34:
+                link=link or self.debt34(i,x.id)
             preference=20*bool(link)+z.traits[1]+self.strength(z)+self.r.randrange(14)
             candidates.append((preference,i,link))
         if not candidates or self.r.random()<.22:

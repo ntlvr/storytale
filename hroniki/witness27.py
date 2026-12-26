@@ -120,6 +120,8 @@ def inspect_world(w,row):
     if w.stage>=33:
         from witness33 import inspect33
         inspect33(w,kinds,row,data)
+        from witness34 import inspect34
+        inspect34(w,kinds,row,data)
     if w.seed%1000==1 and w.seed//1000==872+(w.stage-27)*11:
         r=Reader(w)
         births=[e for e in kinds['born'] if e.c in people and w.p[e.c].death][:5]

@@ -714,6 +714,8 @@ class TroubleMixin:
             scores.pop('court')
         if self.stage>=27:
             self.mercy_scores(x,y,scores)
+        if self.stage>=34:
+            self.mercy_memory(x,y,scores,n)
         choice=max(scores,key=scores.get)
         m=self.record('judgement',i,j,g.c,why=choice,refs=because((n,'result'),(friends,'bond'),
             (g.start,'motive')),scores=scores,kin=close,debt=debt,former_friend=j in x.friends or i in y.friends)

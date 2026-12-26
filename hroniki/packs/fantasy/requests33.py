@@ -55,7 +55,23 @@ class Requests:
         self.asked33[key]=n
         refused=(trust<cost or not self.service_ready(x.id)
                  or what=='punish' and (self.peace(x) or target in h.people or self.guarding(x)))
-        m=self.record('friend_answer',x.id,y.id,target,why='refuse' if refused else 'accept',
+        detail={}
+        if self.stage>=34 and what=='punish':
+            # Угроза пойманному вору и нападение на вооружённого противника
+            # требуют разного риска. Договор и более близкая дружба сохраняют силу.
+            evidence=self.log[need]
+            warning=evidence.kind in ('work','hire')
+            if warning:
+                cost=nature.pride+max(0,40-self.pressure32(x,z))//4
+            elif evidence.kind in ('news','capture','turn','rob','attack','win'):
+                trust+=min(6,h.people[y.id]+nature.pride//2)
+            conflict=h.people.get(target,0)>=h.people[y.id]
+            reason=('busy' if not self.service_ready(x.id) or self.guarding(x) else
+                    'peace' if self.peace(x) and not warning else 'loyalty' if conflict else
+                    'risk' if trust<cost else '')
+            refused=bool(reason)
+            detail=dict(reason=reason,warning=warning)
+        m=self.record('friend_answer',x.id,y.id,target,why='refuse' if refused else 'accept',**detail,
             refs=because((n,'request'),(self.peace(x),'peace')),service=what,trust=trust,cost=cost)
         return 0 if refused else m
 
@@ -156,8 +172,10 @@ class Requests:
         y=self.p[self.log[m].b]
         h=self.habits30[x.id]
         links=because((m,'answer'),(arrival,'arrival'))
-        if (not self.together(x,z) or self.peace(x) or (arrival and self.transformed(z))
-            or z.id in h.people or y.id in self.wronged[x.id]):
+        warning=self.log[m].delta.get('warning')
+        if (not self.together(x,z) or self.peace(x) and not warning or (arrival and self.transformed(z))
+            or (z.id in h.people if self.stage<34 else h.people.get(z.id,0)>=h.people.get(y.id,0))
+            or y.id in self.wronged[x.id]):
             self.record('friend_miss',x.id,z.id,why='changed',refs=links)
             return
         need=link(self.log[link(self.log[m],'request')],'need')
@@ -171,6 +189,9 @@ class Requests:
             if fear:
                 z.blocked=max(z.blocked,self.t+1)
                 self.wronged[z.id][x.id]=n
+                return
+            if self.peace(x):
+                self.record('friend_miss',x.id,z.id,why='peace',refs={**links,n:'defiance',self.peace(x):'peace'})
                 return
             links[n]='defiance'
         nature=self.nature32(x)
