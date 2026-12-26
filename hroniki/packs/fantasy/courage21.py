@@ -6,7 +6,6 @@ from engine.model import because,chance
 from engine.packages import manifest
 from .lives import VIOLENT
 from .parties import capacity
-from .epics import DIFFICULTY
 
 
 def world(seed,years=100):
@@ -296,25 +295,6 @@ class Courage:
             return True
         self.record('rethink',z.id,x.id,why='stand_aside',refs={n:'risk'},method='stand_aside')
         return False
-
-    def _attempt_epic(self,x,a,t):
-        if t.kind=='necromancer':
-            return super()._attempt_epic(x,a,t)
-        party=self.companions(x)
-        power=self.strength(x)+sum(self.strength(z)*.5 for z in party)
-        power+=self.professional_help(x,t.kind)
-        base=min(.94,max(.15,.65+.03*(power-DIFFICULTY[t.kind])))
-        n=self.weigh(x,None,t.kind,a.vow,t.target if t.kind=='underworld' else 0,
-                     party,DIFFICULTY[t.kind],base)
-        if not self.log[n].delta['accept']:
-            exit_id=self.record('rethink',x.id,why='retreat',refs={n:'risk'},method='retreat')
-            return self._epic_result(a,False,'withdrawn',proof=exit_id)
-        start=len(self.log)
-        result=super()._attempt_epic(x,a,t)
-        for e in self.log[start:]:
-            if e.kind in ('ash_trial','refugees','epic_oath') and e.a==x.id:
-                e.refs[n]='risk'
-        return result
 
     def _descend(self,a,site,party):
         x=party[0]

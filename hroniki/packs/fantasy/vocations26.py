@@ -5,6 +5,7 @@ from random import Random
 
 from engine.model import because
 from engine.runtime import YEAR
+from .feats import TROUBLES
 from .arts import SPELLS
 from .entities import Person
 from .heroes import PATHS
@@ -568,12 +569,7 @@ class Vocations:
 
     def professional_help(self,x,task):
         # Одна и та же проверка в оценке риска и в самом испытании.
-        trades = {'bridge':('stone','timber'), 'convoy':('guard','trade','scout'),
-                  'evacuate':('guard','horses'), 'tribute':('guard','hunting','magic'),
-                  'egg':('hunting','magic'), 'underworld':('necromancy','magic'),
-                  'cleanse':('magic','medicine'), 'souls':('magic','necromancy'),
-                  'seal':('magic','necromancy','stone'), 'frost':('magic','forging')}
-        relevant=x.career.trade in trades.get(task,('magic',))
+        relevant=x.career.trade in (TROUBLES[task].trades if task in TROUBLES else ('magic',))
         return max(x.career.rank//12 if relevant else 0,x.values['knowledge']//14)
 
     def damage_type(self,x):

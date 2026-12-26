@@ -6,26 +6,14 @@ from .lives import Life
 from engine.model import Goal, because
 from .parties import capacity
 from .travel import YEAR
-from .guild_reader import coins
-
-FEATS=dict(necromancer='остановить некроманта',frost='растопить вечный лёд',tribute='избавить край от дани дракону',
-           seal='запечатать врата изнутри',souls='забрать у дьявола души',undying='открыть секрет вечной молодости',
-           underworld='вернуть душу из мира мёртвых',egg='вырастить дракона',cleanse='снять проклятие со всего края',
-           bridge='построить мост мимо тролля',evacuate='вывести жителей из опасной долины',
-           convoy='доставить святыню в осаждённый край')
+from .arts import fits, potential
+from .feats import TROUBLES, FEATS, CAUSES, WAYS
 
 EPICS=set('dark_lord dead_rise restless gate_open soul_taken hell_tithe cursed_land epic_call epic_pay '
           'epic_win epic_fail epic_step epic_oath egg_found egg_feed egg_hatch procession refugees '
-          'blood_demand fiend hell_break hold_pass ash_trial soul_return bridge_open sealed_inside dark_end'.split())
-CAUSES=dict(necromancer='Когда павшие восстали,',frost='Увидев замёрзшие поля,',tribute='После драконьих поборов',
-            seal='Когда в руинах открылись врата,',souls='Узнав о пленённых душах,',undying='Найдя след вечной жизни,',
-            underworld='Узнав о гибели близкого,',egg='Обнаружив драконье гнездо,',cleanse='Увидев порчу в селениях,',
-            bridge='После поборов на переправе',evacuate='Узнав об угрозе долине,',convoy='Когда краю понадобилась защита,')
-DIFFICULTY=dict(necromancer=23,frost=23,tribute=23,seal=22,souls=21,undying=18,underworld=19,
-                egg=17,cleanse=18,bridge=14,evacuate=14,convoy=16)
-DUTY=dict(necromancer='justice',frost='justice',tribute='freedom',seal='justice',souls='justice',
-          undying='immortality',underworld='family',egg='adventure',cleanse='family',bridge='freedom',
-          evacuate='family',convoy='knowledge')
+          'blood_demand fiend hell_break hold_pass ash_trial soul_return bridge_open sealed_inside dark_end epic_way'.split())
+TRIES=3            # столько разных путей пробует упорный герой
+SPIRIT=9           # отвага + честолюбие, с которых после провала пробуют снова
 
 
 @dataclass
@@ -37,6 +25,8 @@ class Feat:
     effort: int=0
     action: int=0
     companions: list=field(default_factory=list)
+    way: str=''                                   # путь этой попытки (feats.py)
+    failed: list=field(default_factory=list)      # что уже не вышло
 
 
 class EpicMixin:
@@ -269,20 +259,17 @@ class EpicMixin:
         options=[]
         hunger=source and self.log[source].kind=='hunger'
         for key,site,target,n in self._epic_choices(x):
-            if hunger and (key not in ('frost','tribute','cleanse','convoy','evacuate','necromancer')
-                           or site!=x.home and site not in self.s[x.home].links):
+            if hunger and (not TROUBLES[key].feeds or site!=x.home and site not in self.s[x.home].links):
                 continue
             if (x.id,key) in self.epic_attempts or any(
                     a.key=='epic' and self.epic_tasks[a.vow].kind==key and
                     self.epic_tasks[a.vow].site==site for a in self.current.values()):
                 continue
             local=site==x.home or site in self.s[x.home].links
-            score=x.values[DUTY[key]]+30*local+self.saga.randrange(40)
-            score+=50*(key in ('underworld','convoy','necromancer','souls'))-self.epic_claims[key]*3
-            if key=='undying' and x.values['immortality']<60:
+            trouble=TROUBLES[key]
+            if any((x.traits[0] if k=='brave' else x.values[k])<least for k,least in trouble.needs):
                 continue
-            if key=='seal' and x.traits[0]<5:
-                continue
+            score=x.values[trouble.duty]+30*local+self.saga.randrange(40)+trouble.pull-self.epic_claims[key]*3
             if site!=x.home and not self.itinerary(x,x.home,site,'foot')[1]:
                 continue
             options.append((score,key,site,target,n))
@@ -300,9 +287,9 @@ class EpicMixin:
         relative=0 if key=='convoy' else t.target
         why=self.record('epic_call',x.id,relative,why=key,refs=because((t.source,'origin'),(source,'cause')),
                         feat=key,place=t.site)
-        intensity=min(100,80+x.ambition*3+x.values[DUTY[key]]//10)
-        vow=self.record('vow',x.id,relative,why='epic',refs={why:'cause'},drive=DUTY[key],feat=key,
-                        value=x.values[DUTY[key]],ruin=t.site,intensity=intensity,age=(self.t-x.born)//4,
+        intensity=min(100,80+x.ambition*3+x.values[TROUBLES[key].duty]//10)
+        vow=self.record('vow',x.id,relative,why='epic',refs={why:'cause'},drive=TROUBLES[key].duty,feat=key,
+                        value=x.values[TROUBLES[key].duty],ruin=t.site,intensity=intensity,age=(self.t-x.born)//4,
                         coins=x.money,rank=x.career.rank,impressions=1)
         a=Life(x.id,'epic',why,vow,intensity)
         self.arcs.append(a)
@@ -354,8 +341,9 @@ class EpicMixin:
                 return
             if self.budget(x)<self.provisions(x,days):
                 return self.earn(x,a,self.provisions(x,days))
-        threat=DIFFICULTY[t.kind]
-        if t.kind not in ('egg','undying','underworld','convoy') and a.plan!='march':
+        trouble=TROUBLES[t.kind]
+        threat=trouble.hard
+        if trouble.team and a.plan!='march':
             team=self.teams[x.id]
             if len(team)<min(capacity(x),2) and self.strength(x)+sum(
                     self.strength(self.p[i]) for i in team)<threat:
@@ -371,7 +359,7 @@ class EpicMixin:
             return
         # Каждая попытка расходует деньги и время. Продолжительный подвиг можно
         # потерять при болезни, гибели, смене цели или победе другого отряда.
-        price=self.d.JOB_PAY*(3 if t.kind in ('bridge','undying') else 1)
+        price=self.d.JOB_PAY*trouble.price
         if self.budget(x)<price:
             return self.earn(x,a,price)
         x.spend(price)
@@ -383,10 +371,10 @@ class EpicMixin:
             if not self.egg_owner:
                 self.egg_owner=x.id
                 self.egg_event=self.step_of(a,'egg_found',feat=t.kind,place=x.home)
-            if t.effort<10:
+            if t.effort<trouble.months:
                 self.step_of(a,'egg_feed',feat=t.kind,month=t.effort)
                 return
-        if t.effort<dict(bridge=6,undying=8,underworld=4,seal=3,cleanse=3).get(t.kind,2):
+        if t.effort<trouble.months:
             return
         self._attempt_epic(x,a,t)
 
@@ -411,60 +399,124 @@ class EpicMixin:
         if k=='convoy':
             return self.antiques[t.target].owner==x.id and t.site not in self.protected
         if k=='bridge':
-            return t.site not in self.bridges
+            return t.site not in self.bridges and self.p[t.target].alive and self.lairs.get(t.site)==t.target
         if k=='evacuate':
             return t.site in self.portals or t.site in self.curses
         return True
 
+    # ---------- Каким путём ----------
+    def party_of(self,x):
+        return [self.p[i] for i in self.teams[x.id] if self.can_help(self.p[i],x)
+                and self.p[i].alive and not self.p[i].prisoner]
+
+    def culprit_of(self,x,t):
+        """Кого надо убить, чтобы беда кончилась, если он сейчас здесь."""
+        foe=self.p.get({'souls':self.devil.id if self.devil else 0,'frost':self.giant}.get(t.kind,t.target))
+        if foe and foe.alive and not foe.prisoner and self.present(foe.id) and foe.id not in self.stone and (
+                foe.home==x.home or foe.home in self.s[x.home].links):
+            return foe
+
+    def ways_of(self,x,t,team):
+        """Какие пути к беде t открыты герою x сейчас и насколько верны.
+        Выход: {путь: (шанс 0..1, доводы характера)}. Считается только то, что
+        у отряда есть на деле: сила, вещи, чары, ум, ремесло."""
+        trouble,out=TROUBLES[t.kind],{}
+        brave,loyal,_,anger=x.traits
+        power=self.strength(x)+sum(self.strength(z)*.5 for z in team)+self.professional_help(x,t.kind)
+        if trouble.force:
+            out['force']=.65+.03*(power-trouble.hard),8+3*brave
+        foe=self.culprit_of(x,t) if trouble.slay else None
+        if foe and not self.ban(x.id,'attack') and x.odd!='mercy':
+            own,other=self.strength(x)+sum(self.strength(z) for z in team),self.strength(foe)
+            out['slay']=own/(own+other),4+3*brave+2*anger+15*(foe.id in x.enemies)
+        if trouble.cures:
+            powers=potential([o for z in (x,*team) for o in self.person_gifts(z)])
+            if any(all(powers.get(k,0)>=n for k,n in rule.items()) for rule in trouble.cures):
+                out['cures']=.9,12+x.intellect
+        if trouble.guile and not self.ban(x.id,'lie') and 'voice' not in self.scars.get(x.id,{}):
+            wits=x.intellect+x.charm//10+min(4,x.skills[2])
+            out['guile']=.5+.05*(wits-trouble.guile),4+2*x.intellect
+        if trouble.gift and x.fear!='death':
+            # Собой платят преданные; жизнь отдают труднее всего прочего.
+            out['gift']=.92,2*loyal+x.values[trouble.duty]//5-(25 if trouble.gift=='life' else 0)
+        if trouble.labour:
+            best=max((z.career.rank for z in (x,*team) if z.career.trade in trouble.labour),default=0)
+            if best>=30:
+                out['labour']=.3+.006*best,10+(9-anger)
+        return {k:(max(.1,min(.94,p)),why) for k,(p,why) in out.items() if k not in t.failed}
+
     def _attempt_epic(self,x,a,t):
-        key=t.kind
-        if key=='necromancer':
-            # Настоящая схватка с поднятыми мертвецами на стороне хозяина.
-            enemy=self.p[t.target]
-            g=Goal(x.id,'hunt',enemy.id,0,a.vow,x.level,100)
-            self.fight(x,enemy,g,'hunt',{a.vow:'vow',t.action:'decision'})
-            if not a.end:
-                self._epic_result(a,not enemy.alive,'battle',proof=enemy.death or x.death or g.last)
-            return
-        if key=='evacuate':
-            dest=next((s for s in self.s[t.site].links if s not in self.curses and s not in self.portals),None)
-            if dest is None:
-                return self._epic_result(a,False,'blocked')
-            for i in list(self.targets(x.home)):
-                z=self.p[i]
-                if ((z.beast) or not z.simple or i in self.captain or i in self.current or self.ruler(i)
-                       or self.t-z.born<60 or self.guarding(z)):
-                    continue
-                if self.depart(z,dest,'return',refs={t.action:'rescue'}):
-                    t.companions.append(i)
-                if len(t.companions)>=6:
-                    break
-            if t.companions:
-                escort=self.step_of(a,'refugees',many=t.companions,place=dest)
-                days=max(self.trips[i].pending-self.day for i in t.companions)
-                price=min(x.money,days*self.d.LOAF)
-                x.spend(price)
-                a.spent+=price
-                self.step_of(a,'hold_pass',refs={escort:'rescue'},days=days,paid=price,place=x.home)
-                x.blocked=max(x.blocked,self.t+1)
-                return
+        """Одна попытка. Герой выбирает путь, взвешивает риск (courage21.weigh),
+        и путь удаётся или нет. Зовёт pursue, когда приготовления окончены."""
+        if t.kind=='evacuate':
+            return self.lead_out(x,a,t)
+        self.hero_prepare(x)
+        team=self.party_of(x)
+        ways=self.ways_of(x,t,team)
+        if not ways:
             return self._epic_result(a,False,'blocked')
-        if hasattr(self,'hero_prepare'):
-            self.hero_prepare(x)
-        team=[self.p[i] for i in self.teams[x.id] if self.can_help(self.p[i],x)
-              and self.p[i].alive and not self.p[i].prisoner]
-        skill=self.strength(x)+sum(self.strength(z)*.5 for z in team)
-        skill+=self.professional_help(x,key)
-        chance=min(94,max(15,65+int(3*(skill-DIFFICULTY[key]))))
+        # Верность пути стоит до 60 очков, характер до 45, нрав до 34.
+        t.way=self.answer(x,'feat/'+t.kind,{k:round(60*p)+why for k,(p,why) in ways.items()})
+        odds=ways[t.way][0]
+        plan=self.step_of(a,'epic_way',feat=t.kind,way=t.way,odds=round(odds,2),
+                          others=[k for k in ways if k!=t.way],refs={t.action:'decision'})
+        if t.way=='slay':
+            return self.slay_culprit(x,a,t,plan)
+        risk=self.weigh(x,None,t.kind,a.vow,t.target if t.kind=='underworld' else 0,team,TROUBLES[t.kind].hard,odds)
+        if not self.log[risk].delta['accept']:
+            out=self.record('rethink',x.id,why='retreat',refs={risk:'risk'},method='retreat')
+            return self._epic_result(a,False,'withdrawn',proof=out)
+        chance=round(100*odds)
         roll=self.saga.randrange(100)
-        ordeal=self.step_of(a,'ash_trial',feat=key,roll=roll,chance=chance,success=roll<chance,
-                            many=[z.id for z in team])
-        if roll>=chance:
-            scar=self.maim(x,ordeal)
-            return self._epic_result(a,False,'scar' if scar else 'defeat',proof=scar or ordeal)
-        n=self.step_of(a,'epic_oath',feat=key,refs={ordeal:'result'},place=t.site)
+        ordeal=self.step_of(a,'ash_trial',feat=t.kind,way=t.way,roll=roll,chance=chance,success=roll<chance,
+                            many=[z.id for z in team],refs={plan:'decision',risk:'risk'})
+        self.lesson(x,'feat/'+t.kind,t.way,roll<chance)
+        if roll<chance:
+            return self.settle_feat(x,a,t,ordeal,risk)
+        self.miss_feat(x,a,t,ordeal)
+
+    def slay_culprit(self,x,a,t,plan):
+        """Настоящий бой с виновником: у него свои союзники и своя сила."""
+        foe=self.culprit_of(x,t)
+        g=Goal(x.id,'hunt',foe.id,0,a.vow,x.level,100)
+        self.fight(x,foe,g,'hunt',{a.vow:'vow',plan:'decision'})
+        if a.end:
+            return
+        if foe.alive:
+            return self.miss_feat(x,a,t,x.death or x.capture if x.prisoner or not x.alive else g.last or plan,hurt=False)
+        if t.kind!='necromancer':         # войско мёртвых распадается само, см. die
+            return self.settle_feat(x,a,t,foe.death,0)
+        self._epic_result(a,True,'battle',proof=foe.death)
+
+    def miss_feat(self,x,a,t,proof,hurt=True):
+        """Не вышло. Силой платят увечьем, хитростью — враждой. Упорный пробует
+        другой путь на следующий месяц, остальные отступают."""
+        t.failed.append(t.way)
+        scar=self.maim(x,proof) if hurt and t.way in ('force','cures') else 0
+        foe=self.culprit_of(x,t)
+        if t.way=='guile' and foe:
+            self.wronged[foe.id][x.id]=proof
+        if (x.alive and not x.prisoner and len(t.failed)<TRIES and x.traits[0]+x.ambition>=SPIRIT
+                and self.ways_of(x,t,self.party_of(x))):
+            return
+        self._epic_result(a,False,'scar' if scar else 'battle' if t.way=='slay' else 'defeat',proof=scar or proof)
+
+    def settle_feat(self,x,a,t,ordeal,risk):
+        """Беда побеждена путём t.way. Что меняется в мире, зависит от беды, а
+        чем заплачено — от пути."""
+        key=t.kind
+        n=self.step_of(a,'epic_oath',feat=key,way=t.way,refs=because((ordeal,'result'),(risk,'risk')),place=t.site)
+        lost=self.pay_feat(x,a,t,n) if t.way=='gift' else ''
+        self.log[n].delta['lost']=lost
         count=0
-        if key=='frost':
+        if key=='necromancer':
+            # Мёртвых отпустили на покой, а хозяин остался жив и бессилен.
+            count=len(self.legion)
+            for i in list(self.legion):
+                self.release_body(i,n,'soul')
+            if self.lord:
+                self._end_darkness(n)
+        elif key=='frost':
             for loc in list(self.ice):
                 self.thaw(loc,n)
                 self.lights[loc]=self.t+12
@@ -479,18 +531,18 @@ class EpicMixin:
         elif key=='seal':
             self.portals.pop(t.site)
             self.demon_horde.pop(t.site,None)
-            if hasattr(self,'debt_guard') and self.debt_guard(x,n):
-                return self._epic_result(a,True,'debt',proof=n)
-            m=self.step_of(a,'sealed_inside',dead=x.id,place=t.site)
-            self.die(x,m)
-            return self._epic_result(a,True,'life',proof=m)
+            if t.way=='gift':
+                if self.debt_guard(x,n):
+                    return self._epic_result(a,True,'debt',proof=n)
+                m=self.step_of(a,'sealed_inside',dead=x.id,place=t.site)
+                self.die(x,m)
+                return self._epic_result(a,True,'life',proof=m)
         elif key=='souls':
             self.breach=0
             for i,j in list(self.souls.items()):
                 self.saved_souls[i]=self.step_of(a,'soul_return',i,refs={j:'origin'},feat=key)
                 self.souls.pop(i)
                 count+=1
-            self.hex_person(x,n)
         elif key=='underworld':
             i=t.target
             m=self.step_of(a,'soul_return',i,refs={t.source:'dead'},feat=key)
@@ -499,10 +551,8 @@ class EpicMixin:
             self.souls.pop(i,None)
             self.legion.pop(i,None)
             self.fallen.pop(i,None)
-            self.maim(x,n,'sight')
         elif key=='undying':
             self.undying[x.id]=n
-            self.maim(x,n,'magic')
         elif key=='egg':
             self.egg_owner=0
             self.hatchling=x.id
@@ -519,7 +569,8 @@ class EpicMixin:
                     self._mark(self.p[i],'cleanse',x.id,j,paid=0,refs={n:'feat'})
                     count+=1
         elif key=='bridge':
-            self.bridges[t.site]=self.step_of(a,'bridge_open',place=t.site)
+            if t.way!='slay':
+                self.bridges[t.site]=self.step_of(a,'bridge_open',way=t.way,place=t.site)
         elif key=='convoy':
             relic=self.antiques[t.target]
             priest=next((i for i in self.targets(t.site) if i!=x.id and self.t-self.p[i].born>=64),None)
@@ -530,6 +581,45 @@ class EpicMixin:
             relic.place=t.site
             self.protected[t.site]=relic.last
         self._epic_result(a,True,'victory',count=count,proof=n)
+
+    def pay_feat(self,x,a,t,n):
+        """Герой отдаёт своё. Жизнь забирает сам исход (sealed_inside), здесь —
+        утрата или проклятие. Выход: что именно отдал, словом для рассказа."""
+        gift=TROUBLES[t.kind].gift
+        if gift=='hex':
+            self.hex_person(x,n)
+            return 'hex' if x.id in self.hexes else ''
+        if gift=='loss':
+            key=self.price34(x,a,False)
+            self.maim(x,n,key)
+            return key if key in self.scars.get(x.id,{}) else ''
+        return gift
+
+    def lead_out(self,x,a,t):
+        """Подвиг evacuate: герой уводит до шести простых жителей в соседний край
+        и держит дорогу, пока они идут. Итог подводит pursue, когда все дошли."""
+        dest=next((s for s in self.s[t.site].links if s not in self.curses and s not in self.portals),None)
+        if dest is None:
+            return self._epic_result(a,False,'blocked')
+        for i in list(self.targets(x.home)):
+            z=self.p[i]
+            if ((z.beast) or not z.simple or i in self.captain or i in self.current or self.ruler(i)
+                   or self.t-z.born<60 or self.guarding(z)):
+                continue
+            if self.depart(z,dest,'return',refs={t.action:'rescue'}):
+                t.companions.append(i)
+            if len(t.companions)>=6:
+                break
+        if t.companions:
+            escort=self.step_of(a,'refugees',many=t.companions,place=dest)
+            days=max(self.trips[i].pending-self.day for i in t.companions)
+            price=min(x.money,days*self.d.LOAF)
+            x.spend(price)
+            a.spent+=price
+            self.step_of(a,'hold_pass',refs={escort:'rescue'},days=days,paid=price,place=x.home)
+            x.blocked=max(x.blocked,self.t+1)
+            return
+        return self._epic_result(a,False,'blocked')
 
     def _epic_result(self,a,won,reason,count=0,proof=0):
         t=self.epic_tasks[a.vow]

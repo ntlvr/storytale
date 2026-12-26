@@ -56,7 +56,7 @@ class TroubleMixin:
     def source(self,x,cause):
         event=self.log[cause]
         return {'wound':'combat','survive':'combat','shelter':'combat','practice':'work',
-                'make':'work','accident':'work','blight':'cold','pact_due':'pact','organ_graft':'graft'}.get(event.kind,'magic')
+                'make':'work','accident':'work','blight':'cold','pact_due':'pact','epic_oath':'pact','organ_graft':'graft'}.get(event.kind,'magic')
 
     def choose_loss(self,x,source):
         used=set(self.scars.get(x.id,()))
