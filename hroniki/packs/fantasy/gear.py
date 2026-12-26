@@ -1,6 +1,7 @@
 """Экипировка жителей. Реликвии с собственной историей остаются в x.goods.
 Уникальный меч занимает тот же слот, что и оружие из мастерской.
 """
+from .skills import skilled
 from .kinds import has
 from dataclasses import dataclass,replace
 from bisect import bisect_right
@@ -95,7 +96,7 @@ class Equipment:
 
     def strength(self,x):
         n=super().strength(x)
-        if not x.beast and x.career.trade in ('guard','magic','hunting'):
+        if not x.beast and skilled(x,'fight'):
             n+=x.career.rank/35
         return n+self.attack_bonus(x,x.equipment['weapon'])
 

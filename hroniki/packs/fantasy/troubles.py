@@ -1,4 +1,5 @@
 """Проклятия, потери и раны: что они меняют в жизни и чем кончаются."""
+from .skills import skilled
 from .kinds import has
 from collections import Counter,defaultdict
 from random import Random
@@ -389,7 +390,7 @@ class TroubleMixin:
         if self.budget(x)<price:
             return
         candidates=[z for z in self.peers(x) if self.adult(z) and z.id not in x.enemies
-                    and (d.adapt=='helper' or z.career.trade in ('timber','forging'))]
+                    and (d.adapt=='helper' or skilled(z,'carve'))]
         if not candidates:
             return
         z=max(candidates,key=lambda z:(z.career.trade==x.career.trade,z.career.rank))
@@ -408,13 +409,13 @@ class TroubleMixin:
         super().practice(x,place)
         if x.career.shifts==old:
             return
-        if x.career.trade in ('forging','food') and x.id in self.hexes:
+        if skilled(x,'perish') and x.id in self.hexes:
             n=self.hexes[x.id]
             if any(r[0]=='craft' for r in HARMS[self.log[n].delta['trouble']].rules):
                 m=self.record('work_lot',x.id,why=x.career.trade,refs={n:'burden'},loc=place)
                 self.perishable[m]=x.id
                 self.pulse(x,n,'craft',m)
-        if x.career.trade in ('forging','timber','mining','food','medicine') and self.harm_r.random()<.006:
+        if skilled(x,'drudge') and self.harm_r.random()<.006:
             accident=self.record('accident',x.id,why=x.career.trade,loc=place,
                                  refs=because((x.career.last,'practice')))
             self.maim(x,accident)

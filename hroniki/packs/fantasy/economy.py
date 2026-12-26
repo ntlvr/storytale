@@ -3,6 +3,7 @@
 только при существующем платёжеспособном спросе. Решения пишутся в журнал
 во время моделирования. Чтение хроник никак на них не влияет.
 """
+from .skills import skilled
 from collections import Counter
 from dataclasses import replace
 from engine.model import because
@@ -34,7 +35,7 @@ class Market:
         Расстояние оцениваем пешком, туда и обратно. Добыча сверх цены.
         """
         rate=3+int(self.strength(z)//5)
-        if z.career.trade in ('guard','hunting','magic','scout'):
+        if skilled(z,'venture'):
             rate+=z.career.rank//40
         rate*=self.d.LOAF
         return dict(muster=7*rate,risk=max(1,round(danger*2))*self.d.LOAF,
@@ -87,7 +88,7 @@ class Market:
         for x in workers:
             if not makers:
                 break
-            if not (x.service or x.career.trade in ('guard','hunting','magic') or x.money>self.price(x,'land')):
+            if not (x.service or skilled(x,'fight') or x.money>self.price(x,'land')):
                 continue
             if self.last_order.get(x.id,0)>self.t:
                 continue

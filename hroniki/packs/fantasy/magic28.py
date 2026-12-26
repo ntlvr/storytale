@@ -2,6 +2,7 @@
 конкретного человека, даже если позже герой переменит цель. Возвращения
 из мёртвых используют прежний учёт могил. Все числа — предложения PV.
 """
+from .skills import skilled
 from collections import Counter
 from random import Random
 from engine.model import because
@@ -252,7 +253,7 @@ class Magic:
             if not self.local(x,x.home) or self.can_lift(i,n):
                 continue
             z=next((self.p[j] for j in self.targets(x.home) if j!=i and
-                self.p[j].career.trade in ('magic','medicine','letters') and
+                skilled(self.p[j],'study') and
                 self.can_work(self.p[j]) and i not in self.p[j].enemies),None)
             if not z:
                 continue

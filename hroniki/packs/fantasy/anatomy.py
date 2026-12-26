@@ -1,4 +1,5 @@
 """Магические органы. Одна добыча, один владелец, один необратимый выбор."""
+from .skills import skilled
 from dataclasses import dataclass
 from engine.model import because
 from .guild_reader import coins
@@ -107,7 +108,7 @@ class AnatomyMixin:
         return n
 
     def _organ_expert(self,x):
-        return (x.career.trade in ('medicine','magic') and x.career.rank>=50
+        return (skilled(x,'heal') and x.career.rank>=50
                 and 'magic' not in self.scars.get(x.id,()) and not x.beast
                 and self.service_ready(x.id) and self._physicians.get(x.id)!=self.day)
 

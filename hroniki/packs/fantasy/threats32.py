@@ -10,6 +10,7 @@ answers.answer (выбор) -> событие threat_reply -> исполнени
 answers.lesson (чему научился). Бой — nature32.assault32, переезд —
 palace43.relocate43, действие вещи — matter40.apply40.
 """
+from .skills import skilled
 from engine.model import because
 from engine.runtime import YEAR
 from .guard41 import DISABLED
@@ -111,7 +112,7 @@ class Threats:
             use=30+2*wise if tool else None,
             lie=10+3*wise+z.charm//12 if liar and not self.wronged.get(x.id,{}).get(z.id) else None)
         if road:
-            scout = z.career.trade in ('scout','hunting')
+            scout = skilled(z,'path')
             rows.update(detour=38-3*price-14*hurry+8*scout-dread//2,
                         sneak=14+2*wise+14*scout+2*greed if not self.ban(z.id,'stealth') else None)
         else:
@@ -224,7 +225,7 @@ class Threats:
             if r.why=='lie':
                 skill,doubt = z.intellect+z.charm//4+min(5,z.skills[2]),nature.empathy+nature.territory+3
             else:
-                skill = z.intellect+z.traits[0]//2+z.career.rank//12*(z.career.trade in ('scout','hunting'))
+                skill = z.intellect+z.traits[0]//2+z.career.rank//12*(skilled(z,'path'))
                 doubt = nature.territory
             passed = skill>=doubt
             m = self.record('toll_lie' if r.why=='lie' else 'toll_sneak',z.id,x.id,why='passed' if passed else 'caught',
@@ -245,7 +246,7 @@ class Threats:
                 m = win
                 if not z.alive:
                     return delay
-        elif z.career.trade in ('scout','hunting'):
+        elif skilled(z,'path'):
             delay = (delay+1)//2      # знает тропу
         a = self.danger(x,'detour',z.id,source=m,days=delay)
         self.log[a].refs.setdefault(n,'demand')

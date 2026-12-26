@@ -1,6 +1,7 @@
 """Постройки живут от заселения до разорения и ремонта.
 На обычном ходу нет цикла по дворам, дорога на работу не меняет дом.
 """
+from .skills import skilled
 from dataclasses import dataclass,field,replace
 from engine.runtime import YEAR,SEASON
 from engine.model import because
@@ -177,7 +178,7 @@ class Settlements:
             if not plans or g.treasury<fee:
                 break
             x=self.p[i]
-            if (x.career.trade not in ('stone','timber') or not self.can_work(x)
+            if (not skilled(x,'build') or not self.can_work(x)
                 or not self.service_ready(i) or self.guarding(x) or x.blocked>self.t):
                 continue
             key,loss=plans.pop(0)
@@ -228,7 +229,7 @@ class Settlements:
             return
         for i in self.targets(site):
             x=self.p[i]
-            if (x.career.trade not in ('stone','timber') or not self.can_work(x)
+            if (not skilled(x,'build') or not self.can_work(x)
                 or x.blocked>self.t or not self.service_ready(i) or self.guarding(x)
                 or i in self.current or i in self.lessons):
                 continue

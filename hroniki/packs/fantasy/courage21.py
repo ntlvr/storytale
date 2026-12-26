@@ -1,4 +1,5 @@
 """Stage 21. A resident may refuse a proposed method without giving up the goal."""
+from .skills import skilled
 from .kinds import has
 from collections import Counter
 from dataclasses import replace
@@ -303,7 +304,7 @@ class Courage:
             return super()._descend(a,site,party)
         n=self.weigh(x,None,'explore',a.vow,team=party[1:],threat=site.difficulty,
                      base=.98-site.difficulty*.04+.05*(len(party)-1)+.02*max(
-                         (z.career.rank//8 if z.career.trade in ('mining','scout','stone') else 0)
+                         (z.career.rank//8 if skilled(z,'delve') else 0)
                          +5*self.antique_power(z.id,'path') for z in party))
         if not self.log[n].delta['accept']:
             return self.close(a,'withdrawn',self.record('rethink',x.id,why='retreat',

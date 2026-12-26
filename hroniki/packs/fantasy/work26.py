@@ -3,6 +3,7 @@
 Market stalls sell ordinary goods to the unnamed population, as for bread and
 materials. A named customer pays out of their purse, never out of the market.
 """
+from .skills import skilled
 from collections import Counter
 from dataclasses import replace
 from random import Random
@@ -58,7 +59,7 @@ class Work:
                 or not self.present(x.id) or self.ruler(x.id)
                 or self.profession(x) == 'novice'):
             return False
-        if x.career.trade in ('magic','necromancy') and 'magic' in self.scars.get(x.id,()):
+        if skilled(x,'sorcery') and 'magic' in self.scars.get(x.id,()):
             return False
         return not (x.id in self.afflicted and any(
             x.career.trade in d.trade for _,d in self.active_harms(x.id)))

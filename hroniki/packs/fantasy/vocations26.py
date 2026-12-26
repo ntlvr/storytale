@@ -1,4 +1,5 @@
 """Одно дело на человека. Разные применения одного умения не дают вторую профессию."""
+from .skills import skilled
 from .kinds import has
 from collections import Counter
 from dataclasses import dataclass
@@ -173,7 +174,7 @@ class Vocations:
         if e.kind in ('ransom','pulled_out','release') and e.b and x.traits[1] >= 6:
             if e.kind != 'release' or e.c:
                 self.offers26[x.id] = 'paladin', e.id
-        elif e.kind in ('serve','epic_win','win') and x.career.trade in ('guard','hunting','scout'):
+        elif e.kind in ('serve','epic_win','win') and skilled(x,'arms'):
             if e.why not in ('rob','betray') and x.career.key not in RITES:
                 self.offers26[x.id] = 'knight', e.id
         elif e.kind == 'kill' and self.p[e.b].beast and x.traits[0] >= 8 and x.traits[3] >= 6:

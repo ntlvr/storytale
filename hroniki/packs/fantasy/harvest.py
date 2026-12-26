@@ -1,4 +1,5 @@
 """Запасы, зимние обозы и выбор реакции на голод в десятом круге."""
+from .skills import skilled
 from collections import Counter
 from random import Random
 from types import SimpleNamespace
@@ -191,41 +192,60 @@ class HarvestMixin:
             x.food=0
             self.record('soup',x.id,why='relief',loc=dest,refs={m:'origin',d['famine']:'cause'},quantity=1)
 
+    def hunger_reasons(self,x,e,done,temple):
+        """Что x может сделать с голодом в селе и насколько ему это близко.
+        done — чем уже занялись соседи: одно и то же вдвоём не затевают.
+        Ремесло здесь только помогает, решают характер и ценности."""
+        s,v=self.s[e.loc],x.values
+        brave,loyal,greed,anger=x.traits
+        hungry=x.food==e.id
+        rows={'wait':52+2*loyal}
+        if temple and 'pilgrim' not in done and not x.simple:
+            rows['pilgrim']=8+2*loyal+30*(self.hero_path(x)=='paladin')+v['immortality']//6
+        if 'hero' not in done and not x.simple:
+            rows['hero']=4*brave+v['adventure']//5+14*skilled(x,'arms')
+        if hungry and self.stores[s.id] and not self.ban(x.id,'stealth') and not self.ban(x.id,'rob'):
+            rows['steal']=12+4*greed-3*loyal+10*skilled(x,'path')+8*len([j for j in x.children if self.p[j].food])
+        if (not x.simple and 'grow' not in done and x.id not in self.grain_vows
+                and (self.short_years[s.id]>=2 or 3*len(e.affected)>=len(s.people))
+                and x.career.trade=='food' and (hungry or set(e.affected).intersection(self.kin(x)))):
+            rows['grow']=45+v['family']//4
+        king=self.g[x.clan].ruler
+        if (not x.simple and hungry and king and not self.ruler(x.id) and x.id not in self.plotting
+                and v['authority']>=50):
+            rows['riot']=4*anger+v['authority']//3
+        return rows
+
     def respond_to_hunger(self,e):
+        """Местная новость о голоде e. На одно бедствие люди отвечают по-разному,
+        большинство ждёт. Зовёт season хозяйства, когда не хватило пайков."""
         s=self.s[e.loc]
-        # Местная новость. У одного бедствия может быть несколько разных ответов.
         local=[self.p[i] for i in self.targets(s.id) if self.adult(self.p[i])]
         self.fields.shuffle(local)
         done=set()
         for x in local:
             if x.id in self.current or x.id in self.captain:
                 continue
-            path=self.hero_path(x)
-            trade=x.career.trade
-            if path=='paladin' and not x.simple and 'pilgrim' not in done:
-                temple=next((r for r in self.ruins.values() if r.kind=='храм' and not r.opened and
-                             not r.buried and (x.id,r.place,0) not in self.routes_known),None)
-                if temple:
-                    n=self.tale('pilgrim',x.id,source=e.id,ruin=temple.place)
-                    self.find_map(x,temple)
-                    self.log[n+1].refs[n]='origin'
-                    done.add('pilgrim')
-            elif trade in ('guard','hunting') and not x.simple and 'hero' not in done:
-                if self.seek_epic(x,e.id):
-                    done.add('hero')
-            elif trade=='scout' and x.food==e.id and self.stores[s.id] and x.traits[2]>=5:
+            temple=next((r for r in self.ruins.values() if r.kind=='храм' and not r.opened and
+                         not r.buried and (x.id,r.place,0) not in self.routes_known),None)
+            act=self.answer(x,'hunger',self.hunger_reasons(x,e,done,temple))
+            if act=='pilgrim':
+                n=self.tale('pilgrim',x.id,source=e.id,ruin=temple.place)
+                self.find_map(x,temple)
+                self.log[n+1].refs[n]='origin'
+                done.add('pilgrim')
+            elif act=='hero' and self.seek_epic(x,e.id):
+                done.add('hero')
+            elif act=='steal' and self.stores[s.id]:
                 self.stores[s.id]-=1
                 x.food=0
-                n=self.tale('granary_theft',x.id,source=e.id,quantity=1)
+                self.tale('granary_theft',x.id,source=e.id,quantity=1)
                 self.infamy[x.id]=min(75,self.infamy[x.id]+15)
-            elif (trade=='food' and not x.simple and 'grow' not in done and x.id not in self.grain_vows
-                  and (self.short_years[s.id]>=2 or 3*len(e.affected)>=len(s.people))
-                  and (x.id in e.affected or set(e.affected).intersection(self.kin(x)))):
+            elif act=='grow':
                 self.consider(x,'grain',e.id,45)
                 if x.id in self.current:
                     done.add('grow')
-            elif (not x.simple and x.food==e.id and x.values['authority']>70 and x.traits[3]>=6
-                  and self.g[x.clan].ruler and not self.ruler(x.id) and x.id not in self.plotting):
+            elif act=='riot':
                 king=self.g[x.clan].ruler
                 self.plotting.add(x.id)
                 n=self.tale('seed_riot',x.id,king,source=e.id)

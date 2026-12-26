@@ -3,6 +3,7 @@
 The optional observer below works on old worlds too. It keeps positions at
 the moment of a handover, since the heirs can travel again before inspection.
 """
+from .skills import skilled
 from collections import Counter, defaultdict
 
 from engine.model import because
@@ -150,7 +151,7 @@ class Custody:
         ids=self.targets(item.place)
         claim=e.delta.get('claim')
         finder=claim if claim in ids else next((i for i in ids
-            if self.p[i].career.trade in ('scout','mining') and self.p[i].career.rank>=40),0)
+            if skilled(self.p[i],'dig') and self.p[i].career.rank>=40),0)
         if finder:
             item.owner=finder
             item.last=self.record('relic_found',finder,why='explore',loc=item.place,refs={item.last:'antique'},

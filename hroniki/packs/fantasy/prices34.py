@@ -1,4 +1,5 @@
 """Выбор из существующих цен и воспоминаний на момент смерти."""
+from .skills import skilled
 from engine.model import because
 from engine.runtime import SEASON
 
@@ -181,7 +182,7 @@ class Prices:
         elif why=='feast':
             # Поминки по самому себе: деньги просителя уходят соседям.
             pay=self.d.JOB_PAY
-            host=max((self.p[k] for k in self.targets(r.home) if k!=j and self.p[k].career.trade in ('food','song')),
+            host=max((self.p[k] for k in self.targets(r.home) if k!=j and skilled(self.p[k],'host')),
                      key=lambda h:h.career.rank,default=mage)
             self._move_cash(r,host,cost('feast',host.id,paid=pay),pay)
         elif why=='upkeep':

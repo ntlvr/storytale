@@ -1,4 +1,5 @@
 """Желания используют прежнюю доступность дьявола, выбор и срок платежа."""
+from .skills import skilled
 from engine.model import because
 from engine.runtime import YEAR
 from .desires37 import Need, FORCE
@@ -198,7 +199,7 @@ class Motives39:
         if r.obstacle in ('greed','envy','shame','glory','prove','desire'):
             x=r.x
             caster=next((self.p[j] for j in self.targets(x.home) if
-                         self.p[j].career.trade in ('magic','necromancy') and self.can_work(self.p[j])
+                         skilled(self.p[j],'sorcery') and self.can_work(self.p[j])
                          and j not in x.enemies and 'magic' not in self.scars.get(j,{})),None)
             if not caster:
                 return

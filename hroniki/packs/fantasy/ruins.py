@@ -1,4 +1,5 @@
 """Экспедиции на общей карте. Следы пропавшего отряда доступны следующему."""
+from .skills import skilled
 from dataclasses import dataclass, replace
 from random import Random
 
@@ -107,7 +108,7 @@ class ExplorationMixin:
                     continue
                 affinity=100*(lost in self.kin(x) or lost in x.friends) if lost else 0
                 interest=x.values['adventure']+x.values['knowledge']//3
-                talent=x.career.rank//3 if x.career.trade in ('letters','magic','scout','mining') else 0
+                talent=x.career.rank//3 if skilled(x,'chart') else 0
                 candidates.append((interest+affinity+talent+self.exploring.randrange(20),i))
         if candidates:
             return self.p[max(candidates)[1]]
@@ -131,7 +132,7 @@ class ExplorationMixin:
                     self.recover_antique(origin,item)
                     continue
                 finder=next((self.p[i] for i in self.targets(item.place)
-                             if self.p[i].career.trade in ('scout','mining') and self.p[i].career.rank>=40),None)
+                             if skilled(self.p[i],'dig') and self.p[i].career.rank>=40),None)
                 if finder:
                     item.owner=finder.id
                     item.last=self.record('relic_found',finder.id,why='explore',refs={item.last:'antique'},
@@ -279,7 +280,7 @@ class ExplorationMixin:
             return
         x.spend(self.d.JOB_PAY)
         a.spent+=self.d.JOB_PAY
-        skill=max((z.career.rank//8 if z.career.trade in ('mining','scout','stone') else 0)
+        skill=max((z.career.rank//8 if skilled(z,'delve') else 0)
                   +5*self.antique_power(z.id,'path') for z in party)
         risk=max(8,min(75,site.difficulty*4-5*(len(party)-1)-2*skill))
         roll=self.exploring.randrange(100)
@@ -332,7 +333,7 @@ class ExplorationMixin:
             return self.close(a,'vanished',n)
         if self.log[buried].day==self.day:
             return
-        labour=sum(1+int(z.career.trade in ('mining','stone','timber')) for z in party)
+        labour=sum(1+int(skilled(z,'lift')) for z in party)
         n=self.step_of(a,'dig_out',refs={buried:'rescue'},ruin=site.place,labour=labour)
         a.failures+=labour
         if a.failures>=site.difficulty//4:

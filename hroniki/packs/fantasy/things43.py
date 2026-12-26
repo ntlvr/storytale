@@ -27,6 +27,7 @@
 
 Случайность: всё через guess41 (контрольная сумма), общие генераторы не тратятся.
 """
+from .skills import skilled
 from collections import Counter, defaultdict
 from engine.model import because
 from engine.runtime import YEAR, SEASON
@@ -413,7 +414,7 @@ class Things43:
         только мастер камня, металла или чар: 25 мастерства на единицу
         силы. Поэтому реликвии живут долго и переходят из рук в руки."""
         might=self.power43(t)
-        return t.kind in BREAKABLE and (might==1 or x.career.trade in ('forging','magic','stone') and x.career.rank>=25*might)
+        return t.kind in BREAKABLE and (might==1 or skilled(x,'unmake') and x.career.rank>=25*might)
 
     def ways_out43(self,x,t):
         """Что x сделал бы с вредной вещью в руках: строки (ответ, вес).
@@ -442,7 +443,7 @@ class Things43:
             yield 'crown',1.5+loyal/3+chance('crown')
         if self.mage43(x):
             yield 'mage',1.5+wits/3.5+chance('mage')
-        if x.career.trade in ('magic','forging','medicine') and x.career.rank>=40 and wits>=5 and self.power43(t)>1:
+        if skilled(x,'tame') and x.career.rank>=40 and wits>=5 and self.power43(t)>1:
             yield 'tame',2+wits/3+chance('tame')
 
     def foe43(self,x):

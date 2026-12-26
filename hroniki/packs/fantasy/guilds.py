@@ -2,6 +2,7 @@
 Один сезон в году отведён на обычный труд, зверей и ярмарку. Поиск в принятии
 решений не участвует. Редкий материал единичен и имеет историю владельцев.
 """
+from .skills import skilled
 from .kinds import has
 from dataclasses import dataclass
 from collections import Counter
@@ -165,7 +166,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         for score,act,dst,goal in super().options(x,g,near):
             if act=='work':
                 score+=x.career.rank//6
-            if act=='rob' and x.career.trade not in ('guard','scout','hunting'):
+            if act=='rob' and not skilled(x,'arms'):
                 score-=10
             yield score,act,dst,goal
 
@@ -262,7 +263,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             refs[blade.last]='blade'
             if blade.receipt:
                 refs[blade.receipt]='delivery'
-        if not x.beast and x.career.trade in ('guard','magic','hunting') and x.career.last:
+        if not x.beast and skilled(x,'fight') and x.career.last:
             refs[x.career.last]='practice'
         return refs
 

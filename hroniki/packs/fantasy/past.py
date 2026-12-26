@@ -1,4 +1,5 @@
 """Память личности и свидетельства живых. Снимок делается до утраты связей."""
+from .skills import skilled
 from collections import Counter,defaultdict
 from dataclasses import replace
 from .arts import Need,Offer
@@ -494,7 +495,7 @@ class PastMixin:
                     return
                 continue
             healer=next((self.p[a] for a in self.targets(x.home) if a not in (i,j)
-                and self.p[a].career.trade in ('medicine','magic') and self.p[a].career.rank>=60
+                and skilled(self.p[a],'heal') and self.p[a].career.rank>=60
                 and a not in self.hexes and 'magic' not in self.scars.get(a,()) and self.can_work(self.p[a])),None)
             fee=self.d.JOB_PAY*(6 if form=='stone' else 3)
             if not healer or self.budget(visitor)<fee or self.guarding(visitor):

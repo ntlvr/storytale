@@ -1,4 +1,5 @@
 """Решения после совершившегося чуда. Здесь нет генератора случайных чисел."""
+from .skills import skilled
 from engine.model import because
 from engine.runtime import YEAR, SEASON
 from .binding21 import SEALED
@@ -14,17 +15,17 @@ GAINS = dict(
     time=lambda w,x: x.values['immortality']//2+30*(x.fear=='death')+w.age_years(x)//3,
     food=lambda w,x: 55*bool(x.food)+x.values['family']//4,
     daring=lambda w,x: x.values['adventure']//2+5*x.traits[0],
-    beasts=lambda w,x: x.career.rank if x.career.trade in ('hunting','horses') else 10*(x.odd=='beast'),
+    beasts=lambda w,x: x.career.rank if skilled(x,'beasts') else 10*(x.odd=='beast'),
     company=lambda w,x: x.values['fame']//2+x.charm//2 if x.odd=='crowd' or x.charm>=60 else 0,
     rescue=lambda w,x: x.values['family'] if any(w.p[j].prisoner for j in w.kin(x)) else 0,
     frost=lambda w,x: x.career.rank if x.career.trade=='food' else 0,
     healing=lambda w,x: x.career.rank if x.career.trade=='medicine' else 0,
     veil=lambda w,x: 12*len(x.enemies)+15*bool(x.plots)+4*x.traits[2] if x.enemies or x.plots or x.traits[1]<=3 else 0,
     dread=lambda w,x: x.values['authority']//2+12*bool(x.enemies)+2*x.traits[3],
-    solitude=lambda w,x: 60*(x.odd=='lone')+x.values['knowledge']//3*(x.career.trade in ('letters','magic')),
-    road=lambda w,x: x.values['freedom']//2+20*(x.career.trade in ('trade','scout')),
-    night=lambda w,x: x.values['wealth']//2+20*(x.career.trade in ('guard','letters','food')),
-    calm=lambda w,x: 55 if x.career.trade in ('mining','forging','timber') else 0,
+    solitude=lambda w,x: 60*(x.odd=='lone')+x.values['knowledge']//3*(skilled(x,'lore')),
+    road=lambda w,x: x.values['freedom']//2+20*(skilled(x,'road')),
+    night=lambda w,x: x.values['wealth']//2+20*(skilled(x,'watch')),
+    calm=lambda w,x: 55 if skilled(x,'din') else 0,
     alarm=lambda w,x: 55 if x.career.trade=='guard' or w.guarding(x) else 0)
 # Кому из соседей такая польза пригодится за деньги (ответ hire в respond39).
 HIRES = dict(
@@ -33,7 +34,7 @@ HIRES = dict(
     beasts=lambda z: z.career.trade in ('hunting','horses','food'), frost=lambda z: z.career.trade in ('food','trade'),
     healing=lambda z: z.hurt, night=lambda z: z.career.trade in ('guard','trade','food'),
     road=lambda z: z.career.trade=='trade', calm=lambda z: z.career.trade in ('mining','forging'),
-    alarm=lambda z: z.service or z.enemies, company=lambda z: z.career.trade in ('food','song'))
+    alarm=lambda z: z.service or z.enemies, company=lambda z: skilled(z,'host'))
 
 
 class Burdens:
@@ -230,7 +231,7 @@ class Burdens:
                    key=lambda z:(self.regard(i,z.id),z.traits[1]),default=None)
         # Кого винить без доказательств: недруга, а ещё чужака и колдуна.
         blamed=max((z for z in near if z.id not in self.kin(x) and z.id not in x.friends),
-                   key=lambda z:(z.id in x.enemies,z.career.trade in ('magic','necromancy'),-self.regard(i,z.id),-z.id),default=None)
+                   key=lambda z:(z.id in x.enemies,skilled(z,'sorcery'),-self.regard(i,z.id),-z.id),default=None)
         if friend:
             scores['solace']=22+v['family']//4+x.traits[1]+12*(x.fear=='alone')
         if near and 'voice' not in self.scars.get(i,{}) and not self.ban(i,'speech'):
@@ -397,7 +398,7 @@ class Burdens:
             return
         for site in self.s[x.home].links:
             master=next((self.p[i] for i in self.targets(site) if
-                    self.p[i].career.trade in ('medicine','magic') and self.p[i].career.rank>=75
+                    skilled(self.p[i],'heal') and self.p[i].career.rank>=75
                     and i not in self.hexes and self.can_work(self.p[i])
                     and i not in x.enemies and x.id not in self.p[i].enemies),None)
             if not master:
@@ -422,7 +423,7 @@ class Burdens:
             return
         key=self.log[n].delta['trouble']
         healer=max((self.p[j] for j in self.targets(x.home) if j not in (x.id,payer.id)
-                   and self.p[j].career.trade in ('medicine','magic')
+                   and skilled(self.p[j],'heal')
                    and self.p[j].career.rank>=75 and self.can_work(self.p[j])
                    and not self.p[j].beast and j not in self.hexes and j not in self.stone
                    and 'magic' not in self.scars.get(j,{}) and x.id not in self.p[j].enemies),
