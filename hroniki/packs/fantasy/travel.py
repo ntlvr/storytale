@@ -137,9 +137,6 @@ class Travel:
         # Тюремщик остаётся с пленниками до их освобождения.
         return any(self.p[i].prisoner==x.id for i in self.captives)
 
-    def regular_shift(self,x,place,trip=None):
-        self.practice(x,place)
-
     def shift(self,x):
         if not x.alive or x.prisoner or not self.present(x.id):
             return

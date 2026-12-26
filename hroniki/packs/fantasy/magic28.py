@@ -36,45 +36,6 @@ class Magic:
                 'sleep':14,'magic':20,'eye':12,'hearing':14,'craft':18,'fear':14,'shadow':16,
                 'smell':12,'laugh':12}[price]
 
-    def tempt(self,x,a):
-        wish=self.log[a.vow]
-        target,ward=wish.b,wish.c
-        if a.goal and (a.goal.end or a.goal.cancelled):
-            return
-        # Цена относится именно к делу. Спасти незнакомца ценой памяти
-        # о близком нельзя. В этом случае рискуют собственной подвижностью.
-        close=ward and ward in (*x.parents,*x.children,x.spouse,*self.kin(x),*x.friends)
-        rates={'save':('leg','hand'),'avenge':('hand','sight'),
-               'hunt':('sight','leg'),'revolt':('voice','hand')}
-        choices=list(rates[a.key])
-        if close and a.key in ('save','avenge') and (x.id,ward) not in self.excluded:
-            choices.insert(0,'memory')
-        price=(self.price34(x,a,close))
-        if not price:
-            return
-        self.offered.add(x.id)
-        # Сила в течение года осталась прежней. Воля, предыдущие неудачи,
-        # привязанность и названная потеря влияют только на согласие.
-        name=LOSSES[price].price
-        terms=self.offer_price(x,target,ward,a.key,{a.vow:'vow'},price,self.day+YEAR)
-        urgency=a.intensity+8*a.failures+3*x.traits[0]+x.traits[3]
-        cost=self.price_cost(x,price)
-        resistance=79+x.values['freedom']//5+cost
-        accept=urgency>resistance
-        choice={}
-        accept,choice=self.pact_choice31(x,a,price,urgency,resistance)
-        n=self.step_of(a,'pact' if accept else 'refuse_pact',self.devil.id,
-            refs={terms:'terms'},due=self.day+YEAR,bonus=8 if accept else 0,
-            price=price,price_name=name,person=ward if price=='memory' else 0,
-            target=target,ward=ward,urgency=urgency,resistance=resistance,**choice)
-        if accept:
-            self.promised[x.id]=price
-            self.pacts[x.id]=n
-            self.schedule(YEAR,self.collect_sight,x,n)
-            if x.traits[3]>=6 or x.values['knowledge']>=65:
-                self.devil_lesson(x,n)
-        return n
-
     def collect_sight(self,x,n):
         # В день оплаты забывают именно того, за кого заключили сделку.
         super().collect_sight(x,n)
@@ -327,24 +288,6 @@ class Magic:
 
     def bound_hex(self,source):
         return super().bound_hex(source) or not self.can_lift(self.log[source].a,source)
-
-    def consent(self,x,o,healer,a):
-        # Процент — свойство пересадки, не желаемого исхода истории.
-        # Если занято место дракона или тело уже меняется, риска нет.
-        pair=x.id,o.id
-        if pair in self.consents:
-            return self.log[self.consents[pair]].delta['accept']
-        risk=1 if o.kind=='hoard' else 30
-        if x.id in self.morphs or o.kind=='hoard' and (self.p[self.wyrm].alive or
-                any(m.kind=='hoard' for m in self.living_forms.values())):
-            risk=0
-        benefit=x.values['adventure']+4*x.traits[0]+25*bool(a)
-        accept=benefit>=risk+x.values['family']//3
-        choice={}
-        accept,choice=self.graft_choice31(x,healer,benefit,risk)
-        self.consents[pair]=self.record('graft_choice',x.id,healer.id,why=o.kind,
-            refs=because((o.last,'organ'),(a.vow if a else 0,'wish')),risk=risk,accept=accept,**choice)
-        return accept
 
     def graft_received(self,x,kind,n):
         event=self.log[n]

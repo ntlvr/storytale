@@ -135,30 +135,6 @@ class Bestiary:
             self.commission_hunt(x,loc,n)
         return n
 
-    def commission_hunt(self,x,loc,n):
-        d=self.dangers[x.id]
-        group=self.g[self.s[loc].group]
-        if not group.ruler or not self.p[group.ruler].alive or group.treasury<self.d.JOB_PAY*10:
-            return
-        people=[self.p[i] for i in self.targets(loc) if self.t-self.p[i].born>=64]
-        candidates=[z for z in people if (z.career.trade in HEROES or z.service or z.traits[0]>=7)
-                    and not any(g.key=='hunt' and g.b==x.id and not(g.end or g.cancelled) for g in z.goals)]
-        if not candidates:
-            return
-        if not d.call:
-            d.patron=group.id
-            # Опасность оплачивает казна. Более опасный зверь требует отряда.
-            d.reward=self.d.JOB_PAY*(10+3*SPECIES[x.beast]['strength']**2+10*d.level)
-            d.call=self.record('bounty',group.ruler,x.id,why=x.beast,loc=loc,
-                               refs={n:'peril'},reward=d.reward,realm=d.patron)
-        def score(z):
-            return self.strength(z)+z.traits[0]+5*(z.career.trade in HEROES)+self.fauna.randrange(12)
-        hero=max(candidates,key=score)
-        m=self.record('summons',hero.id,x.id,why=x.beast,loc=loc,
-                      refs={d.call:'bounty',n:'peril'},reward=d.reward)
-        self.aim(hero,'hunt',x.id,0,m,49+4*d.level+hero.traits[2])
-        d.next_call=self.t+4
-
     def strength(self,x):
         base=super().strength(x)
         if x.id not in self.dangers:

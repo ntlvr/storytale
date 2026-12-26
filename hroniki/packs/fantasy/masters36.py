@@ -57,19 +57,6 @@ class Masters:
             return self.devil,0
         return None,0
 
-    def devil_price36(self,x,o):
-        if (x.id in self.offered or self.ban(x.id,'speech') or 'voice' in self.scars.get(x.id,())
-                or self.devil.id in x.enemies or x.id in self.devil.enemies):
-            return
-        a=self._organ_intent(x,o.kind)
-        # Та же срочность, что у обычной сделки. Пока есть время, можно ждать.
-        if not ((a and (a.failures or a.intensity>=65)) or
-                (o.kind=='troll' and self._recent_wound(x)) or self.shelf_life(o)<=SEASON):
-            return
-        ward=self.log[a.vow].c if a else 0
-        close=ward and ward in (*x.parents,*x.children,x.spouse,*self.kin(x),*x.friends)
-        return self.price34(x,a,close,organ=o.kind)
-
     def candidate35(self,x,organ,surgeon):
         if self.shelf_life(organ)<=0:
             return False

@@ -88,39 +88,6 @@ class AnatomyMixin:
                 and (GIFTS[kind].power or kind=='basilisk' and a.key!='epic')):
             return a
 
-    def _graft(self,o,healer):
-        x=self.p[o.owner]
-        c=x.career
-        if (o.used or x.id in self.grafts or not self.local(x,x.home)
-                or not self.local(healer,x.home) or healer.id==x.id
-                or not self._surgeon(healer) or c.rank<10):
-            return
-        a=self._organ_intent(x,o.kind)
-        if not self.consent(x,o,healer,a):
-            return
-        # Магия отнимает память о ремесле. Забытое можно заново выучить.
-        cost=min(25,max(5,c.rank//3))
-        refs=because((healer.career.last,'practice'),(a.vow if a else 0,'vow'))
-        n=o.used=self._organ_event(o,'organ_graft',x.id,healer.id,why='power',
-                                  refs=refs,rank=healer.career.rank,cost=cost)
-        self._fresh.pop(o.id)
-        self.grafts[x.id]=o.id
-        if o.kind=='troll':
-            self._troll_blood.add(x.id)
-        if hasattr(self,'graft_price'):
-            price=self.graft_price(x,n)
-        else:
-            price=self._organ_event(o,'organ_price',x.id,why='memory',
-                           refs=because((n,'sacrifice'),(c.last,'practice')),
-                           before=c.rank,after=c.rank-cost,loss=cost,trade=c.trade)
-            c.rank-=cost
-            c.last=price
-        if a:
-            a.history.extend([n,price])
-        if hasattr(self,'graft_received'):
-            self.graft_received(x,o.kind,n)
-        return n
-
     def _brew(self,o):
         x=self.p[o.owner]
         if (o.used or not self.local(x,x.home) or not self._organ_expert(x)
@@ -138,9 +105,6 @@ class AnatomyMixin:
                 self._organ_heal(o,z,'brew',z.hurt)
                 z.hurt=0
         return n
-
-    def _surgeon(self,x):
-        return self._organ_expert(x)
 
     def _organ_expert(self,x):
         return (x.career.trade in ('medicine','magic') and x.career.rank>=50

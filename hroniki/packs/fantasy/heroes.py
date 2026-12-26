@@ -114,63 +114,6 @@ class HeroMixin:
             if x and not x.beast and x.alive and self.t-x.born>=52:
                 self._hero_deed(x,e)
 
-    def _hero_deed(self,x,e):
-        h=x.hero
-        k=e.kind
-        if h.rank==3 or (h.deeds and h.deeds[-1]==e.id):
-            return
-        trade=x.career.trade
-        target=self.p.get(e.b)
-        dragon=k=='kill' and target and target.beast=='hoard'
-        if k=='practice' and (trade not in ('guard','scout','hunting','magic') or
-                              e.delta['rank']<50):
-            return
-        if k=='study' and e.delta['skill']>1:
-            return
-        if k=='pursuit' and not e.delta['success']:
-            return
-        if k in ('release','pulled_out') and not e.b:
-            return
-        if k=='kill' and not (target and target.beast):
-            return
-        if k=='win' and e.why in ('rob','betray'):
-            return
-        # Для ступени мастера нужны не только учебные смены.
-        if k in ('study','practice') and h.rank:
-            return
-        if h.rank==2 and not dragon:
-            return
-        rescue=k in ('ransom','pulled_out','cleanse') or k=='release' and e.c
-        spells=(trade=='magic' or x.skills[1]>=4) and 'magic' not in self.scars.get(x.id,())
-        if k=='pact' or spells and target and target.beast in ('ghoul','skeleton'):
-            path='necromancer'
-        elif rescue and (x.traits[1]>=5 or x.order or x.values['justice']>=60):
-            path='paladin'
-        elif h.path:
-            path=h.path
-        elif spells or k=='study' and e.delta['skill']==1:
-            path='mage'
-        elif trade in ('hunting','scout') or k=='pursuit':
-            path='hunter'
-        elif x.traits[0]>=7 and x.traits[3]>=5 and k not in ('serve','study'):
-            path='barbarian'
-        else:
-            path='knight'
-        h.deeds.append(e.id)
-        h.merits+=3 if rescue or k in ('epic_win','pact','kill') else 2 if k=='win' else 1
-        if not h.rank:
-            self._hero_rank(x,e,1,path)
-        if h.rank==1:
-            talent=max(x.skills[:2])>=4 or x.career.rank>=50 or h.merits>=6
-            # Одной службы недостаточно. Обычные жители получают полный
-            # чин за подвиг, известность или долгую боевую практику.
-            notable=(not x.simple or rescue or k in ('epic_win','pact','kill','vault_open')
-                     or h.merits>=9 or getattr(self,'renown',lambda z:0)(x)>=5)
-            if dragon or (len(h.deeds)>=2 and h.merits>=4 and talent and notable):
-                self._hero_rank(x,e,2,path)
-        if dragon:
-            self._hero_rank(x,e,3,h.path)
-
     def _hero_rank(self,x,e,rank,path):
         h=x.hero
         h.rank,h.path=rank,path

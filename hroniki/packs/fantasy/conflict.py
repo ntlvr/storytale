@@ -31,9 +31,6 @@ class Conflict:
             refs[x.hurt]='wound'
         return refs
 
-    def can_help(self,z,x):
-        return self.path(z,x.home)[0]<=4
-
     def ally(self,x,y,attack,excluded):
         if x.beast or x.odd=='lone' or self.log[attack].why=='duel':
             return 0,0
@@ -90,20 +87,6 @@ class Conflict:
         m=self.record('kill',x.id,y.id,why=why,refs={n:'blow'},dead=y.id)
         self.die(y,m,x)
         return m
-
-    def sides(self,left,right):
-        def total(team):
-            value=self.strength(team[0])
-            for helper in team[1:]:
-                value+=self.strength(helper)
-            return value
-        return total(left),total(right),{}
-
-    def garrison(self,group):
-        return group.treasury**.5
-
-    def battle_skill(self,x):
-        return int(x.skills[1]>x.skills[0])
 
     def fight(self,x,y,g,act,refs):
         i,j=x.id,y.id
@@ -186,9 +169,6 @@ class Conflict:
             g.last=end
         if g.tries>=3:
             g.cancelled=True
-
-    def battlefield(self,x,y,g):
-        return self.s[self.log[g.start].loc]
 
     def reward(self,x,y,g,act,n):
         i,j=x.id,y.id
@@ -273,9 +253,6 @@ class Conflict:
                 # Решение о расходе ещё не принято, но сумма теперь доступна.
                 self.wakeup(x)
             return
-
-    def targets(self,loc):
-        return list(self.s[loc].people)
 
     def ravage(self,x):
         """Существа получают цели из состояния карты. Одно ищет деньги,

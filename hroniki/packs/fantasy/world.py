@@ -165,37 +165,11 @@ class World(Choices,Conflict,Simulation):
         self.notify_capture(x,y,n)
         self.active.pop(y.id,None)
 
-    def notify_capture(self,x,y,n):
-        for i in self.kin(y):
-            self.aim(self.p[i],'save',x.id,y.id,n,66)
-
     def release(self,y,n):
         self.captives.pop(y.id,None)
         y.prisoner=y.capture=0
         y.freed=n
         self.wakeup(y)
-
-    def murder_news(self,y,killer,n):
-        # Присутствующие знают правду, прочая родня получает пересказ.
-        # В 27% пересказов путают убийцу с кем-то из местных жителей.
-        for i in self.kin(y):
-            z=self.p[i]
-            if i==killer.id or self.t-z.born<36:
-                continue
-            who,source=killer.id,n
-            if z.home!=self.log[n].loc or self.r.random()<.55:
-                others=[j for j in self.s[self.log[n].loc].people if j not in (i,killer.id,y.id)]
-                if others and 'truth' not in z.goods and self.r.random()<.27:
-                    who=self.r.choice(others)
-                source=self.record('news',i,who,y.id,why='notice',
-                    refs=because((n,'report'),(z.goods.get('truth'),'check')),true=killer.id,belief=who)
-            z.known[y.id]=(who,source)
-            z.enemies[who]=source
-            z.learn(2,'loss',loss=True)
-            # Враждебность возникает у всех. Для кровной мести нужна
-            # сильная обида. Остальные продолжают заниматься своими делами.
-            if z.traits[3]+z.traits[0]+3*(z.odd=='feud')>=13 and z.odd!='mercy':
-                self.aim(z,'avenge',who,y.id,source,37+5*z.traits[3])
 
     def die(self,y,n,killer=None):
         """Смерть сразу освобождает место, создаёт наследников и претензии.
@@ -244,11 +218,6 @@ class World(Choices,Conflict,Simulation):
                         continue
                     self.notify_legacy(child,y,a,n)
 
-    def notify_legacy(self,child,y,a,n):
-        m=self.record('legacy',child.id,y.id,a.b,why=a.key,refs=because((n,'dead'),(a.first,'task')),
-                      subject=a.c,parent_goal=a.start)
-        self.aim(child,a.key,a.b,a.c,m,45+child.traits[1]*4)
-
     def succeed(self,group,y,n,heirs):
         ids=[i for i in heirs if not self.p[i].prisoner and not self.p[i].beast]
         if not ids:
@@ -274,37 +243,6 @@ class World(Choices,Conflict,Simulation):
         for i in self.s[group.seat].people:
             self.wakeup(self.p[i])
         return m
-
-    def prevent_plague(self,x,plague):
-        """Дополнительная защита пакета после проверки личного амулета."""
-        return False
-
-    def collect(self,g):
-        g.treasury+=sum(min(len(s.people),s.crop) for s in self.s.values() if s.group==g.id)//15
-
-    def present(self,i):
-        return True
-
-    def announce(self,group,other,n):
-        if self.log[n].kind=='war':
-            for x in self.p.values():
-                if x.alive and x.clan in (other.id,group.id) and (x.service or self.r.random()<.13):
-                    self.wakeup(x)
-
-    def leave_plots(self,y,heir,n):
-        if heir and y.estate:
-            self.p[heir].estate=y.estate
-            y.estate=0
-
-    def household_income(self,x,age):
-        if x.estate:
-            x.receive(getattr(self.d,'RENT',1))
-        if x.service and x.service==self.g[x.clan].ruler and self.g[x.clan].treasury>0:
-            wage=min(self.g[x.clan].treasury,getattr(self.d,'SERVICE_PAY',1))
-            self.g[x.clan].treasury-=wage
-            x.receive(wage)
-        if self.present(x.id) and not x.prisoner and age>=15 and not x.food and self.r.random()<.25:
-            x.receive(1)
 
     def year(self):
         r=self.r
@@ -406,29 +344,3 @@ class World(Choices,Conflict,Simulation):
             g.war=other.war=m
             g.enemy,other.enemy=rival,g.id
             self.announce(g,other,m)
-
-    def run(self):
-        for self.t in range(self.d.YEARS*4):
-            if self.t%4==0:
-                self.year()
-            for i in list(self.captives):
-                if self.r.random()<.14:
-                    self.wakeup(self.p[i])
-            for i in self.beasts:
-                x=self.p[i]
-                if x.alive and self.t>=x.wake:
-                    self.ravage(x)
-            # Очередь фиксирована на сезон. Смерть и новые намерения действуют
-            # немедленно, а свой следующий ход разбуженный получит со следующей очередью.
-            todo=list(self.active)
-            self.r.shuffle(todo)
-            self.active={}
-            for i in todo:
-                x=self.p[i]
-                if not x.alive:
-                    continue
-                if self.t<x.blocked:
-                    self.wakeup(x)
-                else:
-                    self.decide(x)
-        return self

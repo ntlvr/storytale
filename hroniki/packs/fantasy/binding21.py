@@ -16,11 +16,6 @@ class Binding:
     def bound_hex(self,source):
         return self.log[source].delta.get('trouble') in SEALED
 
-    def lift_hex(self,x):
-        source=self.hexes.get(x.id)
-        if source and not self.bound_hex(source):
-            return super().lift_hex(x)
-
     def local_needs(self,s,people):
         for need in super().local_needs(s,people):
             if need.job=='dispel' and need.target in self.hexes and self.bound_hex(self.hexes[need.target]):

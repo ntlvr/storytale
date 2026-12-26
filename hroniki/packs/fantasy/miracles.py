@@ -50,23 +50,6 @@ class MiracleMixin:
         tree.wake=self.day+3*YEAR
         return n
 
-    def tempt(self,x,a):
-        self.offered.add(x.id)
-        accept=a.intensity+8*a.failures+3*x.traits[0]+x.traits[3]>98+x.values['freedom']//5
-        n=self.step_of(a,'pact' if accept else 'refuse_pact',self.devil.id,
-                       due=self.day+YEAR,bonus=8 if accept else 0)
-        if accept:
-            self.pacts[x.id]=n
-            self.schedule(YEAR,self.collect_sight,x,n)
-        return n
-
-    def collect_sight(self,x,n):
-        assert self.pacts.pop(x.id)==n
-        if not x.alive or 'sight' in self.scars.get(x.id,()):
-            return
-        debt=self._mark(x,'collect_sight',self.devil.id,n,loss='sight')
-        self.maim(x,debt,'sight')
-
     def wilderness(self,workers):
         # Новые желания доступны лишь в год пробуждения джинна.
         for i in self.wild:

@@ -453,12 +453,6 @@ class Vocations:
         n = self.record('devil_lesson',x.id,e.b,why='pact',refs={pact:'pact'},key='necromancer')
         return self._change(x,'necromancer','pact',n,tutor=e.b)
 
-    def tempt(self,x,a):
-        n = super().tempt(x,a)
-        if n and self.log[n].kind == 'pact' and (x.traits[3]>=6 or x.values['knowledge']>=65):
-            self.devil_lesson(x,n)
-        return n
-
     def lord_candidate(self, x):
         return (self.profession(x)=='necromancer' and 'magic' not in self.scars.get(x.id,())
                 and bool(self.local_fallen(x)))

@@ -469,12 +469,6 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                 if change>0 and (d['roll']<p)!=(d['roll']<d['probability']):
                     yield e.id,m,user,side,p
 
-    def shift_order(self):
-        return self.p.values()
-
-    def shift_delay(self,x):
-        return 2+(x.id*41+self.t*7)%240
-
     def year(self):
         for s in self.s.values():
             loss=self.log[self.ice[s.id][1]].delta['loss'] if s.id in self.ice else 0

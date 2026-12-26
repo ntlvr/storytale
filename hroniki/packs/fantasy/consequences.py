@@ -106,21 +106,6 @@ class ConsequenceMixin:
             self._collect_lien(self.p[i],lien)
         super().life_month()
 
-    def maim(self,x,source,loss=None):
-        if x.beast or not x.alive:
-            return
-        scars=self.scars.setdefault(x.id,{})
-        if not loss:
-            choices=[k for k in LOSSES if k not in scars and (k!='magic' or
-                     x.career.trade=='magic' or self.damage_type(x)=='magic')]
-            if not choices:
-                return
-            loss=self.fates.choice(choices)
-        if loss in scars or loss not in LOSSES:
-            return
-        scars[loss]=self._mark(x,'maim',0,source,loss=loss)
-        return scars[loss]
-
     def strength(self,x):
         scars=self.scars.get(x.id,())
         combatant=x
@@ -176,29 +161,6 @@ class ConsequenceMixin:
         e=self.log[source]
         self.hexes[x.id]=self._mark(x,'hex',e.a,source,curse=e.why)
         return self.hexes[x.id]
-
-    def lift_hex(self,x):
-        if (x.id not in self.hexes or x.id in self.trips or x.prisoner or not x.alive):
-            return
-        source=self.hexes[x.id]
-        if 'ward' in x.goods:
-            self.hexes.pop(x.id)
-            return self._mark(x,'cleanse',0,source,paid=0,refs=because((x.goods['ward'],'held')))
-        price=self.d.JOB_PAY*3
-        if self.budget(x)<price:
-            return
-        for i in self.targets(x.home):
-            healer=self.p[i]
-            if (i==x.id or healer.beast or x.id in healer.enemies or
-                    healer.career.trade not in ('medicine','magic') or healer.career.rank<60 or not self.can_work(healer) or
-                    'magic' in self.scars.get(i,()) or i in self.hexes):
-                continue
-            if hasattr(self,'defer_cure31') and self.defer_cure31(x,healer,source,price):
-                return
-            n=self._mark(x,'cleanse',i,source,paid=price,refs=because((healer.career.last,'practice')))
-            self._move_cash(x,healer,n,price)
-            del self.hexes[x.id]
-            return n
 
     def disgrace(self,x,e):
         if x.beast or not x.alive or not e.b:

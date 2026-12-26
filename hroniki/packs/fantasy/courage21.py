@@ -71,9 +71,6 @@ class Courage:
     def uncertainty(self,x,rumour):
         return (.27+.28*rumour)/(1+.22*self.fought[x.id]+.3*self.training21[x.id])
 
-    def perceive(self,x,y,act,own,support,foe,team,rumour):
-        return own,support,foe,{}
-
     def weigh(self,x,y,act,source,ward=0,team=None,threat=None,base=None,refs=None):
         """No rolls from the actual contest. Self-confidence, local information
         and relevant experience bias the actor's estimate in different directions."""

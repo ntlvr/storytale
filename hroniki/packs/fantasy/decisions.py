@@ -7,16 +7,6 @@ from engine.model import because, chance
 
 
 class Choices:
-    def price(self,x,kind,y=None):
-        """В первой пробе цены фиксированы. Расширенный мир переопределяет
-        этот расчёт, общий для проверки доступности и реального платежа."""
-        return dict(land=14,buy=3,ransom=5,bribe=4,trade=8)[kind]
-
-    def known_war(self,x):
-        return self.g[x.clan].war
-
-    def war_target(self,x,war):
-        return self.g[self.g[x.clan].enemy].ruler
 
     def offer(self,x):
         """Мечта даёт одну долгую цель. Нужда, войны и знакомства создают

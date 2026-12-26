@@ -65,12 +65,6 @@ class ArcanaMixin:
                 and i not in self.saved_souls and i not in self.souls
                 and self.burials[loc][i] not in self.spent_graves and not self.p[i].alive)
 
-    def can_bind(self,x):
-        return (self.adult(x) and self.local(x,x.home) and 'magic' not in self.scars.get(x.id,())
-                and (self.hero_path(x)=='necromancer' or x.id==self.lord)
-                and self.budget(x)>=self.d.JOB_PAY
-                and sum(z.owner==x.id for z in self.risen.values())<1+x.career.rank//50)
-
     def bodily(self,x):
         force=3+min(2,x.skills[0]//3)
         if 'hand' in self.scars.get(x.id,()):
@@ -242,16 +236,6 @@ class ArcanaMixin:
         if (self.day%YEAR==0 and self.stores[loc]>2 and not s.famine and any(
                 t.famine and self.relief_queue(t.famine) for t in self.s.values())):
             yield Need('supply',42,cause=self.last_harvest[loc])
-
-    def grave_offers(self,loc,people):
-        bodies=[i for i in self.burials[loc] if self.available_grave(i,loc)]
-        if not bodies:
-            return
-        for x in people:
-            if self.service_ready(x.id) and self.can_bind(x):
-                # Одинаковые по профессии тела различаются силой и сохранённым мастерством.
-                for i in bodies:
-                    yield Offer(i,x.id,'grave',self.bodily(self.p[i]),self.burials[loc][i],self.d.JOB_PAY)
 
     def allocate(self,s):
         loc=s.id

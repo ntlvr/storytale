@@ -20,12 +20,6 @@ def auction(ask,offers):
 
 
 class Market:
-    def can_work(self,x):
-        # Earlier worlds apply only their own per-order restrictions.
-        return True
-
-    def paid_escort(self,x):
-        return True
 
     def job_pay(self,x):
         # Заказ разовой работы, от 5 до 15 монет при обычной цене хлеба.

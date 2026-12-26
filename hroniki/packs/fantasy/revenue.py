@@ -20,8 +20,6 @@ def shares(n,total):
 
 
 class Revenue:
-    def residents(self,g):
-        return [x for x in self.p.values() if x.alive and not x.beast and x.clan==g.id]
 
     def init_fortunes(self):
         self.balances=[]
@@ -34,27 +32,6 @@ class Revenue:
             # Накопленные до начала игры вотчины двора. Далее только
             # действительные поступления и расходы, без доведения до нормы.
             g.treasury=capital*8
-
-    def collect(self,g):
-        people=[x for x in self.residents(g) if not x.prisoner and self.t-x.born>=60]
-        people.sort(key=lambda x:x.endowment)
-        gross=len(people)*(self.d.YEAR_INCOME-self.d.JOB_PAY*bool(g.war))
-        payments={}
-        for x,rent in zip(people,shares(len(people),gross)):
-            x.receive(rent)
-            if x.id==g.ruler:
-                continue
-            # Четверть дохода плюс 2% накоплений сверх двух участков.
-            due=rent//4+max(0,x.money-rent-2*self.price(x,'land'))//50
-            paid=min(self.budget(x),due)
-            if paid:
-                x.spend(paid)
-                payments[x.id]=paid
-        before=g.treasury
-        g.treasury+=sum(payments.values())
-        self.tax_log[g.id]=self.record('tax',g.ruler,why='levy',loc=g.seat,
-            refs=because((g.office,'title')),realm=g.id,gross=gross,payments=payments,
-            total=sum(payments.values()),before=before,after=g.treasury)
 
     def crown(self,x):
         # При наследовании престола у соседей один человек может возглавить

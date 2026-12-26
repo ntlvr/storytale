@@ -74,21 +74,6 @@ class Equipment:
             return Item(TOOLS[job],q)
         return Item(self.armory.choice(('перстень','оберег')),q)
 
-    def outfit(self,x):
-        for slot in SLOTS:
-            if x.equipment[slot] is None:
-                x.equipment[slot]=self.new_item(x,slot)
-
-    def commission(self,x,smith):
-        # Ремесленник может поднять качество на одну ступень, до потолка своего навыка.
-        limit=min(4,1+smith.career.rank//30)
-        slots=[s for s in SLOTS if x.equipment[s] and x.equipment[s].quality<limit]
-        if not slots:
-            return None
-        slot=min(slots,key=lambda s:x.equipment[s].quality)
-        item=x.equipment[slot]
-        return slot,replace(item,quality=item.quality+1)
-
     def equip_blade(self,x,lot,n):
         x.reserve_weapon=x.equipment['weapon']
         x.equipment['weapon']=Item('легендарный меч',5,'magic',n,lot.id)

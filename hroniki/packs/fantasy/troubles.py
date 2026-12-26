@@ -95,16 +95,6 @@ class TroubleMixin:
         self.log[n].delta.update(cost=None,price=self.log[price].delta['loss'])
         return price
 
-    def tempt(self,x,a):
-        price=self.choose_loss(x,'pact')
-        if price is None:
-            return
-        n=super().tempt(x,a)
-        self.log[n].delta.update(price=price,price_name=LOSSES[price].price)
-        if self.log[n].kind=='pact':
-            self.promised[x.id]=price
-        return n
-
     def collect_sight(self,x,n):
         pact=self.pacts.pop(x.id)
         assert pact==n
@@ -380,16 +370,6 @@ class TroubleMixin:
             self.schedule(arg,self.expire_goods,n,cause)
 
 
-    def retrain(self,x,n):
-        old=x.career.trade
-        trade=next(t for t in ('trade','food','letters','guard') if t!=old and
-                   not any(t in d.trade for _,d in self.active_harms(x.id)))
-        m=self.action(x,n,'retrain',old=old,trade=trade)
-        x.career.trade=trade
-        x.career.rank=5
-        x.career.last=m
-        self.adapted[n]=m
-
     def adapt(self,x,n):
         if not x.alive or n in self.adapted or not self.present(x.id) or x.prisoner:
             return
@@ -538,11 +518,6 @@ class TroubleMixin:
                 if self.day-source.day<180:
                     continue
             yield need
-
-    def lift_hex(self,x):
-        n=self.hexes[x.id]
-        if self.day-self.log[n].day>=360 and HARMS[self.log[n].delta['trouble']].remove=='dispel':
-            return super().lift_hex(x)
 
     def age_lie(self,x,cause):
         if n:=self.ban(x.id,'aging'):
@@ -778,10 +753,3 @@ class TroubleMixin:
             kw['win']=not actual
             kw['distorted']=True
         return super().verse(kind,i,fact,*args,**kw)
-
-    def _graft(self,o,healer):
-        x=self.p[o.owner]
-        if len(set(self.scars.get(x.id,()))|{self.promised.get(x.id,'')})>=len(self.loss_pool)-1:
-            return
-        return super()._graft(o,healer)
-

@@ -234,16 +234,6 @@ class Expedition(LifeWorld):
             a.plan=plan
             self.step_of(a,'plan',method=plan,**details)
 
-    def earn(self,x,a,required):
-        self.subgoal(a,'supplies',needed=required)
-        if self.station(x)==x.home:
-            self.practice(x,x.home)
-            income=self.job_pay(x)
-            n=self.step_of(a,'hire',gain=income,needed=required)
-            x.receive(income,n)
-        elif self.station(x) is not None:
-            self.depart(x,self.station(x),'shift',refs={a.vow:'vow'})
-
     def undertake(self,x,y,g,act,b,refs):
         a=self.current.get(x.id)
         if not a or a.goal is not g or x.prisoner or act in ('work','land'):
