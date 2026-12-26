@@ -207,7 +207,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         for lot in self.goods.values():
             if lot.used or lot.owner!=y.id:
                 continue
-            if getattr(self,'stage',0)==26 and self.log[n].kind=='sealed_inside' and lot.id not in self.freight:
+            if getattr(self,'stage',0)>=26 and self.log[n].kind=='sealed_inside' and lot.id not in self.freight:
                 if lot.equipped:
                     self.remove_blade(y)
                 lot.equipped=False
@@ -233,7 +233,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                 lot.used=self.record('lost',y.id,why='estate',refs={n:'dead',lot.last:'held'},lot=lot.id)
                 continue
             m=self.record('bequest',dest.id,y.id,why='estate',refs={n:'dead',lot.last:'held'},lot=lot.id)
-            location=self.log[n].loc if getattr(self,'stage',0)==26 else y.home
+            location=self.log[n].loc if getattr(self,'stage',0)>=26 else y.home
             remote=location!=dest.home or dest.id in self.trips
             self.transfer(lot,dest,m,remote)
             if remote and lot.id not in self.freight:

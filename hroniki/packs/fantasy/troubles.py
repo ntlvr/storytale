@@ -66,7 +66,7 @@ class TroubleMixin:
 
     def choose_loss(self,x,source):
         used=set(self.scars.get(x.id,()))
-        if self.stage==26 and self.profession(x)=='novice':
+        if self.stage>=26 and self.profession(x)=='novice':
             used.add('craft')
         if 'sight' in used:
             used.add('eye')
@@ -244,6 +244,8 @@ class TroubleMixin:
             friends=[j for j in x.friends if self.p[j].alive]
             nearby=[z.id for z in self.peers(x) if self.adult(z)]
             group=list(dict.fromkeys(family+friends+nearby))
+            if self.stage>=27 and op!='forget':
+                group=[j for j in group if self.together(x,self.p[j])]
             if arg=='family':
                 group=family
             if not group:
@@ -710,6 +712,8 @@ class TroubleMixin:
         judge=self.court_officer(x,y) if hasattr(self,'court_officer') else self.g[x.clan].ruler
         if self.ban(i,'trial') or not judge or judge in (i,j):
             scores.pop('court')
+        if self.stage>=27:
+            self.mercy_scores(x,y,scores)
         choice=max(scores,key=scores.get)
         m=self.record('judgement',i,j,g.c,why=choice,refs=because((n,'result'),(friends,'bond'),
             (g.start,'motive')),scores=scores,kin=close,debt=debt,former_friend=j in x.friends or i in y.friends)

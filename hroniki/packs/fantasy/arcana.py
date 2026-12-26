@@ -143,7 +143,7 @@ class ArcanaMixin:
         if ('magic' in self.scars.get(i,()) or self.budget(x)<self.d.JOB_PAY
                 or i in self.hexes or i in self.tin):
             return
-        if self.stage==26:
+        if self.stage>=26:
             yield from self.spell_offers(x,gift)
         elif (x.career.trade=='magic' and x.career.rank>=45) or self.hero_path(x)=='mage':
             # Школа стабильна для персонажа. Освоение второй и третьей через практику.

@@ -272,7 +272,10 @@ class HeroMixin:
     def options(self,x,g,near):
         for score,act,b,goal in super().options(x,g,near):
             if x.hero.oath and act in ('rob','betray','avenge') and not self.p[b].beast:
-                continue
+                if self.stage < 27:
+                    continue
+                # Размышление ещё не проступок. Решение будет при самом действии.
+                score -= self.oath_restraint(x,act)
             if self.hero_path(x)=='hunter' and act=='hunt':
                 score+=9
             if self.hero_path(x)=='paladin' and act in ('save','ransom'):
@@ -280,7 +283,7 @@ class HeroMixin:
             yield score,act,b,goal
 
     def kill_or_save(self,x,y,n,why):
-        if x.hero.oath and not y.beast and y.alive:
+        if x.hero.oath and not y.beast and y.alive and (self.stage<27 or self.keep_oath(x,y,n,why)):
             m=self._hero_note(x,'hero_oath','spare',y.id,source=n,spared=y.id)
             self.log[m].refs[x.hero.oath]='promise'
             y.hurt=m
@@ -390,7 +393,7 @@ def audit_heroes(w):
             last[e.a]=d['rank']
         if e.why=='lavish':
             assert d['paid']==d['before'][0]-d['after'][0]==d['after'][1]-d['before'][1]>0
-    if w.stage==26:
+    if w.stage>=26:
         assert not last
         for x in w.p.values():
             if not x.beast:

@@ -9,7 +9,7 @@ class Conflict:
     def strength(self,x):
         # Преимущество лучшего боевого навыка, небольшой вклад второго.
         a,b,c,d=x.skills
-        if getattr(self,'stage',0)==26 and not x.beast and self.profession(x) not in ('mage','necromancer'):
+        if getattr(self,'stage',0)>=26 and not x.beast and self.profession(x) not in ('mage','necromancer'):
             b=0
         total=max(a,b)+min(a,b)*.35+.35*d+.15*c
         total+=6*('power' in x.goods)-2*('curse' in x.goods)

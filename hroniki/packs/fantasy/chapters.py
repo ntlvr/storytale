@@ -87,6 +87,9 @@ def world_type(stage, disabled=()):
         from .custody26 import Custody
         from .work26 import Work
         return type("TradeWorld",(Vocations,Civic,Custody,Work,world_type(23,disabled)),{"stage":26})
+    if stage==27:
+        from .people27 import People
+        return type("PeopleWorld",(People,world_type(26,disabled)),{"stage":27})
     raise ValueError(stage)
 
 

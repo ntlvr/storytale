@@ -83,7 +83,7 @@ def replay(w):
     for i,p in w.provinces.items():
         assert (p.people,p.graves)==(people[i],graves[i]),(i,p,people[i],graves[i])
     assert dust==w.cleared and max(emerged.values(),default=0)<=5
-    if w.stage==26:
+    if w.stage>=26:
         assert seen['released_host']==w.inventory()['free_dead']
     assert all(u.size==armies[i] for i,u in w.armies.items())
     alive={i for s in w.s.values() for i in s.people}

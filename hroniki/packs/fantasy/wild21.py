@@ -114,7 +114,7 @@ class Wild:
                       and self.qualified(self.p[i]) and not self.ban(i,'attack')
                       and not any(g.key=='hunt' and g.b==x.id and not (g.end or g.cancelled)
                                   for g in self.p[i].goals)]
-        if not candidates:
+        if not candidates and (self.stage<27 or not self.personal[x.id]):
             return
         if not d.call:
             d.patron = group.id
@@ -124,13 +124,19 @@ class Wild:
         def score(z):
             return (self.strength(z) + 3*z.hero.rank + z.traits[0]/2
                     + 3*(z.career.trade=='hunting') + self.woods.randrange(5))
-        hero = max(candidates,key=score)
+        hero = max(candidates,key=score,default=None)
+        if self.stage>=27:
+            hero,priority=self.personal_turn(hero,x,loc,n)
+            if not hero:
+                return
         links = because((d.call,'bounty'),(n,'peril'),(hero.hero.title,'training'),
                         (hero.career.last,'practice'),(self.veterans.get(hero.id),'experience'))
+        if self.stage>=27 and priority!=n:
+            links[priority]='claim'
         m = self.record('summons',hero.id,x.id,why=x.beast,loc=loc,refs=links,
                         trade=hero.career.trade,job=hero.job,rank=hero.career.rank,
                         skills=list(hero.skills),hero_rank=hero.hero.rank,
-                        training=self.wild_training(hero),qualified=True)
+                        training=self.wild_training(hero),qualified=self.qualified(hero) if self.stage>=27 else True)
         self.aim(hero,'hunt',x.id,0,m,49+4*d.level+hero.traits[2])
         d.next_call = self.t+4
 

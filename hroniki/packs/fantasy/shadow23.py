@@ -56,7 +56,7 @@ def degree(p):
 class Shadow:
     def __init__(self,seed,**kw):
         self.field_rng=Random(f'fields/{seed}')
-        self.field_calendar=self.stage==26
+        self.field_calendar=self.stage>=26
         self.shadow_seconds=self.decision_seconds=0.
         self.provinces={}
         self.rolls=[]

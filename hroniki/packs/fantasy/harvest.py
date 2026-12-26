@@ -279,7 +279,7 @@ def harvest_line(book,e):
 def audit_harvest(w):
     grain=[a.owner for a in w.arcs if a.key=='grain']
     assert len(grain)==len(set(grain))
-    if w.stage==26:
+    if w.stage>=26:
         assert all(w.d.TRADES[w.job_at(w.p[a.owner],a.vow)]=='food'
                    for a in w.arcs if a.key=='grain')
     else:

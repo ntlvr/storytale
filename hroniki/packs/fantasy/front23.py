@@ -89,6 +89,10 @@ class Front:
             kind,reason='tyrant','victory'
         else:
             return
+        if self.stage>=27 and not x.beast:
+            if not self.intent(x,e,kind):
+                return
+            reason=self.log[self.motives[x.id]].why
         prior=self.powers.get(x.id)
         if prior:
             if k=='form_change':
@@ -130,6 +134,10 @@ class Front:
             return
         near=[self.provinces[i] for i in {x.home,*self.s[x.home].links,*d.lands}]
         near=[p for p in near if p.people and p.master in (0,x.id)]
+        if self.stage>=27 and x.id in self.motives:
+            foe=self.p.get(self.log[self.motives[x.id]].b)
+            if foe and foe.alive:
+                near=[p for p in near if p.loc==foe.home]
         if not near:
             return
         p=max(near,key=lambda z:(z.master==x.id,z.money*r.random()))
@@ -273,6 +281,10 @@ class Front:
                 continue
             target=max(candidates,key=lambda p:(self.g[p.realm].ruler in x.enemies,
                         (p.money+p.grain)/(p.loyalty+30)+200*(p.realm==self.provinces[x.home].realm)))
+            if self.stage>=27:
+                target=self.invasion_council(x,d,candidates,target)
+                if not target:
+                    continue
             u=self.volunteers(d)
             if not u:
                 continue
@@ -343,7 +355,8 @@ class Front:
         r.shuffle(possibilities)
         accepted=[]
         motives=[]
-        for motive,ward,z in sorted(possibilities,key=lambda q:q[0]=='pay'):
+        for motive,ward,z in sorted(possibilities,key=lambda q:
+                (q[0] not in ('revenge','rescue'),q[0]=='pay') if self.stage>=27 else q[0]=='pay'):
             if len(accepted)>=4:
                 break
             others=[j for _,_,j in possibilities if j.id!=z.id][:3]

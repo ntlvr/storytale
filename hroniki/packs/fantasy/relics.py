@@ -295,7 +295,7 @@ def audit(w):
                 owner=e.a
             assert owner==e.a
             if e.kind=='relic_lost':
-                if w.stage==26 and e.why=='discard':
+                if w.stage>=26 and e.why=='discard':
                     assert source.kind=='harm_choice' and source.why=='discard' and source.a==e.a
                     assert source.delta['relic_id']==key
                 else:

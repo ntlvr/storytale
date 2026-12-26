@@ -110,6 +110,9 @@ class Courage:
             limit+=.1
         if 'fear' in self.scars.get(x.id,{}):
             limit=.08
+        if self.stage>=27:
+            # Подтверждённая услуга может перевесить осторожность.
+            limit=self.resolve_limit(x,y,act,ward,limit,noticed)
         afraid=estimate<limit
         resolve=(brave+x.traits[3 if strong=='revenge' else 1])/18
         take=not afraid or bool(strong and estimate>=max(.025,limit-.19-.36*resolve))
@@ -119,6 +122,23 @@ class Courage:
         if not take:
             why='survival'
         links=dict(refs or {})
+        if self.stage>=27 and x.id in self.turns:
+            # Контроль с прежней чертой при той же оценке сил. Не делаем
+            # второй бросок. Выделяем только влияние порога и решимости.
+            n=self.turns[x.id]
+            data=self.log[n].delta
+            diff=data['after']-data['before']
+            old_brave=brave-diff if data['trait']==0 else brave
+            anger=diff if data['trait']==3 else 0
+            old_limit=limit+(.027*(brave-old_brave) if 'fear' not in self.scars.get(x.id,{}) else 0)
+            old_limit+=.025*anger*(act=='avenge')
+            old_resolve=resolve-(brave-old_brave+anger*(strong=='revenge'))/18
+            before=estimate>=old_limit or bool(strong and estimate>=max(.025,old_limit-.19-.36*old_resolve))
+            if strong=='despair' and act=='escape' and x.prisoner and old_brave>=7:
+                before=True
+            if before!=take:
+                noticed.update(character_source=n,would_accept=before)
+                links.setdefault(n,'character')
         if source:
             links.setdefault(source,'motive')
         for z in team:
@@ -268,7 +288,7 @@ class Courage:
             return super()._attempt_epic(x,a,t)
         party=self.companions(x)
         power=self.strength(x)+sum(self.strength(z)*.5 for z in party)
-        power+=self.professional_help(x,t.kind) if self.stage==26 else max(x.career.rank//12,x.values['knowledge']//14)
+        power+=self.professional_help(x,t.kind) if self.stage>=26 else max(x.career.rank//12,x.values['knowledge']//14)
         base=min(.94,max(.15,.65+.03*(power-DIFFICULTY[t.kind])))
         n=self.weigh(x,None,t.kind,a.vow,t.target if t.kind=='underworld' else 0,
                      party,DIFFICULTY[t.kind],base)

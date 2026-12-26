@@ -141,6 +141,9 @@ class Tidings:
                 self.direct(z,n,killer.id)
                 continue
             nearby=[j for j in witnesses if j!=i]
+            if self.stage>=27 and not nearby:
+                # Без очевидцев нет и вести с именем настоящего убийцы.
+                continue
             claim=killer.id
             speaker=self.post.choice(nearby) if nearby else killer.id
             others=[j for j in nearby if j!=speaker]
