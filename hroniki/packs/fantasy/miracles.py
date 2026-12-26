@@ -39,7 +39,7 @@ class MiracleMixin:
 
     def life_month(self):
         super().life_month()
-        if self.devil and self.devil.alive and self.day>=self.devil.wake:
+        if self.stage<37 and self.devil and self.devil.alive and self.day>=self.devil.wake:
             # Дьявол приходит по призыву. Чужой отказ не снимает цену с должника.
             possible=[a for a in self.current.values() if a.key in ('avenge','hunt','save','revolt')
                       and a.owner not in self.offered and (self.stage>=19 or 'sight' not in self.scars.get(a.owner,()))

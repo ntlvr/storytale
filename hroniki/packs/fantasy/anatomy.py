@@ -195,6 +195,8 @@ class AnatomyMixin:
                 if limit<reserve:
                     continue
             uses.append((limit,x.id,brew>=graft,healer))
+        if self.stage>=37 and self.remote_offer37(o,reserve,uses,surgeons):
+            return
         if not uses:
             return
         uses.sort(key=lambda p:-p[0])
@@ -279,6 +281,8 @@ def line(book,e):
     if k=='organ_sale':
         return 9,f'{x} {v("продал",i)} {N(j,"d")} {o.name} за {coins(e.delta["paid"])}'
     if k=='organ_pass':
+        if e.why in ('kin','debt'):
+            return 8,f'{x} {v("отдал",i)} {N(j,"d")} {o.name} без платы'
         return 8,f'{N(j)} {v("унаследовал",j)} от {N(i,"g")} {o.name}'
     if k=='organ_graft':
         return 12,f'{N(j)} {v("пересадил",j)} {N(i,"d")} {o.name}'
@@ -348,6 +352,12 @@ def audit(w):
                 assert d['paid']==min(d['limit'],max(d['ask'],d['second']+1))
                 assert d['payer']==j and d['payee']==i and min(d['after'])>=0
                 assert d['before'][0]-d['after'][0]==d['paid']==d['after'][1]-d['before'][1]
+            elif e.why in ('kin','debt'):
+                assert w.stage>=37 and d['paid']==0
+                request=w.log[next(n for n,role in e.refs.items() if role=='purpose')]
+                assert request.kind=='seek_trophy' and request.a==j and request.b==i
+                assert request.delta['gift']==e.why and request.delta['organ']==key
+                assert e.why=='kin' or 'obligation' in e.refs.values()
             else:
                 assert w.p[i].death in e.refs and d['paid']==0
             owners[key],last[key]=j,e.id

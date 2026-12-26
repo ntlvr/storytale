@@ -414,7 +414,7 @@ def audit_consequences(w):
     hexes={}
     balances={}
     for e in w.log[1:]:
-        if e.kind=='restore':
+        if e.kind in ('restore','devil_restore'):
             assert losses.pop((e.a,e.delta['loss'])) in e.refs
         if e.kind not in CONSEQUENCES:
             continue

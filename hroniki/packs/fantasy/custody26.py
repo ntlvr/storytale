@@ -107,7 +107,10 @@ class Custody:
     def accessible_heir(self,y,n):
         e=self.log[n]
         if e.kind!='sealed_inside':
-            return next((i for i in (*y.children,*self.kin(y)) if self.local(self.p[i],e.loc)),0)
+            family=(*y.children,*self.kin(y))
+            if getattr(self,'stage',0)>=37:
+                family=self.heirs37(family)
+            return next((i for i in family if self.local(self.p[i],e.loc)),0)
         return 0
 
     def inherit_token(self,y,n,item,old,killer):

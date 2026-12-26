@@ -108,8 +108,12 @@ class Magic:
         people=[j for j in people if j and j!=i and (i,j) not in self.excluded]
         if arg=='one':
             people=people[:1]
+        self.forget_people(x,n,people,cause)
+
+    def forget_people(self,x,n,people,cause):
         if not people:
             return
+        i=x.id
         m=self.action(x,n,'forget',people[0],cause,many=people)
         for j in people:
             self.forgotten[i,j]=m

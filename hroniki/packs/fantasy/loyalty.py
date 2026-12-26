@@ -38,6 +38,8 @@ class Fellowship(Expedition):
         worst=min(mutual,default=40)
         bias=self.bond(z.id,x.id)-40+(worst-40)//2
         veto=veto or worst<0
+        if self.stage>=37 and x.id in self.influence37 and not veto:
+            bias+=self.log[self.influence37[x.id]].delta['authority']
         return not veto and score+bias>=64,trust+bias//2,loyalty,score+bias,veto
 
     def recruit(self,x,a,danger=0):

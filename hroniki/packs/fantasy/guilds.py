@@ -204,6 +204,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         # Через обычный механизм мира проходит и гибель охотника, и гибель
         # мастера. Право на уже изготовленные вещи переходит к наследникам.
         kin=self.kin(y)
+        if getattr(self,'stage',0)>=37:
+            kin=self.heirs37(kin)
         super().die(y,n,killer)
         self.stop_travel(y,n)
         for lot in self.goods.values():

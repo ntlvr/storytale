@@ -161,11 +161,11 @@ class Civic:
         else:
             self.vacant_plots[plot] = event
 
-    def leave_plots(self, x, heir, n):
+    def leave_plots(self, x, heir, n, reason='dead'):
         for plot, title in list(x.plots.items()):
             m = self.record('plot_inherit' if heir else 'plot_vacant', heir, x.id,
                             why='estate', loc=self.log[plot].loc, plot=plot,
-                            refs={n:'dead',title:'title'})
+                            refs={n:reason,title:'title'})
             self.transfer_plot(x, self.p.get(heir), plot, m)
 
     def household_income(self, x, age):

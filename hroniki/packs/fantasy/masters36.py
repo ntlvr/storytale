@@ -94,7 +94,7 @@ class Masters:
         injury=x.hurt if o.kind=='troll' and self._recent_wound(x) else 0
         refs=because((o.last,'organ'),(a.vow if a else 0,'vow'),(injury,'wound'))
         terms=self.offer_price(x,vow.b if a else 0,vow.c if a else 0,
-                               a.key if a else o.kind,refs,price,self.day)
+                               a.key if a else 'wound' if self.stage>=37 else o.kind,refs,price,self.day)
         ask=self.log[link(self.log[terms],'wish')]
         ask.delta.update(effect=GIFTS[o.kind].effect,trade=x.career.trade,
                          remaining=self.shelf_life(o),urgency='vow' if a and
@@ -103,6 +103,8 @@ class Masters:
         risk=100-weights[0]
         cost=self.price_cost(x,price)
         benefit=x.values['adventure']+4*x.traits[0]+25*bool(a)-cost
+        if self.stage>=37:
+            benefit=self.desperation37(x,a,injury)-cost
         accept,extra=self.graft_choice31(x,healer,benefit,risk)
         self.consents[key]=self.record('graft_choice',x.id,healer.id,why=o.kind,
             refs=because((o.last,'organ'),(a.vow if a else 0,'wish'),(terms,'terms')),

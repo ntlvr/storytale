@@ -224,6 +224,9 @@ class Tidings:
             refs.update(because((x.goods['truth'],'check')))
         if m.channel=='rumor' and not checked:
             level+=10*(m.speaker in x.friends)-35*(m.speaker in x.enemies)
+            if getattr(self,'stage',0)>=37 and (loss:=self.scars.get(x.id,{}).get('gullible')):
+                refs[loss]='price'
+                level=95
         rank=(m.fact,level)
         outdated=previous and rank<=(previous.delta['fact'],previous.delta['confidence'])
         accepted=not outdated and level>=40

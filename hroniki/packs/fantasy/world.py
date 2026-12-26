@@ -214,6 +214,8 @@ class World(Choices,Conflict,Simulation):
                 self.release(z,m)
         kin=self.kin(y)
         heirs=[i for i in y.children if self.p[i].alive]
+        if getattr(self,'stage',0)>=37:
+            heirs,kin=self.heirs37(heirs),self.heirs37(kin)
         heir=next(iter(heirs or kin),0)
         self.leave_plots(y,heir,n)
         if heir and y.money>0:
@@ -355,7 +357,8 @@ class World(Choices,Conflict,Simulation):
                         and self.present(i) and self.present(x.spouse) and not self.p[x.spouse].female):
                     # Мягкая обратная связь численности, без подмены вымерших людей.
                     pop=sum(len(p.people) for p in self.s.values())
-                    if r.random()<min(.33,.10*(self.d.POP/max(1,pop))**3):
+                    if (r.random()<min(.33,.10*(self.d.POP/max(1,pop))**3)
+                            and not (getattr(self,'stage',0)>=37 and self.barren37(x,self.p[x.spouse]))):
                         child=self.add(s.id,0,r.random()<.5,(x.id,x.spouse))
                         self.births+=1
                         self.record('born',i,x.spouse,child.id,why='family',child=child.id)

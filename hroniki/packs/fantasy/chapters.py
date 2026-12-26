@@ -130,6 +130,12 @@ def world_type(stage, disabled=()):
     if stage==36:
         from .masters36 import Masters
         return type("MasterWorld",(Masters,world_type(35,disabled)),{"stage":36})
+    if stage==37:
+        from .desires37 import Desires
+        from .toll37 import Toll
+        from .trophies37 import Trophies
+        from .wonders37 import Wonders
+        return type("DesireWorld",(Desires,Toll,Trophies,Wonders,world_type(36,disabled)),{"stage":37})
     raise ValueError(stage)
 
 

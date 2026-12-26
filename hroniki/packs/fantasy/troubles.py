@@ -3,9 +3,11 @@ from collections import Counter,defaultdict
 from random import Random
 from engine.model import because
 from engine.packages import manifest
-from .troubles_data import CURSES,LOSSES
+from .troubles_data import CURSES,LOSSES,INJURIES
 
-ALL=CURSES|LOSSES
+# ALL описывает каталог старых миров. Только именованные сделки добавляют потери.
+ALL=CURSES|{k:LOSSES[k] for k in INJURIES}
+HARMS=CURSES|LOSSES
 
 
 def world(seed,years=100):
@@ -28,7 +30,7 @@ class TroubleMixin:
     def __init__(self,seed,**kw):
         self.harm_r=Random(f'harm/{seed}')
         self.pool=draw(CURSES,seed,11)
-        self.loss_pool=draw(LOSSES,seed,6)
+        self.loss_pool=draw(INJURIES,seed,6)
         self.awarded=Counter()
         self.pending_harm=[]
         self.adapted={}
@@ -49,7 +51,7 @@ class TroubleMixin:
     def active_harms(self,i):
         if i in self.hexes:
             n=self.hexes[i]
-            yield n,ALL[self.log[n].delta['trouble']]
+            yield n,HARMS[self.log[n].delta['trouble']]
         for key,n in self.scars.get(i,{}).items():
             if n not in self.adapted:
                 yield n,LOSSES[key]
@@ -142,7 +144,7 @@ class TroubleMixin:
 
     def die(self,y,n,killer=None):
         source=self.hexes.get(y.id)
-        if source and (ALL[self.log[source].delta['trouble']].transfer!='killer'
+        if source and (HARMS[self.log[source].delta['trouble']].transfer!='killer'
                        or not killer or killer.id in self.hexes):
             self.hexes.pop(y.id,None)
         super().die(y,n,killer)
@@ -174,7 +176,7 @@ class TroubleMixin:
         return [self.p[j] for j in self.targets(x.home) if j!=x.id and not self.p[j].beast]
 
     def pulse(self,x,n,trigger,cause=0,other=0):
-        definition=ALL[self.log[n].delta['trouble']]
+        definition=HARMS[self.log[n].delta['trouble']]
         for when,op,*args in definition.rules:
             if trigger==when:
                 self.apply_rule(x,n,op,args[0] if args else None,cause,other)
@@ -391,7 +393,7 @@ class TroubleMixin:
     def adapt(self,x,n):
         if not x.alive or n in self.adapted or not self.present(x.id) or x.prisoner:
             return
-        d=ALL[self.log[n].delta['trouble']]
+        d=HARMS[self.log[n].delta['trouble']]
         if not d.adapt or self.day-self.log[n].day<180:
             return
         if x.career.rank<50:
@@ -427,7 +429,7 @@ class TroubleMixin:
             return
         if x.career.trade in ('forging','food') and x.id in self.hexes:
             n=self.hexes[x.id]
-            if any(r[0]=='craft' for r in ALL[self.log[n].delta['trouble']].rules):
+            if any(r[0]=='craft' for r in HARMS[self.log[n].delta['trouble']].rules):
                 m=self.record('work_lot',x.id,why=x.career.trade,refs={n:'burden'},loc=place)
                 self.perishable[m]=x.id
                 self.pulse(x,n,'craft',m)
@@ -536,7 +538,7 @@ class TroubleMixin:
 
     def lift_hex(self,x):
         n=self.hexes[x.id]
-        if self.day-self.log[n].day>=360 and ALL[self.log[n].delta['trouble']].remove=='dispel':
+        if self.day-self.log[n].day>=360 and HARMS[self.log[n].delta['trouble']].remove=='dispel':
             return super().lift_hex(x)
 
     def age_lie(self,x,cause):
@@ -550,7 +552,7 @@ class TroubleMixin:
     def debt_guard(self,x,source):
         if x.id in self.hexes and (x.debts or x.id in self.liens):
             n=self.hexes[x.id]
-            if ('mortal','reprieve') in ALL[self.log[n].delta['trouble']].rules:
+            if ('mortal','reprieve') in HARMS[self.log[n].delta['trouble']].rules:
                 return self.action(x,n,'reprieve',cause=source,decision=False)
 
     def kill_or_save(self,x,y,n,why):
