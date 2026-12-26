@@ -1,4 +1,5 @@
 """Личная просьба возникает из нужды человека. Согласие действует один раз."""
+from .kinds import asleep, has
 from dataclasses import replace
 from engine.model import because
 from engine.runtime import YEAR,SEASON
@@ -81,21 +82,10 @@ class Requests:
         trip=self.trips.get(y.id)
         if not trip or not self.acquaintance33(x,y,road=True):
             return False
-        price=days=0
-        if x.beast=='troll':
-            if y.service and y.service==self.g[y.clan].ruler:
-                return False
-            price=d.level
-        elif x.beast=='wood_spirit' and d.edge==dest:
-            if self.slips_past(y,'maze'):
-                return False
-            days=4+3*d.level
-        elif x.beast=='spider' and not self.lit(x.home) and previous.kind!='awaken':
-            if self.slips_past(y,'web'):
-                return False
-            days=2*d.level+2
-        else:
+        block=self.hindrance(x,y,dest)
+        if not block:
             return False
+        _,days,price=block
         # Этот человек уже пришёл именно на эту переправу. Просьба
         # освобождает от препятствия лишь на текущем шаге его пути.
         reply=self.request33(x,y,'passage',trip.last,price=price,road=True)
@@ -107,7 +97,7 @@ class Requests:
         return True
 
     def spare_friend32(self,x,z):
-        if x.beast=='troll':
+        if has(x,'toll'):
             # Решение уже принято на переправе. Второй льготы нет.
             return 0
         return super().spare_friend32(x,z)
@@ -135,7 +125,7 @@ class Requests:
         return e.kind in ('rob','capture','turn','attack','broken_word') and e.a==j and e.b==y.id
 
     def redress33(self,x,y,only=0):
-        if (x.beast not in ('hoard','troll','ogre','frost') or not self.adult(y)
+        if (not has(x,'demands') or not self.adult(y)
             or y.odd=='mercy' or y.hero.oath or y.traits[3]+y.values['justice']//12<9):
             return False
         wrongs={**y.enemies,**self.grievances.get(y.id,{}),**self.wronged.get(y.id,{})}
@@ -155,7 +145,7 @@ class Requests:
                 continue
             e=self.log[proof]
             dest=y.home if local else self.log[e.delta['fact']].loc if e.kind=='news' else e.loc
-            if not local and (dest==x.home or x.beast!='hoard' or self.guarding(x)):
+            if not local and (dest==x.home or not has(x,'hoards') or self.guarding(x)):
                 continue
             m=self.request33(x,y,'punish',proof,j)
             if not m:
@@ -213,7 +203,7 @@ class Requests:
                 x=self.p[i]
                 h=self.habits30[i]
                 place=self.log[memory].loc
-                if (i==j or not x.alive or x.beast not in ('hoard','ogre','troll','frost')
+                if (i==j or not x.alive or not has(x,'demands')
                     or not h.people.get(y.id) or (y.id,i) in self.forgotten or place==y.home
                     or (memory,proof) in self.visits33 or i in self.wronged[y.id]
                     or y.id in self.wronged[i] or self.distance(y,place)>4):
@@ -236,7 +226,7 @@ class Requests:
             need=link(request,'need')
             self.contact33=arrival.id
             try:
-                if (not self.acquaintance33(x,y) or x.beast=='frost' and self.t%4!=3
+                if (not self.acquaintance33(x,y) or asleep(self,x)
                     or not self.redress33(x,y,need)):
                     last=self.asked33.get((x.id,y.id,'punish'))
                     if not last or link(self.log[last],'arrival')!=arrival.id:
@@ -263,10 +253,10 @@ class Requests:
         # Произвольной опеки по факту знакомства больше нет.
         nature=self.nature32(x)
         frozen=self.ice.get(y.home)
-        if frozen and 'fire' in nature.methods and (x.beast=='hoard' or fits('thaw',GIFTS.get(x.beast,{}))):
+        if frozen and 'fire' in nature.methods and (has(x,'hoards') or fits('thaw',GIFTS.get(x.beast,{}))):
             what,need='thaw',frozen[1]
         else:
-            if self.active_guard(y) or not self.adult(y) or x.beast in ('troll','hoard','ghoul','spider','basilisk'):
+            if self.active_guard(y) or not self.adult(y) or has(x,'ravenous'):
                 return False
             need=next((n for i,n in y.enemies.items() if i!=x.id and n and
                        self.together(y,self.p[i]) and self.offence33(y,i,n)),0)
@@ -339,9 +329,8 @@ class Requests:
         # Просить вправе и тот, кто не стал единственным любимцем зверя.
         for i,h in list(self.habits30.items()):
             x=self.p[i]
-            if (x.beast in ('skeleton','devil') or not self.local(x,x.home) or self.guarding(x)
-                or x.beast=='dryad' and x.wake>self.day or x.beast in ('spirit','ember') and x.wake>self.t
-                or x.beast=='frost' and self.t%4!=3 or not self.service_ready(i)
+            if (has(x,'servant') or has(x,'keeps_souls') or not self.local(x,x.home) or self.guarding(x)
+                or asleep(self,x) or not self.service_ready(i)
                 or self.friend_pause31.get(i,0)>self.day):
                 continue
             for j in list(h.people):

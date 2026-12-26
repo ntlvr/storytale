@@ -1,4 +1,5 @@
 """Проклятия, потери и раны: что они меняют в жизни и чем кончаются."""
+from .kinds import has
 from collections import Counter,defaultdict
 from random import Random
 from engine.model import because
@@ -344,7 +345,7 @@ class TroubleMixin:
         elif op=='follow':
             for j in self.wild:
                 z=self.p[j]
-                if z.alive and z.beast=='herd' and self.present(j) and not z.prisoner:
+                if z.alive and has(z,'pure') and self.present(j) and not z.prisoner:
                     if z.home==x.home:
                         self.flock[i].add(j)
                     elif j in self.flock[i] and self.present(i):

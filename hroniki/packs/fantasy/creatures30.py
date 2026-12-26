@@ -5,6 +5,7 @@
 просьбы, оценку предложений и решение прийти на помощь. Никаких новых
 бросков на успех боя. Физическую силу защитника считает обычная схватка.
 """
+from .kinds import asleep, has
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -148,8 +149,8 @@ class Creatures:
         h=self.habits30.get(x.id)
         desire=self.desires.get(x.id)
         if (not h or not desire or h.visited==desire or self.log[desire].why!='company'
-            or x.beast in ('skeleton','firebird','guardian','herd')
-            or x.beast=='frost' and self.t%4!=3 or not self.service_ready(x.id)):
+            or has(x,'aloof')
+            or asleep(self,x) or not self.service_ready(x.id)):
             return False
         j=self.choose_favourite(x,h)
         if (not j or not self.together(x,self.p[j]) or not self.service_ready(j)

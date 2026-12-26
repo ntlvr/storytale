@@ -1,4 +1,5 @@
 """На кого зовут охотников, кто идёт в лес и кого в нём встречают."""
+from .kinds import has
 from collections import defaultdict
 from random import Random
 
@@ -253,7 +254,7 @@ class Wild:
         return (beast.alive and not beast.prisoner and self.present(beast.id)
                 and self.t>=self.ambushed.get(beast.id,0)
                 and not (self.lit(beast.home) and 'fears_light' in SPECIES[beast.beast]['props'])
-                and (beast.beast!='frost' or beast.home in self.ice))
+                and (not has(beast,'winter') or beast.home in self.ice))
 
     def step(self,trip):
         # В момент реального перехода, а не при оценке маршрута. Гибель
@@ -262,7 +263,7 @@ class Wild:
             return
         x = self.p[trip.actor]
         i = self.lairs.get(x.home)
-        if (i and x.home in self.d.HAUNTS['bridge'] and not x.beast and self.p[i].beast=='troll'
+        if (i and x.home in self.d.HAUNTS['bridge'] and not x.beast and has(self.p[i],'toll')
                 and trip.mode not in ('flight','march') and not x.service
                 and trip.action not in ('hunt','avenge','save','escape')
                 and self.can_ambush(self.p[i]) and self.woods.random()<.045):

@@ -3,6 +3,7 @@
 Ключ — первое событие о подвиге вещи. Это отдельная от торговых партий
 история. Кованый легендарный меч продолжает жить по правилам гильдий.
 """
+from .kinds import has
 from dataclasses import dataclass, field, replace
 
 from .gear import Item
@@ -83,7 +84,7 @@ class RelicMixin:
         n = e.id
         if e.kind=='kill':
             target=self.p[e.b]
-            if target.beast=='hoard':
+            if has(target,'hoards'):
                 self._relic_deed(e.a,n,'dragon')
             elif target.beast and e.b in self.dangers:
                 self._relic_deed(e.a,n,'hunt')
@@ -153,7 +154,7 @@ class RelicMixin:
         return hit
 
     def kill_or_save(self,x,y,n,why):
-        if not y.beast and not y.remembered_by_song and not self.means(y,'death') and x.beast!='basilisk':
+        if not y.beast and not y.remembered_by_song and not self.means(y,'death') and not has(x,'gaze'):
             # Чары вспыхивают только один раз за всю историю вещи. Латы
             # помнят и спасённого человека, даже если владелец сменился.
             armor=self._worn(x.equipment['armor'])
@@ -304,7 +305,7 @@ def audit(w):
             elif e.kind=='relic_mark':
                 if e.why in ('hunt','dragon'):
                     assert source.kind=='kill' and source.a==owner and w.p[source.b].beast
-                    assert (e.why=='dragon')==(w.p[source.b].beast=='hoard')
+                    assert (e.why=='dragon')==(has(w.p[source.b],'hoards'))
                 elif e.why=='tribute':
                     assert source.kind=='epic_win' and source.delta['feat']=='tribute'
                 elif e.why=='shield':

@@ -52,7 +52,7 @@ class FaunaTests(unittest.TestCase):
         w=self.w
         wood=self.beast('wood_spirit')
         d=w.dangers[wood.id]
-        w.act_wood_spirit(wood,d)
+        w.act_maze(wood,d)
         x=w.add(wood.home,30,True)
         x.career.trade='food'
         self.assertGreater(w.crossing(x.home,d.edge,'foot',x),0)
@@ -69,7 +69,7 @@ class FaunaTests(unittest.TestCase):
         x=w.add(site,31,True)
         x.career.trade='food'
         self.assertEqual(w.crossing(site,0,'wagon'),0)
-        w.act_spider(spider,w.dangers[spider.id])
+        w.act_web(spider,w.dangers[spider.id])
         self.assertGreater(w.crossing(site,0,'wagon'),0)
         x.career.trade='hunting'
         x.career.rank=50
@@ -88,11 +88,11 @@ class FaunaTests(unittest.TestCase):
         x=self.beast('frost')
         d=w.dangers[x.id]
         w.advance(270)
-        w.act_frost(x,d)
+        w.act_winter(x,d)
         a=x.home
         self.assertEqual(w.days(a,a,'foot',0),5+(a+a)%5+4)
         w.advance(630)
-        w.act_frost(x,d)
+        w.act_winter(x,d)
         self.assertEqual(len(w.ice),2)
         self.assertIn(next(i for i in w.ice if i!=a),w.s[a].links)
         bird=self.beast('firebird')
@@ -117,7 +117,7 @@ class FaunaTests(unittest.TestCase):
         self.assertEqual(victim.prisoner,x.id)
         hero=w.add(x.home,24,True)
         w.give('truth',hero,0)
-        w.act_basilisk(x,d)
+        w.act_gaze(x,d)
         self.assertFalse(x.alive)
         self.assertEqual(w.hits['reflect'],1)
         self.assertEqual(w.hits['revive'],1)
@@ -141,11 +141,11 @@ class FaunaTests(unittest.TestCase):
     def test_ghoul_tracks_existing_blood(self):
         w=self.w
         x=w.settle('ghoul',1)
-        w.act_ghoul(x,w.dangers[x.id])
+        w.act_drinks(x,w.dangers[x.id])
         self.assertNotIn(x.id,w.trips)
         y=w.add(0,23,False)
         y.hurt=w.record('wound',y.id,why='duel',injured=y.id)
-        w.act_ghoul(x,w.dangers[x.id])
+        w.act_drinks(x,w.dangers[x.id])
         self.assertIn(x.id,w.trips)
         w.advance(6)
         self.assertEqual(x.home,0)
@@ -170,7 +170,7 @@ class FaunaTests(unittest.TestCase):
         self.assertIn(servant.oath,w.log[n].refs)
         death=w.record('natural',lord.id,why='age',dead=lord.id)
         w.die(lord,death)
-        w.act_skeleton(skeleton,w.dangers[skeleton.id])
+        w.act_servant(skeleton,w.dangers[skeleton.id])
         self.assertFalse(skeleton.alive)
         self.assertEqual(w.log[skeleton.death].kind,'rest')
         audit_beasts(w)

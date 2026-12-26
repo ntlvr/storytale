@@ -2,6 +2,7 @@
 Журнал отделяет замысел, решение союзника, результат и переход имущества.
 В этой части нет проверки, интересно ли потом будет читать запись.
 """
+from .kinds import has
 from engine.model import chance,because
 
 
@@ -12,9 +13,9 @@ class Conflict:
         if not x.beast and self.profession(x) not in ('mage','necromancer'):
             b=0
         total=max(a,b)+min(a,b)*.35+.35*d+.15*c
-        if x.beast=='hoard':
+        if has(x,'hoards'):
             total+=x.money/7
-        if x.beast=='frost':
+        if has(x,'winter'):
             total+=6*(self.t%4==3)
         if x.prisoner:
             total*=.6
@@ -266,7 +267,7 @@ class Conflict:
             cost,links=self.path(x,s.id)
             if cost<=3:
                 rich=max(ids,key=lambda i:self.p[i].money)
-                score=self.p[rich].money if x.beast=='hoard' else len(s.people)
+                score=self.p[rich].money if has(x,'hoards') else len(s.people)
                 pool.append((score-2*cost+self.r.randrange(7),s.id,links))
         if not pool:
             return
@@ -277,7 +278,7 @@ class Conflict:
         ids=self.targets(loc)
         if not ids:
             return
-        target=self.p[max(ids,key=lambda i:self.p[i].money) if x.beast=='hoard' else self.r.choice(ids)]
+        target=self.p[max(ids,key=lambda i:self.p[i].money) if has(x,'hoards') else self.r.choice(ids)]
         amount=min(6,target.money)
         n=self.record('raid',x.id,target.id,loc=loc,why=x.beast,refs=because(*[(l,'access') for l in links]),
                       many=ids,stolen=amount)

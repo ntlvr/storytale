@@ -1,6 +1,7 @@
 """Экипировка жителей. Реликвии с собственной историей остаются в x.goods.
 Уникальный меч занимает тот же слот, что и оружие из мастерской.
 """
+from .kinds import has
 from dataclasses import dataclass,replace
 from bisect import bisect_right
 
@@ -87,7 +88,7 @@ class Equipment:
         weapon=x.equipment['weapon']
         if weapon:
             return weapon.damage
-        return 'magic' if x.beast in ('frost','spirit','ember','guardian') or x.skills[1]>x.skills[0] else 'physical'
+        return 'magic' if has(x,'conjures') or x.skills[1]>x.skills[0] else 'physical'
 
     def battle_skill(self,x):
         return int(self.damage_type(x)=='magic')

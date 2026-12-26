@@ -1,4 +1,5 @@
 """An actor needs evidence, access, a reason and a feasible way of getting the source."""
+from .kinds import has
 from collections import defaultdict
 from engine.model import because
 from engine.runtime import YEAR, SEASON
@@ -309,14 +310,14 @@ class Purpose:
         super().land(trip,reason)
 
     def genie_client32(self,x,genie):
-        return genie.beast in ('devil','guardian','lich') and super().genie_client32(x,genie)
+        return has(genie,'bargains') and super().genie_client32(x,genie)
 
     def negotiate(self,x,want):
-        if x.beast in ('devil','guardian','lich'):
+        if has(x,'bargains'):
             return super().negotiate(x,want)
 
     def hire32(self,x,y,memory,nature):
-        if x.beast in ('devil','guardian','lich'):
+        if has(x,'bargains'):
             return super().hire32(x,y,memory,nature)
         return False
 

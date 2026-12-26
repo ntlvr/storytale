@@ -1,4 +1,5 @@
 """Устная память. Слушатели пересказывают только собственные версии фактов."""
+from .kinds import has
 from collections import defaultdict,Counter
 from dataclasses import dataclass
 from random import Random
@@ -249,7 +250,7 @@ class LegendMixin:
                           refs=because((source,'blow')),count=len(keepers),cause=reason,saved=x.id)
 
     def kill_or_save(self,x,y,n,why):
-        if x.beast!='basilisk' and (saved:=self.remembered(y,n,why)):
+        if not has(x,'gaze') and (saved:=self.remembered(y,n,why)):
             y.hurt=saved
             return saved
         return super().kill_or_save(x,y,n,why)

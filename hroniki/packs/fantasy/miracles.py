@@ -1,4 +1,5 @@
 """Восьмой круг. Договоры, исцеления и помощь леса."""
+from .kinds import has
 from random import Random
 from .guild_reader import coins
 from .travel import YEAR
@@ -14,7 +15,7 @@ class MiracleMixin:
         self.wished=set()
         self.wonders=Random(seed+720493)
         super().__init__(seed,**kw)
-        spirits=[self.p[i] for i in self.wild if self.p[i].beast=='spirit']
+        spirits=[self.p[i] for i in self.wild if has(self.p[i],'grants')]
         for spirit,name in zip(spirits,self.d.SPIRIT_NAMES):
             spirit.epithet=name
         self.d.BEASTS.update(self.d.SUMMONS)
@@ -54,7 +55,7 @@ class MiracleMixin:
         # Новые желания доступны лишь в год пробуждения джинна.
         for i in self.wild:
             spirit=self.p[i]
-            if (spirit.beast!='spirit' or not spirit.alive or spirit.wake>self.t
+            if (not has(spirit,'grants') or not spirit.alive or spirit.wake>self.t
                     or not self.present(i)):
                 continue
             clients=[x for x in workers if self.scars.get(x.id) and x.id not in self.wished
@@ -101,12 +102,12 @@ def magic_line(book,e):
 
 
 def audit_magic(w):
-    assert sum(x.beast=='devil' for x in w.p.values())==int('devil' in w.d.SUMMONS)
+    assert sum(has(x,'keeps_souls') for x in w.p.values())==int('devil' in w.d.SUMMONS)
     for e in w.log[1:]:
         if e.kind=='restore':
             d=e.delta
             assert d['paid']==d['before'][0]==d['after'][1]-d['before'][1]>0
-            assert not d['after'][0] and w.p[e.b].beast=='spirit'
+            assert not d['after'][0] and has(w.p[e.b],'grants')
         if e.kind=='collect_sight':
             assert any(w.log[n].kind=='pact' and w.log[n].a==e.a and
                        w.log[n].delta['due']==e.day for n in e.refs)

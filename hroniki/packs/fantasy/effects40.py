@@ -1,4 +1,5 @@
 """Effects are shared by natural sources, involuntary contact and intentional use."""
+from .kinds import has
 from engine.runtime import SEASON
 from engine.model import because
 from .properties40 import P, WEAK, NATIVE, DRAW, HARM, SPECIES
@@ -81,7 +82,7 @@ class Effects40:
                 not x.beast and x.values['wealth']>=75 and x.traits[2]>=5)
         if k=='blood':
             return bool(x.beast and ('thirsty' in traits or
-                'keen_smell' in traits and self.nature32(x).hunger>0 or x.beast=='wolf'))
+                'keen_smell' in traits and self.nature32(x).hunger>0 or has(x,'drinks_scent')))
         if k=='lure':
             return 'courts_beauty' in traits or (not x.beast and x.traits[3]>=5) or (
                 x.beast and 'sees' in traits and x.traits[2]>=5)

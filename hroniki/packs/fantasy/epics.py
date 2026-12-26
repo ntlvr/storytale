@@ -1,4 +1,5 @@
 """Десятый круг. Открытые бедствия продолжают действовать и без героя."""
+from .kinds import has
 from dataclasses import dataclass, field, replace
 from collections import Counter
 from random import Random
@@ -57,9 +58,9 @@ class EpicMixin:
         self.breach=0
         self.demon_horde=Counter()
         super().__init__(seed,**kw)
-        self.wyrm=next(i for i in self.beasts if self.p[i].beast=='hoard')
+        self.wyrm=next(i for i in self.beasts if has(self.p[i],'hoards'))
         self.nest=self.p[self.wyrm].home
-        self.giant=next(i for i in self.beasts if self.p[i].beast=='frost')
+        self.giant=next(i for i in self.beasts if has(self.p[i],'winter'))
 
     record_kinds = {'vault_open','pact','kill','peril','natural','heirloom','relic_found'}
 
@@ -108,7 +109,7 @@ class EpicMixin:
         return
 
     def crossing(self,a,b,mode,y=None):
-        if a in self.bridges and self.lairs.get(a) and self.p[self.lairs[a]].beast=='troll':
+        if a in self.bridges and self.lairs.get(a) and has(self.p[self.lairs[a]],'toll'):
             return 0
         return super().crossing(a,b,mode,y)
 
@@ -233,7 +234,7 @@ class EpicMixin:
         for loc,n in self.curses.items():
             yield 'cleanse',loc,0,n
         for loc,i in self.lairs.items():
-            if loc not in self.bridges and self.p[i].beast=='troll':
+            if loc not in self.bridges and has(self.p[i],'toll'):
                 yield 'bridge',loc,i,self.dangers[i].last
         for loc,n in {**self.curses,**self.portals}.items():
             if len(self.targets(loc))>=3 and loc not in self.protected:

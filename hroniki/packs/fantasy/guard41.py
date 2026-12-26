@@ -10,6 +10,7 @@ fight. Все спрашивают shield41 до удара. Итог: собы�
 либо удар идёт прежним путём, и тогда after_record сверяет его с надеждами
 из wits41.hopes41 (`hope_failed`, «думал, что зеркало спасёт от паука»).
 """
+from .kinds import has
 from engine.model import because
 from engine.runtime import SEASON
 
@@ -166,13 +167,12 @@ class Guard41:
         if y and i and mode!='flight' and not y.beast:
             x=self.p[i]
             d=self.dangers[i]
-            previous=self.log[d.last]
-            if not self.safe_route(x,y,b,d,previous):
-                nature=('web' if x.beast=='spider' and not self.lit(a) and previous.kind!='awaken' else
-                        'maze' if x.beast=='wood_spirit' and d.edge==b else '')
+            block=self.hindrance(x,y,b)
+            nature=block[0] if block and block[0]!='toll' else ''
+            if nature and not self.safe_route(x,y,b,d,self.log[d.last]):
                 trip=self.trips.get(y.id)
                 source=trip.last if trip else d.last
-                if nature and (self.disabled41(i) or self.shield41(y,x,nature,source)
+                if (self.disabled41(i) or self.shield41(y,x,nature,source)
                                or self.resist40(y,x,source)):
                     # Остальные сборы и законы дороги остаются в силе.
                     lair=self.lairs.pop(a)

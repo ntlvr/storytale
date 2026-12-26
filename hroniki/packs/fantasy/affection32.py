@@ -3,6 +3,7 @@
 Сила жизни, урожай, охрана и тепло используют те же свойства и сроки,
 что в работах поселения. Деньги возможны лишь как оплата конкретной услуги.
 """
+from .kinds import asleep, has
 from engine.model import because
 from engine.runtime import SEASON, YEAR
 from .arts import GIFTS, fits
@@ -34,9 +35,8 @@ class Affection:
             for i in self.friends31.get(j,()):
                 x,h=self.p[i],self.habits30[i]
                 if (not self.together(x,y) or not self.service_ready(i) or self.guarding(x)
-                    or self.friend_pause31.get(i,0)>self.day or x.beast in ('skeleton','frost')
-                    or x.beast in ('dryad','devil') and x.wake>self.day
-                    or x.beast in ('ember','spirit') and x.wake>self.t
+                    or self.friend_pause31.get(i,0)>self.day or has(x,'heartless')
+                    or asleep(self,x)
                     or self.choose_favourite(x,h)!=j or x.traits[1]+h.people[j]<5):
                     continue
                 memory=h.personal[j]
@@ -46,18 +46,18 @@ class Affection:
                     break
 
     def interest32(self,x,y):
-        if x.beast=='devil':
+        if has(x,'keeps_souls'):
             return self.pacts.get(y.id) or self.souls.get(y.id)
         return 0
 
     def care31(self,x,y,memory):
         # Дьявол бережёт должника, пока есть что взыскать.
-        if x.beast=='devil' and not self.interest32(x,y):
+        if has(x,'keeps_souls') and not self.interest32(x,y):
             return False
         if y.prisoner:
             return self.rescue32(x,y,memory)
         if (not self.together(x,y) or self.transformed(y) or not self.service_ready(x.id)
-            or x.beast=='dryad' and x.wake>self.day or x.beast in ('spirit','ember') and x.wake>self.t
+            or asleep(self,x)
             or self.guarding(x) or self.friend_pause31.get(x.id,0)>self.day):
             return False
         nature=self.nature32(x)
@@ -109,7 +109,7 @@ class Affection:
 
     def feed32(self,x,y,memory,nature,powers):
         loc=x.home
-        if x.beast=='devil' and not self.interest32(x,y):
+        if has(x,'keeps_souls') and not self.interest32(x,y):
             return False
         if fits('feed',powers):
             n=self.note_care32(x,y,memory,'growth',y.food,fed=y.id)
@@ -149,7 +149,7 @@ class Affection:
         nature=self.nature32(x)
         powers=GIFTS.get(x.beast,{})
         if x.home in self.ice and ('fire' in nature.methods and
-                (fits('thaw',powers) or x.beast=='hoard')):
+                (fits('thaw',powers) or has(x,'hoards'))):
             n=self.note_care32(x,y,memory,'thaw',self.ice[x.home][1])
             self.thaw(x.home,n)
             return self.response32(x,y,n)
@@ -202,8 +202,8 @@ class Affection:
             allies[y.id]=m
         self.familiars[key]=talent,allies,m
         self.leases[x.id]=self.day+SEASON
-        if x.beast=='dryad':
+        if has(x,'rooted'):
             x.wake=self.day+3*YEAR
-        if x.beast in ('spirit','ember'):
+        if has(x,'sleeps_seasons'):
             x.wake=self.t+12
         return True

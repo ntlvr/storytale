@@ -1,6 +1,7 @@
 """Календарь пробы с ремёслами. Номер сезона t остаётся для биографии.
 Очередь считает дни только до ближайшего перехода или начала месяца.
 """
+from .kinds import has
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from math import ceil
@@ -69,7 +70,7 @@ class Travel:
                 self.decide(x)
 
     def mode(self,x,action):
-        if self.means(x,'flight') or x.beast in ('guardian','spirit','ember','hoard','firebird'):
+        if self.means(x,'flight') or has(x,'flies'):
             return 'flight'
         if action=='raid':
             return 'march'
@@ -320,7 +321,7 @@ class Travel:
         elif act=='craft':
             self.fulfill_order(x,self.goods[b])
         elif act=='pursuit':
-            guard=next((self.p[i] for i in self.wild if self.p[i].beast=='guardian' and
+            guard=next((self.p[i] for i in self.wild if has(self.p[i],'heals') and
                         self.p[i].alive and i not in self.trips and self.p[i].home==x.home),None)
             self.hunt(x,y,guard)
         elif act=='ravage':

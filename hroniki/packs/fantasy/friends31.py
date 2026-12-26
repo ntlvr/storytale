@@ -3,6 +3,7 @@
 Основание для заботы — конкретная встреча. Зверь наблюдает уход на месте
 и может ошибиться, догоняя человека. Возврат чужих денег решает получатель.
 """
+from .kinds import asleep, has
 from collections import defaultdict
 
 from engine.model import because
@@ -33,7 +34,7 @@ class Friends:
         elif e.why=='follow_friend' and e.delta.get('reason')!='death':
             trip=self.log[e.delta['journey']]
             x,y=self.p[e.a],self.p[trip.b]
-            if x.beast in ('troll','wood_spirit','spider'):
+            if has(x,'denned'):
                 self.reach_den(x,'relocate',e.delta.get('reason',''))
             seen=self.together(x,y)
             self.record('beast_reunion' if seen else 'beast_miss',x.id,y.id,
@@ -77,10 +78,8 @@ class Friends:
         for i,h in list(self.habits30.items()):
             x=self.p[i]
             if (not h.people or not self.local(x,x.home) or i in self.stone or not self.service_ready(i)
-                or self.friend_pause31.get(i,0)>self.day or x.beast=='skeleton'
-                or x.beast=='frost' and self.t%4!=3
-                or x.beast in ('dryad','devil') and x.wake>self.day
-                or x.beast in ('ember','spirit') and x.wake>self.t):
+                or self.friend_pause31.get(i,0)>self.day or has(x,'servant')
+                or asleep(self,x)):
                 continue
             j=self.choose_favourite(x,h)
             if not j or x.traits[1]+h.people[j]<5:
@@ -107,7 +106,7 @@ class Friends:
         # адреса человека. Потеряв след, зверь не знает, где искать дальше.
         i=x.id
         trail=self.trails31.get(i)
-        if (not trail or x.beast in ('dryad','devil') or
+        if (not trail or has(x,'sleeps_days') or
             i not in self.dangers and i not in self.wild):
             return
         e=self.log[trail]

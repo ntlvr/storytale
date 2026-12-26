@@ -1,4 +1,5 @@
 """Regional power grows out of deeds and their price. No scheduled invasion."""
+from .kinds import has
 from dataclasses import dataclass,field
 from random import Random
 from collections import Counter
@@ -81,7 +82,7 @@ class Front:
             kind,reason='necromancer','grave'
         elif k=='form_change':
             kind,reason='changed','grudge' if x.enemies else 'hunger'
-        elif k=='peril' and x.beast=='hoard' and e.why=='tribute':
+        elif k=='peril' and has(x,'hoards') and e.why=='tribute':
             kind,reason='dragon','gold'
         elif k in ('war','annex') and self.ruler(e.a) and (k=='annex' or max(x.traits[2:])>=6):
             kind,reason='tyrant','conquest' if k=='annex' else 'border'

@@ -1,4 +1,5 @@
 """Девятый круг. Личные правила, орден, судебные решения и тайны."""
+from .kinds import has
 from random import Random
 from engine.model import because
 from .kinship import Kinship
@@ -125,7 +126,7 @@ class Folkways(Kinship):
         return super().undertake(x,y,g,act,b,refs)
 
     def sacred_herd(self,site):
-        return next((self.p[i] for i in self.wild if self.p[i].beast=='herd'
+        return next((self.p[i] for i in self.wild if has(self.p[i],'pure')
                      and self.p[i].alive and self.p[i].home==site and self.present(i)),None)
 
     def plague_guard(self,s,ids):
@@ -136,7 +137,7 @@ class Folkways(Kinship):
         return True
 
     def hunt(self,x,y,guard):
-        if not self.eligible(x) or not y.alive or y.beast!='herd' or x.home!=y.home or not self.present(y.id):
+        if not self.eligible(x) or not y.alive or not has(y,'pure') or x.home!=y.home or not self.present(y.id):
             return
         if x.faith=='horn':
             return self.tale('sacred',x.id,y.id)

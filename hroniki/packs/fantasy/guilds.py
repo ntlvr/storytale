@@ -2,6 +2,7 @@
 Один сезон в году отведён на обычный труд, зверей и ярмарку. Поиск в принятии
 решений не участвует. Редкий материал единичен и имеет историю владельцев.
 """
+from .kinds import has
 from dataclasses import dataclass
 from collections import Counter
 from random import Random
@@ -196,10 +197,10 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             self.equip_blade(y,lot,n)
 
     def kill_or_save(self,x,y,n,why):
-        if (x.beast=='basilisk' and not y.beast and not self.means(y,'death')
+        if (has(x,'gaze') and not y.beast and not self.means(y,'death')
                 and not self.guarding(y)):
             return self.petrify(x,y,n)
-        if y.beast=='herd' and not self.eligible(x):
+        if has(y,'pure') and not self.eligible(x):
             return self.record('evade',y.id,x.id,why='guard',refs={n:'contest'},escaped=y.id)
         return super().kill_or_save(x,y,n,why)
 
@@ -278,7 +279,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         return x.career.rank>=self.d.LICENSE.get(x.career.trade,101)
 
     def hunt(self,x,y,guard):
-        if not self.eligible(x) or not y.alive or y.beast!='herd' or self.distance(x,y.home)>3:
+        if not self.eligible(x) or not y.alive or not has(y,'pure') or self.distance(x,y.home)>3:
             return
         # Старшая ступень открывает саму возможность догнать зверя.
         # Фея может отвести охотника по ложному следу, но не всегда.
@@ -304,11 +305,11 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         # Ограниченный прирост стада, не более семи животных одновременно.
         # Погибшая особь и её рог больше никогда не возникают повторно.
         living=[self.p[i] for i in self.wild if self.p[i].alive and i not in self.trips]
-        herd=[x for x in living if x.beast=='herd']
+        herd=[x for x in living if has(x,'pure')]
         if self.t and self.t%12==0 and len(herd)<7 and len(herd)>=2:
             baby=self.spawn('herd')
             self.record('foal',baby.id,why='birth',herd=len(herd)+1)
-        guards=[x for x in living if x.beast=='guardian']
+        guards=[x for x in living if has(x,'heals')]
         for f in guards:
             if herd:
                 target=min(herd,key=lambda y:self.distance(f,y.home))
@@ -329,7 +330,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         for x in living:
             if not x.alive or self.t<x.wake or x.id in self.trips:
                 continue
-            if x.beast=='spirit':
+            if has(x,'grants'):
                 # Плата за свободу родственника — все сбережения. Отказ
                 # зависит от приоритета родни перед богатством у самого плательщика.
                 clients=[z for z in workers if z.id not in self.trips and z.money>=2
@@ -349,7 +350,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                             self.release(captive,n)
                         break
                 x.wake=self.t+28
-            if x.beast=='ember':
+            if has(x,'reborn'):
                 # После возрождения остаётся пепел. Подобрать его можно
                 # только в том же месте, пока он не остыл.
                 local=[z for z in workers if z.home==x.home and z.id not in self.trips]
@@ -358,7 +359,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                     m=self.record('rebirth',x.id,z.id,why='renew',material='ash',lot=len(self.goods)+1)
                     self.issue('ash',z,m)
                 x.wake=self.t+48
-            if x.beast!='guardian' and x.id not in self.trips:
+            if not has(x,'heals') and x.id not in self.trips:
                 self.schedule(1+(x.id*71+self.t*13)%330,self.roam,x,r.choice(self.s[x.home].links))
 
     def weapon_need(self,x):

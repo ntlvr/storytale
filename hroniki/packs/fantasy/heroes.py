@@ -1,4 +1,5 @@
 """Десятый круг. Вторая биография поверх мирной профессии."""
+from .kinds import has
 from dataclasses import dataclass,field
 from random import Random
 from .guild_reader import coins
@@ -66,14 +67,14 @@ class HeroMixin:
         generous=self.herald.random()<.3
         super().__init__(seed,**kw)
         # Огр не занимает логово и не участвует в очереди набегов.
-        fairy=next((self.p[i] for i in self.wild if self.p[i].beast=='guardian'),None)
+        fairy=next((self.p[i] for i in self.wild if has(self.p[i],'heals')),None)
         self.fairy_ogre=None
         if fairy:
             self.d.BEASTS['ogre']=('огр','Бутон')
             self.fairy_ogre=self.add(fairy.home,30,False,beast='ogre')
             self.fairy_ogre.hero.quirk='fairy'
             self._hero_note(self.fairy_ogre,'hero_quirk','fairy',fairy.id,adopted=True)
-        dragon=next(x for x in self.p.values() if x.beast=='hoard')
+        dragon=next(x for x in self.p.values() if has(x,'hoards'))
         if generous:
             dragon.hero.quirk='lavish'
 
@@ -247,7 +248,7 @@ class HeroMixin:
                     self._hero_note(ogre,'hero_quirk','fairy',i,source=z.hurt,healed=i)
                     z.hurt=0
                     break
-            herd=[self.p[i] for i in self.wild if self.p[i].beast=='herd' and
+            herd=[self.p[i] for i in self.wild if has(self.p[i],'pure') and
                   self.p[i].alive and self.present(i)]
             if herd:
                 nearest=min(herd,key=lambda z:self.distance(ogre,z.home))
@@ -258,7 +259,7 @@ class HeroMixin:
     def hunt(self,x,y,guard):
         ogre=self.fairy_ogre
         if (ogre and ogre.alive and self.present(ogre.id) and ogre.home==y.home==x.home and
-                y.beast=='herd' and y.alive and self.eligible(x) and x.faith!='horn'):
+                has(y,'pure') and y.alive and self.eligible(x) and x.faith!='horn'):
             if not guard:
                 guard=ogre
                 self._hero_note(ogre,'hero_quirk','fairy',x.id,protected=y.id)
@@ -322,7 +323,7 @@ def audit_heroes(w):
             assert d['deeds'][-1]==d['origin'] and all(0<n<e.id for n in d['deeds'])
             if d['rank']==3:
                 cause=w.log[d['origin']]
-                assert cause.kind=='kill' and cause.a==e.a and w.p[cause.b].beast=='hoard'
+                assert cause.kind=='kill' and cause.a==e.a and has(w.p[cause.b],'hoards')
             last[e.a]=d['rank']
         if e.why=='lavish':
             assert d['paid']==d['before'][0]-d['after'][0]==d['after'][1]-d['before'][1]>0
@@ -334,4 +335,4 @@ def audit_heroes(w):
             assert x.hero.oath==0 or path=='paladin' and w.log[x.hero.oath].kind=='hero_oath'
             if x.hero.rank==3:
                 proof=w.log[x.career.dragon]
-                assert proof.kind=='kill' and proof.a==x.id and w.p[proof.b].beast=='hoard'
+                assert proof.kind=='kill' and proof.a==x.id and has(w.p[proof.b],'hoards')

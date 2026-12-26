@@ -1,4 +1,5 @@
 """Круг 11. Потребности поселения и источники возможностей встречаются на месте."""
+from .kinds import has
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from random import Random
@@ -160,11 +161,11 @@ class ArcanaMixin:
         for x in self.spirits_by_site.get(loc,()):
             if not self.local(x,loc) or not self.service_ready(x.id):
                 continue
-            if x.beast in ('spirit','ember') and x.wake>self.t:
+            if has(x,'sleeps_seasons') and x.wake>self.t:
                 continue
-            if x.beast=='dryad' and x.wake>self.day:
+            if has(x,'rooted') and x.wake>self.day:
                 continue
-            if x.beast=='frost':
+            if has(x,'winter'):
                 continue  # Враждебный великан не берёт заказы.
             n=self.dangers[x.id].last if x.id in self.dangers else 0
             offers.append(Offer(x.id,x.id,x.beast,GIFTS[x.beast],n,name=NAMES[x.beast]))

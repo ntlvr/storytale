@@ -3,6 +3,7 @@
 поступок с затратами и подтверждённый результат в обычной симуляции.
 Здесь нет таблицы сюжетов и соответствий профессия — противник.
 """
+from .kinds import asleep, has
 from collections import defaultdict
 from engine.model import because
 from engine.runtime import YEAR,SEASON
@@ -182,10 +183,10 @@ class Ties:
 
     def honour(self,x):
         n=self.peace(x)
-        if not n or x.beast in ('skeleton','firebird','guardian','herd'):
+        if not n or has(x,'aloof'):
             return False
         gift=self.log[n]
-        if x.beast=='frost' and self.t%4!=3:
+        if asleep(self,x):
             return False
         self.record('keep_peace',x.id,gift.a,why=gift.delta['need'],refs={n:'accord'},
                     place=x.home,species=x.beast)
@@ -195,21 +196,10 @@ class Ties:
         n=self.peace(x)
         if not n or not self.present(x.id):
             return False
-        if x.beast=='troll':
-            if y.service and y.service==self.g[y.clan].ruler:
-                return False
-            saved=d.level if y.money>=d.level else 0
-        elif x.beast=='spider':
-            if (self.lit(x.home) or previous.kind=='awaken'
-                or self.slips_past(y,'web')):
-                return False
-            saved=0
-        elif x.beast=='wood_spirit':
-            if d.edge!=dest or self.slips_past(y,'maze'):
-                return False
-            saved=0
-        else:
+        block=self.hindrance(x,y,dest)
+        if not block:
             return False
+        saved=block[2] if y.money>=block[2] else 0
         self.record('safe_road',y.id,x.id,why=x.beast,refs={n:'accord'},saved=saved,dest=dest)
         return True
 
@@ -254,7 +244,7 @@ class Ties:
             return
         # Не приписываем решённую беду мирному знакомству и не лечим
         # вчерашнюю беду в совсем другом селении.
-        if i in self.dangers and x.beast not in ('skeleton','firebird','guardian','herd') and (not peril or peril.loc!=x.home or self.day-peril.day>YEAR):
+        if i in self.dangers and not has(x,'aloof') and (not peril or peril.loc!=x.home or self.day-peril.day>YEAR):
             return
         if self.grants.get(i,0)>event and peril:
             return
@@ -330,9 +320,9 @@ class Ties:
             x=self.p.get(i)
             if x and x.alive and x.beast and self.present(i):
                 want=self.desire(x)
-                if x.beast in ('devil','dryad') and x.wake>self.day:
+                if has(x,'sleeps_days') and x.wake>self.day:
                     continue
-                if x.beast in ('ember','spirit') and x.wake>self.t:
+                if has(x,'sleeps_seasons') and x.wake>self.t:
                     continue
                 self.negotiate(x,want)
         super().beast_season()

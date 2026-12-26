@@ -4,6 +4,7 @@
 связей и намерений, записанные в тот же журнал. Обработчики видят только
 прошлое. Все пороги ниже — предложения для проверки, не требования PV.
 """
+from .kinds import has
 from collections import defaultdict
 from engine.model import because
 from engine.runtime import YEAR
@@ -273,7 +274,7 @@ class People:
     def approach(self,x,y,g):
         # Сеть требует времени и материалов. Зеркало уже работает в bestiary.
         method,fee='strength',0
-        if y.beast=='basilisk' and self.thing_for(x,'reflect'):
+        if has(y,'gaze') and self.thing_for(x,'reflect'):
             method='mirror'
         elif self.together(x,y) and self.budget(x)>=self.d.JOB_PAY:
             if self.profession(x) in ('hunter','tracker','fisher','weaver') and x.career.rank>=15:

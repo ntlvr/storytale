@@ -1,6 +1,7 @@
 """Угрозы растут от конкретных происшествий. Объявления и награды
 привязаны к особи. После гибели её место может занять другая особь.
 """
+from .kinds import habit, has
 from collections import Counter
 from dataclasses import dataclass
 import json
@@ -12,6 +13,8 @@ from engine.runtime import SEASON
 SPECIES=json.loads(Path(__file__).with_name('bestiary.json').read_text(encoding='utf8'))
 DENS=('troll','wood_spirit','spider','basilisk')
 HEROES=('guard','hunting','magic')
+
+PERIL=dict(web='sleep',maze='lost_path')     # природа помехи -> повод события peril
 
 
 @dataclass
@@ -105,7 +108,7 @@ class Bestiary:
             x.wake=self.t+SPECIES[x.beast]['period']
             if hasattr(self,'honour') and self.honour(x):
                 continue
-            getattr(self,'act_'+x.beast)(x,self.dangers[i])
+            getattr(self,'act_'+habit(x))(x,self.dangers[i])
         self.healing_visit()
 
     def danger(self,x,why,target=0,loc=None,source=0,**details):
@@ -117,13 +120,13 @@ class Bestiary:
             d.seasons+=1
         # Поток путников не может сделать паука непобедимым за день.
         growth=d.seasons//3
-        if x.beast=='frost':
+        if has(x,'winter'):
             growth=len(self.ice)//2
-        elif x.beast=='basilisk':
+        elif has(x,'gaze'):
             growth=sum(self.p[i].prisoner==x.id for i in self.stone)//2
-        elif x.beast=='hoard':
+        elif has(x,'hoards'):
             growth=x.money//(40*self.d.JOB_PAY)
-        elif x.beast=='ghoul':
+        elif has(x,'drinks'):
             growth=d.incidents//2
         d.level=min(5,1+growth)
         loc=x.home if loc is None else loc
@@ -141,9 +144,9 @@ class Bestiary:
             return base
         d=self.dangers[x.id]
         # Богатство дракона даёт убывающий прирост силы.
-        if x.beast=='hoard':
+        if has(x,'hoards'):
             base+=min(9,x.money**.5/2)-x.money/7
-        if x.beast=='skeleton' and self.p[d.master].alive:
+        if has(x,'servant') and self.p[d.master].alive:
             base+=4
         if self.lit(x.home) and 'fears_light' in SPECIES[x.beast]['props']:
             base*=.55
@@ -168,7 +171,7 @@ class Bestiary:
         self.ready[y.beast]=self.t+SPECIES[y.beast]['rest']
         if not killer or killer.beast:
             return
-        loot=y.money if y.beast in ('hoard','troll') else 0
+        loot=y.money if has(y,'plunders') else 0
         group=self.g.get(d.patron)
         paid=min(group.treasury,d.reward) if group else 0
         if paid or loot:
@@ -180,7 +183,7 @@ class Bestiary:
             killer.receive(paid+loot,m)
             self.payouts[y.id]=m
 
-    def act_hoard(self,x,d):
+    def act_hoards(self,x,d):
         # Ищет запах золота на переправах. После перелёта сбор дани
         # происходит в месте назначения, а не при выборе цели.
         def gold(a):
@@ -194,7 +197,7 @@ class Bestiary:
     def tribute(self,x):
         return self.tribute32(x)
 
-    def act_frost(self,x,d):
+    def act_winter(self,x,d):
         if self.t%4!=3:
             x.wake=self.t+3-self.t%4
             return
@@ -214,7 +217,7 @@ class Bestiary:
         giant,n=self.ice.pop(loc)
         self.record('thaw',giant,why='warmth',loc=loc,refs={n:'ice',source:'cause'},restored=loc)
 
-    def act_troll(self,x,d):
+    def act_toll(self,x,d):
         # Засада действует при проходе путника. Если мост опустел, тролль
         # снимает заставу и пешком перебирается к другой переправе.
         if self.lairs.get(x.home)!=x.id or self.t-self.log[d.last].t>=8:
@@ -223,17 +226,17 @@ class Bestiary:
                 if self.lairs.get(x.home)==x.id:
                     self.lairs.pop(x.home)
 
-    def act_spider(self,x,d):
+    def act_web(self,x,d):
         if not self.lit(x.home):
             self.danger(x,'web')
 
-    def act_wood_spirit(self,x,d):
+    def act_maze(self,x,d):
         # Леший скрывает выход к наиболее людной соседней дороге.
         path=max(self.s[x.home].links,key=lambda a:len(self.s[a].people))
         d.edge=path
         self.danger(x,'hide',edge=path)
 
-    def act_basilisk(self,x,d):
+    def act_gaze(self,x,d):
         ids=self.targets(x.home)
         if not ids:
             return
@@ -269,7 +272,7 @@ class Bestiary:
         return self.kill_or_save(x,y,m,'mirror')
 
     def fight(self,x,y,g,act,refs):
-        if y.beast=='basilisk' and self.thing_for(x,'reflect'):
+        if has(y,'gaze') and self.thing_for(x,'reflect'):
             n=self.reflect(x,y,g.start)
             self.begin(x,g,n)
             self.finish(x,g,n)
@@ -293,7 +296,7 @@ class Bestiary:
             return False
         return super().valid(x,g)
 
-    def act_ghoul(self,x,d):
+    def act_drinks(self,x,d):
         if self.lit(x.home):
             return
         traces=[a for a in self.blood if not self.lit(a) and self.path(x,a)[0]<=4]
@@ -320,7 +323,7 @@ class Bestiary:
             y.hurt=n
         self.blood[x.home]=n
 
-    def act_skeleton(self,x,d):
+    def act_servant(self,x,d):
         master=self.p[d.master]
         if not master.alive:
             n=self.record('rest',x.id,master.id,why='oath',
@@ -342,8 +345,8 @@ class Bestiary:
                 return i,n
         return super().ally(x,y,attack,excluded)
 
-    def act_firebird(self,x,d):
-        danger=[self.p[i].home for i in self.dangers if self.p[i].beast in ('ghoul','spider')]
+    def act_shines(self,x,d):
+        danger=[self.p[i].home for i in self.dangers if has(self.p[i],'preys')]
         # Золото привлекает птицу, в ледяных землях она ищет корм реже.
         # Одно перо греет местность год, второго там не требуется.
         def attraction(a):
@@ -371,7 +374,7 @@ class Bestiary:
             return
         for i in self.wild:
             z=self.p[i]
-            if not z.alive or z.beast not in ('herd','guardian') or not self.present(i):
+            if not z.alive or not has(z,'gentle') or not self.present(i):
                 continue
             if (not self.service_ready(i) or z.prisoner):
                 continue
@@ -400,25 +403,31 @@ class Bestiary:
         # Договор меняет только препятствие. Заставы и законы остаются.
         if y and hasattr(self,'safe_route') and self.safe_route(x,y,b,d,previous):
             return 0
-        if x.beast=='troll' and y:
-            if y.service==self.g[y.clan].ruler and y.service:
-                return 0
+        block=self.hindrance(x,y,b)
+        if not block:
+            return 0
+        nature,days,_=block
+        if nature=='toll':
             return self.toll32(x,y,b)
-        if x.beast=='spider' and not self.lit(a):
-            if previous.kind=='awaken':
-                return 0
-            if y and self.slips_past(y,'web'):
-                return 0
-            delay=2*d.level+2
-            self.danger(x,'sleep',y.id if y else 0,days=delay,mode=mode)
-            return delay
-        if x.beast=='wood_spirit' and d.edge==b:
-            if y and self.slips_past(y,'maze'):
-                return 0
-            delay=4+3*d.level
-            self.danger(x,'lost_path',y.id if y else 0,days=delay,mode=mode)
-            return delay
-        return 0
+        self.danger(x,PERIL[nature],y.id if y else 0,days=days,mode=mode)
+        return days
+
+    def hindrance(self,x,y,dest):
+        """Чем хозяин логова x мешает путнику y (None — обоз без имени) уйти в dest.
+        Выход: (природа помехи, потеря дней, цена монетами) или None. Условие
+        одно для дороги, дружеского пропуска (requests33), мирного договора
+        (ties29) и щита (guard41)."""
+        d=self.dangers[x.id]
+        if has(x,'toll'):
+            # Гонец правителя проходит бесплатно.
+            if y and not (y.service and y.service==self.g[y.clan].ruler):
+                return 'toll',0,d.level
+        elif has(x,'web'):
+            if not self.lit(x.home) and self.log[d.last].kind!='awaken' and not (y and self.slips_past(y,'web')):
+                return 'web',2*d.level+2,0
+        elif has(x,'maze'):
+            if d.edge==dest and not (y and self.slips_past(y,'maze')):
+                return 'maze',4+3*d.level,0
 
     def reach_den(self,x,act,reason):
         if act=='relocate':

@@ -1,4 +1,5 @@
 """Одно дело на человека. Разные применения одного умения не дают вторую профессию."""
+from .kinds import has
 from collections import Counter
 from dataclasses import dataclass
 from random import Random
@@ -165,7 +166,7 @@ class Vocations:
     def _hero_deed(self, x, e):
         # Подвиг может открыть путь к посвящению, но сам по себе не
         # присваивает вторую профессию. Окончательное решение принимает двор.
-        if e.kind == 'kill' and self.p[e.b].beast == 'hoard':
+        if e.kind == 'kill' and has(self.p[e.b],'hoards'):
             x.career.dragon = e.id
         if self.t-x.born < 72 or x.prisoner or self.ruler(x.id):
             return

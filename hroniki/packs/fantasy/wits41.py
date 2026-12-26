@@ -24,6 +24,7 @@ from collections import Counter, defaultdict
 from zlib import crc32
 from engine.model import because
 from engine.runtime import YEAR, SEASON
+from .kinds import has
 from .properties40 import WANTS, SELF, NATIVE, DRAW, P
 from .guard41 import GUARDS, NATURE, SPECIES_BLOW
 
@@ -77,11 +78,11 @@ class Wits41:
         if k=='sticky':
             return 'flight' not in NATIVE.get(beast,())
         if k=='fear':
-            return beast not in ('devil','lich','skeleton','frost')
+            return not has(z,'fearless')
         if k=='cold':
-            return beast not in ('frost','skeleton','ember','firebird','devil')
+            return not has(z,'warmless')
         if k=='sharp':
-            return beast not in ('spirit','ember','devil')
+            return not has(z,'bodiless')
         if k=='force':
             weapon=None if beast else z.equipment.get('weapon')
             return bool(weapon and not weapon.lot)

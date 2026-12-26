@@ -4,12 +4,14 @@
 поддельная еда и обещанная помощь не считаются. Сроки — предложения
 для опыта. Пауза снимает зависимость, обычная работа возвращает сноровку.
 """
+from .kinds import has
 from collections import defaultdict
 from dataclasses import replace
 from engine.model import because
 from engine.runtime import YEAR, SEASON
 
 WORK={'magic_work','magic_shift','magic_forge','magic_rescue'}
+
 
 
 class Condition:
@@ -85,7 +87,7 @@ class Condition:
     def honour(self,x):
         if super().honour(x):
             return True
-        return x.beast in ('hoard','ghoul','troll','ogre','wolf') and self.heavy_rest(x)
+        return has(x,'gorges') and self.heavy_rest(x)
 
     def judge_offer(self,x,human,offer,willing,demand):
         # Привыкнув получать дары, существо становится требовательнее.
