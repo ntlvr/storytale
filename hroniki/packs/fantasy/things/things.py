@@ -32,6 +32,9 @@ from collections import Counter, defaultdict
 from engine.model import because
 from engine.runtime import YEAR, SEASON
 from .properties import P, NATIVE, DRAW
+from ..data.arts import MAKES as METHODS, designs
+
+MAKES={trade:" ".join(designs(trade)) for trade in METHODS}
 from ..places.place import THROUGH
 
 # Свойство -> для силы 1, 2, 3: (множитель урожая за сезон, прибавка к жизни).
@@ -71,11 +74,6 @@ FORMS = dict(cold='ведро гребень подкова',warm='уголёк 
     rot='сундучок яблоко веник',sharp='серп игла ножницы',sticky='клубок смола паутинка')
 FORMS['veil']='плащ шапка вуаль'
 FORMS['forget']='чаша часы флейта'
-# Что умеет сделать мастер. Чародей может всё, прочие — своё.
-MAKES = dict(forging='sharp force warm mirror ward',cloth='veil flight sticky warm sleep',song='noise lure sleep fear',
-    stone='ward cold mirror',timber='force sticky light',medicine='heal poison sleep',letters='truth forget mirror',
-    trade='gold lure',mining='gold light cold',hunting='blood fear poison veil',horses='flight force',
-    scout='veil light flight',guard='fear ward sharp',food='heal warm rot sleep',magic=' '.join(P))
 OLD = 7          # диковин к началу века
 FREE = {'warn','leave','bear','evict','copy'}   # ответы, для которых чужую вещь брать не надо
 BREAKABLE = ('portion','grain','organ','price','item','wonder')
@@ -157,16 +155,10 @@ class Things43:
         return self.__dict__.setdefault('_fresh43',[])
 
     def births43(self):
-        """Раз в год (210-й день): мастер, удачливый и чья-то лопата."""
+        """Раз в год (210-й день): находки и раскопки."""
         year=self.day//YEAR
-        masters=[x for x in self.p.values() if x.alive and not x.beast and x.career.rank>=80 and x.career.trade in MAKES
-                 and self.local(x,x.home) and self.adult(x)]
-        for x in masters:
-            # Умелых около сотни, поэтому на мир выходит вещь раз в 15–20 лет.
-            if self.guess41(x.id,'craft',year)<.00006*x.intellect+.0002:
-                keys=MAKES[x.career.trade].split()
-                k=keys[int(self.guess41(x.id,'made',year)*len(keys))]
-                self.wonder43(x,(k,),'craft',0)
+        # Ремесло теперь требует сырья и заказчика на ярмарке. Случайно
+        # родить ту же вещь бесплатно во время этой проверки уже нельзя.
         for s in self.s.values():
             folk=self.adults42(s.id)
             if folk and self.guess41(s.id,'find',year)<.0025:
@@ -510,26 +502,38 @@ class Things43:
                 dest=max(road,key=lambda b:(self.living(b),-b))
                 self.left[loc].append((self.day,dest,self.relocate(x,dest,'dread',m)))
         elif c['plan']=='bear':
+            self.log[m].delta['declined']=True
             self.cool[x.id,t.origin]=self.day+15*YEAR   # смирился, больше об этой вещи не думает
         elif c['plan']=='copy':
-            y=self.maker(x,c['k'])
-            pay=2*self.d.JOB_PAY
-            x.spend(pay)
-            y.receive(pay,m)
-            self.copied[t.origin]+=1
-            made=self.wonder43(x,(c['k'],),'order',m,y.id)
-            self.might43[made.origin]=self.log[made.origin].delta['might']=1    # копия всегда слабее
+            offer=self.maker(x,c['k'])
+            if offer:
+                y,lot=offer
+                self.make(y,lot,(self.order_fee(y,x,lot),c['k'],x.id,m))
+                if lot.used:
+                    self.copied[t.origin]+=1
         elif c['plan']=='evict':
             self.evict43(x,self.p[t.owner],t,m)
         return 0
 
     def maker(self,x,k):
-        """Мастер в селе x, который умеет сделать вещь со свойством k и не
-        враг ему; у x должно хватить денег. None, если такого нет."""
-        if self.budget(x)<2*self.d.JOB_PAY or self.ban(x.id,'money'):
-            return None
-        return next((y for y in self.adults42(x.home) if y is not x and y.career.rank>=60 and y.id not in x.enemies
-                     and x.id not in y.enemies and k in MAKES.get(y.career.trade,'').split()),None)
+        """Местный исполнитель и свободная партия. Нельзя делать копию
+        из самой вещи, из груза в пути или из уже проданного сырья."""
+        from ..base.guilds import feasible
+        if self.ban(x.id,'money'):
+            return
+        for lot in self.goods.values():
+            if (not lot.owner or lot.used or lot.id in self.freight
+                    or k not in self.d.MATERIAL_PROPS.get(lot.kind,())):
+                continue
+            y=self.p[lot.owner]
+            if (not self.together(x,y) or not self.can_work(y) or self.busy.get(y.id,0)>self.t
+                    or y.id in x.enemies or x.id in y.enemies or self.ban(y.id,'money')
+                    or self.budget(x)<self.order_fee(y,x,lot)):
+                continue
+            c=y.career
+            if (k in feasible(c.trade,c.rank,self.d.MATERIAL_PROPS[lot.kind],False)
+                    and self.production_site(y,k)==x.home):
+                return y,lot
 
     def evict43(self,x,h,t,m):
         """Потребовать, чтобы хозяин вещи уехал вместе с ней. Верный и робкий
@@ -704,6 +708,10 @@ class Things43:
                 continue
             for y in sorted(self.adults42(loc),key=lambda y:self.roll(y.id,'uneasy')):
                 if y is h or (y.id,key) in self.nosy or y.id in self.wanted or y.id in self.kin(h):
+                    continue
+                # Одна и та же аура даёт работу одним и вредит другим.
+                # Жалуется тот, кому действительно плохо и кто помнит беду.
+                if self.grief(y,loc)[0]<=0 or self.lost42(y,loc):
                     continue
                 self.nosy[y.id,key]=self.day
                 if self.guess41(y.id,'why',key)<self.insight42(y,loc,k,t):

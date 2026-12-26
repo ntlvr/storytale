@@ -10,6 +10,7 @@
 проверяет сам вызывающий, у каждого дела свой порог.
 """
 SKILLS = dict(
+    smith='forging',                    # закаляет металл
     fight='guard hunting magic',            # выходит на бой по роду занятий
     arms='guard hunting scout',             # живёт с оружием в руках
     venture='guard hunting magic scout',    # ему платят за риск

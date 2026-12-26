@@ -159,7 +159,7 @@ class TradeReader(Reader):
             s=f"{name(a)} {verb('продал')} {name(b,'d')} {label(v['lot'])} за {coins(v['price'])}"
         elif k=='outbid':
             purpose={'blade':'выковать меч','remedy':'приготовить лекарство от чумы',
-                     'key':'открыть темницу'}[e.why]
+                     'key':'открыть темницу'}.get(e.why,'выполнить заказ')
             s=f"{name(a)} {verb('предложил')} {coins(v['price'])} за {label(v['lot'])}, чтобы {purpose}"
         elif k=='drop':
             if v['material']=='horn':
@@ -167,7 +167,10 @@ class TradeReader(Reader):
             else:
                 s=f"{name(a)} {verb('добыл')} {label(v['lot'])}"
         elif k=='make':
-            if c:
+            if v.get('process')=='shape':
+                from ..things.properties import P
+                s=f"{name(c or a)} {verb('изготовил',c or a)} для {name(b,'g')} вещь со свойством «{P[v['property']].name}»"
+            elif c:
                 task={'blade':'легендарный меч','remedy':'лекарство от чумы','key':'волшебный ключ'}[e.why]
                 s=f"{name(c)} после смерти {verb('изготовил',c)} {task} для {name(a,'g')}"
             elif e.why=='blade':

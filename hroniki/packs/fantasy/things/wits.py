@@ -184,6 +184,17 @@ class Wits:
           hush/plant — спрятать свою приманку или подкинуть её врагу;
           remove — избавиться от вредной вещи; store/trade — запас и деньги."""
         own=t.owner==x.id
+        if goal in ('love','need','debt') and e.kind in ('hunger','plague','wound','place_harm'):
+            # Состояние сверяет distress_calls. Семью и кредитора нельзя
+            # лечить издалека. Силу защиты от чумы берём там же, где means.
+            from .means import USES
+            need={'hunger':'food','plague':'plague'}.get(e.kind,'wound')
+            if t.kind not in ('wonder','item','organ') or (z and not self.together(x,z)):
+                return
+            for k,minimum in USES.get(need,(('heal',1),)):
+                if k in t.props and self.power43(t)>=minimum:
+                    yield 'mend',k,need,True,8
+            return
         near=bool(z and z.alive and self.together(x,z))
         stolen=e.kind=='item_change' and e.delta['carrier']==t.origin
         if t.kind=='price':
@@ -204,6 +215,9 @@ class Wits:
             elif goal=='greed' and t.kind=='price':
                 yield 'take',t.props[0],'thing',True,6
         if goal=='greed':
+            if (not own and t.kind in ('item','wonder') and 'gold' in t.props
+                    and not self.means(x,'income') and self.weak(x,'gold')):
+                yield 'earn','gold','income',True,8
             if e.why=='grain' and 'cold' in t.props and self.stores[x.home]>=5 and x.home not in self.chilled:
                 yield 'store','cold','grain',True,6
             if own and e.why in ('rich','wealth') and t.kind in MOVABLE and self.buyer41(x,t):
@@ -244,7 +258,7 @@ class Wits:
                     continue
                 if near:
                     yield ('stop' if goal in ('fear','glory') else 'strike'),k,topic,self.works41(z,k),6
-                elif own and goal=='revenge' and not z.prisoner and self.present(z.id) and self.travel41(x):
+                elif goal=='revenge' and not z.prisoner and self.present(z.id) and self.travel41(x):
                     yield 'go',k,topic,self.works41(z,k),4
             if k=='forget' and goal=='fear' and near and not z.beast:
                 # Забывший обидчик теряет повод (effects40: месть отменяется).
@@ -292,7 +306,8 @@ class Wits:
         if not self.together(x,h) or self.log[proof].id<t.last and not (
                 e.kind=='item_change' and e.delta['carrier']==t.origin):
             return ''
-        if z and h.id==z.id or h.id in x.enemies or goal=='fear' and e.kind=='observe_property':
+        if (z and h.id==z.id and goal in ('revenge','envy','fear')
+                or h.id in x.enemies or goal=='fear' and e.kind=='observe_property'):
             return 'rob'
         return 'ask'
 
@@ -310,6 +325,30 @@ class Wits:
                 rows.update((key,None) for key,t in self.held.get(j,{}).items() if self.shown(t))
         return rows
 
+    def barter(self,x,h,t):
+        """Обмен только двух свободных вещей. Хозяин хочет свойство,
+        которого у него нет: доход, защита или лечение. Редкость и
+        полезность для работы взяты из общей цены реликвий."""
+        if t.kind not in ('wonder','item') or h.beast or h.id in x.enemies or x.id in h.enemies:
+            return
+        wants=set()
+        if h.food or h.hurt:
+            wants.add('heal')
+        if h.traits[2]>=h.traits[1]:
+            wants.add('gold')
+        if h.enemies:
+            wants.update(('ward','veil'))
+        if not wants:
+            return
+        def worth(a):
+            return self.power43(a)**2*sum(self.d.WORTH.get(k,0) for k in a.props)
+        for u in self.held.get(x.id,{}).values():
+            if (u.kind in ('wonder','item') and not u.hidden and u.ready<=self.day and self.usable(u)
+                    and wants.intersection(u.props).difference(t.props)
+                    and (worth(u)>=worth(t) or h.food and 'heal' in u.props)
+                    and not (x.food and 'heal' in u.props)):
+                return u
+
     def deal(self,x,h,t,plan,way):
         """Каким путём вещь перейдёт от h к x: 'give', 'sell', 'return', 'seize',
         'steal' или ''. Мира не меняет. Зовут choose41 (чтобы не затевать
@@ -323,10 +362,16 @@ class Wits:
             # Вора застали с чужой вещью: совестливый отдаёт, у слабого отнимают.
             return 'return' if soft else 'seize'
         if not h.beast and plan!='regain':
-            if plan!='take' and (x.id in h.friends or x.id in self.kin(h)) and h.values['family']>h.values['wealth']:
+            if (plan=='mend' and h.food and 'heal' in t.props) or h.id in self.stone:
+                return ''
+            if (plan!='take' and x.id not in h.enemies and h.id not in x.enemies
+                    and ((x.id in h.friends or x.id in self.kin(h)) and h.values['family']>h.values['wealth']
+                         or plan=='mend' and h.traits[1]>h.traits[2] and h.values['family']>h.values['wealth'])):
                 return 'give'
+            if self.barter(x,h,t):
+                return 'swap'
             if (self.budget(x)>=self.d.JOB_PAY*(1+len(t.props)) and x.id not in h.enemies and h.id not in x.enemies
-                    and h.values['wealth']>=h.values['freedom'] and not self.ban(x.id,'money')):
+                    and h.values['wealth']>=h.values['freedom'] and not self.ban(x.id,'money') and not self.ban(h.id,'money')):
                 return 'sell'
         if (way!='rob' or plan=='take' and x.traits[2]<=x.traits[1]
                 or self.ban(x.id,'stealth') or self.ban(x.id,'rob') or self.ruler(x.id)):
@@ -359,7 +404,7 @@ class Wits:
             for plan,k,topic,truth,score in self.plans(x,goal,z,e,t):
                 if k in self.without40 or plan=='guard' and any(h[0]==k or h[1]==topic for h in hopes):
                     continue
-                if topic in ('thing','loss','grain'):
+                if topic in ('thing','loss','grain','income','food','plague') or goal in ('need','debt'):
                     sure,basis,proof,teller=True,'obvious',0,0
                 else:
                     sure,basis,proof,teller=self.belief(x,k,topic,truth,goal)
@@ -395,6 +440,15 @@ class Wits:
         if not c:
             return
         del self.wanted[i]
+        if self.log[source].kind=='observe_property':
+            self.asked40.add((i,preferred))
+        return self.follow_plan(x,goal,target,source,weight,c)
+
+    def follow_plan(self,x,goal,target,source,weight,c):
+        # Общая развязка месячного решения и немедленной помощи. Одна
+        # запись о намерении ещё не даёт права списать долг.
+        i=x.id
+        z=self.p.get(target)
         t=c['t']
         self.cool[i,t.origin]=self.day+YEAR
         self.tries41[i,target,c['plan'],c['k']]+=1
@@ -402,14 +456,18 @@ class Wits:
         n=self.obtain41(x,t,goal,m,c)
         if not n or t.owner!=i or not self.usable(t):
             return
-        self.perform41(x,z,t,goal,m,n,c)
+        return self.perform41(x,z,t,goal,m,n,c)
 
     def decide41(self,x,t,goal,target,source,c,weight):
         """Запись решения. Поля plan/against/basis/proof и есть ответ на
         вопрос читателя «почему он взял именно это»."""
         proof=self.knows[x.id].get(t.origin) or t.last
-        return self.record('seek_property',x.id,t.owner,target,why=goal,
-            refs=because((source,'motive'),(c['proof'],'lesson'),(proof if t.owner!=x.id else 0,'evidence'),(t.last,'custody')),
+        path=self.deal(x,self.p[t.owner],t,c['plan'],c.get('way','own'))
+        if path=='own' and t.owner!=x.id:
+            path=c['plan']
+        debt=self.debt34(x.id,target) if goal=='debt' else 0
+        return self.record('seek_property',x.id,t.owner,target,why=goal,access=path,obligation=debt,
+            refs=because((source,'motive'),(debt,'obligation'),(c['proof'],'lesson'),(proof if t.owner!=x.id else 0,'evidence'),(t.last,'custody')),
             property=c['k'],carrier=t.origin,witness=proof,reason=source,drive=weight,kind40=t.kind,
             plan=c['plan'],against=c['topic'],basis=c['basis'],teller=c['teller'],truth=c['truth'],wits=x.intellect)
 
@@ -420,6 +478,18 @@ class Wits:
         path=self.deal(x,h,t,c['plan'],c['way'])
         if path=='own':
             return m
+        if path=='give':
+            # Успешная просьба оставляет обе стороны в журнале. Отказ
+            # самого просителя от затеи — отдельный план bear.
+            self.log[m].delta.update(asked=h.id,consent=True)
+        if path=='swap':
+            # Проверили владельцев и физическую доступность обеих вещей.
+            # Исполняем подряд, не передавая управление календарю.
+            u=self.barter(x,h,t)
+            if not u or not self.together(x,h) or not self.usable(t):
+                return 0
+            given=self.change40(u,x,h,'swap',m)
+            return self.change40(t,h,x,'swap',given) if given else 0
         if path=='steal' and self.watchful(x,h):
             n=self.record('caught_taking',x.id,h.id,why=goal,refs={m:'attempt'},carrier=t.origin)
             x.blocked=max(x.blocked,self.t+1)
@@ -434,6 +504,34 @@ class Wits:
         """m — решение, n — событие, давшее вещь. Последствия уходят в
         effects40.expose через matter.apply, опыт — в lesson41."""
         plan,k,topic=c['plan'],c['k'],c['topic']
+        if plan=='earn':
+            # Доход в work считается только при фактическом владении.
+            return n
+        if plan=='mend' and self.log[self.log[m].delta['reason']].kind in ('hunger','plague','wound','place_harm'):
+            y=z or x
+            if y is not x and not self.together(x,y):
+                return
+            source=self.log[m].delta['reason']
+            t.ready=self.day+SEASON
+            use=self.record('property_use',x.id,y.id,why='direct',
+                refs=because((m,'purpose'),(n,'access'),(source,'need')),carrier=t.origin,
+                property=k,kind40=t.kind,until=t.ready,blocked=x.blocked,plan=plan)
+            if topic=='food' and y.food==source:
+                y.food=0
+            elif topic=='plague':
+                self.record('cure',y.id,why='plague',refs={use:'remedy',source:'affliction'},saved=y.id)
+            elif topic=='wound':
+                self.apply(x,y,k,use,'direct',t)
+                if y.hurt:
+                    return
+            else:
+                return
+            if goal=='debt':
+                self.debts29[x.id].pop(y.id,None)
+            elif y is not x:
+                self.feel(y.id,x.id,'gratitude',45,use)
+            self.log[use].delta.update(relief=topic,helped=y.id)
+            return use
         if plan=='return':
             return self.return40(x,t,n)
         if plan=='remove':

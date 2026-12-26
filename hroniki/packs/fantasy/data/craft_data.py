@@ -48,11 +48,11 @@ WILD={'herd':('единорог','Снег'), 'guardian':('фея','Искра')
 DROPS={'herd':'horn','frost':'heart','hoard':'scale'}
 MATERIALS={'horn':'рог единорога','scale':'чешую дракона',
            'heart':'сердце великана','ash':'пепел феникса'}
-# Навык, порог мастерства, необходимость металла, тип результата.
-# Конкурирующие рецепты используют одни и те же экземпляры ресурсов.
-RECIPES={'blade':('forging',100,True,('horn','scale','heart')),
-         'remedy':('medicine',75,False,('horn','ash')),
-         'key':('magic',80,False,('horn','ash','heart','scale'))}
+# Сырьё несёт те же свойства, что органы и вещи. Название партии нужно
+# только каталогу. Новое сырьё с теми же свойствами взаимозаменяемо.
+MATERIAL_PROPS=dict(horn=('heal','ward','sharp'),ash=('warm','heal','light'),
+                    heart=('cold','force'),scale=('ward','mirror','warm'))
+MATERIAL_CAPABILITIES=tuple(dict.fromkeys(k for props in MATERIAL_PROPS.values() for k in props))
 PRODUCTS={'blade':'легендарный меч','remedy':'лекарство от чумы','key':'ключ от любых оков'}
 
 # Монеты. Цена хлеба служит масштабом, бытовое питание дома учтено

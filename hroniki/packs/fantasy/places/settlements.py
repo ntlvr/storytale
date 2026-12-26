@@ -112,7 +112,7 @@ class Settlements:
 
     def production_site(self,x,product):
         loc=super().production_site(x,product)
-        if loc is not None and (loc,self.d.RECIPES[product][0]) not in self.closed:
+        if loc is not None and (loc,self.artisan_for(x,product).career.trade) not in self.closed:
             return loc
 
     def fulfill_order(self,x,lot,planned=None):

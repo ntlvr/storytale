@@ -225,7 +225,7 @@ class Market:
             miner.receive(costs['steel'],ore)
         else:
             group.treasury+=costs['steel']
-        sword=self.make(smith,lot,use)
+        sword=self.make(smith,lot,use,bids[0])
         assert sword and sword.parent==lot.id
         self.settle_sale(sword,smith,bids[0],bids,ask,price,costs)
 
