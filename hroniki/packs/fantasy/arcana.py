@@ -270,40 +270,58 @@ class ArcanaMixin:
         if not sources:
             return
         base={'forge':{'heat':2}} if loc in self.d.STATIONS['forging'] else {}
-        plans=options(needs,sources,base)
-        bids=[]
-        families={}
-        for need,group,p in plans:
-            if any(o.kind=='grave' and any(other.worker==o.owner or
-                    (other!=o and other.owner==o.owner) for other in group) for o in group):
-                continue
-            if need.job=='forge' and any(o.owner==need.target for o in group):
-                continue
-            if all(o.kind=='hand' for o in group):
-                continue  # обычные заказы уже есть в ремесленной экономике
-            cost=sum(o.cost+o.wage for o in group)
-            score=need.urgency-cost//2-5*(len(group)-1)
-            for o in group:
-                x=self.p[o.owner]
-                if not x.beast:
-                    if need.reward and x.money<self.d.YEAR_INCOME:
-                        score+=18
-                    if x.food and need.job in ('farm','feed'):
-                        score+=16
-                    if x.id not in families:
-                        families[x.id]=set(self.kin(x))
-                    if need.target and (need.target==x.id or need.target in families[x.id]):
-                        score+=8
-                    if need.job=='guard':
-                        score+=x.traits[0]
-                score+=int(o.kind=='dead')*6
-            score+=min(12,p.get(dict(farm='food',forge='forging',mine='mining',
-                                      guard='guard',mend='medicine').get(need.job,'force'),0)//8)
-            if self.stage>=12:
-                score+=self.memory_score(need,group)
-            bids.append((score,need,group,p))
+        # На малых торгах прежний короткий перебор быстрее.
+        if self.stage>=28 and len(sources)>=24:
+            from .bids28 import market
+            bids=market(self,needs,sources,base)
+        else:
+            plans=options(needs,sources,base)
+            bids=[]
+            families={}
+            for need,group,p in plans:
+                if any(o.kind=='grave' and any(other.worker==o.owner or
+                        (other!=o and other.owner==o.owner) for other in group) for o in group):
+                    continue
+                if need.job=='forge' and any(o.owner==need.target for o in group):
+                    continue
+                if all(o.kind=='hand' for o in group):
+                    continue  # обычные заказы уже есть в ремесленной экономике
+                cost=sum(o.cost+o.wage for o in group)
+                score=need.urgency-cost//2-5*(len(group)-1)
+                for o in group:
+                    x=self.p[o.owner]
+                    if not x.beast:
+                        if need.reward and x.money<self.d.YEAR_INCOME:
+                            score+=18
+                        if x.food and need.job in ('farm','feed'):
+                            score+=16
+                        if x.id not in families:
+                            families[x.id]=set(self.kin(x))
+                        if need.target and (need.target==x.id or need.target in families[x.id]):
+                            score+=8
+                        if need.job=='guard':
+                            score+=x.traits[0]
+                    score+=int(o.kind=='dead')*6
+                score+=min(12,p.get(dict(farm='food',forge='forging',mine='mining',
+                                          guard='guard',mend='medicine').get(need.job,'force'),0)//8)
+                if self.stage>=12:
+                    score+=self.memory_score(need,group)
+                bids.append((score,need,group,p))
         # Общая очередь. Один исполнитель, один сезон, одно назначение.
         filled=set()
+        index=None
+        if self.stage>=28 and len(bids)>32:
+            # Каждому человеку нужен только лучший вариант на каждую
+            # работу. Запоминаем также позицию первой ставки ради ничьих.
+            index={}
+            for pos,(points,b,g,_) in enumerate(bids):
+                for o in g:
+                    jobs=index.setdefault(o.worker,{})
+                    prev=jobs.get(b.job)
+                    if not prev:
+                        jobs[b.job]=(pos,max(points,0))
+                    elif points>prev[1]:
+                        jobs[b.job]=(prev[0],points)
         for score,need,group,p in sorted(bids,key=lambda b:-b[0]):
             if need.job in filled or not all(self.service_ready(o.worker) for o in group):
                 continue
@@ -323,9 +341,14 @@ class ArcanaMixin:
             if need.job=='preserve' and any(o.kind=='ice' for o in group) and loc not in self.ice:
                 continue
             alternatives={}
-            for points,b,g,_ in bids:
-                if b.job not in filled and any(o.worker==a.worker for o in g for a in group):
-                    alternatives[b.job]=max(points,alternatives.get(b.job,0))
+            if index:
+                for _,job,points in sorted((pos,job,pts) for o in group
+                        for job,(pos,pts) in index[o.worker].items() if job not in filled):
+                    alternatives[job]=max(points,alternatives.get(job,0))
+            else:
+                for points,b,g,_ in bids:
+                    if b.job not in filled and any(o.worker==a.worker for o in g for a in group):
+                        alternatives[b.job]=max(points,alternatives.get(b.job,0))
             if self.execute_work(s,need,group,p,score,alternatives) is False:
                 continue
             filled.add(need.job)

@@ -534,8 +534,10 @@ class EpicMixin:
                 self.curses.pop(loc,None)
             for i,j in list(self.hexes.items()):
                 if self.p[i].home in region and self.p[i].alive:
+                    if self.stage>=28 and not self.cleanse_region(i,j):
+                        continue
                     self.hexes.pop(i)
-                    self._mark(self.p[i],'cleanse',x.id,j,paid=0,refs={n:'cause'})
+                    self._mark(self.p[i],'cleanse',x.id,j,paid=0,refs={n:'feat' if self.stage>=28 else 'cause'})
                     count+=1
         elif key=='bridge':
             self.bridges[t.site]=self.step_of(a,'bridge_open',place=t.site)

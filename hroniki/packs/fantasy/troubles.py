@@ -131,7 +131,7 @@ class TroubleMixin:
         e=self.log[source]
         inherited=next((self.log[i].delta['trouble'] for i,t in e.refs.items() if t=='burden'
                         and 'trouble' in self.log[i].delta),None)
-        key=inherited or self.harm_r.choice(self.pool)
+        key=inherited or (self.curse_for(x) if self.stage>=28 else self.harm_r.choice(self.pool))
         if inherited:
             e.delta['trouble']=key
         n=super()._mark(x,kind,y,source,trouble=key,**data)

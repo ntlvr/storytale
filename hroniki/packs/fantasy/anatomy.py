@@ -96,6 +96,8 @@ class AnatomyMixin:
                 or not self._surgeon(healer) or c.rank<10):
             return
         a=self._organ_intent(x,o.kind)
+        if self.stage>=28 and not self.consent(x,o,healer,a):
+            return
         # Магия отнимает память о ремесле. Забытое можно заново выучить.
         cost=min(25,max(5,c.rank//3))
         refs=because((healer.career.last,'practice'),(a.vow if a else 0,'vow'))
