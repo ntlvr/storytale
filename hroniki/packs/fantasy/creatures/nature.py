@@ -47,8 +47,8 @@ KINDS={
 
 class Natures:
     def __init__(self,*args,**kwargs):
-        self.attempts32={}
-        self.breath32={}
+        self.attempts={}
+        self.breath={}
         super().__init__(*args,**kwargs)
 
     def nature32(self,x):
@@ -71,7 +71,7 @@ class Natures:
 
     def strike(self,x,target,spare=False):
         hit=super().strike(x,target,spare)
-        method=self.breath32.get(x.id)
+        method=self.breath.get(x.id)
         if not spare and method and method in ('fire','ice','magic'):
             # Огонь и холод встречает обычная защита от магии. Не
             # увеличиваем силу существа и не отменяем защитных чар.
@@ -81,7 +81,7 @@ class Natures:
                        net=max(.25,hit['attack']*(1-resist)-block))
         return hit
 
-    def assault32(self,x,z,n,method='force',road=False,band=()):
+    def assault(self,x,z,n,method='force',road=False,band=()):
         """Ответ на сопротивление. Та же схватка, помощники, броня, риск
         ранения и спасение от смерти, что при нападении на дороге.
         road — встреча в пути (together там всегда ложно), band — кто встал
@@ -96,11 +96,11 @@ class Natures:
         for h in band:
             links[self.record('aid',h.id,z.id,x.id,why='band',refs={attack:'contest'},side=z.id)]='support'
         self.reinforce(left,right,attack,links)
-        self.breath32[x.id]=method
+        self.breath[x.id]=method
         try:
             a,b,details=self.sides(left,right)
         finally:
-            self.breath32.pop(x.id)
+            self.breath.pop(x.id)
         p,roll=chance(a,b),self.woods.random()
         winner,loser=(x,z) if roll<p else (z,x)
         win=self.record('win',winner.id,loser.id,why='enforce',refs=links,
@@ -117,7 +117,7 @@ class Natures:
                                   refs={win:'result'},injured=loser.id,method=method)
         return win
 
-    def guard_motive32(self,x,victim,foe,h):
+    def guard_motive(self,x,victim,foe,h):
         # Знакомое место само по себе не превращает зверя в стража.
         # Дружба с жертвой не заставляет вступаться за её обидчика.
         nature=self.nature32(x)
@@ -129,7 +129,7 @@ class Natures:
         return (nature.possess+x.traits[0]+min(h.people[victim.id],4)
                 +self.pressure32(x,foe)//15>=14)
 
-    def rescue32(self,x,y,memory):
+    def rescue(self,x,y,memory):
         """Сравниваем только доступные действия. Пленник рядом с тем,
         кто его держит. Связь с любимцем даёт мотив, но не право
         распоряжаться ни пленником, ни решением его хозяина."""
@@ -144,7 +144,7 @@ class Natures:
             return False
         capture=y.capture
         key=x.id,capture
-        last=self.attempts32.get(key,0)
+        last=self.attempts.get(key,0)
         if last and self.day-self.log[last].day<YEAR:
             return False
         nature=self.nature32(x)
@@ -198,10 +198,10 @@ class Natures:
         action=max(options,key=options.get)
         n=self.record('rescue_choice',x.id,z.id,y.id,why=action,
             refs=because((memory,'memory'),(capture,'cell'),(quiet,'peace'),(last,'earlier'),
-                         (self.interest32(x,y),'claim')),
+                         (self.interest(x,y),'claim')),
             power=power,danger=danger,price=fee,cash=x.money,scores=options,
             species=x.beast,pride=nature.pride,greed=nature.greed)
-        self.attempts32[key]=n
+        self.attempts[key]=n
         if action=='withdraw':
             return True
         if action=='dispel':
@@ -256,7 +256,7 @@ class Natures:
             m=self.record('captor_bound',x.id,z.id,y.id,why=action,refs={n:'attempt'},until=z.blocked)
             self.wronged[z.id][x.id]=m
             return self.free32(x,y,z,m,action)
-        win=self.assault32(x,z,n,method=action)
+        win=self.assault(x,z,n,method=action)
         # При гибели тюремщика движок уже освободил всех его пленников.
         if win and self.log[win].a==x.id and y.prisoner==z.id:
             return self.free32(x,y,z,win,action)
@@ -290,7 +290,7 @@ class Natures:
     def follow31(self,x,y,memory):
         # Любовь к месту соперничает с привязанностью к человеку.
         # На знакомой земле обитатель логова реже бросает гнездо.
-        trail=self.trails31.get(x.id)
+        trail=self.trails.get(x.id)
         if not trail:
             return
         n=self.nature32(x)

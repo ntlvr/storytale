@@ -111,9 +111,9 @@ class ArcanaMixin:
         i=x.id
         def gift(kind,n=0,cost=0,name=''):
             return Offer(i,i,kind,GIFTS[kind],n,cost,name or NAMES.get(kind,''))
-        for t in self.held40.get(i,{}).values():
+        for t in self.held.get(i,{}).values():
             # Любая вещь при себе помогает в работе своими свойствами.
-            if t.kind in ('item','wonder') and not t.hidden and self.usable40(t):
+            if t.kind in ('item','wonder') and not t.hidden and self.usable(t):
                 powers=work_powers(t.props,self.power43(t))
                 if powers:
                     yield Offer(i,i,t.key,powers,t.last,0,self.d.ITEMS[t.key][0] if t.kind=='item' else t.key)

@@ -15,7 +15,7 @@ class Requests:
         self.contact33=0
         super().__init__(*args,**kw)
 
-    def acquaintance33(self,x,y,road=False):
+    def acquaintance(self,x,y,road=False):
         h=self.habits30.get(x.id)
         if (not h or not h.people.get(y.id) or not h.personal.get(y.id)
             or not y.alive or y.beast or y.prisoner or y.id in self.stone
@@ -28,7 +28,7 @@ class Requests:
         return h.personal[y.id]
 
     def request33(self,x,y,what,need,target=0,price=0,road=False):
-        memory=self.acquaintance33(x,y,road)
+        memory=self.acquaintance(x,y,road)
         if not memory or not need:
             return 0
         key=(x.id,y.id,what)
@@ -80,7 +80,7 @@ class Requests:
         if super().safe_route(x,y,dest,d,previous):
             return True
         trip=self.trips.get(y.id)
-        if not trip or not self.acquaintance33(x,y,road=True):
+        if not trip or not self.acquaintance(x,y,road=True):
             return False
         block=self.hindrance(x,y,dest)
         if not block:
@@ -96,13 +96,13 @@ class Requests:
         trip.refs[proof]='access'
         return True
 
-    def spare_friend32(self,x,z):
+    def spare_friend(self,x,z):
         if has(x,'toll'):
             # Решение уже принято на переправе. Второй льготы нет.
             return 0
-        return super().spare_friend32(x,z)
+        return super().spare_friend(x,z)
 
-    def offence33(self,y,j,proof):
+    def offence(self,y,j,proof):
         if not proof or not j or j==y.id:
             return False
         e=self.log[proof]
@@ -124,7 +124,7 @@ class Requests:
                         attack.why not in ('duel','escape','save','raid'))
         return e.kind in ('rob','capture','turn','attack','broken_word') and e.a==j and e.b==y.id
 
-    def redress33(self,x,y,only=0):
+    def redress(self,x,y,only=0):
         if (not has(x,'demands') or not self.adult(y)
             or y.odd=='mercy' or y.hero.oath or y.traits[3]+y.values['justice']//12<9):
             return False
@@ -132,7 +132,7 @@ class Requests:
         for j,proof in sorted(wrongs.items(),key=lambda pair:-pair[1]):
             if only and proof!=only:
                 continue
-            if (j==x.id or j not in self.p or not self.offence33(y,j,proof)
+            if (j==x.id or j not in self.p or not self.offence(y,j,proof)
                 or (y.id,proof) in self.sent33):
                 continue
             z=self.p[j]
@@ -187,16 +187,16 @@ class Requests:
         nature=self.nature32(x)
         method='fire' if 'fire' in nature.methods and nature.cruelty>=7 else 'force'
         order=self.record('punishment',x.id,z.id,y.id,why=method,refs=links)
-        self.assault32(x,z,order,method)
+        self.assault(x,z,order,method)
 
-    def seek33(self,y):
+    def seek(self,y):
         if (not self.adult(y) or not self.local(y,y.home) or y.id in self.current
             or y.id in self.lessons or y.hero.oath or self.guarding(y) or self.transformed(y)
             or y.blocked>self.t or y.odd=='mercy' or 'voice' in self.scars.get(y.id,{})
             or y.traits[3]+y.values['justice']//12<9):
             return
         for j,proof in {**y.enemies,**self.grievances.get(y.id,{})}.items():
-            if ((y.id,proof) in self.sent33 or not self.offence33(y,j,proof)
+            if ((y.id,proof) in self.sent33 or not self.offence(y,j,proof)
                 or j in y.friends or not self.p[j].alive or self.p[j].beast or not self.adult(self.p[j])):
                 continue
             for i,memory in self.friends31[y.id].items():
@@ -226,14 +226,14 @@ class Requests:
             need=link(request,'need')
             self.contact33=arrival.id
             try:
-                if (not self.acquaintance33(x,y) or asleep(self,x)
-                    or not self.redress33(x,y,need)):
+                if (not self.acquaintance(x,y) or asleep(self,x)
+                    or not self.redress(x,y,need)):
                     last=self.asked33.get((x.id,y.id,'punish'))
                     if not last or link(self.log[last],'arrival')!=arrival.id:
                         self.record('friend_miss',y.id,x.id,why='unavailable',refs={arrival.id:'arrival'})
                 else:
                     self.leases[x.id]=self.day+SEASON
-                    self.friend_pause31[x.id]=self.day+YEAR
+                    self.friend_pause[x.id]=self.day+YEAR
             finally:
                 self.contact33=0
             if self.local(y,trip.dest) and not self.guarding(y):
@@ -259,7 +259,7 @@ class Requests:
             if self.active_guard(y) or not self.adult(y) or has(x,'ravenous'):
                 return False
             need=next((n for i,n in y.enemies.items() if i!=x.id and n and
-                       self.together(y,self.p[i]) and self.offence33(y,i,n)),0)
+                       self.together(y,self.p[i]) and self.offence(y,i,n)),0)
             if not need or not (nature.methods.intersection(('force','path','ice','claw','fire'))
                                 or fits('guard',GIFTS.get(x.beast,{}))):
                 return False
@@ -267,22 +267,22 @@ class Requests:
         m=self.request33(x,y,what,need)
         if not m:
             return False
-        self.aid_request33=m
+        self.aid_request=m
         try:
             return super().gift31(x,y,memory)
         finally:
-            self.aid_request33=0
+            self.aid_request=0
 
-    def note_care32(self,x,y,memory,method,need,other=0,extra=(),**data):
-        m=getattr(self,'aid_request33',0)
-        return super().note_care32(x,y,memory,method,need,other,
+    def note_care(self,x,y,memory,method,need,other=0,extra=(),**data):
+        m=getattr(self,'aid_request',0)
+        return super().note_care(x,y,memory,method,need,other,
                     (*extra,(m,'answer')) if m else extra,**data)
 
     def shelter33(self,x,y):
-        loss=self.displaced33.get(y.id)
+        loss=self.displaced.get(y.id)
         if not loss or x.home!=y.domicile or not self.adult(y):
             return False
-        if self.haven33.get(y.id) and self.log[self.haven33[y.id]].day+YEAR>self.day:
+        if self.haven.get(y.id) and self.log[self.haven[y.id]].day+YEAR>self.day:
             return False
         # Паутина, крона и логово дают временный кров. Ремонт остаётся
         # за строителем. Помощь нужна всем живущим под одной крышей.
@@ -292,30 +292,30 @@ class Requests:
         m=self.request33(x,y,'shelter',loss)
         if not m:
             return False
-        family=[i for i in sorted(self.houses33[self.room33[y.id]].family)
+        family=[i for i in sorted(self.houses[self.room[y.id]].family)
                 if self.local(self.p[i],y.home)]
         n=self.record('friend_shelter',x.id,y.id,why=method,many=family,
                       refs={m:'answer',loss:'damage'},until=self.day+YEAR)
-        self.haven33.update(dict.fromkeys(family,n))
+        self.haven.update(dict.fromkeys(family,n))
         return True
 
-    def ask_healing33(self,x,y):
+    def ask_healing(self,x,y):
         if (not y.hurt or not self._recent_wound(y)
             or not (fits('mend',GIFTS.get(x.beast,{})) or x is self.fairy_ogre)):
             return False
         reply=self.request33(x,y,'heal',y.hurt)
         if not reply:
             return False
-        self.aid_request33=reply
+        self.aid_request=reply
         try:
             return super().care31(x,y,self.habits30[x.id].personal[y.id])
         finally:
-            self.aid_request33=0
+            self.aid_request=0
 
     def care31(self,x,y,memory):
         if (not y.prisoner and self.together(x,y) and not self.transformed(y)
-            and self.service_ready(x.id) and self.acquaintance33(x,y)
-            and (self.shelter33(x,y) or self.redress33(x,y))):
+            and self.service_ready(x.id) and self.acquaintance(x,y)
+            and (self.shelter33(x,y) or self.redress(x,y))):
             return True
         return super().care31(x,y,memory)
 
@@ -325,20 +325,20 @@ class Requests:
             return
         for j in list(self.friends31):
             if self.grievances.get(j) or self.p[j].enemies:
-                self.seek33(self.p[j])
+                self.seek(self.p[j])
         # Просить вправе и тот, кто не стал единственным любимцем зверя.
         for i,h in list(self.habits30.items()):
             x=self.p[i]
             if (has(x,'servant') or has(x,'keeps_souls') or not self.local(x,x.home) or self.guarding(x)
                 or asleep(self,x) or not self.service_ready(i)
-                or self.friend_pause31.get(i,0)>self.day):
+                or self.friend_pause.get(i,0)>self.day):
                 continue
             for j in list(h.people):
                 y=self.p[j]
-                if not (y.hurt or j in self.displaced33 or y.enemies or self.grievances.get(j)):
+                if not (y.hurt or j in self.displaced or y.enemies or self.grievances.get(j)):
                     continue
-                if self.acquaintance33(x,y) and (self.ask_healing33(x,y)
-                    or self.shelter33(x,y) or self.redress33(x,y)):
+                if self.acquaintance(x,y) and (self.ask_healing(x,y)
+                    or self.shelter33(x,y) or self.redress(x,y)):
                     self.leases[i]=self.day+SEASON
-                    self.friend_pause31[i]=self.day+YEAR
+                    self.friend_pause[i]=self.day+YEAR
                     break

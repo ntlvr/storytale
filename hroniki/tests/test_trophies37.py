@@ -50,7 +50,7 @@ class Trophies(unittest.TestCase):
         self.assertIn(x.id,child.parents)
         self.assertFalse(x.plots)
         self.assertIn(plot,child.plots)
-        self.assertEqual(w.log[child.plots[plot]].refs[w.turned35[x.id]],'change')
+        self.assertEqual(w.log[child.plots[plot]].refs[w.turned[x.id]],'change')
         cash=x.money
         child.receive(100)
         n=w.record('natural',child.id,why='age',dead=child.id)

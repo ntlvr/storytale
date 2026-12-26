@@ -152,7 +152,7 @@ class AnatomyMixin:
                 if limit<reserve:
                     continue
             uses.append((limit,x.id,brew>=graft,healer))
-        if self.remote_offer37(o,reserve,uses,surgeons):
+        if self.remote_offer(o,reserve,uses,surgeons):
             return
         if not uses:
             return

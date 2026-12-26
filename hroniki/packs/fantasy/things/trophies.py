@@ -8,18 +8,18 @@ from ..people.reasons import link
 
 class Trophies:
     def __init__(self,*args,**kwargs):
-        self.trophy_attempts37=set()
+        self.trophy_attempts=set()
         super().__init__(*args,**kwargs)
 
-    def heirs37(self,ids):
+    def heirs(self,ids):
         return [i for i in ids if self.p[i].alive and not self.p[i].beast]
 
-    def become35(self,x,m):
+    def become(self,x,m):
         # Человеческое снаряжение остаётся там, где прошла пересадка.
         n=m.changed
         loc=self.log[n].loc
         if x.plots:
-            family=self.heirs37([*x.children,*self.kin(x)])
+            family=self.heirs([*x.children,*self.kin(x)])
             self.leave_plots(x,next(iter(family),0),n,reason='change')
         if x.id in self.armed:
             lot=self.goods[self.armed[x.id]]
@@ -36,7 +36,7 @@ class Trophies:
                 r.owner,r.place=0,loc
                 self.lost_gear[item.source]=r
                 self._relic_note(r,'relic_lost',x.id,0,'change',n)
-        super().become35(x,m)
+        super().become(x,m)
 
     def _organ_intent(self,x,kind):
         a=super()._organ_intent(x,kind)
@@ -66,18 +66,18 @@ class Trophies:
             return 0
         return x.hurt
 
-    def devil_price36(self,x,o):
+    def devil_price(self,x,o):
         if (x.id in self.offered or self.ban(x.id,'speech') or 'voice' in self.scars.get(x.id,())
                 or self.devil.id in x.enemies or x.id in self.devil.enemies):
             return
         a=self._organ_intent(x,o.kind)
         if a and (a.failures or a.intensity>=65):
             vow=self.log[a.vow]
-            return self.choose_price37(x,a.key,vow.b,vow.c,organ=o.kind)
+            return self.choose_price(x,a.key,vow.b,vow.c,organ=o.kind)
         if o.kind=='troll' and self.wound37(x):
-            return self.choose_price37(x,'wound',0,0,organ=o.kind)
+            return self.choose_price(x,'wound',0,0,organ=o.kind)
 
-    def desperation37(self,x,a,injury):
+    def desperation(self,x,a,injury):
         # Близость порчи трофея не повышает готовность платить.
         if a:
             return a.intensity+8*a.failures+3*x.traits[0]
@@ -122,7 +122,7 @@ class Trophies:
             return 'kin',0
         return '',0
 
-    def remote_offer37(self,o,reserve,uses,masters):
+    def remote_offer(self,o,reserve,uses,masters):
         seller=self.p[o.owner]
         if seller.beast:
             return False
@@ -137,14 +137,14 @@ class Trophies:
         gifts=[]
         local=max((bid[0] for bid in uses),default=0)
         for x in people:
-            if (x.id==seller.id or x.career.rank<10 or not self.patient35(x,o)
+            if (x.id==seller.id or x.career.rank<10 or not self.patient(x,o)
                     or x.id in seller.enemies or seller.id in x.enemies):
                 continue
             a=self._organ_intent(x,o.kind)
             injury=self.wound37(x) if o.kind=='troll' else 0
             if not a and not injury:
                 continue
-            if (x.id,o.last,seller.home,a.vow if a else injury) in self.trophy_attempts37:
+            if (x.id,o.last,seller.home,a.vow if a else injury) in self.trophy_attempts:
                 continue
             value=(20+x.values['immortality']//2+x.values['adventure']//2
                    +30*bool(x.hero.rank)+45*bool(a)+35*bool(injury)-x.values['knowledge']//4)
@@ -165,7 +165,7 @@ class Trophies:
                 reach,route=self.itinerary(x,seller.home,h.home,self.mode(x,'seek_master'))
                 if route and days+reach<remaining:
                     costs.append(self.provisions(x,reach))
-            if not costs and not (self.devil and self._surgeon(self.devil) and self.devil_price36(x,o)):
+            if not costs and not (self.devil and self._surgeon(self.devil) and self.devil_price(x,o)):
                 continue
             limit=min(self.budget(x)-fare-min(costs,default=0),reserve*value//95)
             if gift and limit>=0:
@@ -191,18 +191,18 @@ class Trophies:
             organ=o.id,species=o.kind,gift=gift,
             dest=seller.home,ask=reserve,second=second,limit=limit,price=price)
         if x.home==seller.home:
-            miss=self.collect_trophy37(x,seller,self.log[n],None)
+            miss=self.collect_trophy(x,seller,self.log[n],None)
             if not miss or o.owner==x.id:
                 return True
             self.log[n].delta['trophy_miss']=miss
-            self.trophy_attempts37.add((x.id,o.last,seller.home,proof))
+            self.trophy_attempts.add((x.id,o.last,seller.home,proof))
             return True
         if self.depart(x,seller.home,'seek_trophy',seller.id,refs={n:'purpose',o.last:'organ'}):
-            self.trophy_attempts37.add((x.id,o.last,seller.home,proof))
+            self.trophy_attempts.add((x.id,o.last,seller.home,proof))
             return True
         return False
 
-    def collect_trophy37(self,x,seller,request,arrival):
+    def collect_trophy(self,x,seller,request,arrival):
         d=request.delta
         o=self.organs[d['organ']]
         if o.used or o.owner!=seller.id or o.last!=link(request,'organ'):
@@ -260,7 +260,7 @@ class Trophies:
         arrival=next(e for e in self.log[first:] if e.kind=='arrive' and e.delta['journey']==trip.start)
         x,seller=self.p[trip.actor],self.p[trip.target]
         request=self.log[link(self.log[trip.start],'purpose')]
-        miss=self.collect_trophy37(x,seller,request,arrival)
+        miss=self.collect_trophy(x,seller,request,arrival)
         if miss:
             arrival.delta['trophy_miss']=miss
         if not x.beast and self.local(x,trip.dest):

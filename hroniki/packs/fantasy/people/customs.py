@@ -171,7 +171,7 @@ class Customs:
             return
         # Очевидец, сочтя плату напрасной, не возмещает её заодно
         # с упрёком. Его мнение может измениться после видимого результата.
-        belief=self.log[self.onlookers30.get(e.id,0)]
+        belief=self.log[self.onlookers.get(e.id,0)]
         for i,lesson in self.bearers[rule].items():
             if belief and belief.a==i and not belief.delta['claimed_win']:
                 continue

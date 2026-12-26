@@ -5,22 +5,22 @@ from engine.runtime import YEAR
 
 class Court:
     def __init__(self,*a,**kw):
-        self.barred39=set()
+        self.barred=set()
         super().__init__(*a,**kw)
 
     def options(self,x,g,near):
         for score,act,b,goal in super().options(x,g,near):
-            if act=='marry' and frozenset((x.id,b)) in self.barred39:
+            if act=='marry' and frozenset((x.id,b)) in self.barred:
                 crown,mate=(x,self.p[b]) if self.ruler(x.id) else (self.p[b],x)
-                if self.ruler(crown.id) and not self.noble39(mate) and not self.grounds39(crown,mate)[0]:
+                if self.ruler(crown.id) and not self.noble(mate) and not self.grounds(crown,mate)[0]:
                     continue
             yield score,act,b,goal
 
-    def noble39(self,y):
+    def noble(self,y):
         return self.ruler(y.id) or bool(y.reign) or any(
             self.ruler(j) or self.p[j].reign for j in y.parents if j)
 
-    def grounds39(self,crown,mate):
+    def grounds(self,crown,mate):
         i,j=crown.id,mate.id
         saved=self.aided.get(i,{}).get(j)
         if saved and self.log[saved].kind in ('treat','aid','spare','pulled_out','release','ransom','protect','cure'):
@@ -41,15 +41,15 @@ class Court:
         if act!='marry' or not y or not (self.ruler(x.id) or self.ruler(y.id)):
             return super().civil(x,y,g,act,b,refs)
         crown,mate=(x,y) if self.ruler(x.id) else (y,x)
-        if self.noble39(mate) or x.spouse or y.spouse or not self.unrelated(x,y):
+        if self.noble(mate) or x.spouse or y.spouse or not self.unrelated(x,y):
             return super().civil(x,y,g,act,b,refs)
         i,j=crown.id,mate.id
-        reason,proof=self.grounds39(crown,mate)
+        reason,proof=self.grounds(crown,mate)
         group=next(z for z in self.g.values() if z.ruler==i)
         if not reason:
             m=self.record('court_refusal',i,j,why='status',refs=because(
                 (group.office,'title'),(g.start,'proposal'),(self.loves.get(i,(0,0))[1],'feeling')))
-            self.barred39.add(frozenset((i,j)))
+            self.barred.add(frozenset((i,j)))
             self.begin(x,g,m)
             g.last=m
             g.cancelled=True

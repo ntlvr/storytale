@@ -9,7 +9,7 @@
 Кто зовёт: бой (conflict, relics, guilds, loyalty), смерть и голод (world,
 harvest, legends), дороги (travel, routes, world), слухи (tidings), чары
 (consequences, magic28, burdens39), чудовища (bestiary, ties29, requests33).
-Что отдаёт: Thing (matter40) или номер события, которым вещь попала к
+Что отдаёт: Thing (matter) или номер события, которым вещь попала к
 человеку. Номер идёт в refs, поэтому журнал знает, что именно помогло.
 
 Удары чудовищ описаны рядом, в guard41.GUARDS: там та же мысль, ключ —
@@ -46,13 +46,13 @@ class Means:
     def thing_for(self,x,need):
         """Лучшая вещь x против нужды need или None. Спрятанная, закопанная и
         потраченная не помогают: её нет под рукой."""
-        held=self.held40.get(x.id)
+        held=self.held.get(x.id)
         if not held:
             return None
         uses=USES.get(need) or tuple((k,1) for k in GUARDS[need])
         for key,least in uses:
             best=max((t for t in held.values() if key in t.props and t.kind in BY_HAND and not t.hidden
-                      and self.power43(t)>=least and self.usable40(t)),
+                      and self.power43(t)>=least and self.usable(t)),
                      key=lambda t:(self.power43(t),-t.origin),default=None)
             if best:
                 return best
@@ -68,7 +68,7 @@ class Means:
         правителя (front23). Выход: номер владельца или 0."""
         return next((t.owner for t in self.things40.values() if t.kind in ('item','wonder') and t.owner!=x.id
                      and not t.spent and not t.hidden and 'heal' in t.props and self.power43(t)>=3
-                     and self.p[t.owner].alive and not self.p[t.owner].beast and self.usable40(t)),0)
+                     and self.p[t.owner].alive and not self.p[t.owner].beast and self.usable(t)),0)
 
     def wise_to(self,y,nature):
         """Обойдёт ли y помеху умом: ремесло из CRAFT или собственный опыт."""
@@ -83,9 +83,9 @@ class Means:
     def evil(self,item):
         """Злая реликвия: в ней нет ни одного полезного свойства. Такая
         переходит к убийце и клеймит владельца (custody26, past)."""
-        from .things import PLACE43
+        from .things import PLACE
         t=self.goods40.get(item)
-        return all(PLACE43[k][1][1]<0 for k in (t.props if t else ITEMS[item][2]))
+        return all(PLACE[k][1][1]<0 for k in (t.props if t else ITEMS[item][2]))
 
     record_kinds={'peril'}
 

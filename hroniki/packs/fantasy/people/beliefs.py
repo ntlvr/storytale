@@ -11,9 +11,9 @@ from .reasons import link
 
 class Beliefs:
     def __init__(self, seed, **kw):
-        self.opinions30 = {}        # (слушатель, предмет спора) -> последняя версия
-        self.actions30 = {}         # мнение -> поступок
-        self.onlookers30 = {}       # договор -> видевший подношение
+        self.opinions = {}        # (слушатель, предмет спора) -> последняя версия
+        self.actions = {}         # мнение -> поступок
+        self.onlookers = {}       # договор -> видевший подношение
         super().__init__(seed, **kw)
 
     record_kinds = {'legend_told', 'legend_stolen', 'legend_reclaimed',
@@ -21,17 +21,17 @@ class Beliefs:
 
     def after_record(self, e):
         if e.kind.startswith('legend_'):
-            self.heard_deed30(e)
+            self.heard_deed(e)
         elif e.kind == 'accord' or e.kind == 'beast_refusal' and e.why == 'offer':
-            self.saw_offer30(e)
+            self.saw_offer(e)
         else:
             # Истечение срока без нападения не доказывает, что зверь дал
             # слово. Нужен видимый результат именно этого соглашения.
             n = link(e, 'cause' if e.kind == 'thaw' else 'accord')
-            if n in self.onlookers30:
-                self.visible_result30(self.onlookers30[n], e)
+            if n in self.onlookers:
+                self.visible_result(self.onlookers[n], e)
 
-    def heard_deed30(self, e):
+    def heard_deed(self, e):
         fact = e.delta['fact']
         x = self.p[e.b]
         y = self.p[e.delta['credit']]
@@ -40,10 +40,10 @@ class Beliefs:
                 or (x.id, speaker.id) in self.forgotten):
             return
         key = x.id, fact
-        if key in self.opinions30:
+        if key in self.opinions:
             # По истечении срока хранения песни мнение остаётся. Обычный
             # пересказ не сильнее уже услышанного, очевидец может возразить.
-            prior = self.opinions30[key]
+            prior = self.opinions[key]
             if self.log[prior].kind != 'deed_belief':
                 return
             origin = self.song_origins[fact]
@@ -53,27 +53,27 @@ class Beliefs:
         if (x.id, y.id) in self.forgotten:
             return
         origin = self.song_origins[fact]
-        belief = self.take_view30(x, y, fact, e, e.delta['win'], 'song',
+        belief = self.take_view(x, y, fact, e, e.delta['win'], 'song',
                                 origin.a, origin.delta['win'], speaker.id)
         # Услышав похвалу или упрёк, находившийся рядом очевидец может
         # возразить. Разговор случится позже, только если оба ещё здесь.
-        if (belief in self.actions30 and speaker.id != origin.b
+        if (belief in self.actions and speaker.id != origin.b
                 and self.together(x, self.p[origin.b])):
-            self.schedule(1, self.ask_witness30, belief)
+            self.schedule(1, self.ask_witness, belief)
 
-    def ask_witness30(self, belief):
+    def ask_witness(self, belief):
         e = self.log[belief]
         x = self.p[e.a]
         fact = e.delta['fact']
         witness = self.p[self.song_origins[fact].b]
         src = self.songs.get(witness.id, {}).get(fact)
-        if (self.opinions30.get((x.id, fact)) != belief or not src or src.depth
+        if (self.opinions.get((x.id, fact)) != belief or not src or src.depth
                 or not self.together(x, witness) or (x.id, witness.id) in self.forgotten):
             return
         # Используем старые правила слуха, голоса, чар и памяти рассказчика.
         self.spread_song(witness, x, fact)
 
-    def saw_offer30(self, outcome):
+    def saw_offer(self, outcome):
         offer = self.log[link(outcome, 'offer')]
         if not offer or offer.kind != 'beast_offer':
             return
@@ -98,19 +98,19 @@ class Beliefs:
         doubt = x.traits[3] + 3*(x.id == peril.b) + 3*(y.id in x.enemies)
         if trust == doubt:
             return
-        opinion = self.take_view30(x, y, offer.id, offer, trust > doubt, 'offer',
+        opinion = self.take_view(x, y, offer.id, offer, trust > doubt, 'offer',
                                  y.id, outcome.kind == 'accord', 0, trust=trust, doubt=doubt)
         if outcome.kind == 'accord':
-            self.onlookers30[outcome.id] = opinion
+            self.onlookers[outcome.id] = opinion
 
-    def take_view30(self, x, y, fact, evidence, success, topic, actual, won, speaker, **detail):
+    def take_view(self, x, y, fact, evidence, success, topic, actual, won, speaker, **detail):
         """Предмет мнения — кто добился своего и удалось ли ему это.
         Сведения об истине ниже используются только для измерений."""
         n = self.record('deed_belief', x.id, y.id, speaker, why=topic,
                         refs={evidence.id: 'evidence'}, fact=fact, topic=topic,
                         claimed_win=success, true_actor=actual, true_win=won,
                         mistaken=(success, y.id) != (won, actual), **detail)
-        self.opinions30[x.id, fact] = n
+        self.opinions[x.id, fact] = n
         if (not self.together(x, y) or self.transformed(x) or x.food or x.blocked > self.t
                 or (x.id, y.id) in self.forgotten):
             return n
@@ -130,7 +130,7 @@ class Beliefs:
                         refs={n: 'belief'}, paid=paid, topic=topic,
                         mistaken=self.log[n].delta['mistaken'],
                         earlier_injury=self.wronged.get(y.id, {}).get(x.id, 0))
-        self.actions30[n] = m
+        self.actions[n] = m
         if paid:
             self._move_cash(x, y, m, paid)
             self.feel(y.id, x.id, 'gratitude', 25, m)
@@ -139,14 +139,14 @@ class Beliefs:
             self.wronged[y.id][x.id] = m
         return n
 
-    def visible_result30(self, belief, proof):
+    def visible_result(self, belief, proof):
         prior = self.log[belief]
         x = self.p[prior.a]
         fact = prior.delta['fact']
         # Путник видит собственный проход, хотя его уже нет в списке
         # жителей. Оттепель и освобождение замечают только на месте.
         saw = proof.a == x.id if proof.kind == 'safe_road' else self.local(x, proof.loc)
-        if (self.opinions30.get((x.id, fact)) != belief or not saw or not x.alive or x.prisoner
+        if (self.opinions.get((x.id, fact)) != belief or not saw or not x.alive or x.prisoner
                 or self.transformed(x) or 'sight' in self.scars.get(x.id, {})):
             return
         self.reconsider30(belief, proof, prior.b, True)
@@ -156,7 +156,7 @@ class Beliefs:
         if (old.b, old.delta['claimed_win']) == (actor, success):
             return
         x, y = self.p[old.a], self.p[old.b]
-        action = self.actions30.get(belief, 0)
+        action = self.actions.get(belief, 0)
         # Признать ошибку после публичного поступка труднее. Упрямство
         # влияет именно здесь. Осторожный человек может промолчать,
         # но пересмотреть собственное мнение даже без повторной встречи.
@@ -191,15 +191,15 @@ class Beliefs:
                         without_quirk='accept' if changed else '',
                         claimed_win=old.delta['claimed_win'] if deny else success,
                         credit=y.id if deny else actor, **costs)
-        self.opinions30[x.id, fact] = m
+        self.opinions[x.id, fact] = m
         if old.why == 'song':
             # Слушатель может помнить автора первой версии. При исправлении
             # снимается только соответствующий след, не другая слава.
             for j in (y.id, actor):
-                previous = self.reputation29.get((x.id,j))
+                previous = self.reputation.get((x.id,j))
                 if previous and self.log[previous].delta.get('fact') == fact:
-                    self.reputation29.pop((x.id,j))
-            self.reputation29[x.id, y.id if deny else actor] = link(old,'evidence') if deny else proof.id
+                    self.reputation.pop((x.id,j))
+            self.reputation[x.id, y.id if deny else actor] = link(old,'evidence') if deny else proof.id
         if paid:
             self._move_cash(x, y, m, paid)
         if why in ('repay','retract') and self.log[action].why == 'rebuke':

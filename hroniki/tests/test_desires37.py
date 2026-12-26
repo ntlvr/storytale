@@ -62,7 +62,7 @@ class Bargains(unittest.TestCase):
         self.assertEqual(w.log[n].kind,'refuse_pact')
         self.assertEqual(x.money,0)
         self.assertNotIn(x.id,w.promised)
-        self.assertNotIn(x.id,w.gifts37)
+        self.assertNotIn(x.id,w.gifts)
         self.assertFalse(w._surgeon(w.devil))
         w.advance(YEAR)
         self.assertFalse(w.bargain37(need))
@@ -100,24 +100,24 @@ class Bargains(unittest.TestCase):
         w.log[n].delta['liability']='murder'
         w.die(z,n,y)
         w.record('inquiry',x.id,0,z.id,why='unknown',refs={n:'fact'},actual=y.id,suspect=0)
-        need=next(r for r in w.truth37() if r.x is x)
+        need=next(r for r in w.truth() if r.x is x)
         self.assertEqual(need.target,0)
         pact=w.bargain37(need)
         self.assertEqual(w.log[pact].kind,'pact')
         news=w.log[x.reports['murder',z.id]]
         self.assertEqual(news.b,y.id)
         self.assertEqual(news.delta['speaker'],w.devil.id)
-        self.assertEqual(link(news,'chain'),w.gifts37[x.id])
+        self.assertEqual(link(news,'chain'),w.gifts[x.id])
 
     def test_a_purchase_is_not_a_disaster(self):
         w,x=self.w,self.x
         cause=w.record('attack',x.id,why='hunt')
         curse=w.hex_person(x,cause)
         w.action(x,curse,'buy',item='beer',paid=3)
-        self.assertEqual(w.hardship37(x,curse),0)
+        self.assertEqual(w.hardship(x,curse),0)
         missed=w.action(x,curse,'miss_work')
         w.action(x,curse,'buy',item='beer',paid=3)
-        self.assertEqual(w.hardship37(x,curse),missed)
+        self.assertEqual(w.hardship(x,curse),missed)
 
     def test_only_matching_rescue_gets_the_ransom_motive(self):
         w,x=self.w,self.x

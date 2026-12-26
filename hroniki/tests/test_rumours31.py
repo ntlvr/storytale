@@ -27,21 +27,21 @@ class RumoursTests(unittest.TestCase):
         self.witness.prisoner = self.bard.id
         w.verse('legend_told', self.bard.id, self.fact, x.id, y.id, prev=self.first.id,
                 credit=y.id, win=False, distorted=True, depth=1, bard=False, posthumous=False)
-        return w.opinions30[x.id, self.fact]
+        return w.opinions[x.id, self.fact]
 
     def test_friend_acts_then_gets_the_correction_in_person(self):
         w, x, y, z = self.w, self.x, self.y, self.z
         y.values['justice'] = 0
         belief = self.accuse()
         w.advance(3)
-        view = w.opinions30[z.id, self.fact]
+        view = w.opinions[z.id, self.fact]
         msg = w.log[link(w.log[view], 'evidence')]
         self.assertEqual((msg.kind, msg.why, link(msg, 'belief')), ('deed_retold', 'friend', belief))
-        self.assertEqual(w.wronged[y.id][z.id], w.actions30[view])
+        self.assertEqual(w.wronged[y.id][z.id], w.actions[view])
         self.witness.prisoner = 0
-        w.ask_witness30(belief)
+        w.ask_witness(belief)
         w.advance(4)
-        answer = w.log[w.opinions30[z.id, self.fact]]
+        answer = w.log[w.opinions[z.id, self.fact]]
         self.assertEqual(w.log[link(answer, 'evidence')].kind, 'rumour_retract')
         self.assertTrue(answer.delta['corrected'])
         self.assertNotIn(z.id, w.wronged[y.id])
@@ -56,7 +56,7 @@ class RumoursTests(unittest.TestCase):
         self.witness.prisoner = 0
         funds = y.money
         w.advance(7+SEASON)
-        answer = w.log[w.opinions30[x.id, self.fact]]
+        answer = w.log[w.opinions[x.id, self.fact]]
         proof = w.log[link(answer, 'evidence')]
         self.assertEqual((proof.kind, link(proof, 'testimony')), ('present_proof', self.first.id))
         self.assertEqual(link(w.log[link(proof, 'inquiry')], 'belief'), belief)
@@ -78,9 +78,9 @@ class RumoursTests(unittest.TestCase):
         messages = [e for e in w.log[1:] if e.kind == 'deed_retold']
         self.assertEqual([e.why for e in messages], ['kin', 'pupil'])
         self.assertEqual(link(messages[-1], 'connection'), lesson)
-        view = w.opinions30[pupil.id, self.fact]
+        view = w.opinions[pupil.id, self.fact]
         self.assertEqual(w.log[view].delta['depth31'], 2)
-        self.assertTrue(w.log[w.actions30[view]].delta['mistaken'])
+        self.assertTrue(w.log[w.actions[view]].delta['mistaken'])
 
     def test_only_publicity_tips_the_balance_and_judge_can_order_payment(self):
         w, x, y = self.w, self.x, self.y
@@ -90,7 +90,7 @@ class RumoursTests(unittest.TestCase):
         self.witness.prisoner = 0
         funds = x.money
         w.advance(7)
-        answer = w.log[w.opinions30[x.id, self.fact]]
+        answer = w.log[w.opinions[x.id, self.fact]]
         self.assertEqual((answer.why, answer.delta['public_count']), ('deny', 1))
         self.assertTrue(answer.delta['loss_changed'])
         self.assertEqual(w.log[link(answer, 'audience')].kind, 'deed_retold')
@@ -105,6 +105,6 @@ class RumoursTests(unittest.TestCase):
         w.verse('legend_stolen', bard.id, self.fact, x.id, self.y.id, prev=self.first.id,
                 credit=bard.id, win=True, distorted=True, depth=1, bard=False, posthumous=False)
         w.advance(1)
-        answer = w.log[w.opinions30[x.id, self.fact]]
+        answer = w.log[w.opinions[x.id, self.fact]]
         self.assertEqual((answer.why, answer.delta['sunk']), ('deny', w.d.LOAF))
         self.assertTrue(answer.delta['loss_changed'])

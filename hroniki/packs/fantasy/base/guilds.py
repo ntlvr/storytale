@@ -110,8 +110,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             return
         if not self.present(x.id) or self.distance(x,place)>4:
             return
-        if hasattr(self,'resume31'):
-            self.resume31(x)
+        if hasattr(self,'resume'):
+            self.resume(x)
         self.jobs[c.trade]+=1
         c.shifts+=1
         old=c.rank
@@ -209,7 +209,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         # Через обычный механизм мира проходит и гибель охотника, и гибель
         # мастера. Право на уже изготовленные вещи переходит к наследникам.
         kin=self.kin(y)
-        kin=self.heirs37(kin)
+        kin=self.heirs(kin)
         super().die(y,n,killer)
         self.stop_travel(y,n)
         for lot in self.goods.values():
@@ -335,7 +335,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
                 # Плата за свободу родственника — все сбережения. Отказ
                 # зависит от приоритета родни перед богатством у самого плательщика.
                 clients=[z for z in workers if z.id not in self.trips and z.money>=2
-                         and (self.genie_client32(z,x) if hasattr(self,'genie_client32')
+                         and (self.genie_client(z,x) if hasattr(self,'genie_client')
                               else self.distance(z,x.home)<=2)]
                 r.shuffle(clients)
                 for z in clients:

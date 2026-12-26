@@ -490,7 +490,7 @@ class PastMixin:
             if form=='hex' and not self.can_lift(i,source):
                 continue
             if form=='hex':
-                if self.treat39(x,source,visitor,n):
+                if self.treat(x,source,visitor,n):
                     self.mourners.add(key)
                     return
                 continue

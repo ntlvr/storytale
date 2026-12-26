@@ -17,14 +17,14 @@ WORK={'magic_work','magic_shift','magic_forge','magic_rescue'}
 class Condition:
     def __init__(self,seed,**kw):
         self.habits31=defaultdict(list)
-        self.last_shift31={}
-        self.alarm31={}
-        self.rest31={}
+        self.last_shift={}
+        self.alarm={}
+        self.rest={}
         super().__init__(seed,**kw)
 
     record_kinds=WORK|{'win','peril','accord','attack','beast_guard','aid','risk','profession'}
 
-    def recent31(self,kind,i,years):
+    def recent(self,kind,i,years):
         # Запоминаем не больше пяти последних случаев на одно свойство.
         return [n for n in self.habits31.get((kind,i),())
                 if self.day-self.log[n].day<years*YEAR]
@@ -48,13 +48,13 @@ class Condition:
                     if part['spent']>self.d.JOB_PAY:
                         # Только реальная оплата реагентов. Очередное
                         # предложение мага само по себе денег не стоит.
-                        e.refs.update({n:'casting' for n in self.recent31('magic',i,6)})
+                        e.refs.update({n:'casting' for n in self.recent('magic',i,6)})
                         part['extra']=part['spent']-self.d.JOB_PAY
                     self.remember31('magic',i,e.id)
         elif e.kind in ('aid','beast_guard'):
             self.remember31('support',e.b,e.id)
         elif e.kind=='profession':
-            self.last_shift31.pop(e.a,None)
+            self.last_shift.pop(e.a,None)
         elif e.kind=='risk':
             for n in e.delta.get('condition_refs',()):
                 e.refs.setdefault(n,'condition')
@@ -64,7 +64,7 @@ class Condition:
             for i in (e.a,e.b):
                 if not i:
                     continue
-                self.alarm31[i]=e.id
+                self.alarm[i]=e.id
                 if e.kind=='win':
                     trail=self.habits31.get(('support',i))
                     if trail and trail[-1] not in e.refs:
@@ -74,11 +74,11 @@ class Condition:
         # Два больших угощения за восемь лет добавляют один сезон
         # неподвижности. За каждый пир платим этим последствием лишь раз.
         # После восьмилетнего перерыва лишний вес уходит полностью.
-        meals=self.recent31('meal',x.id,8)
-        if (len(meals)<2 or self.rest31.get(x.id)==meals[-1] or
+        meals=self.recent('meal',x.id,8)
+        if (len(meals)<2 or self.rest.get(x.id)==meals[-1] or
                 not self.local(x,x.home) or not self.service_ready(x.id)):
             return False
-        self.rest31[x.id]=meals[-1]
+        self.rest[x.id]=meals[-1]
         self.leases[x.id]=self.day+SEASON
         self.record('heavy_rest',x.id,why='meal',refs={n:'meal' for n in meals},
                     weight=len(meals),until=self.leases[x.id])
@@ -92,7 +92,7 @@ class Condition:
     def judge_offer(self,x,human,offer,willing,demand):
         # Привыкнув получать дары, существо становится требовательнее.
         # На одну ступень опасности (три пункта) за каждое повторение.
-        past=self.recent31('gifts',x.id,12)
+        past=self.recent('gifts',x.id,12)
         value,proof=super().judge_offer(x,human,offer,willing,demand)
         if len(past)<2:
             return value,proof
@@ -108,7 +108,7 @@ class Condition:
     def spell_offers(self,x,gift):
         # После трёх оплаченных заклинаний за шесть лет без прежней
         # дозы реагентов чары даются труднее. До трёх цен хлеба сверху.
-        count=len(self.recent31('magic',x.id,6))
+        count=len(self.recent('magic',x.id,6))
         for option in super().spell_offers(x,gift):
             if count<3:
                 yield option
@@ -117,13 +117,13 @@ class Condition:
             if self.budget(x)>=cost:
                 yield replace(option,cost=cost)
 
-    def resume31(self,x):
+    def resume(self,x):
         # Вызывается лишь после проверки реального выхода на смену.
         # После двух полных пропущенных лет теряется до трёх обычных
         # годовых прибавок. Профессию и саму возможность работать сохраняем.
         c=x.career
-        old=self.last_shift31.get(x.id)
-        self.last_shift31[x.id]=(self.day,c.key)
+        old=self.last_shift.get(x.id)
+        self.last_shift[x.id]=(self.day,c.key)
         if not old or c.key!=old[1]:
             return
         missed=(self.day-old[0])//YEAR-1
@@ -138,8 +138,8 @@ class Condition:
         limit=super().resolve_limit(x,y,act,ward,limit,data)
         if x.beast or x.prisoner or act=='escape' or not self.adult(x):
             return limit
-        aid=self.recent31('support',x.id,8)
-        alarm=self.alarm31.get(x.id)
+        aid=self.recent('support',x.id,8)
+        alarm=self.alarm.get(x.id)
         # Повторная помощь делает одиночный риск менее привлекательным.
         # Шесть спокойных лет после последней беды притупляют осторожность.
         # Это два-три деления шкалы храбрости, без изменения шансов боя.

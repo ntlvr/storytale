@@ -15,9 +15,9 @@ class Friends:
         # Обратный указатель на знакомых нужен только для замеченных
         # отъездов и смертей. Кто любимец сейчас, решает сама память.
         self.friends31=defaultdict(dict)
-        self.trails31={}
-        self.given31=set()
-        self.friend_pause31={}
+        self.trails={}
+        self.given=set()
+        self.friend_pause={}
         super().__init__(*args,**kw)
 
     record_kinds={'depart','arrive','miss','beast_habit','beast_kin'}
@@ -30,7 +30,7 @@ class Friends:
                 x=self.p[i]
                 if (self.local(x,e.loc) and i not in self.stone
                     and self.choose_favourite(x,self.habits30[i])==e.a):
-                    self.trails31[i]=e.id
+                    self.trails[i]=e.id
         elif e.why=='follow_friend' and e.delta.get('reason')!='death':
             trip=self.log[e.delta['journey']]
             x,y=self.p[e.a],self.p[trip.b]
@@ -78,7 +78,7 @@ class Friends:
         for i,h in list(self.habits30.items()):
             x=self.p[i]
             if (not h.people or not self.local(x,x.home) or i in self.stone or not self.service_ready(i)
-                or self.friend_pause31.get(i,0)>self.day or has(x,'servant')
+                or self.friend_pause.get(i,0)>self.day or has(x,'servant')
                 or asleep(self,x)):
                 continue
             j=self.choose_favourite(x,h)
@@ -93,19 +93,19 @@ class Friends:
                     continue
                 self.follow31(x,y,memory)
                 continue
-            self.trails31.pop(i,None)
+            self.trails.pop(i,None)
             if self.transformed(y):
                 continue
             if self.care31(x,y,memory):
                 self.leases[i]=self.day+SEASON
-                self.friend_pause31[i]=self.day+YEAR
-                self.given31.add(memory)
+                self.friend_pause[i]=self.day+YEAR
+                self.given.add(memory)
 
     def follow31(self,x,y,memory):
         # Направление берётся из замеченного отъезда, а не из текущего
         # адреса человека. Потеряв след, зверь не знает, где искать дальше.
         i=x.id
-        trail=self.trails31.get(i)
+        trail=self.trails.get(i)
         if (not trail or has(x,'sleeps_days') or
             i not in self.dangers and i not in self.wild):
             return
@@ -120,12 +120,12 @@ class Friends:
         days,route=self.itinerary(x,x.home,dest,self.mode(x,'follow_friend'))
         if not route or self.heavy_rest(x):
             return
-        self.trails31.pop(i)
+        self.trails.pop(i)
         n=self.record('beast_follow',i,y.id,why='departure',dest=dest,
             refs={memory:'memory',trail:'trail'},days=days,species=x.beast)
         if self.depart(x,dest,'follow_friend',y.id,refs={n:'purpose'}):
             if den:
                 del self.lairs[e.loc]
-            self.friend_pause31[i]=self.day+YEAR
+            self.friend_pause[i]=self.day+YEAR
         else:
             self.record('beast_miss',i,y.id,why='blocked',refs={n:'purpose'},dest=dest)

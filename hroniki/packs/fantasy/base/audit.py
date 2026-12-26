@@ -102,7 +102,7 @@ def replay(w):
                 and x.id not in w.promotions for x in w.p.values())
     assert len(alive)==w.initial_humans+newborn+len(w.promotions)-deaths-len(transformed)
     revived={e.b:e.c for e in w.log[1:] if e.kind=='second_life'}
-    assert revived==w.returned37 and len(set(revived.values()))==len(revived)
+    assert revived==w.returned and len(set(revived.values()))==len(revived)
     assert all(w.p[j].former==i and w.p[i].death in w.spent_graves
                and not w.p[i].alive for i,j in revived.items())
     newborn-=len(revived)

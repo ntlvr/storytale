@@ -8,10 +8,10 @@ from .properties import WANTS, SELF, DRAW, HARM, P
 
 class Purpose:
     def __init__(self,*a,**kw):
-        self.wanted40={}
+        self.wanted={}
         self.asked40=set()
-        self.watched40=set()
-        self.defended40=set()
+        self.watched=set()
+        self.defended=set()
         super().__init__(*a,**kw)
 
     def want40(self,x,goal,target,origin,thing=None):
@@ -19,35 +19,35 @@ class Purpose:
             target and (target not in self.p or not self.p[target].alive)):
             return
         if thing:
-            self.knows40[x.id][thing.origin]=origin
+            self.knows[x.id][thing.origin]=origin
         weight=x.values[dict(revenge='justice',love='family',glory='fame',
                          greed='wealth',envy='wealth',fear='freedom')[goal]]
         if goal=='fear':
             weight+=4*(9-x.traits[0])
         if goal=='revenge':
             weight+=4*x.traits[3]
-        old=self.wanted40.get(x.id)
+        old=self.wanted.get(x.id)
         if not old or weight>=old[0] or thing and thing.kind=='price':
-            self.wanted40[x.id]=weight,goal,target,origin,thing.origin if thing else 0
+            self.wanted[x.id]=weight,goal,target,origin,thing.origin if thing else 0
 
-    def notice40(self,x,t,n):
+    def notice(self,x,t,n):
         e=self.log[n]
         if t.hidden or t.kind=='price' and x.beast or self.active40(x.id,'veil'):
             return
         stamp=(x.id,t.origin,self.day//SEASON)
         if t.kind in ('beast','body','hex','graft','purse','gear') and e.kind!='property_effect':
             return
-        if stamp in self.watched40:
+        if stamp in self.watched:
             return
         known=[]
         for j in self.targets(x.home):
             if j==x.id or j in self.stone or (j,t.origin) in self.asked40:
                 continue
             y=self.p[j]
-            if not self.adult(y) or not self.saw_deed32(y,e,x.id):
+            if not self.adult(y) or not self.saw_deed(y,e,x.id):
                 continue
-            if j in self.wanted40:
-                self.knows40[j][t.origin]=n
+            if j in self.wanted:
+                self.knows[j][t.origin]=n
             if e.kind!='property_effect':
                 continue
             if e.why in HARM or e.delta.get('crop_lost',0):
@@ -61,7 +61,7 @@ class Purpose:
             if drive>90 and (j,t.origin) not in self.asked40:
                 known.append((drive,j,reason))
         if known:
-            self.watched40.add(stamp)
+            self.watched.add(stamp)
             drive,j,reason=max(known)
             m=self.record('observe_property',j,x.id,why=reason,refs={n:'evidence'},
                           carrier=t.origin,observed=e.why,drive=drive)
@@ -69,22 +69,22 @@ class Purpose:
             self.want40(witness,reason,x.id,m,t)
             if 'voice' not in self.scars.get(j,{}):
                 for u in witness.friends:
-                    if (u in self.wanted40 and u!=x.id and self.together(witness,self.p[u])
+                    if (u in self.wanted and u!=x.id and self.together(witness,self.p[u])
                             and not self.ban(u,'hear') and (u,j) not in self.forgotten):
                         report=self.record('heard_property',j,u,x.id,why=e.why,
                                    refs={m:'witness'},carrier=t.origin)
-                        self.knows40[u][t.origin]=report
+                        self.knows[u][t.origin]=report
                         break
 
     def choose40(self,x,goal,target,origin,wanted):
-        known=self.knows40[x.id]
+        known=self.knows[x.id]
         rows=[]
         # При своей вещи достаточно собственного опыта. Чужую необходимо
         # увидеть при передаче или в действии, либо узнать от очевидца.
-        for key in dict.fromkeys([*self.held40.get(x.id,{}),*known]):
+        for key in dict.fromkeys([*self.held.get(x.id,{}),*known]):
             t=self.things40[key]
             own=t.owner==x.id
-            if (t.ready>self.day or not self.usable40(t) or (x.id,key) in self.asked40
+            if (t.ready>self.day or not self.usable(t) or (x.id,key) in self.asked40
                     or t.hidden and not own):
                 continue
             proof=known.get(key,t.last)
@@ -95,7 +95,7 @@ class Purpose:
                 if t.kind in ('hex','beast','body','graft','purse'):
                     continue
                 if holder.beast:
-                    if not self.devil_access40(x,holder,proof):
+                    if not self.devil_access(x,holder,proof):
                         continue
                 elif not self.together(x,holder) or self.log[proof].id<t.last:
                     continue
@@ -117,11 +117,11 @@ class Purpose:
                         continue
                     if goal=='love' and not z.prisoner and not self.active40(z.id,'sticky'):
                         continue
-                    if k in ('sleep','poison') and not self.weak40(z,k):
+                    if k in ('sleep','poison') and not self.weak(z,k):
                         continue
                 score=3*own+6*(wanted==key)+12*recover
                 if z:
-                    score+=8*int(bool(self.weak40(z,k)))
+                    score+=8*int(bool(self.weak(z,k)))
                 if k=='heal' and (x.hurt or z and z.hurt):
                     score+=8
                 if k=='flight' and z and z.home!=x.home:
@@ -161,14 +161,14 @@ class Purpose:
         return self.change40(t,h,x,'steal',n)
 
     def resolve40(self,i):
-        if i not in self.wanted40:
+        if i not in self.wanted:
             return
-        weight,goal,target,source,preferred=self.wanted40[i]
+        weight,goal,target,source,preferred=self.wanted[i]
         x=self.p[i]
         z=self.p.get(target)
         if (self.day-self.log[source].day>YEAR or not self.adult(x)
                 or z and not z.alive or (i,target) in self.forgotten):
-            del self.wanted40[i]
+            del self.wanted[i]
             return
         if (not self.local(x,x.home) or i in self.stone or self.active40(i,'sleep')
             or x.blocked>self.t and not preferred):
@@ -177,27 +177,27 @@ class Purpose:
         if not result:
             return
         t,k,proof=result
-        del self.wanted40[i]
+        del self.wanted[i]
         self.asked40.add((i,t.origin))
         m=self.record('seek_property',i,t.owner,target,why=goal,
             refs=because((source,'motive'),(proof,'evidence'),(t.last,'custody')),
             property=k,carrier=t.origin,witness=proof,reason=source,drive=weight,kind40=t.kind)
         n=self.obtain40(x,t,goal,m)
-        if not n or t.owner!=i or not self.usable40(t):
+        if not n or t.owner!=i or not self.usable(t):
             return
         if t.kind=='price' and self.log[t.origin].a in (target,i) and goal=='love':
             self.return40(x,t,n)
             return
         if goal=='fear' and self.log[source].kind=='observe_property' and (k in HARM or k=='cold'):
             if t.kind in ('portion','grain','organ','price','item'):
-                self.consume40(x,t,'destroy' if x.values['justice']>=x.values['wealth'] and t.kind!='item' else 'hide',n)
+                self.consume(x,t,'destroy' if x.values['justice']>=x.values['wealth'] and t.kind!='item' else 'hide',n)
                 return
         if goal=='envy' and x.traits[2]>x.traits[1] and t.kind in ('item','price','organ','grain'):
-            if self.consume40(x,t,'hide',n):
+            if self.consume(x,t,'hide',n):
                 return
         if t.kind in ('grain','organ') and x.values['family']>x.values['freedom'] and self.kin(x):
-            if self.consume40(x,t,'split',n):
-                parts=[u for u in self.held40[i].values() if u.kind=='portion' and
+            if self.consume(x,t,'split',n):
+                parts=[u for u in self.held[i].values() if u.kind=='portion' and
                        self.log[u.origin].delta.get('parent')==t.origin]
                 friend=next((self.p[j] for j in self.kin(x) if self.adult(self.p[j]) and
                             self.together(x,self.p[j]) and j not in x.enemies),None)
@@ -215,7 +215,7 @@ class Purpose:
                         return
                     break
         if t.kind in ('portion','grain') and k in SELF and not HARM.intersection(t.props):
-            self.consume40(x,t,'eat',n)
+            self.consume(x,t,'eat',n)
             return
         target_person=x
         if k in HARM or k in ('force','sharp') or goal=='love' and k in ('heal','warm','ward','truth'):
@@ -230,7 +230,7 @@ class Purpose:
         x.blocked=max(self.t,x.blocked)+1
         use=self.record('property_use',i,target_person.id,why=how,refs=because((m,'purpose'),(n,'access')),
                         carrier=t.origin,property=k,kind40=t.kind,until=t.ready,blocked=x.blocked)
-        effect=self.apply40(x,target_person,k,use,how,t)
+        effect=self.apply(x,target_person,k,use,how,t)
         if not effect:
             self.record('spent_effort',i,target_person.id,why=k,refs={use:'attempt'},blocked=x.blocked)
         elif target_person is not x and not target_person.beast and goal=='love':
@@ -244,7 +244,7 @@ class Purpose:
             if y.alive and not self.guarding(x) and not x.service and not self.ruler(x.id):
                 self.depart(x,y.home,'return_price',y.id,refs={n:'recovery'})
             return
-        if t.key in ('child_years','lineage','craft','estrangement') or not self.usable40(t):
+        if t.key in ('child_years','lineage','craft','estrangement') or not self.usable(t):
             return
         if y is not x:
             n=self.change40(t,x,y,'give',n)
@@ -260,20 +260,20 @@ class Purpose:
                 self.recognize(y,j,p,'restore')
         self.wakeup(y)
 
-    def resist40(self,x,y,source):
+    def resist(self,x,y,source):
         # Случайная встреча с угрозой. Воспользоваться можно только тем,
         # что уже здесь. Нет порога профессии или особой пары видов.
-        if (not source or (x.id,y.id,source) in self.defended40 or x.beast or not self.adult(x) or x.id in self.stone
+        if (not source or (x.id,y.id,source) in self.defended or x.beast or not self.adult(x) or x.id in self.stone
                 or self.active40(x.id,'sleep') or x.blocked>self.t or x.id in self.trips and self.trips[x.id].mode=='flight'
                 or self.active40(y.id,'sleep') or self.active40(y.id,'fear')):
             return False
-        for t in self.held40.get(x.id,{}).values():
-            if t.hidden or self.day<t.ready or not self.usable40(t) or t.kind=='purse' and not x.money:
+        for t in self.held.get(x.id,{}).values():
+            if t.hidden or self.day<t.ready or not self.usable(t) or t.kind=='purse' and not x.money:
                 continue
             for k in t.props:
-                if k in self.without40 or k not in ('sleep','light','noise','mirror','sticky','gold','lure') or not self.weak40(y,k):
+                if k in self.without40 or k not in ('sleep','light','noise','mirror','sticky','gold','lure') or not self.weak(y,k):
                     continue
-                self.defended40.add((x.id,y.id,source))
+                self.defended.add((x.id,y.id,source))
                 m=self.record('seek_property',x.id,x.id,y.id,why='fear',
                     refs=because((source,'motive'),(t.last,'custody')),witness=t.last,reason=source,
                     property=k,carrier=t.origin,kind40=t.kind,drive=x.values['freedom'])
@@ -281,7 +281,7 @@ class Purpose:
                 x.blocked=max(self.t,x.blocked)+1
                 n=self.record('property_use',x.id,y.id,why='defend',refs={m:'purpose'},
                               carrier=t.origin,property=k,kind40=t.kind,until=t.ready,blocked=x.blocked)
-                effect=self.apply40(x,y,k,n,'defend',t)
+                effect=self.apply(x,y,k,n,'defend',t)
                 if effect and self.log[effect].kind=='property_effect':
                     return bool(self.active40(y.id,'sleep') or self.active40(y.id,'fear')
                                 or self.active40(y.id,'lure') or self.active40(y.id,'sticky'))
@@ -289,7 +289,7 @@ class Purpose:
         return False
 
     def ambush(self,beast,x,activity,source):
-        if self.resist40(x,beast,source):
+        if self.resist(x,beast,source):
             return
         return super().ambush(beast,x,activity,source)
 
@@ -301,7 +301,7 @@ class Purpose:
                 self.trips.pop(x.id,None)
                 n=self.record('arrive',x.id,y.id,why='return_price',refs={trip.last:'road'},
                               journey=trip.start,dest=x.home,days=self.day-self.log[trip.start].day,reason='')
-                for t in list(self.held40.get(x.id,{}).values()):
+                for t in list(self.held.get(x.id,{}).values()):
                     if t.kind=='price' and self.log[t.origin].a==y.id:
                         self.return40(x,t,n)
                 if x.home!=trip.origin:
@@ -309,16 +309,16 @@ class Purpose:
                 return
         super().land(trip,reason)
 
-    def genie_client32(self,x,genie):
-        return has(genie,'bargains') and super().genie_client32(x,genie)
+    def genie_client(self,x,genie):
+        return has(genie,'bargains') and super().genie_client(x,genie)
 
     def negotiate(self,x,want):
         if has(x,'bargains'):
             return super().negotiate(x,want)
 
-    def hire32(self,x,y,memory,nature):
+    def hire(self,x,y,memory,nature):
         if has(x,'bargains'):
-            return super().hire32(x,y,memory,nature)
+            return super().hire(x,y,memory,nature)
         return False
 
     def honour(self,x):
@@ -331,6 +331,6 @@ class Purpose:
             if (danger and danger.kind=='peril' and danger.loc==x.home and
                     self.day-danger.day<=YEAR and danger.why not in ('light','gift')):
                 for i in self.targets(x.home):
-                    if self.held40.get(i) and self.resist40(self.p[i],x,n):
+                    if self.held.get(i) and self.resist(self.p[i],x,n):
                         return True
         return super().honour(x)

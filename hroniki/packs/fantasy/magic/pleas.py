@@ -9,10 +9,10 @@ from ..people.vocations import BattleRole, JOBS, RITES
 
 class Wonders:
     def __init__(self,*args,**kwargs):
-        self.returned37 = {}
+        self.returned = {}
         super().__init__(*args,**kwargs)
 
-    def hardship37(self,y,n):
+    def hardship(self,y,n):
         # Покупка костыля или амулета сама по себе не доказывает безвыходность.
         # Ищем в цепочке последствий конкретный срыв или повторяющийся ущерб.
         latest=self.journal_tail.get(n,0)
@@ -77,9 +77,9 @@ class Wonders:
                 continue
             curse=self.hexes.get(i)
             if (curse and curse in self.observations and self.day-self.log[curse].day>=YEAR
-                    and not self.can_lift(i,curse) and self.hardship37(y,curse)
+                    and not self.can_lift(i,curse) and self.hardship(y,curse)
                     and (y.values['freedom']>=65 or self.log[curse].delta['trouble']=='moon'
-                         or self.log[self.hardship37(y,curse)].why in ('miss_work','withdraw','forget'))):
+                         or self.log[self.hardship(y,curse)].why in ('miss_work','withdraw','forget'))):
                 yield y,'cleanse',i,0,curse,71+y.values['freedom']//4,'bound'
             for key,n in self.scars.get(i,{}).items():
                 if (key not in ('hand','sight','eye','leg','magic','voice','hearing','smell')
@@ -88,7 +88,7 @@ class Wonders:
                     continue
                 trade=y.career.trade in LOSSES[key].trade
                 if not trade and (key not in ('sight','leg','hand') or
-                                  not (self.hardship37(y,n) or i in self.current)):
+                                  not (self.hardship(y,n) or i in self.current)):
                     continue
                 yield (y,'restore',i,0,n,69+max(y.values['knowledge'],y.values['freedom'])//5
                        + 9*trade,'livelihood' if trade else 'disabled')
@@ -106,7 +106,7 @@ class Wonders:
                 if cause:
                     yield y,'youth',i,0,cause,min(110,age+y.values['immortality']//4),'aging'
 
-    def fulfil37(self,x,wish,target,ward,cause,pact):
+    def fulfil(self,x,wish,target,ward,cause,pact):
         y=self.p[target]
         refs={pact:'pact',cause:'cause'}
         if wish=='return_dead':
@@ -138,13 +138,13 @@ class Wonders:
         # собственный номер, имя прежнее. Карьера не восстанавливает титулы.
         site=self.log[death].loc
         assert self.local(x,site) and self.available_grave(y.id,site) and y.death==death
-        assert not hasattr(y,'former') and y.id not in self.returned37
+        assert not hasattr(y,'former') and y.id not in self.returned
         self.burials[site].pop(y.id)
         self.fallen.pop(y.id,None)
         self.spent_graves.add(death)
-        parents=tuple(self.returned37.get(i,i) for i in y.parents)
+        parents=tuple(self.returned.get(i,i) for i in y.parents)
         z=self.add(site,(self.t-y.born)//4,y.female,parents)
-        self.returned37[y.id]=z.id
+        self.returned[y.id]=z.id
         z.former,z.epithet=y.id,''
         z.born=y.born
         self.age_delta[z.id]=self.age_delta[y.id]
@@ -156,7 +156,7 @@ class Wonders:
         z.spend(z.money)
         z.equipment=dict.fromkeys(z.equipment)
         z.reserve_weapon=None
-        z.children=list(dict.fromkeys(self.returned37.get(i,i) for i in y.children))
+        z.children=list(dict.fromkeys(self.returned.get(i,i) for i in y.children))
         for j in z.children:
             child=self.p[j]
             if child.alive:
@@ -167,7 +167,7 @@ class Wonders:
         # Не восстанавливаем старые клятвы и брак. Бывшие супруги могут
         # вступить в новый брак, только если оба по-прежнему свободны.
         for j in (*self.departed[y.id]['friends'],self.departed[y.id]['spouse']):
-            j=self.returned37.get(j,j)
+            j=self.returned.get(j,j)
             if j and self.p[j].alive and not self.p[j].beast and (j,y.id) not in self.excluded:
                 z.friends[j]=self.p[j].friends[z.id]=n
         craft=replace(y.career,last=n,entry=n,oath=0,dragon=0)

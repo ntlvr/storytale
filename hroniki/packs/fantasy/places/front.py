@@ -212,7 +212,7 @@ class Front:
         self.challenge(best)
 
 
-    def commanding23(self,i):
+    def commanding(self,i):
         return i==self.lord or bool(self.front_open and self.front_open.who==i)
 
     def volunteers(self,d):
@@ -405,7 +405,7 @@ class Front:
             self.captive(boss,x,m)
         return 1.,ids,n
 
-    def occupy23(self,d,p,source):
+    def occupy(self,d,p,source):
         p.master=d.who
         p.loyalty=20
         amount=min(p.money,p.people//2)
@@ -463,7 +463,7 @@ class Front:
             w.sides.update(e.delta['rolls'][1])
             w.named+=sum(self.log[j].kind=='kill' and n in self.log[j].refs for j in range(n+1,len(self.log)))
         if e.kind=='surrender' or e.a==x.id:
-            self.occupy23(d,p,n)
+            self.occupy(d,p,n)
             w.taken.append(p.loc)
             if p.loc==seat.loc:
                 self.settle_front(d,'rule',p.last)

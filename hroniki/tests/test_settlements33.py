@@ -53,7 +53,7 @@ class World33(TestCase):
         self.assertFalse(w.request33(x,y,'passage',n,price=20))
         self.assertEqual(self.events('friend_answer')[-1].why,'refuse')
         w.forgotten[y.id,x.id]=m
-        self.assertFalse(w.acquaintance33(x,y))
+        self.assertFalse(w.acquaintance(x,y))
 
     def test_no_secret_theft_or_second_punishment(self):
         w,x=self.w,self.x
@@ -61,15 +61,15 @@ class World33(TestCase):
         z=w.add(x.home,36,True)
         n=w.record('work',z.id,y.id,why='theft',profession='thief',stolen=40)
         y.enemies[z.id]=n
-        self.assertFalse(w.redress33(x,y))
+        self.assertFalse(w.redress(x,y))
         attack=w.record('attack',z.id,y.id,why='avenge')
         y.enemies[z.id]=attack
-        self.assertTrue(w.redress33(x,y))
+        self.assertTrue(w.redress(x,y))
         ask,=self.events('friend_request')
         self.assertEqual((link(ask,'need'),ask.c),(attack,z.id))
         order,=self.events('punishment')
         self.assertEqual(link(self.events('attack')[-1],'motive'),order.id)
-        self.assertFalse(w.redress33(x,y))
+        self.assertFalse(w.redress(x,y))
 
     def test_rival_has_time_to_leave(self):
         w,x=self.w,self.x
@@ -77,7 +77,7 @@ class World33(TestCase):
         dest=w.s[x.home].links[0]
         z=w.add(dest,36,True)
         y.enemies[z.id]=w.record('attack',z.id,y.id,why='avenge',loc=dest)
-        self.assertTrue(w.redress33(x,y))
+        self.assertTrue(w.redress(x,y))
         w.move(z,x.home,0)
         w.advance(20)
         self.assertTrue(self.events('friend_miss'))
@@ -92,19 +92,19 @@ class World33(TestCase):
 
     def test_absentee_loses_roof_but_is_not_wounded(self):
         w=self.w
-        self.assertEqual(len(set(w.room33.values())),125)
+        self.assertEqual(len(set(w.room.values())),125)
         y=next(y for y in w.p.values() if not y.beast and y.domicile==self.loc)
-        house=w.room33[y.id]
+        house=w.room[y.id]
         w.move(y,self.g.seat,0)
-        self.assertEqual(w.room33[y.id],house)
+        self.assertEqual(w.room[y.id],house)
         p=w.provinces[self.loc]
         dead=w.flows['died']
         e=self.burn()
         self.assertEqual((p.grain,p.money,w.stores[self.loc],e.delta['after']),(0,0,0,0))
         self.assertEqual(w.flows['died']-dead,e.delta['loss'])
-        self.assertEqual(w.displaced33[y.id],w.houses33[house].broken)
+        self.assertEqual(w.displaced[y.id],w.houses[house].broken)
         self.assertFalse(y.hurt)
-        self.assertTrue(all(k in w.closed33 for k in w.shops33 if k[0]==self.loc))
+        self.assertTrue(all(k in w.closed for k in w.shops if k[0]==self.loc))
 
     def test_repair_uses_treasury_and_rehouses_family(self):
         w,g=self.w,self.g
@@ -116,8 +116,8 @@ class World33(TestCase):
         g.treasury=10000
         w.advance(12*90)
         self.assertEqual(g.treasury,10000-sum(e.delta['paid'] for e in self.events('rebuilt')))
-        self.assertFalse(w.closed33)
-        self.assertFalse(w.displaced33)
+        self.assertFalse(w.closed)
+        self.assertFalse(w.displaced)
         self.assertEqual(len(self.events('rebuilt')),len(self.events('roof_lost'))+len(self.events('shop_lost')))
 
     def test_no_army_before_the_messenger(self):
@@ -133,7 +133,7 @@ class World33(TestCase):
         w.advance(delay+march.delta['days'])
         self.assertTrue(self.events('relief_miss'))
         self.assertFalse(self.events('relief_battle'))
-        self.assertFalse(w.marches33)
+        self.assertFalse(w.marches)
 
     def test_losing_army_calls_neighbours(self):
         w=self.w
@@ -150,7 +150,7 @@ class World33(TestCase):
         w,x=self.w,self.x
         n=w.record('attack',x.id,why='enforce')
         w.move(x,self.g.seat,0)
-        w.outburst33(x,n,'refusal')
+        w.outburst(x,n,'refusal')
         self.assertFalse(self.events('devastation'))
 
     def test_invader_needs_an_army_and_relieved_village_stays_in_ruins(self):
@@ -165,7 +165,7 @@ class World33(TestCase):
         d=w.powers[a.id]=Power(a.id,'power',n,n,'power',g.seat,campaign=n,army=u)
         self.assertEqual(w.source33(a,self.loc),('',0))
         u.loc=self.loc
-        w.occupy23(d,p,n)
+        w.occupy(d,p,n)
         with patch.object(w.field_rng,'random',return_value=.001):
             w.advance(30)
         e,=self.events('devastation')

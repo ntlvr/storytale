@@ -9,7 +9,7 @@ from packs.fantasy.base.courage import world
 from packs.fantasy.things.properties import P
 from packs.fantasy.places.palace import audit43
 from packs.fantasy.base.repeats import repeats
-from packs.fantasy.things.things import PLACE43, FORMS, MAKES
+from packs.fantasy.things.things import PLACE, FORMS, MAKES
 
 BASE=None
 
@@ -40,12 +40,12 @@ def clear(w):
     for t in w.things40.values():
         t.spent=t.spent or 1
     w.state42.clear()
-    w.spoilt42.clear()
+    w.spoilt.clear()
 
 
 class Things(unittest.TestCase):
     def test_tables_cover_every_property(self):
-        self.assertEqual(set(PLACE43),set(P))
+        self.assertEqual(set(PLACE),set(P))
         self.assertEqual(set(FORMS),set(P))
         for keys in MAKES.values():
             self.assertLessEqual(set(keys.split()),set(P))
@@ -66,7 +66,7 @@ class Things(unittest.TestCase):
         got=[]
         for m in (1,3):
             w.might43[t.origin]=m
-            w.radiate42()
+            w.radiate()
             got.append(w.climate42('warm',x.home)[1])
         self.assertGreater(got[0],0)
         self.assertLess(got[1],0)
@@ -77,7 +77,7 @@ class Things(unittest.TestCase):
             x,=free(w)
             t=w.wonder43(x,(k,),'find',0)
             w.might43[t.origin]=3
-            w.radiate42()
+            w.radiate()
             self.assertIn((x.home,k),w.state42,k)
 
     def test_chest_holds_light_but_not_noise(self):
@@ -85,8 +85,8 @@ class Things(unittest.TestCase):
             w=lived(); clear(w)
             x,=free(w)
             t=w.wonder43(x,(k,),'find',0)
-            w.consume40(x,t,'hide',t.last)
-            w.radiate42()
+            w.consume(x,t,'hide',t.last)
+            w.radiate()
             self.assertEqual((x.home,k) in w.state42,passes,k)
 
     def test_buried_thing_is_silent_and_can_be_dug_up(self):
@@ -94,7 +94,7 @@ class Things(unittest.TestCase):
         x,=free(w)
         t=w.wonder43(x,('cold',),'find',0)
         w.act43(x,t,'bury',t.last)
-        w.radiate42()
+        w.radiate()
         self.assertNotIn((x.home,'cold'),w.state42)
         w.guess41=lambda i,k,topic:0
         w.births43()
@@ -121,7 +121,7 @@ class Answers(unittest.TestCase):
         answers=[]
         for x in w.p.values():
             if x.alive and not x.beast and w.adult(x) and x is not h:
-                rows=list(w.ways_out43(x,t))
+                rows=list(w.ways_out(x,t))
                 answers.append(max(rows,key=lambda r:r[1])[0])
         shares={a:answers.count(a)/len(answers) for a in set(answers)}
         self.assertGreaterEqual(len(shares),7,shares)
@@ -144,11 +144,11 @@ class Answers(unittest.TestCase):
         king=w.p[g.ruler]
         t=w.wonder43(king,('rot',),'find',0)
         w.might43[t.origin]=3
-        w.barn43[g.id]=30
-        w.sick43[g.id]=0
-        w.radiate42()
-        w.store43()
-        self.assertLess(w.barn43[g.id],30)
+        w.barn[g.id]=30
+        w.sick[g.id]=0
+        w.radiate()
+        w.store()
+        self.assertLess(w.barn[g.id],30)
 
 
 class Court(unittest.TestCase):
@@ -162,10 +162,10 @@ class Court(unittest.TestCase):
         x,=free(w)
         t=w.wonder43(x,('cold',),'find',0)
         w.might43[t.origin]=3
-        w.radiate42()
-        w.blame42=lambda x,loc,k,true:('thing',t.origin)
+        w.radiate()
+        w.blame=lambda x,loc,k,true:('thing',t.origin)
         self.assertIsNone(w.charge43(x,x.home,'cold'))
-        w.blame42=lambda y,loc,k,true:('person',y.id)
+        w.blame=lambda y,loc,k,true:('person',y.id)
         self.assertIsNone(w.charge43(x,x.home,'cold'))
 
     def test_exile_never_returns_where_he_was_driven_from(self):
@@ -173,8 +173,8 @@ class Court(unittest.TestCase):
         x,=free(w)
         seen={x.home}
         for _ in range(4):
-            w.banned43[x.id].add(x.home)
-            w.expel42(x,1)
+            w.banned[x.id].add(x.home)
+            w.expel(x,1)
             self.assertNotIn(x.home,seen)
             seen.add(x.home)
 
@@ -206,7 +206,7 @@ class Devil(unittest.TestCase):
         if not voice:
             w.scars.setdefault(x.id,{})['voice']=1
         n=w.record('wound',w.devil.id,x.id,why='test')
-        w.owed41=[(n,w.day)]
+        w.owed=[(n,w.day)]
         w.answer41()
         return x,[e for e in w.log[n+1:] if e.kind in ('devil_wrath','devil_answer')][0]
 
@@ -222,9 +222,9 @@ class Devil(unittest.TestCase):
     def test_second_offence_is_death(self):
         w=lived()
         x,=free(w)
-        w.crimes43[x.id]=1
+        w.crimes[x.id]=1
         n=w.record('wound',w.devil.id,x.id,why='test')
-        w.owed41=[(n,w.day)]
+        w.owed=[(n,w.day)]
         w.answer41()
         self.assertEqual([e.why for e in w.log[n+1:] if e.kind=='devil_wrath'],['death'])
 

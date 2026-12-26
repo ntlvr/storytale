@@ -34,8 +34,8 @@ class Ties:
         self.incidents29={}
         self.visits29={}
         self.debts29=defaultdict(dict)
-        self.teachers29={}
-        self.reputation29={}
+        self.teachers={}
+        self.reputation={}
         super().__init__(seed,**kw)
 
     record_kinds={'peril','attack','graduation','family_loaf','spare','pulled_out','release',
@@ -48,7 +48,7 @@ class Ties:
             # кому приписывали поступок. Исправление меняет это мнение.
             hero=e.delta['credit']
             if hero!=j and not self.p[hero].beast:
-                self.reputation29[j,hero]=e.id
+                self.reputation[j,hero]=e.id
             return
         if k=='broken_word':
             if e.delta['deliberate']:
@@ -77,7 +77,7 @@ class Ties:
                     del self.debts29[i][j]
             return
         if k=='graduation':
-            self.teachers29[i,e.delta['key']]=e.id
+            self.teachers[i,e.delta['key']]=e.id
             self.debts29[i].setdefault(j,e.id)
             return
         if k=='inherit':
@@ -115,7 +115,7 @@ class Ties:
             # Услуга важнее пересказа. Память о прямой обиде влияет
             # в другую сторону. При конфликте важен последний поступок.
             injury=self.wronged.get(x.id,{}).get(ward,0)
-            song=self.reputation29.get((x.id,ward))
+            song=self.reputation.get((x.id,ward))
             if injury>(old or 0):
                 data.update(obligation=injury,influence='injury',prior_limit=limit)
                 return min(.99,limit+.08)
@@ -267,7 +267,7 @@ class Ties:
         talent,allies,last=self.familiars.get(key,('',{},0))
         ally=allies.get(j)
         craft=method=='craft'
-        teacher=self.teachers29.get((j,self.profession(h))) if craft else 0
+        teacher=self.teachers.get((j,self.profession(h))) if craft else 0
         # Еда и предметы требуют материалов. Разговор тоже занимает время.
         h.spend(price)
         self.leases[j]=self.day+SEASON

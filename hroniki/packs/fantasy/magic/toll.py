@@ -13,7 +13,7 @@ class Toll:
             return oldest.id if oldest else 0
         return 0
 
-    def choose_price37(self,x,wish,target,ward,organ=None):
+    def choose_price(self,x,wish,target,ward,organ=None):
         """Дьявол сравнивает привязанности, занятия и то, чем добиваются цели."""
         scars=self.scars.get(x.id,{})
         organ=getattr(organ,'kind',organ)
@@ -98,7 +98,7 @@ class Toll:
         if op not in ('forget','estrange','age_child') or not person:
             return super().apply_rule(x,n,op,arg,cause,other)
         # У возвращённого из могилы новая жизнь со своим номером.
-        j=self.returned37.get(person,person)
+        j=self.returned.get(person,person)
         y=self.p[j]
         if op=='age_child':
             if not y.alive or y.beast:

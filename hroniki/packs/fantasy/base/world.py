@@ -196,7 +196,7 @@ class World(Choices,Conflict,Simulation):
                 self.release(z,m)
         kin=self.kin(y)
         heirs=[i for i in y.children if self.p[i].alive]
-        heirs,kin=self.heirs37(heirs),self.heirs37(kin)
+        heirs,kin=self.heirs(heirs),self.heirs(kin)
         heir=next(iter(heirs or kin),0)
         self.leave_plots(y,heir,n)
         if heir and y.money>0:

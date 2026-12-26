@@ -8,7 +8,7 @@ from packs.fantasy.people.reasons import link
 from rounds.lives26 import revenge_text
 
 
-class Decisions34(TestCase):
+class Decisions(TestCase):
     def setUp(self):
         self.w=w=world(12,4)
         self.beast=b=w.p[w.wyrm]
@@ -76,18 +76,18 @@ class Decisions34(TestCase):
         w.debts29[x.id][z.id]=proof
         g=SimpleNamespace(start=self.start,c=0)
         proposals=[(40,'work',0,g),(30,'marry',z.id,g)]
-        self.assertEqual(w.preferred34(x,proposals)[1],'marry')
+        self.assertEqual(w.preferred(x,proposals)[1],'marry')
         event,=self.events('remembered_choice')
         self.assertTrue(event.delta['changed_by_past'])
         self.assertEqual(link(event,'obligation'),proof)
         w.forgotten[x.id,z.id]=proof
-        self.assertEqual(w.preferred34(x,proposals)[1],'work')
+        self.assertEqual(w.preferred(x,proposals)[1],'work')
 
     def test_obstacle_is_recorded_once_and_points_to_murder(self):
         w,x,z=self.w,self.x,self.z
         n=w.record('kill',z.id,self.child.id,why='avenge')
-        w.obstruction34(x.id,n,'prisoner',proof=self.start)
-        w.obstruction34(x.id,n,'prisoner',proof=self.start)
+        w.obstruction(x.id,n,'prisoner',proof=self.start)
+        w.obstruction(x.id,n,'prisoner',proof=self.start)
         e,=self.events('justice_blocked')
         self.assertEqual((link(e,'fact'),link(e,'obstacle'),e.b),(n,self.start,0))
 

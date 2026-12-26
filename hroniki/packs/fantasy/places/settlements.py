@@ -17,67 +17,67 @@ class House:
 
 class Settlements:
     def __init__(self,*args,**kw):
-        self.houses33={}
-        self.room33={}
-        self.repairs33={}
+        self.houses={}
+        self.room={}
+        self.repairs={}
         self.called33={}
-        self.shops33={}
-        self.closed33={}
-        self.displaced33={}
-        self.haven33={}
+        self.shops={}
+        self.closed={}
+        self.displaced={}
+        self.haven={}
         self.damage33={}
         super().__init__(*args,**kw)
         for s in self.s:
             for trade in ('forging','mining','magic','pottery','cloth','trade'):
                 if s in self.d.STATIONS.get(trade,(s,)):
-                    self.shops33[s,trade]=self.s[s].group
+                    self.shops[s,trade]=self.s[s].group
         # В стартовых семьях супруги назначены после создания обоих.
         for x in self.p.values():
             if not x.beast and x.spouse and x.id>x.spouse:
-                self.house33(x,x.domicile,self.room33.get(x.spouse))
+                self.house33(x,x.domicile,self.room.get(x.spouse))
 
     def add(self,*args,**kw):
         x=super().add(*args,**kw)
         if not x.beast:
-            parent=next((self.room33[j] for j in x.parents if j in self.room33
+            parent=next((self.room[j] for j in x.parents if j in self.room
                         and self.p[j].domicile==x.domicile),0)
             self.house33(x,x.domicile,parent)
         return x
 
     def house33(self,x,site,house=0):
-        old=self.room33.get(x.id)
-        if old and (old==house or not house and self.houses33[old].site==site):
+        old=self.room.get(x.id)
+        if old and (old==house or not house and self.houses[old].site==site):
             return
         if old:
-            self.houses33[old].family.discard(x.id)
-            self.displaced33.pop(x.id,None)
-            self.haven33.pop(x.id,None)
+            self.houses[old].family.discard(x.id)
+            self.displaced.pop(x.id,None)
+            self.haven.pop(x.id,None)
         if not house:
-            house=len(self.houses33)+1
-            self.houses33[house]=House(site,broken=self.damage33.get(site,0))
-        h=self.houses33[house]
+            house=len(self.houses)+1
+            self.houses[house]=House(site,broken=self.damage33.get(site,0))
+        h=self.houses[house]
         assert h.site==site
         h.family.add(x.id)
-        self.room33[x.id]=house
+        self.room[x.id]=house
         if h.broken:
-            self.displaced33[x.id]=h.broken
+            self.displaced[x.id]=h.broken
 
     def die(self,y,n,killer=None):
         super().die(y,n,killer)
-        house=self.room33.pop(y.id,0)
+        house=self.room.pop(y.id,0)
         if house:
-            self.houses33[house].family.discard(y.id)
-            self.displaced33.pop(y.id,None)
-            self.haven33.pop(y.id,None)
+            self.houses[house].family.discard(y.id)
+            self.displaced.pop(y.id,None)
+            self.haven.pop(y.id,None)
 
     record_kinds={'marry','move','serve','arrive','annex','conquer'}
 
     def after_record(self,e):
         if e.kind in ('annex','conquer'):
             site=e.delta.get('site',e.loc)
-            for key in self.shops33:
+            for key in self.shops:
                 if key[0]==site:
-                    self.shops33[key]=self.s[site].group
+                    self.shops[key]=self.s[site].group
             return
         dest=new_domicile(self.log,e)
         if dest is None:
@@ -85,53 +85,53 @@ class Settlements:
         x=self.p[e.a]
         if e.kind=='marry':
             y=self.p[e.b]
-            share=next((self.room33[i] for i in (e.b,e.a) if i in self.room33
-                        and self.houses33[self.room33[i]].site==dest and i not in self.displaced33),0)
+            share=next((self.room[i] for i in (e.b,e.a) if i in self.room
+                        and self.houses[self.room[i]].site==dest and i not in self.displaced),0)
             self.house33(x,dest,share)
-            self.house33(y,dest,self.room33[x.id])
+            self.house33(y,dest,self.room[x.id])
             y.domicile=dest
         else:
             self.house33(x,dest)
 
     def station(self,x):
         loc=super().station(x)
-        if loc is None or not self.closed33 or (loc,x.career.trade) not in self.closed33:
+        if loc is None or not self.closed or (loc,x.career.trade) not in self.closed:
             return loc
         trade=x.career.trade
-        open_sites=[site for site,k in self.shops33 if k==trade and (site,k) not in self.closed33
+        open_sites=[site for site,k in self.shops if k==trade and (site,k) not in self.closed
                     and self.distance(x,site)<=4]
         return min(open_sites,key=lambda site:self.distance(x,site),default=None)
 
     def teacher_ready(self,x,y):
-        return (super().teacher_ready(x,y) and (x.home,y.career.trade) not in self.closed33)
+        return (super().teacher_ready(x,y) and (x.home,y.career.trade) not in self.closed)
 
     def local_needs(self,s,people):
         for need in super().local_needs(s,people):
-            if (s.id,{'mine':'mining','forge':'forging'}.get(need.job)) not in self.closed33:
+            if (s.id,{'mine':'mining','forge':'forging'}.get(need.job)) not in self.closed:
                 yield need
 
     def production_site(self,x,product):
         loc=super().production_site(x,product)
-        if loc is not None and (loc,self.d.RECIPES[product][0]) not in self.closed33:
+        if loc is not None and (loc,self.d.RECIPES[product][0]) not in self.closed:
             return loc
 
     def fulfill_order(self,x,lot,planned=None):
-        if (x.home,x.career.trade) not in self.closed33:
+        if (x.home,x.career.trade) not in self.closed:
             return super().fulfill_order(x,lot,planned)
 
     def shift(self,x):
-        loss=self.closed33.get((x.home,x.career.trade))
+        loss=self.closed.get((x.home,x.career.trade))
         if loss and self.can_work(x):
             dest=self.station(x)
             self.record('shift_displaced',x.id,why='closed' if dest is None else 'detour',
                         refs={loss:'ruin'},dest=dest,trade=x.career.trade)
         return super().shift(x)
 
-    def break_site33(self,loc,n,percent):
+    def break_site(self,loc,n,percent):
         # Без улиц и координат частичный удар затрагивает долю дворов.
         # Берём подряд, начиная со случайного двора поселения.
-        heads=[i for i,h in self.houses33.items() if h.site==loc and h.family and not h.broken]
-        shops=[k for k in self.shops33 if k[0]==loc and k not in self.closed33]
+        heads=[i for i,h in self.houses.items() if h.site==loc and h.family and not h.broken]
+        shops=[k for k in self.shops if k[0]==loc and k not in self.closed]
         def hit(items):
             if not items:
                 return []
@@ -140,18 +140,18 @@ class Settlements:
         if percent==100:
             self.damage33[loc]=n
         for i in hit(heads):
-            h=self.houses33[i]
+            h=self.houses[i]
             members=sorted(h.family)
             h.broken=self.record('roof_lost',members[0],why=self.log[n].why,loc=loc,
                         refs={n:'ruin'},many=members,house=i)
             for j in members:
-                self.displaced33[j]=h.broken
+                self.displaced[j]=h.broken
         for key in hit(shops):
             trade=key[1]
-            self.closed33[key]=self.record('shop_lost',0,why=trade,loc=loc,refs={n:'ruin'},
-                                            owner=self.shops33[key])
-        if loc not in self.repairs33:
-            self.repairs33[loc]=n
+            self.closed[key]=self.record('shop_lost',0,why=trade,loc=loc,refs={n:'ruin'},
+                                            owner=self.shops[key])
+        if loc not in self.repairs:
+            self.repairs[loc]=n
             self.schedule(SEASON,self.rebuild33,loc)
 
     def land(self,trip,reason=''):
@@ -171,8 +171,8 @@ class Settlements:
         if guest:
             fee+=self.log[road].delta['paid']
         # Сначала общее дело. Один строитель за сезон чинит одну постройку.
-        plans=[(k,n) for k,n in self.closed33.items() if k[0]==loc]
-        plans.extend((i,h.broken) for i,h in self.houses33.items() if h.site==loc and h.broken and h.family)
+        plans=[(k,n) for k,n in self.closed.items() if k[0]==loc]
+        plans.extend((i,h.broken) for i,h in self.houses.items() if h.site==loc and h.broken and h.family)
         count=len(plans)
         for i in ([guest.id] if guest else list(self.targets(loc))):
             if not plans or g.treasury<fee:
@@ -191,17 +191,17 @@ class Settlements:
             x.blocked=max(x.blocked,self.t+1)
             self.leases[i]=self.day+SEASON
             if k=='house':
-                self.houses33[key].broken=0
-                for j in self.houses33[key].family:
-                    self.displaced33.pop(j,None)
-                    self.haven33.pop(j,None)
+                self.houses[key].broken=0
+                for j in self.houses[key].family:
+                    self.displaced.pop(j,None)
+                    self.haven.pop(j,None)
             else:
-                del self.closed33[key]
+                del self.closed[key]
             self.damage33.pop(loc,None)
         if guest:
             return
         if plans:
-            source=self.repairs33[loc]
+            source=self.repairs[loc]
             if count==len(plans) and self.day-self.log[source].day>=YEAR and g.treasury>=fee:
                 # Один запрос в сезон. Если в ближайшем селе никого
                 # нет, обходим по очереди все достижимые места владения.
@@ -217,14 +217,14 @@ class Settlements:
                     turn=self.called33.get(loc,0)
                     days,site=sorted(options)[turn%len(options)]
                     self.called33[loc]=turn+1
-                    self.schedule(days,self.builder33,site,loc,source,g.id,fee)
+                    self.schedule(days,self.builder,site,loc,source,g.id,fee)
             self.schedule(SEASON,self.rebuild33,loc)
         else:
-            self.repairs33.pop(loc,None)
+            self.repairs.pop(loc,None)
             self.called33.pop(loc,None)
 
-    def builder33(self,site,loc,source,realm,fee):
-        if (self.repairs33.get(loc)!=source or self.s[loc].group!=realm
+    def builder(self,site,loc,source,realm,fee):
+        if (self.repairs.get(loc)!=source or self.s[loc].group!=realm
             or self.s[site].group!=realm):
             return
         for i in self.targets(site):
@@ -246,15 +246,15 @@ class Settlements:
 
     def settle_harvest(self,s,ids):
         super().settle_harvest(s,ids)
-        if not self.displaced33:
+        if not self.displaced:
             return
         # Временный кров и собственный дом различаются. Вдали от дома
         # и за решёткой человек не платит за ночлег в родном селе.
-        for j,loss in list(self.displaced33.items()):
+        for j,loss in list(self.displaced.items()):
             y=self.p[j]
             if y.domicile!=s.id or not self.local(y,s.id) or not self.adult(y) or self.transformed(y):
                 continue
-            proof=self.haven33.get(j)
+            proof=self.haven.get(j)
             if proof and self.log[proof].day+YEAR>self.day:
                 continue
             fee=min(self.budget(y),2*self.d.LOAF)
@@ -264,4 +264,4 @@ class Settlements:
                           refs={loss:'damage'},paid=max(0,fee))
             if fee<=0:
                 y.blocked=max(y.blocked,self.t+1)
-            self.haven33[j]=n
+            self.haven[j]=n

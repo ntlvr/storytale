@@ -13,7 +13,7 @@ from .quirks import Quirks
 
 class Character:
     def __init__(self,seed,**kw):
-        self.deferred31 = set()
+        self.deferred = set()
         super().__init__(seed,**kw)
 
     record_kinds = {'family_call','pact','refuse_pact','graft_choice','legend_stolen',
@@ -35,7 +35,7 @@ class Character:
         # в очереди помощи сам по себе ещё не отказ от мечты.
         d = e.delta
         if e.kind == 'family_call':
-            kind,shift,proof = self.family_bias31(self.p[e.a],e.b)
+            kind,shift,proof = self.family_bias(self.p[e.a],e.b)
             old = d['weight'] - shift >= d['threshold']
             if old != (d['weight'] >= d['threshold']):
                 d.update(quirk_changed=True,quirk=kind,quirk_reason=proof,
@@ -46,7 +46,7 @@ class Character:
         if d.get('quirk_changed'):
             Quirks.after_record(self,e)
 
-    def family_bias31(self,x,j):
+    def family_bias(self,x,j):
         if not self.adult(x) or (x.id,j) in self.forgotten:
             return '',0,0
         # Сдвиг сопоставим с прибавкой 18 за собственного ребёнка.
@@ -68,7 +68,7 @@ class Character:
         return '',0,0
 
     def family_weight(self,x,j):
-        return super().family_weight(x,j) + self.family_bias31(x,j)[1]
+        return super().family_weight(x,j) + self.family_bias(x,j)[1]
 
     def injury31(self,x,j):
         if (x.id,j) in self.forgotten:
@@ -76,7 +76,7 @@ class Character:
         injury = max(self.wronged.get(x.id,{}).get(j,0),x.enemies.get(j,0))
         return injury if injury > self.debts29.get(x.id,{}).get(j,0) else 0
 
-    def retain_cash31(self,x,price):
+    def retain_cash(self,x,price):
         # Тот же личный запас, что и при заказе у кузнеца в мире 30.
         available = self.budget(x)
         reserve = self.d.JOB_PAY * (2 + x.traits[2] + x.values['wealth']//10)
@@ -90,10 +90,10 @@ class Character:
         # Одна попытка сэкономить на каждом проклятии. На следующем
         # осмотре больной готов заплатить, если ещё есть кому.
         key = 'cure',x.id,source
-        cash = self.retain_cash31(x,price)
-        if (cash and key not in self.deferred31 and self.adult(x)
+        cash = self.retain_cash(x,price)
+        if (cash and key not in self.deferred and self.adult(x)
                 and self.together(x,healer) and not self.transformed(x)):
-            self.deferred31.add(key)
+            self.deferred.add(key)
             self.record('defer_cure',x.id,healer.id,why='reserve',
                         refs=because((source,'hex'),(healer.career.last,'practice')),
                         quirk='hoard',quirk_changed=True,without_quirk='cleanse',**cash)
@@ -110,7 +110,7 @@ class Character:
             for mark in ('hand','leg','sight'):
                 if mark in marks:
                     return marks[mark]
-        n = self.last_defeat30.get(x.id)
+        n = self.last_defeat.get(x.id)
         if n:
             old = self.log[n]
             if self.day-old.day >= YEAR and self.day//SEASON%4 == old.day//SEASON%4:
@@ -125,7 +125,7 @@ class Character:
                 or not self.adult(x) or self.transformed(x) or not self.together(x,y)):
             return False
         key = act,x.id,g.start,y.id
-        if key in self.deferred31:
+        if key in self.deferred:
             return False
         proof = ward = 0
         details = {}
@@ -138,7 +138,7 @@ class Character:
                 proof = captive.capture
             elif not y.goods:
                 return False
-            details = self.retain_cash31(x,self.price(x,act,y))
+            details = self.retain_cash(x,self.price(x,act,y))
             if not details:
                 return False
             kind = 'hoard'
@@ -148,7 +148,7 @@ class Character:
             kind = 'omen'
         else:
             return False
-        self.deferred31.add(key)
+        self.deferred.add(key)
         n = self.record('reconsider_offer',x.id,y.id,ward,why=act,refs=dict(refs),
                         quirk=kind,quirk_changed=True,without_quirk=act,
                         quirk_reason=proof,**details)
@@ -181,7 +181,7 @@ class Character:
                     quality=item.quality+1,item=item.name,price=price,ordinary=price//2)
         return slot,replace(item,quality=item.quality+1)
 
-    def steal_song31(self,x,choice):
+    def steal_song(self,x,choice):
         # В исходной развилке уже нужны услышанный чужой успех, жадность
         # и тяга к славе. Берём ровно тот же бросок, который был бы без
         # тщеславия. Слушатель ещё может разоблачить самозванца.
@@ -195,12 +195,12 @@ class Character:
         return False
 
     @staticmethod
-    def curious31(x):
+    def curious(x):
         # Интерес к чудовищам или сочетание тяги к знаниям и странствиям.
         return x.odd == 'beast' or min(x.values['knowledge'],x.values['adventure']) >= 65
 
     @staticmethod
-    def magic_choice31(kind,shift,margin,proof=0):
+    def magic_choice(kind,shift,margin,proof=0):
         # Приводим обе целочисленные шкалы к «согласен при нуле и выше».
         old = margin >= 0
         accept = margin + shift >= 0
@@ -209,28 +209,28 @@ class Character:
         return accept,dict(quirk_changed=True,quirk=kind,without_quirk=old,
                            quirk_reason=proof,shift=shift,margin=margin)
 
-    def pact_choice31(self,x,a,price,urgency,resistance):
+    def pact_choice(self,x,a,price,urgency,resistance):
         # Плата и сила не меняются. Для привязанного к дому забыть
         # родного человека страшнее увечья. Для любопытного даже
         # договор с дьяволом — возможность попробовать запретную силу.
         margin = urgency-resistance-1
         if price == 'memory' and x.odd == 'home':
-            return self.magic_choice31('home',-18,margin)
+            return self.magic_choice('home',-18,margin)
         if a.key == 'avenge' and x.odd == 'feud':
             proof = self.injury31(x,self.log[a.vow].b)
             if proof:
-                return self.magic_choice31('grudge',14,margin,proof)
-        if self.curious31(x):
-            return self.magic_choice31('curiosity',12,margin)
+                return self.magic_choice('grudge',14,margin,proof)
+        if self.curious(x):
+            return self.magic_choice('curiosity',12,margin)
         return margin >= 0,{}
 
     def graft_choice31(self,x,healer,benefit,risk):
         margin = benefit-risk-x.values['family']//3
         if risk and self.together(x,healer):
-            if self.curious31(x):
-                return self.magic_choice31('curiosity',16,margin)
+            if self.curious(x):
+                return self.magic_choice('curiosity',16,margin)
             if proof := self.omen31(x,healer):
-                return self.magic_choice31('omen',-16,margin,proof)
+                return self.magic_choice('omen',-16,margin,proof)
         return margin >= 0,{}
 
     def resolve_limit(self,x,y,act,ward,limit,data):
@@ -249,7 +249,7 @@ class Character:
         elif x.odd == 'feud' and ward and act in ('aid','join','save') and (
                 proof := self.injury31(x,ward)):
             kind,shift = 'grudge',.15
-        elif self.curious31(x) and (act in ('explore','underworld','epic','seal','souls')
+        elif self.curious(x) and (act in ('explore','underworld','epic','seal','souls')
                 or y and y.beast and act in ('hunt','join','aid','save')):
             kind,shift = 'curiosity',-.14
         else:

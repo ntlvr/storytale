@@ -6,9 +6,9 @@
 останавливает. Имя чудовища в решении не участвует.
 
 Кто зовёт: переопределённые ambush, petrify, feed, crossing, demand32, hex_person,
-fight. Все спрашивают shield41 до удара. Итог: событие `blow_stopped`
+fight. Все спрашивают shield до удара. Итог: событие `blow_stopped`
 либо удар идёт прежним путём, и тогда after_record сверяет его с надеждами
-из wits41.hopes41 (`hope_failed`, «думал, что зеркало спасёт от паука»).
+из wits41.hopes (`hope_failed`, «думал, что зеркало спасёт от паука»).
 """
 from ..creatures.kinds import has
 from engine.model import because
@@ -33,12 +33,12 @@ SPECIES_BLOW = dict(basilisk='gaze',spider='web',ghoul='bite',wood_spirit='maze'
 DISABLED = ('sleep','fear','sticky','cold','poison')
 
 
-class Guard41:
-    def disabled41(self,i):
+class Guard:
+    def disabled(self,i):
         """Событие, из-за которого существо сейчас не может напасть, или 0."""
         return next((n for k in DISABLED if (n:=self.active40(i,k))),0)
 
-    def shield41(self,z,foe,nature,source):
+    def shield(self,z,foe,nature,source):
         """Остановит ли что-нибудь удар природы nature по человеку z.
         Считаются действующее состояние и вещь, которая у z при себе и не
         спрятана. Знать о её силе не обязательно: зеркало на шее отразит
@@ -52,8 +52,8 @@ class Guard41:
             thing=None
             proof=self.active40(z.id,k)
             if not proof:
-                thing=next((t for t in self.held40.get(z.id,{}).values() if k in t.props and not t.hidden
-                            and t.kind not in ('hex','body','purse') and (k!='ward' or t.ready<=self.day) and self.usable40(t)),None)
+                thing=next((t for t in self.held.get(z.id,{}).values() if k in t.props and not t.hidden
+                            and t.kind not in ('hex','body','purse') and (k!='ward' or t.ready<=self.day) and self.usable(t)),None)
                 if not thing:
                     continue
                 proof=thing.last
@@ -77,28 +77,28 @@ class Guard41:
         return 0
 
     def hope41(self,i,k,nature):
-        return next((m for a,b,m,until in self.hopes41.get(i,()) if a==k and b==nature and until>self.day),0)
+        return next((m for a,b,m,until in self.hopes.get(i,()) if a==k and b==nature and until>self.day),0)
 
     record_kinds={'peril'}
 
     def after_record(self,e):
         """Удар состоялся. Если человек надеялся на бесполезную вещь, он
         узнаёт правду, и свидетели вместе с ним."""
-        if e.b and e.why in NATURE and e.b in self.hopes41:
-            self.dashed41(self.p[e.b],e.id,NATURE[e.why])
+        if e.b and e.why in NATURE and e.b in self.hopes:
+            self.dashed(self.p[e.b],e.id,NATURE[e.why])
 
-    def dashed41(self,z,n,nature):
+    def dashed(self,z,n,nature):
         """Проверить надежды z после состоявшегося удара n."""
         keep=[]
-        for k,b,m,until in self.hopes41.get(z.id,()):
+        for k,b,m,until in self.hopes.get(z.id,()):
             if b==nature and until>self.day and k not in GUARDS[nature]:
                 h=self.record('hope_failed',z.id,self.log[n].a,why=k,refs={m:'hope',n:'blow'},nature=nature)
                 self.lesson41(z,k,nature,False,h)
             elif until>self.day:
                 keep.append((k,b,m,until))
-        self.hopes41[z.id]=keep
+        self.hopes[z.id]=keep
 
-    def resist40(self,x,y,source):
+    def resist(self,x,y,source):
         """Активная оборона в миг нападения: усыпить, ослепить, уколоть.
         x — тот, на кого напали СЕЙЧАС. В Мире 40 обороняться мог любой житель
         из-за чужой давней беды. Выход: True, если зверю уже не до удара."""
@@ -106,14 +106,14 @@ class Guard41:
                 or x.blocked>self.t or x.home!=y.home):
             return False
         topic=y.beast
-        for t in list(self.held40.get(x.id,{}).values()):
-            if t.kind in ('hex','purse','beast','price') or self.day<t.ready or not self.usable40(t):
+        for t in list(self.held.get(x.id,{}).values()):
+            if t.kind in ('hex','purse','beast','price') or self.day<t.ready or not self.usable(t):
                 continue
             for k in t.props:
                 if k in self.without40 or k not in ('sleep','light','noise','mirror','sticky','sharp','fear','poison','cold'):
                     continue
                 truth=self.works41(y,k)
-                sure,basis,proof,teller=self.belief41(x,k,topic,truth,'fear')
+                sure,basis,proof,teller=self.belief(x,k,topic,truth,'fear')
                 if not sure:
                     continue
                 c=dict(plan='stop',k=k,topic=topic,truth=truth,basis=basis,proof=proof,teller=teller)
@@ -121,10 +121,10 @@ class Guard41:
                 t.ready=self.day+SEASON
                 n=self.record('property_use',x.id,y.id,why='defend',refs={m:'purpose'},carrier=t.origin,
                               property=k,kind40=t.kind,until=t.ready,blocked=x.blocked,plan='stop')
-                effect=self.apply40(x,y,k,n,'defend',t)
+                effect=self.apply(x,y,k,n,'defend',t)
                 ok=bool(effect and self.log[effect].kind=='property_effect' and truth)
                 if not ok:
-                    effect=self.wasted41(x,y,k,n,effect)
+                    effect=self.wasted(x,y,k,n,effect)
                 if ok or self.log[effect].delta['stopped']!='intercept':
                     self.lesson41(x,k,topic,ok,effect)
                 if t.kind in ('portion','organ') and not t.spent:
@@ -134,17 +134,17 @@ class Guard41:
 
     # ---------- Старые удары ----------
     def ambush(self,beast,x,activity,source):
-        # Purpose.ambush сам зовёт resist40, поэтому здесь только щит.
-        if self.disabled41(beast.id) or self.shield41(x,beast,'claws',source):
+        # Purpose.ambush сам зовёт resist, поэтому здесь только щит.
+        if self.disabled(beast.id) or self.shield(x,beast,'claws',source):
             return
         return super().ambush(beast,x,activity,source)
 
     def petrify(self,x,y,source):
         # Вызывается и из боя (guilds.kill_or_save), где нужен номер исхода.
         # Поэтому при удачной защите отдаём событие, которое её описывает.
-        if n:=self.disabled41(x.id) or self.shield41(y,x,'gaze',source):
+        if n:=self.disabled(x.id) or self.shield(y,x,'gaze',source):
             return n
-        if self.resist40(y,x,source or self.dangers[x.id].last):
+        if self.resist(y,x,source or self.dangers[x.id].last):
             return len(self.log)-1
         return super().petrify(x,y,source)
 
@@ -156,7 +156,7 @@ class Guard41:
         if ids:
             y=max((self.p[i] for i in ids),key=lambda z:z.hurt)
             trace=self.blood[x.home]
-            if self.disabled41(x.id) or self.shield41(y,x,'bite',trace) or self.resist40(y,x,trace):
+            if self.disabled(x.id) or self.shield(y,x,'bite',trace) or self.resist(y,x,trace):
                 return
         return super().feed(x)
 
@@ -172,8 +172,8 @@ class Guard41:
             if nature and not self.safe_route(x,y,b,d,self.log[d.last]):
                 trip=self.trips.get(y.id)
                 source=trip.last if trip else d.last
-                if (self.disabled41(i) or self.shield41(y,x,nature,source)
-                               or self.resist40(y,x,source)):
+                if (self.disabled(i) or self.shield(y,x,nature,source)
+                               or self.resist(y,x,source)):
                     # Остальные сборы и законы дороги остаются в силе.
                     lair=self.lairs.pop(a)
                     try:
@@ -183,27 +183,27 @@ class Guard41:
         return super().crossing(a,b,mode,y)
 
     def toll32(self,x,z,dest):
-        if self.disabled41(x.id) or self.shield41(z,x,'toll',self.dangers[x.id].last):
+        if self.disabled(x.id) or self.shield(z,x,'toll',self.dangers[x.id].last):
             return 0
         return super().toll32(x,z,dest)
 
     def hex_person(self,x,source):
         if not x.beast and x.alive and x.id not in self.hexes and self.log[source].a!=x.id:
             caster=self.p.get(self.log[source].a)
-            if self.shield41(x,caster,'curse',source):
+            if self.shield(x,caster,'curse',source):
                 return
         return super().hex_person(x,source)
 
     def fight(self,x,y,g,act,refs):
         """Личная месть натыкается на щит один раз. Война и охота идут по-старому."""
         if act=='avenge' and not y.beast:
-            if self.shield41(y,x,'blade',g.start if g else 0):
+            if self.shield(y,x,'blade',g.start if g else 0):
                 return
             before=len(self.log)
             result=super().fight(x,y,g,act,refs)
             blow=next((e.id for e in self.log[before:] if e.kind=='attack' and e.b==y.id),0)
-            if blow and y.alive and y.id in self.hopes41:
-                self.dashed41(y,blow,'blade')
+            if blow and y.alive and y.id in self.hopes:
+                self.dashed(y,blow,'blade')
             return result
         return super().fight(x,y,g,act,refs)
 
@@ -215,20 +215,20 @@ class Guard41:
             self.active40(x.id,k) for k in ('sleep','sticky','cold')) else value
 
     def can_ambush(self,beast):
-        return not self.disabled41(beast.id) and super().can_ambush(beast)
+        return not self.disabled(beast.id) and super().can_ambush(beast)
 
     def honour(self,x):
         """Ход чудовища. Обезвреженное пропускает его. Коллективной обороны
         из purpose40.honour больше нет: защищается тот, на кого напали."""
-        if self.disabled41(x.id) or self.active40(x.id,'lure'):
+        if self.disabled(x.id) or self.active40(x.id,'lure'):
             return True
         from .purpose import Purpose
         return super(Purpose,self).honour(x)
 
-    def expose40(self,x,y,k,source,how='contact',*,reflected=False):
+    def expose(self,x,y,k,source,how='contact',*,reflected=False):
         """«На меня подействовало» отделено от «я этим владею»: раненный мечом
         не становится острым, освобождённый силой не получает силу."""
-        n=super().expose40(x,y,k,source,how,reflected=reflected)
+        n=super().expose(x,y,k,source,how,reflected=reflected)
         if n and k in ('sharp','force') and self.log[n].kind=='property_effect':
             for i in (x.id,self.log[n].b):
                 self.status40.pop((i,k),None)

@@ -13,7 +13,7 @@
 (чего хочет поднятый мертвец), epics (как подступиться к беде). Каждый
 приносит доводы {ответ: очки} и получает название ответа.
 """
-from ..things.wits import Wits41
+from ..things.wits import Wits
 
 SWAY = 34          # размах нрава: столько очков разделяет самых непохожих людей
 LESSON = 12        # на столько один удачный или неудачный раз меняет охоту
@@ -27,7 +27,7 @@ class Answers:
 
     def bent(self,x,deed,answer):
         """Нрав и опыт вместе: сколько очков человек сам добавит ответу."""
-        return round(SWAY*Wits41.guess41(self,x.id,answer,deed))+self.habit.get((x.id,deed,answer),0)
+        return round(SWAY*Wits.guess41(self,x.id,answer,deed))+self.habit.get((x.id,deed,answer),0)
 
     def answer(self,x,deed,reasons):
         """Лучший ответ с точки зрения x. reasons: {ответ: очки}, пустые

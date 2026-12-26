@@ -10,9 +10,9 @@ from ..creatures.shadow import odds
 class Devastation:
     def __init__(self,seed,**kw):
         self.siege_rng=Random(f'ruin/{seed}')
-        self.rage33=defaultdict(list)
-        self.alarms33=defaultdict(dict)
-        self.marches33={}
+        self.rage=defaultdict(list)
+        self.alarms=defaultdict(dict)
+        self.marches={}
         super().__init__(seed,**kw)
 
     record_kinds={'win','occupation','accord_broken'}
@@ -21,12 +21,12 @@ class Devastation:
         x=self.p[e.a]
         if e.kind=='occupation':
             # В походе у разрушения есть орудие — войско на захваченной земле.
-            self.schedule(1,self.outburst33,x,e.id,'conquest')
+            self.schedule(1,self.outburst,x,e.id,'conquest')
             return
         if x.id not in self.dangers:
             return
         if e.kind=='accord_broken':
-            self.rage33[x.id].append(e.id)
+            self.rage[x.id].append(e.id)
             return
         attack=self.log[link(e,'contest')]
         if not attack or attack.kind!='attack':
@@ -38,7 +38,7 @@ class Devastation:
             reason='hunted'
         else:
             return
-        self.schedule(1,self.outburst33,x,e.id,reason)
+        self.schedule(1,self.outburst,x,e.id,reason)
 
     def source33(self,x,loc):
         power=self.powers.get(x.id)
@@ -62,13 +62,13 @@ class Devastation:
             return '',0
         return method,int(self.strength(x))
 
-    def outburst33(self,x,proof,why):
+    def outburst(self,x,proof,why):
         inc=self.log[proof]
         loc=inc.loc
         method,power=self.source33(x,loc)
         if not method or not x.alive or x.prisoner or (x.beast and self.peace(x)):
             return
-        trail=self.rage33[x.id]
+        trail=self.rage[x.id]
         trail[:]=[n for n in trail if self.day-self.log[n].day<=4*YEAR and self.log[n].loc==loc]
         previous=trail[-3:]
         trail.append(proof)
@@ -132,13 +132,13 @@ class Devastation:
         if wall and not s.wall:
             s.breach=n
             self.routes.clear()
-        self.break_site33(loc,n,100 if after==0 else percent)
+        self.break_site(loc,n,100 if after==0 else percent)
         # Неименные беженцы действительно переезжают. Именные жители
         # теряют дом даже в отъезде, но ранения получают лишь на месте.
         self.migrate(p,p.people*percent//180,n,'flight')
         for i in list(self.targets(loc)):
             y=self.p[i]
-            if (i==x.id or i not in self.displaced33 or y.domicile!=loc or self.active_guard(y)
+            if (i==x.id or i not in self.displaced or y.domicile!=loc or self.active_guard(y)
                 or self.means(y,'ruin') or not self.local(y,loc) or self.siege_rng.randrange(200)>=percent):
                 continue
             y.hurt=self.record('wound',i,x.id,why=method,loc=loc,refs={n:'ruin'},injured=i)
@@ -173,12 +173,12 @@ class Devastation:
         if not x.alive or x.prisoner:
             self.record('relief_cancel',ruler.id,i,why='over',loc=g.seat,refs={notice:'message'})
             return
-        reports=self.alarms33[i]
+        reports=self.alarms[i]
         if not ally:
             reports[realm]=notice
         available=sum(p.people for p in self.recruiting_lands(g))
         old=self.field_hosts.get(realm)
-        busy=realm in self.marches33 or bool(old and old.size)
+        busy=realm in self.marches or bool(old and old.size)
         stake=available//(14 if g.war else 7)
         size=min(stake,g.treasury//2)
         days,path=self.itinerary(ruler,g.seat,loc,'march')
@@ -188,7 +188,7 @@ class Devastation:
             refs=because((notice,'message'),(g.war,'border'),(g.office,'title')),
             realm=realm,target=loc,available=available,levy=size,ally=ally,waited=waited)
         if not ally and any(r!=realm for r in reports):
-            self.call_allies33(i,realm,n,loc)
+            self.call_allies(i,realm,n,loc)
         if why!='march':
             return
         u=self.muster(g,n,size)
@@ -205,14 +205,14 @@ class Devastation:
         order=self.record('relief_march',ruler.id,i,why='ally' if ally else 'defend',loc=g.seat,
             refs={n:'decision',u.last:'host'},host=u.id,size=u.size,days=max(1,days),
             route=path,paid=cost,target=loc,realm=realm)
-        self.marches33[realm]=order
+        self.marches[realm]=order
         u.remember(order)
         self.schedule(max(1,days),self.arrive33,u,i,loc,order,ally)
 
-    def call_allies33(self,i,realm,n,loc):
+    def call_allies(self,i,realm,n,loc):
         g=self.g[realm]
         for k,other in self.g.items():
-            if (k==realm or k in self.marches33 or not other.ruler or other.ruler==i
+            if (k==realm or k in self.marches or not other.ruler or other.ruler==i
                 or g.war and g.enemy==k):
                 continue
             days,path=self.itinerary(self.p[g.ruler],g.seat,other.seat,'foot')
@@ -231,7 +231,7 @@ class Devastation:
         return result
 
     def arrive33(self,u,i,loc,n,ally):
-        self.marches33.pop(u.realm,None)
+        self.marches.pop(u.realm,None)
         x=self.p[i]
         u.loc=loc
         p=self.provinces[loc]
@@ -263,7 +263,7 @@ class Devastation:
                         front.taken.remove(loc)
                         front.defeats+=1
                 elif fight.a==i and not ally:
-                    self.call_allies33(i,u.realm,result,loc)
+                    self.call_allies(i,u.realm,result,loc)
             self.dismiss(u,'relief',result or n)
             return
         strength=round(self.campaign_side(u,(),0),2)
@@ -281,5 +281,5 @@ class Devastation:
         if victory:
             self.kill_or_save(self.p[u.owner],x,m,'campaign')
         elif not ally:
-            self.call_allies33(i,u.realm,m,loc)
+            self.call_allies(i,u.realm,m,loc)
         self.dismiss(u,'relief',m)

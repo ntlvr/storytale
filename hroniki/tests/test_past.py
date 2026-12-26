@@ -158,7 +158,7 @@ class PastTests(TestCase):
     def test_previous_patient_pays_to_break_curse(self):
         w,x,y=self.w,self.other,self.healer
         # Снять чары может только мастер ранга 75 и выше, за восемь смен
-        # или четверть кошелька (burdens39.treat39).
+        # или четверть кошелька (burdens39.treat).
         master=be(w,w.add(11,50,True),'healer',90)
         w.record('treat',y.id,x.id,why='medicine',healed=x.id)
         cause=w.record('wish',self.owner.id,why='hunt')

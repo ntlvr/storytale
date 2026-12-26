@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from ..base.travel import YEAR, SEASON
 from engine.model import because
 
-# Устойчивые идентификаторы FantasyPack и FantasyV31-Lab. Внешние каталоги
+# Устойчивые идентификаторы FantasyPack и FantasyV-Lab. Внешние каталоги
 # для запуска не нужны. Правила движения и доверия принадлежат Хроникам.
 COURIER='hero.road.courier'
 LETTER='paper.letter.family_letter'
@@ -41,7 +41,7 @@ class Tidings:
         self.corrections={}
         self.postboxes={}
 
-    def can_write38(self,x,loc):
+    def can_write(self,x,loc):
         # Пленный может передать записку, если сохранил такую возможность.
         return (x and x.alive and not x.beast and x.id not in self.stone
                 and self.present(x.id) and x.home==loc and not self.transformed(x)
@@ -49,7 +49,7 @@ class Tidings:
 
     def send(self,msg,delay=0,reason='notice'):
         if (msg.channel=='letter'
-                and not self.can_write38(self.p.get(msg.speaker),msg.node)):
+                and not self.can_write(self.p.get(msg.speaker),msg.node)):
             self.record('undelivered_news',0,msg.recipient,why='no_writer',loc=msg.node,
                         refs={msg.fact:'report'},fact=msg.fact,writer=msg.speaker)
             return msg
@@ -192,20 +192,20 @@ class Tidings:
         family=self.kin(y)
         writer=y.id
         modern=True
-        if modern and not self.can_write38(y,loc):
+        if modern and not self.can_write(y,loc):
             # Нет письма от статуи. Сообщить может близкий или спутник,
             # который узнал пострадавшего и сам видел происшествие.
             people=dict.fromkeys([*family,*y.friends,*self.teams.get(y.id,()),
                                   self.captain.get(y.id)])
             writer=next((j for j in people if j and j not in (y.id,captor)
-                         and self.adult(self.p[j]) and self.can_write38(self.p[j],loc)
-                         and self.saw_deed32(self.p[j],self.log[n],y.id)),0)
+                         and self.adult(self.p[j]) and self.can_write(self.p[j],loc)
+                         and self.saw_deed(self.p[j],self.log[n],y.id)),0)
         for i in family:
             z=self.p[i]
             if i==captor or self.t-z.born<36:
                 continue
             if self.present(i) and z.home==loc:
-                if not modern or self.saw_deed32(z,self.log[n],y.id):
+                if not modern or self.saw_deed(z,self.log[n],y.id):
                     self.direct(z,n,captor)
             elif writer:
                 self.send(Message(n,'letter',loc,i,z.clan,captor,writer),self.post.randint(1,6),

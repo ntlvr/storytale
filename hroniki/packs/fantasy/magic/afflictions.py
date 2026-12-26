@@ -21,7 +21,7 @@ class Afflictions:
             return
         return super().pulse(x, n, trigger, cause, other)
 
-    def chain_holds38(self, x, n):
+    def chain_holds(self, x, n):
         # Цепь закреплена там, где её купили. В другом селении нужен
         # караул. Сама метаморфоза и утренняя потеря памяти сохраняются.
         purchase = getattr(x, 'chain38', 0)
@@ -33,8 +33,8 @@ class Afflictions:
         self.action(x, n, 'restrained', cause=purchase, item='chain', decision=False)
         return True
 
-    def eat_turnip38(self, x):
-        batch = getattr(x, 'turnip_source38', 0)
+    def eat_turnip(self, x):
+        batch = getattr(x, 'turnip_source', 0)
         if not batch or not x.turnips or not x.food or not self.local(x, x.home) or x.id in self.stone:
             return False
         # Одна репа закрывает одну нужду в еде, как при самом превращении.
@@ -52,5 +52,5 @@ class Afflictions:
         for i in self.log[source].affected:
             x = self.p[i]
             if x.food == source:
-                self.eat_turnip38(x)
+                self.eat_turnip(x)
         return super().hunger_check(source)

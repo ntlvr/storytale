@@ -82,7 +82,7 @@ class LegendMixin:
             i=j
         choices=[self.p[h] for h in self.targets(e.loc) if h not in (i,j,e.a)
                  and self.t-self.p[h].born>=40 and not self.p[h].beast
-                 and (not hasattr(self,'saw_deed32') or self.saw_deed32(self.p[h],e,i))]
+                 and (not hasattr(self,'saw_deed') or self.saw_deed(self.p[h],e,i))]
         if not choices:
             return
         witness=self.voices.choice([x for x in choices if x.career.trade=='song'] or choices)
@@ -166,7 +166,7 @@ class LegendMixin:
             kind='legend_reclaimed'
         elif (not truthful and win and src.depth and speaker.id not in (hero,credit) and
               speaker.traits[2]>=6 and speaker.values['fame']>=68 and
-              (self.steal_song31(speaker,choice) if hasattr(self,'steal_song31') else self.voices.random()<.35)):
+              (self.steal_song(speaker,choice) if hasattr(self,'steal_song') else self.voices.random()<.35)):
             kind='legend_stolen'
             credit=speaker.id
             speaker.song_stolen+=1

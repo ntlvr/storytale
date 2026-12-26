@@ -108,7 +108,7 @@ class AfflictionsTests(TestCase):
             meal = w.log[w.journal_tail[n]]
             self.assertEqual((meal.why, meal.refs[shortage]), ('feed', 'hunger'))
             trigger = next(i for i, t in meal.refs.items() if t == 'response')
-            self.assertEqual(w.log[trigger].refs[x.turnip_source38], 'cause')
+            self.assertEqual(w.log[trigger].refs[x.turnip_source], 'cause')
         x.turnips = 0
         shortage = self.famine()
         self.assertEqual(x.food, shortage)

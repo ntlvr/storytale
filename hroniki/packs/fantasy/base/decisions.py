@@ -201,7 +201,7 @@ class Choices:
             opts.extend(self.options(x,g,near))
         if not opts:
             return
-        score,act,b,g=(self.preferred34(x,opts))
+        score,act,b,g=(self.preferred(x,opts))
         if score<24:
             return
         self.hits['choice_'+act]+=1

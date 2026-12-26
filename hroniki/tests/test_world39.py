@@ -24,7 +24,7 @@ class Changes(unittest.TestCase):
         with patch.object(w,'curse_for',return_value=key):
             n=w.hex_person(x,w.record('cursed_land',x.id,why='cleanse'))
         w.observations[n]=(12,w.record('observe_hex',self.y.id,x.id,why=key,refs={n:'hex'}))
-        w.stance39[n]='cure'
+        w.stance[n]='cure'
         return n
 
     def test_ward_does_not_replace_master_or_patient(self):
@@ -36,10 +36,10 @@ class Changes(unittest.TestCase):
             self.assertFalse(w.lift_hex(x))
             self.assertEqual(w.hexes[x.id],n)
             y.career.rank=80
-            w.stance39[n]='use'
+            w.stance[n]='use'
             self.assertFalse(w.lift_hex(x))
             self.assertFalse(w.cleanse_region(x.id,n))
-            w.stance39[n]='cure'
+            w.stance[n]='cure'
             before=x.money,y.money
             m=w.lift_hex(x)
         self.assertNotIn(x.id,w.hexes)
@@ -52,11 +52,11 @@ class Changes(unittest.TestCase):
         z=w.add(0,42,False)
         z.receive(400)
         with patch.object(w,'targets',return_value=[x.id,y.id,z.id]):
-            w.stance39[n]='endure'
-            self.assertFalse(w.treat39(x,n,z,n))
-            w.stance39[n]='cure'
+            w.stance[n]='endure'
+            self.assertFalse(w.treat(x,n,z,n))
+            w.stance[n]='cure'
             before=x.money,z.money
-            m=w.treat39(x,n,z,n)
+            m=w.treat(x,n,z,n)
         self.assertEqual(before[0],x.money)
         self.assertEqual(before[1]-z.money,w.log[m].delta['price'])
         self.assertEqual(w.log[link(w.log[m],'support')].a,z.id)
@@ -65,7 +65,7 @@ class Changes(unittest.TestCase):
         w,x=self.w,self.x
         n=self.curse('moon')
         before=w.strength(x)
-        w.stance39[n]='use'
+        w.stance[n]='use'
         wolf=w.strength(x)
         self.assertGreater(wolf,before)
         self.assertFalse(w.lift_hex(x))
@@ -76,7 +76,7 @@ class Changes(unittest.TestCase):
         w,x,y=self.w,self.x,self.y
         n=self.curse('honest')
         normal=w.regard(y.id,x.id)
-        w.stance39[n]='use'
+        w.stance[n]='use'
         self.assertGreater(w.regard(y.id,x.id),normal)
         y.enemies[x.id]=n
         self.assertEqual(w.regard(y.id,x.id),normal)
@@ -87,7 +87,7 @@ class Changes(unittest.TestCase):
         j=w.record('soul_taken',w.devil.id,y.id,why='souls')
         w.souls.update({x.id:i,y.id:j})
         p=w.record('pact',x.id,w.devil.id,why='redeem',refs={j:'cause'})
-        m=w.grant39(Need(x,'redeem',y.id,y.id,j,90,'captured_soul'),p)
+        m=w.grant(Need(x,'redeem',y.id,y.id,j,90,'captured_soul'),p)
         self.assertEqual(w.souls,{x.id:i})
         self.assertEqual(w.saved_souls[y.id],m)
         self.assertEqual(link(w.log[m],'origin'),j)
@@ -95,10 +95,10 @@ class Changes(unittest.TestCase):
     def test_court_needs_an_actual_history(self):
         w,x=self.w,self.x
         ruler=w.p[w.g[0].ruler]
-        self.assertEqual(w.grounds39(ruler,x),('',0))
+        self.assertEqual(w.grounds(ruler,x),('',0))
         m=w.record('pulled_out',x.id,ruler.id,why='rescue')
-        self.assertEqual(w.grounds39(ruler,x),('rescue',m))
+        self.assertEqual(w.grounds(ruler,x),('rescue',m))
         w.aided[ruler.id].pop(x.id)
         n=w.record('spellbound',ruler.id,x.id,why='spellbound')
         w.loves[ruler.id]=(x.id,n)
-        self.assertEqual(w.grounds39(ruler,x),('spell',n))
+        self.assertEqual(w.grounds(ruler,x),('spell',n))

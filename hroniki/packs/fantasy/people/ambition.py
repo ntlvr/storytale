@@ -3,7 +3,7 @@ from ..things.anatomy import GIFTS
 
 
 class Motives:
-    def combat_reason38(self, x, kind, arc):
+    def combat_reason(self, x, kind, arc):
         # Разящий взгляд бесполезен против доспехов. Выигранный бой,
         # закончившийся плен и погасшая вражда больше не оправдывают риск.
         if self.ban(x.id, 'attack') or (kind == 'basilisk' and 'sight' in self.scars.get(x.id, ())):
@@ -35,14 +35,14 @@ class Motives:
                 return dict(motive=key, reason=source, foe=i, ward=ward, own=own,
                             opposition=enemy, failures=failures)
 
-    def patient35(self, x, organ):
-        if not super().patient35(x, organ):
+    def patient(self, x, organ):
+        if not super().patient(x, organ):
             return False
         # Чисто боевые дары. Мозг тролля лечит, железа и сердце жар-птицы
         # защищают от чумы, в том числе ещё до первого заболевания.
         if organ.kind in ('hoard','basilisk'):
             arc = self._organ_intent(x, organ.kind)
-            return bool(self.combat_reason38(x, organ.kind, arc))
+            return bool(self.combat_reason(x, organ.kind, arc))
         return True
 
     def consent(self, x, o, healer, a):
@@ -50,7 +50,7 @@ class Motives:
         key = x.id, o.id, healer.id
         old = self.consents.get(key)
         if o.kind in ('hoard','basilisk'):
-            details = self.combat_reason38(x, o.kind, a)
+            details = self.combat_reason(x, o.kind, a)
             # В дороге первоначальная цель могла пропасть. Согласие
             # на одну операцию не переиспользуем ради другой цели.
             if not details:
@@ -78,7 +78,7 @@ class Motives:
 
     def apply_rule(self, x, n, op, arg, cause, other):
         if op == 'age_child' and (j := self.log[n].delta.get('person')):
-            y = self.p[self.returned37.get(j, j)]
+            y = self.p[self.returned.get(j, j)]
             payment = self.log[n]
             payment.delta['debtor'] = x.id
             if not y.alive:
@@ -87,6 +87,6 @@ class Motives:
                     payment.refs.setdefault(y.death, 'death_of_child')
             elif y.beast:
                 payment.delta['fallback_reason'] = 'beast'
-                if y.id in self.turned35:
-                    payment.refs.setdefault(self.turned35[y.id], 'change_of_child')
+                if y.id in self.turned:
+                    payment.refs.setdefault(self.turned[y.id], 'change_of_child')
         return super().apply_rule(x, n, op, arg, cause, other)

@@ -11,9 +11,9 @@ from ..data.troubles_data import LOSSES
 class Motives39:
     def __init__(self,*a,**kw):
         self.petitions39={}
-        self.soul_asks39={}
+        self.soul_asks={}
         self.tithe39={}
-        self.vanity39={}
+        self.vanity={}
         super().__init__(*a,**kw)
 
     record_kinds={'courtship','jilted','rival','disgrace','deny','epic_fail','vow',
@@ -73,7 +73,7 @@ class Motives39:
             bids={'wait':42+2*z.traits[2]}
             if not mine and (z.spouse==x.id or x.id in z.friends) and v['family']<40:
                 bids['forsake']=v['freedom']//2+3*(9-z.traits[1])+20*(z.fear=='death')
-            if self.can_ask37(z):
+            if self.can_ask(z):
                 bids['bargain']=stake//2+v['immortality']//4+2*(9-z.traits[0])
             if self._ready_epic(z) and not self.ban(i,'depart'):
                 for key,dest in (('souls',fiend.home),('seal',site)):
@@ -100,7 +100,7 @@ class Motives39:
                     self.record('separation',i,x.id,why='fear',
                                 refs=because((m,'choice'),(self.pledged.get(i),'marriage')))
             elif act=='bargain':
-                self.soul_asks39[i]=(x.id,n,m,stake)
+                self.soul_asks[i]=(x.id,n,m,stake)
             else:
                 task=Feat('souls',fiend.home,fiend.id,n) if act=='souls' else Feat('seal',site,0,gate)
                 self._pledge_epic(z,m,task)
@@ -108,7 +108,7 @@ class Motives39:
     def personal37(self):
         for row in super().personal37():
             x,wish,target,ward,n,urgency,reason=row
-            if wish=='cleanse' and not self.willing39(x,n):
+            if wish=='cleanse' and not self.willing(x,n):
                 continue
             if wish=='return_dead':
                 # При наличии местного знатока сначала можно попросить его.
@@ -122,12 +122,12 @@ class Motives39:
         yield from super().needs37()
         rescue=any(a.key=='epic' and self.epic_tasks[a.vow].kind=='souls'
                    for a in self.current.values() if not a.end)
-        for i,(j,n,m,stake) in list(self.soul_asks39.items()):
+        for i,(j,n,m,stake) in list(self.soul_asks.items()):
             z=self.p[i]
             if (not z.alive or self.souls.get(j)!=n or i in self.offered or not self.p[j].alive
                     or (i,j) in self.excluded):
-                del self.soul_asks39[i]
-            elif not rescue and self.can_ask37(z) and self.together(z,self.p[j]):
+                del self.soul_asks[i]
+            elif not rescue and self.can_ask(z) and self.together(z,self.p[j]):
                 # Сначала ждут помощи. Взыскание за второй год или разорение
                 # меняют решение. Чужую душу без связи с пленником не выкупают.
                 bill=self.tithe39.get(n)
@@ -139,7 +139,7 @@ class Motives39:
                     or j and (not self.p[j].alive or self.p[j].beast or (i,j) in self.excluded)):
                 del self.petitions39[i]
                 continue
-            if not self.can_ask37(x) or i in self.current and self.current[i].key in FORCE:
+            if not self.can_ask(x) or i in self.current and self.current[i].key in FORCE:
                 continue
             # Одной мимолётной зависти мало. Дать обещание дьяволу
             # можно лишь когда обычная попытка уже не помогла.
@@ -164,7 +164,7 @@ class Motives39:
                     and j not in self.stone and (j,i) not in self.excluded for j in self.targets(x.home)):
                 yield Need(x,'glory',0,0,n,urgency,aim)
 
-    def grant39(self,r,n):
+    def grant(self,r,n):
         x=r.x
         if r.wish=='redeem':
             soul=self.souls.pop(r.target)
@@ -182,13 +182,13 @@ class Motives39:
                        and j not in self.stone and (j,x.id) not in self.excluded]
             m=self.record('borrowed_fame',x.id,self.devil.id,why=r.obstacle,
                           refs={n:'pact'},many=listeners,until=self.day+YEAR)
-            self.vanity39[x.id]=(m,set(listeners))
+            self.vanity[x.id]=(m,set(listeners))
             return m
         raise ValueError(r.wish)
 
     def regard(self,i,j):
         base=super().regard(i,j)
-        v=self.vanity39.get(j)
+        v=self.vanity.get(j)
         if v and i in v[1] and self.log[v[0]].delta['until']>self.day:
             base+=10
         return base
@@ -237,9 +237,9 @@ class Motives39:
             cost+=x.values['family']//7
         return cost
 
-    def choose_price37(self,x,wish,target,ward,organ=None):
+    def choose_price(self,x,wish,target,ward,organ=None):
         if organ:
-            return super().choose_price37(x,wish,target,ward,organ)
+            return super().choose_price(x,wish,target,ward,organ)
         scars=self.scars.get(x.id,{})
         v=x.values
         stakes={}

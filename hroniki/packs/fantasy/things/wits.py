@@ -6,16 +6,16 @@
 есть план: что именно изменится, против кого и почему человек в это верит.
 
 Цикл данных:
-  событие мира → matter40.after_record / notice40 → want40 (повод и виновник)
-  → раз в месяц resolve40 → plans41 (что вообще можно сделать этой вещью)
-  → belief41 (верит ли в это ИМЕННО этот человек) → choose41 → perform41
+  событие мира → matter.after_record / notice → want40 (повод и виновник)
+  → раз в месяц resolve40 → plans (что вообще можно сделать этой вещью)
+  → belief (верит ли в это ИМЕННО этот человек) → choose41 → perform41
   → lesson41 (сработало или нет, человек и свидетели запоминают).
 
 Правда и вера разделены:
   works41 / GUARDS из things/shields.py — как устроен мир, житель её не видит;
-  belief41 — что думает житель. Ошибка возможна и всегда записана: поле
+  belief — что думает житель. Ошибка возможна и всегда записана: поле
   `basis` говорит, откуда вера, `truth` нужен только проверке (test_world41,
-  verify41), решения его не читают.
+  verify), решения его не читают.
 
 Ум — прежняя шкала Resident.intellect 1..10 (base/mind.py), второй шкалы нет
 (просьба PV 2026-12-26: знание свойств вещей привязать к интеллекту).
@@ -32,7 +32,7 @@ from .shields import GUARDS, NATURE, SPECIES_BLOW
 # или самого владельца, и «ударить» ими нельзя.
 STRIKE = ('sleep','poison','sticky','fear','sharp','cold','force','light','noise','mirror')
 # Народные заблуждения при мести: кажется, что ударит по обидчику, а гниёт
-# общий амбар (effects40.expose40, ветка rot).
+# общий амбар (effects40.expose, ветка rot).
 FOLK_STRIKE = ('rot','noise','light')
 # Вещи, которые нельзя взять в руки и направить. Чары и кошелёк действуют
 # сами, целиться собственным проклятием человек не умеет.
@@ -55,26 +55,26 @@ MENDS = dict(wound=('heal',), sleep=('noise','warm','heal'), cold=('warm',),
              bound=('sharp','force','ward'), forgotten=('truth',))
 
 
-class Wits41:
+class Wits:
     def __init__(self,*a,**kw):
         self.lore41=defaultdict(dict)   # житель -> {(свойство, против чего): (помогает?, событие)}
-        self.hopes41={}                 # житель -> [(свойство, природа удара, решение, до какого дня)]
-        self.cool41={}                  # (житель, вещь) -> день, раньше которого не повторяет
+        self.hopes={}                 # житель -> [(свойство, природа удара, решение, до какого дня)]
+        self.cool={}                  # (житель, вещь) -> день, раньше которого не повторяет
         self.tries41=Counter()          # (житель, противник, план) -> сколько раз уже было
-        self.errands41={}               # путник -> отложенное решение, см. land
-        self.tally41=Counter()          # счётчики для отчёта, на мир не влияют
+        self.errands={}               # путник -> отложенное решение, см. land
+        self.tally=Counter()          # счётчики для отчёта, на мир не влияют
         super().__init__(*a,**kw)
 
     # ---------- Правда мира ----------
     def works41(self,z,k):
         """Подействует ли свойство k на существо z, если направить его прямо.
-        Те же условия, что проверит effects40.expose40, плюс то, что от эффекта
-        z действительно теряет ход (guard41.disabled41). Возвращает bool."""
+        Те же условия, что проверит effects40.expose, плюс то, что от эффекта
+        z действительно теряет ход (guard41.disabled). Возвращает bool."""
         beast=z.beast
         if k in ('sleep','poison','light','noise','mirror'):
             if k in ('light','noise','mirror') and not beast:
                 return False
-            return bool(self.weak40(z,k))
+            return bool(self.weak(z,k))
         if k=='sticky':
             return 'flight' not in NATIVE.get(beast,())
         if k=='fear':
@@ -95,7 +95,7 @@ class Wits41:
         жителя не сдвигали случайность всего остального мира."""
         return crc32(f'{self.seed}/{i}/{k}/{topic}'.encode())/2**32
 
-    def belief41(self,x,k,topic,truth,goal):
+    def belief(self,x,k,topic,truth,goal):
         """Верит ли x, что k поможет против topic.
         Выход: (верит, откуда, событие-основание, от кого услышал).
         Порядок: своё пережитое, ремесло, рассказ близкого, догадка ума."""
@@ -135,7 +135,7 @@ class Wits41:
 
     # ---------- Повод ----------
     def want40(self,x,goal,target,origin,thing=None):
-        """Повод приходит из matter40/purpose40. Здесь отсекается чувство,
+        """Повод приходит из matter/purpose40. Здесь отсекается чувство,
         направленное не туда, и беда, которой нет."""
         if not x or x.beast:
             return
@@ -143,7 +143,7 @@ class Wits41:
         if goal=='envy' and z and (x.spouse==target or target in x.children or target in x.parents) \
                 and z.home==x.home and target not in x.enemies:
             # Кошелёк семьи общий, завидовать ему странно.
-            self.tally41['семейная зависть']+=1
+            self.tally['семейная зависть']+=1
             return
         if goal=='love' and not thing and z and not self.need41(z,x):
             return
@@ -172,7 +172,7 @@ class Wits41:
         return 'blade'
 
     # ---------- Планы ----------
-    def plans41(self,x,goal,z,e,t):
+    def plans(self,x,goal,z,e,t):
         """Что x может сделать вещью t. Отдаёт строки
         (план, свойство, против чего, правда ли поможет, вес).
         План описывает перемену в мире:
@@ -222,7 +222,7 @@ class Wits41:
         for k in t.props:
             if own and k in DRAW and not t.hidden and t.kind in MOVABLE:
                 # Приманка зовёт зверя туда, где лежит (lasting41.visit41).
-                if goal=='fear' and z.beast and self.weak40(z,k):
+                if goal=='fear' and z.beast and self.weak(z,k):
                     if self.foe41(x):
                         yield 'plant',k,'beast',True,8
                     yield 'hush',k,'beast',True,7
@@ -258,10 +258,10 @@ class Wits41:
     def called41(self,x,k):
         """Есть ли в селении или по соседству зверь, падкий на приманку k."""
         near=(x.home,*self.s[x.home].links)
-        return any(self.p[i].alive and self.p[i].home in near and self.weak40(self.p[i],k) for i in self.dangers)
+        return any(self.p[i].alive and self.p[i].home in near and self.weak(self.p[i],k) for i in self.dangers)
 
     def travel41(self,x):
-        return not (self.pacting41 or x.service or self.ruler(x.id) or self.guarding(x) or x.id in self.trips)
+        return not (self.pacting or x.service or self.ruler(x.id) or self.guarding(x) or x.id in self.trips)
 
     def buyer41(self,x,t):
         """Местный, которому хватает денег и который ценит богатство или славу."""
@@ -271,7 +271,7 @@ class Wits41:
                      and max(self.p[j].values['wealth'],self.p[j].values['fame'])>=65
                      and self.budget(self.p[j])>=price and not (t.kind=='gear' and self.p[j].equipment.get('weapon'))),None)
 
-    def reach41(self,x,t,goal,z,e):
+    def reach(self,x,t,goal,z,e):
         """Можно ли сейчас добраться до вещи и каким путём.
         Выход: '' нельзя, 'own', 'ask' (попросить/купить), 'rob' (ещё и украсть).
         Обокрасть можно виновника или личного врага. Постороннего просят
@@ -281,14 +281,14 @@ class Wits41:
         if t.kind not in MOVABLE or t.hidden:
             return ''
         h=self.p[t.owner]
-        proof=self.knows40[x.id].get(t.origin,0)
-        if self.shown41(t) and not h.beast:
+        proof=self.knows[x.id].get(t.origin,0)
+        if self.shown(t) and not h.beast:
             # Вещь на виду: последняя её запись и есть то, что видит сосед.
             proof=max(proof,t.last)
         if not proof:
             return ''
         if h.beast:
-            return 'rob' if self.devil_access40(x,h,proof) else ''
+            return 'rob' if self.devil_access(x,h,proof) else ''
         if not self.together(x,h) or self.log[proof].id<t.last and not (
                 e.kind=='item_change' and e.delta['carrier']==t.origin):
             return ''
@@ -296,21 +296,21 @@ class Wits41:
             return 'rob'
         return 'ask'
 
-    def shown41(self,t):
+    def shown(self,t):
         """Носят ли вещь открыто. Зеркало на стене и меч на поясе видит любой
         сосед, а чары, кошелёк, орган или припасы ещё надо разузнать."""
         return t.kind in ('item','gear','wonder') and not t.hidden and not self.active40(t.owner,'veil')
 
-    def around41(self,x):
+    def around(self,x):
         """Вещи, о которых x сейчас может подумать: свои, известные по
         событиям и открыто носимые соседями. Порядок постоянный."""
-        rows=dict.fromkeys([*self.held40.get(x.id,{}),*self.knows40[x.id]])
+        rows=dict.fromkeys([*self.held.get(x.id,{}),*self.knows[x.id]])
         for j in self.targets(x.home):
             if j!=x.id:
-                rows.update((key,None) for key,t in self.held40.get(j,{}).items() if self.shown41(t))
+                rows.update((key,None) for key,t in self.held.get(j,{}).items() if self.shown(t))
         return rows
 
-    def deal41(self,x,h,t,plan,way):
+    def deal(self,x,h,t,plan,way):
         """Каким путём вещь перейдёт от h к x: 'give', 'sell', 'return', 'seize',
         'steal' или ''. Мира не меняет. Зовут choose41 (чтобы не затевать
         невозможного) и obtain41 (чтобы исполнить то же самое)."""
@@ -332,11 +332,11 @@ class Wits41:
                 or self.ban(x.id,'stealth') or self.ban(x.id,'rob') or self.ruler(x.id)):
             # Завистливый, но честный (жадность не выше верности) не крадёт.
             return ''
-        if x.intellect>=7 and self.watchful41(x,h):
+        if x.intellect>=7 and self.watchful(x,h):
             return ''   # Умный видит, что попадётся. Глупый узнаёт это на деле.
         return 'steal'
 
-    def watchful41(self,x,h):
+    def watchful(self,x,h):
         """Поймает ли h вора x: ловкость (ум и отвага) против бдительности
         (верность и злопамятность, у чудовищ и дьявола ещё +3)."""
         return not self.active40(x.id,'veil') and x.intellect+x.traits[0]<h.traits[1]+h.traits[3]+3*bool(h.beast)
@@ -347,29 +347,29 @@ class Wits41:
         Равенство решают цена (своё дешевле) и более ранняя вещь, не алфавит."""
         e=self.log[source]
         z=self.p.get(target)
-        hopes=[h for h in self.hopes41.get(x.id,()) if h[3]>self.day]
+        hopes=[h for h in self.hopes.get(x.id,()) if h[3]>self.day]
         best=None
-        for key in self.around41(x):
+        for key in self.around(x):
             t=self.things40[key]
-            if t.ready>self.day or self.cool41.get((x.id,key),0)>self.day or not self.usable40(t):
+            if t.ready>self.day or self.cool.get((x.id,key),0)>self.day or not self.usable(t):
                 continue
-            way=self.reach41(x,t,goal,z,e)
+            way=self.reach(x,t,goal,z,e)
             if not way:
                 continue
-            for plan,k,topic,truth,score in self.plans41(x,goal,z,e,t):
+            for plan,k,topic,truth,score in self.plans(x,goal,z,e,t):
                 if k in self.without40 or plan=='guard' and any(h[0]==k or h[1]==topic for h in hopes):
                     continue
                 if topic in ('thing','loss','grain'):
                     sure,basis,proof,teller=True,'obvious',0,0
                 else:
-                    sure,basis,proof,teller=self.belief41(x,k,topic,truth,goal)
+                    sure,basis,proof,teller=self.belief(x,k,topic,truth,goal)
                 if not sure:
-                    self.tally41['отказ: не верит, что поможет']+=1
+                    self.tally['отказ: не верит, что поможет']+=1
                     continue
                 if self.tries41[x.id,target,plan,k]>=2:
                     continue
-                if not self.deal41(x,self.p[t.owner],t,plan,way):
-                    self.tally41['отказ: вещь не достать']+=1
+                if not self.deal(x,self.p[t.owner],t,plan,way):
+                    self.tally['отказ: вещь не достать']+=1
                     continue
                 rank=(score+3*(way=='own')+2*(basis in ('seen','craft','told'))+4*(preferred==key),way=='own',-key,k)
                 if not best or rank>best[0]:
@@ -378,36 +378,36 @@ class Wits41:
         return best and best[1]
 
     def resolve40(self,i):
-        """Раз в месяц для каждого, у кого есть повод (matter40.flush40)."""
-        if i not in self.wanted40:
+        """Раз в месяц для каждого, у кого есть повод (matter.flush)."""
+        if i not in self.wanted:
             return
-        weight,goal,target,source,preferred=self.wanted40[i]
+        weight,goal,target,source,preferred=self.wanted[i]
         x=self.p[i]
         z=self.p.get(target)
         if (self.day-self.log[source].day>YEAR or not self.adult(x)
                 or z and not z.alive or (i,target) in self.forgotten):
-            del self.wanted40[i]
-            self.tally41['повод остыл, средства не нашёл']+=1
+            del self.wanted[i]
+            self.tally['повод остыл, средства не нашёл']+=1
             return
         if not self.local(x,x.home) or i in self.stone or self.active40(i,'sleep') or x.blocked>self.t and not preferred:
             return
         c=self.choose41(x,goal,target,source,preferred)
         if not c:
             return
-        del self.wanted40[i]
+        del self.wanted[i]
         t=c['t']
-        self.cool41[i,t.origin]=self.day+YEAR
+        self.cool[i,t.origin]=self.day+YEAR
         self.tries41[i,target,c['plan'],c['k']]+=1
         m=self.decide41(x,t,goal,target,source,c,weight)
         n=self.obtain41(x,t,goal,m,c)
-        if not n or t.owner!=i or not self.usable40(t):
+        if not n or t.owner!=i or not self.usable(t):
             return
         self.perform41(x,z,t,goal,m,n,c)
 
     def decide41(self,x,t,goal,target,source,c,weight):
         """Запись решения. Поля plan/against/basis/proof и есть ответ на
         вопрос читателя «почему он взял именно это»."""
-        proof=self.knows40[x.id].get(t.origin) or t.last
+        proof=self.knows[x.id].get(t.origin) or t.last
         return self.record('seek_property',x.id,t.owner,target,why=goal,
             refs=because((source,'motive'),(c['proof'],'lesson'),(proof if t.owner!=x.id else 0,'evidence'),(t.last,'custody')),
             property=c['k'],carrier=t.origin,witness=proof,reason=source,drive=weight,kind40=t.kind,
@@ -417,10 +417,10 @@ class Wits41:
     def obtain41(self,x,t,goal,m,c):
         """Своё, подарок, покупка, возврат своего, кража. Выход: событие доступа или 0."""
         h=self.p[t.owner]
-        path=self.deal41(x,h,t,c['plan'],c['way'])
+        path=self.deal(x,h,t,c['plan'],c['way'])
         if path=='own':
             return m
-        if path=='steal' and self.watchful41(x,h):
+        if path=='steal' and self.watchful(x,h):
             n=self.record('caught_taking',x.id,h.id,why=goal,refs={m:'attempt'},carrier=t.origin)
             x.blocked=max(x.blocked,self.t+1)
             if not h.beast:
@@ -432,27 +432,27 @@ class Wits41:
     # ---------- Как применить ----------
     def perform41(self,x,z,t,goal,m,n,c):
         """m — решение, n — событие, давшее вещь. Последствия уходят в
-        effects40.expose40 через matter40.apply40, опыт — в lesson41."""
+        effects40.expose через matter.apply, опыт — в lesson41."""
         plan,k,topic=c['plan'],c['k'],c['topic']
         if plan=='return':
             return self.return40(x,t,n)
         if plan=='remove':
-            return self.consume40(x,t,'hide' if t.kind in ('item','gear','wonder') else 'destroy',n)
+            return self.consume(x,t,'hide' if t.kind in ('item','gear','wonder') else 'destroy',n)
         if plan=='hush':
-            return self.consume40(x,t,'hide',n)
+            return self.consume(x,t,'hide',n)
         if plan=='plant':
             y=z if z and not z.beast else self.foe41(x)
             return y and self.change40(t,x,y,'plant',m)
         if plan in ('take','regain'):
             if plan=='take' and x.traits[2]>x.traits[1]:
-                self.consume40(x,t,'hide',n)
+                self.consume(x,t,'hide',n)
             return
         if plan=='trade':
             y=self.buyer41(x,t)
             return y and self.change40(t,x,y,'sell',m,self.d.JOB_PAY*(1+len(t.props)))
         if plan=='go':
             if z.alive and self.depart(x,z.home,'confront41',z.id,refs={m:'purpose'}):
-                self.errands41[x.id]=(t.origin,goal,m,c)
+                self.errands[x.id]=(t.origin,goal,m,c)
             return
         if plan in ('stop','strike') and not (z.alive and self.together(x,z)):
             return
@@ -466,15 +466,15 @@ class Wits41:
         if plan=='store':
             self.chilled[x.home]=use
         else:
-            effect=self.apply40(x,y,k,use,how,t)
+            effect=self.apply(x,y,k,use,how,t)
             if plan=='guard':
-                # Поможет ли, выяснится при ударе: guard41.shield41 и after_peril41.
+                # Поможет ли, выяснится при ударе: guard41.shield и after_peril.
                 until=self.day+(SEASON if how=='eat' else 2*YEAR)
-                self.hopes41.setdefault(x.id,[]).append((k,topic,m,until))
+                self.hopes.setdefault(x.id,[]).append((k,topic,m,until))
             else:
                 ok=bool(effect and self.log[effect].kind=='property_effect' and c['truth'])
                 if not ok:
-                    effect=self.wasted41(x,y,k,use,effect)
+                    effect=self.wasted(x,y,k,use,effect)
                 if ok or self.log[effect].delta['stopped']!='intercept':
                     # Удар, отражённый чужим зеркалом, не значит, что средство
                     # плохое: из него урока «не помогает» не выносят.
@@ -484,7 +484,7 @@ class Wits41:
         if t.kind in ('portion','grain','organ') and not t.spent:
             self.spend40(t,use)
 
-    def wasted41(self,x,y,k,use,effect):
+    def wasted(self,x,y,k,use,effect):
         """Запись о потраченном впустую применении. effect — то, что вышло
         на деле: перехват чужой защитой или действие, которое цели безразлично.
         Поле stopped отвечает читателю, почему не сработало."""
@@ -496,7 +496,7 @@ class Wits41:
         if trip.action!='confront41':
             return super().land(trip,reason)
         x,z=self.p[trip.actor],self.p[trip.target]
-        errand=self.errands41.pop(x.id,None)
+        errand=self.errands.pop(x.id,None)
         if not reason and (not z.alive or z.home!=x.home or not self.present(z.id)):
             reason='gone'
         super().land(trip,reason)
@@ -504,7 +504,7 @@ class Wits41:
         if errand and not reason and x.alive and x.id not in self.trips:
             key,goal,m,c=errand
             t=self.things40[key]
-            if t.owner==x.id and self.usable40(t) and self.together(x,z):
+            if t.owner==x.id and self.usable(t) and self.together(x,z):
                 self.perform41(x,z,t,goal,m,n,{**c,'plan':'strike','truth':self.works41(z,c['k'])})
         if x.alive and x.home!=trip.origin and x.id not in self.trips:
             self.depart(x,trip.origin,'return',refs={n:'visit'})

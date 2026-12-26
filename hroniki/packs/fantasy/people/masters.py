@@ -11,7 +11,7 @@ class Masters:
     def masters36(self):
         return [h for h in self.p.values() if not h.beast and self.local(h,h.home)
                 and self._surgeon(h) and self.can_work(h)
-                and (h.home,h.career.trade) not in self.closed33]
+                and (h.home,h.career.trade) not in self.closed]
 
     def shelf_life(self,o):
         return self.log[o.origin].day + YEAR - self.day
@@ -33,7 +33,7 @@ class Masters:
 
     def find_master(self,x,o,masters,reserve):
         remaining=self.shelf_life(o)
-        if remaining<=0 or x.career.rank<10 or not self.patient35(x,o):
+        if remaining<=0 or x.career.rank<10 or not self.patient(x,o):
             return None,0
         money=self.budget(x)-(reserve if x.id!=o.owner else 0)
         if money<0:
@@ -53,7 +53,7 @@ class Masters:
         if choices:
             _,_,i,fare=min(choices)
             return self.p[i],fare
-        if self.devil and self._surgeon(self.devil) and self.devil_price36(x,o):
+        if self.devil and self._surgeon(self.devil) and self.devil_price(x,o):
             return self.devil,0
         return None,0
 
@@ -63,7 +63,7 @@ class Masters:
         if surgeon is self.devil:
             return self.find_master(x,organ,self.masters36(),0)[0] is surgeon
         return (super().candidate35(x,organ,surgeon) and self.can_work(surgeon)
-                and (surgeon.home,surgeon.career.trade) not in self.closed33
+                and (surgeon.home,surgeon.career.trade) not in self.closed
                 and surgeon.id not in x.enemies and x.id not in surgeon.enemies)
 
     def consent(self,x,o,healer,a):
@@ -74,7 +74,7 @@ class Masters:
         old=self.consents.get(key)
         if old and self.log[old].day==self.day:
             return self.log[old].delta['accept']
-        price=self.devil_price36(x,o)
+        price=self.devil_price(x,o)
         if not price:
             return False
         vow=self.log[a.vow] if a else None
@@ -90,7 +90,7 @@ class Masters:
         risk=100-weights[0]
         cost=self.price_cost(x,price)
         benefit=x.values['adventure']+4*x.traits[0]+25*bool(a)-cost
-        benefit=self.desperation37(x,a,injury)-cost
+        benefit=self.desperation(x,a,injury)-cost
         accept,extra=self.graft_choice31(x,healer,benefit,risk)
         self.consents[key]=self.record('graft_choice',x.id,healer.id,why=o.kind,
             refs=because((o.last,'organ'),(a.vow if a else 0,'wish'),(terms,'terms')),

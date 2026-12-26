@@ -49,15 +49,15 @@ class ConditionTests(unittest.TestCase):
     def test_rust_only_on_return(self):
         w,x=self.w,self.x
         x.career.rank=37
-        w.resume31(x)
+        w.resume(x)
         w.day+=4*YEAR
-        w.resume31(x)
+        w.resume(x)
         self.assertEqual(x.career.rank,31)
-        w.resume31(x)
+        w.resume(x)
         self.assertEqual(w.hits['rust'],1)
         w.day+=10*YEAR
-        w.last_shift31[x.id]=(0,'other')
-        w.resume31(x)
+        w.last_shift[x.id]=(0,'other')
+        w.resume(x)
         self.assertEqual(x.career.rank,31)
 
     def test_magic_price_recovers(self):
@@ -87,7 +87,7 @@ class ConditionTests(unittest.TestCase):
         d={}
         w.resolve_limit(x,self.y,'hunt',0,.5,d)
         self.assertNotIn('condition',d)
-        w.alarm31[x.id]=n
+        w.alarm[x.id]=n
         w.day+=9*YEAR
         w.resolve_limit(x,self.y,'hunt',0,.5,d)
         self.assertEqual(d['condition'],'careless')

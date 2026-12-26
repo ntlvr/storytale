@@ -141,6 +141,6 @@ class ThreatTests(TestCase):
         proof = next(e.id for e in w.log[1:] if e.kind=='peril' and e.why=='tribute')
         self.assertEqual(second.refs[proof],'paid')
         self.assertGreater(second.delta['price'],first.delta['price'])
-        self.assertFalse(w.recent_dues32(x,other))
+        self.assertFalse(w.recent_dues(x,other))
         w.day += 9*YEAR
-        self.assertFalse(w.recent_dues32(x,z))
+        self.assertFalse(w.recent_dues(x,z))

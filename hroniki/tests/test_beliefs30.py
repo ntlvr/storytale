@@ -34,8 +34,8 @@ class BeliefTests(unittest.TestCase):
         x, y, bard = self.x, self.y, self.bard
         funds = (x.money, y.money, bard.money)
         fact = self.report(True, stolen=True)
-        n = self.w.opinions30[x.id, fact]
-        action = self.w.log[self.w.actions30[n]]
+        n = self.w.opinions[x.id, fact]
+        action = self.w.log[self.w.actions[n]]
         self.assertTrue(action.delta['mistaken'])
         self.assertEqual(link(action, 'belief'), n)
         self.assertEqual((action.b, action.why), (bard.id, 'honor'))
@@ -46,21 +46,21 @@ class BeliefTests(unittest.TestCase):
         w, x, y = self.w, self.x, self.y
         y.prisoner = self.bard.id
         fact = self.report(False)
-        self.assertNotIn(w.opinions30[x.id, fact], w.actions30)
+        self.assertNotIn(w.opinions[x.id, fact], w.actions)
 
     def test_witness_requires_contact_and_repair_costs_money(self):
         w, x, y = self.w, self.x, self.y
         fact = self.report(False)
-        n = w.opinions30[x.id, fact]
-        action = w.actions30[n]
+        n = w.opinions[x.id, fact]
+        action = w.actions[n]
         self.assertEqual(w.wronged[y.id][x.id], action)
         self.witness.prisoner = self.bard.id
         w.advance(1)
-        self.assertEqual(w.opinions30[x.id, fact], n)
+        self.assertEqual(w.opinions[x.id, fact], n)
         self.witness.prisoner = 0
         cash = x.money
-        w.ask_witness30(n)
-        repair = w.log[w.opinions30[x.id, fact]]
+        w.ask_witness(n)
+        repair = w.log[w.opinions[x.id, fact]]
         self.assertTrue(repair.delta['corrected'])
         self.assertEqual(repair.why, 'repay')
         self.assertEqual(cash-x.money, w.d.LOAF)
@@ -74,7 +74,7 @@ class BeliefTests(unittest.TestCase):
         x.values.update(fame=80, justice=20)
         fact = self.report(False)
         w.advance(1)
-        answer = w.log[w.opinions30[x.id, fact]]
+        answer = w.log[w.opinions[x.id, fact]]
         self.assertEqual(answer.why, 'deny')
         self.assertTrue(answer.delta['quirk_changed'])
         self.assertFalse(answer.delta['corrected'])
@@ -91,12 +91,12 @@ class BeliefTests(unittest.TestCase):
                          refs={attack:'threat'}, need='meal', gift='meal')
         deal = w.record('accord', y.id, beast.id, why='gift', need='meal', gift='meal',
                         refs={offer:'offer',attack:'threat'}, trade=w.profession(y))
-        belief = w.opinions30[x.id, offer]
+        belief = w.opinions[x.id, offer]
         self.assertTrue(w.log[belief].delta['mistaken'])
-        self.assertEqual(w.log[w.actions30[belief]].why, 'rebuke')
+        self.assertEqual(w.log[w.actions[belief]].why, 'rebuke')
         w.record('safe_road', y.id, beast.id, why='troll', refs={deal:'accord'})
-        self.assertEqual(w.opinions30[x.id, offer], belief)
+        self.assertEqual(w.opinions[x.id, offer], belief)
         proof = w.record('safe_road', x.id, beast.id, why='troll', refs={deal:'accord'})
-        answer = w.log[w.opinions30[x.id, offer]]
+        answer = w.log[w.opinions[x.id, offer]]
         self.assertEqual(link(answer, 'evidence'), proof)
         self.assertTrue(answer.delta['corrected'])

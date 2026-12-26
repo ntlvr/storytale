@@ -84,7 +84,7 @@ class Operations(unittest.TestCase):
         self.assertEqual(e.delta['outcome'],'gift')
         self.assertNotIn(self.x.id,self.w.scars)
         self.assertNotIn(self.x.id,self.w.morphs)
-        self.assertNotIn(self.x.id,self.w.partial35)
+        self.assertNotIn(self.x.id,self.w.partial)
         self.assertTrue(self.w.prevent_plague(self.x,e.id))
 
     def test_partial(self):
@@ -99,7 +99,7 @@ class Operations(unittest.TestCase):
         self.assertEqual(w.regard(h.id,x.id),before-DISFIGUREMENT)
         self.assertFalse(w.transformed(x))
         self.assertNotIn(x.id,w.morphs)
-        self.assertTrue(w.log[w.partial35[x.id]].delta['sign'])
+        self.assertTrue(w.log[w.partial[x.id]].delta['sign'])
 
     def test_troll_is_no_judge_and_hunt_is_no_murder(self):
         self.harvest('troll')

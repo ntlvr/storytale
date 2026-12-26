@@ -33,7 +33,7 @@ class AnatomyTests(unittest.TestCase):
         x.values.update(adventure=100,immortality=100,family=0)
         x.career.rank=max(30,x.career.rank)
         with (patch.object(w.rites,'randrange',return_value=0),
-              patch.object(w,'combat_reason38',return_value=dict(reason='war'))):
+              patch.object(w,'combat_reason',return_value=dict(reason='war'))):
             return w._graft(o,h)
 
     def tearDown(self):

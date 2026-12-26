@@ -185,9 +185,9 @@ class TroubleMixin:
                 x.spend(amount)
                 x.turnips=getattr(x,'turnips',0)+amount
                 m=act(amount=amount,decision=False)
-                x.turnip_source38=m
+                x.turnip_source=m
                 if x.food:
-                    self.eat_turnip38(x)
+                    self.eat_turnip(x)
                 elif x.food:
                     x.food=0
                     x.turnips-=1
@@ -357,7 +357,7 @@ class TroubleMixin:
                 self.beast_nights[i]=(x.beast,x.skills[:],dict(x.known))
                 x.beast='wolf'
                 x.skills[0]+=8
-                if self.chain_holds38(x,n):
+                if self.chain_holds(x,n):
                     return
                 z=next(iter(self.peers(x)),None)
                 if z:

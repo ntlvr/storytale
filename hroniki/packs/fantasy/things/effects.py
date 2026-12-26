@@ -9,10 +9,10 @@ class Effects40:
     def __init__(self,*a,**kw):
         self.status40={}
         self.affected40=set()
-        self.frozen40={}
+        self.frozen={}
         self.climate40={}
-        self.unseen40=set()
-        self.work_stops40=set()
+        self.unseen=set()
+        self.work_stops=set()
         self.without40=set()
         super().__init__(*a,**kw)
 
@@ -20,15 +20,15 @@ class Effects40:
         until,n=self.status40.get((i,key),(0,0))
         return n if self.day<until else 0
 
-    def weather40(self,site):
+    def weather(self,site):
         # Метель только при сочетании существующего обледенения и зимы.
         return self.day//SEASON%4==3 and (site in self.ice or
-                self.frozen40.get(site,0)>self.day)
+                self.frozen.get(site,0)>self.day)
 
     def mode(self,x,action):
         old=super().mode(x,action)
         if old=='flight' or self.active40(x.id,'flight'):
-            if self.teams.get(x.id) or self.weather40(x.home) or self.active40(x.id,'sticky'):
+            if self.teams.get(x.id) or self.weather(x.home) or self.active40(x.id,'sticky'):
                 return 'foot'
             return 'flight'
         return old
@@ -36,14 +36,14 @@ class Effects40:
     def path(self,x,dest):
         if x.home!=dest and self.mode(x,'move')=='flight':
             return 1,[self.active40(x.id,'flight') or self.means(x,'flight')]
-        if self.weather40(x.home) and self.means(x,'flight'):
+        if self.weather(x.home) and self.means(x,'flight'):
             days,route=self.itinerary(x,x.home,dest,'foot')
             return (len(route)-1,[]) if route else (99,[])
         return super().path(x,dest)
 
     def days(self,a,b,mode,day):
         normal=super().days(a,b,mode,day)
-        if mode!='flight' and (self.frozen40.get(a,0)>day or self.frozen40.get(b,0)>day):
+        if mode!='flight' and (self.frozen.get(a,0)>day or self.frozen.get(b,0)>day):
             return normal+2
         return normal
 
@@ -58,16 +58,16 @@ class Effects40:
         ok=super().depart(x,dest,act,b,g,refs)
         if ok and (trip:=self.trips.get(x.id)) and trip.mode=='flight':
             self.status40.pop((x.id,'veil'),None)
-            self.veil39.pop(x.id,None)
+            self.veil.pop(x.id,None)
             self.log[trip.start].delta['seen_from']=list(trip.route)
             self.log[trip.start].delta['witnesses']=[j for site in trip.route for j in self.targets(site)
                 if j!=x.id and j not in self.stone and 'sight' not in self.scars.get(j,{})]
         return ok
 
-    def passive40(self,x,k):
+    def passive(self,x,k):
         return k in NATIVE.get(x.beast,()) or self.active40(x.id,k)
 
-    def weak40(self,x,k):
+    def weak(self,x,k):
         if k in WEAK.get(x.beast,()):
             return True
         traits=SPECIES.get(x.beast,{}).get('props',())
@@ -104,7 +104,7 @@ class Effects40:
                         or not y.beast and (not self.adult(y) or y.service)
                         or y.beast and (i not in self.dangers or self.lairs.get(loc)==i)
                         or self.active40(i,'sleep') or self.active40(i,'sticky')
-                        or self.active40(i,'lure') or not self.weak40(y,k)):
+                        or self.active40(i,'lure') or not self.weak(y,k)):
                     continue
                 if site!=loc:
                     days,path=self.itinerary(y,loc,site,self.mode(y,'follow_trace'))
@@ -116,7 +116,7 @@ class Effects40:
         return self.record('property_effect',x.id,y.id,why=k,refs={source:'source'},
                            action=why,until=self.day+SEASON,**kw)
 
-    def expose40(self,x,y,k,source,how='contact',*,reflected=False):
+    def expose(self,x,y,k,source,how='contact',*,reflected=False):
         """True changes only. The same checks apply to an involuntary exposure."""
         if k in self.without40 or not x.alive or not y.alive or not source:
             return 0
@@ -124,17 +124,17 @@ class Effects40:
         if y.home!=loc:
             return 0
         if k in DRAW:
-            y=y if y is not x and self.weak40(y,k) else self.draw40(x,k)
+            y=y if y is not x and self.weak(y,k) else self.draw40(x,k)
             if not y:
                 return 0
         i,j=x.id,y.id
-        if k in ('poison','sleep') and not self.weak40(y,k):
+        if k in ('poison','sleep') and not self.weak(y,k):
             return 0
         if k in HARM and not reflected and x is not y:
             if shield:=self.active40(j,'mirror'):
                 self.status40.pop((j,'mirror'))
                 n=self.record('intercept',j,i,why='mirror',refs={shield:'defence',source:'attempt'},effect=k)
-                self.expose40(y,x,k,n,'reflect',reflected=True)
+                self.expose(y,x,k,n,'reflect',reflected=True)
                 return n
         # Контрсвойство исчерпывается. Противоположные температуры нейтрализуют друг друга.
         for stop in P[k].stops:
@@ -148,11 +148,11 @@ class Effects40:
                                           if (j,u) not in self.forgotten and self.p[u].alive),0)
             if not other or (j,other) in self.forgotten:
                 return 0
-        if k=='rot' and (self.frozen40.get(loc,0)>self.day or
+        if k=='rot' and (self.frozen.get(loc,0)>self.day or
                           not (self.stores[loc] or self.s[loc].crop)):
             return 0
         if k=='force' and not (y.prisoner or x is not y and y.equipment.get('weapon') and not y.equipment['weapon'].lot or
-                               self.active40(j,'sticky') or self.frozen40.get(loc,0)>self.day):
+                               self.active40(j,'sticky') or self.frozen.get(loc,0)>self.day):
             return 0
         if k in ('flight','ward','veil','mirror','sleep','sticky','fear') and self.active40(j,k):
             return 0
@@ -163,7 +163,7 @@ class Effects40:
             self.affected40.add(j)
             self.status40[j,key]=self.day+SEASON,n
             if key in ('sleep','cold','poison'):
-                self.work_stops40.add(j)
+                self.work_stops.add(j)
         def clear(key):
             if old:=self.active40(j,key):
                 self.log[n].refs.setdefault(old,'overcome')
@@ -182,7 +182,7 @@ class Effects40:
             d['destination']=loc
         elif k=='cold':
             set_state('cold')
-            self.frozen40[loc]=self.day+SEASON
+            self.frozen[loc]=self.day+SEASON
             self.chilled[loc]=n
             site=self.s[loc]
             loss=min(site.crop,1+site.crop//8)
@@ -193,7 +193,7 @@ class Effects40:
             clear('cold')
             clear('sleep')
             set_state('warm')
-            self.frozen40.pop(loc,None)
+            self.frozen.pop(loc,None)
             if loc in self.ice:
                 self.thaw(loc,n)
             if loc in self.chilled:
@@ -203,7 +203,7 @@ class Effects40:
                 self.chilled[loc]=n
         elif k in ('light','noise','truth'):
             clear('veil')
-            self.veil39.pop(j,None)
+            self.veil.pop(j,None)
             if k=='truth':
                 set_state('truth')
                 for a,b in tuple(self.forgotten):
@@ -220,12 +220,12 @@ class Effects40:
             if k in ('noise','light'):
                 for beast_id in self.dangers:
                     z=self.p[beast_id]
-                    if self.local(z,loc) and self.weak40(z,k):
+                    if self.local(z,loc) and self.weak(z,k):
                         self.affected40.add(z.id)
                         self.status40[z.id,'fear']=self.day+SEASON,n
                         z.wake=max(z.wake,self.t+1)
                         d.setdefault('repelled',[]).append(z.id)
-            if self.weak40(y,k):
+            if self.weak(y,k):
                 set_state('fear')
                 y.wake=max(y.wake,self.t+1)
         elif k in ('force','sharp'):
@@ -243,8 +243,8 @@ class Effects40:
             elif x is not y and y.equipment.get('weapon') and not y.equipment['weapon'].lot:
                 d['disarmed']=y.equipment['weapon'].name
                 y.equipment['weapon']=None
-            elif self.frozen40.get(loc,0)>self.day:
-                self.frozen40.pop(loc,None)
+            elif self.frozen.get(loc,0)>self.day:
+                self.frozen.pop(loc,None)
             else:
                 set_state('sticky' if k=='force' else 'poison')
                 if k=='sharp':
@@ -276,7 +276,7 @@ class Effects40:
             y.hurt=n
         else:
             set_state(k)
-            if k=='mirror' and self.weak40(y,k):
+            if k=='mirror' and self.weak(y,k):
                 set_state('fear')
                 y.wake=max(y.wake,self.t+1)
             if k=='ward':
@@ -294,10 +294,10 @@ class Effects40:
         return super().toll32(x,z,dest)
 
     def can_work(self,x):
-        if x.id in self.work_stops40:
+        if x.id in self.work_stops:
             if self.active40(x.id,'cold') or self.active40(x.id,'sleep') or self.active40(x.id,'poison'):
                 return False
-            self.work_stops40.discard(x.id)
+            self.work_stops.discard(x.id)
         return super().can_work(x)
 
     def ban(self,i,what):
@@ -334,20 +334,20 @@ class Effects40:
             return
         return super().fight(x,y,g,act,refs)
 
-    def saw_deed32(self,witness,event,actor):
-        if event.id in self.unseen40:
+    def saw_deed(self,witness,event,actor):
+        if event.id in self.unseen:
             return False
-        return super().saw_deed32(witness,event,actor)
+        return super().saw_deed(witness,event,actor)
 
     def murder_news(self,y,killer,n):
         if killer and self.active40(killer.id,'veil') and not self.lit(self.log[n].loc):
-            self.unseen40.add(n)
+            self.unseen.add(n)
             self.record('unseen',killer.id,y.id,why='veil',
                         refs={n:'deed',self.active40(killer.id,'veil'):'cover'})
             return
         return super().murder_news(y,killer,n)
 
     def trial(self,x,y,g,judge,news):
-        if news in self.unseen40 or getattr(g,'start',0) in self.unseen40:
+        if news in self.unseen or getattr(g,'start',0) in self.unseen:
             return
         return super().trial(x,y,g,judge,news)

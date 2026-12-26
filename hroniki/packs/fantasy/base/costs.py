@@ -5,7 +5,7 @@ from ..people.desires import FORCE
 from ..data.troubles_data import LOSSES
 
 
-class Balance40:
+class Balance:
     def run(self):
         # The log stays live for the entire century. Do not rescan all old
         # generations as every few hundred small records are appended.
@@ -62,9 +62,9 @@ class Balance40:
                     continue
                 yield Offer(i,x.id,'grave',powers,death,self.d.JOB_PAY)
 
-    def choose_price37(self,x,wish,target,ward,organ=None):
+    def choose_price(self,x,wish,target,ward,organ=None):
         if organ:
-            return super().choose_price37(x,wish,target,ward,organ)
+            return super().choose_price(x,wish,target,ward,organ)
         # Ставки только на то, чем человек добивается своей цели или пользуется
         # после её исполнения. Нет квот и штрафов за частую цену.
         v=x.values

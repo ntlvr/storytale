@@ -28,10 +28,10 @@ def resolve(weights, roll):
 
 class Grafts:
     def __init__(self, *args, **kwargs):
-        self.partial35 = {}
-        self.turned35 = {}
+        self.partial = {}
+        self.turned = {}
         super().__init__(*args, **kwargs)
-        self.original_dragon35 = self.wyrm
+        self.original_dragon = self.wyrm
 
     def _surgeon(self, x):
         if x is self.devil:
@@ -42,25 +42,25 @@ class Grafts:
         return (rank is not None and x.career.rank >= rank
                 and not self._recent_wound(x) and x.blocked <= self.t and super()._surgeon(x))
 
-    def surgeons35(self, experts):
+    def surgeons(self, experts):
         # Приглашают лучшего доступного мастера. Дьявол приходит по призыву.
         available = [x for x in experts if self._surgeon(x)]
         if self.devil and self._surgeon(self.devil):
             available.append(self.devil)
         return available
 
-    def patient35(self, x, organ):
+    def patient(self, x, organ):
         if organ.kind == 'hoard' and self.p[self.wyrm].alive:
             return False
         if (x.beast or not self.adult(x) or x.id in self.grafts or x.id in self.morphs
                 or not self.local(x, x.home) or not self.service_ready(x.id)
                 or x.id in self.stone or self.guarding(x)
-                or x.id in self.promised or self.commanding23(x.id)):
+                or x.id in self.promised or self.commanding(x.id)):
             return False
         return True
 
     def candidate35(self, x, organ, surgeon):
-        if x.id == surgeon.id or not self.patient35(x, organ):
+        if x.id == surgeon.id or not self.patient(x, organ):
             return False
         if surgeon is self.devil:
             # Без смеха нельзя расплатиться второй раз. Обещанное уже занято.
@@ -125,18 +125,18 @@ class Grafts:
         if o.kind == 'troll':
             self._troll_blood.add(x.id)
         if outcome == 'partial':
-            self.partial35[x.id] = self.record('disfigured', x.id, why=o.kind,
+            self.partial[x.id] = self.record('disfigured', x.id, why=o.kind,
                 refs={n:'graft'}, sign=SHAPES[o.kind].sign, regard=-DISFIGUREMENT)
         elif outcome == 'full':
             self.first_sign(x, o.kind, n)
             m = self.living_forms[x.id]
             m.changed = self.form_fact(m, 'form_change', x.id, anchors=(), wild=True)
-            self.become35(x, m)
+            self.become(x, m)
         return n
 
     def regard(self, i, j):
         base = super().regard(i, j)
-        return base - DISFIGUREMENT if j in self.partial35 and i != j else base
+        return base - DISFIGUREMENT if j in self.partial and i != j else base
 
     def can_judge(self, z, x, y):
         return (not z.beast and not self.transformed(z)
@@ -146,18 +146,18 @@ class Grafts:
         return not x.beast and super().may_cast(x)
 
     def liability(self, e):
-        if e.b in self.turned35:
+        if e.b in self.turned:
             return 'monster'
         return super().liability(e)
 
     def instinct(self, x, m):
         # Превращённый живёт по календарю своего вида, без второй вылазки.
-        if x.id not in self.turned35:
+        if x.id not in self.turned:
             super().instinct(x, m)
 
-    def become35(self, x, m):
+    def become(self, x, m):
         i, n = x.id, m.changed
-        self.turned35[i] = n
+        self.turned[i] = n
         if i in self.current:
             self.close(self.current[i], 'changed', n)
         if i in self.captain:
@@ -175,11 +175,11 @@ class Grafts:
                 self.release_body(j, n, 'career')
         self.active.pop(i, None)
         self.s[x.home].people.pop(i)
-        house = self.room33.pop(i, 0)
+        house = self.room.pop(i, 0)
         if house:
-            self.houses33[house].family.discard(i)
-        self.displaced33.pop(i, None)
-        self.haven33.pop(i, None)
+            self.houses[house].family.discard(i)
+        self.displaced.pop(i, None)
+        self.haven.pop(i, None)
         if x.spouse:
             self.p[x.spouse].spouse = 0
             x.spouse = 0

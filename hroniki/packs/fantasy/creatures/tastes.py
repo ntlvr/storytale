@@ -191,7 +191,7 @@ class Creatures:
             # Один сильный мотив либо два средних по шкале от 0 до 9.
             # Долгая привязанность к месту может перевесить страх.
             resolve=x.traits[0]+x.traits[1]+min(h.places[here],4)+3*(why=='favourite')
-            if (not self.guard_motive32(x,victim,foe,h)):
+            if (not self.guard_motive(x,victim,foe,h)):
                 continue
             n=self.record('beast_guard',i,victim.id,foe.id,why=why,loc=here,
                 refs={attack:'contest',proof:'memory'},species=x.beast,resolve=resolve)

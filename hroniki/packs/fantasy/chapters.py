@@ -21,11 +21,11 @@ from importlib import import_module
 # GuildWorld -> … -> engine.runtime.Simulation.
 PARTS = (
     # Вещи, село и держава
-    ('things.things','Things43'), ('creatures.wrath','Ways43'), ('places.council','Council43'), ('places.palace','Palace43'),
-    ('places.place','Place42'),
+    ('things.things','Things43'), ('creatures.wrath','Ways'), ('places.council','Council'), ('places.palace','Palace'),
+    ('places.place','Place'),
     # Что люди знают о вещах и как их применяют
-    ('things.lasting','Lasting41'), ('things.wits','Wits41'), ('things.shields','Guard41'),
-    ('things.purpose','Purpose'), ('things.holding','Matter'), ('things.effects','Effects40'), ('base.costs','Balance40'),
+    ('things.lasting','Lasting41'), ('things.wits','Wits'), ('things.shields','Guard'),
+    ('things.purpose','Purpose'), ('things.holding','Matter'), ('things.effects','Effects40'), ('base.costs','Balance'),
     ('things.means','Means'), ('people.answers','Answers'),
     # Проклятия, потери, суд
     ('magic.burdens','Burdens'), ('people.motives','Motives39'), ('places.court','Court'),

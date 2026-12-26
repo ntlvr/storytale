@@ -20,11 +20,11 @@ WORTH = dict(sight=8,hand=6,craft=6,face=5,eye=4,leg=5,voice=5,hearing=4,magic=8
              child_years=8,lineage=6,memory=4,estrangement=4,shadow=3,sleep=3,laugh=2,smell=2,fear=3,gullible=2)
 
 
-class Ways43:
+class Ways:
     def __init__(self,*a,**kw):
         self.wed43=defaultdict(set)   # житель -> все, с кем состоял в браке
         self.dread43=set()            # видели кару дьявола и красть у него не станут
-        self.crimes43=defaultdict(int)# обидчик -> сколько раз провинился перед дьяволом
+        self.crimes=defaultdict(int)# обидчик -> сколько раз провинился перед дьяволом
         super().__init__(*a,**kw)
         for x in self.p.values():
             if x.spouse:
@@ -47,13 +47,13 @@ class Ways43:
                 e.delta['amount']+=extra
         elif self.devil and e.a==self.devil.id and e.delta.get('attacker')==e.b and e.b in self.p and not self.p[e.b].beast:
             # Напал на дьявола и проиграл. Кара придёт вместе с карой ворам.
-            self.owed41.append((e.id,self.day+30))
+            self.owed.append((e.id,self.day+30))
 
-    def deal41(self,x,h,t,plan,way):
+    def deal(self,x,h,t,plan,way):
         """Видевший кару дьявола красть у него не станет."""
         if h is self.devil and x.id in self.dread43:
             return ''
-        return super().deal41(x,h,t,plan,way)
+        return super().deal(x,h,t,plan,way)
 
     # ---------- 2. Дьявол ----------
     def strength(self,x):
@@ -62,36 +62,36 @@ class Ways43:
         сильнее. Опытный воин даёт 12–20, дракон с золотом за 60."""
         value=super().strength(x)
         if x is self.devil:
-            value+=16+min(15,1.5*sum(t.kind=='price' for t in self.held40.get(x.id,{}).values()))
+            value+=16+min(15,1.5*sum(t.kind=='price' for t in self.held.get(x.id,{}).values()))
         return value
 
-    def cowed43(self,x):
+    def cowed(self,x):
         """Перед дьяволом робеет каждый, кто способен бояться."""
         return .6 if 'fear' not in self.scars.get(x.id,{}) else 1
 
     def sides(self,left,right):
         a,b,details=super().sides(left,right)
         if right[0] is self.devil:
-            a*=self.cowed43(left[0])
+            a*=self.cowed(left[0])
         elif left[0] is self.devil:
-            b*=self.cowed43(right[0])
+            b*=self.cowed(right[0])
         return a,b,details
 
     def perceive(self,x,y,act,own,support,foe,team,rumour):
         if y is self.devil and y:
-            own,support=own*self.cowed43(x),support*self.cowed43(x)
+            own,support=own*self.cowed(x),support*self.cowed(x)
         return super().perceive(x,y,act,own,support,foe,team,rumour)
 
     def source(self,x,n):
-        """Отнятое в наказание дьявол оставляет себе, как плату (matter40)."""
+        """Отнятое в наказание дьявол оставляет себе, как плату (matter)."""
         return 'pact' if self.log[n].kind=='devil_wrath' else super().source(x,n)
 
     def answer41(self):
         """Дьявол пришёл к обидчику: вору или тому, кто поднял на него руку.
-        Сперва тот может попробовать договориться (parley43), и только тогда
+        Сперва тот может попробовать договориться (parley), и только тогда
         отделается половиной денег. Иначе кара, wrath43."""
-        rest,queue=[],self.owed41
-        self.owed41=[]
+        rest,queue=[],self.owed
+        self.owed=[]
         for n,when in queue:
             e=self.log[n]
             x=self.p[e.a if e.kind=='item_change' else e.b]
@@ -101,8 +101,8 @@ class Ways43:
                 rest.append((n,when))
                 continue
             t=self.things40.get(e.delta.get('carrier',0))
-            self.crimes43[x.id]+=1
-            if self.parley43(x):
+            self.crimes[x.id]+=1
+            if self.parley(x):
                 paid=(x.money+1)//2
                 m=self.record('devil_answer',self.devil.id,x.id,why='talked',loc=x.home,refs={n:'offence'},
                               paid=paid,charm=x.charm,wits=x.intellect)
@@ -110,16 +110,16 @@ class Ways43:
                 self.devil.receive(paid,m)
             else:
                 m=self.wrath43(x,n)
-            if t and not t.spent and t.owner==x.id and x.alive and self.usable40(t):
-                self.handoff40(t,self.devil,self.record('devil_answer',self.devil.id,x.id,why='reclaim',loc=x.home,
+            if t and not t.spent and t.owner==x.id and x.alive and self.usable(t):
+                self.handoff(t,self.devil,self.record('devil_answer',self.devil.id,x.id,why='reclaim',loc=x.home,
                     refs={m:'offence',t.last:'custody'},carrier=t.origin))
-        self.owed41.extend(rest)
+        self.owed.extend(rest)
 
-    def parley43(self,x):
+    def parley(self,x):
         """Удалось ли уговорить. Нужно всё сразу: голос, что предложить (от 100
         монет), язык и ум (сумма ума и десятой доли обаяния от 13) и
         то, что это первая вина. Второй раз дьявол не слушает."""
-        return (self.crimes43[x.id]==1 and x.money>=100 and not self.ban(x.id,'speech')
+        return (self.crimes[x.id]==1 and x.money>=100 and not self.ban(x.id,'speech')
                 and 'voice' not in self.scars.get(x.id,{}) and x.intellect+x.charm/10>=13)
 
     def wrath43(self,x,n):
@@ -150,10 +150,10 @@ class Ways43:
             # Одни деньги — слабая кара (PV), поэтому только для того,
             # кому они дороже всего прочего.
             bids['ruin']=v['wealth']+3*x.traits[2]-30
-        how='death' if self.crimes43[x.id]>=2 or not bids else max(bids,key=bids.get)
+        how='death' if self.crimes[x.id]>=2 or not bids else max(bids,key=bids.get)
         seen=[y.id for y in self.adults42(x.home) if y is not x]
         m=self.record('devil_wrath',self.devil.id,x.id,kin.id if how=='soul' else 0,why=how,loc=x.home,
-                      refs={n:'offence'},offence=self.crimes43[x.id],loss=loss if how=='loss' else '',many=seen)
+                      refs={n:'offence'},offence=self.crimes[x.id],loss=loss if how=='loss' else '',many=seen)
         self.dread43.update(seen)
         self.dread43.add(x.id)
         if how=='soul':
@@ -181,7 +181,7 @@ class Ways43:
     def march43(self):
         """Раз в год (120-й день, после raise_host в 90-й).
         1. Стоянка войска и дом хозяина в страхе: на место ложится то же
-           состояние 'fear', что от страшной вещи, и люди уезжают (moves42).
+           состояние 'fear', что от страшной вещи, и люди уезжают (moves).
         2. Властный, жадный или мстительный хозяин ведёт его на соседей.
            Навстречу правитель собирает живых обычным набором (shadow23.muster), бой
            обычный (battle23): павшие ложатся в могилы, и их тоже можно поднять.
@@ -220,7 +220,7 @@ class Ways43:
             return
         d.remember(fight)
         if self.log[fight].kind=='surrender' or self.log[fight].a==x.id:
-            self.occupy23(d,p,fight)
+            self.occupy(d,p,fight)
             stock=self.stores[p.loc]
             self.log[p.last].delta['fear']=len(self.s[p.loc].people)
             self.log[m].delta['stores']=stock
@@ -244,9 +244,9 @@ class Ways43:
     def unrelated(self,x,y):
         """Свойственники по прямой линии не женятся: муж дочери, жена отца,
         дети супруга — и после смерти того, кто их связал."""
-        return super().unrelated(x,y) and not self.inlaw43(x,y) and not self.inlaw43(y,x)
+        return super().unrelated(x,y) and not self.inlaw(x,y) and not self.inlaw(y,x)
 
-    def inlaw43(self,x,y):
+    def inlaw(self,x,y):
         """y состоял в браке с ребёнком или родителем x."""
         wed=getattr(self,'wed43',{}).get(y.id,())
         return any(j in wed for j in (*x.children,*x.parents))

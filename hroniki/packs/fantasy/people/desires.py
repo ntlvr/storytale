@@ -27,21 +27,21 @@ class Need:
 class Desires:
     def __init__(self,*args,**kwargs):
         self.influence37 = {}
-        self.mysteries37 = {}
-        self.destitute37 = {}
+        self.mysteries = {}
+        self.destitute = {}
         self.contracts37 = {}
-        self.gifts37 = {}
+        self.gifts = {}
         super().__init__(*args,**kwargs)
 
     record_kinds={'inquiry','join','decline','ransom','news','deny'}
 
     def after_record(self,e):
         if e.kind=='deny' and e.delta.get('request') in ('ask','borrow'):
-            self.destitute37[e.a]=e.id
+            self.destitute[e.a]=e.id
         elif e.kind=='inquiry' and e.why=='unknown':
-            self.mysteries37[e.a,e.c]=e.id
+            self.mysteries[e.a,e.c]=e.id
         elif e.kind=='news' and e.why!='rumor':
-            self.mysteries37.pop((e.a,e.c),None)
+            self.mysteries.pop((e.a,e.c),None)
         elif e.kind in ('join','decline') and e.a in self.influence37 and not e.delta['veto']:
             n=self.influence37[e.a]
             e.refs[n]='influence'
@@ -49,27 +49,27 @@ class Desires:
         elif e.kind=='ransom' and e.a in self.contracts37:
             pact=self.log[self.contracts37[e.a]]
             if pact.why=='ransom' and pact.delta['ward']==e.c:
-                e.refs[self.gifts37[e.a]]='gold'
+                e.refs[self.gifts[e.a]]='gold'
 
-    def can_ask37(self,x):
+    def can_ask(self,x):
         return (not x.beast and x.id not in self.offered and x.id not in self.promised
                 and self.local(x,x.home) and self.adult(x) and not self.transformed(x)
                 and x.id not in self.stone and not self.ban(x.id,'speech')
                 and 'voice' not in self.scars.get(x.id,())
                 and self.devil.id not in x.enemies and x.id not in self.devil.enemies)
 
-    def truth37(self):
+    def truth(self):
         # Улика нужна человеку, уже искавшему свидетелей. Для выбора дела
         # он не знает, ошибочен ли слух и кто на самом деле совершил убийство.
-        for (i,j),n in list(self.mysteries37.items()):
+        for (i,j),n in list(self.mysteries.items()):
             x=self.p[i]
             report=x.reports.get(('murder',j))
             if (not x.alive or i in self.offered or self.day-self.log[n].day>YEAR
                     or (report and self.log[report].why!='rumor') or (i,j) in self.excluded):
-                del self.mysteries37[i,j]
+                del self.mysteries[i,j]
                 continue
             fact=link(self.log[n],'fact')
-            if not self.can_ask37(x) or self.log[fact].delta.get('liability')!='murder':
+            if not self.can_ask(x) or self.log[fact].delta.get('liability')!='murder':
                 continue
             if x.values['justice']<65 and x.odd!='feud':
                 continue
@@ -78,10 +78,10 @@ class Desires:
             urgency=48+x.values['justice']//3+x.values['family']//5+6*(x.odd=='feud')
             yield Need(x,'revelation',0,j,n,urgency,'no_witness',proof=report or fact)
 
-    def obstacles37(self,x,y,ward,a,cause):
+    def obstacles(self,x,y,ward,a,cause):
         """Рассматриваем доступную подмогу, известную цену выкупа и прошлые неудачи."""
         wish=a.key if a else 'save'
-        if not self.can_ask37(x) or not y.alive or y.id==x.id or y.id in x.friends:
+        if not self.can_ask(x) or not y.alive or y.id==x.id or y.id in x.friends:
             return
         if ward and (x.id,ward) in self.excluded:
             return
@@ -145,17 +145,17 @@ class Desires:
         if (n and act=='ransom' and self.log[n].why=='ransom'
                 and self.log[n].delta['ward']==g.c and self.log[n].delta['target']==b):
             refs=dict(refs)
-            refs[self.gifts37[x.id]]='gold'
+            refs[self.gifts[x.id]]='gold'
         return super().undertake(x,y,g,act,b,refs)
 
     def needs37(self):
-        yield from self.truth37()
-        for i,n in list(self.destitute37.items()):
+        yield from self.truth()
+        for i,n in list(self.destitute.items()):
             x=self.p[i]
             if not x.alive or i in self.offered or self.day-self.log[n].day>YEAR:
-                del self.destitute37[i]
+                del self.destitute[i]
                 continue
-            if not self.can_ask37(x) or not x.food or x.food!=self.s[x.home].famine:
+            if not self.can_ask(x) or not x.food or x.food!=self.s[x.home].famine:
                 continue
             missing=self.price(x,'buy')-x.money
             if missing>0 and not self.ban(i,'money'):
@@ -166,8 +166,8 @@ class Desires:
             x=self.p[a.owner]
             v=self.log[a.vow]
             if a.key in FORCE and v.b:
-                yield from self.obstacles37(x,self.p[v.b],v.c,a,v.id)
-            elif (a.key=='grain' and self.can_ask37(x) and x.food
+                yield from self.obstacles(x,self.p[v.b],v.c,a,v.id)
+            elif (a.key=='grain' and self.can_ask(x) and x.food
                   and self.s[x.home].famine==x.food and x.money<self.price(x,'buy')
                   and not self.ban(x.id,'money')):
                 yield Need(x,'wealth',0,0,v.id,a.intensity,'famine',a,x.food,self.price(x,'buy')-x.money)
@@ -183,12 +183,12 @@ class Desires:
                 if not any(g.key=='save' and g.c==i and g.b==z.prisoner and not (g.end or g.cancelled)
                            for g in x.goals):
                     continue
-                yield from self.obstacles37(x,self.p[z.prisoner],i,None,x.reports['cell',i])
+                yield from self.obstacles(x,self.p[z.prisoner],i,None,x.reports['cell',i])
         for need in self.personal37():
-            if self.can_ask37(need[0]):
+            if self.can_ask(need[0]):
                 r=Need(*need)
                 if r.wish in ('cleanse','restore'):
-                    r.proof=self.hardship37(r.x,r.cause)
+                    r.proof=self.hardship(r.x,r.cause)
                 yield r
 
     def life_month(self):
@@ -202,16 +202,16 @@ class Desires:
     def tempt(self,x,a):
         v=self.log[a.vow]
         if v.b and not a.end and a.key in FORCE and not (a.goal and (a.goal.end or a.goal.cancelled)):
-            for need in self.obstacles37(x,self.p[v.b],v.c,a,v.id):
+            for need in self.obstacles(x,self.p[v.b],v.c,a,v.id):
                 return self.bargain37(need)
 
     def bargain37(self,r):
         x,wish,t,j=r.x,r.wish,r.target,r.ward
-        if not self.devil or not self._surgeon(self.devil) or not self.can_ask37(x):
+        if not self.devil or not self._surgeon(self.devil) or not self.can_ask(x):
             return
         if wish in ('ransom','wealth') and self.ban(x.id,'money'):
             return
-        price=self.choose_price37(x,wish,t,j)
+        price=self.choose_price(x,wish,t,j)
         if not price:
             return
         due=self.day+YEAR
@@ -225,7 +225,7 @@ class Desires:
         cost=self.price_cost(x,price)
         resistance=79+x.values['freedom']//5+cost
         a=r.arc or Life(x.id,wish,r.cause,motive,r.urgency)
-        accept,choice=self.pact_choice31(x,a,price,urgency,resistance)
+        accept,choice=self.pact_choice(x,a,price,urgency,resistance)
         refs={terms:'terms',motive:'vow'}
         if r.proof and r.proof!=motive:
             refs[r.proof]='obstacle'
@@ -248,7 +248,7 @@ class Desires:
                 if x.traits[3]>=6 or x.values['knowledge']>=65:
                     self.devil_lesson(x,n)
             elif wish in PERSONAL:
-                effect=self.fulfil37(x,wish,t,j,r.cause,n)
+                effect=self.fulfil(x,wish,t,j,r.cause,n)
             elif wish in ('ransom','wealth'):
                 effect=self.record('devil_gold',x.id,t,j,why=wish,refs={n:'pact'},
                                    before=x.money,amount=r.coins)
@@ -264,9 +264,9 @@ class Desires:
                 effect=self.record('devil_voice',x.id,t,why=wish,refs={n:'pact'},authority=18,until=due)
                 self.influence37[x.id]=effect
             else:
-                effect=self.grant39(r,n)
+                effect=self.grant(r,n)
             assert effect, (wish,n)
-            self.gifts37[x.id]=effect
+            self.gifts[x.id]=effect
         return n
 
     def collect_sight(self,x,n):

@@ -35,30 +35,30 @@ class Affection:
             for i in self.friends31.get(j,()):
                 x,h=self.p[i],self.habits30[i]
                 if (not self.together(x,y) or not self.service_ready(i) or self.guarding(x)
-                    or self.friend_pause31.get(i,0)>self.day or has(x,'heartless')
+                    or self.friend_pause.get(i,0)>self.day or has(x,'heartless')
                     or asleep(self,x)
                     or self.choose_favourite(x,h)!=j or x.traits[1]+h.people[j]<5):
                     continue
                 memory=h.personal[j]
                 if self.feed32(x,y,memory,self.nature32(x),GIFTS.get(x.beast,{})):
-                    self.friend_pause31[i]=self.day+YEAR
-                    self.given31.add(memory)
+                    self.friend_pause[i]=self.day+YEAR
+                    self.given.add(memory)
                     break
 
-    def interest32(self,x,y):
+    def interest(self,x,y):
         if has(x,'keeps_souls'):
             return self.pacts.get(y.id) or self.souls.get(y.id)
         return 0
 
     def care31(self,x,y,memory):
         # Дьявол бережёт должника, пока есть что взыскать.
-        if has(x,'keeps_souls') and not self.interest32(x,y):
+        if has(x,'keeps_souls') and not self.interest(x,y):
             return False
         if y.prisoner:
-            return self.rescue32(x,y,memory)
+            return self.rescue(x,y,memory)
         if (not self.together(x,y) or self.transformed(y) or not self.service_ready(x.id)
             or asleep(self,x)
-            or self.guarding(x) or self.friend_pause31.get(x.id,0)>self.day):
+            or self.guarding(x) or self.friend_pause.get(x.id,0)>self.day):
             return False
         nature=self.nature32(x)
         powers=GIFTS.get(x.beast,{})
@@ -67,22 +67,22 @@ class Affection:
                 # У огра та же перевязка, что в heroes. Увечья и давние
                 # ранения от неё не исчезают.
                 method='bandage' if x is self.fairy_ogre else 'life'
-                n=self.note_care32(x,y,memory,method,y.hurt,healed=y.id)
+                n=self.note_care(x,y,memory,method,y.hurt,healed=y.id)
                 y.hurt=0
-                return self.response32(x,y,n)
-            if self.hire32(x,y,memory,nature):
+                return self.response(x,y,n)
+            if self.hire(x,y,memory,nature):
                 return True
         if y.food and self.feed32(x,y,memory,nature,powers):
             return True
-        if memory in self.given31:
+        if memory in self.given:
             return False
         return self.gift31(x,y,memory)
 
-    def note_care32(self,x,y,memory,method,need,other=0,extra=(),**data):
+    def note_care(self,x,y,memory,method,need,other=0,extra=(),**data):
         return self.record('beast_care',x.id,y.id,other,why=method,
-            refs=because((memory,'memory'),(need,'need'),(self.interest32(x,y),'claim'),*extra),species=x.beast,**data)
+            refs=because((memory,'memory'),(need,'need'),(self.interest(x,y),'claim'),*extra),species=x.beast,**data)
 
-    def hire32(self,x,y,memory,nature):
+    def hire(self,x,y,memory,nature):
         # Найм требует речи, понимания цены и готовности расстаться
         # с частью собственного запаса. За должника никто не доплачивает.
         price=self.d.JOB_PAY
@@ -97,28 +97,28 @@ class Affection:
                 or self.guarding(z) or y.id in z.enemies or x.id in z.enemies
                 or x.id in self.wronged[i]):
                 continue
-            n=self.note_care32(x,y,memory,'medicine',y.hurt,i,((z.career.last,'practice'),),
+            n=self.note_care(x,y,memory,'medicine',y.hurt,i,((z.career.last,'practice'),),
                                paid=price,healed=y.id,rank=z.career.rank)
             self._move_cash(x,z,n,price)
             y.hurt=0
             self.leases[i]=self.day+SEASON
             z.blocked=max(z.blocked,self.t+1)
             self.feel(y.id,i,'gratitude',25,n)
-            return self.response32(x,y,n)
+            return self.response(x,y,n)
         return False
 
     def feed32(self,x,y,memory,nature,powers):
         loc=x.home
-        if has(x,'keeps_souls') and not self.interest32(x,y):
+        if has(x,'keeps_souls') and not self.interest(x,y):
             return False
         if fits('feed',powers):
-            n=self.note_care32(x,y,memory,'growth',y.food,fed=y.id)
+            n=self.note_care(x,y,memory,'growth',y.food,fed=y.id)
         elif ({'coin','speech'}<=nature.methods and nature.empathy>=max(4,nature.greed)
               and x.money>=self.price(y,'buy')):
             price=self.price(y,'buy')
-            n=self.note_care32(x,y,memory,'food',y.food,paid=price,fed=y.id)
+            n=self.note_care(x,y,memory,'food',y.food,paid=price,fed=y.id)
             x.spend(price)
-        elif (memory not in self.given31 and self.stores[loc]>0
+        elif (memory not in self.given and self.stores[loc]>0
               and nature.methods.intersection(('claw','force'))
               and nature.hunger+nature.possess>=nature.empathy+7):
             # Хищник понимает голод, но может не отличить общую еду
@@ -128,7 +128,7 @@ class Affection:
             harvest=self.last_harvest.get(loc,0)
             seed=bool(stock==1 and harvest and self.log[harvest].delta.get('seed'))
             self.stores[loc]-=1
-            n=self.note_care32(x,y,memory,'granary',y.food,extra=((harvest,'harvest'),),
+            n=self.note_care(x,y,memory,'granary',y.food,extra=((harvest,'harvest'),),
                                seed=seed,before=stock,after=stock-1)
             give_back=y.values['justice']+20*seed>65+4*y.traits[2]
             if give_back:
@@ -137,11 +137,11 @@ class Affection:
                 y.food=0
             decision=self.record('grain_choice',y.id,x.id,why='return' if give_back else 'eat',
                 refs={n:'care'},stock=self.stores[loc],fed=0 if give_back else y.id)
-            return self.response32(x,y,n,decision,give_back)
+            return self.response(x,y,n,decision,give_back)
         else:
             return False
         y.food=0
-        return self.response32(x,y,n)
+        return self.response(x,y,n)
 
     def gift31(self,x,y,memory):
         # Без просьбы подарок возможен только там, где он применим.
@@ -150,9 +150,9 @@ class Affection:
         powers=GIFTS.get(x.beast,{})
         if x.home in self.ice and ('fire' in nature.methods and
                 (fits('thaw',powers) or has(x,'hoards'))):
-            n=self.note_care32(x,y,memory,'thaw',self.ice[x.home][1])
+            n=self.note_care(x,y,memory,'thaw',self.ice[x.home][1])
             self.thaw(x.home,n)
-            return self.response32(x,y,n)
+            return self.response(x,y,n)
         if self.active_guard(y) or not self.adult(y):
             return False
         # Требуется способность затруднить подход или реально защитить.
@@ -172,7 +172,7 @@ class Affection:
             return False
         bonus=max(1,min(5,int(self.strength(x)//4),max(2,powers.get('ward',0),powers.get('force',0))))
         team=[dict(kind=x.beast,owner=x.id,worker=x.id)]
-        n=self.note_care32(x,y,memory,'guard',need,method_used=method,
+        n=self.note_care(x,y,memory,'guard',need,method_used=method,
                            bonus=bonus,team=team,until=self.day+SEASON)
         self.guards[y.id]=n
         crowd=0
@@ -186,9 +186,9 @@ class Affection:
         # Кому дорога свобода, тот острее чувствует цену охраны.
         # Наличие врага рядом делает даже навязчивую помощь уместнее.
         resent=bool(crowd and y.values['freedom']+4*y.traits[0]>72+30*bool(need))
-        return self.response32(x,y,n,crowd,resent)
+        return self.response(x,y,n,crowd,resent)
 
-    def response32(self,x,y,n,consequence=0,resent=False):
+    def response(self,x,y,n,consequence=0,resent=False):
         # Убираем или даём именно доверие к будущей услуге. Старую
         # запись о знакомстве и память о прошлой обиде не переписываем.
         key=('creature',x.id)

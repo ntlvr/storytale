@@ -94,10 +94,10 @@ class CharacterTests(unittest.TestCase):
         g = Goal(x.id,'learn',y.id,0,self.cause,1,90)
         with patch.object(w.r,'random',return_value=1):
             w.civil(x,y,g,'study',y.id,{})
-        self.assertFalse(w.deferred31)
+        self.assertFalse(w.deferred)
         w.forgotten[x.id,y.id] = self.cause
         x.values['knowledge'] = 55
         with patch.object(w.r,'random',return_value=0):
             w.civil(x,y,g,'study',y.id,{})
         self.assertEqual(x.master,y.id)
-        self.assertFalse(w.deferred31)
+        self.assertFalse(w.deferred)

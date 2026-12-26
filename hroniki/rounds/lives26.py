@@ -63,7 +63,7 @@ def life(r, birth, number):
 
     def person(j, event, case='n'):
         role = r.role(j, 0, event.id)
-        if w.p[j].beast and j not in getattr(w, 'turned35', {}):
+        if w.p[j].beast and j not in getattr(w, 'turned', {}):
             return form(role, case)
         if role in ('ученик','ученица'):
             last = next((v for v in reversed(school[j]) if v.id <= event.id),None)

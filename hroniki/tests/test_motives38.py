@@ -21,7 +21,7 @@ class MotivesTests(unittest.TestCase):
         foe = next(y for y in w.p.values() if y.beast == 'troll')
         vow = w.record('vow', x.id, foe.id, why='hunt')
         arc = w.current[x.id] = Life(x.id, 'hunt', self.o.origin, vow, 95, failures=1)
-        self.assertTrue(w.patient35(x, self.o))
+        self.assertTrue(w.patient(x, self.o))
         self.assertTrue(w.consent(x, self.o, self.h, arc))
         choice = w.log[w.consents[x.id, self.o.id, self.h.id]]
         self.assertIn(vow, choice.refs)
@@ -40,20 +40,20 @@ class MotivesTests(unittest.TestCase):
         cause = w.record('peril', foe.id, x.id, why='toll')
         g = Goal(x.id, 'hunt', foe.id, 0, cause, x.level, 90)
         x.goals.append(g)
-        self.assertTrue(w.patient35(x, self.o))
+        self.assertTrue(w.patient(x, self.o))
         self.assertTrue(w.consent(x, self.o, self.h, None))
         choice = w.log[w.consents[x.id, self.o.id, self.h.id]]
         self.assertEqual(choice.refs[cause], 'purpose')
         self.assertEqual(choice.delta['foe'], foe.id)
         foe.equipment['armor'] = cause
-        self.assertFalse(w.patient35(x, self.o))
+        self.assertFalse(w.patient(x, self.o))
         foe.equipment['armor'] = 0
         g.cancelled = True
-        self.assertFalse(w.patient35(x, self.o))
+        self.assertFalse(w.patient(x, self.o))
 
     def test_prevention_does_not_require_an_enemy(self):
         self.harvest('spider')
-        self.assertTrue(self.w.patient35(self.x, self.o))
+        self.assertTrue(self.w.patient(self.x, self.o))
 
     def test_payment_when_the_child_lives_or_turns(self):
         for turned in (False, True):
@@ -65,7 +65,7 @@ class MotivesTests(unittest.TestCase):
                 if turned:
                     y.beast = 'basilisk'
                     change = w.record('organ_graft', y.id, why='power', outcome='full')
-                    w.turned35[y.id] = change
+                    w.turned[y.id] = change
                 due = w.record('pact_due', x.id, w.devil.id, why='youth', refs={offer:'cause'})
                 n = w.maim(x, due, 'child_years')
                 w.log[n].delta['person'] = y.id

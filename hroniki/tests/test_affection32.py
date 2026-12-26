@@ -81,7 +81,7 @@ class AffectionTests(unittest.TestCase):
         w.settle_harvest(s,[y.id])
         self.assertIn(y.id,w.log[s.famine].affected)
         self.assertFalse(y.food)
-        self.assertIn(m,w.given31)
+        self.assertIn(m,w.given)
         self.assertGreater(x.wake,w.day)
         self.assertEqual(w.log[-2].why,'growth')
 

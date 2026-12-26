@@ -83,7 +83,7 @@ class HarvestMixin:
         for i in hungry:
             z=self.p[i]
             z.food=s.famine
-            if self.eat_turnip38(z):
+            if self.eat_turnip(z):
                 continue
             self.wakeup(z)
         # Есть сезон на покупку, помощь родных, просьбу к правителю и переезд.

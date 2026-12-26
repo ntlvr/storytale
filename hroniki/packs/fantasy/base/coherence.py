@@ -37,14 +37,14 @@ class Coherence:
         self.portals.clear()
         self.demon_horde.clear()
 
-    def genie_client32(self, x, genie):
+    def genie_client(self, x, genie):
         # В отличие от дьявола джинн не приходит по призыву. Все три
         # сделки (лечение, корона и выкуп) предполагают личную встречу
         # с плательщиком. Сам пленник может находиться далеко.
         return (self.together(x, genie) and not self.transformed(x)
                 and 'voice' not in self.scars.get(x.id, {}) and not self.ban(x.id, 'hear'))
 
-    def saw_deed32(self, witness, event, actor):
+    def saw_deed(self, witness, event, actor):
         # Нужен источник именно первого свидетельства. Слепой слушатель
         # всё ещё может запомнить чужой рассказ и передать его дальше.
         return (self.local(witness, event.loc) and witness.id not in self.stone

@@ -14,7 +14,7 @@ SEED=270405
 def village(n=12):
     """Мир и селение 0, куда добавлено n взрослых без долгов и вражды."""
     w=world(SEED,1)
-    w.wanted40.clear(); w.contacts40.clear()
+    w.wanted.clear(); w.contacts.clear()
     folk=[w.add(0,30,i%2==0) for i in range(n)]
     for z in folk:
         z.odd='bold'; z.receive(200); z.traits=[5,5,5,5]; z.intellect=5
@@ -29,17 +29,17 @@ def hold(w,x,*props,hidden=False):
     key=f'sample{m}'
     w.items[key]=x.id
     x.goods[key]=m
-    t=w.goods40[key]=w.register40(x,m,'item',key,props)
+    t=w.goods40[key]=w.register(x,m,'item',key,props)
     w.might43[t.origin]=2       # средняя сила, см. things43.power43
     t.hidden=hidden
-    w.contacts40.clear()
+    w.contacts.clear()
     return t
 
 
 class Fields(TestCase):
     def crop(self,hosts):
         w,folk=village()
-        w.hosts42[0]={x.id for x in w.adults42(0)[:hosts]}
+        w.hosts[0]={x.id for x in w.adults42(0)[:hosts]}
         s=w.s[0]; s.crop=100
         w.stores[0]=0
         w.settle_harvest(s,list(s.people))
@@ -51,21 +51,21 @@ class Fields(TestCase):
     def test_bread_price_follows_shortage(self):
         w,folk=village()
         s=w.s[0]; w.stores[0]=0
-        s.crop=len(s.people); calm=w.bread_price42(0)
-        s.crop-=10; dear=w.bread_price42(0)
+        s.crop=len(s.people); calm=w.bread_price(0)
+        s.crop-=10; dear=w.bread_price(0)
         self.assertEqual(calm,BREAD)
         self.assertGreater(dear,calm)
 
     def test_guest_money_calls_people_from_field_and_dear_bread_calls_back(self):
         w,folk=village()
         s=w.s[0]; w.stores[0]=0; s.crop=len(s.people)
-        w.takings42[w.day//YEAR][0]=1000
+        w.takings[w.day//YEAR][0]=1000
         w.works42(s)
-        many=len(w.hosts42[0])
+        many=len(w.hosts[0])
         self.assertGreater(many,2)
         s.crop=len(s.people)-20           # хлеб дорожает, поле снова выгодно
         w.works42(s)
-        self.assertLess(len(w.hosts42[0]),many)
+        self.assertLess(len(w.hosts[0]),many)
 
 
 class Wonders(TestCase):
@@ -86,15 +86,15 @@ class Wonders(TestCase):
     def test_chest_does_not_hold_cold(self):
         w,folk=village()
         t=hold(w,folk[0],'cold',hidden=True)
-        w.radiate42()
+        w.radiate()
         self.assertEqual(w.state42[0,'cold'][2],t.origin)
-        self.assertTrue(w.spoilt42[0] and w.chilled.get(0))
+        self.assertTrue(w.spoilt[0] and w.chilled.get(0))
 
     def test_secret_cause_is_blamed_on_someone_else_more_often(self):
         w,folk=village()
         t=hold(w,folk[0],'cold')
         def right():
-            return sum(w.blame42(w.p[i],0,'cold',t)[0]=='thing' for i in w.p if w.adult(w.p[i]))
+            return sum(w.blame(w.p[i],0,'cold',t)[0]=='thing' for i in w.p if w.adult(w.p[i]))
         seen=right(); t.hidden=True; secret=right()
         self.assertGreater(seen,secret*2)
 
@@ -104,7 +104,7 @@ class Wonders(TestCase):
         def right(wits):
             for x in w.p.values():
                 x.intellect=wits
-            return sum(w.blame42(w.p[i],0,'cold',t)[0]=='thing' for i in w.p if w.adult(w.p[i]))
+            return sum(w.blame(w.p[i],0,'cold',t)[0]=='thing' for i in w.p if w.adult(w.p[i]))
         self.assertGreater(right(9),right(1)*2)
 
 
@@ -112,10 +112,10 @@ class Pact(TestCase):
     def test_no_departure_in_the_middle_of_a_pact(self):
         w,folk=village()
         x=folk[0]; dest=w.s[0].links[0]
-        w.pacting41=True
+        w.pacting=True
         self.assertFalse(w.depart(x,dest,'return_price',folk[1].id))
         self.assertTrue(w.local(x,0))
-        w.pacting41=False
+        w.pacting=False
         w.life_month()
         self.assertIn(x.id,w.trips)
 
@@ -126,7 +126,7 @@ class Together(TestCase):
         w,folk=village()
         t=hold(w,folk[0],'cold'); folk[0].traits=traits
         for _ in range(5):                # холод без перерыва дольше FELT дней
-            w.radiate42(); w.day+=SEASON
+            w.radiate(); w.day+=SEASON
         for x in w.adults42(0):
             x.intellect=10
         start=len(w.log); w.assembly42(w.s[0])
@@ -140,7 +140,7 @@ class Together(TestCase):
 
     def test_no_trouble_no_assembly(self):
         w,folk=village()
-        w.news42[0].clear(); w.left42[0].clear(); w.s[0].famine=0
+        w.news42[0].clear(); w.left[0].clear(); w.s[0].famine=0
         self.assertFalse(w.state42)
         n=len(w.log); w.assembly42(w.s[0])
         self.assertEqual(len(w.log),n)
@@ -152,8 +152,8 @@ class Together(TestCase):
         a,b=folk[:2]
         t=hold(w,a,'lure'); b.traits=[5,5,9,5]
         n=w.record('item_change',b.id,a.id,why='steal',loc=0,refs={t.origin:'custody'},carrier=t.origin,previous=a.id,owner=b.id)
-        w.handoff40(t,b,n); w.items[t.key]=b.id; t.hidden=True
-        w.show42()
+        w.handoff(t,b,n); w.items[t.key]=b.id; t.hidden=True
+        w.show()
         self.assertFalse(t.hidden)
         self.assertNotEqual(b.home,a.home)
 
@@ -166,4 +166,4 @@ class Together(TestCase):
         c.service=w.g[0].ruler
         w.banish42(a,c,'carrier',n)
         self.assertEqual(c.home,0)
-        self.assertIn((0,c.id),w.guarded42)
+        self.assertIn((0,c.id),w.guarded)

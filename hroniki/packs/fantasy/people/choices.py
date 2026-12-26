@@ -6,9 +6,9 @@ from .reasons import link
 
 class Choices:
     def __init__(self,*args,**kw):
-        self.claims34={}
-        self.preparing34=set()
-        self.objections34={}
+        self.claims={}
+        self.preparing=set()
+        self.objections={}
         self.cases34={}
         self.blocked34=set()
         super().__init__(*args,**kw)
@@ -24,7 +24,7 @@ class Choices:
 
     def fresh_claim(self,x,y,proof,site,epic):
         pair=x.id,y.id
-        if (pair in self.preparing34 or not self.local(y,site) or x.blocked>self.t or
+        if (pair in self.preparing or not self.local(y,site) or x.blocked>self.t or
                 (x.id,y.id) in self.forgotten or x.id in self.stone):
             return False
         cause=self.log[proof]
@@ -35,9 +35,9 @@ class Choices:
                int(self.strength(x)+sum(self.strength(z) for z in team)),
                int(self.strength(y)),self.training21[x.id],self.fought[x.id],
                bool(self.thing_for(x,'reflect')),self.budget(x)>=4*self.d.JOB_PAY)
-        if self.claims34.get(pair)==state:
+        if self.claims.get(pair)==state:
             return False
-        self.claims34[pair]=state
+        self.claims[pair]=state
         return True
 
     def prepare_claim(self,x,y,claim,n):
@@ -54,14 +54,14 @@ class Choices:
             or y.beast and self.peace(y)):
             return
         pair=x.id,y.id
-        self.preparing34.add(pair)
+        self.preparing.add(pair)
         try:
             g=self.aim(x,'hunt',y.id,0,claim,45+4*x.traits[3])
             if g:
                 self.consider(x,'hunt',claim,32,g)
                 self.reconsider(x,y,g,'hunt',n)
         finally:
-            self.preparing34.discard(pair)
+            self.preparing.discard(pair)
 
     record_kinds={'exaction','attack','verdict','news','forgive','join','decline'}
 
@@ -117,7 +117,7 @@ class Choices:
                 if e.kind=='attack' and e.c!=notice.c:continue
                 if e.kind=='verdict' and link(e,'evidence')!=report and not any(
                         report in self.log[j].refs for j in e.refs):continue
-                if e.kind=='forgive':self.obstruction34(e.a,key[1],'forgave',report,e.id)
+                if e.kind=='forgive':self.obstruction(e.a,key[1],'forgave',report,e.id)
                 self.cases34.pop(key)
 
     def debt34(self,i,j):
@@ -150,7 +150,7 @@ class Choices:
                         and self.debt34(z.id,x.id) and x.id not in z.enemies):
                         yield score,act,z.id,goal
 
-    def preferred34(self,x,opts):
+    def preferred(self,x,opts):
         # Выбор адресата. Согласие второй стороны по-прежнему независимо.
         old=max(opts,key=lambda t:t[0])
         if not any(o[1] in ('marry','ask','borrow','avenge','save') for o in opts):return old
@@ -177,8 +177,8 @@ class Choices:
             g=affected[3]
             j=g.c if affected[1]=='save' else affected[2]
             key=x.id,g.start,j,affected[1]
-            if proof and self.objections34.get(key)!=(proof,orig,chosen):
-                self.objections34[key]=(proof,orig,chosen)
+            if proof and self.objections.get(key)!=(proof,orig,chosen):
+                self.objections[key]=(proof,orig,chosen)
                 self.remembered34(x,j,affected[1],proof,orig,chosen,g.start)
         return best
 
@@ -212,7 +212,7 @@ class Choices:
                     return self.trial(x,y,g,self.p[judge],report)
         return super().undertake(x,y,g,act,b,refs)
 
-    def obstruction34(self,i,case,why,report=0,proof=0):
+    def obstruction(self,i,case,why,report=0,proof=0):
         key=i,case,why
         if key in self.blocked34:return
         self.blocked34.add(key)
@@ -227,9 +227,9 @@ class Choices:
             if i==killer.id:continue
             z=self.p[i]
             if self.t-z.born<36:
-                self.obstruction34(i,n,'child')
+                self.obstruction(i,n,'child')
             elif not self.clues.get(n) and not z.reports.get(('murder',y.id)):
-                self.obstruction34(i,n,'no_witness')
+                self.obstruction(i,n,'no_witness')
 
     def life_month(self):
         super().life_month()
@@ -263,7 +263,7 @@ class Choices:
                     why,proof,done='other_goal',self.current[i].vow,False
                 elif i not in self.active and not g.first:why,done='not_started',False
                 else:continue
-            self.obstruction34(i,case,why,notice,proof)
+            self.obstruction(i,case,why,notice,proof)
             if done:self.cases34.pop((i,case),None)
 
     def resolve_limit(self,x,y,act,ward,limit,data):

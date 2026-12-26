@@ -46,7 +46,7 @@ class Prices37(unittest.TestCase):
     def test_new_identity(self):
         w,x,y=self.w,self.x,self.child
         z=w.add(0,27,False,(x.id,))
-        w.returned37[y.id]=z.id
+        w.returned[y.id]=z.id
         self.pay('memory',y.id,'return_dead')
         self.assertIn((x.id,z.id),w.forgotten)
         self.assertNotIn((x.id,y.id),w.forgotten)
@@ -57,7 +57,7 @@ class Prices37(unittest.TestCase):
     def test_personal_choice_and_years(self):
         w,x,y=self.w,self.x,self.child
         x.values['family']=100
-        self.assertEqual(w.choose_price37(x,'youth',x.id,0),'child_years')
+        self.assertEqual(w.choose_price(x,'youth',x.id,0),'child_years')
         n=self.pay('child_years',wish='youth')
         self.assertEqual(w.log[n].delta['aged'],y.id)
         self.assertEqual(w.age_years(y),37)
@@ -104,9 +104,9 @@ class Prices37(unittest.TestCase):
     def test_choice_is_personal(self):
         w,x,y=self.w,self.x,self.child
         x.values.update(family=100,fame=0)
-        self.assertEqual(w.choose_price37(x,'save',self.other.id,y.id),'memory')
+        self.assertEqual(w.choose_price(x,'save',self.other.id,y.id),'memory')
         x.values.update(family=10,fame=100)
-        self.assertEqual(w.choose_price37(x,'save',self.other.id,y.id),'estrangement')
+        self.assertEqual(w.choose_price(x,'save',self.other.id,y.id),'estrangement')
         w.excluded.add((x.id,y.id))
         w.excluded.add((y.id,x.id))
-        self.assertNotIn(w.choose_price37(x,'save',self.other.id,y.id),('memory','estrangement'))
+        self.assertNotIn(w.choose_price(x,'save',self.other.id,y.id),('memory','estrangement'))

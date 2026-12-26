@@ -11,7 +11,7 @@ from engine.runtime import SEASON, YEAR
 
 class Quirks:
     def __init__(self, seed, **kw):
-        self.last_defeat30 = {}
+        self.last_defeat = {}
         self.quirk_history = {}
         super().__init__(seed, **kw)
 
@@ -79,7 +79,7 @@ class Quirks:
         else:
             # Суеверный принимает сезон своего прежнего поражения за
             # дурную примету даже против совсем другого противника.
-            proof = self.last_defeat30.get(x.id)
+            proof = self.last_defeat.get(x.id)
             if not proof or x.values['knowledge'] >= 40 or act not in ('hunt','aid','join','duel'):
                 return before
             last = self.log[proof]
@@ -135,7 +135,7 @@ class Quirks:
     def after_record(self,e):
         if e.kind == 'win':
             if not self.p[e.b].beast:
-                self.last_defeat30[e.b] = e.id
+                self.last_defeat[e.b] = e.id
             return
         d = e.delta
         if e.kind == 'judgement':

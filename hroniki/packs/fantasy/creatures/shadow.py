@@ -370,7 +370,7 @@ class Shadow:
         return (x.alive and not x.beast and not x.prisoner and self.present(x.id) and
                 self.adult(x) and x.id not in self.captain and not self.guarding(x) and
                 x.id not in self.current and not self.ruler(x.id) and x.id not in self.served
-                and x.id not in self.contracts and not self.commanding23(x.id)
+                and x.id not in self.contracts and not self.commanding(x.id)
                 and not self.teams.get(x.id) and x.career.trade in SPECIALISTS[role]
                 and (role!='captain' or x.leadership>=20 or x.hero.rank or x.career.rank>=42))
 

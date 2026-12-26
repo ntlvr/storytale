@@ -9,7 +9,7 @@
   life_month → pull41 (раз в сезон открытая приманка зовёт нового гостя)
              → visit41 (пришедший зверь нападает на того, у кого приманка)
              → answer41 (дьявол приходит к вору);
-  change40 (matter40) → after_record: счёт обид пары → settle41 на третий раз.
+  change40 (matter) → after_record: счёт обид пары → settle41 на третий раз.
 Связанные файлы: wits41 (планы hush и plant), guard41 (щиты при visit41).
 """
 from collections import Counter
@@ -21,16 +21,16 @@ from .shields import SPECIES_BLOW
 
 class Lasting41:
     def __init__(self,*a,**kw):
-        self.pulled41={}          # вещь -> день следующего зова
-        self.known_lure41=set()   # (вещь, существо): уже приходил, больше не манит
-        self.carrier41=0          # чья приманка действует сейчас, для draw40
+        self.pulled={}          # вещь -> день следующего зова
+        self.known_lure=set()   # (вещь, существо): уже приходил, больше не манит
+        self.carrier=0          # чья приманка действует сейчас, для draw40
         self.guests41=[]          # (зверь, хозяин, событие зова, до какого дня)
-        self.owed41=[]            # кражи у дьявола, ждущие ответа: (событие, день)
-        self.grudges41=Counter()  # пара людей -> число взаимных краж и ударов
-        self.tricks41={}          # (зверь, свойство) -> (сколько раз пугали, когда в последний)
-        self.exiles41=[]          # (уезжающий, куда, событие), см. settle41 и flush40
-        self.amused41=set()       # кому дьявол уже однажды спустил кражу
-        self.pacting41=False      # идёт разговор с дьяволом, уходить нельзя
+        self.owed=[]            # кражи у дьявола, ждущие ответа: (событие, день)
+        self.grudges=Counter()  # пара людей -> число взаимных краж и ударов
+        self.tricks={}          # (зверь, свойство) -> (сколько раз пугали, когда в последний)
+        self.exiles=[]          # (уезжающий, куда, событие), см. settle41 и flush
+        self.amused=set()       # кому дьявол уже однажды спустил кражу
+        self.pacting=False      # идёт разговор с дьяволом, уходить нельзя
         super().__init__(*a,**kw)
 
     record_kinds={'item_change','property_effect'}
@@ -39,15 +39,15 @@ class Lasting41:
         if e.kind=='item_change':
             if e.why=='steal' and self.p[e.b] is self.devil:
                 # Пропажу дьявол замечает не сразу, а через сезон.
-                self.owed41.append((e.id,self.day+SEASON))
+                self.owed.append((e.id,self.day+SEASON))
             if e.why in ('steal','seize'):
-                self.bicker41(e)
+                self.bicker(e)
         elif e.b in self.p and e.a!=e.b and e.why in ('sharp','cold','poison','sleep','sticky','fear','light','noise'):
             if self.p[e.b].beast:
-                many,last=self.tricks41.get((e.b,e.why),(0,0))
-                self.tricks41[e.b,e.why]=(many+1 if self.day-last<5*YEAR else 1),self.day
+                many,last=self.tricks.get((e.b,e.why),(0,0))
+                self.tricks[e.b,e.why]=(many+1 if self.day-last<5*YEAR else 1),self.day
             elif not self.p[e.a].beast:
-                self.bicker41(e)
+                self.bicker(e)
 
     def life_month(self):
         super().life_month()
@@ -60,10 +60,10 @@ class Lasting41:
         """Кого зовёт приманка k у x. Соседи, которые вещь уже видели, к ней
         привыкли; чужаки и звери нет. Выбор остаётся за effects40.draw40,
         лишние лишь прячутся от него на время выбора."""
-        t=self.things40.get(self.carrier41)
+        t=self.things40.get(self.carrier)
         if not t:
             return super().draw40(x,k)
-        saw=set(self.targets(x.home)).union(j for c,j in self.known_lure41 if c==t.origin)
+        saw=set(self.targets(x.home)).union(j for c,j in self.known_lure if c==t.origin)
         kept={(j,'lure'):self.status40.get((j,'lure')) for j in saw}
         for key in kept:
             self.status40[key]=self.day+1,t.last
@@ -76,18 +76,18 @@ class Lasting41:
                 else:
                     del self.status40[key]
 
-    def apply40(self,x,y,k,n,how,t=None):
+    def apply(self,x,y,k,n,how,t=None):
         """Запомнить, чья это приманка, и кто на неё пришёл."""
         if k not in DRAW or not t:
-            return super().apply40(x,y,k,n,how,t)
-        old,self.carrier41=self.carrier41,t.origin
+            return super().apply(x,y,k,n,how,t)
+        old,self.carrier=self.carrier,t.origin
         try:
-            m=super().apply40(x,y,k,n,how,t)
+            m=super().apply(x,y,k,n,how,t)
         finally:
-            self.carrier41=old
+            self.carrier=old
         if m and self.log[m].kind=='property_effect':
             guest=self.p[self.log[m].b]
-            self.known_lure41.add((t.origin,guest.id))
+            self.known_lure.add((t.origin,guest.id))
             if guest.beast:
                 self.guests41.append((guest.id,t.origin,m,self.day+SEASON))
         return m
@@ -97,14 +97,14 @@ class Lasting41:
         Спрятанная молчит: это и есть способ от неё уберечься."""
         for key,t in list(self.things40.items()):
             if (t.spent or t.hidden or t.kind in ('purse','beast','price') or not DRAW.intersection(t.props)
-                    or self.pulled41.get(key,0)>self.day or not self.usable40(t)):
+                    or self.pulled.get(key,0)>self.day or not self.usable(t)):
                 continue
             x=self.p[t.owner]
             if x.beast or not self.local(x,x.home):
                 continue
-            self.pulled41[key]=self.day+SEASON
+            self.pulled[key]=self.day+SEASON
             for k in t.props:
-                if k in DRAW and self.apply40(x,x,k,t.last,'display',t):
+                if k in DRAW and self.apply(x,x,k,t.last,'display',t):
                     break
 
     def visit41(self):
@@ -122,7 +122,7 @@ class Lasting41:
                 self.guests41.append((i,key,n,until))
                 continue
             self.status40.pop((i,'lure'),None)
-            if x.beast or not self.adult(x) or x.id in self.stone or self.disabled41(i) or i not in self.dangers:
+            if x.beast or not self.adult(x) or x.id in self.stone or self.disabled(i) or i not in self.dangers:
                 continue
             before=len(self.log)
             nature=SPECIES_BLOW.get(z.beast,'claws')
@@ -130,7 +130,7 @@ class Lasting41:
                 self.petrify(z,x,n)
             elif nature=='claws':
                 self.ambush(z,x,'lure',n)
-            elif not (self.shield41(x,z,nature,n) or self.resist40(x,z,n)):
+            elif not (self.shield(x,z,nature,n) or self.resist(x,z,n)):
                 # Паук, упырь, лесной дух: рана и страх, без схватки насмерть.
                 m=self.danger(z,{'web':'sleep','bite':'bite'}.get(nature,'ambush'),x.id,source=n,activity='lure')
                 x.hurt=self.record('wound',x.id,i,why='lure',refs={m:'result'},injured=x.id)
@@ -142,29 +142,29 @@ class Lasting41:
                 k=next(k for k in t.props if k in DRAW)
                 self.lore41[x.id][k,'beast']=True,n
 
-    def jaded41(self,z,k):
+    def jaded(self,z,k):
         """Зверя, которого за пять лет трижды пугали одним и тем же, больше
         этим не напугать. Сон, путы, холод и железо действуют всегда."""
-        many,last=self.tricks41.get((z.id,k),(0,0))
+        many,last=self.tricks.get((z.id,k),(0,0))
         return bool(z.beast and k in ('fear','light','noise') and many>=3 and self.day-last<5*YEAR)
 
     def works41(self,z,k):
-        return not self.jaded41(z,k) and super().works41(z,k)
+        return not self.jaded(z,k) and super().works41(z,k)
 
-    def expose40(self,x,y,k,source,how='contact',*,reflected=False):
-        if x is not y and self.jaded41(y,k):
+    def expose(self,x,y,k,source,how='contact',*,reflected=False):
+        if x is not y and self.jaded(y,k):
             return 0
-        return super().expose40(x,y,k,source,how,reflected=reflected)
+        return super().expose(x,y,k,source,how,reflected=reflected)
 
     # ---------- Дьявол ----------
     def encounter40(self,x,e):
         """Встреча с дьяволом идёт внутри сделки (desires37.bargain37).
         Уйти мстить посреди неё нельзя, см. wits41.travel41."""
-        self.pacting41=True
+        self.pacting=True
         try:
             return super().encounter40(x,e)
         finally:
-            self.pacting41=False
+            self.pacting=False
 
     def answer41(self):
         """Дьявол приходит за украденным. Что он сделает, зависит от вора:
@@ -172,7 +172,7 @@ class Lasting41:
         ловкий и смелый (ум+отвага ≥15) — дьявол смеётся и отпускает (`amused`);
         иначе берёт цену со здоровья: проклятие, а у защищённого деньги."""
         rest=[]
-        for n,when in self.owed41:
+        for n,when in self.owed:
             e=self.log[n]
             x=self.p[e.a]
             if not x.alive or not self.devil or not self.devil.alive or self.day-when>2*YEAR:
@@ -181,12 +181,12 @@ class Lasting41:
                 rest.append((n,when))
                 continue
             t=self.things40[e.delta['carrier']]
-            has=t.owner==x.id and self.usable40(t)
+            has=t.owner==x.id and self.usable(t)
             if has and x.traits[0]<5:
                 m=self.record('devil_answer',self.devil.id,x.id,why='reclaim',loc=x.home,refs={n:'theft',t.last:'custody'},carrier=t.origin)
-                self.handoff40(t,self.devil,m)
-            elif x.intellect+x.traits[0]>=15 and x.id not in self.amused41:
-                self.amused41.add(x.id)   # вторую кражу он уже не простит
+                self.handoff(t,self.devil,m)
+            elif x.intellect+x.traits[0]>=15 and x.id not in self.amused:
+                self.amused.add(x.id)   # вторую кражу он уже не простит
                 self.record('devil_answer',self.devil.id,x.id,why='amused',loc=x.home,refs={n:'theft'},carrier=t.origin)
             else:
                 m=self.record('devil_answer',self.devil.id,x.id,why='price',loc=x.home,refs={n:'theft'},carrier=t.origin)
@@ -197,18 +197,18 @@ class Lasting41:
                     lost=(x.money+1)//2
                     self.log[m].delta['paid']=lost
                     x.spend(lost)
-        self.owed41=rest
+        self.owed=rest
 
     # ---------- Без хождения по кругу ----------
-    def bicker41(self,e):
+    def bicker(self,e):
         """Третья взаимная обида пары решается, а не повторяется."""
         x,y=self.p.get(e.a),self.p.get(e.b)
         if not x or not y or x.beast or y.beast or x is y:
             return
         pair=min(x.id,y.id),max(x.id,y.id)
-        self.grudges41[pair]+=1
-        if self.grudges41[pair]>=3:
-            del self.grudges41[pair]
+        self.grudges[pair]+=1
+        if self.grudges[pair]>=3:
+            del self.grudges[pair]
             self.settle41(x,y,e.id)
 
     def settle41(self,x,y,n):
@@ -222,19 +222,19 @@ class Lasting41:
             y.enemies.pop(x.id,None)
         else:
             m=self.record('feud_end',weak.id,strong.id,why='exile',refs={n:'last_straw'})
-            self.exiles41.append((weak.id,min(road,key=lambda s:(len(self.s[s].people),s)),m))
+            self.exiles.append((weak.id,min(road,key=lambda s:(len(self.s[s].people),s)),m))
         for a,b in ((x,y),(y,x)):
-            if a.id in self.wanted40 and self.wanted40[a.id][2]==b.id:
-                del self.wanted40[a.id]
+            if a.id in self.wanted and self.wanted[a.id][2]==b.id:
+                del self.wanted[a.id]
 
     # ---------- Холод ----------
-    def flush40(self):
+    def flush(self):
         """Маг кладёт припасы на лёд в погребе. Запас и так помечен старым
         правилом (chilled); сам маг и поле не мёрзнут, порций он не крадёт."""
-        self.emissions40.clear()
-        super().flush40()
-        self.emissions40.clear()
-        moves,self.exiles41=self.exiles41,[]
+        self.emissions.clear()
+        super().flush()
+        self.emissions.clear()
+        moves,self.exiles=self.exiles,[]
         for i,site,m in moves:
             x=self.p[i]
             if x.alive and self.local(x,x.home) and self.travel41(x):

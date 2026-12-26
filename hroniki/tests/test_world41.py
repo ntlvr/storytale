@@ -15,7 +15,7 @@ SEED=270405
 def setup(beast=None):
     """Двое взрослых в селении 0 и, если надо, чудовище там же."""
     w=world(SEED,1)
-    w.wanted40.clear(); w.contacts40.clear()
+    w.wanted.clear(); w.contacts.clear()
     x,y=w.add(0,30,False),w.add(0,28,True)
     for z in (x,y):
         z.odd='home'; z.receive(200); z.traits=[5,5,5,5]; z.intellect=5
@@ -39,8 +39,8 @@ def hold(w,x,n,*props,kind='item',key='looking_glass'):
     if kind=='item':
         key=f'{key}{m}'
         w.items[key]=x.id
-    t=w.register40(x,m,kind,key,props,expires=w.day+YEAR)
-    w.contacts40.clear()
+    t=w.register(x,m,kind,key,props,expires=w.day+YEAR)
+    w.contacts.clear()
     return t
 
 
@@ -57,7 +57,7 @@ class Guards(TestCase):
             w.petrify(b,y,n)
             self.assertEqual(y.id in w.stone,not has)
             # Отражённый взгляд пугает само чудовище.
-            self.assertEqual(bool(w.disabled41(b.id)),bool(has))
+            self.assertEqual(bool(w.disabled(b.id)),bool(has))
 
     def test_mirror_does_not_stop_claws_but_ward_does(self):
         for prop,stops in (('mirror',False),('ward',True)):
@@ -73,22 +73,22 @@ class Guards(TestCase):
     def test_hidden_thing_does_not_guard_and_guard_recharges(self):
         w,x,y,b,n=setup('basilisk')
         t=hold(w,y,n,'ward'); t.hidden=True
-        self.assertFalse(w.shield41(y,b,'claws',n))
+        self.assertFalse(w.shield(y,b,'claws',n))
         t.hidden=False
-        self.assertTrue(w.shield41(y,b,'claws',n))
-        self.assertFalse(w.shield41(y,b,'claws',n))
+        self.assertTrue(w.shield(y,b,'claws',n))
+        self.assertFalse(w.shield(y,b,'claws',n))
         w.day+=SEASON
-        self.assertTrue(w.shield41(y,b,'claws',n))
+        self.assertTrue(w.shield(y,b,'claws',n))
         hold(w,y,n,'mirror')           # обычная вещь не выдыхается
-        self.assertTrue(w.shield41(y,b,'gaze',n))
-        self.assertTrue(w.shield41(y,b,'gaze',n))
+        self.assertTrue(w.shield(y,b,'gaze',n))
+        self.assertTrue(w.shield(y,b,'gaze',n))
 
     def test_failed_hope_teaches(self):
         w,x,y,b,n=setup('basilisk')
-        w.hopes41[y.id]=[('mirror','claws',n,w.day+YEAR)]
-        w.dashed41(y,n,'claws')
+        w.hopes[y.id]=[('mirror','claws',n,w.day+YEAR)]
+        w.dashed(y,n,'claws')
         self.assertEqual(w.lore41[y.id]['mirror','claws'][0],False)
-        self.assertEqual(w.belief41(y,'mirror','claws',False,'fear')[:2],(False,'seen'))
+        self.assertEqual(w.belief(y,'mirror','claws',False,'fear')[:2],(False,'seen'))
         # Свидетель запомнил то же самое.
         self.assertEqual(w.lore41[x.id]['mirror','claws'][0],False)
 
@@ -101,7 +101,7 @@ class Belief(TestCase):
         old=x.id; hits=0
         for i in range(10**6,10**6+400):
             x.id=i
-            hits+=w.belief41(x,'mirror','web' if not truth else 'gaze',truth,'fear')[0]
+            hits+=w.belief(x,'mirror','web' if not truth else 'gaze',truth,'fear')[0]
         x.id=old
         return hits/400
 
@@ -114,12 +114,12 @@ class Belief(TestCase):
     def test_craft_knows(self):
         w,x,*_=setup()
         x.intellect=1; x.career.trade='forging'; x.career.rank=CRAFT_RANK
-        self.assertEqual(w.belief41(x,'mirror','gaze',True,'fear')[:2],(True,'craft'))
-        self.assertEqual(w.belief41(x,'mirror','web',False,'fear')[:2],(False,'craft'))
+        self.assertEqual(w.belief(x,'mirror','gaze',True,'fear')[:2],(True,'craft'))
+        self.assertEqual(w.belief(x,'mirror','web',False,'fear')[:2],(False,'craft'))
 
     def test_belief_is_stable(self):
         w,x,*_=setup()
-        self.assertEqual(*(w.belief41(x,'light','web',True,'fear') for _ in range(2)))
+        self.assertEqual(*(w.belief(x,'light','web',True,'fear') for _ in range(2)))
 
 
 class Aim(TestCase):
@@ -129,17 +129,17 @@ class Aim(TestCase):
         z=w.add(0,33,False)
         t=hold(w,z,n,'sharp')
         e=w.record('held',y.id,why='sample')
-        self.assertEqual(w.reach41(x,t,'revenge',y,w.log[e]),'ask')
-        self.assertEqual(w.reach41(x,t,'revenge',z,w.log[e]),'rob')
+        self.assertEqual(w.reach(x,t,'revenge',y,w.log[e]),'ask')
+        self.assertEqual(w.reach(x,t,'revenge',z,w.log[e]),'rob')
 
     def test_honest_envy_does_not_steal(self):
         w,x,y,_,n=setup()
         t=hold(w,y,n,'gold')
         x.spend(x.money); x.intellect=5; y.traits=[5,0,0,0]
         x.traits=[9,9,0,0]
-        self.assertEqual(w.deal41(x,y,t,'take','rob'),'')
+        self.assertEqual(w.deal(x,y,t,'take','rob'),'')
         x.traits=[9,0,9,0]
-        self.assertEqual(w.deal41(x,y,t,'take','rob'),'steal')
+        self.assertEqual(w.deal(x,y,t,'take','rob'),'steal')
 
     def test_smart_thief_sees_he_will_be_caught(self):
         w,x,y,_,n=setup()
@@ -147,15 +147,15 @@ class Aim(TestCase):
         x.spend(x.money); x.traits=[0,0,9,0]; y.traits=[5,9,0,9]
         for iq,path in ((9,''),(3,'steal')):
             x.intellect=iq
-            self.assertEqual(w.deal41(x,y,t,'take','rob'),path)
+            self.assertEqual(w.deal(x,y,t,'take','rob'),path)
 
 
     def test_nobody_steals_back_what_cannot_return(self):
         w,x,y,_,n=setup()
         for key,plans in (('craft',set()),('voice',{'return'})):
             m=w.record('maim',y.id,why='pact',loss=key)
-            t=w.register40(x,m,'price',key,('noise',))
-            got={p[0] for p in w.plans41(x,'love',y,w.log[n],t)}
+            t=w.register(x,m,'price',key,('noise',))
+            got={p[0] for p in w.plans(x,'love',y,w.log[n],t)}
             self.assertEqual(got&{'return'},plans)
 
 
@@ -182,7 +182,7 @@ class Lasting(TestCase):
     def test_beast_gets_used_to_a_trick(self):
         w,x,y,b,n=setup('basilisk')
         self.assertTrue(w.works41(b,'fear'))
-        w.tricks41[b.id,'fear']=3,w.day
+        w.tricks[b.id,'fear']=3,w.day
         self.assertFalse(w.works41(b,'fear'))
         self.assertTrue(w.works41(b,'cold'))
         w.day+=5*YEAR
@@ -201,7 +201,7 @@ class Lasting(TestCase):
         w.day+=SEASON
         w.answer41()
         self.assertEqual(t.owner,w.devil.id)    # трус отдал
-        self.assertFalse(w.owed41)
+        self.assertFalse(w.owed)
 
     def test_third_quarrel_is_settled(self):
         w,x,y,_,n=setup()
@@ -212,13 +212,13 @@ class Lasting(TestCase):
 
     def test_storage_does_not_freeze_the_mage(self):
         w,x,y,_,n=setup()
-        w.emissions40.append((x.id,n))
-        w.flush40()
+        w.emissions.append((x.id,n))
+        w.flush()
         self.assertFalse(w.active40(x.id,'cold'))
 
 
 class Sharp(TestCase):
     def test_wounded_is_not_sharp(self):
         w,x,y,_,n=setup()
-        self.assertTrue(w.expose40(x,y,'sharp',n))
+        self.assertTrue(w.expose(x,y,'sharp',n))
         self.assertFalse(w.active40(y.id,'sharp'))

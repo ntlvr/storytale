@@ -7,8 +7,8 @@
 
 Цикл: tribute32 / toll32 -> demand32 (угроза) -> reasons32 (доводы) ->
 answers.answer (выбор) -> событие threat_reply -> исполнение ответа ->
-answers.lesson (чему научился). Бой — nature32.assault32, переезд —
-palace43.relocate43, действие вещи — matter40.apply40.
+answers.lesson (чему научился). Бой — nature32.assault, переезд —
+palace43.relocate, действие вещи — matter.apply.
 """
 from ..people.skills import skilled
 from engine.model import because
@@ -20,7 +20,7 @@ SCENT = 14         # нюх на спрятанное золото: ум + хи�
 
 class Threats:
     def __init__(self,seed,**kw):
-        self.paid_tribute32 = {}
+        self.paid_tribute = {}
         super().__init__(seed,**kw)
 
     def collect_dues(self,d):
@@ -30,7 +30,7 @@ class Threats:
         if not x.beast or 'coin' not in self.nature32(x).methods:
             return super().collect_dues(d)
 
-    def contributor32(self,z,short):
+    def contributor(self,z,short):
         """Кто из близких добавит недостающее. Самому помощнику остаются еда
         и средства на выплату долгов."""
         for i in dict.fromkeys([*self.kin(z),*z.friends]):
@@ -43,14 +43,14 @@ class Threats:
         return 0
 
     # ---------- Что человек может ответить ----------
-    def weapon32(self,x,z):
+    def weapon(self,x,z):
         """Чем z может пронять зверя: вещь при себе, чьё свойство обезвреживает
         (guard41.DISABLED) и в чью силу z верит. Выход: (вещь, свойство) или None."""
-        for t in self.held40.get(z.id,{}).values():
-            if t.kind in ('body','hex','purse','graft') or t.hidden or not self.usable40(t):
+        for t in self.held.get(z.id,{}).values():
+            if t.kind in ('body','hex','purse','graft') or t.hidden or not self.usable(t):
                 continue
             for k in t.props:
-                if k in DISABLED and k not in self.without40 and self.belief41(z,k,'threat',self.weak40(x,k),'fear')[0]:
+                if k in DISABLED and k not in self.without40 and self.belief(z,k,'threat',self.weak(x,k),'fear')[0]:
                     return t,k
 
     def allies32(self,x,z):
@@ -63,24 +63,24 @@ class Threats:
                     or z.id in h.enemies or i in z.enemies or self.ban(i,'attack')):
                 continue
             close=i in self.kin(z) or i in z.friends
-            will=2*h.traits[0]+6*close+z.leadership//12+3*(i in self.prey32(x))
+            will=2*h.traits[0]+6*close+z.leadership//12+3*(i in self.prey(x))
             if will>=16:
                 rows.append((will,i))
         return [self.p[i] for _,i in sorted(rows,reverse=True)[:4]]
 
-    def prey32(self,x):
+    def prey(self,x):
         """Кто уже платил этому зверю за последние восемь лет."""
-        return {i for (b,i),rows in self.paid_tribute32.items() if b==x.id and self.day-self.log[rows[-1]].day<=8*YEAR}
+        return {i for (b,i),rows in self.paid_tribute.items() if b==x.id and self.day-self.log[rows[-1]].day<=8*YEAR}
 
     def refuge32(self,z):
         """Куда бежать от дани: соседнее село без своего чудовища."""
         if not self.free43(z) or self.ruler(z.id) or z.service or z.odd=='home' or self.guarding(z):
             return 0
         lairs={self.p[i].home for i in self.dangers if self.p[i].alive}
-        return max((b for b in self.s[z.home].links if self.s[b].people and b not in lairs and b not in self.banned43[z.id]),
-                   key=lambda b:(self.living42(b),-b),default=0)
+        return max((b for b in self.s[z.home].links if self.s[b].people and b not in lairs and b not in self.banned[z.id]),
+                   key=lambda b:(self.living(b),-b),default=0)
 
-    def scapegoat32(self,x,z):
+    def scapegoat(self,x,z):
         """На кого показать вместо себя: личный враг с деньгами, а бессовестный
         покажет на любого чужого."""
         rows=[self.p[i] for i in self.targets(z.home) if i!=z.id and self.adult(self.p[i])
@@ -104,7 +104,7 @@ class Threats:
         liar = speaks and z.taboo!='truth' and not self.ban(z.id,'lie')
         fights = not self.ban(z.id,'attack') and not z.simple
         wise = z.intellect
-        tool = self.weapon32(x,z)
+        tool = self.weapon(x,z)
         rows = dict(
             # Каждая прошлая уплата злит: терпение тает.
             pay=40+dread-burden-3*greed-5*len(past)+10*hurry if z.money>=price else None,
@@ -116,16 +116,16 @@ class Threats:
             rows.update(detour=38-3*price-14*hurry+8*scout-dread//2,
                         sneak=14+2*wise+14*scout+2*greed if not self.ban(z.id,'stealth') else None)
         else:
-            h = self.contributor32(z,price-z.money) if z.money<price else 0
+            h = self.contributor(z,price-z.money) if z.money<price else 0
             rows.update(help=48+dread+2*loyal if h and speaks else None,
                         flee=26+z.values['freedom']//5+dread+4*len(past) if self.refuge32(z) else None,
                         band=8+z.leadership//4+3*brave+6*len(self.allies32(x,z)) if speaks and fights and self.allies32(x,z) else None,
-                        betray=20+2*greed-4*loyal+dread if speaks and self.scapegoat32(x,z) else None)
+                        betray=20+2*greed-4*loyal+dread if speaks and self.scapegoat(x,z) else None)
         return rows
 
     def reply32(self,x,z,n,pressure,price=0,ward=0,past=()):
         """Ответ человека. Выход: номер события threat_reply; его исполняют
-        toll32, tribute32 и nature32.rescue32 (ward — чужой пленник, за
+        toll32, tribute32 и nature32.rescue (ward — чужой пленник, за
         которого просит само чудовище: там только «отдать» или «нет»)."""
         if ward:
             brave,loyal,greed,_ = z.traits
@@ -138,15 +138,15 @@ class Threats:
             kind = self.log[n].why
             rows = self.reasons32(x,z,pressure,price,kind,past)
             why = self.answer(z,kind,rows) or 'pay'
-        tool = self.weapon32(x,z) if why=='use' else None
+        tool = self.weapon(x,z) if why=='use' else None
         return self.record('threat_reply',z.id,x.id,ward,why=why,
             refs=because((n,'demand'),(tool[0].last if tool else 0,'item'),*((i,'paid') for i in past)),
             pressure=pressure,price=price,cash=z.money,affordable=z.money>=price,
-            helper=self.contributor32(z,price-z.money) if why=='help' else 0,
+            helper=self.contributor(z,price-z.money) if why=='help' else 0,
             values={k:v for k,v in rows.items() if v is not None})
 
     # ---------- Требование и уплата ----------
-    def spare_friend32(self,x,z):
+    def spare_friend(self,x,z):
         """Любимца зверь пропускает даром. Важны его прежние услуги и
         способность зверя к привязанности. Выход: событие-услуга или 0."""
         h = self.habits30.get(x.id)
@@ -179,19 +179,19 @@ class Threats:
         self.log[m].refs.setdefault(n,'demand')
         self._move_cash(z,x,m,price)
         if kind=='tribute':
-            self.paid_tribute32[x.id,z.id] = self.recent_dues32(x,z)+[m]
+            self.paid_tribute[x.id,z.id] = self.recent_dues(x,z)+[m]
         return m
 
-    def recent_dues32(self,x,z):
-        return [i for i in self.paid_tribute32.get((x.id,z.id),())
+    def recent_dues(self,x,z):
+        return [i for i in self.paid_tribute.get((x.id,z.id),())
                 if self.day-self.log[i].day <= 8*YEAR][-3:]
 
-    def wield32(self,x,z,r):
+    def wield(self,x,z,r):
         """z пускает вещь в ход. Выход: (подействовало, событие)."""
-        t,k = self.weapon32(x,z)
+        t,k = self.weapon(x,z)
         m = self.record('item_use',z.id,x.id,why='defend',refs={r.id:'reply',t.last:'custody'},
                         carrier=t.origin,property=k)
-        hit = self.apply40(z,x,k,m,'touch',t)
+        hit = self.apply(z,x,k,m,'touch',t)
         ok = bool(hit and self.log[hit].kind=='property_effect')
         self.lesson41(z,k,'threat',ok,hit or m)
         return ok,hit or m
@@ -204,7 +204,7 @@ class Threats:
                 or x.id in self.stone or z.id in self.stone or self.peace(x)):
             return 0
         toll = self.dangers[x.id].level
-        if proof := self.spare_friend32(x,z):
+        if proof := self.spare_friend(x,z):
             self.record('threat_spared',x.id,z.id,why='toll',refs={proof:'memory'},dest=dest,price=toll)
             return 0
         n,r = self.demand32(x,z,toll,'toll',dest)
@@ -214,7 +214,7 @@ class Threats:
             self.take32(x,z,n,r.id,toll)
             return 0
         if r.why=='use':
-            ok,m = self.wield32(x,z,r)
+            ok,m = self.wield(x,z,r)
             self.lesson(z,'toll','use',ok)
             if ok:
                 return 0
@@ -237,7 +237,7 @@ class Threats:
             if r.why=='lie':
                 self.wronged[x.id][z.id] = m
         elif r.why=='fight':
-            win = self.assault32(x,z,m,road=True)
+            win = self.assault(x,z,m,road=True)
             if win:
                 won = self.log[win].a==z.id
                 self.lesson(z,'toll','fight',won)
@@ -264,7 +264,7 @@ class Threats:
         if not z:
             return
         exempt = 0
-        if proof := self.spare_friend32(x,z):
+        if proof := self.spare_friend(x,z):
             other = max((h for h in residents if h.id != z.id),key=lambda h:h.money,default=None)
             exempt = self.record('threat_spared',x.id,z.id,other.id if other else 0,
                                  why='tribute',refs={proof:'memory'})
@@ -276,13 +276,13 @@ class Threats:
         price = self.d.JOB_PAY*(4+4*self.dangers[x.id].level+nature.greed)
         named = 0
         while z:
-            z,named = self.levy32(x,z,price,exempt,named)
+            z,named = self.levy(x,z,price,exempt,named)
             exempt = 0
 
-    def levy32(self,x,z,price,exempt,named):
+    def levy(self,x,z,price,exempt,named):
         """Одно требование к одному двору. Выход: (следующий двор, событие),
         если на него показали, иначе (None, 0)."""
-        past = self.recent_dues32(x,z)
+        past = self.recent_dues(x,z)
         # Раз уже отдавали без боя, можно потребовать больше.
         price += len(past)*price//2
         n,r = self.demand32(x,z,price,'tribute',exempt=exempt,past=past,named=named)
@@ -302,11 +302,11 @@ class Threats:
             return None,0
         if r.why=='flee':
             loc,dest = z.home,self.refuge32(z)
-            self.left42[loc].append((self.day,dest,self.relocate43(z,dest,'dread',r.id)))
+            self.left[loc].append((self.day,dest,self.relocate(z,dest,'dread',r.id)))
             self.lesson(z,'tribute','flee',True)
             return None,0
         if r.why=='use':
-            ok,cause = self.wield32(x,z,r)
+            ok,cause = self.wield(x,z,r)
             self.lesson(z,'tribute','use',ok)
             if ok:
                 return None,0
@@ -322,7 +322,7 @@ class Threats:
                 return None,0
             self.wronged[x.id][z.id] = cause
         elif r.why=='betray':
-            h = self.scapegoat32(x,z)
+            h = self.scapegoat(x,z)
             m = self.record('betrayal32',z.id,h.id,x.id,why='tribute',refs={r.id:'reply'})
             self.feel(h.id,z.id,'hatred',60,m)
             if named:
@@ -333,7 +333,7 @@ class Threats:
         elif r.why=='band':
             band = self.allies32(x,z)
         self.last_tithe = a = self.record('threat_carried',x.id,z.id,why=method,refs={n:'demand',cause:'refusal'})
-        win = self.assault32(x,z,a,method=method,band=band)
+        win = self.assault(x,z,a,method=method,band=band)
         if win:
             self.lesson(z,'tribute',r.why,self.log[win].a!=x.id)
         if (not win or method!='force' or self.log[win].a!=x.id or not self.together(x,z)

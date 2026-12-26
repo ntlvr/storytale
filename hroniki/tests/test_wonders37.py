@@ -28,7 +28,7 @@ class WondersTest(unittest.TestCase):
         n=self.die(y)
         pact=w.bargain37(self.need('return_dead'))
         self.assertEqual(w.log[pact].kind,'pact')
-        z=w.p[w.returned37[y.id]]
+        z=w.p[w.returned[y.id]]
         self.assertEqual(Reader(w).names[z.id],Reader(w).names[y.id])
         self.assertEqual(z.career.rank,y.career.rank)
         self.assertEqual(z.skills,y.skills)
@@ -62,7 +62,7 @@ class WondersTest(unittest.TestCase):
         partner=w.add(x.home,35,True)
         x.spouse,partner.spouse=partner.id,x.id
         w.bargain37(self.need('return_dead'))
-        z=w.p[w.returned37[y.id]]
+        z=w.p[w.returned[y.id]]
         self.assertFalse(z.spouse)
         self.assertEqual(x.spouse,partner.id)
         self.assertEqual(partner.spouse,x.id)
@@ -83,8 +83,8 @@ class WondersTest(unittest.TestCase):
                 y.enemies[i]=n
         pact=w.bargain37(self.need('heal'))
         self.assertFalse(y.hurt)
-        self.assertEqual(w.log[w.gifts37[x.id]].refs[n],'cause')
-        self.assertIn(pact,w.log[w.gifts37[x.id]].refs)
+        self.assertEqual(w.log[w.gifts[x.id]].refs[n],'cause')
+        self.assertIn(pact,w.log[w.gifts[x.id]].refs)
 
     def test_age_delta_does_not_change_birth_dates(self):
         x,w=self.x,self.w
@@ -103,7 +103,7 @@ class WondersTest(unittest.TestCase):
         w.advance(SEASON)
         w.bargain37(self.need('restore'))
         self.assertNotIn('smell',w.scars[x.id])
-        self.assertEqual(w.log[w.gifts37[x.id]].refs[loss],'cause')
+        self.assertEqual(w.log[w.gifts[x.id]].refs[loss],'cause')
         audit_consequences(w)
 
     def test_lasting_curse_after_failed_treatment(self):
@@ -117,5 +117,5 @@ class WondersTest(unittest.TestCase):
         w.action(x,n,'miss_work')
         w.bargain37(self.need('cleanse'))
         self.assertNotIn(x.id,w.hexes)
-        self.assertEqual(w.log[w.gifts37[x.id]].refs[proof],'notes')
+        self.assertEqual(w.log[w.gifts[x.id]].refs[proof],'notes')
         audit_consequences(w)
