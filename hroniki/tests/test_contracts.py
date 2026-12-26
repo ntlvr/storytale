@@ -1,6 +1,6 @@
 """Сценарии с одним кандидатом, без зависимости от удачи на ярмарке."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.lives import Life
 from engine.model import Goal
@@ -16,6 +16,7 @@ class Contracts(unittest.TestCase):
         z.odd=z.fear=''
         z.traits=(9,9,9,9)
         z.values['adventure']=100
+        z.simple=x.simple=False
         x.charm=100
         x.career.trade='food'
         x.spend(x.money)
@@ -41,7 +42,8 @@ class Contracts(unittest.TestCase):
         z.career.rank=100
         self.assertGreater(sum(w.contract(z,15,0).values()),local)
         self.assertEqual(w.contract(z,15,10)['food'],20*w.price(z,'loaf'))
-        z.goods['bread']=1
+        for _ in range(9):          # вещь, при которой голод не страшен
+            w.wonder43(z,('heal',),'find',0)
         self.assertEqual(w.contract(z,15,10)['food'],0)
 
     def test_poverty_does_not_discount_hire(self):

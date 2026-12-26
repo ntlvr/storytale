@@ -1,6 +1,7 @@
 """Законы магии проверяются по деньгам, дороге, памяти и доступности работы."""
+from tests.bench import be
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.arcane_words import audit_arts
 from packs.fantasy.arts import Need,Offer,potential
@@ -78,9 +79,7 @@ class LawTests(TestCase):
 
     def test_three_shifts_then_strike_and_payment(self):
         w,x,y,z=self.w,self.x,self.mother,self.heir
-        x.hero.path='necromancer'
-        x.career.trade='magic'
-        x.career.rank=95
+        be(w,x,'necromancer',95)
         death=w.record('natural',y.id,why='age',dead=y.id)
         w.die(y,death)
         source=w.bind(x,y.id)

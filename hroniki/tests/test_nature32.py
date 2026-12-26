@@ -1,7 +1,7 @@
 """Проверяем, что при одинаковом плене ответ зависит от сил и возможностей."""
 import unittest
 from unittest.mock import patch
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.people27 import link
 from packs.fantasy.nature32 import KINDS
 

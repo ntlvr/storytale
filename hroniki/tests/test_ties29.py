@@ -1,7 +1,7 @@
 """Причина, возможность и цена вмешательства в мире 29."""
 import unittest
 from unittest.mock import patch
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.ties29 import WANTS
 from packs.fantasy.bestiary import SPECIES
 from packs.fantasy.vocations26 import JOBS

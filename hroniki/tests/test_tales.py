@@ -1,6 +1,6 @@
 """Сравнение решений при одинаковых условиях в девятом круге."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.chapters import world_type
 from packs.fantasy.tales import audit_tales
 from packs.fantasy.consequences import audit_consequences

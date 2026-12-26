@@ -1,6 +1,6 @@
 """Проверки запасов и последствий нехватки пищи в десятом круге."""
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
 from packs.fantasy.harvest import audit_harvest

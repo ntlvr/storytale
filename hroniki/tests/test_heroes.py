@@ -1,6 +1,6 @@
 """Проверки специализаций независимо от выбора читателя."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
 from packs.fantasy.heroes import HeroMixin,hero_profile,audit_heroes

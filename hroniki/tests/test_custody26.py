@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from packs.fantasy.audit23 import replay
 from packs.fantasy.arts import Offer,Need
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.custody26 import custody_metrics,watch_custody
 from packs.fantasy.gear import Item
 from packs.fantasy.relics import audit as audit_relics

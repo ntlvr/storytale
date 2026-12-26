@@ -1,6 +1,6 @@
 """Детерминированные примеры решений. В проверке нет генерации текста по именам."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.bonds import SocialWorld, audit_social
 from packs.fantasy.parties import Member
 

@@ -1,7 +1,8 @@
 """Локальные проверки добычи, цены, передачи и взаимоисключающих применений."""
 import unittest
-from packs.fantasy.courage21 import world
-from unittest.mock import Mock
+from tests.bench import world
+from unittest.mock import Mock,patch
+from tests import bench
 from packs.fantasy.anatomy import AnatomyMixin, audit, EVENTS, line
 from packs.fantasy.chapters import world_type
 from packs.fantasy.gear import Item
@@ -14,16 +15,26 @@ class AnatomyTests(unittest.TestCase):
 
     def harvest(self,kind):
         w=self.w
-        donor=next(b for b in w.p.values() if b.beast==kind and b.alive)
+        donor=next((b for b in w.p.values() if b.beast==kind and b.alive),None) or bench.beast(w,kind)
         site=donor.home
         x=w.add(site,40,False)
         x.career.trade='food'
         h=w.add(site,50,True)
-        h.career.trade='medicine'
-        h.career.rank=80
+        bench.be(w,h,'healer',95)
         n=w.record('attack',x.id,donor.id,why='hunt',target=donor.id)
         w.kill_or_save(x,donor,n,'hunt')
         return x,h,w.organs[len(w.organs)]
+
+    def graft(self,o,h):
+        """Удачная пересадка: согласие зависит от человека, исход от броска
+        (grafts35.chances). Здесь важны только последствия удачи."""
+        w,x=self.w,self.w.p[o.owner]
+        x.traits=(9,4,4,5)
+        x.values.update(adventure=100,immortality=100,family=0)
+        x.career.rank=max(30,x.career.rank)
+        with (patch.object(w.rites,'randrange',return_value=0),
+              patch.object(w,'combat_reason38',return_value=dict(reason='war'))):
+            return w._graft(o,h)
 
     def tearDown(self):
         audit(self.w)
@@ -41,8 +52,8 @@ class AnatomyTests(unittest.TestCase):
         x,h,o=self.harvest('hoard')
         w.graft_received=Mock()
         before=w.strength(x)
-        rank=x.career.rank
-        n=w._graft(o,h)
+        rank=x.career.rank=60
+        n=self.graft(o,h)
         self.assertTrue(n)
         self.assertEqual(w.strength(x),before+8)
         self.assertEqual(w.power_refs(x)[n],'graft')
@@ -55,7 +66,7 @@ class AnatomyTests(unittest.TestCase):
     def test_troll_heals_real_wound(self):
         w=self.w
         x,h,o=self.harvest('troll')
-        w._graft(o,h)
+        self.graft(o,h)
         x.hurt=w.record('wound',h.id,x.id,why='duel',wounded=x.id)
         old=x.hurt
         w.day=30
@@ -70,7 +81,7 @@ class AnatomyTests(unittest.TestCase):
         x,h,o=self.harvest('basilisk')
         h.equipment['armor']=None
         before=w.strike(x,h)['attack']
-        w._graft(o,h)
+        self.graft(o,h)
         self.assertEqual(w.strike(x,h)['attack'],before+6)
         h.equipment['armor']=Item('латы',2)
         self.assertEqual(w.strike(x,h)['attack'],before)
@@ -78,7 +89,7 @@ class AnatomyTests(unittest.TestCase):
     def test_spider_immunity_only_recipient(self):
         w=self.w
         x,h,o=self.harvest('spider')
-        w._graft(o,h)
+        self.graft(o,h)
         n=w.record('plague',0,why='illness',loc=h.home,sick=2)
         self.assertTrue(w.prevent_plague(x,n))
         self.assertFalse(w.prevent_plague(h,n))
@@ -94,7 +105,7 @@ class AnatomyTests(unittest.TestCase):
         h.receive(2000)
         h.values['justice']=100
         total=x.money+h.money
-        w.trips[h.id]=object()
+        w.trips[h.id]=Mock(action='trade',target=0,refs={})
         w._use_organ(o)
         self.assertFalse(o.used)
         del w.trips[h.id]

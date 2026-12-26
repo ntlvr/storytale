@@ -1,6 +1,6 @@
 """Проверки по журналу, без отбора историй для полки."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from types import SimpleNamespace
 
 from packs.fantasy.chapters import world_type

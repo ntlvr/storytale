@@ -2,7 +2,7 @@ import unittest
 from collections import Counter
 from unittest.mock import patch
 
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.vocations26 import JOBS
 from packs.fantasy import forms, anatomy
 from packs.fantasy.grafts35 import OUTCOMES, chances, resolve, DISFIGUREMENT

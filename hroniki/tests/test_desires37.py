@@ -3,7 +3,7 @@ from unittest.mock import patch
 from engine.model import Life
 from engine.runtime import YEAR
 
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.desires37 import Need
 from packs.fantasy.people27 import link
 

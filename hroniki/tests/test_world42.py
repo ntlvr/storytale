@@ -4,7 +4,7 @@
 вызывает настоящие методы. Готовых сюжетов здесь нет, проверяются рычаги.
 """
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.place42 import BREAD
 from engine.runtime import YEAR, SEASON
 

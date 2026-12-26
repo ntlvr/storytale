@@ -1,6 +1,6 @@
 """Превращения и независимость нового набора правил фэнтези."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 from engine.packages import create
 from packs.fantasy.chapters import world_type

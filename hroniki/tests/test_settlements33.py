@@ -1,7 +1,7 @@
 """Мир 33. Решение, дорога и последствия остаются разными событиями."""
 from unittest import TestCase
 from unittest.mock import patch
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.people27 import link
 
 

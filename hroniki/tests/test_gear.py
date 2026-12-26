@@ -1,6 +1,6 @@
 """Проверки боёв, экономики и состояния слотов без подбора зерна."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.guilds import GuildWorld
 from packs.fantasy.revenue import shares

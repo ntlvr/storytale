@@ -1,6 +1,7 @@
 """Контрфактические проверки. Меняется состояние мира, правила остаются общими."""
+from tests.bench import be
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
 from packs.fantasy.arts import Offer,Need,options,GIFTS
@@ -34,9 +35,7 @@ class Service(TestCase):
         w=self.w=world(1,1)
         self.s=s=w.s[11]
         self.x=x=w.add(s.id,30,False)
-        x.hero.path='necromancer'
-        x.career.trade='magic'
-        x.career.rank=25
+        be(w,x,'necromancer',25)
         x.receive(1000)
         self.y=y=w.add(s.id,60,False)
         y.career.trade='forging'
@@ -83,6 +82,7 @@ class Service(TestCase):
             self.assertEqual(x.money-before,2*w.d.JOB_PAY)
             self.assertEqual(w.log[z.last].delta['team'][0]['wage'],0)
             self.tick()
+            client.service=w.g[s.group].ruler     # защита нужна тому, кто служит в войну
             w.g[s.group].war=w.record('war',x.id,why='land')
             w.allocate(s)
             self.assertEqual(z.job,'guard')

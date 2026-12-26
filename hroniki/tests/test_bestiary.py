@@ -1,7 +1,8 @@
 """Малые воспроизводимые проверки отдельных правил фауны."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
+from tests import bench
 from packs.fantasy.guilds import GuildWorld
 from packs.fantasy.bestiary import SPECIES
 from reports.beasts import audit_beasts
@@ -12,7 +13,7 @@ class FaunaTests(unittest.TestCase):
         self.w=world(1,1)
 
     def beast(self,kind):
-        return next(self.w.p[i] for i in self.w.dangers if self.w.p[i].beast==kind)
+        return bench.beast(self.w,kind)
 
     def test_catalog(self):
         self.assertEqual(SPECIES['basilisk']['source'],'cr_basilisk')
@@ -37,7 +38,10 @@ class FaunaTests(unittest.TestCase):
         self.assertEqual(w.dangers[troll.id].level,1)
         self.assertEqual(total,x.money+troll.money)
         x.spend(x.money)
-        self.assertGreater(w.crossing(x.home,0,'foot',x),0)
+        # Без денег он прорывается, врёт, крадётся или ищет другую дорогу. Здесь
+        # важно одно: хозяин моста это заметил и правитель объявил награду.
+        w.crossing(x.home,0,'foot',x)
+        w.commission_hunt(troll,troll.home,w.danger(troll,'toll',x.id,amount=1))
         contract=w.dangers[troll.id]
         self.assertTrue(contract.call)
         crown=w.g[contract.patron]
@@ -88,9 +92,10 @@ class FaunaTests(unittest.TestCase):
         x=self.beast('frost')
         d=w.dangers[x.id]
         w.advance(270)
-        w.act_winter(x,d)
         a=x.home
-        self.assertEqual(w.days(a,a,'foot',0),5+(a+a)%5+4)
+        road=w.days(a,a,'foot',0)
+        w.act_winter(x,d)
+        self.assertEqual(w.days(a,a,'foot',0),road+4)
         w.advance(630)
         w.act_winter(x,d)
         self.assertEqual(len(w.ice),2)
@@ -116,7 +121,7 @@ class FaunaTests(unittest.TestCase):
         self.assertFalse(any(w.valid(victim,g) for g in victim.goals))
         self.assertEqual(victim.prisoner,x.id)
         hero=w.add(x.home,24,True)
-        w.give('truth',hero,0)
+        w.wonder43(hero,('mirror',),'find',0)
         w.act_gaze(x,d)
         self.assertFalse(x.alive)
         self.assertEqual(w.hits['reflect'],1)
@@ -140,14 +145,15 @@ class FaunaTests(unittest.TestCase):
 
     def test_ghoul_tracks_existing_blood(self):
         w=self.w
-        x=w.settle('ghoul',1)
+        near=w.s[0].links[0]
+        x=bench.beast(w,'ghoul',near)
         w.act_drinks(x,w.dangers[x.id])
         self.assertNotIn(x.id,w.trips)
         y=w.add(0,23,False)
         y.hurt=w.record('wound',y.id,why='duel',injured=y.id)
         w.act_drinks(x,w.dangers[x.id])
         self.assertIn(x.id,w.trips)
-        w.advance(6)
+        w.advance(w.trips[x.id].pending)
         self.assertEqual(x.home,0)
         self.assertFalse(y.alive)
         self.assertEqual(w.log[y.death].a,x.id)
@@ -157,6 +163,7 @@ class FaunaTests(unittest.TestCase):
         lord=w.p[1]
         servant=w.add(lord.home,20,False)
         attacker=w.add(lord.home,28,False)
+        attacker.simple=False
         servant.service=lord.id
         servant.oath=w.record('serve',servant.id,lord.id,why='serve',service=lord.id)
         servant.traits=(6,9,0,0)

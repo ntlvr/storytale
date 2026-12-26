@@ -2,7 +2,7 @@
 import unittest
 
 from engine.runtime import YEAR
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 
 class CreaturesTests(unittest.TestCase):

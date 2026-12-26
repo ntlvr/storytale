@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from engine.runtime import YEAR, SEASON
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.vocations26 import JOBS
 
 

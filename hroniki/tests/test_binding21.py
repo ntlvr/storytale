@@ -1,6 +1,7 @@
 """Isolated worlds for the cost of breaking service and for responses to harm."""
+from tests.bench import be,hexed
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 
 from packs.fantasy.arts import Need,Offer,potential
@@ -15,9 +16,7 @@ class BindingTests(TestCase):
     def setUp(self):
         w=self.w=world(1,1)
         x=self.owner=w.add(11,40,False)
-        x.hero.path='necromancer'
-        x.career.trade='magic'
-        x.career.rank=30
+        be(w,x,'necromancer',30)
         x.receive(1000)
         x.traits=(5,4,0,0)
         a=self.body=w.add(11,55,True)
@@ -91,6 +90,8 @@ class BindingTests(TestCase):
         w,x,y,v=self.w,self.owner,self.body,self.enemy
         death=w.record('kill',v.id,y.id,why='hunt',dead=y.id)
         w.die(y,death,v)
+        be(w,v,'guard')
+        v.equipment['weapon']=Item('копьё',0,'physical')     # клинок куют только тому, кому он нужен по делу
         n=w.bind(x,y.id)
         offer=Offer(y.id,x.id,'dead',w.bodily(y),n)
         need=Need('forge',60,v.id,reward=40)
@@ -119,8 +120,7 @@ class BindingTests(TestCase):
     def hex(self,key):
         w,x=self.w,self.enemy
         m=w.record('cursed_land',x.id,why='magic')
-        w.pool=(key,)
-        return w.hex_person(x,m)
+        return hexed(w,x,key,m)
 
     def test_no_private_cure_including_kin(self):
         w,x=self.w,self.enemy

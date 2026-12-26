@@ -1,7 +1,7 @@
 """Проверки мира 32. Свидетели и стороны сделки должны быть на месте."""
 import unittest
 
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 
 class CoherenceTests(unittest.TestCase):

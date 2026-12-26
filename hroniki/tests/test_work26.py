@@ -6,7 +6,7 @@ from unittest.mock import patch
 from engine.model import Goal, Life
 from engine.runtime import YEAR
 from packs.fantasy.arts import Need, Offer
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.vocations26 import JOBS
 from packs.fantasy.work26 import PRODUCT, watch_work, work_metrics
 

@@ -1,6 +1,6 @@
 """Two equal situations. Only the tested action is disabled in the first."""
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.properties40 import P, WANTS, AURA, FLESH, ENDOW, PRICE, NATIVE, DRAW, OTHER
 from engine.runtime import SEASON
 

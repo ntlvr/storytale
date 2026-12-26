@@ -1,6 +1,6 @@
 """Время получения и происхождение сведений проверяем на малых сценах."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.guilds import GuildWorld
 from packs.fantasy.tidings import Message, ECHO_SITE
 from reports.news import audit_post

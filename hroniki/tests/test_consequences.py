@@ -1,6 +1,6 @@
 """Изолированные проверки пятого круга без подбора удачного зерна."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 
 from packs.fantasy.consequences import ConsequenceMixin,audit_consequences

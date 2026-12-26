@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 
 class AfflictionsTests(TestCase):

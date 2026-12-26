@@ -1,6 +1,6 @@
 """Восьмой круг и проверка полного архива без отбора героев."""
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 import json
 from packs.fantasy.chapters import world_type
 from packs.fantasy.consequences import audit_consequences

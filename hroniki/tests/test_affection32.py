@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from engine.runtime import SEASON
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 
 class AffectionTests(unittest.TestCase):

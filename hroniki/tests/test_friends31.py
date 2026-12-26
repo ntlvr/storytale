@@ -2,7 +2,7 @@
 import unittest
 
 from engine.runtime import YEAR, SEASON
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 
 class FriendsTests(unittest.TestCase):

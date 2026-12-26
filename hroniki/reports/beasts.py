@@ -58,7 +58,7 @@ def audit_beasts(w):
         elif e.kind=='revive':
             assert any(w.log[n].why=='stone' and w.log[n].b==e.a for n in e.refs)
         elif e.kind=='awaken' and e.why=='skeleton':
-            assert w.p[e.b].death in e.refs and w.p[e.b].service==e.c
+            assert w.p[e.b].death in e.refs and w.p[e.b].service in (e.c,0)     # присяга кончается со смертью господина
     assert prizes==set(w.payouts)
 
 

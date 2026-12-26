@@ -3,7 +3,8 @@ import unittest
 from unittest.mock import patch
 
 from engine.model import chance
-from packs.fantasy.courage21 import world
+from tests import bench
+from tests.bench import world
 from packs.fantasy.wild21 import HABITATS
 
 
@@ -12,23 +13,21 @@ class WildTests(unittest.TestCase):
         self.w = world(13,1)
 
     def monster(self,kind):
-        return next(self.w.p[i] for i in self.w.dangers if self.w.p[i].beast==kind)
+        return bench.beast(self.w,kind)
 
     def worker(self,name,loc):
         w = self.w
-        job = next(i for i,names in enumerate(w.d.JOBS) if names[0]==name)
         x = w.add(loc,30,False)
-        x.job = job
-        x.career.trade = w.d.TRADES[job]
-        x.skills = list(w.d.JOBS[job][2:])
+        x.skills = [1,1,1,1]
         x.hero.quirk = ''
-        return x
+        x.simple = False
+        return bench.be(w,x,name,30)
 
     def test_solo_training_and_team(self):
         w = self.w
         troll = self.monster('troll')
-        civilian = self.worker('пастух',troll.home)
-        hunter = self.worker('охотник',troll.home)
+        civilian = self.worker('shepherd',troll.home)
+        hunter = self.worker('hunter',troll.home)
         civilian.traits = (9,9,9,9)
         self.assertFalse(w.qualified(civilian))
         self.assertTrue(w.qualified(hunter))
@@ -50,9 +49,9 @@ class WildTests(unittest.TestCase):
         w = self.w
         spider = self.monster('spider')
         s = spider.home
-        local = self.worker('мельник',s)
+        local = self.worker('miller',s)
         local.traits = (9,9,9,9)
-        hunter = self.worker('охотник',s)
+        hunter = self.worker('hunter',s)
         group = w.g[w.s[s].group]
         group.treasury = 5000
         with patch.object(w,'targets',return_value=[local.id,hunter.id]):
@@ -74,8 +73,8 @@ class WildTests(unittest.TestCase):
     def test_actual_work_in_the_den(self):
         w = self.w
         wood = self.monster('wood_spirit')
-        herb = self.worker('травник',wood.home)
-        miller = self.worker('мельник',wood.home)
+        herb = self.worker('herbalist',wood.home)
+        miller = self.worker('miller',wood.home)
         w.practice(miller,miller.home)
         w.practice(herb,herb.home)
         self.assertNotIn(miller.id,w.day_jobs[miller.home])
@@ -93,7 +92,7 @@ class WildTests(unittest.TestCase):
     def test_troll_interrupts_a_real_journey(self):
         w = self.w
         troll = self.monster('troll')
-        x = self.worker('пекарь',troll.home)
+        x = self.worker('baker',troll.home)
         x.receive(500)
         dest = w.s[x.home].links[0]
         self.assertTrue(w.depart(x,dest,'return'))
@@ -110,11 +109,15 @@ class WildTests(unittest.TestCase):
 
     def test_unusual_dream_has_a_recorded_reason(self):
         w = self.w
-        farmer = self.worker('пастух',1)
-        hunter = self.worker('охотник',1)
+        farmer = self.worker('shepherd',1)
+        hunter = self.worker('hunter',1)
         self.assertEqual(w.dream_weights(farmer)['glory'],0)
         self.assertGreater(w.dream_weights(hunter)['glory'],0)
-        n = w.record('legend_told',hunter.id,farmer.id,why='kill',win=True)
+        deed = w.record('kill',hunter.id,w.add(1,40,False).id,why='hunt')
+        w.song_origins[deed] = w.log[w.record('legend_origin',hunter.id,hunter.id,why='kill',
+            fact=deed,origin_vow=0,credit=hunter.id,win=True,distorted=False,depth=0)]
+        n = w.record('legend_told',hunter.id,farmer.id,why='kill',win=True,
+                     credit=hunter.id,fact=deed,depth=0,distorted=False,active=False)
         self.assertGreater(w.dream_weights(farmer)['glory'],0)
         with patch.object(w.aspirations,'choices',return_value=['glory']):
             w.offer(farmer)

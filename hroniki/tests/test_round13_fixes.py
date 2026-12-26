@@ -1,6 +1,6 @@
 """Регрессии круга 13. Проверяем поступки и журнал по отдельности."""
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 
 from packs.fantasy.chapters import world_type

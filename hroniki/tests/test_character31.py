@@ -5,7 +5,7 @@ from unittest.mock import patch
 from engine.model import Goal,Life
 from engine.runtime import YEAR
 from packs.fantasy.anatomy import Organ
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.vocations26 import JOBS
 
 

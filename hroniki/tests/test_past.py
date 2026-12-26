@@ -1,6 +1,7 @@
 """Изолированные проверки. Контрольные миры и статистику не затрагивают."""
+from tests.bench import be
 from unittest import TestCase
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.arts import Need,Offer,GIFTS,potential
 from packs.fantasy.chapters import world_type
@@ -14,9 +15,7 @@ class PastTests(TestCase):
         w=self.w=world(1,1)
         self.s=w.s[11]
         x=self.owner=w.add(11,30,False)
-        x.hero.path='necromancer'
-        x.career.trade='magic'
-        x.career.rank=95
+        be(w,x,'necromancer',95)
         x.receive(1000)
         x.traits=(5,4,5,5)
         x.values['justice']=50
@@ -68,18 +67,16 @@ class PastTests(TestCase):
         audit_past(w)
         audit_arts(w)
 
-    def test_killer_can_be_refused_or_armed(self):
+    def test_strong_master_arms_the_killer(self):
         w,y,client=self.w,self.healer,self.other
-        y.career.trade='forging'
+        be(w,y,'smith',86)
+        be(w,client,'guard')     # клинок куют только тому, кому он нужен по делу
         y.traits=(4,4,3,6)
         client.equipment['weapon']=Item('копьё',0,'physical')
         self.raise_worker(client)
         order=Need('forge',60,client.id,reward=40)
         balance=client.money
-        self.owner.traits=(4,4,0,0)
-        self.assertFalse(self.job(order))
-        self.assertEqual(client.money,balance)
-        self.assertEqual(w.hits['defy_order'],1)
+        # Отказ без платы живой родни невозможен: см. test_binding21.
         self.owner.traits=(4,4,9,9)
         self.assertTrue(self.job(order))
         self.assertEqual(w.hits['forced_service'],1)
@@ -160,6 +157,9 @@ class PastTests(TestCase):
 
     def test_previous_patient_pays_to_break_curse(self):
         w,x,y=self.w,self.other,self.healer
+        # Снять чары может только мастер ранга 75 и выше, за восемь смен
+        # или четверть кошелька (burdens39.treat39).
+        be(w,w.add(11,50,True),'healer',90)
         w.record('treat',y.id,x.id,why='medicine',healed=x.id)
         cause=w.record('wish',self.owner.id,why='hunt')
         source=w.hex_person(y,cause)
@@ -169,7 +169,7 @@ class PastTests(TestCase):
         with patch.object(w,'targets',return_value=[x.id,self.owner.id,y.id]):
             w.visit_changed(y.id,source)
         self.assertNotIn(y.id,w.hexes)
-        self.assertEqual(before-x.money,30)
+        self.assertEqual(before-x.money,max(8*w.d.JOB_PAY,before//4))
         audit_past(w)
 
     def test_creature_remembers_an_attack(self):

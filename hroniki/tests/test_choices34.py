@@ -3,7 +3,7 @@ from unittest import TestCase
 from types import SimpleNamespace
 from engine.model import Life
 from engine.runtime import YEAR
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.people27 import link
 from lives26 import revenge_text
 

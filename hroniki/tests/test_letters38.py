@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from reports.news import audit_post
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.tidings import Message
 
 

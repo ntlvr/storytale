@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from engine.model import Goal
-from packs.fantasy.courage21 import world
+from tests.bench import world
 from packs.fantasy.lives import Life
 from packs.fantasy.civic26 import civic_metrics
 

@@ -1,5 +1,5 @@
 import unittest
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 from packs.fantasy.chapters import world_type
 from packs.fantasy.guild_reader import TradeReader

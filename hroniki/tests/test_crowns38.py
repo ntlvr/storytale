@@ -1,7 +1,7 @@
 """Притязания на трон и настоящая нужда при встрече с джинном."""
 import unittest
 
-from packs.fantasy.courage21 import world
+from tests.bench import world
 
 
 class Crowns(unittest.TestCase):
