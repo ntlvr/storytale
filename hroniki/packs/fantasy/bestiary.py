@@ -290,6 +290,10 @@ class Bestiary:
             self.petrify(x,self.fauna.choice(victims),d.last)
 
     def petrify(self,x,y,source):
+        if getattr(self,'stage',0)>=38:
+            # danger сразу созывает охотников. Пострадавший уже не может
+            # увидеть случившееся со стороны и вызваться убить василиска.
+            y.prisoner=x.id
         n=self.danger(x,'stone',y.id,source=source,prisoner=y.id)
         self.stone[y.id]=n
         self.captive(x,y,n)
@@ -309,10 +313,16 @@ class Bestiary:
         super().fight(x,y,g,act,refs)
 
     def release(self,y,n):
-        stone=self.stone.pop(y.id,None)
+        later=getattr(self,'stage',0)>=38 and y.id in self.stone
+        if not later:
+            stone=self.stone.pop(y.id,None)
         super().release(y,n)
+        if later:
+            stone=self.stone.pop(y.id)
         if stone:
             self.record('revive',y.id,why='stone',refs={stone:'curse',n:'release'},restored=y.id)
+            if later:
+                self.family_notice(y,n,0)
 
     def valid(self,x,g):
         if x.id in self.stone:

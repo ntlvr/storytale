@@ -160,7 +160,8 @@ class World(Choices,Conflict,Simulation):
     def captive(self,x,y,n):
         y.prisoner,y.capture=x.id,n
         self.captives[y.id]=n
-        self.aim(y,'escape',x.id,0,n,85)
+        if getattr(self,'stage',0)<38 or y.id not in self.stone:
+            self.aim(y,'escape',x.id,0,n,85)
         self.notify_capture(x,y,n)
         self.active.pop(y.id,None)
 
@@ -362,8 +363,9 @@ class World(Choices,Conflict,Simulation):
                         child=self.add(s.id,0,r.random()<.5,(x.id,x.spouse))
                         self.births+=1
                         self.record('born',i,x.spouse,child.id,why='family',child=child.id)
-                if not x.spouse and 17<=age<44 and r.random()<.19 and not any(
-                        g.key=='family' and not (g.end or g.cancelled) for g in x.goals):
+                if (not x.spouse and 17<=age<44 and (getattr(self,'stage',0)<38 or i not in self.stone)
+                        and r.random()<.19 and not any(g.key=='family' and not (g.end or g.cancelled)
+                                                      for g in x.goals)):
                     m=self.record('wish',i,why='family',goal='family')
                     self.aim(x,'family',0,0,m,55)
                 if age==15 or (age>=15 and r.random()<.115):

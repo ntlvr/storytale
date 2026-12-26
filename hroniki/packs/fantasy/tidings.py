@@ -41,7 +41,18 @@ class Tidings:
         self.corrections={}
         self.postboxes={}
 
+    def can_write38(self,x,loc):
+        # Пленный может передать записку, если сохранил такую возможность.
+        return (x and x.alive and not x.beast and x.id not in self.stone
+                and self.present(x.id) and x.home==loc and not self.transformed(x)
+                and self.t-x.born>=36 and not self.ban(x.id,'letter'))
+
     def send(self,msg,delay=0,reason='notice'):
+        if (getattr(self,'stage',0)>=38 and msg.channel=='letter'
+                and not self.can_write38(self.p.get(msg.speaker),msg.node)):
+            self.record('undelivered_news',0,msg.recipient,why='no_writer',loc=msg.node,
+                        refs={msg.fact:'report'},fact=msg.fact,writer=msg.speaker)
+            return msg
         messenger=msg.channel!='rumor'
         msg.last=self.record('send',msg.speaker,msg.recipient,why=reason,loc=msg.node,
             refs={msg.fact:'report'},fact=msg.fact,channel=msg.channel,claim=msg.claim,
@@ -172,18 +183,36 @@ class Tidings:
 
     def release(self,y,n):
         super().release(y,n)
+        if getattr(self,'stage',0)>=38 and y.id in self.stone:
+            return  # Сначала Bestiary.release вернёт человека к жизни.
         self.family_notice(y,n,0)
 
     def family_notice(self,y,n,captor):
         loc=y.home
-        for i in self.kin(y):
+        family=self.kin(y)
+        writer=y.id
+        modern=getattr(self,'stage',0)>=38
+        if modern and not self.can_write38(y,loc):
+            # Нет письма от статуи. Сообщить может близкий или спутник,
+            # который узнал пострадавшего и сам видел происшествие.
+            people=dict.fromkeys([*family,*y.friends,*self.teams.get(y.id,()),
+                                  self.captain.get(y.id)])
+            writer=next((j for j in people if j and j not in (y.id,captor)
+                         and self.adult(self.p[j]) and self.can_write38(self.p[j],loc)
+                         and self.saw_deed32(self.p[j],self.log[n],y.id)),0)
+        for i in family:
             z=self.p[i]
             if i==captor or self.t-z.born<36:
                 continue
             if self.present(i) and z.home==loc:
-                self.direct(z,n,captor)
+                if not modern or self.saw_deed32(z,self.log[n],y.id):
+                    self.direct(z,n,captor)
+            elif writer:
+                self.send(Message(n,'letter',loc,i,z.clan,captor,writer),self.post.randint(1,6),
+                          reason='witness' if writer!=y.id else 'notice')
             else:
-                self.send(Message(n,'letter',loc,i,z.clan,captor,y.id),self.post.randint(1,6))
+                self.record('undelivered_news',0,i,why='no_witness',loc=loc,
+                            refs={n:'report'},fact=n)
 
     def notify_legacy(self,child,y,a,n):
         # Унаследованное дело приходит с бумагами умершего.

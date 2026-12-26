@@ -85,6 +85,8 @@ class HarvestMixin:
         for i in hungry:
             z=self.p[i]
             z.food=s.famine
+            if getattr(self,'stage',0)>=38 and self.eat_turnip38(z):
+                continue
             self.wakeup(z)
         # Есть сезон на покупку, помощь родных, просьбу к правителю и переезд.
         self.schedule(120,self.hunger_check,s.famine)

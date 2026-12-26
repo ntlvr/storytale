@@ -174,6 +174,11 @@ class Magic:
         return True
 
     def hear(self,x,m):
+        if getattr(self,'stage',0)>=38 and x.id in self.stone:
+            if m.channel!='witness':
+                self.record('undelivered_news',m.speaker,x.id,why='stone',loc=x.home,
+                            refs={m.last:'chain'},fact=m.fact)
+            return
         if self.log[m.fact].kind=='seek_contact':
             self.recognize(x,m.speaker,m.last,'letter')
             return
@@ -303,7 +308,7 @@ class Magic:
             self.seek_contact()
         super().life_month()
 
-    def curse_for(self,x):
+    def curse_for(self,x,pool=CURSES):
         # Ограничиваем только неприменимые чары, не каталог. В остальных
         # случаях предпочтение редким видам среди подходящих этому человеку.
         trade=x.career.trade
@@ -320,7 +325,7 @@ class Magic:
             honest=bool(x.enemies or x.id in self.secrets),years=x.taboo!='truth',
             liar=x.taboo!='truth',herd=combat or trade in ('hunting','scout'),
             silver=funds,turnips=funds,guest=funds,ashes=funds,tithe=funds)
-        valid=[key for key in CURSES if checks.get(key,True)]
+        valid=[key for key in pool if checks.get(key,True)]
         return min(valid,key=lambda k:self.awarded[k]+self.rites.random()*2)
 
     def hex_person(self,x,source):

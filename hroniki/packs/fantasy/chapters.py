@@ -136,6 +136,10 @@ def world_type(stage, disabled=()):
         from .trophies37 import Trophies
         from .wonders37 import Wonders
         return type("DesireWorld",(Desires,Toll,Trophies,Wonders,world_type(36,disabled)),{"stage":37})
+    if stage==38:
+        from .motives38 import Motives
+        from .afflictions38 import Afflictions
+        return type("ContinuityWorld",(Motives,Afflictions,world_type(37,disabled)),{"stage":38})
     raise ValueError(stage)
 
 

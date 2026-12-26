@@ -133,9 +133,12 @@ class TroubleMixin:
         e=self.log[source]
         inherited=next((self.log[i].delta['trouble'] for i,t in e.refs.items() if t=='burden'
                         and 'trouble' in self.log[i].delta),None)
-        key=inherited or (self.curse_for(x) if self.stage>=28 else self.harm_r.choice(self.pool))
         if inherited:
-            e.delta['trouble']=key
+            key=e.delta['trouble']=inherited
+        elif getattr(self,'stage',0)>=38:
+            key=self.curse38(x,e)
+        else:
+            key=self.curse_for(x) if self.stage>=28 else self.harm_r.choice(self.pool)
         n=super()._mark(x,kind,y,source,trouble=key,**data)
         self.afflicted.add(x.id)
         self.awarded[key]+=1
@@ -189,7 +192,9 @@ class TroubleMixin:
             amount=self.d.JOB_PAY if arg not in ('beer','fodder','keg') else self.d.LOAF
             if self.budget(x)>=amount:
                 x.spend(amount)
-                act(item=arg,paid=amount)
+                purchase=act(item=arg,paid=amount)
+                if getattr(self,'stage',0)>=38 and arg=='chain':
+                    x.chain38=purchase
             else:
                 self.hold(x,n,'delay',cause)
         elif op=='convert':
@@ -198,7 +203,11 @@ class TroubleMixin:
                 x.spend(amount)
                 x.turnips=getattr(x,'turnips',0)+amount
                 m=act(amount=amount,decision=False)
-                if x.food:
+                if getattr(self,'stage',0)>=38:
+                    x.turnip_source38=m
+                if x.food and getattr(self,'stage',0)>=38:
+                    self.eat_turnip38(x)
+                elif x.food:
                     x.food=0
                     x.turnips-=1
                     self.action(x,n,'feed',cause=m)
@@ -367,6 +376,8 @@ class TroubleMixin:
                 self.beast_nights[i]=(x.beast,x.skills[:],dict(x.known))
                 x.beast='wolf'
                 x.skills[0]+=8
+                if getattr(self,'stage',0)>=38 and self.chain_holds38(x,n):
+                    return
                 z=next(iter(self.peers(x)),None)
                 if z:
                     z.hurt=act(target=z.id)
@@ -492,6 +503,9 @@ class TroubleMixin:
         for i,n in batch:
             x=self.p[i]
             if x.alive and any(m==n for m,_ in self.active_harms(i)):
+                if getattr(self,'stage',0)>=38 and i in self.stone:
+                    self.pending_harm.append((i,n))
+                    continue
                 self.pulse(x,n,'start')
                 if self.ban(i,'night'):
                     self.schedule((14-self.day%30)%30 or 30,self.full_moon,i,n)

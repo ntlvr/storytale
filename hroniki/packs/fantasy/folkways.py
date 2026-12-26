@@ -45,6 +45,10 @@ class Folkways(Kinship):
         return n
 
     def options(self,x,g,near):
+        # В старых мирах сама корона отвращала от любых переговоров.
+        if getattr(self,'stage',0)>=38:
+            yield from super().options(x,g,near)
+            return
         for score,act,b,goal in super().options(x,g,near):
             if (x.id in self.tin or self.ruler(x.id)) and act in ('study','ransom','trade','bribe','ask'):
                 # В короне переговоры кажутся пустой тратой времени.
@@ -73,7 +77,7 @@ class Folkways(Kinship):
             if (x.taboo=='heir' and x.id not in self.pretenders and not self.ruler(x.id)
                     and self.fables.random()<.12):
                 self.claim_birthright(x)
-            if self.ruler(x.id) or x.id in self.tin:
+            if getattr(self,'stage',0)<38 and (self.ruler(x.id) or x.id in self.tin):
                 self.fool_purchase(x)
 
     def claim_birthright(self,x):
@@ -83,7 +87,7 @@ class Folkways(Kinship):
         self.pretenders.add(x.id)
         n=self.tale('birthright',x.id,king)
         if x.simple:
-            # Никакого бунта у простых людей. Попытка купить корону у джинна.
+            # Мнение простого жителя о престолонаследии само по себе не поднимает бунт.
             self.wakeup(x)
             return n
         g=self.aim(x,'revolt',king,0,n,95)
@@ -92,6 +96,10 @@ class Folkways(Kinship):
         return n
 
     def wilderness(self,workers):
+        # Притязание на престол не выражает согласия отдать джинну все деньги.
+        # Остаются обычные сделки при увечье и пленении близкого.
+        if getattr(self,'stage',0)>=38:
+            return super().wilderness(workers)
         for i in self.wild:
             genie=self.p[i]
             if genie.beast!='spirit' or not genie.alive or genie.wake>self.t or not self.present(i):
@@ -106,6 +114,8 @@ class Folkways(Kinship):
         super().wilderness(workers)
 
     def literal_wish(self,x,genie):
+        if getattr(self,'stage',0)>=38:
+            return
         price=x.money
         wish=self.tale('wish_crown',x.id,genie.id,paid=price)
         self._move_cash(x,genie,wish,price)
@@ -113,7 +123,7 @@ class Folkways(Kinship):
         return self.tin[x.id]
 
     def fool_purchase(self,x):
-        if x.id in self.bloopers or x.money<3*self.d.JOB_PAY:
+        if getattr(self,'stage',0)>=38 or x.id in self.bloopers or x.money<3*self.d.JOB_PAY:
             return
         seller=next((self.p[i] for i in self.targets(x.home) if i!=x.id and self.adult(self.p[i])),None)
         if seller:
