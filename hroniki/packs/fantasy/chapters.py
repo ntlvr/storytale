@@ -152,10 +152,12 @@ def world_type(stage, disabled=()):
         from .purpose40 import Purpose
         return type("PropertyWorld",(Purpose,Matter,Effects40,Balance40,world_type(39,disabled)),{"stage":40})
     if stage==41:
-        # Мир 41: вера и знание (wits41), настоящая защита (guard41)
+        # Мир 41: вещь действует постоянно, ответ на кражу (lasting41),
+        # вера и знание (wits41), настоящая защита (guard41).
         from .guard41 import Guard41
         from .wits41 import Wits41
-        return type("LogicWorld",(Wits41,Guard41,world_type(40,disabled)),{"stage":41})
+        from .lasting41 import Lasting41
+        return type("LogicWorld",(Lasting41,Wits41,Guard41,world_type(40,disabled)),{"stage":41})
     raise ValueError(stage)
 
 

@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from zlib import crc32
 from engine.model import because
 from engine.runtime import YEAR, SEASON
-from .properties40 import WANTS, SELF, NATIVE, P
+from .properties40 import WANTS, SELF, NATIVE, DRAW, P
 from .guard41 import GUARDS, NATURE, SPECIES_BLOW
 
 # Чем можно прямо подействовать на противника. Остальные свойства меняют место
@@ -177,6 +177,7 @@ class Wits41:
           guard  — закрыться от следующего удара;
           mend   — исправить несчастье;
           take/regain/return — забрать желанное, своё, отнятое у близкого;
+          hush/plant — спрятать свою приманку или подкинуть её врагу;
           remove — избавиться от вредной вещи; store/trade — запас и деньги."""
         own=t.owner==x.id
         near=bool(z and z.alive and self.together(x,z))
@@ -215,6 +216,14 @@ class Wits41:
             return
         topic=z.beast or 'man'
         for k in t.props:
+            if own and k in DRAW and not t.hidden and t.kind in MOVABLE:
+                # Приманка зовёт зверя туда, где лежит (lasting41.visit41).
+                if goal=='fear' and z.beast and self.weak40(z,k):
+                    if self.foe41(x):
+                        yield 'plant',k,'beast',True,8
+                    yield 'hush',k,'beast',True,7
+                elif goal=='revenge' and near and not z.beast and self.called41(x,k):
+                    yield 'plant',k,'beast',True,8
             if goal=='fear' and k=='heal' and x.hurt and self.t-self.log[x.hurt].t<8:
                 yield 'mend','heal','wound',True,9
             if goal in ('fear','glory') and (k in SELF or k in WANTS['fear'] and k not in STRIKE+('forget','blood')):
@@ -237,8 +246,18 @@ class Wits41:
                 # Забывший обидчик теряет повод (effects40: месть отменяется).
                 yield 'stop','forget','man',(z.id,x.id) not in self.forgotten,5
 
+    def foe41(self,x):
+        """Личный враг, который сейчас рядом: ему можно подкинуть приманку."""
+        return next((self.p[j] for j in x.enemies if self.p[j].alive and not self.p[j].beast
+                     and self.adult(self.p[j]) and self.together(x,self.p[j])),None)
+
+    def called41(self,x,k):
+        """Есть ли в селении или по соседству зверь, падкий на приманку k."""
+        near=(x.home,*self.s[x.home].links)
+        return any(self.p[i].alive and self.p[i].home in near and self.weak40(self.p[i],k) for i in self.dangers)
+
     def travel41(self,x):
-        return not (x.service or self.ruler(x.id) or self.guarding(x) or x.id in self.trips)
+        return not (self.pacting41 or x.service or self.ruler(x.id) or self.guarding(x) or x.id in self.trips)
 
     def buyer41(self,x,t):
         """Местный, которому хватает денег и который ценит богатство или славу."""
@@ -415,6 +434,11 @@ class Wits41:
             return self.return40(x,t,n)
         if plan=='remove':
             return self.consume40(x,t,'hide' if t.kind in ('item','gear') else 'destroy',n)
+        if plan=='hush':
+            return self.consume40(x,t,'hide',n)
+        if plan=='plant':
+            y=z if z and not z.beast else self.foe41(x)
+            return y and self.change40(t,x,y,'plant',m)
         if plan in ('take','regain'):
             if plan=='take' and x.traits[2]>x.traits[1]:
                 self.consume40(x,t,'hide',n)

@@ -26,7 +26,7 @@ GUARDS = dict(
     blade=('ward','veil'))
 # Повод записанного `peril` → природа.
 NATURE = dict(sleep='web',web='web',stone='gaze',bite='bite',ambush='claws',toll='toll',
-              tribute='toll',detour='toll',lost_path='maze',hide='maze',freeze='frost',frost='frost')
+              detour='toll',lost_path='maze',hide='maze',freeze='frost',frost='frost')
 SPECIES_BLOW = dict(basilisk='gaze',spider='web',ghoul='bite',wood_spirit='maze',frost='frost')
 # Состояния, при которых чудовище пропускает вылазку.
 DISABLED = ('sleep','fear','sticky','cold','poison')
