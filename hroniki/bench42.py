@@ -70,9 +70,10 @@ def main():
         done = {(s,v):(p,t) for s,v,p,t in pool.map(run,jobs)}
     for v in list(VARIANTS)[1:]:
         trail = [mean(c) for c in zip(*(done[s,v][1] for s in range(first,first+count)))]
-        gap = [abs(done[s,v][0][y]-done[s,'без'][0][y]) for s in range(first,first+count) for y in range(4,11)]
+        gap = [abs(done[s,v][0][y]-done[s,'без'][0][y]) for s in range(first,first+count) for y in range(4,11) if y in done[s,v][0]]
         print(f'{v:9} людей {trail[0]:.0f}, мест {trail[1]:.1f}, видов событий {trail[2]:.0f}, сходов {trail[3]:.1f}, '
-              f'переездов {trail[4]:.0f}; расхождение населения через 4-10 лет {mean(gap):.1f}')
+              f'переездов {trail[4]:.0f}'
+              + (f'; расхождение населения через 4-10 лет {mean(gap):.1f}' if gap else ''))
 
 
 if __name__ == '__main__':
