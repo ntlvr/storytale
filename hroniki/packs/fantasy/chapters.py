@@ -158,6 +158,10 @@ def world_type(stage, disabled=()):
         from .wits41 import Wits41
         from .lasting41 import Lasting41
         return type("LogicWorld",(Lasting41,Wits41,Guard41,world_type(40,disabled)),{"stage":41})
+    if stage==42:
+        # Мир 42: чудо меняет жизнь места (руки, гости, хлеб, переезды, сход).
+        from .place42 import Place42
+        return type("PlaceWorld",(Place42,world_type(41,disabled)),{"stage":42})
     raise ValueError(stage)
 
 
