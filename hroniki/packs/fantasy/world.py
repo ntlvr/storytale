@@ -38,12 +38,13 @@ class World(Choices,Conflict,Simulation):
         self.init_people()
 
     def init_map(self):
-        # Пять соседних мест образуют округ с центром и кольцевой дорогой.
+        # Карту этого мира начертил land.chart. Столица — первое место державы.
+        realm={i:k for k,row in enumerate(self.d.REALMS) for i in row}
         for i,food in enumerate(self.d.SUPPLY):
-            self.s[i]=Site(i,food,3 if i in self.d.GATES else 0,self.d.GATES.get(i),i//5)
+            self.s[i]=Site(i,food,3 if i in self.d.GATES else 0,self.d.GATES.get(i),realm[i])
         for i in range(len(self.d.LANDS)):
-            self.g[i]=Group(i,0,5*i,[j for j in range(len(self.d.LANDS)) if j!=i])
-        for a,b in self.d.EDGES + [(5*i+j,5*i+(j+1)%5) for i in self.g for j in range(5)]:
+            self.g[i]=Group(i,0,self.d.REALMS[i][0],[j for j in range(len(self.d.LANDS)) if j!=i])
+        for a,b in self.d.EDGES:
             self.s[a].links.append(b)
             self.s[b].links.append(a)
 

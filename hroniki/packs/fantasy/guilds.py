@@ -9,7 +9,8 @@ from types import SimpleNamespace
 from .world import World
 from .economy import Market
 from .travel import Travel
-from .bestiary import Bestiary
+from .bestiary import Bestiary, SPECIES
+from .land import chart
 from .tidings import Tidings
 from .freight import Freight
 from .gear import Equipment
@@ -46,6 +47,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         self.herd_serial=0
         d=SimpleNamespace(**{k:v for k,v in vars(pack).items() if k.isupper()})
         d.BEASTS=dict(d.BEASTS)
+        d.DEN_KINDS={k:v['limit'] for k,v in SPECIES.items() if 'haunts' in v}
+        chart(d,seed)
         super().__init__(seed,d)
         self.init_fortunes()
         self.initial_food=[s.food for s in self.s.values()]

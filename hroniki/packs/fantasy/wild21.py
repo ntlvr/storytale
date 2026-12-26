@@ -3,7 +3,7 @@ from collections import defaultdict
 from random import Random
 
 from engine.model import because, chance
-from .bestiary import BRIDGES, HEROES, SPECIES
+from .bestiary import HEROES, SPECIES
 
 
 # Деятельность на открытом воздухе. Ремесло food объединяет мельника
@@ -262,7 +262,7 @@ class Wild:
             return
         x = self.p[trip.actor]
         i = self.lairs.get(x.home)
-        if (i and x.home in BRIDGES and not x.beast and self.p[i].beast=='troll'
+        if (i and x.home in self.d.HAUNTS['bridge'] and not x.beast and self.p[i].beast=='troll'
                 and trip.mode not in ('flight','march') and not x.service
                 and trip.action not in ('hunt','avenge','save','escape')
                 and self.can_ambush(self.p[i]) and self.woods.random()<.045):

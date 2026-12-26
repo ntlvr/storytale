@@ -137,7 +137,7 @@ class Natures:
             or not self.service_ready(x.id) or self.transformed(y)):
             return False
         z=self.p[y.prisoner]
-        if (not (road or self.together(x,z)) or self.transformed(z) or not z.beast and not self.adult(z)):
+        if (not self.together(x,z) or self.transformed(z) or not z.beast and not self.adult(z)):
             return False
         if not memory or self.habits30[x.id].personal.get(y.id)!=memory:
             return False

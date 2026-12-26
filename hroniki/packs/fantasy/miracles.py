@@ -18,9 +18,9 @@ class MiracleMixin:
         for spirit,name in zip(spirits,self.d.SPIRIT_NAMES):
             spirit.epithet=name
         self.d.BEASTS.update(self.d.SUMMONS)
-        self.devil=self.add(0,0,False,beast='devil') if 'devil' in self.d.SUMMONS else None
+        self.devil=self.add(self.d.DEVIL_AT,0,False,beast='devil') if 'devil' in self.d.SUMMONS else None
         self.groves=[]
-        trees=self.d.TREE_NAMES if 'dryad' in self.d.SUMMONS else ()
+        trees=self.d.TREES if 'dryad' in self.d.SUMMONS else ()
         for site,name in zip(self.wonders.sample(list(self.s),len(trees)),trees):
             tree=self.add(site,0,True,beast='dryad')
             tree.epithet=name

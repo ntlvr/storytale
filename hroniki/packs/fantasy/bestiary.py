@@ -11,7 +11,6 @@ from engine.runtime import SEASON
 
 SPECIES=json.loads(Path(__file__).with_name('bestiary.json').read_text(encoding='utf8'))
 DENS=('troll','wood_spirit','spider','basilisk')
-BRIDGES=(3,8,17,21)
 HEROES=('guard','hunting','magic')
 
 
@@ -54,7 +53,8 @@ class Bestiary:
         k=x.beast
         spec=SPECIES[k]
         self.serials[k]+=1
-        x.epithet=spec['names'][(self.serials[k]-1)%len(spec['names'])]
+        # Имена идут по кругу, но в каждом мире с другого места.
+        x.epithet=spec['names'][(self.serials[k]-1+self.seed)%len(spec['names'])]
         if fallen:
             x.former=fallen
         self.d.BEASTS.setdefault(k,(spec['title'],x.epithet))
@@ -74,10 +74,10 @@ class Bestiary:
 
     def settle(self,kind,site=None,source=0,fallen=0,master=0):
         spec=SPECIES[kind]
-        if self.t<self.ready[kind] or sum(self.p[i].beast==kind for i in self.dangers)>=spec['limit']:
+        if self.t<self.ready[kind] or sum(self.p[i].beast==kind for i in self.dangers)>=self.d.DEN_COUNTS.get(kind,spec['limit']):
             return
         if site is None:
-            choices=[a for a in spec['sites'] if a not in self.lairs
+            choices=[a for a in self.d.HAUNTS[spec['haunts']] if a not in self.lairs
                      and not any(self.p[i].home==a and self.p[i].beast==kind for i in self.dangers)]
             if not choices:
                 return
@@ -185,7 +185,7 @@ class Bestiary:
         # происходит в месте назначения, а не при выборе цели.
         def gold(a):
             return sum(self.p[i].money for i in self.targets(a))
-        dest=max(BRIDGES,key=gold)
+        dest=max(self.d.HAUNTS['bridge'],key=gold)
         if dest!=x.home:
             self.depart(x,dest,'tribute')
         else:
@@ -218,7 +218,7 @@ class Bestiary:
         # Засада действует при проходе путника. Если мост опустел, тролль
         # снимает заставу и пешком перебирается к другой переправе.
         if self.lairs.get(x.home)!=x.id or self.t-self.log[d.last].t>=8:
-            choices=[a for a in BRIDGES if a!=x.home and a not in self.lairs]
+            choices=[a for a in self.d.HAUNTS['bridge'] if a!=x.home and a not in self.lairs]
             if choices and self.depart(x,self.fauna.choice(choices),'relocate'):
                 if self.lairs.get(x.home)==x.id:
                     self.lairs.pop(x.home)

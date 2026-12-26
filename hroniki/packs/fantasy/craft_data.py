@@ -1,7 +1,7 @@
 """Дополнение к пакету Фэнтези. Производственные возможности и потребности,
 без назначенных владельцев, заранее известных сделок и правил для имён."""
-from .fantasy import (JOBS as OLD, BEASTS as ORIGINAL, POP, YEARS, GATES, SUPPLY,
-                     EDGES, ITEMS, RELICS_AT_START, LANDS, PLACES, QUIRKS, DREAMS, FEARS)
+from .fantasy import (JOBS as OLD, BEASTS as ORIGINAL, POP, YEARS,
+                     ITEMS, RELICS_AT_START, LANDS, PLACES, QUIRKS, DREAMS, FEARS)
 
 JOBS=OLD+[
     ('охотник','охотница',4,1,1,1), ('алхимик','алхимичка',1,4,1,1),
@@ -37,8 +37,9 @@ LICENSE={'hunting':75,'magic':85,'guard':95}
 # Дракон и великан создаются вместе с миром. Их поведение определено в bestiary.py.
 BEASTS=ORIGINAL
 SUMMONS={'devil':('дьявол','Астар'), 'dryad':('дриада','Ива')}
-SPIRIT_NAMES=('Азим','Надир','Рашид')
-TREE_NAMES=('Ива','Ольха','Вишня')
+SPIRIT_NAMES=('Азим','Надир','Рашид','Фарух','Зуфар')
+TREE_NAMES=('Ива','Ольха','Вишня','Рябина','Осина')
+# Обычное число; в каждом мире от половины до полутора (land.chart).
 WILD_COUNTS={"herd":7,"guardian":4,"spirit":3,"ember":2}
 WILD={'herd':('единорог','Снег'), 'guardian':('фея','Искра'),
       'spirit':('джинн','Азим'), 'ember':('феникс','Огонёк')}

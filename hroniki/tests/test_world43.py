@@ -18,7 +18,7 @@ def lived():
     """Копия мира на двадцатом году: каждый опыт портит свою."""
     global BASE
     if BASE is None:
-        BASE=world(43000001,20,43)
+        BASE=world(43000001,20)
         BASE.run()
     return deepcopy(BASE)
 
@@ -53,7 +53,7 @@ class Things(unittest.TestCase):
     def test_start_differs_between_worlds(self):
         sets=set()
         for seed in range(43000010,43000016):
-            w=world(seed,1,43)
+            w=world(seed,1)
             old=[e for e in w.log[1:] if e.kind=='wonder43']
             self.assertEqual(len(old),7)
             sets.add((w.goods40['curse'].props,tuple(tuple(e.delta['props']) for e in old)))
@@ -241,7 +241,7 @@ class Dead(unittest.TestCase):
 
 class Century(unittest.TestCase):
     def test_grain_and_variety(self):
-        w=world(43000002,100,43)
+        w=world(43000002,100)
         w.run()
         audit43(w)
         c=repeats(w)

@@ -7,9 +7,7 @@ from math import ceil
 from engine.model import because
 
 from engine.runtime import Simulation, MONTH, SEASON, YEAR, date
-# Дни пешком по межобластным дорогам. Внутри округа кольцо занимает 5–9 дней на ребро.
-ROADS={(4,5):12,(9,10):14,(14,15):16,(19,20):10,(0,24):13,(3,7):10,
-       (8,13):15,(13,22):19,(16,24):17,(18,24):12,(11,23):20}
+FAR=7   # дней пешком по дороге, которой нет на карте land.chart (проложена позже)
 SPEED={'foot':1,'horse':.65,'march':1.25,'wagon':1.5,'flight':0}
 LOCAL={'buy','land'}
 STAY={'move','marry','serve'}
@@ -89,7 +87,7 @@ class Travel:
         if mode=='flight':
             return 1
         key=tuple(sorted((a,b)))
-        normal=ROADS.get(key,5+(a+b)%5)
+        normal=self.d.DAYS.get(key,FAR)
         winter=day//SEASON%4==3
         return ceil(normal*SPEED[mode]*(1.5 if winter else 1))
 
@@ -241,7 +239,8 @@ class Travel:
         trip=Trip(x.id,dest,act,b,g,dict(refs or {}),x.home,mode,n,n,route)
         self.trips[x.id]=trip
         self.next_leg(trip)
-        return True
+        # На первой же версте путника могли убить у моста или развернуть.
+        return x.id in self.trips
 
     def next_leg(self,trip):
         x=self.p[trip.actor]

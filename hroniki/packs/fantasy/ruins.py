@@ -20,6 +20,8 @@ ARTIFACTS=('Янтарный глаз','Северный ветер','Оскол
            'Лунный рог','Камень грозы','Дар глубин','Песочные часы','Чёрный лотос',
            'Перо бури','Звёздный компас','Дубовый щит','Кубок памяти','Огненный венец')
 
+RUINS=(9,15)       # сколько древних мест в мире
+
 
 @dataclass
 class Ruin:
@@ -53,9 +55,11 @@ class ExplorationMixin:
         super().__init__(seed,**kwargs)
         r=self.exploring
         # Отдельный клад на каждом месте. Награда не рождается при каждом посещении.
-        for i,place in enumerate(r.sample(list(self.s),len(ARTIFACTS))):
-            self.ruins[place]=Ruin(place,PLACES[i%3],r.randint(12,55)*self.d.JOB_PAY,r.randint(8,16))
-            self.antiques[place]=Antique(ARTIFACTS[i],('lore','might','path')[i%3],place)
+        # Сколько руин, что в них лежит и что оно умеет, у каждого мира своё.
+        for name in r.sample(ARTIFACTS,r.randint(*RUINS)):
+            place=r.choice([i for i in self.s if i not in self.ruins])
+            self.ruins[place]=Ruin(place,r.choice(PLACES),r.randint(12,55)*self.d.JOB_PAY,r.randint(8,16))
+            self.antiques[place]=Antique(name,r.choice(('lore','might','path')),place)
         self.original_gold=sum(site.treasure for site in self.ruins.values())
 
     def antique_power(self,i,effect):

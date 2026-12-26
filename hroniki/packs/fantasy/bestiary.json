@@ -2,11 +2,16 @@
   "hoard": {
     "source": "cr_dragon",
     "names": [
-      "Гром"
+      "Гром",
+      "Смог",
+      "Ржавь",
+      "Полоз",
+      "Уголёк",
+      "Багрец",
+      "Чернокрыл"
     ],
     "period": 4,
     "rest": 0,
-    "sites": [],
     "limit": 0,
     "title": "дракон",
     "strength": 5,
@@ -47,11 +52,16 @@
   "frost": {
     "source": "Hroniki.frost",
     "names": [
-      "Стын"
+      "Стын",
+      "Бурель",
+      "Сугроб",
+      "Глыба",
+      "Лютень",
+      "Морозко",
+      "Вьюговей"
     ],
     "period": 4,
     "rest": 0,
-    "sites": [],
     "limit": 0,
     "title": "великан",
     "strength": 5,
@@ -74,12 +84,6 @@
     ],
     "period": 3,
     "rest": 14,
-    "sites": [
-      3,
-      8,
-      17,
-      21
-    ],
     "limit": 1,
     "title": "тролль",
     "strength": 4,
@@ -112,7 +116,8 @@
       "can_bargain",
       "seeks_gold",
       "can_fight"
-    ]
+    ],
+    "haunts": "bridge"
   },
   "spider": {
     "source": "cr_spider",
@@ -127,13 +132,6 @@
     ],
     "period": 2,
     "rest": 10,
-    "sites": [
-      11,
-      12,
-      15,
-      18,
-      16
-    ],
     "limit": 2,
     "title": "паук",
     "strength": 3,
@@ -163,7 +161,8 @@
       "can_sleep",
       "understands_beasts",
       "guards_nest"
-    ]
+    ],
+    "haunts": "cave"
   },
   "wood_spirit": {
     "source": "cr_wood_spirit",
@@ -178,13 +177,6 @@
     ],
     "period": 3,
     "rest": 16,
-    "sites": [
-      6,
-      12,
-      16,
-      23,
-      24
-    ],
     "limit": 1,
     "title": "леший",
     "strength": 4,
@@ -213,7 +205,8 @@
       "understands_common",
       "can_bargain",
       "guards_nest"
-    ]
+    ],
+    "haunts": "wood"
   },
   "basilisk": {
     "source": "cr_basilisk",
@@ -228,13 +221,6 @@
     ],
     "period": 4,
     "rest": 22,
-    "sites": [
-      4,
-      13,
-      15,
-      18,
-      22
-    ],
     "limit": 1,
     "title": "василиск",
     "strength": 3,
@@ -264,7 +250,8 @@
       "can_sleep",
       "understands_beasts",
       "fears_noise"
-    ]
+    ],
+    "haunts": "rock"
   },
   "ghoul": {
     "source": "cr_ghoul",
@@ -279,7 +266,6 @@
     ],
     "period": 1,
     "rest": 10,
-    "sites": [],
     "limit": 2,
     "title": "упырь",
     "strength": 3,
@@ -311,11 +297,13 @@
   "skeleton": {
     "source": "cr_skeleton",
     "names": [
-      "Костолом"
+      "Костолом",
+      "Щербатый",
+      "Скрипун",
+      "Погремок"
     ],
     "period": 2,
     "rest": 12,
-    "sites": [],
     "limit": 2,
     "title": "скелет",
     "strength": 2,
@@ -352,17 +340,13 @@
   "firebird": {
     "source": "cr_firebird",
     "names": [
-      "Заря"
+      "Заря",
+      "Искрица",
+      "Рябина",
+      "Купава"
     ],
     "period": 2,
     "rest": 0,
-    "sites": [
-      0,
-      6,
-      13,
-      16,
-      24
-    ],
     "limit": 1,
     "title": "жар-птица",
     "strength": 2,
@@ -393,7 +377,8 @@
       "can_sleep",
       "understands_beasts",
       "seeks_gold"
-    ]
+    ],
+    "haunts": "height"
   },
   "herd": {
     "source": "cr_unicorn",
@@ -402,7 +387,6 @@
     ],
     "period": 0,
     "rest": 0,
-    "sites": [],
     "limit": 0,
     "title": "единорог",
     "strength": 4,
@@ -442,7 +426,6 @@
     ],
     "period": 0,
     "rest": 0,
-    "sites": [],
     "limit": 0,
     "title": "фея",
     "strength": 0,
