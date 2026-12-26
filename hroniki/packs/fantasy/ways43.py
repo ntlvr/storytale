@@ -147,7 +147,9 @@ class Ways43:
         if age<=55:
             bids['years']=v['immortality']+20*(x.fear=='death')
         if x.money>=300:
-            bids['ruin']=v['wealth']+3*x.traits[2]
+            # Одни деньги — слабая кара (PV), поэтому только для того,
+            # кому они дороже всего прочего.
+            bids['ruin']=v['wealth']+3*x.traits[2]-30
         how='death' if self.crimes43[x.id]>=2 or not bids else max(bids,key=bids.get)
         seen=[y.id for y in self.adults42(x.home) if y is not x]
         m=self.record('devil_wrath',self.devil.id,x.id,kin.id if how=='soul' else 0,why=how,loc=x.home,

@@ -47,6 +47,7 @@ class Palace43:
         self.waived43={}                 # село -> до какого дня освобождено от десятины
         self.losses43=defaultdict(list)  # держава -> [(день, как, сколько, событие, виновник)]
         self.home43={}                   # правитель -> где жил до престола
+        self.poor43={}                   # держава -> когда последний раз писали о пустом амбаре
         self.leaving43={}                # свергнутый -> событие, из-за которого съезжает
         super().__init__(*a,**kw)
 
@@ -323,9 +324,12 @@ class Palace43:
             if unmet:
                 recent=[r for r in self.losses43[g.id] if self.day-r[0]<MEMORY and r[3] and r[2]]
                 worst=max(recent,key=lambda r:r[2],default=None)
+                if not worst and self.day-self.poor43.get(g.id,-9*YEAR)<4*YEAR:
+                    continue            # просто маленький амбар: об этом уже сказано
+                self.poor43[g.id]=self.day
                 n=self.record('barn_empty',x.id,why=worst[1] if worst else 'small',loc=g.seat,
                               refs=because((worst[3] if worst else 0,'cause'),(g.office,'title')),
-                              realm=g.id,unmet=unmet,asked=asked,stock=self.barn43[g.id])
+                              realm=g.id,unmet=unmet,asked=asked,places=sorted(need),stock=self.barn43[g.id])
                 for loc in need:
                     self.news42[loc]['barn']=n
 

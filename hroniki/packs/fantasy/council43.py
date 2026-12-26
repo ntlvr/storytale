@@ -154,7 +154,10 @@ class Council43:
         if self.quelled43.get(g.id,0)>self.day:
             return ''
         old=self.pleas43.get((loc,h.id))
-        return 'uprising' if old and self.day-old[1]<PATIENCE else 'plea'
+        if old and self.day-old[1]<PATIENCE:
+            # Впятером на дворец не ходят: ждут, пока злых станет больше.
+            return 'uprising' if sum(not x.service and x is not h for x in angry)>=6 else ''
+        return 'plea'
 
     def shelter43(self,h):
         return bool(h.service or self.ruler(h.id))
@@ -216,20 +219,20 @@ class Council43:
 
     def uprising43(self,loc,lead,angry,king,k,m):
         """Народ против правителя. Сила стороны — сумма обычной силы людей
-        (conflict.strength). Обученный слуга стоит двоих, казна
-        нанимает гарнизон (garrison 0..8, каждый как пять крестьян),
-        довольные жители столицы встают за правителя. Удача дня ±25%."""
+        (conflict.strength). Обученный слуга стоит полутора, казна
+        нанимает гарнизон (garrison 0..8, каждый как три крестьянина),
+        верные из довольных жителей столицы встают за правителя, прочие сидят дома. Удача дня ±25%."""
         g=self.g[self.s[loc].group]
         crowd={x.id:x for x in [*angry,*self.rebels43(g,king)] if x is not king and not self.p[x.id].service}
         guard={x.id:x for x in self.p.values() if x.alive and not x.beast and x.service==king.id and self.local(x,x.home)}
         for x in self.adults42(g.seat):
-            if x.id not in crowd and x is not king and self.grief42(x,g.seat)[0]<0:
+            if x.id not in crowd and x is not king and x.traits[1]>=7 and self.grief42(x,g.seat)[0]<0:
                 guard[x.id]=x
         if self.local(king,king.home):
             guard[king.id]=king
         luck=.75+.5*self.roll42(king.id,'uprising')
         force=sum(self.strength(x) for x in crowd.values())*luck
-        hold=sum(self.strength(x)*(2 if x.service==king.id else 1) for x in guard.values())+5*self.garrison(g)
+        hold=sum(self.strength(x)*(1.5 if x.service==king.id else 1) for x in guard.values())+3*self.garrison(g)
         won=force>hold
         chiefs=[x for x in crowd.values() if x.clan==g.id and not self.ruler(x.id) and self.free43(x)]
         heir=max(chiefs,key=lambda x:(x.leadership+x.values['authority']//4,x.id),default=None)
