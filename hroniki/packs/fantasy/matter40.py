@@ -35,7 +35,12 @@ class Matter:
         for key,owner in tuple(self.items.items()):
             if key in AURA and key not in self.goods40:
                 m=self.record('held',owner,why=key,item=key)
-                self.goods40[key]=self.register40(self.p[owner],m,'item',key,AURA[key])
+                self.goods40[key]=self.register40(self.p[owner],m,'item',key,self.aura40(key))
+
+    def aura40(self,key):
+        """Свойства стартовой реликвии. В Мире 43 они разные в каждом мире
+        (things43.aura40), в прежних берутся из таблицы."""
+        return AURA[key]
 
     def register40(self,x,n,kind,key,props,number=0,expires=0):
         if n in self.things40:
@@ -72,7 +77,7 @@ class Matter:
         if not n or item not in AURA:
             return
         if item not in self.goods40:
-            self.goods40[item]=self.register40(x,n,'item',item,AURA[item])
+            self.goods40[item]=self.register40(x,n,'item',item,self.aura40(item))
         else:
             self.handoff40(self.goods40[item],x,n)
 
@@ -98,7 +103,7 @@ class Matter:
         super().move(x,loc,n)
         if previous!=loc:
             for t in self.held40.get(x.id,{}).values():
-                if (t.kind in ('item','price','grain','portion','organ')
+                if (t.kind in ('item','price','grain','portion','organ','wonder')
                         and any(k in ('cold','warm','light','noise','blood') for k in t.props)):
                     self.contacts40.append((t,n))
 
@@ -138,7 +143,7 @@ class Matter:
         if method!='inherit' and (not self.usable40(t) or
             not self.together(old,new) and not self.devil_access40(new,old,cause)):
             return 0
-        if t.kind not in ('item','price','portion','grain','organ','gear'):
+        if t.kind not in ('item','price','portion','grain','organ','gear','wonder'):
             return 0
         if t.kind=='gear' and new.equipment.get('weapon'):
             return 0
@@ -185,7 +190,7 @@ class Matter:
             if t.kind not in ('portion','grain','organ'):
                 return 0
         elif how=='destroy':
-            if t.kind not in ('portion','grain','organ','price','item'):
+            if t.kind not in ('portion','grain','organ','price','item','wonder'):
                 return 0
         else:
             return 0

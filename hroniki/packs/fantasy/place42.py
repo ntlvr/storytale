@@ -151,6 +151,11 @@ class Place42:
                 elif k=='forget':
                     self.fade42(x,loc,n)
 
+    def climate42(self,k,loc):
+        """(множитель урожая за сезон, прибавка к жизни) от свойства k в селе
+        loc. В Мире 43 зависит ещё и от силы вещи (things43.climate42)."""
+        return CLIMATE42.get(k,(1,0))
+
     def fade42(self,x,loc,n):
         """Каждый восьмой взрослый за сезон что-то теряет: знакомого, долг и
         немного ремесла. Кредитор при этом свой счёт помнит."""
@@ -309,9 +314,15 @@ class Place42:
         if away and (turn:=self.news42[loc].get('turn')):
             causes[turn]=1
         s.crop=round(s.crop*max(.2,f))
+        self.after_crop42(s)
         self.crop_causes[loc].extend(n for n in causes if n not in self.crop_causes[loc])
         super().settle_harvest(s,ids)
         self.log[self.last_harvest[loc]].delta.update(hands=hands,hosts=len(away),yield_factor=round(f,2))
+
+    def after_crop42(self,s):
+        """Место для следующих миров: урожай уже собран, но ещё не поделён.
+        В Мире 42 ничего не делает, в Мире 43 отсюда берут долю в общий амбар
+        (palace43.after_crop42)."""
 
     # ---------- Хлеб ----------
     def bread_price42(self,loc):
@@ -359,7 +370,7 @@ class Place42:
         year=self.day//YEAR
         # Дорогой хлеб съедает выгоду: при цене 60 это -9, при дешёвом +1.
         score=min(12,10*(s.crop+self.stores[loc])/n)-(self.bread_price42(loc)-BREAD)/5+min(15,(self.takings42[year][loc]+self.takings42[year-1][loc])/n/3)
-        score+=sum(CLIMATE42[k][1] for (a,k),(_,until,_) in self.state42.items() if a==loc and until>self.day)
+        score+=sum(self.climate42(k,loc)[1] for (a,k),(_,until,_) in self.state42.items() if a==loc and until>self.day)
         fear=self.news42[loc].get('peril')
         return score-(3 if fear and self.day-self.log[fear].day<YEAR else 0)
 
@@ -384,7 +395,7 @@ class Place42:
             if gain<=hold or self.roll42(i,'move')>.25:
                 continue
             refs=because((known[good],'news'),(x.food,'hunger'),
-                *[(n,'state') for (a,k),(n,until,_) in self.state42.items() if a==loc and until>self.day and CLIMATE42[k][1]<0],
+                *[(n,'state') for (a,k),(n,until,_) in self.state42.items() if a==loc and until>self.day and self.climate42(k,loc)[1]<0],
                 (self.news42[good].get('crowd',0),'income'))
             n=self.record('move',i,why='livelihood',refs=refs,dest=good,gain=round(gain,1))
             self.move(x,good,n)
@@ -413,19 +424,19 @@ class Place42:
         bad={}
         news=self.news42[loc]
         recent=lambda n,days=YEAR+SEASON:n and self.day-self.log[n].day<days
-        if self.s[loc].famine and x.id in self.log[self.s[loc].famine].affected:
+        if self.starving42(x,self.s[loc]):
             bad['hunger']=4,self.s[loc].famine
         if news.get('dear') and x.id in self.hosts42[loc]:
             bad['dear']=2,news['dear']
         if recent(news.get('peril')) and (self.log[news['peril']].b==x.id or self.log[news['peril']].b in self.kin(x)):
             bad['peril']=4,news['peril']
         for (a,k),(n,until,_) in self.state42.items():
-            if a==loc and until>self.day and CLIMATE42[k][1]<0 and self.day-self.log[n].day>=FELT:
+            if a==loc and until>self.day and self.climate42(k,loc)[1]<0 and self.day-self.log[n].day>=FELT:
                 bad[k]=3,n
         if self.lost42(x,loc):
             bad={}                          # забыл, на что жаловался
         gone=[n for day,_,n in self.left42[loc] if self.day-day<3*YEAR]
-        if len(gone)>=4 and not self.lost42(x,loc):
+        if len(gone)>=self.exodus42(loc) and not self.lost42(x,loc):
             bad['empty']=3,gone[-1]
         joy=0
         if x.id in self.hosts42[loc]:
@@ -440,6 +451,18 @@ class Place42:
             return -joy,'',0
         k=max(bad,key=lambda q:bad[q][0])
         return sum(v for v,_ in bad.values())-joy,k,bad[k][1]
+
+    def exodus42(self,loc):
+        """Со скольких уехавших за три года село считает, что пустеет."""
+        return 4
+
+    def starving42(self,x,s):
+        """Голодал ли x этой осенью. Мир 43 уточняет: накормленный не в счёт."""
+        return bool(s.famine and x.id in self.log[s.famine].affected)
+
+    def insight42(self,x,loc,k,true):
+        """С каким шансом x сам догадается, что беда k идёт от вещи true."""
+        return (.25+.07*x.intellect)/(3 if true.hidden else 1)
 
     def lost42(self,x,loc):
         """В селе, где стоит забвение, жалобу помнит только каждый второй,
@@ -471,7 +494,7 @@ class Place42:
         # Спрятанную вещь никто не видел: догадаться втрое труднее.
         if true and (loc,true.owner) in self.guarded42:
             return 'ruler',self.g[self.s[loc].group].ruler
-        if true and self.guess41(x.id,'why',true.origin)<(.25+.07*x.intellect)/(3 if true.hidden else 1):
+        if true and self.guess41(x.id,'why',true.origin)<self.insight42(x,loc,k,true):
             return 'thing',true.origin
         foe=next((j for j in x.enemies if j in self.p and self.p[j].alive and not self.p[j].beast
                   and self.adult(self.p[j]) and self.local(self.p[j],loc) and j not in self.cleared42[loc]),0)
@@ -553,7 +576,7 @@ class Place42:
     def dispose42(self,lead,h,t,n):
         """Что делать с отнятым. Жадный вожак берёт себе, иначе ломают; чего
         сломать нельзя (проклятие на человеке) — выгоняют вместе с хозяином."""
-        if t.kind in ('item','price','portion','grain','organ','gear'):
+        if t.kind in ('item','price','portion','grain','organ','gear','wonder'):
             if lead.traits[2]>lead.traits[1]+2 and self.change40(t,h,lead,'seize',n):
                 return
             if self.consume40(h,t,'destroy',n):

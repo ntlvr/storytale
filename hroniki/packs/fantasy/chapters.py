@@ -162,6 +162,15 @@ def world_type(stage, disabled=()):
         # Мир 42: чудо меняет жизнь места (руки, гости, хлеб, переезды, сход).
         from .place42 import Place42
         return type("PlaceWorld",(Place42,world_type(41,disabled)),{"stage":42})
+    if stage==43:
+        # Мир 43: дворец и общий амбар (palace43), сход, который решает
+        # (council43), ответы на вредную вещь, гнев дьявола, войско (ways43).
+        # Порядок слоёв: ways43 зовёт palace43 и council43, поэтому стоит первым.
+        from .things43 import Things43
+        from .ways43 import Ways43
+        from .council43 import Council43
+        from .palace43 import Palace43
+        return type("PalaceWorld",(Things43,Ways43,Council43,Palace43,world_type(42,disabled)),{"stage":43})
     raise ValueError(stage)
 
 

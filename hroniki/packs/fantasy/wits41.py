@@ -36,7 +36,7 @@ FOLK_STRIKE = ('rot','noise','light')
 # Вещи, которые нельзя взять в руки и направить. Чары и кошелёк действуют
 # сами, целиться собственным проклятием человек не умеет.
 NOT_TOOLS = {'hex','purse','beast'}
-MOVABLE = {'item','price','portion','grain','organ','gear'}
+MOVABLE = {'item','price','portion','grain','organ','gear','wonder'}   # wonder есть только с Мира 43
 # Ремесло → свойства, про которые мастер ЗНАЕТ, а не догадывается.
 # Порог CRAFT_RANK=25: примерно подмастерье, у новичков такого знания нет.
 CRAFT_RANK = 25
@@ -298,7 +298,7 @@ class Wits41:
     def shown41(self,t):
         """Носят ли вещь открыто. Зеркало на стене и меч на поясе видит любой
         сосед, а чары, кошелёк, орган или припасы ещё надо разузнать."""
-        return t.kind in ('item','gear') and not t.hidden and not self.active40(t.owner,'veil')
+        return t.kind in ('item','gear','wonder') and not t.hidden and not self.active40(t.owner,'veil')
 
     def around41(self,x):
         """Вещи, о которых x сейчас может подумать: свои, известные по
@@ -436,7 +436,7 @@ class Wits41:
         if plan=='return':
             return self.return40(x,t,n)
         if plan=='remove':
-            return self.consume40(x,t,'hide' if t.kind in ('item','gear') else 'destroy',n)
+            return self.consume40(x,t,'hide' if t.kind in ('item','gear','wonder') else 'destroy',n)
         if plan=='hush':
             return self.consume40(x,t,'hide',n)
         if plan=='plant':
