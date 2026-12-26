@@ -1,0 +1,15269 @@
+{
+ "872001": {
+  "paths": {
+   "485": {
+    "reason": "power",
+    "source": {
+     "1610": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      1611,
+      "resolve_power",
+      "power"
+     ],
+     [
+      1612,
+      "ambition",
+      "power"
+     ],
+     [
+      25612,
+      "kill",
+      "hunt"
+     ],
+     [
+      27473,
+      "exaction",
+      "revenge"
+     ],
+     [
+      32152,
+      "exaction",
+      "revenge"
+     ],
+     [
+      61002,
+      "kill",
+      "hunt"
+     ],
+     [
+      62947,
+      "exaction",
+      "revenge"
+     ],
+     [
+      68370,
+      "exaction",
+      "fear"
+     ],
+     [
+      69989,
+      "exaction",
+      "fear"
+     ],
+     [
+      80548,
+      "exaction",
+      "revenge"
+     ],
+     [
+      82320,
+      "exaction",
+      "fear"
+     ],
+     [
+      82396,
+      "kill",
+      "hunt"
+     ],
+     [
+      85927,
+      "exaction",
+      "revenge"
+     ],
+     [
+      92967,
+      "exaction",
+      "revenge"
+     ],
+     [
+      96186,
+      "exaction",
+      "fear"
+     ],
+     [
+      100667,
+      "exaction",
+      "revenge"
+     ],
+     [
+      102249,
+      "exaction",
+      "fear"
+     ],
+     [
+      105658,
+      "exaction",
+      "revenge"
+     ],
+     [
+      105837,
+      "kill",
+      "hunt"
+     ],
+     [
+      107150,
+      "kill",
+      "hunt"
+     ],
+     [
+      108489,
+      "exaction",
+      "fear"
+     ],
+     [
+      109893,
+      "exaction",
+      "fear"
+     ],
+     [
+      113011,
+      "exaction",
+      "fear"
+     ],
+     [
+      115272,
+      "exaction",
+      "fear"
+     ],
+     [
+      120776,
+      "exaction",
+      "revenge"
+     ],
+     [
+      122444,
+      "exaction",
+      "fear"
+     ],
+     [
+      124222,
+      "exaction",
+      "fear"
+     ],
+     [
+      127966,
+      "exaction",
+      "fear"
+     ],
+     [
+      132236,
+      "exaction",
+      "revenge"
+     ],
+     [
+      144463,
+      "exaction",
+      "revenge"
+     ],
+     [
+      149685,
+      "exaction",
+      "revenge"
+     ],
+     [
+      153864,
+      "exaction",
+      "revenge"
+     ],
+     [
+      163459,
+      "exaction",
+      "revenge"
+     ],
+     [
+      170581,
+      "exaction",
+      "revenge"
+     ],
+     [
+      173873,
+      "exaction",
+      "revenge"
+     ],
+     [
+      175680,
+      "exaction",
+      "fear"
+     ],
+     [
+      179198,
+      "exaction",
+      "revenge"
+     ],
+     [
+      182848,
+      "exaction",
+      "fear"
+     ]
+    ]
+   },
+   "21": {
+    "reason": "power",
+    "source": {
+     "5053": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      5054,
+      "resolve_power",
+      "power"
+     ],
+     [
+      5055,
+      "ambition",
+      "power"
+     ],
+     [
+      9801,
+      "exaction",
+      "fear"
+     ],
+     [
+      14569,
+      "exaction",
+      "fear"
+     ],
+     [
+      16698,
+      "capture",
+      "campaign"
+     ],
+     [
+      16702,
+      "capture",
+      "campaign"
+     ],
+     [
+      16706,
+      "kill",
+      "campaign"
+     ],
+     [
+      18909,
+      "exaction",
+      "fear"
+     ],
+     [
+      20954,
+      "exaction",
+      "fear"
+     ],
+     [
+      27475,
+      "exaction",
+      "revenge"
+     ],
+     [
+      32154,
+      "exaction",
+      "revenge"
+     ],
+     [
+      34873,
+      "exaction",
+      "fear"
+     ],
+     [
+      38290,
+      "exaction",
+      "revenge"
+     ],
+     [
+      40103,
+      "exaction",
+      "fear"
+     ],
+     [
+      42189,
+      "capture",
+      "raid"
+     ],
+     [
+      49442,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "171": {
+    "reason": "power",
+    "source": {
+     "14620": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      16609,
+      "resolve_power",
+      "power"
+     ],
+     [
+      16610,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      18819,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      18820,
+      "ambition",
+      "power"
+     ],
+     [
+      18821,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      18902,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      20795,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      20895,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      20957,
+      "exaction",
+      "revenge"
+     ],
+     [
+      21908,
+      "kill",
+      "aid"
+     ],
+     [
+      23210,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      23298,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      23538,
+      "capture",
+      "raid"
+     ],
+     [
+      25464,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      25471,
+      "exaction",
+      "fear"
+     ],
+     [
+      27467,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      28029,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "3": {
+    "reason": "power",
+    "source": {
+     "59158": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      59159,
+      "resolve_power",
+      "power"
+     ],
+     [
+      59160,
+      "ambition",
+      "power"
+     ],
+     [
+      59519,
+      "capture",
+      "raid"
+     ],
+     [
+      71826,
+      "exaction",
+      "revenge"
+     ],
+     [
+      80549,
+      "exaction",
+      "revenge"
+     ],
+     [
+      85930,
+      "exaction",
+      "revenge"
+     ],
+     [
+      89604,
+      "exaction",
+      "fear"
+     ],
+     [
+      97886,
+      "exaction",
+      "revenge"
+     ],
+     [
+      99279,
+      "exaction",
+      "fear"
+     ],
+     [
+      108491,
+      "exaction",
+      "revenge"
+     ],
+     [
+      109895,
+      "exaction",
+      "fear"
+     ],
+     [
+      111423,
+      "exaction",
+      "fear"
+     ],
+     [
+      113717,
+      "capture",
+      "raid"
+     ],
+     [
+      114198,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "605": {
+    "reason": "power",
+    "source": {
+     "125889": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      125890,
+      "resolve_power",
+      "power"
+     ],
+     [
+      125891,
+      "ambition",
+      "power"
+     ],
+     [
+      125896,
+      "exaction",
+      "fear"
+     ],
+     [
+      132238,
+      "exaction",
+      "fear"
+     ],
+     [
+      136106,
+      "kill",
+      "hunt"
+     ],
+     [
+      136547,
+      "exaction",
+      "revenge"
+     ],
+     [
+      138751,
+      "exaction",
+      "fear"
+     ],
+     [
+      144466,
+      "exaction",
+      "revenge"
+     ],
+     [
+      147854,
+      "exaction",
+      "revenge"
+     ],
+     [
+      151015,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "29223": {
+    "killer": 472,
+    "victim": 81,
+    "answer": "trial",
+    "proof": [
+     29248,
+     29455
+    ],
+    "wrong": []
+   },
+   "48704": {
+    "killer": 72,
+    "victim": 272,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "51204": {
+    "killer": 159,
+    "victim": 151,
+    "answer": "trial",
+    "proof": [
+     51260
+    ],
+    "wrong": [
+     51278
+    ]
+   },
+   "121846": {
+    "killer": 699,
+    "victim": 540,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     122875
+    ]
+   },
+   "130547": {
+    "killer": 723,
+    "victim": 684,
+    "answer": "trial",
+    "proof": [
+     130966,
+     132408
+    ],
+    "wrong": []
+   },
+   "138798": {
+    "killer": 855,
+    "victim": 665,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "151626": {
+    "killer": 699,
+    "victim": 658,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "167339": {
+    "killer": 716,
+    "victim": 906,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "174219": {
+    "killer": 783,
+    "victim": 1004,
+    "answer": "trial",
+    "proof": [
+     174333,
+     174413
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1146,
+    485,
+    519,
+    "snare",
+    1138
+   ],
+   [
+    3117,
+    498,
+    520,
+    "strength",
+    3109
+   ],
+   [
+    12533,
+    50,
+    542,
+    "snare",
+    12525
+   ],
+   [
+    14734,
+    264,
+    556,
+    "snare",
+    14729
+   ],
+   [
+    16132,
+    171,
+    539,
+    "strength",
+    16127
+   ],
+   [
+    19463,
+    373,
+    581,
+    "strength",
+    19460
+   ],
+   [
+    19497,
+    303,
+    522,
+    "reflect",
+    0
+   ],
+   [
+    22542,
+    169,
+    501,
+    "strength",
+    0
+   ],
+   [
+    25612,
+    485,
+    555,
+    "strength",
+    25608
+   ],
+   [
+    28021,
+    609,
+    171,
+    "strength",
+    28018
+   ],
+   [
+    34308,
+    386,
+    598,
+    "strength",
+    34302
+   ],
+   [
+    34892,
+    386,
+    612,
+    "strength",
+    34886
+   ],
+   [
+    37070,
+    98,
+    654,
+    "strength",
+    37061
+   ],
+   [
+    38321,
+    83,
+    557,
+    "strength",
+    38316
+   ],
+   [
+    49432,
+    532,
+    21,
+    "strength",
+    0
+   ],
+   [
+    52801,
+    310,
+    692,
+    "strength",
+    52797
+   ],
+   [
+    61002,
+    485,
+    738,
+    "strength",
+    60997
+   ],
+   [
+    61870,
+    376,
+    719,
+    "snare",
+    61867
+   ],
+   [
+    75303,
+    159,
+    694,
+    "strength",
+    75299
+   ],
+   [
+    80735,
+    396,
+    757,
+    "strength",
+    80730
+   ],
+   [
+    81171,
+    188,
+    693,
+    "strength",
+    81168
+   ],
+   [
+    86479,
+    83,
+    771,
+    "strength",
+    86469
+   ],
+   [
+    95059,
+    531,
+    865,
+    "strength",
+    95055
+   ],
+   [
+    102374,
+    531,
+    879,
+    "strength",
+    102371
+   ],
+   [
+    105424,
+    588,
+    891,
+    "strength",
+    105419
+   ],
+   [
+    105837,
+    485,
+    523,
+    "strength",
+    105832
+   ],
+   [
+    107109,
+    633,
+    521,
+    "strength",
+    107104
+   ],
+   [
+    113772,
+    704,
+    849,
+    "strength",
+    113768
+   ],
+   [
+    118700,
+    723,
+    935,
+    "strength",
+    118697
+   ],
+   [
+    124438,
+    783,
+    958,
+    "strength",
+    124434
+   ],
+   [
+    128167,
+    723,
+    979,
+    "strength",
+    128164
+   ],
+   [
+    128816,
+    544,
+    1014,
+    "strength",
+    128805
+   ],
+   [
+    158537,
+    861,
+    1122,
+    "strength",
+    158534
+   ],
+   [
+    158649,
+    783,
+    502,
+    "strength",
+    158644
+   ],
+   [
+    166040,
+    704,
+    1185,
+    "strength",
+    166037
+   ],
+   [
+    174405,
+    783,
+    1206,
+    "strength",
+    174401
+   ]
+  ],
+  "choices": [
+   [
+    29246,
+    84,
+    29228,
+    true
+   ],
+   [
+    128396,
+    624,
+    100838,
+    false
+   ],
+   [
+    150289,
+    689,
+    150093,
+    true
+   ]
+  ],
+  "oaths": []
+ },
+ "872002": {
+  "paths": {
+   "363": {
+    "reason": "power",
+    "source": {
+     "20800": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      20801,
+      "resolve_power",
+      "power"
+     ],
+     [
+      20802,
+      "ambition",
+      "power"
+     ],
+     [
+      20829,
+      "kill",
+      "campaign"
+     ],
+     [
+      29567,
+      "exaction",
+      "revenge"
+     ],
+     [
+      31325,
+      "exaction",
+      "fear"
+     ],
+     [
+      33686,
+      "exaction",
+      "fear"
+     ],
+     [
+      40941,
+      "exaction",
+      "fear"
+     ],
+     [
+      43082,
+      "kill",
+      "rule"
+     ],
+     [
+      44141,
+      "exaction",
+      "revenge"
+     ],
+     [
+      45676,
+      "exaction",
+      "fear"
+     ],
+     [
+      47177,
+      "exaction",
+      "fear"
+     ],
+     [
+      51652,
+      "exaction",
+      "fear"
+     ],
+     [
+      53374,
+      "exaction",
+      "fear"
+     ],
+     [
+      56752,
+      "exaction",
+      "revenge"
+     ],
+     [
+      58604,
+      "exaction",
+      "fear"
+     ],
+     [
+      61982,
+      "exaction",
+      "revenge"
+     ],
+     [
+      63574,
+      "exaction",
+      "fear"
+     ],
+     [
+      65362,
+      "exaction",
+      "fear"
+     ],
+     [
+      69094,
+      "exaction",
+      "fear"
+     ],
+     [
+      70687,
+      "exaction",
+      "fear"
+     ],
+     [
+      72186,
+      "exaction",
+      "fear"
+     ],
+     [
+      73951,
+      "exaction",
+      "fear"
+     ],
+     [
+      75850,
+      "exaction",
+      "fear"
+     ],
+     [
+      76983,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "375": {
+    "reason": "power",
+    "source": {
+     "14814": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      27327,
+      "resolve_power",
+      "power"
+     ],
+     [
+      27328,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      29405,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      29406,
+      "ambition",
+      "power"
+     ],
+     [
+      29407,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      29408,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      29409,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      29560,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      31101,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      31102,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      31103,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      31232,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      33544,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      33545,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      33679,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      35501,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      37307,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      39197,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      39277,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      40883,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      42644,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      43949,
+      "kill",
+      "hunt"
+     ],
+     [
+      44014,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      44098,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      44142,
+      "exaction",
+      "revenge"
+     ],
+     [
+      45671,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      45678,
+      "exaction",
+      "fear"
+     ],
+     [
+      47172,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      47178,
+      "exaction",
+      "fear"
+     ],
+     [
+      48656,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      50148,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      51593,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      53375,
+      "exaction",
+      "revenge"
+     ],
+     [
+      54758,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      54888,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      60148,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      60153,
+      "exaction",
+      "revenge"
+     ],
+     [
+      63570,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      65305,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      65364,
+      "exaction",
+      "revenge"
+     ],
+     [
+      67137,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      68807,
+      "kill",
+      "hunt"
+     ],
+     [
+      69002,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      69087,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      70434,
+      "kill",
+      "hunt"
+     ],
+     [
+      70680,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      72180,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      73891,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      73953,
+      "exaction",
+      "revenge"
+     ],
+     [
+      78134,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      79794,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      79901,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      79908,
+      "exaction",
+      "revenge"
+     ],
+     [
+      79925,
+      "capture",
+      "raid"
+     ],
+     [
+      81629,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      81685,
+      "exaction",
+      "fear"
+     ],
+     [
+      85067,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      85070,
+      "exaction",
+      "fear"
+     ],
+     [
+      88578,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      90332,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      90777,
+      "kill",
+      "hunt"
+     ],
+     [
+      92048,
+      "exaction",
+      "revenge"
+     ],
+     [
+      93899,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      97356,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      98832,
+      "exaction",
+      "revenge"
+     ],
+     [
+      100231,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      101000,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "4": {
+    "reason": "power",
+    "source": {
+     "75758": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      75759,
+      "resolve_power",
+      "power"
+     ],
+     [
+      75760,
+      "ambition",
+      "power"
+     ],
+     [
+      76632,
+      "kill",
+      "raid"
+     ],
+     [
+      79910,
+      "exaction",
+      "fear"
+     ],
+     [
+      85072,
+      "exaction",
+      "fear"
+     ],
+     [
+      92049,
+      "exaction",
+      "revenge"
+     ],
+     [
+      93906,
+      "exaction",
+      "fear"
+     ],
+     [
+      95573,
+      "exaction",
+      "fear"
+     ],
+     [
+      97705,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "592": {
+    "reason": "power",
+    "source": {
+     "90294": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      90295,
+      "resolve_power",
+      "power"
+     ],
+     [
+      90296,
+      "ambition",
+      "power"
+     ],
+     [
+      95574,
+      "exaction",
+      "revenge"
+     ],
+     [
+      100393,
+      "exaction",
+      "revenge"
+     ],
+     [
+      101974,
+      "exaction",
+      "fear"
+     ],
+     [
+      106762,
+      "exaction",
+      "revenge"
+     ],
+     [
+      110173,
+      "exaction",
+      "fear"
+     ],
+     [
+      113132,
+      "exaction",
+      "fear"
+     ],
+     [
+      120210,
+      "exaction",
+      "revenge"
+     ],
+     [
+      123009,
+      "exaction",
+      "revenge"
+     ],
+     [
+      129621,
+      "exaction",
+      "revenge"
+     ],
+     [
+      131520,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "500": {
+    "reason": "power",
+    "source": {
+     "90367": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      90368,
+      "resolve_power",
+      "power"
+     ],
+     [
+      90369,
+      "ambition",
+      "power"
+     ],
+     [
+      100394,
+      "exaction",
+      "revenge"
+     ],
+     [
+      101977,
+      "exaction",
+      "fear"
+     ],
+     [
+      103876,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "2132": {
+    "killer": 143,
+    "victim": 47,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     12469
+    ]
+   },
+   "106974": {
+    "killer": 734,
+    "victim": 695,
+    "answer": "revenge",
+    "proof": [
+     107077,
+     107218,
+     108032,
+     108280
+    ],
+    "wrong": [
+     107100
+    ]
+   },
+   "108738": {
+    "killer": 579,
+    "victim": 734,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     108847
+    ]
+   },
+   "111862": {
+    "killer": 795,
+    "victim": 850,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "134363": {
+    "killer": 654,
+    "victim": 611,
+    "answer": "trial",
+    "proof": [
+     134398,
+     134403,
+     134864
+    ],
+    "wrong": [
+     134638
+    ]
+   },
+   "157231": {
+    "killer": 938,
+    "victim": 899,
+    "answer": "trial",
+    "proof": [
+     157385,
+     157551
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    3611,
+    466,
+    521,
+    "strength",
+    3603
+   ],
+   [
+    10598,
+    482,
+    519,
+    "strength",
+    0
+   ],
+   [
+    17134,
+    185,
+    562,
+    "strength",
+    17129
+   ],
+   [
+    25456,
+    407,
+    533,
+    "strength",
+    0
+   ],
+   [
+    25857,
+    365,
+    551,
+    "strength",
+    25851
+   ],
+   [
+    26118,
+    365,
+    541,
+    "strength",
+    26112
+   ],
+   [
+    34925,
+    358,
+    625,
+    "strength",
+    34922
+   ],
+   [
+    35815,
+    365,
+    548,
+    "strength",
+    35810
+   ],
+   [
+    39701,
+    351,
+    660,
+    "strength",
+    39698
+   ],
+   [
+    42663,
+    546,
+    614,
+    "strength",
+    42659
+   ],
+   [
+    45946,
+    283,
+    700,
+    "strength",
+    45942
+   ],
+   [
+    46742,
+    456,
+    701,
+    "strength",
+    0
+   ],
+   [
+    52147,
+    351,
+    728,
+    "strength",
+    52143
+   ],
+   [
+    64913,
+    188,
+    586,
+    "strength",
+    64910
+   ],
+   [
+    69301,
+    315,
+    760,
+    "strength",
+    69298
+   ],
+   [
+    70434,
+    375,
+    764,
+    "strength",
+    70429
+   ],
+   [
+    88969,
+    103,
+    712,
+    "strength",
+    0
+   ],
+   [
+    90777,
+    375,
+    747,
+    "strength",
+    90774
+   ],
+   [
+    108502,
+    544,
+    902,
+    "strength",
+    108498
+   ],
+   [
+    119975,
+    668,
+    956,
+    "strength",
+    119971
+   ],
+   [
+    132120,
+    827,
+    501,
+    "strength",
+    0
+   ],
+   [
+    134839,
+    654,
+    990,
+    "strength",
+    134833
+   ],
+   [
+    141393,
+    663,
+    867,
+    "strength",
+    141390
+   ],
+   [
+    153859,
+    737,
+    1073,
+    "strength",
+    153852
+   ],
+   [
+    155759,
+    912,
+    1124,
+    "strength",
+    0
+   ],
+   [
+    157662,
+    938,
+    775,
+    "strength",
+    157659
+   ]
+  ],
+  "choices": [
+   [
+    120026,
+    567,
+    105243,
+    false
+   ],
+   [
+    148530,
+    819,
+    134550,
+    false
+   ]
+  ],
+  "oaths": []
+ },
+ "872003": {
+  "paths": {
+   "83": {
+    "reason": "grudge",
+    "source": {
+     "50261": "cause",
+     "54125": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      54126,
+      "resolve_power",
+      "grudge"
+     ],
+     [
+      54127,
+      "ambition",
+      "grudge"
+     ],
+     [
+      54153,
+      "exaction",
+      "fear"
+     ],
+     [
+      58589,
+      "exaction",
+      "fear"
+     ],
+     [
+      63971,
+      "capture",
+      "raid"
+     ],
+     [
+      70916,
+      "exaction",
+      "revenge"
+     ],
+     [
+      73518,
+      "capture",
+      "raid"
+     ],
+     [
+      77724,
+      "capture",
+      "campaign"
+     ],
+     [
+      77725,
+      "kill",
+      "campaign"
+     ],
+     [
+      82485,
+      "capture",
+      "raid"
+     ],
+     [
+      84405,
+      "capture",
+      "raid"
+     ],
+     [
+      85416,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "825": {
+    "reason": "power",
+    "source": {
+     "99713": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      99714,
+      "resolve_power",
+      "power"
+     ],
+     [
+      99715,
+      "ambition",
+      "power"
+     ],
+     [
+      99725,
+      "exaction",
+      "fear"
+     ],
+     [
+      101678,
+      "exaction",
+      "fear"
+     ],
+     [
+      111299,
+      "exaction",
+      "revenge"
+     ],
+     [
+      114286,
+      "exaction",
+      "fear"
+     ],
+     [
+      129612,
+      "exaction",
+      "revenge"
+     ],
+     [
+      132161,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "683": {
+    "reason": "loss",
+    "source": {
+     "122736": "cause",
+     "137873": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      137874,
+      "resolve_power",
+      "loss"
+     ],
+     [
+      137875,
+      "ambition",
+      "loss"
+     ],
+     [
+      138116,
+      "capture",
+      "raid"
+     ],
+     [
+      138225,
+      "kill",
+      "aid"
+     ],
+     [
+      151567,
+      "exaction",
+      "revenge"
+     ],
+     [
+      154994,
+      "exaction",
+      "fear"
+     ],
+     [
+      160267,
+      "exaction",
+      "fear"
+     ],
+     [
+      164323,
+      "exaction",
+      "fear"
+     ],
+     [
+      170897,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "6053": {
+    "killer": 81,
+    "victim": 300,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "16957": {
+    "killer": 41,
+    "victim": 348,
+    "answer": "trial",
+    "proof": [
+     17097,
+     17265
+    ],
+    "wrong": []
+   },
+   "18628": {
+    "killer": 41,
+    "victim": 47,
+    "answer": "revenge",
+    "proof": [
+     19091
+    ],
+    "wrong": []
+   },
+   "19093": {
+    "killer": 48,
+    "victim": 41,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "22811": {
+    "killer": 177,
+    "victim": 394,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "25238": {
+    "killer": 43,
+    "victim": 48,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "26105": {
+    "killer": 265,
+    "victim": 95,
+    "answer": "revenge",
+    "proof": [
+     27435
+    ],
+    "wrong": [
+     28429
+    ]
+   },
+   "37723": {
+    "killer": 345,
+    "victim": 322,
+    "answer": "trial",
+    "proof": [
+     37912,
+     39696
+    ],
+    "wrong": []
+   },
+   "45891": {
+    "killer": 91,
+    "victim": 392,
+    "answer": "trial",
+    "proof": [
+     46308,
+     47424
+    ],
+    "wrong": []
+   },
+   "78725": {
+    "killer": 476,
+    "victim": 168,
+    "answer": "revenge",
+    "proof": [
+     79465
+    ],
+    "wrong": []
+   },
+   "85402": {
+    "killer": 476,
+    "victim": 83,
+    "answer": "trial",
+    "proof": [
+     85433
+    ],
+    "wrong": []
+   },
+   "116924": {
+    "killer": 565,
+    "victim": 593,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "122735": {
+    "killer": 558,
+    "victim": 208,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "139357": {
+    "killer": 605,
+    "victim": 866,
+    "answer": "trial",
+    "proof": [
+     139489,
+     140091
+    ],
+    "wrong": []
+   },
+   "181216": {
+    "killer": 898,
+    "victim": 777,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     182401
+    ]
+   },
+   "191904": {
+    "killer": 779,
+    "victim": 812,
+    "answer": "trial",
+    "proof": [
+     192043,
+     192053
+    ],
+    "wrong": []
+   },
+   "192064": {
+    "killer": 823,
+    "victim": 739,
+    "answer": "trial",
+    "proof": [
+     192254,
+     192280,
+     192284,
+     192414
+    ],
+    "wrong": [
+     192826
+    ]
+   },
+   "192093": {
+    "killer": 823,
+    "victim": 779,
+    "answer": "trial",
+    "proof": [
+     192264,
+     192270,
+     192336,
+     192411
+    ],
+    "wrong": []
+   },
+   "192394": {
+    "killer": 724,
+    "victim": 1132,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1593,
+    14,
+    519,
+    "strength",
+    1584
+   ],
+   [
+    7269,
+    397,
+    520,
+    "strength",
+    0
+   ],
+   [
+    9340,
+    197,
+    536,
+    "strength",
+    9337
+   ],
+   [
+    10605,
+    262,
+    522,
+    "strength",
+    10600
+   ],
+   [
+    24487,
+    384,
+    502,
+    "strength",
+    24482
+   ],
+   [
+    25901,
+    54,
+    568,
+    "strength",
+    25895
+   ],
+   [
+    28811,
+    262,
+    587,
+    "strength",
+    28805
+   ],
+   [
+    30214,
+    54,
+    584,
+    "strength",
+    30207
+   ],
+   [
+    45902,
+    478,
+    602,
+    "strength",
+    45897
+   ],
+   [
+    48973,
+    54,
+    545,
+    "strength",
+    48968
+   ],
+   [
+    50035,
+    54,
+    628,
+    "strength",
+    50030
+   ],
+   [
+    55223,
+    478,
+    646,
+    "strength",
+    0
+   ],
+   [
+    58621,
+    347,
+    680,
+    "strength",
+    58618
+   ],
+   [
+    63274,
+    91,
+    681,
+    "strength",
+    63271
+   ],
+   [
+    71496,
+    478,
+    719,
+    "strength",
+    71493
+   ],
+   [
+    81244,
+    256,
+    757,
+    "strength",
+    81238
+   ],
+   [
+    85402,
+    476,
+    83,
+    "strength",
+    0
+   ],
+   [
+    100174,
+    99,
+    813,
+    "strength",
+    100167
+   ],
+   [
+    108049,
+    316,
+    865,
+    "strength",
+    108044
+   ],
+   [
+    108501,
+    347,
+    788,
+    "strength",
+    108496
+   ],
+   [
+    113007,
+    347,
+    657,
+    "reflect",
+    0
+   ],
+   [
+    126559,
+    380,
+    922,
+    "strength",
+    126549
+   ],
+   [
+    138612,
+    380,
+    1003,
+    "strength",
+    138604
+   ],
+   [
+    140340,
+    569,
+    964,
+    "strength",
+    140335
+   ],
+   [
+    142098,
+    576,
+    740,
+    "strength",
+    142093
+   ],
+   [
+    152864,
+    731,
+    1064,
+    "strength",
+    152860
+   ],
+   [
+    160840,
+    380,
+    521,
+    "strength",
+    160837
+   ],
+   [
+    170849,
+    743,
+    1166,
+    "strength",
+    170845
+   ],
+   [
+    181148,
+    723,
+    1075,
+    "strength",
+    181128
+   ]
+  ],
+  "choices": [
+   [
+    22426,
+    192,
+    10370,
+    false
+   ],
+   [
+    94610,
+    351,
+    49662,
+    false
+   ],
+   [
+    99748,
+    355,
+    89687,
+    true
+   ],
+   [
+    104613,
+    351,
+    49662,
+    false
+   ],
+   [
+    108303,
+    347,
+    16963,
+    false
+   ],
+   [
+    143538,
+    347,
+    16963,
+    false
+   ],
+   [
+    153349,
+    347,
+    16963,
+    false
+   ]
+  ],
+  "oaths": [
+   [
+    119350,
+    91,
+    380,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22
+     }
+    }
+   ]
+  ]
+ },
+ "872004": {
+  "paths": {
+   "451": {
+    "reason": "power",
+    "source": {
+     "76432": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      76433,
+      "resolve_power",
+      "power"
+     ],
+     [
+      76434,
+      "ambition",
+      "power"
+     ],
+     [
+      80351,
+      "exaction",
+      "revenge"
+     ],
+     [
+      83704,
+      "exaction",
+      "fear"
+     ],
+     [
+      93232,
+      "exaction",
+      "revenge"
+     ],
+     [
+      101868,
+      "exaction",
+      "revenge"
+     ],
+     [
+      104733,
+      "exaction",
+      "fear"
+     ],
+     [
+      107606,
+      "exaction",
+      "revenge"
+     ],
+     [
+      116319,
+      "exaction",
+      "revenge"
+     ],
+     [
+      118225,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "3": {
+    "reason": "power",
+    "source": {
+     "80313": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      80314,
+      "resolve_power",
+      "power"
+     ],
+     [
+      80315,
+      "ambition",
+      "power"
+     ],
+     [
+      82210,
+      "exaction",
+      "fear"
+     ],
+     [
+      85170,
+      "exaction",
+      "fear"
+     ],
+     [
+      86734,
+      "exaction",
+      "fear"
+     ],
+     [
+      89978,
+      "exaction",
+      "revenge"
+     ],
+     [
+      91763,
+      "exaction",
+      "fear"
+     ],
+     [
+      98843,
+      "exaction",
+      "fear"
+     ],
+     [
+      101870,
+      "exaction",
+      "revenge"
+     ],
+     [
+      103307,
+      "exaction",
+      "fear"
+     ],
+     [
+      106093,
+      "exaction",
+      "fear"
+     ],
+     [
+      107607,
+      "exaction",
+      "fear"
+     ],
+     [
+      109403,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "180": {
+    "reason": "power",
+    "source": {
+     "114619": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      114620,
+      "resolve_power",
+      "power"
+     ],
+     [
+      114621,
+      "ambition",
+      "power"
+     ],
+     [
+      116322,
+      "exaction",
+      "revenge"
+     ],
+     [
+      125891,
+      "capture",
+      "raid"
+     ],
+     [
+      127170,
+      "exaction",
+      "revenge"
+     ],
+     [
+      128651,
+      "capture",
+      "raid"
+     ],
+     [
+      132203,
+      "exaction",
+      "revenge"
+     ],
+     [
+      135599,
+      "exaction",
+      "revenge"
+     ],
+     [
+      147374,
+      "exaction",
+      "revenge"
+     ],
+     [
+      150983,
+      "exaction",
+      "revenge"
+     ],
+     [
+      154965,
+      "exaction",
+      "fear"
+     ],
+     [
+      158456,
+      "kill",
+      "hunt"
+     ],
+     [
+      158598,
+      "kill",
+      "avenge"
+     ],
+     [
+      158810,
+      "exaction",
+      "fear"
+     ],
+     [
+      163311,
+      "power_end",
+      "plague"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "3191": {
+    "killer": 6,
+    "victim": 401,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "22085": {
+    "killer": 47,
+    "victim": 245,
+    "answer": "revenge",
+    "proof": [
+     22265,
+     22458
+    ],
+    "wrong": []
+   },
+   "22488": {
+    "killer": 21,
+    "victim": 6,
+    "answer": "trial",
+    "proof": [
+     22685
+    ],
+    "wrong": []
+   },
+   "22921": {
+    "killer": 340,
+    "victim": 237,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "25239": {
+    "killer": 41,
+    "victim": 468,
+    "answer": "revenge",
+    "proof": [
+     26428
+    ],
+    "wrong": [
+     26244,
+     35642
+    ]
+   },
+   "30474": {
+    "killer": 457,
+    "victim": 143,
+    "answer": "trial",
+    "proof": [
+     30759,
+     30765,
+     30777,
+     31122
+    ],
+    "wrong": [
+     30771
+    ]
+   },
+   "38394": {
+    "killer": 262,
+    "victim": 80,
+    "answer": "trial",
+    "proof": [
+     38487,
+     38492,
+     38555
+    ],
+    "wrong": []
+   },
+   "42129": {
+    "killer": 244,
+    "victim": 47,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "44983": {
+    "killer": 340,
+    "victim": 440,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "49191": {
+    "killer": 78,
+    "victim": 43,
+    "answer": "trial",
+    "proof": [
+     49337
+    ],
+    "wrong": []
+   },
+   "51513": {
+    "killer": 160,
+    "victim": 244,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "54381": {
+    "killer": 289,
+    "victim": 208,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "55000": {
+    "killer": 180,
+    "victim": 178,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "64644": {
+    "killer": 500,
+    "victim": 63,
+    "answer": "trial",
+    "proof": [
+     64729,
+     64738,
+     64745
+    ],
+    "wrong": []
+   },
+   "72486": {
+    "killer": 363,
+    "victim": 370,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "74762": {
+    "killer": 211,
+    "victim": 205,
+    "answer": "trial",
+    "proof": [
+     75237
+    ],
+    "wrong": []
+   },
+   "90460": {
+    "killer": 155,
+    "victim": 15,
+    "answer": "trial",
+    "proof": [
+     90677
+    ],
+    "wrong": []
+   },
+   "100127": {
+    "killer": 723,
+    "victim": 624,
+    "answer": "trial",
+    "proof": [
+     100594,
+     100664,
+     103519,
+     108013
+    ],
+    "wrong": []
+   },
+   "111894": {
+    "killer": 723,
+    "victim": 645,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "119684": {
+    "killer": 544,
+    "victim": 695,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     119833,
+     120132
+    ]
+   },
+   "120224": {
+    "killer": 543,
+    "victim": 779,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "133853": {
+    "killer": 583,
+    "victim": 902,
+    "answer": "revenge",
+    "proof": [
+     133939
+    ],
+    "wrong": []
+   },
+   "133943": {
+    "killer": 726,
+    "victim": 583,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "136959": {
+    "killer": 807,
+    "victim": 644,
+    "answer": "revenge",
+    "proof": [
+     141774
+    ],
+    "wrong": []
+   },
+   "141784": {
+    "killer": 785,
+    "victim": 807,
+    "answer": "trial",
+    "proof": [
+     141948,
+     142125,
+     152831
+    ],
+    "wrong": []
+   },
+   "149631": {
+    "killer": 909,
+    "victim": 815,
+    "answer": "revenge",
+    "proof": [
+     149708
+    ],
+    "wrong": []
+   },
+   "149720": {
+    "killer": 798,
+    "victim": 909,
+    "answer": "revenge",
+    "proof": [
+     150475,
+     151514,
+     158817,
+     161081
+    ],
+    "wrong": [
+     151063
+    ]
+   },
+   "152838": {
+    "killer": 597,
+    "victim": 785,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "158598": {
+    "killer": 180,
+    "victim": 748,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "159077": {
+    "killer": 793,
+    "victim": 700,
+    "answer": "trial",
+    "proof": [
+     159352,
+     159367
+    ],
+    "wrong": [
+     159189
+    ]
+   },
+   "165839": {
+    "killer": 928,
+    "victim": 891,
+    "answer": "trial",
+    "proof": [
+     165984,
+     166088,
+     166136,
+     166427
+    ],
+    "wrong": []
+   },
+   "166432": {
+    "killer": 823,
+    "victim": 928,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     166721
+    ]
+   },
+   "166724": {
+    "killer": 949,
+    "victim": 924,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     167931
+    ]
+   },
+   "167936": {
+    "killer": 935,
+    "victim": 930,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "179056": {
+    "killer": 1024,
+    "victim": 1028,
+    "answer": "revenge",
+    "proof": [
+     179190,
+     179393
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1849,
+    485,
+    519,
+    "strength",
+    1841
+   ],
+   [
+    6465,
+    296,
+    531,
+    "strength",
+    6458
+   ],
+   [
+    9543,
+    63,
+    522,
+    "strength",
+    9538
+   ],
+   [
+    11008,
+    258,
+    540,
+    "strength",
+    0
+   ],
+   [
+    25491,
+    473,
+    559,
+    "strength",
+    25486
+   ],
+   [
+    31082,
+    289,
+    578,
+    "strength",
+    31079
+   ],
+   [
+    35800,
+    473,
+    608,
+    "strength",
+    35794
+   ],
+   [
+    37112,
+    80,
+    619,
+    "strength",
+    37109
+   ],
+   [
+    49173,
+    34,
+    641,
+    "strength",
+    49168
+   ],
+   [
+    49229,
+    367,
+    659,
+    "strength",
+    0
+   ],
+   [
+    49550,
+    427,
+    550,
+    "strength",
+    49545
+   ],
+   [
+    49650,
+    246,
+    650,
+    "strength",
+    49645
+   ],
+   [
+    52901,
+    7,
+    671,
+    "strength",
+    52896
+   ],
+   [
+    56861,
+    34,
+    690,
+    "strength",
+    56853
+   ],
+   [
+    64385,
+    484,
+    701,
+    "strength",
+    64381
+   ],
+   [
+    69080,
+    346,
+    715,
+    "strength",
+    69075
+   ],
+   [
+    70267,
+    160,
+    708,
+    "strength",
+    70264
+   ],
+   [
+    75443,
+    500,
+    547,
+    "strength",
+    75439
+   ],
+   [
+    96261,
+    367,
+    795,
+    "strength",
+    96256
+   ],
+   [
+    96412,
+    436,
+    731,
+    "strength",
+    96402
+   ],
+   [
+    104879,
+    571,
+    523,
+    "strength",
+    104876
+   ],
+   [
+    105790,
+    96,
+    513,
+    "strength",
+    105787
+   ],
+   [
+    107627,
+    347,
+    850,
+    "strength",
+    107624
+   ],
+   [
+    118838,
+    96,
+    510,
+    "strength",
+    118835
+   ],
+   [
+    118900,
+    464,
+    771,
+    "strength",
+    0
+   ],
+   [
+    135095,
+    879,
+    501,
+    "strength",
+    0
+   ],
+   [
+    158456,
+    180,
+    900,
+    "strength",
+    158447
+   ],
+   [
+    158622,
+    941,
+    937,
+    "strength",
+    158615
+   ],
+   [
+    172794,
+    764,
+    1175,
+    "strength",
+    172791
+   ],
+   [
+    178677,
+    879,
+    1190,
+    "strength",
+    178673
+   ],
+   [
+    181558,
+    977,
+    1145,
+    "strength",
+    181547
+   ],
+   [
+    184845,
+    1016,
+    724,
+    "strength",
+    184842
+   ]
+  ],
+  "choices": [
+   [
+    33774,
+    82,
+    26281,
+    false
+   ],
+   [
+    55106,
+    77,
+    38422,
+    false
+   ],
+   [
+    103623,
+    380,
+    100250,
+    false
+   ],
+   [
+    107472,
+    380,
+    100250,
+    false
+   ],
+   [
+    119983,
+    683,
+    119954,
+    true
+   ],
+   [
+    120010,
+    602,
+    119788,
+    false
+   ],
+   [
+    172687,
+    895,
+    170258,
+    false
+   ]
+  ],
+  "oaths": []
+ },
+ "872005": {
+  "paths": {
+   "472": {
+    "reason": "power",
+    "source": {
+     "45721": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      45722,
+      "resolve_power",
+      "power"
+     ],
+     [
+      45723,
+      "ambition",
+      "power"
+     ],
+     [
+      62178,
+      "kill",
+      "hunt"
+     ],
+     [
+      69522,
+      "exaction",
+      "revenge"
+     ],
+     [
+      71970,
+      "kill",
+      "hunt"
+     ],
+     [
+      73285,
+      "exaction",
+      "fear"
+     ],
+     [
+      78691,
+      "exaction",
+      "revenge"
+     ],
+     [
+      85527,
+      "kill",
+      "hunt"
+     ],
+     [
+      86881,
+      "exaction",
+      "fear"
+     ],
+     [
+      92721,
+      "exaction",
+      "revenge"
+     ],
+     [
+      98675,
+      "kill",
+      "hunt"
+     ],
+     [
+      108925,
+      "exaction",
+      "revenge"
+     ],
+     [
+      112139,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "604": {
+    "reason": "power",
+    "source": {
+     "115763": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      115764,
+      "resolve_power",
+      "power"
+     ],
+     [
+      115765,
+      "ambition",
+      "power"
+     ],
+     [
+      115799,
+      "exaction",
+      "fear"
+     ],
+     [
+      116376,
+      "kill",
+      "raid"
+     ],
+     [
+      122843,
+      "exaction",
+      "revenge"
+     ],
+     [
+      126234,
+      "kill",
+      "campaign"
+     ],
+     [
+      126304,
+      "exaction",
+      "revenge"
+     ],
+     [
+      126645,
+      "kill",
+      "raid"
+     ],
+     [
+      134228,
+      "exaction",
+      "revenge"
+     ],
+     [
+      140478,
+      "exaction",
+      "revenge"
+     ],
+     [
+      141895,
+      "exaction",
+      "fear"
+     ],
+     [
+      145569,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "577": {
+    "reason": "power",
+    "source": {
+     "121148": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      121149,
+      "resolve_power",
+      "power"
+     ],
+     [
+      121150,
+      "ambition",
+      "power"
+     ],
+     [
+      121157,
+      "exaction",
+      "fear"
+     ],
+     [
+      122844,
+      "exaction",
+      "fear"
+     ],
+     [
+      126237,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "767": {
+    "reason": "power",
+    "source": {
+     "126206": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      126207,
+      "resolve_power",
+      "power"
+     ],
+     [
+      126208,
+      "ambition",
+      "power"
+     ],
+     [
+      126306,
+      "exaction",
+      "fear"
+     ],
+     [
+      127939,
+      "exaction",
+      "fear"
+     ],
+     [
+      129524,
+      "exaction",
+      "fear"
+     ],
+     [
+      131158,
+      "kill",
+      "campaign"
+     ],
+     [
+      134230,
+      "exaction",
+      "revenge"
+     ],
+     [
+      135938,
+      "exaction",
+      "fear"
+     ],
+     [
+      138844,
+      "kill",
+      "campaign"
+     ],
+     [
+      138856,
+      "exaction",
+      "revenge"
+     ],
+     [
+      140481,
+      "exaction",
+      "fear"
+     ],
+     [
+      149499,
+      "exaction",
+      "revenge"
+     ],
+     [
+      153839,
+      "exaction",
+      "revenge"
+     ],
+     [
+      157915,
+      "exaction",
+      "fear"
+     ],
+     [
+      160865,
+      "exaction",
+      "fear"
+     ],
+     [
+      162130,
+      "exaction",
+      "fear"
+     ],
+     [
+      162716,
+      "power_end",
+      "plague"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "1745": {
+    "killer": 145,
+    "victim": 410,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "2943": {
+    "killer": 246,
+    "victim": 334,
+    "answer": "trial",
+    "proof": [
+     3409,
+     3643
+    ],
+    "wrong": []
+   },
+   "6131": {
+    "killer": 193,
+    "victim": 146,
+    "answer": "trial",
+    "proof": [
+     8366
+    ],
+    "wrong": []
+   },
+   "18177": {
+    "killer": 130,
+    "victim": 81,
+    "answer": "trial",
+    "proof": [
+     18278,
+     18296
+    ],
+    "wrong": []
+   },
+   "52383": {
+    "killer": 3,
+    "victim": 595,
+    "answer": "revenge",
+    "proof": [
+     57126
+    ],
+    "wrong": [
+     52629,
+     52638
+    ]
+   },
+   "76370": {
+    "killer": 23,
+    "victim": 24,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "87235": {
+    "killer": 367,
+    "victim": 43,
+    "answer": "trial",
+    "proof": [
+     87295,
+     87349,
+     87360,
+     88298
+    ],
+    "wrong": []
+   },
+   "159451": {
+    "killer": 748,
+    "victim": 1005,
+    "answer": "revenge",
+    "proof": [
+     161063
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1667,
+    246,
+    521,
+    "strength",
+    1659
+   ],
+   [
+    3465,
+    58,
+    522,
+    "strength",
+    3458
+   ],
+   [
+    4257,
+    165,
+    520,
+    "strength",
+    4251
+   ],
+   [
+    14226,
+    366,
+    541,
+    "strength",
+    14223
+   ],
+   [
+    18506,
+    165,
+    533,
+    "strength",
+    18501
+   ],
+   [
+    19255,
+    73,
+    566,
+    "strength",
+    19248
+   ],
+   [
+    20513,
+    114,
+    519,
+    "strength",
+    20506
+   ],
+   [
+    21700,
+    73,
+    584,
+    "strength",
+    21687
+   ],
+   [
+    25651,
+    21,
+    608,
+    "strength",
+    25648
+   ],
+   [
+    32003,
+    434,
+    637,
+    "strength",
+    32000
+   ],
+   [
+    32109,
+    21,
+    638,
+    "strength",
+    32106
+   ],
+   [
+    33378,
+    415,
+    616,
+    "snare",
+    33371
+   ],
+   [
+    34938,
+    247,
+    643,
+    "strength",
+    34932
+   ],
+   [
+    45428,
+    75,
+    707,
+    "strength",
+    0
+   ],
+   [
+    54088,
+    21,
+    720,
+    "strength",
+    54085
+   ],
+   [
+    62178,
+    472,
+    741,
+    "snare",
+    62175
+   ],
+   [
+    70158,
+    247,
+    562,
+    "strength",
+    70154
+   ],
+   [
+    71970,
+    472,
+    758,
+    "strength",
+    71967
+   ],
+   [
+    76217,
+    336,
+    736,
+    "strength",
+    0
+   ],
+   [
+    76840,
+    247,
+    708,
+    "strength",
+    76835
+   ],
+   [
+    77122,
+    247,
+    773,
+    "strength",
+    77118
+   ],
+   [
+    82921,
+    224,
+    809,
+    "strength",
+    82917
+   ],
+   [
+    85527,
+    472,
+    781,
+    "strength",
+    85524
+   ],
+   [
+    89704,
+    99,
+    843,
+    "strength",
+    89693
+   ],
+   [
+    90282,
+    565,
+    824,
+    "strength",
+    90279
+   ],
+   [
+    95506,
+    551,
+    651,
+    "strength",
+    95500
+   ],
+   [
+    98675,
+    472,
+    909,
+    "strength",
+    98672
+   ],
+   [
+    101888,
+    667,
+    910,
+    "strength",
+    101883
+   ],
+   [
+    101903,
+    618,
+    780,
+    "strength",
+    101900
+   ],
+   [
+    105360,
+    667,
+    945,
+    "strength",
+    105357
+   ],
+   [
+    113158,
+    618,
+    944,
+    "strength",
+    113154
+   ],
+   [
+    116772,
+    822,
+    880,
+    "strength",
+    116766
+   ],
+   [
+    120953,
+    529,
+    936,
+    "strength",
+    120948
+   ],
+   [
+    126234,
+    604,
+    577,
+    "unknown",
+    0
+   ],
+   [
+    139384,
+    666,
+    984,
+    "strength",
+    139381
+   ],
+   [
+    146186,
+    726,
+    1049,
+    "strength",
+    146183
+   ],
+   [
+    149524,
+    748,
+    1122,
+    "strength",
+    149520
+   ],
+   [
+    156546,
+    748,
+    1160,
+    "strength",
+    156543
+   ]
+  ],
+  "choices": [
+   [
+    24807,
+    486,
+    13641,
+    false
+   ],
+   [
+    43426,
+    486,
+    13641,
+    false
+   ]
+  ],
+  "oaths": [
+   [
+    94535,
+    556,
+    585,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 20,
+      "fear": 19
+     }
+    }
+   ],
+   [
+    97427,
+    556,
+    565,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 20,
+      "fear": 19
+     }
+    }
+   ]
+  ]
+ },
+ "872006": {
+  "paths": {
+   "473": {
+    "reason": "power",
+    "source": {
+     "25854": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      25855,
+      "resolve_power",
+      "power"
+     ],
+     [
+      25856,
+      "ambition",
+      "power"
+     ],
+     [
+      25885,
+      "kill",
+      "campaign"
+     ],
+     [
+      26522,
+      "kill",
+      "raid"
+     ],
+     [
+      26715,
+      "kill",
+      "hunt"
+     ],
+     [
+      29831,
+      "kill",
+      "hunt"
+     ],
+     [
+      34209,
+      "exaction",
+      "revenge"
+     ],
+     [
+      43700,
+      "kill",
+      "hunt"
+     ],
+     [
+      47046,
+      "kill",
+      "campaign"
+     ],
+     [
+      47055,
+      "exaction",
+      "revenge"
+     ],
+     [
+      50324,
+      "exaction",
+      "fear"
+     ],
+     [
+      53400,
+      "exaction",
+      "revenge"
+     ],
+     [
+      56293,
+      "exaction",
+      "fear"
+     ],
+     [
+      58167,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "1089": {
+    "reason": "power",
+    "source": {
+     "129339": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      129340,
+      "resolve_power",
+      "power"
+     ],
+     [
+      129341,
+      "ambition",
+      "power"
+     ],
+     [
+      130856,
+      "exaction",
+      "revenge"
+     ],
+     [
+      132300,
+      "exaction",
+      "fear"
+     ],
+     [
+      136564,
+      "exaction",
+      "revenge"
+     ],
+     [
+      138608,
+      "exaction",
+      "fear"
+     ],
+     [
+      143033,
+      "exaction",
+      "revenge"
+     ],
+     [
+      144836,
+      "exaction",
+      "fear"
+     ],
+     [
+      149192,
+      "exaction",
+      "revenge"
+     ],
+     [
+      150753,
+      "exaction",
+      "fear"
+     ],
+     [
+      158847,
+      "exaction",
+      "revenge"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "2026": {
+    "killer": 473,
+    "victim": 61,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "7919": {
+    "killer": 498,
+    "victim": 101,
+    "answer": "revenge",
+    "proof": [
+     19491,
+     28148
+    ],
+    "wrong": []
+   },
+   "29831": {
+    "killer": 473,
+    "victim": 463,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     29908
+    ]
+   },
+   "68719": {
+    "killer": 649,
+    "victim": 364,
+    "answer": "revenge",
+    "proof": [
+     68868
+    ],
+    "wrong": []
+   },
+   "68728": {
+    "killer": 649,
+    "victim": 163,
+    "answer": "trial",
+    "proof": [
+     68839
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    2290,
+    473,
+    531,
+    "strength",
+    2284
+   ],
+   [
+    2438,
+    473,
+    521,
+    "strength",
+    2433
+   ],
+   [
+    7871,
+    100,
+    522,
+    "snare",
+    7861
+   ],
+   [
+    16981,
+    375,
+    540,
+    "strength",
+    16974
+   ],
+   [
+    19869,
+    249,
+    567,
+    "strength",
+    19865
+   ],
+   [
+    22909,
+    100,
+    579,
+    "strength",
+    22906
+   ],
+   [
+    23260,
+    100,
+    549,
+    "strength",
+    23256
+   ],
+   [
+    26715,
+    473,
+    583,
+    "strength",
+    26708
+   ],
+   [
+    29141,
+    249,
+    600,
+    "strength",
+    29138
+   ],
+   [
+    33922,
+    182,
+    635,
+    "strength",
+    33917
+   ],
+   [
+    35515,
+    182,
+    627,
+    "strength",
+    35510
+   ],
+   [
+    39184,
+    182,
+    653,
+    "strength",
+    39179
+   ],
+   [
+    42964,
+    363,
+    519,
+    "strength",
+    42960
+   ],
+   [
+    43700,
+    473,
+    684,
+    "strength",
+    43693
+   ],
+   [
+    53323,
+    241,
+    732,
+    "reflect",
+    0
+   ],
+   [
+    60754,
+    629,
+    645,
+    "strength",
+    0
+   ],
+   [
+    63001,
+    100,
+    716,
+    "strength",
+    62998
+   ],
+   [
+    63781,
+    488,
+    753,
+    "strength",
+    63778
+   ],
+   [
+    66005,
+    100,
+    502,
+    "strength",
+    66002
+   ],
+   [
+    67418,
+    100,
+    501,
+    "strength",
+    67415
+   ],
+   [
+    68053,
+    629,
+    670,
+    "strength",
+    0
+   ],
+   [
+    72839,
+    100,
+    778,
+    "strength",
+    72836
+   ],
+   [
+    74429,
+    488,
+    796,
+    "strength",
+    74426
+   ],
+   [
+    80873,
+    371,
+    804,
+    "strength",
+    80870
+   ],
+   [
+    85125,
+    263,
+    841,
+    "strength",
+    85122
+   ],
+   [
+    95557,
+    551,
+    708,
+    "strength",
+    95553
+   ],
+   [
+    98038,
+    551,
+    737,
+    "strength",
+    98033
+   ],
+   [
+    98292,
+    551,
+    911,
+    "strength",
+    98288
+   ],
+   [
+    108163,
+    837,
+    978,
+    "strength",
+    0
+   ],
+   [
+    111701,
+    551,
+    520,
+    "strength",
+    111698
+   ],
+   [
+    120655,
+    551,
+    1033,
+    "strength",
+    120652
+   ],
+   [
+    127720,
+    726,
+    869,
+    "strength",
+    127714
+   ],
+   [
+    129357,
+    726,
+    1073,
+    "strength",
+    129353
+   ],
+   [
+    133732,
+    709,
+    1020,
+    "strength",
+    0
+   ],
+   [
+    148064,
+    640,
+    1182,
+    "strength",
+    148059
+   ],
+   [
+    157393,
+    814,
+    1216,
+    "strength",
+    157386
+   ]
+  ],
+  "choices": [],
+  "oaths": []
+ },
+ "872007": {
+  "paths": {
+   "275": {
+    "reason": "power",
+    "source": {
+     "8928": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      8929,
+      "resolve_power",
+      "power"
+     ],
+     [
+      8930,
+      "ambition",
+      "power"
+     ],
+     [
+      23201,
+      "exaction",
+      "revenge"
+     ],
+     [
+      28179,
+      "exaction",
+      "fear"
+     ],
+     [
+      30185,
+      "exaction",
+      "fear"
+     ],
+     [
+      34110,
+      "exaction",
+      "revenge"
+     ],
+     [
+      36445,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "488": {
+    "reason": "power",
+    "source": {
+     "56730": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      56731,
+      "resolve_power",
+      "power"
+     ],
+     [
+      56732,
+      "ambition",
+      "power"
+     ],
+     [
+      60895,
+      "exaction",
+      "revenge"
+     ],
+     [
+      72975,
+      "exaction",
+      "revenge"
+     ],
+     [
+      81608,
+      "exaction",
+      "revenge"
+     ],
+     [
+      92761,
+      "exaction",
+      "revenge"
+     ],
+     [
+      96413,
+      "exaction",
+      "fear"
+     ],
+     [
+      98234,
+      "exaction",
+      "fear"
+     ],
+     [
+      109189,
+      "exaction",
+      "revenge"
+     ],
+     [
+      114614,
+      "exaction",
+      "revenge"
+     ],
+     [
+      115426,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "571": {
+    "reason": "power",
+    "source": {
+     "23707": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      60742,
+      "resolve_power",
+      "power"
+     ],
+     [
+      60743,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      62882,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      62883,
+      "ambition",
+      "power"
+     ],
+     [
+      62884,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      62885,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      62886,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      62995,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      64741,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      64848,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      66698,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      66741,
+      "exaction",
+      "revenge"
+     ],
+     [
+      68879,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      68982,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      70945,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      72823,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      72919,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      72976,
+      "exaction",
+      "revenge"
+     ],
+     [
+      75311,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      77447,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      77756,
+      "kill",
+      "hunt"
+     ],
+     [
+      79395,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      79396,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      79494,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      81606,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      85028,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      87204,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      89246,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      89251,
+      "exaction",
+      "revenge"
+     ],
+     [
+      91028,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      91664,
+      "power_end",
+      "career"
+     ],
+     [
+      103996,
+      "kill",
+      "hunt"
+     ],
+     [
+      114546,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      114547,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      114548,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      114549,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      114608,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      116533,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      116534,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      116614,
+      "raise_host",
+      "cemetery"
+     ]
+    ]
+   },
+   "896": {
+    "reason": "power",
+    "source": {
+     "120851": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      144305,
+      "resolve_power",
+      "power"
+     ],
+     [
+      144306,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      146461,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      146462,
+      "ambition",
+      "power"
+     ],
+     [
+      146463,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      146464,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      146465,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      146599,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      148354,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      148355,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      148356,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      148469,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      150335,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      150336,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      150337,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      150477,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      152218,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      152219,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      152220,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      152346,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      154005,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      154006,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      154007,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      154123,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      155824,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      155936,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      155938,
+      "exaction",
+      "revenge"
+     ],
+     [
+      157657,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      157757,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      157798,
+      "exaction",
+      "fear"
+     ],
+     [
+      159974,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      161829,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      163797,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      166728,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      166729,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      166730,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      166807,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      168471,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      168472,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      168473,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      168571,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      168606,
+      "exaction",
+      "revenge"
+     ],
+     [
+      170695,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      170696,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      170697,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      170791,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      170795,
+      "exaction",
+      "fear"
+     ],
+     [
+      172614,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      172615,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      172698,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      174900,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      174981,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      175210,
+      "kill",
+      "hunt"
+     ],
+     [
+      177046,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      177135,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      177139,
+      "exaction",
+      "revenge"
+     ],
+     [
+      178963,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      181396,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      181399,
+      "exaction",
+      "fear"
+     ],
+     [
+      181400,
+      "war_council",
+      "ready"
+     ],
+     [
+      181401,
+      "invasion",
+      "power"
+     ],
+     [
+      183305,
+      "exaction",
+      "fear"
+     ],
+     [
+      183315,
+      "kill",
+      "campaign"
+     ],
+     [
+      183320,
+      "occupation",
+      "conquest"
+     ],
+     [
+      185357,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      185360,
+      "exaction",
+      "fear"
+     ],
+     [
+      187134,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      187227,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      187230,
+      "exaction",
+      "revenge"
+     ],
+     [
+      187242,
+      "occupation",
+      "conquest"
+     ],
+     [
+      189085,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      189116,
+      "exaction",
+      "fear"
+     ],
+     [
+      189127,
+      "occupation",
+      "conquest"
+     ],
+     [
+      191513,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      191514,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      191515,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      191610,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      191614,
+      "exaction",
+      "fear"
+     ],
+     [
+      193636,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      193637,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      193725,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      193781,
+      "exaction",
+      "fear"
+     ],
+     [
+      195829,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      195831,
+      "exaction",
+      "fear"
+     ],
+     [
+      197858,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      197959,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      197961,
+      "exaction",
+      "fear"
+     ],
+     [
+      199860,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      199861,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      199862,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      199941,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      199943,
+      "exaction",
+      "fear"
+     ],
+     [
+      201810,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      201811,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      201895,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      201897,
+      "exaction",
+      "fear"
+     ],
+     [
+      203664,
+      "exaction",
+      "fear"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "23707": {
+    "killer": 368,
+    "victim": 61,
+    "answer": "revenge",
+    "proof": [
+     23818
+    ],
+    "wrong": []
+   },
+   "28210": {
+    "killer": 8,
+    "victim": 415,
+    "answer": "trial",
+    "proof": [
+     28847
+    ],
+    "wrong": []
+   },
+   "28229": {
+    "killer": 7,
+    "victim": 412,
+    "answer": "revenge",
+    "proof": [
+     28594,
+     30622,
+     31859,
+     33502,
+     40090
+    ],
+    "wrong": []
+   },
+   "28392": {
+    "killer": 408,
+    "victim": 136,
+    "answer": "trial",
+    "proof": [
+     28674
+    ],
+    "wrong": []
+   },
+   "36434": {
+    "killer": 187,
+    "victim": 275,
+    "answer": "trial",
+    "proof": [
+     36588
+    ],
+    "wrong": []
+   },
+   "40906": {
+    "killer": 56,
+    "victim": 490,
+    "answer": "revenge",
+    "proof": [
+     41812
+    ],
+    "wrong": []
+   },
+   "51559": {
+    "killer": 302,
+    "victim": 8,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "51903": {
+    "killer": 404,
+    "victim": 302,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     53366
+    ]
+   },
+   "52215": {
+    "killer": 404,
+    "victim": 392,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "52223": {
+    "killer": 404,
+    "victim": 291,
+    "answer": "revenge",
+    "proof": [
+     52803
+    ],
+    "wrong": [
+     52797
+    ]
+   },
+   "52805": {
+    "killer": 290,
+    "victim": 404,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "53142": {
+    "killer": 84,
+    "victim": 290,
+    "answer": "trial",
+    "proof": [
+     53292
+    ],
+    "wrong": []
+   },
+   "68596": {
+    "killer": 163,
+    "victim": 84,
+    "answer": "trial",
+    "proof": [
+     68776,
+     68779,
+     69437
+    ],
+    "wrong": []
+   },
+   "72578": {
+    "killer": 163,
+    "victim": 188,
+    "answer": "trial",
+    "proof": [
+     72704,
+     72718,
+     75394,
+     77490
+    ],
+    "wrong": []
+   },
+   "76247": {
+    "killer": 179,
+    "victim": 611,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "77498": {
+    "killer": 610,
+    "victim": 163,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "98352": {
+    "killer": 636,
+    "victim": 585,
+    "answer": "revenge",
+    "proof": [
+     98455,
+     98460
+    ],
+    "wrong": []
+   },
+   "98464": {
+    "killer": 618,
+    "victim": 636,
+    "answer": "revenge",
+    "proof": [
+     98667
+    ],
+    "wrong": []
+   },
+   "98672": {
+    "killer": 204,
+    "victim": 618,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "117223": {
+    "killer": 128,
+    "victim": 536,
+    "answer": "revenge",
+    "proof": [
+     117400,
+     117430,
+     117707
+    ],
+    "wrong": [
+     117435
+    ]
+   },
+   "117441": {
+    "killer": 681,
+    "victim": 713,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "120528": {
+    "killer": 656,
+    "victim": 128,
+    "answer": "revenge",
+    "proof": [
+     120723
+    ],
+    "wrong": []
+   },
+   "122689": {
+    "killer": 812,
+    "victim": 728,
+    "answer": "revenge",
+    "proof": [
+     124575,
+     129080
+    ],
+    "wrong": []
+   },
+   "129086": {
+    "killer": 40,
+    "victim": 812,
+    "answer": "revenge",
+    "proof": [
+     129188,
+     129197,
+     130020,
+     138043
+    ],
+    "wrong": []
+   },
+   "129230": {
+    "killer": 800,
+    "victim": 628,
+    "answer": "trial",
+    "proof": [
+     130043,
+     130080,
+     130426
+    ],
+    "wrong": []
+   },
+   "133062": {
+    "killer": 703,
+    "victim": 706,
+    "answer": "trial",
+    "proof": [
+     133227
+    ],
+    "wrong": []
+   },
+   "138051": {
+    "killer": 558,
+    "victim": 40,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "141517": {
+    "killer": 774,
+    "victim": 895,
+    "answer": "trial",
+    "proof": [
+     141859,
+     142467
+    ],
+    "wrong": []
+   },
+   "145093": {
+    "killer": 758,
+    "victim": 979,
+    "answer": "trial",
+    "proof": [
+     145314
+    ],
+    "wrong": []
+   },
+   "154138": {
+    "killer": 920,
+    "victim": 558,
+    "answer": "trial",
+    "proof": [
+     154236,
+     154426,
+     173156
+    ],
+    "wrong": [
+     166904
+    ]
+   },
+   "156246": {
+    "killer": 780,
+    "victim": 905,
+    "answer": "trial",
+    "proof": [
+     156354,
+     156357,
+     156360,
+     156363,
+     156567
+    ],
+    "wrong": [
+     156485
+    ]
+   },
+   "160003": {
+    "killer": 780,
+    "victim": 699,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "164423": {
+    "killer": 782,
+    "victim": 795,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "164472": {
+    "killer": 906,
+    "victim": 780,
+    "answer": "revenge",
+    "proof": [
+     164694,
+     164718,
+     164736,
+     164739,
+     164742,
+     164745
+    ],
+    "wrong": []
+   },
+   "164969": {
+    "killer": 820,
+    "victim": 906,
+    "answer": "trial",
+    "proof": [
+     164991,
+     165142
+    ],
+    "wrong": []
+   },
+   "165031": {
+    "killer": 678,
+    "victim": 771,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "165363": {
+    "killer": 944,
+    "victim": 820,
+    "answer": "trial",
+    "proof": [
+     165460,
+     165569,
+     168361,
+     168832,
+     171062
+    ],
+    "wrong": []
+   },
+   "165535": {
+    "killer": 731,
+    "victim": 638,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "170432": {
+    "killer": 878,
+    "victim": 919,
+    "answer": "revenge",
+    "proof": [
+     170884,
+     170916,
+     184952,
+     187483
+    ],
+    "wrong": [
+     181715
+    ]
+   },
+   "174561": {
+    "killer": 878,
+    "victim": 857,
+    "answer": "trial",
+    "proof": [
+     174595,
+     174605,
+     174796,
+     174810,
+     178505
+    ],
+    "wrong": [
+     179807,
+     183566
+    ]
+   },
+   "196270": {
+    "killer": 1042,
+    "victim": 878,
+    "answer": "trial",
+    "proof": [
+     196421,
+     196449,
+     196499
+    ],
+    "wrong": []
+   },
+   "196512": {
+    "killer": 944,
+    "victim": 1042,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "197998": {
+    "killer": 808,
+    "victim": 981,
+    "answer": "trial",
+    "proof": [
+     198072,
+     198106
+    ],
+    "wrong": []
+   },
+   "200306": {
+    "killer": 1083,
+    "victim": 920,
+    "answer": "revenge",
+    "proof": [
+     200401,
+     200412,
+     200428
+    ],
+    "wrong": []
+   },
+   "201340": {
+    "killer": 799,
+    "victim": 1083,
+    "answer": "trial",
+    "proof": [
+     201397,
+     201903
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    7920,
+    173,
+    540,
+    "strength",
+    7914
+   ],
+   [
+    10083,
+    368,
+    533,
+    "strength",
+    10079
+   ],
+   [
+    14593,
+    410,
+    553,
+    "strength",
+    14588
+   ],
+   [
+    21372,
+    74,
+    522,
+    "strength",
+    21367
+   ],
+   [
+    23365,
+    74,
+    563,
+    "strength",
+    23360
+   ],
+   [
+    24064,
+    51,
+    556,
+    "strength",
+    24059
+   ],
+   [
+    25647,
+    408,
+    580,
+    "strength",
+    25642
+   ],
+   [
+    34464,
+    108,
+    622,
+    "snare",
+    34458
+   ],
+   [
+    36434,
+    187,
+    275,
+    "strength",
+    0
+   ],
+   [
+    53695,
+    187,
+    657,
+    "strength",
+    53689
+   ],
+   [
+    54286,
+    447,
+    521,
+    "strength",
+    0
+   ],
+   [
+    58820,
+    44,
+    695,
+    "strength",
+    58811
+   ],
+   [
+    62526,
+    395,
+    739,
+    "strength",
+    62521
+   ],
+   [
+    72384,
+    172,
+    520,
+    "strength",
+    72380
+   ],
+   [
+    75135,
+    44,
+    752,
+    "strength",
+    75127
+   ],
+   [
+    90625,
+    192,
+    801,
+    "strength",
+    90618
+   ],
+   [
+    91061,
+    172,
+    824,
+    "strength",
+    91056
+   ],
+   [
+    103996,
+    571,
+    864,
+    "strength",
+    103991
+   ],
+   [
+    120918,
+    715,
+    850,
+    "strength",
+    120914
+   ],
+   [
+    123133,
+    456,
+    623,
+    "strength",
+    123130
+   ],
+   [
+    130713,
+    44,
+    995,
+    "strength",
+    130699
+   ],
+   [
+    132809,
+    44,
+    783,
+    "strength",
+    132787
+   ],
+   [
+    165099,
+    928,
+    1052,
+    "strength",
+    165095
+   ],
+   [
+    166832,
+    677,
+    1036,
+    "strength",
+    166827
+   ],
+   [
+    166961,
+    720,
+    519,
+    "strength",
+    0
+   ],
+   [
+    175210,
+    896,
+    1153,
+    "strength",
+    175202
+   ],
+   [
+    190824,
+    1073,
+    501,
+    "strength",
+    0
+   ],
+   [
+    191687,
+    851,
+    1197,
+    "strength",
+    191680
+   ],
+   [
+    198469,
+    974,
+    1220,
+    "strength",
+    198461
+   ]
+  ],
+  "choices": [
+   [
+    10141,
+    1,
+    7533,
+    true
+   ],
+   [
+    151111,
+    727,
+    146438,
+    true
+   ],
+   [
+    164509,
+    916,
+    164160,
+    false
+   ],
+   [
+    169382,
+    847,
+    165221,
+    false
+   ]
+  ],
+  "oaths": [
+   [
+    166912,
+    656,
+    659,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 20
+     }
+    }
+   ],
+   [
+    181906,
+    878,
+    847,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    181908,
+    878,
+    842,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21,
+      "fear": 20
+     }
+    }
+   ],
+   [
+    191821,
+    878,
+    808,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21,
+      "fear": 20
+     }
+    }
+   ],
+   [
+    192232,
+    920,
+    1069,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    194054,
+    920,
+    982,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    196080,
+    878,
+    799,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21,
+      "fear": 20
+     }
+    }
+   ],
+   [
+    196436,
+    920,
+    792,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    198554,
+    920,
+    808,
+    "revenge",
+    {
+     "scores": {
+      "mercy": 21,
+      "revenge": 23
+     }
+    }
+   ]
+  ]
+ },
+ "872008": {
+  "paths": {
+   "43": {
+    "reason": "power",
+    "source": {
+     "66509": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      66510,
+      "resolve_power",
+      "power"
+     ],
+     [
+      66511,
+      "ambition",
+      "power"
+     ],
+     [
+      66585,
+      "exaction",
+      "fear"
+     ],
+     [
+      74854,
+      "exaction",
+      "revenge"
+     ],
+     [
+      77955,
+      "exaction",
+      "revenge"
+     ],
+     [
+      86885,
+      "exaction",
+      "revenge"
+     ],
+     [
+      88310,
+      "capture",
+      "campaign"
+     ],
+     [
+      88337,
+      "exaction",
+      "fear"
+     ],
+     [
+      91936,
+      "exaction",
+      "revenge"
+     ],
+     [
+      93572,
+      "exaction",
+      "fear"
+     ],
+     [
+      101173,
+      "exaction",
+      "revenge"
+     ],
+     [
+      103677,
+      "exaction",
+      "fear"
+     ],
+     [
+      105092,
+      "exaction",
+      "fear"
+     ],
+     [
+      107398,
+      "exaction",
+      "revenge"
+     ],
+     [
+      108823,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "1093": {
+    "reason": "power",
+    "source": {
+     "140429": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      140430,
+      "resolve_power",
+      "power"
+     ],
+     [
+      140431,
+      "ambition",
+      "power"
+     ],
+     [
+      140440,
+      "exaction",
+      "fear"
+     ],
+     [
+      146054,
+      "exaction",
+      "revenge"
+     ]
+    ]
+   },
+   "1006": {
+    "reason": "power",
+    "source": {
+     "154819": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      154820,
+      "resolve_power",
+      "power"
+     ],
+     [
+      154821,
+      "ambition",
+      "power"
+     ],
+     [
+      154866,
+      "exaction",
+      "fear"
+     ],
+     [
+      155246,
+      "kill",
+      "raid"
+     ],
+     [
+      155451,
+      "capture",
+      "raid"
+     ],
+     [
+      157532,
+      "capture",
+      "raid"
+     ],
+     [
+      158741,
+      "kill",
+      "raid"
+     ],
+     [
+      160673,
+      "capture",
+      "raid"
+     ],
+     [
+      167536,
+      "capture",
+      "raid"
+     ],
+     [
+      167563,
+      "capture",
+      "raid"
+     ],
+     [
+      167924,
+      "capture",
+      "raid"
+     ],
+     [
+      167980,
+      "kill",
+      "save"
+     ],
+     [
+      168856,
+      "capture",
+      "raid"
+     ],
+     [
+      169381,
+      "exaction",
+      "revenge"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "31731": {
+    "killer": 174,
+    "victim": 163,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     31877,
+     32082,
+     32131
+    ]
+   },
+   "71886": {
+    "killer": 35,
+    "victim": 140,
+    "answer": "trial",
+    "proof": [
+     71923
+    ],
+    "wrong": []
+   },
+   "120584": {
+    "killer": 689,
+    "victim": 766,
+    "answer": "revenge",
+    "proof": [
+     120696,
+     120703,
+     120852,
+     121168,
+     124121
+    ],
+    "wrong": [
+     120745
+    ]
+   },
+   "127902": {
+    "killer": 645,
+    "victim": 617,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     128364
+    ]
+   },
+   "127915": {
+    "killer": 645,
+    "victim": 594,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "136636": {
+    "killer": 738,
+    "victim": 764,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "146193": {
+    "killer": 596,
+    "victim": 804,
+    "answer": "revenge",
+    "proof": [
+     146595,
+     146687,
+     149816
+    ],
+    "wrong": []
+   },
+   "152399": {
+    "killer": 786,
+    "victim": 596,
+    "answer": "trial",
+    "proof": [
+     152701
+    ],
+    "wrong": [
+     152707
+    ]
+   }
+  },
+  "boss": [
+   [
+    3846,
+    466,
+    520,
+    "strength",
+    3842
+   ],
+   [
+    4760,
+    255,
+    534,
+    "strength",
+    4757
+   ],
+   [
+    5563,
+    373,
+    522,
+    "strength",
+    5557
+   ],
+   [
+    10937,
+    84,
+    519,
+    "strength",
+    10931
+   ],
+   [
+    12925,
+    389,
+    557,
+    "strength",
+    12920
+   ],
+   [
+    19418,
+    373,
+    567,
+    "strength",
+    19414
+   ],
+   [
+    19784,
+    174,
+    550,
+    "strength",
+    19781
+   ],
+   [
+    21945,
+    115,
+    577,
+    "strength",
+    0
+   ],
+   [
+    26398,
+    84,
+    587,
+    "strength",
+    26388
+   ],
+   [
+    29615,
+    115,
+    608,
+    "strength",
+    0
+   ],
+   [
+    31639,
+    474,
+    609,
+    "strength",
+    31636
+   ],
+   [
+    32305,
+    174,
+    620,
+    "strength",
+    32302
+   ],
+   [
+    37444,
+    476,
+    625,
+    "strength",
+    37439
+   ],
+   [
+    37458,
+    389,
+    576,
+    "strength",
+    37455
+   ],
+   [
+    37675,
+    474,
+    648,
+    "strength",
+    37672
+   ],
+   [
+    45304,
+    476,
+    685,
+    "strength",
+    45301
+   ],
+   [
+    45436,
+    38,
+    647,
+    "strength",
+    0
+   ],
+   [
+    45715,
+    391,
+    670,
+    "strength",
+    45710
+   ],
+   [
+    48749,
+    542,
+    678,
+    "strength",
+    48745
+   ],
+   [
+    52009,
+    466,
+    703,
+    "strength",
+    52005
+   ],
+   [
+    57622,
+    115,
+    721,
+    "strength",
+    57619
+   ],
+   [
+    64915,
+    164,
+    737,
+    "strength",
+    64912
+   ],
+   [
+    66624,
+    115,
+    727,
+    "strength",
+    66619
+   ],
+   [
+    73130,
+    415,
+    761,
+    "strength",
+    73124
+   ],
+   [
+    73643,
+    136,
+    747,
+    "strength",
+    73639
+   ],
+   [
+    80831,
+    391,
+    788,
+    "strength",
+    80823
+   ],
+   [
+    86677,
+    115,
+    812,
+    "strength",
+    86670
+   ],
+   [
+    87829,
+    303,
+    502,
+    "strength",
+    0
+   ],
+   [
+    95015,
+    180,
+    853,
+    "strength",
+    95010
+   ],
+   [
+    95889,
+    689,
+    501,
+    "strength",
+    0
+   ],
+   [
+    95906,
+    279,
+    860,
+    "strength",
+    0
+   ],
+   [
+    103533,
+    596,
+    889,
+    "strength",
+    103530
+   ],
+   [
+    109818,
+    596,
+    945,
+    "strength",
+    109815
+   ],
+   [
+    115101,
+    389,
+    780,
+    "strength",
+    115096
+   ],
+   [
+    122012,
+    8,
+    972,
+    "strength",
+    0
+   ],
+   [
+    128260,
+    701,
+    1008,
+    "strength",
+    128256
+   ],
+   [
+    136949,
+    638,
+    1040,
+    "strength",
+    136939
+   ],
+   [
+    138588,
+    680,
+    1067,
+    "strength",
+    138585
+   ],
+   [
+    146709,
+    476,
+    1041,
+    "strength",
+    146705
+   ],
+   [
+    153116,
+    696,
+    1104,
+    "strength",
+    153110
+   ],
+   [
+    155448,
+    708,
+    1149,
+    "strength",
+    0
+   ],
+   [
+    163602,
+    739,
+    1150,
+    "strength",
+    163595
+   ],
+   [
+    164109,
+    739,
+    1174,
+    "strength",
+    164104
+   ]
+  ],
+  "choices": [
+   [
+    117375,
+    757,
+    116222,
+    false
+   ],
+   [
+    140656,
+    745,
+    128168,
+    false
+   ],
+   [
+    167916,
+    947,
+    163630,
+    true
+   ]
+  ],
+  "oaths": [
+   [
+    159234,
+    821,
+    790,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 23,
+      "kin": 16
+     }
+    }
+   ]
+  ]
+ },
+ "872009": {
+  "paths": {
+   "738": {
+    "reason": "power",
+    "source": {
+     "133042": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      133043,
+      "resolve_power",
+      "power"
+     ],
+     [
+      133044,
+      "ambition",
+      "power"
+     ],
+     [
+      133070,
+      "kill",
+      "campaign"
+     ],
+     [
+      133268,
+      "capture",
+      "raid"
+     ],
+     [
+      138946,
+      "exaction",
+      "revenge"
+     ],
+     [
+      143269,
+      "exaction",
+      "fear"
+     ],
+     [
+      146626,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "791": {
+    "reason": "power",
+    "source": {
+     "60213": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      143181,
+      "resolve_power",
+      "power"
+     ],
+     [
+      143182,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      172851,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      172852,
+      "ambition",
+      "power"
+     ],
+     [
+      172853,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      172854,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      172855,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      172923,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      174449,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      174450,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      174451,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      174536,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      176389,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      176486,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      176541,
+      "exaction",
+      "revenge"
+     ],
+     [
+      178433,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      180213,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      181846,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      184271,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      186281,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      186287,
+      "exaction",
+      "revenge"
+     ],
+     [
+      188242,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      188249,
+      "exaction",
+      "fear"
+     ],
+     [
+      190748,
+      "raise_host",
+      "cemetery"
+     ]
+    ]
+   },
+   "984": {
+    "reason": "power",
+    "source": {
+     "180624": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      180625,
+      "resolve_power",
+      "power"
+     ],
+     [
+      180626,
+      "ambition",
+      "power"
+     ],
+     [
+      182011,
+      "exaction",
+      "fear"
+     ],
+     [
+      186289,
+      "exaction",
+      "revenge"
+     ],
+     [
+      190965,
+      "exaction",
+      "fear"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "17848": {
+    "killer": 363,
+    "victim": 361,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "59108": {
+    "killer": 445,
+    "victim": 264,
+    "answer": "revenge",
+    "proof": [
+     59131
+    ],
+    "wrong": []
+   },
+   "92683": {
+    "killer": 451,
+    "victim": 86,
+    "answer": "trial",
+    "proof": [
+     93318
+    ],
+    "wrong": []
+   },
+   "101140": {
+    "killer": 691,
+    "victim": 597,
+    "answer": "trial",
+    "proof": [
+     101358,
+     101475,
+     103244
+    ],
+    "wrong": []
+   },
+   "110363": {
+    "killer": 67,
+    "victim": 667,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "120584": {
+    "killer": 92,
+    "victim": 570,
+    "answer": "trial",
+    "proof": [
+     120726
+    ],
+    "wrong": []
+   },
+   "124023": {
+    "killer": 725,
+    "victim": 581,
+    "answer": "trial",
+    "proof": [
+     124108,
+     124115
+    ],
+    "wrong": []
+   },
+   "148180": {
+    "killer": 747,
+    "victim": 711,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     149364
+    ]
+   },
+   "149369": {
+    "killer": 674,
+    "victim": 807,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     150431
+    ]
+   },
+   "150436": {
+    "killer": 754,
+    "victim": 681,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     150734
+    ]
+   },
+   "150842": {
+    "killer": 825,
+    "victim": 905,
+    "answer": "trial",
+    "proof": [
+     151550,
+     151981,
+     151984
+    ],
+    "wrong": []
+   },
+   "161177": {
+    "killer": 596,
+    "victim": 880,
+    "answer": "trial",
+    "proof": [
+     162536
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    2032,
+    326,
+    520,
+    "snare",
+    2025
+   ],
+   [
+    12787,
+    346,
+    521,
+    "strength",
+    0
+   ],
+   [
+    16443,
+    261,
+    546,
+    "strength",
+    16436
+   ],
+   [
+    19079,
+    261,
+    536,
+    "strength",
+    19071
+   ],
+   [
+    25333,
+    146,
+    578,
+    "snare",
+    25324
+   ],
+   [
+    26279,
+    302,
+    511,
+    "snare",
+    26274
+   ],
+   [
+    26559,
+    177,
+    545,
+    "strength",
+    26554
+   ],
+   [
+    31353,
+    169,
+    501,
+    "strength",
+    0
+   ],
+   [
+    31364,
+    245,
+    502,
+    "strength",
+    0
+   ],
+   [
+    34360,
+    485,
+    584,
+    "strength",
+    34357
+   ],
+   [
+    40021,
+    302,
+    640,
+    "snare",
+    40018
+   ],
+   [
+    40044,
+    155,
+    522,
+    "strength",
+    40036
+   ],
+   [
+    40557,
+    84,
+    630,
+    "strength",
+    40553
+   ],
+   [
+    44367,
+    491,
+    512,
+    "strength",
+    44363
+   ],
+   [
+    47644,
+    155,
+    631,
+    "strength",
+    47641
+   ],
+   [
+    50545,
+    271,
+    692,
+    "snare",
+    50539
+   ],
+   [
+    50586,
+    302,
+    519,
+    "snare",
+    50581
+   ],
+   [
+    53730,
+    424,
+    513,
+    "strength",
+    53724
+   ],
+   [
+    59262,
+    424,
+    671,
+    "strength",
+    59259
+   ],
+   [
+    63760,
+    65,
+    719,
+    "strength",
+    63757
+   ],
+   [
+    63935,
+    207,
+    593,
+    "strength",
+    63932
+   ],
+   [
+    71600,
+    86,
+    737,
+    "strength",
+    71597
+   ],
+   [
+    78449,
+    84,
+    734,
+    "strength",
+    78445
+   ],
+   [
+    78537,
+    424,
+    740,
+    "strength",
+    78534
+   ],
+   [
+    80279,
+    73,
+    713,
+    "strength",
+    80276
+   ],
+   [
+    89064,
+    96,
+    790,
+    "strength",
+    89061
+   ],
+   [
+    93395,
+    451,
+    782,
+    "strength",
+    93390
+   ],
+   [
+    111292,
+    607,
+    833,
+    "strength",
+    111286
+   ],
+   [
+    120881,
+    48,
+    753,
+    "strength",
+    120877
+   ],
+   [
+    121673,
+    455,
+    912,
+    "strength",
+    121670
+   ],
+   [
+    126302,
+    537,
+    781,
+    "strength",
+    126297
+   ],
+   [
+    130201,
+    702,
+    955,
+    "strength",
+    130195
+   ],
+   [
+    133452,
+    852,
+    899,
+    "strength",
+    0
+   ],
+   [
+    133472,
+    627,
+    715,
+    "strength",
+    133466
+   ],
+   [
+    133921,
+    455,
+    523,
+    "strength",
+    133916
+   ],
+   [
+    135686,
+    627,
+    694,
+    "strength",
+    135680
+   ],
+   [
+    146618,
+    574,
+    738,
+    "strength",
+    0
+   ],
+   [
+    148313,
+    756,
+    1018,
+    "strength",
+    148305
+   ],
+   [
+    149151,
+    885,
+    817,
+    "strength",
+    0
+   ],
+   [
+    155368,
+    650,
+    1034,
+    "strength",
+    155362
+   ],
+   [
+    158985,
+    766,
+    1062,
+    "strength",
+    158982
+   ],
+   [
+    160725,
+    627,
+    1001,
+    "strength",
+    160720
+   ],
+   [
+    166482,
+    291,
+    974,
+    "strength",
+    166479
+   ],
+   [
+    167941,
+    792,
+    1117,
+    "strength",
+    167934
+   ],
+   [
+    167954,
+    148,
+    1128,
+    "strength",
+    167949
+   ],
+   [
+    176718,
+    852,
+    1174,
+    "strength",
+    176714
+   ],
+   [
+    177072,
+    735,
+    1163,
+    "strength",
+    177069
+   ],
+   [
+    180225,
+    915,
+    1127,
+    "strength",
+    180222
+   ],
+   [
+    185118,
+    756,
+    1164,
+    "strength",
+    185113
+   ],
+   [
+    185168,
+    894,
+    1207,
+    "strength",
+    185163
+   ],
+   [
+    188911,
+    537,
+    1208,
+    "strength",
+    188905
+   ],
+   [
+    192270,
+    894,
+    1238,
+    "strength",
+    192267
+   ]
+  ],
+  "choices": [],
+  "oaths": [
+   [
+    43456,
+    84,
+    172,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 23,
+      "fear": 20
+     }
+    }
+   ],
+   [
+    69044,
+    84,
+    160,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 23
+     }
+    }
+   ],
+   [
+    69742,
+    84,
+    172,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 23,
+      "fear": 20
+     }
+    }
+   ],
+   [
+    71563,
+    84,
+    591,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 23,
+      "fear": 20
+     }
+    }
+   ],
+   [
+    91003,
+    64,
+    96,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    91347,
+    84,
+    537,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 23,
+      "fear": 20
+     }
+    }
+   ]
+  ]
+ },
+ "872010": {
+  "paths": {
+   "341": {
+    "reason": "power",
+    "source": {
+     "20352": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      20353,
+      "resolve_power",
+      "power"
+     ],
+     [
+      20354,
+      "ambition",
+      "power"
+     ],
+     [
+      20388,
+      "exaction",
+      "fear"
+     ],
+     [
+      32537,
+      "exaction",
+      "revenge"
+     ],
+     [
+      35801,
+      "exaction",
+      "revenge"
+     ],
+     [
+      39479,
+      "exaction",
+      "revenge"
+     ],
+     [
+      40425,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "41": {
+    "reason": "power",
+    "source": {
+     "24808": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      24809,
+      "resolve_power",
+      "power"
+     ],
+     [
+      24810,
+      "ambition",
+      "power"
+     ],
+     [
+      39466,
+      "kill",
+      "campaign"
+     ],
+     [
+      39469,
+      "kill",
+      "campaign"
+     ],
+     [
+      39481,
+      "exaction",
+      "revenge"
+     ],
+     [
+      43272,
+      "exaction",
+      "fear"
+     ],
+     [
+      44074,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "84": {
+    "reason": "power",
+    "source": {
+     "45152": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      45153,
+      "resolve_power",
+      "power"
+     ],
+     [
+      45154,
+      "ambition",
+      "power"
+     ],
+     [
+      50693,
+      "exaction",
+      "revenge"
+     ],
+     [
+      52051,
+      "exaction",
+      "fear"
+     ],
+     [
+      52374,
+      "kill",
+      "raid"
+     ],
+     [
+      52391,
+      "capture",
+      "raid"
+     ],
+     [
+      52416,
+      "capture",
+      "raid"
+     ],
+     [
+      52597,
+      "kill",
+      "aid"
+     ],
+     [
+      53576,
+      "capture",
+      "raid"
+     ],
+     [
+      53868,
+      "kill",
+      "raid"
+     ],
+     [
+      54935,
+      "capture",
+      "raid"
+     ],
+     [
+      55195,
+      "exaction",
+      "fear"
+     ],
+     [
+      56814,
+      "exaction",
+      "fear"
+     ],
+     [
+      57904,
+      "capture",
+      "avenge"
+     ],
+     [
+      58263,
+      "exaction",
+      "fear"
+     ],
+     [
+      59879,
+      "kill",
+      "avenge"
+     ],
+     [
+      61008,
+      "exaction",
+      "fear"
+     ],
+     [
+      63845,
+      "capture",
+      "campaign"
+     ],
+     [
+      64034,
+      "kill",
+      "raid"
+     ],
+     [
+      65558,
+      "exaction",
+      "fear"
+     ],
+     [
+      67183,
+      "exaction",
+      "fear"
+     ],
+     [
+      68510,
+      "exaction",
+      "fear"
+     ],
+     [
+      68771,
+      "capture",
+      "raid"
+     ],
+     [
+      70031,
+      "exaction",
+      "fear"
+     ],
+     [
+      73659,
+      "exaction",
+      "fear"
+     ],
+     [
+      73669,
+      "kill",
+      "raid"
+     ],
+     [
+      74007,
+      "kill",
+      "raid"
+     ],
+     [
+      76978,
+      "exaction",
+      "fear"
+     ],
+     [
+      77173,
+      "capture",
+      "raid"
+     ],
+     [
+      77515,
+      "kill",
+      "raid"
+     ],
+     [
+      81557,
+      "exaction",
+      "fear"
+     ],
+     [
+      82934,
+      "exaction",
+      "fear"
+     ],
+     [
+      82951,
+      "capture",
+      "raid"
+     ],
+     [
+      84496,
+      "exaction",
+      "fear"
+     ],
+     [
+      84710,
+      "capture",
+      "raid"
+     ],
+     [
+      87757,
+      "kill",
+      "avenge"
+     ],
+     [
+      88848,
+      "exaction",
+      "revenge"
+     ],
+     [
+      91187,
+      "exaction",
+      "fear"
+     ],
+     [
+      92392,
+      "exaction",
+      "fear"
+     ],
+     [
+      98154,
+      "exaction",
+      "fear"
+     ],
+     [
+      99639,
+      "kill",
+      "raid"
+     ],
+     [
+      102568,
+      "exaction",
+      "revenge"
+     ],
+     [
+      105777,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "16": {
+    "reason": "power",
+    "source": {
+     "56784": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      56785,
+      "resolve_power",
+      "power"
+     ],
+     [
+      56786,
+      "ambition",
+      "power"
+     ],
+     [
+      59539,
+      "exaction",
+      "revenge"
+     ],
+     [
+      61010,
+      "exaction",
+      "fear"
+     ],
+     [
+      63857,
+      "exaction",
+      "fear"
+     ],
+     [
+      67184,
+      "exaction",
+      "revenge"
+     ],
+     [
+      71623,
+      "exaction",
+      "revenge"
+     ],
+     [
+      75153,
+      "exaction",
+      "revenge"
+     ],
+     [
+      78735,
+      "exaction",
+      "fear"
+     ],
+     [
+      86067,
+      "exaction",
+      "revenge"
+     ],
+     [
+      88850,
+      "exaction",
+      "fear"
+     ],
+     [
+      91451,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "594": {
+    "reason": "power",
+    "source": {
+     "104086": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      104087,
+      "resolve_power",
+      "power"
+     ],
+     [
+      104088,
+      "ambition",
+      "power"
+     ],
+     [
+      104441,
+      "kill",
+      "avenge"
+     ],
+     [
+      110281,
+      "exaction",
+      "revenge"
+     ],
+     [
+      110703,
+      "kill",
+      "avenge"
+     ],
+     [
+      112150,
+      "exaction",
+      "fear"
+     ],
+     [
+      112727,
+      "kill",
+      "raid"
+     ],
+     [
+      113837,
+      "exaction",
+      "fear"
+     ],
+     [
+      115412,
+      "exaction",
+      "fear"
+     ],
+     [
+      118693,
+      "kill",
+      "campaign"
+     ],
+     [
+      118698,
+      "exaction",
+      "fear"
+     ],
+     [
+      118952,
+      "kill",
+      "raid"
+     ],
+     [
+      121819,
+      "exaction",
+      "fear"
+     ],
+     [
+      123457,
+      "exaction",
+      "fear"
+     ],
+     [
+      125365,
+      "kill",
+      "raid"
+     ],
+     [
+      125636,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "973": {
+    "reason": "power",
+    "source": {
+     "112090": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      112091,
+      "resolve_power",
+      "power"
+     ],
+     [
+      112092,
+      "ambition",
+      "power"
+     ],
+     [
+      112152,
+      "exaction",
+      "fear"
+     ],
+     [
+      121820,
+      "exaction",
+      "revenge"
+     ],
+     [
+      124904,
+      "exaction",
+      "revenge"
+     ],
+     [
+      129554,
+      "exaction",
+      "revenge"
+     ],
+     [
+      132039,
+      "exaction",
+      "fear"
+     ],
+     [
+      132390,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "911": {
+    "reason": "power",
+    "source": {
+     "144250": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      144251,
+      "resolve_power",
+      "power"
+     ],
+     [
+      144252,
+      "ambition",
+      "power"
+     ],
+     [
+      144284,
+      "exaction",
+      "fear"
+     ],
+     [
+      148075,
+      "exaction",
+      "revenge"
+     ],
+     [
+      149162,
+      "exaction",
+      "fear"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "32282": {
+    "killer": 479,
+    "victim": 272,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "104441": {
+    "killer": 594,
+    "victim": 609,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "110703": {
+    "killer": 594,
+    "victim": 882,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "112204": {
+    "killer": 833,
+    "victim": 893,
+    "answer": "revenge",
+    "proof": [
+     112690,
+     118573
+    ],
+    "wrong": []
+   },
+   "120513": {
+    "killer": 732,
+    "victim": 847,
+    "answer": "revenge",
+    "proof": [
+     120590,
+     120601,
+     120603
+    ],
+    "wrong": [
+     120622
+    ]
+   },
+   "121486": {
+    "killer": 76,
+    "victim": 770,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "126753": {
+    "killer": 646,
+    "victim": 737,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    6184,
+    217,
+    522,
+    "strength",
+    6177
+   ],
+   [
+    17038,
+    277,
+    541,
+    "strength",
+    17034
+   ],
+   [
+    25187,
+    280,
+    567,
+    "strength",
+    25183
+   ],
+   [
+    36400,
+    111,
+    531,
+    "strength",
+    36397
+   ],
+   [
+    42943,
+    229,
+    501,
+    "snare",
+    42940
+   ],
+   [
+    45578,
+    376,
+    521,
+    "strength",
+    45573
+   ],
+   [
+    45837,
+    229,
+    592,
+    "snare",
+    45834
+   ],
+   [
+    46241,
+    279,
+    697,
+    "strength",
+    46237
+   ],
+   [
+    49077,
+    111,
+    502,
+    "strength",
+    49070
+   ],
+   [
+    54922,
+    47,
+    734,
+    "strength",
+    54919
+   ],
+   [
+    64235,
+    279,
+    740,
+    "strength",
+    64230
+   ],
+   [
+    72027,
+    280,
+    520,
+    "strength",
+    72022
+   ],
+   [
+    72604,
+    155,
+    761,
+    "snare",
+    72588
+   ],
+   [
+    73681,
+    111,
+    536,
+    "strength",
+    73678
+   ],
+   [
+    78910,
+    279,
+    818,
+    "strength",
+    78906
+   ],
+   [
+    86091,
+    535,
+    786,
+    "strength",
+    86086
+   ],
+   [
+    93621,
+    155,
+    523,
+    "strength",
+    93609
+   ],
+   [
+    97076,
+    549,
+    510,
+    "strength",
+    97073
+   ],
+   [
+    101370,
+    678,
+    798,
+    "strength",
+    0
+   ],
+   [
+    103206,
+    574,
+    934,
+    "strength",
+    103201
+   ]
+  ],
+  "choices": [
+   [
+    44825,
+    485,
+    38034,
+    true
+   ],
+   [
+    105513,
+    729,
+    93955,
+    true
+   ],
+   [
+    121872,
+    744,
+    121520,
+    true
+   ]
+  ],
+  "oaths": [
+   [
+    107795,
+    659,
+    789,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 20
+     }
+    }
+   ],
+   [
+    121812,
+    659,
+    701,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 20
+     }
+    }
+   ],
+   [
+    124895,
+    659,
+    701,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 20
+     }
+    }
+   ]
+  ]
+ },
+ "872011": {
+  "paths": {
+   "83": {
+    "reason": "power",
+    "source": {
+     "73005": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      73006,
+      "resolve_power",
+      "power"
+     ],
+     [
+      73007,
+      "ambition",
+      "power"
+     ],
+     [
+      76596,
+      "exaction",
+      "revenge"
+     ],
+     [
+      84906,
+      "exaction",
+      "revenge"
+     ],
+     [
+      85383,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "492": {
+    "reason": "power",
+    "source": {
+     "89368": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      89369,
+      "resolve_power",
+      "power"
+     ],
+     [
+      89370,
+      "ambition",
+      "power"
+     ],
+     [
+      89410,
+      "exaction",
+      "fear"
+     ],
+     [
+      93249,
+      "exaction",
+      "revenge"
+     ],
+     [
+      94474,
+      "exaction",
+      "fear"
+     ],
+     [
+      95602,
+      "exaction",
+      "fear"
+     ],
+     [
+      99829,
+      "exaction",
+      "fear"
+     ],
+     [
+      102120,
+      "exaction",
+      "revenge"
+     ],
+     [
+      103759,
+      "exaction",
+      "fear"
+     ],
+     [
+      104913,
+      "exaction",
+      "fear"
+     ],
+     [
+      106224,
+      "exaction",
+      "fear"
+     ],
+     [
+      110810,
+      "exaction",
+      "fear"
+     ],
+     [
+      116828,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "623": {
+    "reason": "power",
+    "source": {
+     "135609": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      135610,
+      "resolve_power",
+      "power"
+     ],
+     [
+      135611,
+      "ambition",
+      "power"
+     ],
+     [
+      137782,
+      "exaction",
+      "fear"
+     ],
+     [
+      139457,
+      "exaction",
+      "fear"
+     ],
+     [
+      143985,
+      "exaction",
+      "revenge"
+     ],
+     [
+      146220,
+      "kill",
+      "campaign"
+     ],
+     [
+      146230,
+      "exaction",
+      "revenge"
+     ],
+     [
+      147924,
+      "exaction",
+      "fear"
+     ],
+     [
+      152274,
+      "kill",
+      "campaign"
+     ],
+     [
+      152286,
+      "exaction",
+      "fear"
+     ],
+     [
+      154900,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "29481": {
+    "killer": 452,
+    "victim": 50,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "50059": {
+    "killer": 411,
+    "victim": 216,
+    "answer": "trial",
+    "proof": [
+     50081
+    ],
+    "wrong": []
+   },
+   "83779": {
+    "killer": 300,
+    "victim": 43,
+    "answer": "revenge",
+    "proof": [
+     83862
+    ],
+    "wrong": []
+   },
+   "83866": {
+    "killer": 44,
+    "victim": 300,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "87194": {
+    "killer": 633,
+    "victim": 368,
+    "answer": "revenge",
+    "proof": [
+     88156
+    ],
+    "wrong": []
+   },
+   "139326": {
+    "killer": 894,
+    "victim": 1004,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "145999": {
+    "killer": 937,
+    "victim": 846,
+    "answer": "revenge",
+    "proof": [
+     146055,
+     146386
+    ],
+    "wrong": []
+   },
+   "146397": {
+    "killer": 1033,
+    "victim": 937,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "149582": {
+    "killer": 712,
+    "victim": 890,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "149595": {
+    "killer": 712,
+    "victim": 960,
+    "answer": "revenge",
+    "proof": [
+     149651,
+     153298
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1236,
+    273,
+    521,
+    "strength",
+    1230
+   ],
+   [
+    15274,
+    354,
+    522,
+    "strength",
+    15263
+   ],
+   [
+    16761,
+    356,
+    549,
+    "snare",
+    16753
+   ],
+   [
+    19526,
+    101,
+    536,
+    "snare",
+    19519
+   ],
+   [
+    19538,
+    466,
+    553,
+    "strength",
+    19531
+   ],
+   [
+    26933,
+    356,
+    589,
+    "strength",
+    26928
+   ],
+   [
+    29767,
+    61,
+    609,
+    "strength",
+    29759
+   ],
+   [
+    39610,
+    411,
+    627,
+    "strength",
+    39607
+   ],
+   [
+    41000,
+    163,
+    675,
+    "snare",
+    40991
+   ],
+   [
+    41911,
+    440,
+    577,
+    "strength",
+    41903
+   ],
+   [
+    48327,
+    275,
+    715,
+    "strength",
+    48324
+   ],
+   [
+    51875,
+    204,
+    733,
+    "strength",
+    51872
+   ],
+   [
+    59757,
+    406,
+    754,
+    "strength",
+    59754
+   ],
+   [
+    75297,
+    539,
+    519,
+    "strength",
+    0
+   ],
+   [
+    75383,
+    495,
+    781,
+    "strength",
+    75380
+   ],
+   [
+    85216,
+    712,
+    502,
+    "snare",
+    85213
+   ],
+   [
+    126026,
+    660,
+    800,
+    "strength",
+    126022
+   ],
+   [
+    140939,
+    712,
+    1003,
+    "strength",
+    140935
+   ],
+   [
+    141202,
+    572,
+    1102,
+    "strength",
+    141195
+   ],
+   [
+    144995,
+    712,
+    653,
+    "strength",
+    144991
+   ],
+   [
+    149813,
+    712,
+    1202,
+    "strength",
+    149810
+   ],
+   [
+    152939,
+    813,
+    523,
+    "strength",
+    152935
+   ],
+   [
+    156568,
+    813,
+    1229,
+    "strength",
+    156565
+   ]
+  ],
+  "choices": [],
+  "oaths": []
+ },
+ "872012": {
+  "paths": {
+   "41": {
+    "reason": "power",
+    "source": {
+     "3721": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      3722,
+      "resolve_power",
+      "power"
+     ],
+     [
+      3723,
+      "ambition",
+      "power"
+     ],
+     [
+      3745,
+      "kill",
+      "campaign"
+     ],
+     [
+      9800,
+      "capture",
+      "raid"
+     ],
+     [
+      16983,
+      "exaction",
+      "revenge"
+     ],
+     [
+      20674,
+      "kill",
+      "avenge"
+     ],
+     [
+      22928,
+      "exaction",
+      "revenge"
+     ],
+     [
+      33705,
+      "exaction",
+      "revenge"
+     ],
+     [
+      36642,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "61": {
+    "reason": "power",
+    "source": {
+     "16964": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      16965,
+      "resolve_power",
+      "power"
+     ],
+     [
+      16966,
+      "ambition",
+      "power"
+     ],
+     [
+      16985,
+      "exaction",
+      "fear"
+     ],
+     [
+      22931,
+      "exaction",
+      "fear"
+     ],
+     [
+      28315,
+      "exaction",
+      "revenge"
+     ],
+     [
+      29944,
+      "kill",
+      "campaign"
+     ],
+     [
+      29953,
+      "exaction",
+      "fear"
+     ],
+     [
+      45627,
+      "kill",
+      "campaign"
+     ],
+     [
+      45637,
+      "exaction",
+      "revenge"
+     ],
+     [
+      55293,
+      "kill",
+      "campaign"
+     ],
+     [
+      64140,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "23": {
+    "reason": "power",
+    "source": {
+     "65343": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      65344,
+      "resolve_power",
+      "power"
+     ],
+     [
+      65345,
+      "ambition",
+      "power"
+     ],
+     [
+      65375,
+      "kill",
+      "campaign"
+     ],
+     [
+      65382,
+      "exaction",
+      "fear"
+     ],
+     [
+      71124,
+      "exaction",
+      "fear"
+     ],
+     [
+      73518,
+      "exaction",
+      "fear"
+     ],
+     [
+      77717,
+      "capture",
+      "raid"
+     ],
+     [
+      79367,
+      "exaction",
+      "fear"
+     ],
+     [
+      81125,
+      "exaction",
+      "fear"
+     ],
+     [
+      86832,
+      "exaction",
+      "revenge"
+     ],
+     [
+      87681,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "799": {
+    "reason": "loss",
+    "source": {
+     "124856": "cause",
+     "17266": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      126432,
+      "resolve_power",
+      "loss"
+     ],
+     [
+      126433,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      127969,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      127970,
+      "ambition",
+      "loss"
+     ],
+     [
+      127971,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      127972,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      127973,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      128039,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      128584,
+      "kill",
+      "shield"
+     ],
+     [
+      129779,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      129780,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      129781,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      129855,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      129893,
+      "exaction",
+      "fear"
+     ],
+     [
+      131876,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      131877,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      131878,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      131958,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      133368,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      133369,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      133370,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      133468,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      134963,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      134964,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      134965,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      135044,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      135048,
+      "exaction",
+      "fear"
+     ],
+     [
+      136348,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      136349,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      136350,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      136425,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      136481,
+      "exaction",
+      "fear"
+     ],
+     [
+      136483,
+      "war_council",
+      "wait"
+     ],
+     [
+      137985,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      137986,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      137987,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      138063,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      138066,
+      "war_council",
+      "wait"
+     ],
+     [
+      139361,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      139362,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      139440,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      139442,
+      "exaction",
+      "revenge"
+     ],
+     [
+      139444,
+      "war_council",
+      "ready"
+     ],
+     [
+      139445,
+      "invasion",
+      "loss"
+     ],
+     [
+      140903,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      140906,
+      "exaction",
+      "fear"
+     ],
+     [
+      140918,
+      "capture",
+      "campaign"
+     ],
+     [
+      140925,
+      "occupation",
+      "conquest"
+     ],
+     [
+      142193,
+      "kill",
+      "aid"
+     ],
+     [
+      142260,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      142329,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      142361,
+      "exaction",
+      "fear"
+     ],
+     [
+      166474,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      166475,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      166476,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      166477,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      166602,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      168342,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      168343,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      168344,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      168424,
+      "raise_host",
+      "cemetery"
+     ]
+    ]
+   },
+   "641": {
+    "reason": "grudge",
+    "source": {
+     "142576": "cause",
+     "151534": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      151535,
+      "resolve_power",
+      "grudge"
+     ],
+     [
+      151536,
+      "ambition",
+      "grudge"
+     ],
+     [
+      160742,
+      "exaction",
+      "revenge"
+     ],
+     [
+      170036,
+      "exaction",
+      "revenge"
+     ],
+     [
+      171949,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "722": {
+    "reason": "power",
+    "source": {
+     "151559": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      151560,
+      "resolve_power",
+      "power"
+     ],
+     [
+      151561,
+      "ambition",
+      "power"
+     ],
+     [
+      151567,
+      "exaction",
+      "fear"
+     ],
+     [
+      158746,
+      "exaction",
+      "revenge"
+     ],
+     [
+      160627,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "833": {
+    "reason": "grudge",
+    "source": {
+     "162158": "cause",
+     "162409": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      162410,
+      "resolve_power",
+      "grudge"
+     ],
+     [
+      162411,
+      "ambition",
+      "grudge"
+     ],
+     [
+      162441,
+      "exaction",
+      "fear"
+     ],
+     [
+      162467,
+      "capture",
+      "raid"
+     ],
+     [
+      162480,
+      "capture",
+      "raid"
+     ],
+     [
+      163456,
+      "kill",
+      "raid"
+     ],
+     [
+      164848,
+      "exaction",
+      "fear"
+     ],
+     [
+      168744,
+      "power_end",
+      "slain"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "20674": {
+    "killer": 41,
+    "victim": 103,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "42071": {
+    "killer": 83,
+    "victim": 89,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "44362": {
+    "killer": 395,
+    "victim": 83,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     44464
+    ]
+   },
+   "55098": {
+    "killer": 475,
+    "victim": 73,
+    "answer": "trial",
+    "proof": [
+     55707,
+     56036
+    ],
+    "wrong": []
+   },
+   "59516": {
+    "killer": 263,
+    "victim": 24,
+    "answer": "trial",
+    "proof": [
+     60848
+    ],
+    "wrong": []
+   },
+   "62447": {
+    "killer": 203,
+    "victim": 76,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "63061": {
+    "killer": 208,
+    "victim": 156,
+    "answer": "trial",
+    "proof": [
+     63758
+    ],
+    "wrong": []
+   },
+   "65659": {
+    "killer": 403,
+    "victim": 208,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "73657": {
+    "killer": 39,
+    "victim": 424,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "85240": {
+    "killer": 456,
+    "victim": 387,
+    "answer": "revenge",
+    "proof": [
+     85308,
+     85495
+    ],
+    "wrong": [
+     85353
+    ]
+   },
+   "93923": {
+    "killer": 207,
+    "victim": 32,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "99496": {
+    "killer": 263,
+    "victim": 339,
+    "answer": "trial",
+    "proof": [
+     99611,
+     99614
+    ],
+    "wrong": []
+   },
+   "108278": {
+    "killer": 719,
+    "victim": 656,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "116185": {
+    "killer": 626,
+    "victim": 678,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     116316
+    ]
+   },
+   "116319": {
+    "killer": 667,
+    "victim": 360,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "124359": {
+    "killer": 831,
+    "victim": 770,
+    "answer": "revenge",
+    "proof": [
+     124380
+    ],
+    "wrong": []
+   },
+   "124388": {
+    "killer": 707,
+    "victim": 831,
+    "answer": "trial",
+    "proof": [
+     124552,
+     124557,
+     124721
+    ],
+    "wrong": []
+   },
+   "124729": {
+    "killer": 612,
+    "victim": 707,
+    "answer": "revenge",
+    "proof": [
+     124847
+    ],
+    "wrong": []
+   },
+   "124855": {
+    "killer": 559,
+    "victim": 612,
+    "answer": "trial",
+    "proof": [
+     124958,
+     127624,
+     130704
+    ],
+    "wrong": []
+   },
+   "124871": {
+    "killer": 719,
+    "victim": 653,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "130715": {
+    "killer": 814,
+    "victim": 559,
+    "answer": "revenge",
+    "proof": [
+     130798,
+     130808,
+     130819
+    ],
+    "wrong": []
+   },
+   "130823": {
+    "killer": 872,
+    "victim": 814,
+    "answer": "trial",
+    "proof": [
+     131514,
+     131568
+    ],
+    "wrong": []
+   },
+   "136571": {
+    "killer": 692,
+    "victim": 872,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "144618": {
+    "killer": 751,
+    "victim": 869,
+    "answer": "revenge",
+    "proof": [
+     144747,
+     147940,
+     148730,
+     148747
+    ],
+    "wrong": []
+   },
+   "146660": {
+    "killer": 851,
+    "victim": 726,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "147980": {
+    "killer": 750,
+    "victim": 851,
+    "answer": "trial",
+    "proof": [
+     148238,
+     150089,
+     152942
+    ],
+    "wrong": []
+   },
+   "151625": {
+    "killer": 784,
+    "victim": 802,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "156837": {
+    "killer": 963,
+    "victim": 755,
+    "answer": "revenge",
+    "proof": [
+     156952
+    ],
+    "wrong": []
+   },
+   "156965": {
+    "killer": 856,
+    "victim": 963,
+    "answer": "revenge",
+    "proof": [
+     157034,
+     158224
+    ],
+    "wrong": []
+   },
+   "160615": {
+    "killer": 918,
+    "victim": 722,
+    "answer": "revenge",
+    "proof": [
+     160752,
+     160778,
+     165079
+    ],
+    "wrong": []
+   },
+   "160765": {
+    "killer": 784,
+    "victim": 713,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "160798": {
+    "killer": 833,
+    "victim": 784,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "165093": {
+    "killer": 979,
+    "victim": 918,
+    "answer": "trial",
+    "proof": [
+     165178,
+     165290,
+     169673,
+     170283
+    ],
+    "wrong": []
+   },
+   "168731": {
+    "killer": 924,
+    "victim": 833,
+    "answer": "revenge",
+    "proof": [
+     168778
+    ],
+    "wrong": []
+   },
+   "168782": {
+    "killer": 850,
+    "victim": 924,
+    "answer": "trial",
+    "proof": [
+     168840
+    ],
+    "wrong": []
+   },
+   "170291": {
+    "killer": 945,
+    "victim": 979,
+    "answer": "trial",
+    "proof": [
+     170350,
+     170353
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1757,
+    73,
+    522,
+    "strength",
+    1750
+   ],
+   [
+    1902,
+    46,
+    521,
+    "strength",
+    1896
+   ],
+   [
+    5519,
+    65,
+    520,
+    "strength",
+    5514
+   ],
+   [
+    5824,
+    234,
+    532,
+    "strength",
+    5821
+   ],
+   [
+    24769,
+    535,
+    583,
+    "strength",
+    24762
+   ],
+   [
+    35685,
+    76,
+    519,
+    "strength",
+    0
+   ],
+   [
+    43983,
+    535,
+    618,
+    "strength",
+    43980
+   ],
+   [
+    44281,
+    203,
+    584,
+    "strength",
+    44278
+   ],
+   [
+    44425,
+    203,
+    619,
+    "strength",
+    44422
+   ],
+   [
+    45143,
+    52,
+    669,
+    "strength",
+    45138
+   ],
+   [
+    53638,
+    76,
+    688,
+    "strength",
+    0
+   ],
+   [
+    55921,
+    105,
+    701,
+    "strength",
+    55918
+   ],
+   [
+    59187,
+    447,
+    718,
+    "strength",
+    59180
+   ],
+   [
+    66032,
+    403,
+    735,
+    "strength",
+    66026
+   ],
+   [
+    74080,
+    39,
+    760,
+    "strength",
+    74077
+   ],
+   [
+    81152,
+    39,
+    554,
+    "strength",
+    81149
+   ],
+   [
+    85384,
+    496,
+    501,
+    "strength",
+    85380
+   ],
+   [
+    87384,
+    496,
+    786,
+    "strength",
+    87381
+   ],
+   [
+    101082,
+    403,
+    836,
+    "strength",
+    101073
+   ],
+   [
+    116518,
+    796,
+    700,
+    "strength",
+    116514
+   ],
+   [
+    119157,
+    591,
+    734,
+    "strength",
+    0
+   ],
+   [
+    124716,
+    799,
+    943,
+    "strength",
+    124709
+   ],
+   [
+    136515,
+    590,
+    983,
+    "strength",
+    136496
+   ],
+   [
+    144489,
+    733,
+    1060,
+    "strength",
+    144486
+   ],
+   [
+    146444,
+    570,
+    746,
+    "strength",
+    146441
+   ],
+   [
+    152160,
+    570,
+    1105,
+    "strength",
+    152157
+   ],
+   [
+    157029,
+    818,
+    1116,
+    "strength",
+    157021
+   ],
+   [
+    160460,
+    1022,
+    895,
+    "strength",
+    160450
+   ],
+   [
+    160615,
+    918,
+    722,
+    "strength",
+    0
+   ],
+   [
+    168731,
+    924,
+    833,
+    "strength",
+    0
+   ],
+   [
+    177634,
+    1022,
+    962,
+    "strength",
+    177630
+   ],
+   [
+    183731,
+    967,
+    502,
+    "strength",
+    183725
+   ]
+  ],
+  "choices": [
+   [
+    110234,
+    592,
+    110225,
+    true
+   ],
+   [
+    157453,
+    731,
+    157425,
+    true
+   ]
+  ],
+  "oaths": []
+ },
+ "872013": {
+  "paths": {
+   "224": {
+    "reason": "power",
+    "source": {
+     "7376": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      7377,
+      "resolve_power",
+      "power"
+     ],
+     [
+      7378,
+      "ambition",
+      "power"
+     ],
+     [
+      9678,
+      "exaction",
+      "fear"
+     ],
+     [
+      16740,
+      "exaction",
+      "revenge"
+     ],
+     [
+      27847,
+      "exaction",
+      "revenge"
+     ],
+     [
+      35339,
+      "exaction",
+      "revenge"
+     ],
+     [
+      54227,
+      "exaction",
+      "revenge"
+     ],
+     [
+      56033,
+      "exaction",
+      "fear"
+     ],
+     [
+      58541,
+      "exaction",
+      "fear"
+     ],
+     [
+      60083,
+      "exaction",
+      "fear"
+     ],
+     [
+      63677,
+      "exaction",
+      "revenge"
+     ],
+     [
+      67564,
+      "exaction",
+      "revenge"
+     ],
+     [
+      71596,
+      "exaction",
+      "fear"
+     ],
+     [
+      73233,
+      "exaction",
+      "fear"
+     ],
+     [
+      83411,
+      "exaction",
+      "revenge"
+     ],
+     [
+      97274,
+      "exaction",
+      "revenge"
+     ],
+     [
+      98675,
+      "exaction",
+      "fear"
+     ],
+     [
+      104172,
+      "exaction",
+      "revenge"
+     ],
+     [
+      114840,
+      "exaction",
+      "revenge"
+     ],
+     [
+      119935,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "847": {
+    "reason": "power",
+    "source": {
+     "146312": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      146313,
+      "resolve_power",
+      "power"
+     ],
+     [
+      146314,
+      "ambition",
+      "power"
+     ],
+     [
+      152038,
+      "exaction",
+      "revenge"
+     ],
+     [
+      160710,
+      "exaction",
+      "revenge"
+     ],
+     [
+      164464,
+      "exaction",
+      "fear"
+     ],
+     [
+      171340,
+      "exaction",
+      "fear"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "18556": {
+    "killer": 66,
+    "victim": 368,
+    "answer": "revenge",
+    "proof": [
+     18888
+    ],
+    "wrong": [
+     18859
+    ]
+   },
+   "18862": {
+    "killer": 366,
+    "victim": 79,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "19859": {
+    "killer": 68,
+    "victim": 165,
+    "answer": "revenge",
+    "proof": [
+     20026,
+     20181,
+     21900,
+     23814,
+     28501
+    ],
+    "wrong": []
+   },
+   "67590": {
+    "killer": 72,
+    "victim": 698,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     68217
+    ]
+   },
+   "68226": {
+    "killer": 276,
+    "victim": 696,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "94671": {
+    "killer": 600,
+    "victim": 608,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "158948": {
+    "killer": 885,
+    "victim": 978,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "165102": {
+    "killer": 803,
+    "victim": 812,
+    "answer": "trial",
+    "proof": [
+     166699
+    ],
+    "wrong": []
+   },
+   "167310": {
+    "killer": 975,
+    "victim": 1097,
+    "answer": "trial",
+    "proof": [
+     167652,
+     167701
+    ],
+    "wrong": []
+   },
+   "167641": {
+    "killer": 803,
+    "victim": 903,
+    "answer": "revenge",
+    "proof": [
+     173517
+    ],
+    "wrong": []
+   },
+   "172794": {
+    "killer": 1004,
+    "victim": 948,
+    "answer": "trial",
+    "proof": [
+     173195,
+     173229
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1375,
+    245,
+    521,
+    "strength",
+    1369
+   ],
+   [
+    3803,
+    188,
+    519,
+    "strength",
+    3797
+   ],
+   [
+    4924,
+    165,
+    522,
+    "strength",
+    4918
+   ],
+   [
+    9499,
+    49,
+    539,
+    "strength",
+    9490
+   ],
+   [
+    9723,
+    350,
+    533,
+    "strength",
+    9720
+   ],
+   [
+    17413,
+    66,
+    566,
+    "strength",
+    17408
+   ],
+   [
+    21345,
+    68,
+    567,
+    "strength",
+    21340
+   ],
+   [
+    29918,
+    194,
+    602,
+    "strength",
+    29915
+   ],
+   [
+    34066,
+    87,
+    553,
+    "strength",
+    0
+   ],
+   [
+    35093,
+    68,
+    647,
+    "strength",
+    35089
+   ],
+   [
+    35507,
+    404,
+    581,
+    "strength",
+    35501
+   ],
+   [
+    36684,
+    404,
+    660,
+    "strength",
+    36681
+   ],
+   [
+    37269,
+    404,
+    614,
+    "strength",
+    37266
+   ],
+   [
+    49545,
+    375,
+    717,
+    "strength",
+    49541
+   ],
+   [
+    49811,
+    277,
+    723,
+    "strength",
+    49808
+   ],
+   [
+    57235,
+    15,
+    742,
+    "strength",
+    57230
+   ],
+   [
+    63211,
+    576,
+    545,
+    "strength",
+    63206
+   ],
+   [
+    66157,
+    446,
+    768,
+    "strength",
+    66152
+   ],
+   [
+    69105,
+    212,
+    703,
+    "strength",
+    69102
+   ],
+   [
+    72073,
+    404,
+    502,
+    "strength",
+    72070
+   ],
+   [
+    74788,
+    500,
+    796,
+    "strength",
+    74782
+   ],
+   [
+    75131,
+    446,
+    771,
+    "strength",
+    75124
+   ],
+   [
+    83219,
+    376,
+    789,
+    "strength",
+    83213
+   ],
+   [
+    84726,
+    168,
+    832,
+    "strength",
+    84721
+   ],
+   [
+    88297,
+    56,
+    762,
+    "strength",
+    88294
+   ],
+   [
+    92009,
+    500,
+    882,
+    "strength",
+    92003
+   ],
+   [
+    101704,
+    352,
+    911,
+    "snare",
+    101701
+   ],
+   [
+    101712,
+    689,
+    828,
+    "strength",
+    101709
+   ],
+   [
+    102823,
+    690,
+    953,
+    "reflect",
+    0
+   ],
+   [
+    113574,
+    719,
+    1008,
+    "strength",
+    113571
+   ],
+   [
+    121773,
+    697,
+    1009,
+    "strength",
+    121760
+   ],
+   [
+    121835,
+    697,
+    987,
+    "strength",
+    121824
+   ],
+   [
+    126486,
+    734,
+    693,
+    "strength",
+    0
+   ],
+   [
+    127990,
+    601,
+    1080,
+    "strength",
+    127986
+   ],
+   [
+    143189,
+    101,
+    1110,
+    "strength",
+    143186
+   ],
+   [
+    150419,
+    689,
+    520,
+    "strength",
+    150416
+   ],
+   [
+    165000,
+    794,
+    1212,
+    "strength",
+    164996
+   ],
+   [
+    169182,
+    798,
+    1191,
+    "strength",
+    169179
+   ],
+   [
+    176815,
+    101,
+    1130,
+    "strength",
+    176808
+   ]
+  ],
+  "choices": [
+   [
+    26196,
+    403,
+    22321,
+    true
+   ],
+   [
+    73542,
+    56,
+    63474,
+    true
+   ],
+   [
+    133994,
+    819,
+    121616,
+    false
+   ]
+  ],
+  "oaths": []
+ },
+ "872014": {
+  "paths": {
+   "604": {
+    "reason": "power",
+    "source": {
+     "22557": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      58001,
+      "resolve_power",
+      "power"
+     ],
+     [
+      58002,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      60127,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      60128,
+      "ambition",
+      "power"
+     ],
+     [
+      60129,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      60130,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      60131,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      60235,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      60237,
+      "exaction",
+      "fear"
+     ],
+     [
+      61808,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      61809,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      61810,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      61916,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      63352,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      63353,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      63354,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      63440,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      65098,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      65099,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      65100,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      65195,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      65198,
+      "exaction",
+      "revenge"
+     ],
+     [
+      66807,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      66907,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      69173,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      70964,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      70970,
+      "exaction",
+      "revenge"
+     ],
+     [
+      72768,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      72772,
+      "exaction",
+      "fear"
+     ],
+     [
+      74357,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      74361,
+      "exaction",
+      "fear"
+     ],
+     [
+      76057,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      79032,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      80938,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      80995,
+      "exaction",
+      "revenge"
+     ],
+     [
+      83244,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      85004,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      87539,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      89149,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      89154,
+      "exaction",
+      "revenge"
+     ],
+     [
+      90860,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      91186,
+      "kill",
+      "avenge"
+     ],
+     [
+      92769,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      92843,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      92847,
+      "exaction",
+      "fear"
+     ],
+     [
+      94378,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      95727,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      95729,
+      "exaction",
+      "revenge"
+     ],
+     [
+      97307,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      97310,
+      "exaction",
+      "fear"
+     ],
+     [
+      98941,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      100730,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      100732,
+      "exaction",
+      "revenge"
+     ],
+     [
+      102363,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      104072,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      105837,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      107610,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      109503,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      109506,
+      "exaction",
+      "revenge"
+     ],
+     [
+      111308,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      111310,
+      "exaction",
+      "fear"
+     ],
+     [
+      113084,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      114974,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      114977,
+      "exaction",
+      "fear"
+     ],
+     [
+      116781,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      116815,
+      "exaction",
+      "fear"
+     ],
+     [
+      119424,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      119430,
+      "exaction",
+      "fear"
+     ],
+     [
+      121304,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      121388,
+      "exaction",
+      "fear"
+     ],
+     [
+      123759,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      123764,
+      "exaction",
+      "fear"
+     ],
+     [
+      127504,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      127509,
+      "exaction",
+      "fear"
+     ],
+     [
+      129214,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      129219,
+      "exaction",
+      "fear"
+     ],
+     [
+      130954,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      131013,
+      "exaction",
+      "fear"
+     ],
+     [
+      133192,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      135763,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      135769,
+      "exaction",
+      "revenge"
+     ],
+     [
+      137803,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      137808,
+      "exaction",
+      "fear"
+     ],
+     [
+      139725,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      141857,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      141859,
+      "exaction",
+      "revenge"
+     ],
+     [
+      143737,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      146099,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      146105,
+      "war_council",
+      "ready"
+     ],
+     [
+      146106,
+      "invasion",
+      "power"
+     ],
+     [
+      148072,
+      "occupation",
+      "conquest"
+     ],
+     [
+      150089,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      150094,
+      "exaction",
+      "revenge"
+     ],
+     [
+      152032,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      152089,
+      "exaction",
+      "revenge"
+     ],
+     [
+      152099,
+      "occupation",
+      "conquest"
+     ],
+     [
+      154055,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      154059,
+      "exaction",
+      "fear"
+     ],
+     [
+      154068,
+      "occupation",
+      "conquest"
+     ],
+     [
+      155882,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      155910,
+      "kill",
+      "campaign"
+     ],
+     [
+      155922,
+      "exaction",
+      "fear"
+     ],
+     [
+      156164,
+      "capture",
+      "raid"
+     ],
+     [
+      158029,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      158033,
+      "exaction",
+      "fear"
+     ],
+     [
+      159902,
+      "exaction",
+      "fear"
+     ],
+     [
+      161550,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      161628,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      161633,
+      "exaction",
+      "fear"
+     ],
+     [
+      163711,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      163796,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      163854,
+      "exaction",
+      "fear"
+     ],
+     [
+      165978,
+      "exaction",
+      "fear"
+     ],
+     [
+      167852,
+      "exaction",
+      "fear"
+     ],
+     [
+      169708,
+      "exaction",
+      "fear"
+     ],
+     [
+      170020,
+      "capture",
+      "raid"
+     ],
+     [
+      171830,
+      "exaction",
+      "fear"
+     ],
+     [
+      173822,
+      "exaction",
+      "fear"
+     ],
+     [
+      175763,
+      "exaction",
+      "fear"
+     ],
+     [
+      177859,
+      "exaction",
+      "fear"
+     ],
+     [
+      179481,
+      "exaction",
+      "fear"
+     ],
+     [
+      179945,
+      "capture",
+      "raid"
+     ],
+     [
+      181462,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      181543,
+      "exaction",
+      "fear"
+     ],
+     [
+      182132,
+      "capture",
+      "raid"
+     ],
+     [
+      183473,
+      "exaction",
+      "fear"
+     ],
+     [
+      185432,
+      "exaction",
+      "fear"
+     ],
+     [
+      187137,
+      "exaction",
+      "fear"
+     ],
+     [
+      187456,
+      "kill",
+      "raid"
+     ],
+     [
+      187491,
+      "capture",
+      "raid"
+     ],
+     [
+      189406,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      189483,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      189490,
+      "exaction",
+      "fear"
+     ],
+     [
+      189618,
+      "kill",
+      "avenge"
+     ],
+     [
+      191040,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      191136,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      191142,
+      "exaction",
+      "fear"
+     ],
+     [
+      192784,
+      "kill",
+      "hunt"
+     ],
+     [
+      193094,
+      "exaction",
+      "fear"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "14460": {
+    "killer": 4,
+    "victim": 358,
+    "answer": "revenge",
+    "proof": [
+     14616
+    ],
+    "wrong": [
+     14981,
+     15138
+    ]
+   },
+   "14779": {
+    "killer": 57,
+    "victim": 460,
+    "answer": "revenge",
+    "proof": [
+     14894,
+     15025,
+     18796
+    ],
+    "wrong": []
+   },
+   "24145": {
+    "killer": 133,
+    "victim": 577,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "26838": {
+    "killer": 221,
+    "victim": 133,
+    "answer": "trial",
+    "proof": [
+     27056,
+     27059,
+     27062
+    ],
+    "wrong": []
+   },
+   "27078": {
+    "killer": 60,
+    "victim": 463,
+    "answer": "trial",
+    "proof": [
+     31430,
+     37730
+    ],
+    "wrong": []
+   },
+   "39581": {
+    "killer": 221,
+    "victim": 24,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "58421": {
+    "killer": 321,
+    "victim": 219,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     58639,
+     58668,
+     58817
+    ]
+   },
+   "58724": {
+    "killer": 543,
+    "victim": 321,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "58820": {
+    "killer": 532,
+    "victim": 543,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "77474": {
+    "killer": 43,
+    "victim": 656,
+    "answer": "trial",
+    "proof": [
+     80606
+    ],
+    "wrong": []
+   },
+   "77741": {
+    "killer": 43,
+    "victim": 536,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "85760": {
+    "killer": 542,
+    "victim": 532,
+    "answer": "revenge",
+    "proof": [
+     85915,
+     86187
+    ],
+    "wrong": [
+     86223
+    ]
+   },
+   "91186": {
+    "killer": 604,
+    "victim": 255,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "107734": {
+    "killer": 184,
+    "victim": 594,
+    "answer": "trial",
+    "proof": [
+     107819
+    ],
+    "wrong": []
+   },
+   "108041": {
+    "killer": 628,
+    "victim": 184,
+    "answer": "trial",
+    "proof": [
+     108105,
+     108108,
+     108111
+    ],
+    "wrong": []
+   },
+   "112746": {
+    "killer": 585,
+    "victim": 16,
+    "answer": "revenge",
+    "proof": [
+     112945
+    ],
+    "wrong": []
+   },
+   "112948": {
+    "killer": 15,
+    "victim": 585,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "117668": {
+    "killer": 618,
+    "victim": 856,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "131512": {
+    "killer": 560,
+    "victim": 881,
+    "answer": "revenge",
+    "proof": [
+     132816
+    ],
+    "wrong": []
+   },
+   "132857": {
+    "killer": 674,
+    "victim": 601,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     133660
+    ]
+   },
+   "133664": {
+    "killer": 706,
+    "victim": 643,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "135571": {
+    "killer": 674,
+    "victim": 791,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     147753
+    ]
+   },
+   "159707": {
+    "killer": 750,
+    "victim": 773,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     159943
+    ]
+   },
+   "161655": {
+    "killer": 758,
+    "victim": 655,
+    "answer": "revenge",
+    "proof": [
+     161832,
+     161860,
+     161954,
+     161984,
+     162233
+    ],
+    "wrong": []
+   },
+   "161684": {
+    "killer": 617,
+    "victim": 797,
+    "answer": "trial",
+    "proof": [
+     161857,
+     164174
+    ],
+    "wrong": [
+     162038
+    ]
+   },
+   "179712": {
+    "killer": 981,
+    "victim": 786,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    3482,
+    358,
+    519,
+    "snare",
+    3478
+   ],
+   [
+    4307,
+    441,
+    522,
+    "strength",
+    4301
+   ],
+   [
+    7136,
+    449,
+    539,
+    "strength",
+    7128
+   ],
+   [
+    13024,
+    46,
+    556,
+    "strength",
+    13016
+   ],
+   [
+    14333,
+    46,
+    521,
+    "strength",
+    14325
+   ],
+   [
+    15041,
+    158,
+    569,
+    "snare",
+    15031
+   ],
+   [
+    21838,
+    197,
+    597,
+    "strength",
+    21835
+   ],
+   [
+    22662,
+    363,
+    599,
+    "strength",
+    22650
+   ],
+   [
+    23978,
+    151,
+    580,
+    "reflect",
+    0
+   ],
+   [
+    32465,
+    43,
+    538,
+    "strength",
+    32458
+   ],
+   [
+    36376,
+    449,
+    642,
+    "strength",
+    36370
+   ],
+   [
+    36514,
+    197,
+    630,
+    "strength",
+    36511
+   ],
+   [
+    39518,
+    17,
+    673,
+    "strength",
+    39515
+   ],
+   [
+    49547,
+    197,
+    714,
+    "strength",
+    49544
+   ],
+   [
+    50123,
+    207,
+    695,
+    "strength",
+    50118
+   ],
+   [
+    50194,
+    581,
+    598,
+    "strength",
+    50188
+   ],
+   [
+    50934,
+    17,
+    730,
+    "strength",
+    50931
+   ],
+   [
+    56752,
+    175,
+    740,
+    "strength",
+    56749
+   ],
+   [
+    63014,
+    159,
+    502,
+    "strength",
+    0
+   ],
+   [
+    65519,
+    31,
+    754,
+    "strength",
+    65516
+   ],
+   [
+    77190,
+    224,
+    792,
+    "strength",
+    77185
+   ],
+   [
+    88782,
+    696,
+    765,
+    "strength",
+    88779
+   ],
+   [
+    98753,
+    71,
+    784,
+    "strength",
+    98747
+   ],
+   [
+    108009,
+    31,
+    760,
+    "strength",
+    108006
+   ],
+   [
+    108100,
+    31,
+    840,
+    "strength",
+    108097
+   ],
+   [
+    137823,
+    625,
+    1013,
+    "strength",
+    137818
+   ],
+   [
+    151582,
+    685,
+    1057,
+    "strength",
+    151579
+   ],
+   [
+    155461,
+    657,
+    935,
+    "strength",
+    155450
+   ],
+   [
+    165789,
+    685,
+    1096,
+    "strength",
+    165784
+   ],
+   [
+    165995,
+    685,
+    1108,
+    "strength",
+    165992
+   ],
+   [
+    192784,
+    604,
+    1211,
+    "strength",
+    192780
+   ]
+  ],
+  "choices": [
+   [
+    31672,
+    457,
+    14928,
+    true
+   ],
+   [
+    62360,
+    127,
+    58989,
+    false
+   ],
+   [
+    131786,
+    830,
+    131688,
+    false
+   ],
+   [
+    134119,
+    662,
+    134074,
+    false
+   ],
+   [
+    138120,
+    742,
+    133127,
+    false
+   ],
+   [
+    139260,
+    845,
+    134262,
+    false
+   ]
+  ],
+  "oaths": [
+   [
+    32443,
+    150,
+    142,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    135790,
+    625,
+    804,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22
+     }
+    }
+   ],
+   [
+    187988,
+    672,
+    913,
+    "fear",
+    {
+     "scores": {
+      "mercy": 20,
+      "fear": 21
+     }
+    }
+   ]
+  ]
+ },
+ "872015": {
+  "paths": {
+   "23": {
+    "reason": "power",
+    "source": {
+     "44504": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      44505,
+      "resolve_power",
+      "power"
+     ],
+     [
+      44506,
+      "ambition",
+      "power"
+     ],
+     [
+      44537,
+      "kill",
+      "campaign"
+     ],
+     [
+      44543,
+      "exaction",
+      "fear"
+     ],
+     [
+      48980,
+      "kill",
+      "avenge"
+     ],
+     [
+      55866,
+      "exaction",
+      "revenge"
+     ],
+     [
+      62961,
+      "exaction",
+      "fear"
+     ],
+     [
+      78068,
+      "exaction",
+      "revenge"
+     ],
+     [
+      81429,
+      "kill",
+      "raid"
+     ],
+     [
+      81475,
+      "kill",
+      "raid"
+     ],
+     [
+      81905,
+      "capture",
+      "raid"
+     ],
+     [
+      83097,
+      "exaction",
+      "revenge"
+     ],
+     [
+      84992,
+      "kill",
+      "aid"
+     ],
+     [
+      86308,
+      "kill",
+      "avenge"
+     ],
+     [
+      88023,
+      "exaction",
+      "fear"
+     ],
+     [
+      90999,
+      "exaction",
+      "fear"
+     ],
+     [
+      94115,
+      "exaction",
+      "revenge"
+     ],
+     [
+      100049,
+      "capture",
+      "raid"
+     ],
+     [
+      118003,
+      "exaction",
+      "revenge"
+     ],
+     [
+      118366,
+      "kill",
+      "raid"
+     ],
+     [
+      118423,
+      "capture",
+      "raid"
+     ],
+     [
+      118717,
+      "kill",
+      "avenge"
+     ],
+     [
+      120128,
+      "exaction",
+      "fear"
+     ],
+     [
+      120270,
+      "capture",
+      "raid"
+     ],
+     [
+      120520,
+      "capture",
+      "raid"
+     ],
+     [
+      121810,
+      "exaction",
+      "fear"
+     ],
+     [
+      123187,
+      "capture",
+      "raid"
+     ],
+     [
+      123497,
+      "capture",
+      "raid"
+     ],
+     [
+      123646,
+      "capture",
+      "raid"
+     ],
+     [
+      124928,
+      "exaction",
+      "revenge"
+     ],
+     [
+      127788,
+      "power_end",
+      "slain"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "1458": {
+    "killer": 458,
+    "victim": 360,
+    "answer": "trial",
+    "proof": [
+     1543
+    ],
+    "wrong": []
+   },
+   "19714": {
+    "killer": 238,
+    "victim": 140,
+    "answer": "revenge",
+    "proof": [
+     19831
+    ],
+    "wrong": []
+   },
+   "23563": {
+    "killer": 477,
+    "victim": 238,
+    "answer": "trial",
+    "proof": [
+     23636,
+     23641
+    ],
+    "wrong": [
+     23764
+    ]
+   },
+   "48980": {
+    "killer": 23,
+    "victim": 495,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "85666": {
+    "killer": 212,
+    "victim": 128,
+    "answer": "revenge",
+    "proof": [
+     85863,
+     86249
+    ],
+    "wrong": []
+   },
+   "86308": {
+    "killer": 23,
+    "victim": 577,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "106197": {
+    "killer": 723,
+    "victim": 444,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "118717": {
+    "killer": 23,
+    "victim": 617,
+    "answer": "revenge",
+    "proof": [
+     119762
+    ],
+    "wrong": []
+   },
+   "127776": {
+    "killer": 745,
+    "victim": 23,
+    "answer": "trial",
+    "proof": [
+     128272
+    ],
+    "wrong": []
+   },
+   "133507": {
+    "killer": 537,
+    "victim": 684,
+    "answer": "trial",
+    "proof": [
+     134065
+    ],
+    "wrong": [
+     133954
+    ]
+   },
+   "156700": {
+    "killer": 853,
+    "victim": 622,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "165276": {
+    "killer": 643,
+    "victim": 870,
+    "answer": "trial",
+    "proof": [
+     165330,
+     165333,
+     165336,
+     165338
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    4316,
+    65,
+    520,
+    "strength",
+    0
+   ],
+   [
+    5371,
+    246,
+    521,
+    "strength",
+    5366
+   ],
+   [
+    35436,
+    302,
+    502,
+    "strength",
+    35431
+   ],
+   [
+    66951,
+    320,
+    559,
+    "strength",
+    66945
+   ],
+   [
+    72494,
+    35,
+    791,
+    "strength",
+    72487
+   ],
+   [
+    73969,
+    416,
+    542,
+    "strength",
+    73962
+   ],
+   [
+    86219,
+    107,
+    826,
+    "strength",
+    86214
+   ],
+   [
+    86607,
+    39,
+    855,
+    "strength",
+    86600
+   ],
+   [
+    87445,
+    372,
+    553,
+    "strength",
+    87440
+   ],
+   [
+    102798,
+    107,
+    892,
+    "strength",
+    102795
+   ],
+   [
+    103893,
+    107,
+    519,
+    "strength",
+    103889
+   ],
+   [
+    104043,
+    107,
+    929,
+    "strength",
+    104038
+   ],
+   [
+    108879,
+    584,
+    501,
+    "strength",
+    0
+   ],
+   [
+    123377,
+    687,
+    988,
+    "strength",
+    123370
+   ],
+   [
+    127776,
+    745,
+    23,
+    "strength",
+    0
+   ],
+   [
+    134025,
+    584,
+    1037,
+    "strength",
+    134022
+   ],
+   [
+    134590,
+    679,
+    969,
+    "strength",
+    134587
+   ],
+   [
+    141484,
+    834,
+    1090,
+    "strength",
+    141478
+   ],
+   [
+    149329,
+    648,
+    1096,
+    "strength",
+    149326
+   ],
+   [
+    151099,
+    782,
+    1126,
+    "strength",
+    151094
+   ],
+   [
+    159190,
+    724,
+    1175,
+    "strength",
+    159184
+   ],
+   [
+    162119,
+    765,
+    1181,
+    "strength",
+    0
+   ],
+   [
+    169636,
+    782,
+    1230,
+    "strength",
+    169629
+   ],
+   [
+    169894,
+    726,
+    1223,
+    "strength",
+    169890
+   ]
+  ],
+  "choices": [
+   [
+    72700,
+    664,
+    72654,
+    false
+   ],
+   [
+    78312,
+    664,
+    72654,
+    false
+   ],
+   [
+    94121,
+    534,
+    76443,
+    true
+   ],
+   [
+    94412,
+    534,
+    76443,
+    true
+   ],
+   [
+    99678,
+    664,
+    72654,
+    false
+   ],
+   [
+    105694,
+    679,
+    94472,
+    true
+   ],
+   [
+    146155,
+    773,
+    141091,
+    true
+   ],
+   [
+    146316,
+    773,
+    141091,
+    true
+   ]
+  ],
+  "oaths": [
+   [
+    133891,
+    769,
+    669,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    139325,
+    769,
+    1089,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22
+     }
+    }
+   ],
+   [
+    143953,
+    769,
+    753,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    146164,
+    769,
+    773,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    146226,
+    769,
+    931,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    146326,
+    769,
+    773,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    146369,
+    769,
+    875,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    146538,
+    769,
+    753,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 18
+     }
+    }
+   ],
+   [
+    165273,
+    643,
+    870,
+    "revenge",
+    {
+     "scores": {
+      "mercy": 20,
+      "revenge": 25
+     }
+    }
+   ]
+  ]
+ },
+ "872016": {
+  "paths": {
+   "81": {
+    "reason": "power",
+    "source": {
+     "8653": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      8654,
+      "resolve_power",
+      "power"
+     ],
+     [
+      8655,
+      "ambition",
+      "power"
+     ],
+     [
+      8682,
+      "kill",
+      "campaign"
+     ],
+     [
+      8709,
+      "exaction",
+      "fear"
+     ],
+     [
+      16639,
+      "kill",
+      "campaign"
+     ],
+     [
+      23362,
+      "exaction",
+      "revenge"
+     ],
+     [
+      33201,
+      "exaction",
+      "revenge"
+     ],
+     [
+      34801,
+      "exaction",
+      "fear"
+     ],
+     [
+      36568,
+      "power_end",
+      "slain"
+     ]
+    ]
+   },
+   "21": {
+    "reason": "power",
+    "source": {
+     "23320": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      23321,
+      "resolve_power",
+      "power"
+     ],
+     [
+      23322,
+      "ambition",
+      "power"
+     ],
+     [
+      25719,
+      "exaction",
+      "revenge"
+     ],
+     [
+      26273,
+      "capture",
+      "raid"
+     ],
+     [
+      38518,
+      "exaction",
+      "revenge"
+     ],
+     [
+      39149,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "303": {
+    "reason": "power",
+    "source": {
+     "23350": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      23351,
+      "resolve_power",
+      "power"
+     ],
+     [
+      23352,
+      "ambition",
+      "power"
+     ],
+     [
+      53306,
+      "exaction",
+      "revenge"
+     ],
+     [
+      58652,
+      "exaction",
+      "revenge"
+     ],
+     [
+      69570,
+      "exaction",
+      "revenge"
+     ],
+     [
+      73075,
+      "exaction",
+      "revenge"
+     ],
+     [
+      77603,
+      "exaction",
+      "fear"
+     ],
+     [
+      79063,
+      "exaction",
+      "fear"
+     ],
+     [
+      83868,
+      "exaction",
+      "revenge"
+     ],
+     [
+      85241,
+      "exaction",
+      "fear"
+     ],
+     [
+      88974,
+      "exaction",
+      "revenge"
+     ],
+     [
+      92244,
+      "exaction",
+      "revenge"
+     ],
+     [
+      98190,
+      "exaction",
+      "revenge"
+     ],
+     [
+      102310,
+      "exaction",
+      "revenge"
+     ],
+     [
+      105391,
+      "exaction",
+      "fear"
+     ],
+     [
+      106806,
+      "exaction",
+      "fear"
+     ],
+     [
+      108464,
+      "exaction",
+      "fear"
+     ],
+     [
+      110152,
+      "exaction",
+      "fear"
+     ],
+     [
+      111790,
+      "exaction",
+      "fear"
+     ],
+     [
+      120646,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "167": {
+    "reason": "power",
+    "source": {
+     "40317": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      40318,
+      "resolve_power",
+      "power"
+     ],
+     [
+      40319,
+      "ambition",
+      "power"
+     ],
+     [
+      49527,
+      "exaction",
+      "revenge"
+     ],
+     [
+      51383,
+      "kill",
+      "campaign"
+     ],
+     [
+      55119,
+      "exaction",
+      "fear"
+     ],
+     [
+      58655,
+      "exaction",
+      "fear"
+     ],
+     [
+      60796,
+      "kill",
+      "raid"
+     ],
+     [
+      62766,
+      "exaction",
+      "revenge"
+     ],
+     [
+      64455,
+      "exaction",
+      "fear"
+     ],
+     [
+      69572,
+      "exaction",
+      "revenge"
+     ],
+     [
+      71310,
+      "exaction",
+      "fear"
+     ],
+     [
+      74523,
+      "kill",
+      "campaign"
+     ],
+     [
+      74736,
+      "kill",
+      "raid"
+     ],
+     [
+      79065,
+      "exaction",
+      "revenge"
+     ],
+     [
+      80784,
+      "exaction",
+      "fear"
+     ],
+     [
+      85243,
+      "exaction",
+      "fear"
+     ],
+     [
+      86854,
+      "kill",
+      "campaign"
+     ],
+     [
+      90497,
+      "exaction",
+      "fear"
+     ],
+     [
+      91023,
+      "kill",
+      "raid"
+     ],
+     [
+      91213,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "1271": {
+    "killer": 154,
+    "victim": 500,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "35259": {
+    "killer": 167,
+    "victim": 65,
+    "answer": "revenge",
+    "proof": [
+     35299,
+     36175,
+     38598
+    ],
+    "wrong": []
+   },
+   "51578": {
+    "killer": 472,
+    "victim": 83,
+    "answer": "trial",
+    "proof": [
+     51767
+    ],
+    "wrong": []
+   },
+   "79630": {
+    "killer": 120,
+    "victim": 313,
+    "answer": "trial",
+    "proof": [
+     80628,
+     80633,
+     84026,
+     86435,
+     99537
+    ],
+    "wrong": []
+   },
+   "137990": {
+    "killer": 933,
+    "victim": 866,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    5451,
+    218,
+    522,
+    "strength",
+    5448
+   ],
+   [
+    6732,
+    261,
+    533,
+    "strength",
+    6729
+   ],
+   [
+    8235,
+    174,
+    521,
+    "strength",
+    8228
+   ],
+   [
+    14818,
+    218,
+    519,
+    "strength",
+    0
+   ],
+   [
+    19799,
+    211,
+    563,
+    "strength",
+    19796
+   ],
+   [
+    25239,
+    66,
+    520,
+    "strength",
+    25230
+   ],
+   [
+    36559,
+    593,
+    81,
+    "peril",
+    0
+   ],
+   [
+    37225,
+    283,
+    593,
+    "strength",
+    37216
+   ],
+   [
+    40146,
+    496,
+    650,
+    "strength",
+    40142
+   ],
+   [
+    40726,
+    211,
+    641,
+    "strength",
+    40722
+   ],
+   [
+    46170,
+    496,
+    622,
+    "strength",
+    46166
+   ],
+   [
+    57203,
+    542,
+    621,
+    "strength",
+    57198
+   ],
+   [
+    61342,
+    176,
+    712,
+    "strength",
+    61335
+   ],
+   [
+    63862,
+    412,
+    711,
+    "strength",
+    0
+   ],
+   [
+    67946,
+    175,
+    583,
+    "strength",
+    67943
+   ],
+   [
+    68326,
+    542,
+    749,
+    "strength",
+    68323
+   ],
+   [
+    76314,
+    588,
+    774,
+    "strength",
+    76306
+   ],
+   [
+    77210,
+    542,
+    777,
+    "strength",
+    77207
+   ],
+   [
+    77421,
+    440,
+    760,
+    "strength",
+    77418
+   ],
+   [
+    86872,
+    380,
+    818,
+    "strength",
+    86869
+   ],
+   [
+    87634,
+    183,
+    794,
+    "strength",
+    87623
+   ],
+   [
+    92012,
+    440,
+    806,
+    "strength",
+    92008
+   ],
+   [
+    98465,
+    352,
+    850,
+    "strength",
+    98462
+   ],
+   [
+    98479,
+    742,
+    746,
+    "strength",
+    98472
+   ],
+   [
+    139439,
+    599,
+    694,
+    "strength",
+    139429
+   ],
+   [
+    144706,
+    933,
+    1084,
+    "strength",
+    144703
+   ],
+   [
+    167470,
+    933,
+    523,
+    "strength",
+    167466
+   ]
+  ],
+  "choices": [
+   [
+    65590,
+    590,
+    60907,
+    true
+   ],
+   [
+    80522,
+    104,
+    80404,
+    true
+   ]
+  ],
+  "oaths": []
+ },
+ "872017": {
+  "paths": {
+   "382": {
+    "reason": "power",
+    "source": {
+     "11371": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      11372,
+      "resolve_power",
+      "power"
+     ],
+     [
+      11373,
+      "ambition",
+      "power"
+     ],
+     [
+      20959,
+      "exaction",
+      "revenge"
+     ],
+     [
+      28709,
+      "kill",
+      "hunt"
+     ],
+     [
+      30159,
+      "exaction",
+      "revenge"
+     ],
+     [
+      36528,
+      "exaction",
+      "fear"
+     ],
+     [
+      40569,
+      "exaction",
+      "fear"
+     ],
+     [
+      51867,
+      "kill",
+      "hunt"
+     ],
+     [
+      55895,
+      "exaction",
+      "revenge"
+     ],
+     [
+      57718,
+      "exaction",
+      "fear"
+     ],
+     [
+      58368,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "803": {
+    "reason": "power",
+    "source": {
+     "162055": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      162056,
+      "resolve_power",
+      "power"
+     ],
+     [
+      162057,
+      "ambition",
+      "power"
+     ],
+     [
+      162298,
+      "kill",
+      "raid"
+     ],
+     [
+      165951,
+      "exaction",
+      "revenge"
+     ],
+     [
+      167682,
+      "exaction",
+      "fear"
+     ],
+     [
+      169585,
+      "capture",
+      "raid"
+     ],
+     [
+      169838,
+      "exaction",
+      "fear"
+     ],
+     [
+      171354,
+      "capture",
+      "raid"
+     ],
+     [
+      179059,
+      "exaction",
+      "revenge"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "23293": {
+    "killer": 368,
+    "victim": 166,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "82875": {
+    "killer": 223,
+    "victim": 28,
+    "answer": "trial",
+    "proof": [
+     82949,
+     82952,
+     82958,
+     83015
+    ],
+    "wrong": []
+   },
+   "148050": {
+    "killer": 665,
+    "victim": 597,
+    "answer": "revenge",
+    "proof": [
+     148194
+    ],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1525,
+    249,
+    520,
+    "snare",
+    1515
+   ],
+   [
+    3643,
+    76,
+    521,
+    "strength",
+    3638
+   ],
+   [
+    10160,
+    389,
+    522,
+    "strength",
+    10151
+   ],
+   [
+    11531,
+    249,
+    545,
+    "strength",
+    11526
+   ],
+   [
+    21315,
+    16,
+    519,
+    "strength",
+    21306
+   ],
+   [
+    28709,
+    382,
+    590,
+    "strength",
+    28706
+   ],
+   [
+    30471,
+    47,
+    591,
+    "strength",
+    30465
+   ],
+   [
+    34359,
+    86,
+    615,
+    "strength",
+    34351
+   ],
+   [
+    39908,
+    249,
+    642,
+    "strength",
+    39902
+   ],
+   [
+    41142,
+    3,
+    555,
+    "strength",
+    41132
+   ],
+   [
+    42289,
+    265,
+    533,
+    "strength",
+    42286
+   ],
+   [
+    50614,
+    358,
+    658,
+    "strength",
+    50611
+   ],
+   [
+    51651,
+    174,
+    676,
+    "strength",
+    51648
+   ],
+   [
+    51867,
+    382,
+    707,
+    "strength",
+    51864
+   ],
+   [
+    56280,
+    16,
+    716,
+    "strength",
+    56274
+   ],
+   [
+    58865,
+    479,
+    502,
+    "strength",
+    0
+   ],
+   [
+    62012,
+    3,
+    687,
+    "strength",
+    62005
+   ],
+   [
+    62953,
+    3,
+    742,
+    "strength",
+    62946
+   ],
+   [
+    63562,
+    344,
+    741,
+    "strength",
+    63559
+   ],
+   [
+    77503,
+    571,
+    764,
+    "strength",
+    77499
+   ],
+   [
+    77577,
+    571,
+    751,
+    "strength",
+    77573
+   ],
+   [
+    82599,
+    136,
+    771,
+    "strength",
+    82592
+   ],
+   [
+    92362,
+    711,
+    791,
+    "strength",
+    92358
+   ],
+   [
+    105911,
+    372,
+    835,
+    "strength",
+    105906
+   ],
+   [
+    116681,
+    681,
+    884,
+    "strength",
+    116678
+   ],
+   [
+    125073,
+    721,
+    922,
+    "strength",
+    0
+   ],
+   [
+    129810,
+    595,
+    957,
+    "strength",
+    129807
+   ],
+   [
+    129903,
+    595,
+    943,
+    "strength",
+    129900
+   ],
+   [
+    143119,
+    632,
+    988,
+    "strength",
+    0
+   ],
+   [
+    149432,
+    665,
+    1084,
+    "strength",
+    149427
+   ],
+   [
+    151032,
+    681,
+    1063,
+    "strength",
+    151026
+   ],
+   [
+    159233,
+    913,
+    754,
+    "strength",
+    159230
+   ],
+   [
+    166144,
+    804,
+    1142,
+    "strength",
+    166138
+   ],
+   [
+    181321,
+    217,
+    1170,
+    "strength",
+    181317
+   ]
+  ],
+  "choices": [],
+  "oaths": []
+ },
+ "872018": {
+  "paths": {
+   "21": {
+    "reason": "power",
+    "source": {
+     "3749": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      3750,
+      "resolve_power",
+      "power"
+     ],
+     [
+      3751,
+      "ambition",
+      "power"
+     ],
+     [
+      24950,
+      "exaction",
+      "revenge"
+     ],
+     [
+      42283,
+      "exaction",
+      "revenge"
+     ],
+     [
+      43076,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "83": {
+    "reason": "loss",
+    "source": {
+     "15488": "cause",
+     "17130": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      17131,
+      "resolve_power",
+      "loss"
+     ],
+     [
+      17132,
+      "ambition",
+      "loss"
+     ],
+     [
+      17163,
+      "exaction",
+      "fear"
+     ],
+     [
+      17424,
+      "kill",
+      "raid"
+     ],
+     [
+      17602,
+      "capture",
+      "raid"
+     ],
+     [
+      34448,
+      "kill",
+      "campaign"
+     ],
+     [
+      34454,
+      "exaction",
+      "revenge"
+     ],
+     [
+      38550,
+      "exaction",
+      "fear"
+     ],
+     [
+      40303,
+      "exaction",
+      "fear"
+     ],
+     [
+      40806,
+      "capture",
+      "raid"
+     ],
+     [
+      42284,
+      "exaction",
+      "fear"
+     ],
+     [
+      48067,
+      "exaction",
+      "revenge"
+     ],
+     [
+      49704,
+      "exaction",
+      "fear"
+     ],
+     [
+      53747,
+      "exaction",
+      "fear"
+     ],
+     [
+      55787,
+      "exaction",
+      "fear"
+     ],
+     [
+      57517,
+      "capture",
+      "campaign"
+     ],
+     [
+      57519,
+      "kill",
+      "campaign"
+     ],
+     [
+      61436,
+      "exaction",
+      "revenge"
+     ],
+     [
+      63076,
+      "exaction",
+      "fear"
+     ],
+     [
+      66805,
+      "kill",
+      "campaign"
+     ],
+     [
+      66808,
+      "kill",
+      "campaign"
+     ],
+     [
+      66816,
+      "exaction",
+      "revenge"
+     ],
+     [
+      74206,
+      "exaction",
+      "revenge"
+     ],
+     [
+      84180,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "14346": {
+    "killer": 486,
+    "victim": 287,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     18320
+    ]
+   },
+   "14999": {
+    "killer": 81,
+    "victim": 377,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "15150": {
+    "killer": 81,
+    "victim": 486,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "15557": {
+    "killer": 177,
+    "victim": 75,
+    "answer": "revenge",
+    "proof": [
+     15633
+    ],
+    "wrong": []
+   },
+   "15640": {
+    "killer": 280,
+    "victim": 177,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "18299": {
+    "killer": 61,
+    "victim": 288,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "27487": {
+    "killer": 168,
+    "victim": 67,
+    "answer": "revenge",
+    "proof": [
+     28052,
+     36225
+    ],
+    "wrong": []
+   },
+   "28093": {
+    "killer": 364,
+    "victim": 269,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     28472
+    ]
+   },
+   "28530": {
+    "killer": 160,
+    "victim": 364,
+    "answer": "trial",
+    "proof": [
+     29348,
+     30143,
+     36169
+    ],
+    "wrong": []
+   },
+   "36228": {
+    "killer": 66,
+    "victim": 168,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "36524": {
+    "killer": 473,
+    "victim": 66,
+    "answer": "revenge",
+    "proof": [
+     36725
+    ],
+    "wrong": []
+   },
+   "36729": {
+    "killer": 68,
+    "victim": 473,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "36960": {
+    "killer": 374,
+    "victim": 68,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "40408": {
+    "killer": 22,
+    "victim": 419,
+    "answer": "revenge",
+    "proof": [
+     40496
+    ],
+    "wrong": []
+   },
+   "40504": {
+    "killer": 236,
+    "victim": 22,
+    "answer": "trial",
+    "proof": [
+     40646,
+     40650
+    ],
+    "wrong": []
+   },
+   "41938": {
+    "killer": 43,
+    "victim": 160,
+    "answer": "trial",
+    "proof": [
+     42073
+    ],
+    "wrong": []
+   },
+   "57926": {
+    "killer": 267,
+    "victim": 374,
+    "answer": "trial",
+    "proof": [
+     58046
+    ],
+    "wrong": []
+   },
+   "87737": {
+    "killer": 16,
+    "victim": 267,
+    "answer": "revenge",
+    "proof": [
+     87796,
+     88479
+    ],
+    "wrong": []
+   },
+   "88486": {
+    "killer": 572,
+    "victim": 16,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "91147": {
+    "killer": 271,
+    "victim": 673,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "121622": {
+    "killer": 823,
+    "victim": 765,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "133725": {
+    "killer": 856,
+    "victim": 561,
+    "answer": "trial",
+    "proof": [
+     133837
+    ],
+    "wrong": [
+     134915
+    ]
+   },
+   "138897": {
+    "killer": 622,
+    "victim": 716,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "151047": {
+    "killer": 912,
+    "victim": 863,
+    "answer": "trial",
+    "proof": [
+     151176,
+     151194,
+     151199
+    ],
+    "wrong": [
+     151566
+    ]
+   },
+   "151207": {
+    "killer": 790,
+    "victim": 912,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     151670
+    ]
+   },
+   "153467": {
+    "killer": 766,
+    "victim": 806,
+    "answer": "trial",
+    "proof": [
+     153650,
+     153654,
+     153923,
+     154035,
+     158944
+    ],
+    "wrong": []
+   },
+   "158951": {
+    "killer": 790,
+    "victim": 766,
+    "answer": "revenge",
+    "proof": [
+     160255,
+     160396
+    ],
+    "wrong": [
+     159067
+    ]
+   },
+   "167019": {
+    "killer": 851,
+    "victim": 979,
+    "answer": "trial",
+    "proof": [
+     167186,
+     167192,
+     167195,
+     169862,
+     178132
+    ],
+    "wrong": []
+   },
+   "178138": {
+    "killer": 1059,
+    "victim": 851,
+    "answer": "trial",
+    "proof": [
+     178369,
+     178374,
+     178514,
+     178974,
+     179537
+    ],
+    "wrong": [
+     178989
+    ]
+   },
+   "186612": {
+    "killer": 718,
+    "victim": 1078,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     186785
+    ]
+   }
+  },
+  "boss": [
+   [
+    1133,
+    474,
+    522,
+    "strength",
+    1125
+   ],
+   [
+    10995,
+    497,
+    520,
+    "strength",
+    0
+   ],
+   [
+    21751,
+    248,
+    554,
+    "strength",
+    0
+   ],
+   [
+    27295,
+    312,
+    545,
+    "strength",
+    27288
+   ],
+   [
+    33206,
+    305,
+    534,
+    "snare",
+    33202
+   ],
+   [
+    35160,
+    355,
+    615,
+    "strength",
+    35155
+   ],
+   [
+    41083,
+    492,
+    523,
+    "strength",
+    41080
+   ],
+   [
+    43005,
+    360,
+    655,
+    "strength",
+    42999
+   ],
+   [
+    61666,
+    240,
+    734,
+    "strength",
+    61663
+   ],
+   [
+    68357,
+    323,
+    761,
+    "snare",
+    68352
+   ],
+   [
+    72711,
+    305,
+    519,
+    "strength",
+    72708
+   ],
+   [
+    78208,
+    240,
+    725,
+    "strength",
+    78204
+   ],
+   [
+    79885,
+    492,
+    793,
+    "strength",
+    79882
+   ],
+   [
+    87665,
+    267,
+    800,
+    "strength",
+    87658
+   ],
+   [
+    91900,
+    305,
+    501,
+    "strength",
+    91895
+   ],
+   [
+    94543,
+    412,
+    858,
+    "strength",
+    94539
+   ],
+   [
+    95647,
+    305,
+    821,
+    "strength",
+    95641
+   ],
+   [
+    100258,
+    323,
+    890,
+    "strength",
+    100255
+   ],
+   [
+    105441,
+    323,
+    916,
+    "strength",
+    105438
+   ],
+   [
+    108774,
+    305,
+    905,
+    "strength",
+    108770
+   ],
+   [
+    112955,
+    710,
+    512,
+    "strength",
+    112950
+   ],
+   [
+    122098,
+    305,
+    966,
+    "strength",
+    122095
+   ],
+   [
+    122828,
+    618,
+    950,
+    "strength",
+    122825
+   ],
+   [
+    123884,
+    618,
+    777,
+    "strength",
+    123879
+   ],
+   [
+    130690,
+    305,
+    1012,
+    "strength",
+    130687
+   ],
+   [
+    135209,
+    643,
+    1034,
+    "strength",
+    135206
+   ],
+   [
+    141299,
+    643,
+    1035,
+    "strength",
+    141296
+   ],
+   [
+    144953,
+    701,
+    513,
+    "strength",
+    144948
+   ],
+   [
+    151876,
+    701,
+    1088,
+    "strength",
+    151872
+   ],
+   [
+    154625,
+    670,
+    1066,
+    "strength",
+    154622
+   ],
+   [
+    165504,
+    603,
+    1127,
+    "strength",
+    165501
+   ],
+   [
+    196547,
+    618,
+    1156,
+    "strength",
+    196543
+   ]
+  ],
+  "choices": [
+   [
+    12133,
+    79,
+    3953,
+    false
+   ],
+   [
+    17794,
+    286,
+    14512,
+    false
+   ],
+   [
+    88515,
+    560,
+    88488,
+    false
+   ]
+  ],
+  "oaths": []
+ },
+ "872019": {
+  "paths": {
+   "1": {
+    "reason": "power",
+    "source": {
+     "1331": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      1332,
+      "resolve_power",
+      "power"
+     ],
+     [
+      1333,
+      "ambition",
+      "power"
+     ],
+     [
+      3607,
+      "exaction",
+      "fear"
+     ],
+     [
+      5642,
+      "exaction",
+      "fear"
+     ],
+     [
+      9700,
+      "exaction",
+      "revenge"
+     ],
+     [
+      12115,
+      "exaction",
+      "fear"
+     ],
+     [
+      30952,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "322": {
+    "reason": "power",
+    "source": {
+     "1359": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      1360,
+      "resolve_power",
+      "power"
+     ],
+     [
+      1361,
+      "ambition",
+      "power"
+     ],
+     [
+      3610,
+      "exaction",
+      "revenge"
+     ],
+     [
+      7600,
+      "exaction",
+      "revenge"
+     ],
+     [
+      24987,
+      "exaction",
+      "revenge"
+     ],
+     [
+      33446,
+      "kill",
+      "hunt"
+     ],
+     [
+      44599,
+      "exaction",
+      "revenge"
+     ],
+     [
+      48175,
+      "exaction",
+      "fear"
+     ],
+     [
+      55277,
+      "exaction",
+      "revenge"
+     ],
+     [
+      59426,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "38": {
+    "reason": "power",
+    "source": {
+     "7881": "opportunity"
+    },
+    "kind": "changed",
+    "steps": [
+     [
+      7882,
+      "resolve_power",
+      "power"
+     ],
+     [
+      7883,
+      "ambition",
+      "power"
+     ],
+     [
+      12117,
+      "exaction",
+      "fear"
+     ],
+     [
+      26760,
+      "exaction",
+      "revenge"
+     ],
+     [
+      33712,
+      "exaction",
+      "fear"
+     ],
+     [
+      39905,
+      "power_end",
+      "age"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "10085": {
+    "killer": 21,
+    "victim": 206,
+    "answer": "trial",
+    "proof": [
+     10351
+    ],
+    "wrong": []
+   },
+   "41642": {
+    "killer": 440,
+    "victim": 237,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "50062": {
+    "killer": 161,
+    "victim": 499,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "86320": {
+    "killer": 255,
+    "victim": 128,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "89883": {
+    "killer": 60,
+    "victim": 715,
+    "answer": "trial",
+    "proof": [
+     89903,
+     90145
+    ],
+    "wrong": []
+   },
+   "114871": {
+    "killer": 779,
+    "victim": 737,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "115156": {
+    "killer": 279,
+    "victim": 684,
+    "answer": "trial",
+    "proof": [
+     115452
+    ],
+    "wrong": [
+     115381
+    ]
+   },
+   "124969": {
+    "killer": 1023,
+    "victim": 163,
+    "answer": "trial",
+    "proof": [
+     125033
+    ],
+    "wrong": [
+     125210
+    ]
+   }
+  },
+  "boss": [
+   [
+    7195,
+    38,
+    519,
+    "strength",
+    0
+   ],
+   [
+    10669,
+    234,
+    544,
+    "strength",
+    10661
+   ],
+   [
+    20034,
+    426,
+    523,
+    "strength",
+    20031
+   ],
+   [
+    21008,
+    347,
+    521,
+    "strength",
+    0
+   ],
+   [
+    21345,
+    165,
+    570,
+    "strength",
+    21341
+   ],
+   [
+    21658,
+    426,
+    533,
+    "strength",
+    21655
+   ],
+   [
+    29190,
+    474,
+    606,
+    "strength",
+    29187
+   ],
+   [
+    33446,
+    322,
+    502,
+    "snare",
+    33437
+   ],
+   [
+    39534,
+    137,
+    635,
+    "strength",
+    39529
+   ],
+   [
+    49308,
+    137,
+    559,
+    "strength",
+    49303
+   ],
+   [
+    50148,
+    99,
+    670,
+    "strength",
+    50140
+   ],
+   [
+    59298,
+    228,
+    730,
+    "strength",
+    59294
+   ],
+   [
+    67854,
+    535,
+    741,
+    "strength",
+    67848
+   ],
+   [
+    75460,
+    11,
+    752,
+    "strength",
+    0
+   ],
+   [
+    81094,
+    331,
+    776,
+    "strength",
+    81088
+   ],
+   [
+    85528,
+    331,
+    817,
+    "strength",
+    85522
+   ],
+   [
+    94547,
+    279,
+    792,
+    "strength",
+    94542
+   ],
+   [
+    111876,
+    83,
+    834,
+    "strength",
+    111859
+   ],
+   [
+    123316,
+    645,
+    921,
+    "strength",
+    123313
+   ],
+   [
+    126853,
+    569,
+    908,
+    "strength",
+    0
+   ],
+   [
+    132295,
+    662,
+    1048,
+    "strength",
+    132292
+   ],
+   [
+    141916,
+    285,
+    522,
+    "strength",
+    141913
+   ],
+   [
+    151374,
+    704,
+    844,
+    "strength",
+    151366
+   ]
+  ],
+  "choices": [
+   [
+    33439,
+    321,
+    26668,
+    true
+   ],
+   [
+    41694,
+    239,
+    41684,
+    false
+   ]
+  ],
+  "oaths": [
+   [
+    41110,
+    83,
+    167,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 17
+     }
+    }
+   ],
+   [
+    41146,
+    83,
+    366,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 17
+     }
+    }
+   ],
+   [
+    41379,
+    83,
+    280,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22,
+      "fear": 17
+     }
+    }
+   ],
+   [
+    42356,
+    83,
+    479,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 22
+     }
+    }
+   ],
+   [
+    99995,
+    558,
+    704,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ],
+   [
+    103288,
+    558,
+    60,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ]
+  ]
+ },
+ "872020": {
+  "paths": {
+   "84": {
+    "reason": "power",
+    "source": {
+     "27443": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      27444,
+      "resolve_power",
+      "power"
+     ],
+     [
+      27445,
+      "ambition",
+      "power"
+     ],
+     [
+      27473,
+      "exaction",
+      "fear"
+     ],
+     [
+      27713,
+      "capture",
+      "raid"
+     ],
+     [
+      27790,
+      "kill",
+      "raid"
+     ],
+     [
+      28008,
+      "capture",
+      "raid"
+     ],
+     [
+      29329,
+      "kill",
+      "raid"
+     ],
+     [
+      33434,
+      "exaction",
+      "revenge"
+     ],
+     [
+      35463,
+      "exaction",
+      "fear"
+     ],
+     [
+      39515,
+      "kill",
+      "raid"
+     ],
+     [
+      47167,
+      "exaction",
+      "revenge"
+     ],
+     [
+      48858,
+      "exaction",
+      "fear"
+     ],
+     [
+      54011,
+      "exaction",
+      "revenge"
+     ],
+     [
+      57270,
+      "kill",
+      "campaign"
+     ],
+     [
+      57273,
+      "kill",
+      "campaign"
+     ],
+     [
+      60592,
+      "exaction",
+      "revenge"
+     ],
+     [
+      66511,
+      "exaction",
+      "fear"
+     ],
+     [
+      66648,
+      "capture",
+      "raid"
+     ],
+     [
+      68798,
+      "exaction",
+      "fear"
+     ],
+     [
+      72688,
+      "exaction",
+      "fear"
+     ],
+     [
+      73114,
+      "capture",
+      "raid"
+     ],
+     [
+      73151,
+      "capture",
+      "raid"
+     ],
+     [
+      73166,
+      "kill",
+      "raid"
+     ],
+     [
+      73184,
+      "kill",
+      "raid"
+     ],
+     [
+      76690,
+      "exaction",
+      "revenge"
+     ],
+     [
+      78814,
+      "exaction",
+      "fear"
+     ],
+     [
+      82536,
+      "kill",
+      "raid"
+     ],
+     [
+      82893,
+      "exaction",
+      "revenge"
+     ],
+     [
+      87242,
+      "exaction",
+      "fear"
+     ],
+     [
+      91928,
+      "exaction",
+      "fear"
+     ],
+     [
+      92102,
+      "kill",
+      "aid"
+     ],
+     [
+      94186,
+      "exaction",
+      "fear"
+     ],
+     [
+      98631,
+      "exaction",
+      "revenge"
+     ],
+     [
+      102448,
+      "exaction",
+      "revenge"
+     ],
+     [
+      104261,
+      "exaction",
+      "fear"
+     ],
+     [
+      107206,
+      "exaction",
+      "revenge"
+     ],
+     [
+      108926,
+      "exaction",
+      "fear"
+     ],
+     [
+      111731,
+      "exaction",
+      "revenge"
+     ],
+     [
+      113591,
+      "exaction",
+      "fear"
+     ],
+     [
+      116599,
+      "exaction",
+      "revenge"
+     ],
+     [
+      118258,
+      "exaction",
+      "fear"
+     ],
+     [
+      118259,
+      "war_council",
+      "ready"
+     ],
+     [
+      118261,
+      "invasion",
+      "power"
+     ],
+     [
+      119704,
+      "exaction",
+      "fear"
+     ],
+     [
+      119711,
+      "occupation",
+      "conquest"
+     ],
+     [
+      120540,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "23": {
+    "reason": "grudge",
+    "source": {
+     "59023": "cause",
+     "68712": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      68713,
+      "resolve_power",
+      "grudge"
+     ],
+     [
+      68714,
+      "ambition",
+      "grudge"
+     ],
+     [
+      69150,
+      "kill",
+      "raid"
+     ],
+     [
+      69351,
+      "kill",
+      "raid"
+     ],
+     [
+      71306,
+      "kill",
+      "raid"
+     ],
+     [
+      72689,
+      "exaction",
+      "fear"
+     ],
+     [
+      82896,
+      "exaction",
+      "revenge"
+     ],
+     [
+      87243,
+      "exaction",
+      "revenge"
+     ],
+     [
+      88313,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "127": {
+    "reason": "power",
+    "source": {
+     "91813": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      91814,
+      "resolve_power",
+      "power"
+     ],
+     [
+      91815,
+      "ambition",
+      "power"
+     ],
+     [
+      91840,
+      "kill",
+      "campaign"
+     ],
+     [
+      91929,
+      "exaction",
+      "fear"
+     ],
+     [
+      92132,
+      "kill",
+      "raid"
+     ],
+     [
+      92157,
+      "capture",
+      "raid"
+     ],
+     [
+      94188,
+      "exaction",
+      "fear"
+     ],
+     [
+      94880,
+      "capture",
+      "raid"
+     ],
+     [
+      97998,
+      "capture",
+      "raid"
+     ],
+     [
+      98633,
+      "exaction",
+      "fear"
+     ],
+     [
+      104264,
+      "exaction",
+      "revenge"
+     ],
+     [
+      106834,
+      "capture",
+      "avenge"
+     ],
+     [
+      108073,
+      "power_end",
+      "age"
+     ]
+    ]
+   },
+   "911": {
+    "reason": "power",
+    "source": {
+     "65782": "opportunity"
+    },
+    "kind": "necromancer",
+    "steps": [
+     [
+      144285,
+      "resolve_power",
+      "power"
+     ],
+     [
+      144286,
+      "grave_plan",
+      "seek_army"
+     ],
+     [
+      146323,
+      "dark_lord",
+      "necromancer"
+     ],
+     [
+      146324,
+      "ambition",
+      "power"
+     ],
+     [
+      146325,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      146326,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      146327,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      146368,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      148693,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      148694,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      148695,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      148748,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      148756,
+      "exaction",
+      "fear"
+     ],
+     [
+      150457,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      150506,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      150625,
+      "capture",
+      "hunt"
+     ],
+     [
+      152288,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      154125,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      154131,
+      "exaction",
+      "revenge"
+     ],
+     [
+      155265,
+      "kill",
+      "aid"
+     ],
+     [
+      155271,
+      "capture",
+      "hunt"
+     ],
+     [
+      155828,
+      "dead_rise",
+      "necromancer"
+     ],
+     [
+      155883,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      155887,
+      "exaction",
+      "fear"
+     ],
+     [
+      157686,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      159462,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      160852,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      162770,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      164545,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      167970,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      169919,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      170008,
+      "exaction",
+      "revenge"
+     ],
+     [
+      172164,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      172172,
+      "exaction",
+      "fear"
+     ],
+     [
+      173872,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      175894,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      183734,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      183794,
+      "exaction",
+      "revenge"
+     ],
+     [
+      187594,
+      "raise_host",
+      "cemetery"
+     ],
+     [
+      188058,
+      "kill",
+      "aid"
+     ],
+     [
+      188061,
+      "capture",
+      "raid"
+     ]
+    ]
+   },
+   "772": {
+    "reason": "power",
+    "source": {
+     "169972": "opportunity"
+    },
+    "kind": "tyrant",
+    "steps": [
+     [
+      169973,
+      "resolve_power",
+      "power"
+     ],
+     [
+      169974,
+      "ambition",
+      "power"
+     ],
+     [
+      170010,
+      "exaction",
+      "fear"
+     ],
+     [
+      172173,
+      "exaction",
+      "fear"
+     ],
+     [
+      183796,
+      "exaction",
+      "revenge"
+     ],
+     [
+      185754,
+      "exaction",
+      "fear"
+     ],
+     [
+      187628,
+      "exaction",
+      "fear"
+     ]
+    ]
+   }
+  },
+  "kill": {
+   "9832": {
+    "killer": 61,
+    "victim": 218,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "12819": {
+    "killer": 61,
+    "victim": 391,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     13059
+    ]
+   },
+   "13062": {
+    "killer": 392,
+    "victim": 163,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "14709": {
+    "killer": 385,
+    "victim": 183,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "17974": {
+    "killer": 88,
+    "victim": 388,
+    "answer": "revenge",
+    "proof": [
+     20183
+    ],
+    "wrong": []
+   },
+   "21144": {
+    "killer": 484,
+    "victim": 184,
+    "answer": "revenge",
+    "proof": [
+     21164,
+     25653,
+     26040
+    ],
+    "wrong": []
+   },
+   "25239": {
+    "killer": 373,
+    "victim": 474,
+    "answer": "revenge",
+    "proof": [
+     25614,
+     29158
+    ],
+    "wrong": []
+   },
+   "25805": {
+    "killer": 3,
+    "victim": 88,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "26048": {
+    "killer": 3,
+    "victim": 484,
+    "answer": "trial",
+    "proof": [
+     26160
+    ],
+    "wrong": [
+     27013
+    ]
+   },
+   "31244": {
+    "killer": 23,
+    "victim": 328,
+    "answer": "trial",
+    "proof": [
+     31550
+    ],
+    "wrong": []
+   },
+   "31937": {
+    "killer": 348,
+    "victim": 230,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "33467": {
+    "killer": 102,
+    "victim": 48,
+    "answer": "trial",
+    "proof": [
+     33989,
+     34128,
+     34295
+    ],
+    "wrong": []
+   },
+   "39135": {
+    "killer": 102,
+    "victim": 10,
+    "answer": "trial",
+    "proof": [
+     39610
+    ],
+    "wrong": []
+   },
+   "68390": {
+    "killer": 152,
+    "victim": 347,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "97304": {
+    "killer": 684,
+    "victim": 602,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "134917": {
+    "killer": 775,
+    "victim": 676,
+    "answer": "revenge",
+    "proof": [
+     134958,
+     136875,
+     139174,
+     140117,
+     140378
+    ],
+    "wrong": []
+   },
+   "135311": {
+    "killer": 702,
+    "victim": 665,
+    "answer": "revenge",
+    "proof": [
+     136683
+    ],
+    "wrong": []
+   },
+   "136692": {
+    "killer": 580,
+    "victim": 702,
+    "answer": "none",
+    "proof": [],
+    "wrong": [
+     140911
+    ]
+   },
+   "137288": {
+    "killer": 697,
+    "victim": 580,
+    "answer": "revenge",
+    "proof": [
+     137756,
+     141257,
+     144047
+    ],
+    "wrong": []
+   },
+   "140389": {
+    "killer": 767,
+    "victim": 956,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   },
+   "187741": {
+    "killer": 842,
+    "victim": 843,
+    "answer": "none",
+    "proof": [],
+    "wrong": []
+   }
+  },
+  "boss": [
+   [
+    1622,
+    269,
+    519,
+    "strength",
+    1613
+   ],
+   [
+    5703,
+    269,
+    521,
+    "strength",
+    5698
+   ],
+   [
+    8153,
+    118,
+    522,
+    "strength",
+    8146
+   ],
+   [
+    12614,
+    286,
+    540,
+    "strength",
+    12610
+   ],
+   [
+    16800,
+    184,
+    530,
+    "strength",
+    16795
+   ],
+   [
+    20156,
+    223,
+    556,
+    "snare",
+    20153
+   ],
+   [
+    33735,
+    202,
+    617,
+    "strength",
+    33731
+   ],
+   [
+    52773,
+    134,
+    578,
+    "strength",
+    52770
+   ],
+   [
+    68418,
+    576,
+    747,
+    "strength",
+    68411
+   ],
+   [
+    73181,
+    613,
+    593,
+    "strength",
+    0
+   ],
+   [
+    73293,
+    144,
+    571,
+    "strength",
+    73288
+   ],
+   [
+    73650,
+    55,
+    680,
+    "strength",
+    73647
+   ],
+   [
+    90556,
+    268,
+    795,
+    "strength",
+    90549
+   ],
+   [
+    96205,
+    204,
+    547,
+    "strength",
+    96202
+   ],
+   [
+    97273,
+    428,
+    817,
+    "strength",
+    97269
+   ],
+   [
+    114010,
+    104,
+    920,
+    "strength",
+    114007
+   ],
+   [
+    118629,
+    731,
+    867,
+    "snare",
+    118622
+   ],
+   [
+    119346,
+    731,
+    976,
+    "snare",
+    119340
+   ],
+   [
+    135142,
+    675,
+    1022,
+    "strength",
+    135139
+   ],
+   [
+    137162,
+    675,
+    999,
+    "strength",
+    137156
+   ],
+   [
+    156127,
+    730,
+    641,
+    "strength",
+    0
+   ],
+   [
+    168649,
+    751,
+    796,
+    "strength",
+    168645
+   ],
+   [
+    180475,
+    751,
+    1244,
+    "strength",
+    180472
+   ],
+   [
+    181984,
+    905,
+    1159,
+    "strength",
+    181981
+   ],
+   [
+    182096,
+    905,
+    1225,
+    "strength",
+    182093
+   ],
+   [
+    183633,
+    1029,
+    1182,
+    "strength",
+    0
+   ],
+   [
+    188058,
+    911,
+    1253,
+    "strength",
+    0
+   ]
+  ],
+  "choices": [
+   [
+    26230,
+    481,
+    26090,
+    true
+   ],
+   [
+    26933,
+    481,
+    26090,
+    true
+   ],
+   [
+    90548,
+    268,
+    73141,
+    true
+   ],
+   [
+    144489,
+    572,
+    137510,
+    false
+   ]
+  ],
+  "oaths": [
+   [
+    147535,
+    563,
+    911,
+    "mercy",
+    {
+     "scores": {
+      "mercy": 21
+     }
+    }
+   ]
+  ]
+ }
+}

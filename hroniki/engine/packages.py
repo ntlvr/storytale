@@ -72,7 +72,7 @@ def create(key, seed=1, *, modules=None, years=None, without=()):
     data = manifest(key)
     if years is not None and (not isinstance(years, int) or years < 1):
         raise ValueError("Продолжительность должна быть положительным числом лет")
-    unknown = set(without) - set(data.get("optional_entities", ())) - set(data.get("optional_rules", ()))
+    unknown = set(without) - set(data.get("optional_entities", ()))
     if unknown:
         raise ValueError(f"Нельзя отключить в этом пакете {sorted(unknown)}")
     data["without"] = tuple(sorted(set(without)))

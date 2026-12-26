@@ -34,12 +34,12 @@ def main():
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--years", type=int)
     parser.add_argument("--modules", nargs="*", help="Явный набор модулей вместо стандартного")
-    parser.add_argument("--without", nargs="+", default=[], help="Отключаемые сущности и правила пакета")
+    parser.add_argument("--without", nargs="+", default=[], help="Отключаемые сущности пакета")
     args = parser.parse_args()
     if not args.package:
         for key in catalog():
             data = manifest(key)
-            print(key, data["title"], "· доступны", list(data["modules"]), "· включены", data["default_modules"], "· можно отключить", data.get("optional_entities", []) + data.get("optional_rules", []))
+            print(key, data["title"], "· доступны", list(data["modules"]), "· включены", data["default_modules"], "· можно отключить", data.get("optional_entities", []))
         return
     try:
         session = create(args.package, args.seed, modules=args.modules, years=args.years, without=args.without)
