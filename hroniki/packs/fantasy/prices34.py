@@ -8,17 +8,18 @@ class Prices:
         self.service34={}
         super().__init__(*a,**kw)
 
-    def price34(self,x,a,close):
-        vow=self.log[a.vow]
+    def price34(self,x,a,close,organ=None):
+        vow=self.log[a.vow] if a else None
+        wish=a.key if a else None
         scars=self.scars.get(x.id,{})
         trade=x.career.trade
         team=self.companions(x)
         # Дьявол берёт то, чем проситель рассчитывает добиться своего.
         # Вторая цена нужна при уже уплаченной первой.
         options=[]
-        if close and a.key in ('save','avenge') and (x.id,vow.c) not in self.excluded:
+        if close and wish in ('save','avenge') and (x.id,vow.c) not in self.excluded:
             options.append('memory')
-        if a.key=='revolt':
+        if wish=='revolt':
             if team or x.service or x.odd=='crowd':
                 options.append('shadow')
             if x.friends and x.charm>=x.leadership:
@@ -27,7 +28,20 @@ class Prices:
         else:
             if trade in ('magic','necromancy') and self.can_work(x):
                 options.append('magic')
-            if a.key=='hunt':
+            if organ and not a:
+                # Без обета цена бьёт по страху просителя или его ремеслу.
+                if x.fear=='death' and organ in ('spider','troll','firebird'):
+                    options.append('fear')
+                if trade in ('medicine','food'):options.append('smell')
+                if trade in ('hunting','scout'):options.append('eye')
+                if trade=='song':options.append('voice')
+                if trade=='guard':options.append('hearing')
+                if trade=='letters':options.append('sight')
+                if trade in ('forging','mining','timber'):options.append('hand')
+                if team:options.append('shadow')
+                if self.qualified(x) and x.career.rank>=50:options.append('craft')
+                options.append('sleep')
+            if wish=='hunt':
                 if trade in ('hunting','scout'):options.append('eye')
                 if trade in ('guard','song'):options.append('hearing')
                 if trade in ('medicine','food') and self.log[a.vow].b in self.habits30:
@@ -38,12 +52,13 @@ class Prices:
                 if self.qualified(x) and x.career.rank>=50:options.append('craft')
                 if x.fear=='death' and x.traits[0]<5:options.append('fear')
             if team:options.append('shadow')
-            if a.failures>1:options.append('sleep')
+            if a and a.failures>1:options.append('sleep')
             if trade in ('forging','mining','timber'):options.append('hand')
-            if vow.b and not self.local(self.p[vow.b],x.home):options.append('leg')
+            if vow and vow.b and not self.local(self.p[vow.b],x.home):options.append('leg')
             options.extend(('sight','hand','sleep'))
         return next((k for k in options if k not in scars and
-                     not (k=='eye' and 'sight' in scars)),None)
+                     not (k=='eye' and 'sight' in scars) and
+                     not (organ=='basilisk' and k in ('eye','sight'))),None)
 
     def snapshot(self,x,killer=0,death=0):
         past=super().snapshot(x,killer,death)

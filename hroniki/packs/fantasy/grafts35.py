@@ -49,13 +49,18 @@ class Grafts:
             available.append(self.devil)
         return available
 
-    def candidate35(self, x, organ, surgeon):
+    def patient35(self, x, organ):
         if organ.kind == 'hoard' and self.p[self.wyrm].alive:
             return False
         if (x.beast or not self.adult(x) or x.id in self.grafts or x.id in self.morphs
                 or not self.local(x, x.home) or not self.service_ready(x.id)
-                or x.id in self.stone or x.id == surgeon.id or self.guarding(x)
+                or x.id in self.stone or self.guarding(x)
                 or x.id in self.promised or self.commanding23(x.id)):
+            return False
+        return True
+
+    def candidate35(self, x, organ, surgeon):
+        if x.id == surgeon.id or not self.patient35(x, organ):
             return False
         if surgeon is self.devil:
             # Без смеха нельзя расплатиться второй раз. Обещанное уже занято.
@@ -83,7 +88,7 @@ class Grafts:
             accept=accept, **extra)
         return accept
 
-    def _graft(self, o, healer):
+    def _graft(self, o, healer, *, arrival=0):
         x = self.p[o.owner]
         if (o.used or self._fresh.get(o.id) is not o or x.beast or x.career.rank < 10
                 or not self._surgeon(healer) or not self.candidate35(x, o, healer)):
@@ -98,7 +103,7 @@ class Grafts:
         devil = healer is self.devil
         n = o.used = self._organ_event(o, 'organ_graft', x.id, healer.id, why='power',
             refs=because((0 if devil else healer.career.last, 'practice'),
-                         (choice, 'consent'), (a.vow if a else 0, 'vow')),
+                         (choice, 'consent'), (a.vow if a else 0, 'vow'), (arrival, 'arrival')),
             rank=terms['rank'], surgeon=terms['surgeon'], price=terms['price'],
             risk=terms['risk'], roll=roll, outcome=outcome, cost=None)
         self._fresh.pop(o.id)
@@ -108,6 +113,9 @@ class Grafts:
         if devil:
             healer.wake = self.day + YEAR
             price = self.maim(x, n, terms['price'])
+            if self.stage >= 36:
+                self.offered.add(x.id)
+                self.log[price].delta.update(person=terms['person'])
             if a:
                 a.history.append(price)
         if outcome == 'death':

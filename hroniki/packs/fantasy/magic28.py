@@ -25,6 +25,17 @@ class Magic:
         self.last_hex={}
         super().__init__(seed,**kw)
 
+    def offer_price(self,x,target,ward,wish,refs,price,due):
+        ask=self.record('ask_desire',x.id,target,ward,why=wish,refs=refs)
+        return self.record('offer_price',self.devil.id,x.id,ward,why=price,
+            refs={ask:'wish'},price_name=LOSSES[price].price,
+            person=ward if price=='memory' else 0,due=due)
+
+    def price_cost(self,x,price):
+        return {'voice':12,'hand':16,'sight':20,'leg':14,'memory':10+x.values['family']//5,
+                'sleep':14,'magic':20,'eye':12,'hearing':14,'craft':18,'fear':14,'shadow':16,
+                'smell':12,'laugh':12}[price]
+
     def tempt(self,x,a):
         wish=self.log[a.vow]
         target,ward=wish.b,wish.c
@@ -46,13 +57,9 @@ class Magic:
         # Сила в течение года осталась прежней. Воля, предыдущие неудачи,
         # привязанность и названная потеря влияют только на согласие.
         name=LOSSES[price].price
-        ask=self.record('ask_desire',x.id,target,ward,why=a.key,refs={a.vow:'vow'})
-        terms=self.record('offer_price',self.devil.id,x.id,ward,why=price,
-            refs={ask:'wish'},price_name=name,person=ward if price=='memory' else 0,due=self.day+YEAR)
+        terms=self.offer_price(x,target,ward,a.key,{a.vow:'vow'},price,self.day+YEAR)
         urgency=a.intensity+8*a.failures+3*x.traits[0]+x.traits[3]
-        cost={'voice':12,'hand':16,'sight':20,'leg':14,'memory':10+x.values['family']//5,
-              'sleep':14,'magic':20,'eye':12,'hearing':14,'craft':18,'fear':14,'shadow':16,
-              'smell':12,'laugh':12}[price]
+        cost=self.price_cost(x,price)
         resistance=79+x.values['freedom']//5+cost
         accept=urgency>resistance
         choice={}

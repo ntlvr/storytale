@@ -160,8 +160,9 @@ class AnatomyMixin:
                 and i not in seller.enemies and seller.id not in self.p[i].enemies]
         experts=sorted((x for x in people if self._organ_expert(x)),
                        key=lambda x:-x.career.rank)
-        surgeons=experts if self.stage<35 else self.surgeons35(experts)
-        if not experts and not surgeons:
+        surgeons=(self.masters36() if self.stage>=36 else
+                  self.surgeons35(experts) if self.stage>=35 else experts)
+        if not experts and not surgeons and self.stage<36:
             return
         reserve=GIFTS[o.kind].reserve*self.d.JOB_PAY
         unprotected=self.wards.get(loc,(0,))[0]<=self.t
@@ -169,13 +170,17 @@ class AnatomyMixin:
         uses=[]
         for x in people:
             # Лекарь может приготовить зелье сам. Пересадку делает другой мастер.
-            healer=next((h for h in surgeons if h!=x and self._surgeon(h) and h.id not in x.enemies
-                         and x.id not in h.enemies),None)
+            fare=0
+            if self.stage>=36:
+                healer,fare=self.find_master(x,o,surgeons,reserve)
+            else:
+                healer=next((h for h in surgeons if h!=x and self._surgeon(h) and h.id not in x.enemies
+                             and x.id not in h.enemies),None)
             brew=(60+x.values['justice']//2+len(people)+50*wounded
                   if unprotected and x in experts else 0)
             graft=0
             if (healer and x.career.rank>=10 and x.id not in self.grafts
-                    and (self.stage<35 or self.candidate35(x,o,healer))):
+                    and (self.stage!=35 or self.candidate35(x,o,healer))):
                 graft=(20+x.values['immortality']//2+x.values['adventure']//2
                        +30*bool(x.hero.rank)+45*bool(self._organ_intent(x,o.kind))
                        +35*bool(o.kind=='troll' and self._recent_wound(x))
@@ -186,7 +191,7 @@ class AnatomyMixin:
             if x.id==seller.id:
                 limit=reserve*value//100
             else:
-                limit=min(self.budget(x),reserve*value//95)
+                limit=min(self.budget(x)-(fare if graft>brew else 0),reserve*value//95)
                 if limit<reserve:
                     continue
             uses.append((limit,x.id,brew>=graft,healer))
@@ -206,6 +211,9 @@ class AnatomyMixin:
             o.owner,o.last=buyer,n
         if brew:
             done=self._brew(o)
+        elif self.stage>=36 and healer is not self.devil and healer.home!=x.home:
+            self.visit_master(x,o,healer)
+            return
         else:
             done=self._graft(o,healer)
         if done:

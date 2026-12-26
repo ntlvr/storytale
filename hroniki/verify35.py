@@ -11,8 +11,8 @@ from witness27 import inspect_world
 from witness32 import observe
 
 
-def check(seed):
-    w = world(seed, 100, 35)
+def check(seed, stage=35, inspect=None):
+    w = world(seed, 100, stage)
     observe(w)
     w.run()
     row = {}
@@ -53,7 +53,10 @@ def check(seed):
             work=sum(z.kind=='work' and z.a==i for z in after),
             peril=sum(z.kind=='peril' and z.a==i for z in after),
             hunt=sum(z.kind=='kill' and z.b==i for z in after)))
-    return (seed, digest(w), len(w.log)-1), rows
+    identity = seed, digest(w), len(w.log)-1
+    if inspect:
+        return identity, rows, inspect(w, rows)
+    return identity, rows
 
 
 if __name__ == '__main__':
