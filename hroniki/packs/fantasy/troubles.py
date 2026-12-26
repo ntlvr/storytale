@@ -68,7 +68,7 @@ class TroubleMixin:
 
     def choose_loss(self,x,source):
         used=set(self.scars.get(x.id,()))
-        if self.stage>=26 and self.profession(x)=='novice':
+        if self.profession(x)=='novice':
             used.add('craft')
         if 'sight' in used:
             used.add('eye')
@@ -135,10 +135,8 @@ class TroubleMixin:
                         and 'trouble' in self.log[i].delta),None)
         if inherited:
             key=e.delta['trouble']=inherited
-        elif getattr(self,'stage',0)>=38:
-            key=self.curse38(x,e)
         else:
-            key=self.curse_for(x) if self.stage>=28 else self.harm_r.choice(self.pool)
+            key=self.curse38(x,e)
         n=super()._mark(x,kind,y,source,trouble=key,**data)
         self.afflicted.add(x.id)
         self.awarded[key]+=1
@@ -193,7 +191,7 @@ class TroubleMixin:
             if self.budget(x)>=amount:
                 x.spend(amount)
                 purchase=act(item=arg,paid=amount)
-                if getattr(self,'stage',0)>=38 and arg=='chain':
+                if arg=='chain':
                     x.chain38=purchase
             else:
                 self.hold(x,n,'delay',cause)
@@ -203,9 +201,8 @@ class TroubleMixin:
                 x.spend(amount)
                 x.turnips=getattr(x,'turnips',0)+amount
                 m=act(amount=amount,decision=False)
-                if getattr(self,'stage',0)>=38:
-                    x.turnip_source38=m
-                if x.food and getattr(self,'stage',0)>=38:
+                x.turnip_source38=m
+                if x.food:
                     self.eat_turnip38(x)
                 elif x.food:
                     x.food=0
@@ -255,7 +252,7 @@ class TroubleMixin:
             friends=[j for j in x.friends if self.p[j].alive]
             nearby=[z.id for z in self.peers(x) if self.adult(z)]
             group=list(dict.fromkeys(family+friends+nearby))
-            if self.stage>=27 and op!='forget':
+            if op!='forget':
                 group=[j for j in group if self.together(x,self.p[j])]
             if arg=='family':
                 group=family
@@ -376,7 +373,7 @@ class TroubleMixin:
                 self.beast_nights[i]=(x.beast,x.skills[:],dict(x.known))
                 x.beast='wolf'
                 x.skills[0]+=8
-                if getattr(self,'stage',0)>=38 and self.chain_holds38(x,n):
+                if self.chain_holds38(x,n):
                     return
                 z=next(iter(self.peers(x)),None)
                 if z:
@@ -503,7 +500,7 @@ class TroubleMixin:
         for i,n in batch:
             x=self.p[i]
             if x.alive and any(m==n for m,_ in self.active_harms(i)):
-                if getattr(self,'stage',0)>=38 and i in self.stone:
+                if i in self.stone:
                     self.pending_harm.append((i,n))
                     continue
                 self.pulse(x,n,'start')
@@ -728,10 +725,8 @@ class TroubleMixin:
         judge=self.court_officer(x,y) if hasattr(self,'court_officer') else self.g[x.clan].ruler
         if self.ban(i,'trial') or not judge or judge in (i,j):
             scores.pop('court')
-        if self.stage>=27:
-            self.mercy_scores(x,y,scores)
-        if self.stage>=34:
-            self.mercy_memory(x,y,scores,n)
+        self.mercy_scores(x,y,scores)
+        self.mercy_memory(x,y,scores,n)
         choice=max(scores,key=scores.get)
         m=self.record('judgement',i,j,g.c,why=choice,refs=because((n,'result'),(friends,'bond'),
             (g.start,'motive')),scores=scores,kin=close,debt=debt,former_friend=j in x.friends or i in y.friends)

@@ -272,8 +272,6 @@ class HeroMixin:
     def options(self,x,g,near):
         for score,act,b,goal in super().options(x,g,near):
             if x.hero.oath and act in ('rob','betray','avenge') and not self.p[b].beast:
-                if self.stage < 27:
-                    continue
                 # Размышление ещё не проступок. Решение будет при самом действии.
                 score -= self.oath_restraint(x,act)
             if self.hero_path(x)=='hunter' and act=='hunt':
@@ -283,7 +281,7 @@ class HeroMixin:
             yield score,act,b,goal
 
     def kill_or_save(self,x,y,n,why):
-        if x.hero.oath and not y.beast and y.alive and (self.stage<27 or self.keep_oath(x,y,n,why)):
+        if x.hero.oath and not y.beast and y.alive and (self.keep_oath(x,y,n,why)):
             m=self._hero_note(x,'hero_oath','spare',y.id,source=n,spared=y.id)
             self.log[m].refs[x.hero.oath]='promise'
             y.hurt=m
@@ -293,15 +291,7 @@ class HeroMixin:
 
     def tribute(self,x):
         super().tribute(x)
-        if getattr(self,'stage',0)>=32 or x.hero.quirk!='lavish' or not x.money:
-            return
-        candidates=[self.p[i] for i in self.targets(x.home)]
-        if len(candidates)<2:
-            return
-        y=min(candidates,key=lambda z:z.money)
-        amount=max(1,x.money*3//4)
-        n=self._hero_note(x,'hero_quirk','lavish',y.id,source=self.dangers[x.id].last,paid=amount)
-        self._move_cash(x,y,n,amount)
+        return
 
     def wilderness(self,workers):
         ogre=self.fairy_ogre
@@ -393,15 +383,12 @@ def audit_heroes(w):
             last[e.a]=d['rank']
         if e.why=='lavish':
             assert d['paid']==d['before'][0]-d['after'][0]==d['after'][1]-d['before'][1]>0
-    if w.stage>=26:
-        assert not last
-        for x in w.p.values():
-            if not x.beast:
-                path=w.profession(x)
-                assert x.hero.path==(path if path in PATHS else '')
-                assert x.hero.oath==0 or path=='paladin' and w.log[x.hero.oath].kind=='hero_oath'
-                if x.hero.rank==3:
-                    proof=w.log[x.career.dragon]
-                    assert proof.kind=='kill' and proof.a==x.id and w.p[proof.b].beast=='hoard'
-    else:
-        assert all(x.hero.rank==last.get(i,0) for i,x in w.p.items())
+    assert not last
+    for x in w.p.values():
+        if not x.beast:
+            path=w.profession(x)
+            assert x.hero.path==(path if path in PATHS else '')
+            assert x.hero.oath==0 or path=='paladin' and w.log[x.hero.oath].kind=='hero_oath'
+            if x.hero.rank==3:
+                proof=w.log[x.career.dragon]
+                assert proof.kind=='kill' and proof.a==x.id and w.p[proof.b].beast=='hoard'

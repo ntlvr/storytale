@@ -66,7 +66,7 @@ class Expedition(LifeWorld):
             if a.key=='master' and (z.career.trade!=x.career.trade or z.career.rank<=x.career.rank):
                 continue
             fit=self.strength(z) if danger else z.career.rank/5
-            if self.stage>=34 and self.debt34(i,x.id):
+            if self.debt34(i,x.id):
                 fit+=z.traits[1]
             eligible.append((fit+10*(i in self.kin(x))+7*(i in x.friends),i))
         days=0
@@ -90,7 +90,7 @@ class Expedition(LifeWorld):
             bond=('family' if x.id in kin else 'debt' if x.id in z.debts else
                   'rescue' if a.key=='save' and a.goal.c in kin else
                   'friend' if x.id in z.friends and z.traits[1]>=7 else '')
-            if self.stage>=34 and not bond and self.debt34(z.id,x.id):
+            if not bond and self.debt34(z.id,x.id):
                 bond='debt'
             volunteer=bool(danger and bond and self.budget(z)>=terms['food'])
             fee=0 if volunteer else quote
@@ -295,7 +295,7 @@ class Expedition(LifeWorld):
                             bins=self.stores if hasattr(self,'settle_harvest') else self.meals
                             bins[z.home]+=2
                             self.step_of(a,'donate',i,paid=cost,food=2,refs={m.join:'company'},
-                                         **({'loc':z.home} if self.stage>=10 else {}))
+                                         **({'loc':z.home}))
             elif a.goal and a.goal.b and self.p[a.goal.b].alive and not a.goal.end:
                 y=self.p[a.goal.b]
                 loc=self.informed_destination(x,y,a.goal)

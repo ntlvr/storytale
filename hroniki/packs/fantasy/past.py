@@ -396,7 +396,7 @@ class PastMixin:
 
     def burial_request(self,z):
         owner=self.p[z.owner]
-        if not self.local(owner,z.site) or not z.shifts and not (self.stage>=34 and z.body in self.service34):
+        if not self.local(owner,z.site) or not z.shifts and not (z.body in self.service34):
             return
         p=self.imprints[z.source]
         i=z.body
@@ -486,9 +486,9 @@ class PastMixin:
                 continue
             if form=='hex' and hasattr(self,'bound_hex') and self.bound_hex(source):
                 continue
-            if self.stage>=28 and form=='hex' and not self.can_lift(i,source):
+            if form=='hex' and not self.can_lift(i,source):
                 continue
-            if self.stage>=39 and form=='hex':
+            if form=='hex':
                 if self.treat39(x,source,visitor,n):
                     self.mourners.add(key)
                     return

@@ -46,14 +46,8 @@ class Folkways(Kinship):
 
     def options(self,x,g,near):
         # В старых мирах сама корона отвращала от любых переговоров.
-        if getattr(self,'stage',0)>=38:
-            yield from super().options(x,g,near)
-            return
-        for score,act,b,goal in super().options(x,g,near):
-            if (x.id in self.tin or self.ruler(x.id)) and act in ('study','ransom','trade','bribe','ask'):
-                # В короне переговоры кажутся пустой тратой времени.
-                score-=42
-            yield score,act,b,goal
+        yield from super().options(x,g,near)
+        return
 
     def send(self,msg,delay=0,reason='notice'):
         speaker=self.p.get(msg.speaker)
@@ -77,8 +71,6 @@ class Folkways(Kinship):
             if (x.taboo=='heir' and x.id not in self.pretenders and not self.ruler(x.id)
                     and self.fables.random()<.12):
                 self.claim_birthright(x)
-            if getattr(self,'stage',0)<38 and (self.ruler(x.id) or x.id in self.tin):
-                self.fool_purchase(x)
 
     def claim_birthright(self,x):
         king=self.g[x.clan].ruler
@@ -98,39 +90,13 @@ class Folkways(Kinship):
     def wilderness(self,workers):
         # Притязание на престол не выражает согласия отдать джинну все деньги.
         # Остаются обычные сделки при увечье и пленении близкого.
-        if getattr(self,'stage',0)>=38:
-            return super().wilderness(workers)
-        for i in self.wild:
-            genie=self.p[i]
-            if genie.beast!='spirit' or not genie.alive or genie.wake>self.t or not self.present(i):
-                continue
-            client=next((x for x in workers if x.id in self.pretenders and self.present(x.id)
-                         and x.id not in self.tin and not self.ruler(x.id) and x.money>=self.d.JOB_PAY
-                         and (self.genie_client32(x,genie) if hasattr(self,'genie_client32')
-                              else self.distance(x,genie.home)<=2)),None)
-            if client and self.fables.random()<.42:
-                self.literal_wish(client,genie)
-                genie.wake=self.t+12
-        super().wilderness(workers)
+        return super().wilderness(workers)
 
     def literal_wish(self,x,genie):
-        if getattr(self,'stage',0)>=38:
-            return
-        price=x.money
-        wish=self.tale('wish_crown',x.id,genie.id,paid=price)
-        self._move_cash(x,genie,wish,price)
-        self.tin[x.id]=self.tale('tin_crown',x.id,genie.id,source=wish)
-        return self.tin[x.id]
+        return
 
     def fool_purchase(self,x):
-        if getattr(self,'stage',0)>=38 or x.id in self.bloopers or x.money<3*self.d.JOB_PAY:
-            return
-        seller=next((self.p[i] for i in self.targets(x.home) if i!=x.id and self.adult(self.p[i])),None)
-        if seller:
-            self.bloopers.add(x.id)
-            price=3*self.d.JOB_PAY
-            n=self.tale('turnip',x.id,seller.id,source=self.tin.get(x.id) or x.reign,paid=price)
-            self._move_cash(x,seller,n,price)
+        return
 
     def undertake(self,x,y,g,act,b,refs):
         if (act in VIOLENT and act!='escape' and x.taboo=='alone' and y and x.home!=y.home

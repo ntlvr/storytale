@@ -115,17 +115,7 @@ class EpicMixin:
             return
         before=len(self.log)
         super().tribute(x)
-        if getattr(self,'stage',0)>=32:
-            return
-        tribute=next((e for e in self.log[before:] if e.kind=='peril' and e.why=='tribute'),None)
-        if tribute and not self.guarding(x):
-            ids=[i for i in self.targets(x.home) if self.t-self.p[i].born>=64 and not self.ruler(i)
-                 and not self.guarding(self.p[i])]
-            if ids:
-                victim=min(ids,key=lambda i:self.p[i].money)
-                n=self.record('blood_demand',x.id,victim,why='tribute',refs={tribute.id:'origin'},place=x.home)
-                m=self.record('capture',x.id,victim,why='tribute',refs={n:'cause'},prisoner=victim)
-                self.captive(x,self.p[victim],m)
+        return
 
     def crossing(self,a,b,mode,y=None):
         if a in self.bridges and self.lairs.get(a) and self.p[self.lairs[a]].beast=='troll':
@@ -144,7 +134,7 @@ class EpicMixin:
                         if j not in getattr(self,'spent_graves',()):
                             self.fallen[i]=j
             elif (e.kind=='vault_open' and self.devil
-                  and (getattr(self,'stage',0)<32 or self.devil.alive)
+                  and (self.devil.alive)
                   and self.saga.randrange(3)!=0 and e.loc not in self.protected):
                 self.portals[e.loc]=self.record('gate_open',e.a,why='seal',loc=e.loc,
                     refs={j:'origin'},ruin=e.loc,artifact=e.delta['artifact'])
@@ -163,35 +153,21 @@ class EpicMixin:
             self.curses[loc]=m
 
     def _epic_year(self):
-        if self.stage>=27:
-            self.claim_command()
-        elif not self.lord and len(self.fallen)>=3 and self.day>=self.next_lord:
-            choices=[x for x in self.p.values() if not x.beast and x.alive and not x.prisoner
-                     and self.t-x.born>=72 and x.id not in self.current and self.present(x.id)
-                     and not self.ruler(x.id) and (self.lord_candidate(x) if self.stage>=26
-                         else x.career.trade=='magic')]
-            if choices:
-                mage=max(choices,key=lambda x:(getattr(getattr(x,'hero',None),'path','')=='necromancer',
-                                               x.values['authority']+x.career.rank+x.traits[3]))
-                self.lord=mage.id
-                first=self.local_fallen(mage)[0] if self.stage>=26 else next(iter(self.fallen))
-                self.dark_origin=self.record('dark_lord',mage.id,first,why='necromancer',
-                                             refs={self.fallen[first]:'dead'},place=mage.home)
+        self.claim_command()
         if self.lord:
             x=self.p[self.lord]
             if x.alive and not x.prisoner and self.present(x.id):
-                fallen=self.local_fallen(x) if self.stage>=26 else list(self.fallen)
+                fallen=self.local_fallen(x)
                 for i in fallen[:3]:
-                    if (self.stage<23 and len(self.legion)>=24) or (self.stage>=23 and not self.can_bind_named(x)):
+                    if (not self.can_bind_named(x)):
                         break
                     grave=self.fallen.pop(i)
                     if i in self.saved_souls or grave in getattr(self,'spent_graves',()):
                         continue
-                    if self.stage>=11:
-                        if i in self.souls:
-                            continue
-                        self.spent_graves.add(grave)
-                        self.burials[self.log[grave].loc].pop(i,None)
+                    if i in self.souls:
+                        continue
+                    self.spent_graves.add(grave)
+                    self.burials[self.log[grave].loc].pop(i,None)
                     self.legion[i]=self.record('dead_rise',x.id,i,why='necromancer',
                         refs={grave:'dead',self.dark_origin:'origin'},army=len(self.legion)+1)
                 if self.legion:
@@ -316,7 +292,7 @@ class EpicMixin:
         return self._pledge_epic(x,source,Feat(key,site,target,n))
 
     def _pledge_epic(self,x,source,t):
-        if self.stage>=27 and t.kind=='necromancer':
+        if t.kind=='necromancer':
             x,source=self.personal_turn(x,self.p[t.target],t.site,source,epic=True)
             if not x:
                 return False
@@ -456,7 +432,7 @@ class EpicMixin:
                 return self._epic_result(a,False,'blocked')
             for i in list(self.targets(x.home)):
                 z=self.p[i]
-                if ((self.stage>=21 and z.beast) or not z.simple or i in self.captain or i in self.current or self.ruler(i)
+                if ((z.beast) or not z.simple or i in self.captain or i in self.current or self.ruler(i)
                        or self.t-z.born<60 or self.guarding(z)):
                     continue
                 if self.depart(z,dest,'return',refs={t.action:'rescue'}):
@@ -478,7 +454,7 @@ class EpicMixin:
         team=[self.p[i] for i in self.teams[x.id] if self.can_help(self.p[i],x)
               and self.p[i].alive and not self.p[i].prisoner]
         skill=self.strength(x)+sum(self.strength(z)*.5 for z in team)
-        skill+=self.professional_help(x,key) if self.stage>=26 else max(x.career.rank//12,x.values['knowledge']//14)
+        skill+=self.professional_help(x,key)
         chance=min(94,max(15,65+int(3*(skill-DIFFICULTY[key]))))
         roll=self.saga.randrange(100)
         ordeal=self.step_of(a,'ash_trial',feat=key,roll=roll,chance=chance,success=roll<chance,
@@ -519,8 +495,7 @@ class EpicMixin:
             i=t.target
             m=self.step_of(a,'soul_return',i,refs={t.source:'dead'},feat=key)
             self.saved_souls[i]=self.ashes[x.id]=m
-            if self.stage>=11:
-                self.release_body(i,m,'soul')
+            self.release_body(i,m,'soul')
             self.souls.pop(i,None)
             self.legion.pop(i,None)
             self.fallen.pop(i,None)
@@ -538,10 +513,10 @@ class EpicMixin:
                 self.curses.pop(loc,None)
             for i,j in list(self.hexes.items()):
                 if self.p[i].home in region and self.p[i].alive:
-                    if self.stage>=28 and not self.cleanse_region(i,j):
+                    if not self.cleanse_region(i,j):
                         continue
                     self.hexes.pop(i)
-                    self._mark(self.p[i],'cleanse',x.id,j,paid=0,refs={n:'feat' if self.stage>=28 else 'cause'})
+                    self._mark(self.p[i],'cleanse',x.id,j,paid=0,refs={n:'feat'})
                     count+=1
         elif key=='bridge':
             self.bridges[t.site]=self.step_of(a,'bridge_open',place=t.site)

@@ -160,14 +160,11 @@ class LifeWorld(GuildWorld):
             e=self.log[n]
             if e.kind=='practice' and e.delta['rank']<80:
                 self.consider(self.p[e.a],'master',n,27)
-            if e.kind=='hunger' and self.stage>=10:
+            if e.kind=='hunger':
                 self.respond_to_hunger(e)
             elif e.kind=='hunger':
                 for i in e.affected:
                     self.consider(self.p[i],'grain',n,28)
-            if e.kind in ('plague','treat') and self.stage<10:
-                for i in e.affected or [e.b]:
-                    self.consider(self.p[i],'grain',n,14)
             if e.kind=='need' and e.why=='ruin':
                 x=self.p[e.a]
                 if x.alive and not x.estate:
@@ -192,10 +189,7 @@ class LifeWorld(GuildWorld):
         refs[a.vow]='vow'
         if a.history:
             # В старых срезах «предыдущее» могло затереть сам результат.
-            if self.stage>=4:
-                refs.setdefault(a.history[-1],'previous')
-            else:
-                refs[a.history[-1]]='previous'
+            refs.setdefault(a.history[-1],'previous')
         n=self.record(kind,a.owner,b,why=a.key,refs=refs,**data)
         a.history.append(n)
         return n

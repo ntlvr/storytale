@@ -27,7 +27,7 @@ class Affection:
             return
         for j in self.log[s.famine].affected:
             y=self.p[j]
-            if getattr(self,'stage',0)>=38 and y.food!=s.famine:
+            if y.food!=s.famine:
                 continue
             if not self.local(y,s.id) or self.transformed(y):
                 continue

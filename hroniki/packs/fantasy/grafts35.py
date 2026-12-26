@@ -113,9 +113,8 @@ class Grafts:
         if devil:
             healer.wake = self.day + YEAR
             price = self.maim(x, n, terms['price'])
-            if self.stage >= 36:
-                self.offered.add(x.id)
-                self.log[price].delta.update(person=terms['person'])
+            self.offered.add(x.id)
+            self.log[price].delta.update(person=terms['person'])
             if a:
                 a.history.append(price)
         if outcome == 'death':

@@ -47,32 +47,28 @@ def motifs(book):
     involved=[e for e in book.events if a.vow<e.id<=a.after]
     kinds={e.kind for e in involved}
     tags=[]
-    if book.w.stage>=13:
-        from .wonders import EVENTS, TITLES
-        for key,label in TITLES.items():
-            if any(EVENTS.get(k)==key for k in kinds):
-                tags.append(label)
-    if book.w.stage>=11:
-        from .arcane_words import EVENTS
-        if kinds & EVENTS:
-            tags.append('Применение магии')
-        if 'bind_body' in kinds or 'magic_shift' in kinds:
-            tags.append('Вторая служба')
-    if book.w.stage>=10:
-        if a.key=='epic':
-            tags.append('Героический подвиг')
-            if book.k=='epic':
-                from .epics import FEATS
-                tags.append(FEATS[book.vow.delta["feat"]].capitalize())
-        if 'hero_promotion' in kinds:
-            tags.append('Путь героя')
-        if kinds & {'hero_quirk','hero_oath'}:
-            tags.append('Характер решает')
-        if any(k.startswith('legend_') for k in kinds):
-            tags.append('Песни и легенды')
-    if book.w.stage>=9:
-        from .tales import THEMES
-        tags.extend(label for label,events in THEMES.items() if events & (kinds|{book.c.kind}))
+    from .wonders import EVENTS, TITLES
+    for key,label in TITLES.items():
+        if any(EVENTS.get(k)==key for k in kinds):
+            tags.append(label)
+    from .arcane_words import EVENTS
+    if kinds & EVENTS:
+        tags.append('Применение магии')
+    if 'bind_body' in kinds or 'magic_shift' in kinds:
+        tags.append('Вторая служба')
+    if a.key=='epic':
+        tags.append('Героический подвиг')
+        if book.k=='epic':
+            from .epics import FEATS
+            tags.append(FEATS[book.vow.delta["feat"]].capitalize())
+    if 'hero_promotion' in kinds:
+        tags.append('Путь героя')
+    if kinds & {'hero_quirk','hero_oath'}:
+        tags.append('Характер решает')
+    if any(k.startswith('legend_') for k in kinds):
+        tags.append('Песни и легенды')
+    from .tales import THEMES
+    tags.extend(label for label,events in THEMES.items() if events & (kinds|{book.c.kind}))
     if kinds & {'pact','collect_sight'}:
         tags.append('Сделка с дьяволом')
     if kinds & {'restore','refuse_wish','bargain'}:
@@ -254,54 +250,49 @@ class FateIndex:
 
     def read(self,a):
         book=self._read(a)
-        if self.w.stage>=8:
-            # Плата может наступить после исполнения мечты, в том числе в парном рассказе.
-            shown={n for n,_ in book.cards}
-            for n in sorted(shown):
-                if self.w.log[n].kind!='pact':
+        # Плата может наступить после исполнения мечты, в том числе в парном рассказе.
+        shown={n for n,_ in book.cards}
+        for n in sorted(shown):
+            if self.w.log[n].kind!='pact':
+                continue
+            for debt in self.r.by_origin[n]:
+                if debt.kind!='collect_sight' or debt.refs[n]!='cause':
                     continue
-                for debt in self.r.by_origin[n]:
-                    if debt.kind!='collect_sight' or debt.refs[n]!='cause':
+                for wound in self.r.by_origin[debt.id]:
+                    if wound.kind!='maim' or wound.refs[debt.id]!='cause':
                         continue
-                    for wound in self.r.by_origin[debt.id]:
-                        if wound.kind!='maim' or wound.refs[debt.id]!='cause':
-                            continue
-                        if wound.id not in shown:
-                            name=book.name(wound.a,'g')
-                            book.cards.append((wound.id,f'Через год дьявол забрал зрение у {name}.'))
-                            book.events.extend([debt,wound])
-                            # Остаток монет в кошельке не должен заслонять цену сделки.
-                            book.cards=[(i,t) for i,t in book.cards if not (
-                                i==book.tail.id and wound.a==book.hero and 'в кошельке' in t)]
-                        for heal in self.r.by_origin[wound.id]:
-                            if (heal.kind=='restore' and heal.refs[wound.id]=='cause' and
-                                    heal.id not in shown and heal.id<=book.tail.id):
-                                book.cards.append((heal.id,book.middle(heal)[1]+'.'))
-                                book.events.append(heal)
-            book.cards.sort(key=lambda item:item[0])
-            book.events=sorted({e.id:e for e in book.events}.values(),key=lambda e:e.id)
-        if self.w.stage>=10:
-            from .legends import legend_echoes
-            for n,s in legend_echoes(book):
-                line=s[:1].upper()+s[1:]+'.'
-                if any(t==line for _,t in book.cards):
-                    continue
-                book.cards.append((n,line))
-                book.events.append(self.w.log[n])
-                if 'Песни и легенды' not in book.tags:
-                    book.tags.append('Песни и легенды')
-            book.events=sorted({e.id:e for e in book.events}.values(),key=lambda e:e.id)
-        if self.w.stage>=12:
-            from .past_words import add_memories
-            add_memories(book)
+                    if wound.id not in shown:
+                        name=book.name(wound.a,'g')
+                        book.cards.append((wound.id,f'Через год дьявол забрал зрение у {name}.'))
+                        book.events.extend([debt,wound])
+                        # Остаток монет в кошельке не должен заслонять цену сделки.
+                        book.cards=[(i,t) for i,t in book.cards if not (
+                            i==book.tail.id and wound.a==book.hero and 'в кошельке' in t)]
+                    for heal in self.r.by_origin[wound.id]:
+                        if (heal.kind=='restore' and heal.refs[wound.id]=='cause' and
+                                heal.id not in shown and heal.id<=book.tail.id):
+                            book.cards.append((heal.id,book.middle(heal)[1]+'.'))
+                            book.events.append(heal)
+        book.cards.sort(key=lambda item:item[0])
+        book.events=sorted({e.id:e for e in book.events}.values(),key=lambda e:e.id)
+        from .legends import legend_echoes
+        for n,s in legend_echoes(book):
+            line=s[:1].upper()+s[1:]+'.'
+            if any(t==line for _,t in book.cards):
+                continue
+            book.cards.append((n,line))
+            book.events.append(self.w.log[n])
+            if 'Песни и легенды' not in book.tags:
+                book.tags.append('Песни и легенды')
+        book.events=sorted({e.id:e for e in book.events}.values(),key=lambda e:e.id)
+        from .past_words import add_memories
+        add_memories(book)
         return book
 
     def _read(self,a):
         b=Book(self.r,a)
         b.cross=None
         b.tags=self.tags[a.vow]
-        if self.w.stage<7:
-            return b.render()
         for crossing in self.links.get(a.vow,[]):
             joined=self.weave(a,crossing)
             if joined:
@@ -345,7 +336,7 @@ class FateIndex:
             return book.a.end
         joint_rescue=left.proof.kind=='pulled_out' and left.proof.id==right.proof.id
         # Один акт освобождения может закрыть сразу две клятвы.
-        if (w.stage>=12 and left.proof.id==right.proof.id and
+        if (left.proof.id==right.proof.id and
                 left.cards[-2][1]==right.cards[-2][1] and {left.k,right.k}=={'save','escape'}):
             joint_rescue=True
         for book in (left,right):

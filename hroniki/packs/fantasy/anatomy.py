@@ -96,7 +96,7 @@ class AnatomyMixin:
                 or not self._surgeon(healer) or c.rank<10):
             return
         a=self._organ_intent(x,o.kind)
-        if self.stage>=28 and not self.consent(x,o,healer,a):
+        if not self.consent(x,o,healer,a):
             return
         # Магия отнимает память о ремесле. Забытое можно заново выучить.
         cost=min(25,max(5,c.rank//3))
@@ -160,10 +160,7 @@ class AnatomyMixin:
                 and i not in seller.enemies and seller.id not in self.p[i].enemies]
         experts=sorted((x for x in people if self._organ_expert(x)),
                        key=lambda x:-x.career.rank)
-        surgeons=(self.masters36() if self.stage>=36 else
-                  self.surgeons35(experts) if self.stage>=35 else experts)
-        if not experts and not surgeons and self.stage<36:
-            return
+        surgeons=(self.masters36())
         reserve=GIFTS[o.kind].reserve*self.d.JOB_PAY
         unprotected=self.wards.get(loc,(0,))[0]<=self.t
         wounded=any(self._recent_wound(z) for z in people)
@@ -171,16 +168,11 @@ class AnatomyMixin:
         for x in people:
             # Лекарь может приготовить зелье сам. Пересадку делает другой мастер.
             fare=0
-            if self.stage>=36:
-                healer,fare=self.find_master(x,o,surgeons,reserve)
-            else:
-                healer=next((h for h in surgeons if h!=x and self._surgeon(h) and h.id not in x.enemies
-                             and x.id not in h.enemies),None)
+            healer,fare=self.find_master(x,o,surgeons,reserve)
             brew=(60+x.values['justice']//2+len(people)+50*wounded
                   if unprotected and x in experts else 0)
             graft=0
-            if (healer and x.career.rank>=10 and x.id not in self.grafts
-                    and (self.stage!=35 or self.candidate35(x,o,healer))):
+            if (healer and x.career.rank>=10 and x.id not in self.grafts):
                 graft=(20+x.values['immortality']//2+x.values['adventure']//2
                        +30*bool(x.hero.rank)+45*bool(self._organ_intent(x,o.kind))
                        +35*bool(o.kind=='troll' and self._recent_wound(x))
@@ -195,14 +187,14 @@ class AnatomyMixin:
                 if limit<reserve:
                     continue
             uses.append((limit,x.id,brew>=graft,healer))
-        if self.stage>=37 and self.remote_offer37(o,reserve,uses,surgeons):
+        if self.remote_offer37(o,reserve,uses,surgeons):
             return
         if not uses:
             return
         uses.sort(key=lambda p:-p[0])
         limit,buyer,brew,healer=uses[0]
         x=self.p[buyer]
-        if self.stage>=35 and not brew and not self.consent(x,o,healer,self._organ_intent(x,o.kind)):
+        if not brew and not self.consent(x,o,healer,self._organ_intent(x,o.kind)):
             return
         if buyer!=seller.id:
             second=uses[1][0] if len(uses)>1 else 0
@@ -213,7 +205,7 @@ class AnatomyMixin:
             o.owner,o.last=buyer,n
         if brew:
             done=self._brew(o)
-        elif self.stage>=36 and healer is not self.devil and healer.home!=x.home:
+        elif healer is not self.devil and healer.home!=x.home:
             self.visit_master(x,o,healer)
             return
         else:
@@ -353,13 +345,13 @@ def audit(w):
                 assert d['payer']==j and d['payee']==i and min(d['after'])>=0
                 assert d['before'][0]-d['after'][0]==d['paid']==d['after'][1]-d['before'][1]
             elif e.why=='custody':
-                assert w.stage>=40
+                assert True
                 change=w.log[next(n for n,r in e.refs.items() if r=='custody')]
                 assert change.kind=='item_change' and change.delta['carrier']==o.origin
                 assert change.delta['previous']==i and change.delta['owner']==j
                 assert change.delta['paid']==d['paid']
             elif e.why in ('kin','debt'):
-                assert w.stage>=37 and d['paid']==0
+                assert d['paid']==0
                 request=w.log[next(n for n,role in e.refs.items() if role=='purpose')]
                 assert request.kind=='seek_trophy' and request.a==j and request.b==i
                 assert request.delta['gift']==e.why and request.delta['organ']==key
@@ -376,16 +368,13 @@ def audit(w):
             else:
                 assert k=='organ_lost'
             spent[key]=e.id
-    if w.stage>=35:
-        assert not prices
-        for i,key in list(recipients.items()):
-            event=w.log[spent[key]]
-            if event.delta['outcome']=='death':
-                assert w.log[w.p[i].death].refs[event.id]=='graft'
-                del recipients[i]
-        assert recipients==w.grafts
-    else:
-        assert recipients==w.grafts and set(recipients.values())==prices
+    assert not prices
+    for i,key in list(recipients.items()):
+        event=w.log[spent[key]]
+        if event.delta['outcome']=='death':
+            assert w.log[w.p[i].death].refs[event.id]=='graft'
+            del recipients[i]
+    assert recipients==w.grafts
     assert set(owners)==set(w.organs) and set(w._fresh)==set(owners)-set(spent)
     for key,o in w.organs.items():
         assert (o.owner,o.last,o.used)==(owners[key],last[key],spent.get(key,0))

@@ -39,27 +39,7 @@ class MiracleMixin:
 
     def life_month(self):
         super().life_month()
-        if self.stage<37 and self.devil and self.devil.alive and self.day>=self.devil.wake:
-            # Дьявол приходит по призыву. Чужой отказ не снимает цену с должника.
-            possible=[a for a in self.current.values() if a.key in ('avenge','hunt','save','revolt')
-                      and a.owner not in self.offered and (self.stage>=19 or 'sight' not in self.scars.get(a.owner,()))
-                      and self.present(a.owner) and not self.p[a.owner].prisoner
-                      and self.p[a.owner].alive and (a.failures or a.intensity>=65)]
-            if possible:
-                a=max(possible,key=lambda a:(a.failures,a.intensity))
-                self.tempt(self.p[a.owner],a)
-                self.devil.wake=self.day+YEAR
-        if self.stage>=11:
-            return  # Дриады участвуют в общем выборе работ.
-        for tree in self.groves:
-            if not tree.alive or self.day<tree.wake:
-                continue
-            site=self.s[tree.home]
-            if not site.famine or self.meals[site.id]>=5:
-                continue
-            hungry=[self.p[i] for i in self.targets(site.id) if self.p[i].food==site.famine]
-            if hungry:
-                self.grove_help(tree,min(hungry,key=lambda x:x.money),site)
+        return  # Дриады участвуют в общем выборе работ.
 
     def grove_help(self,tree,x,site):
         # Немедленная помощь одному жителю и семена к следующему урожаю.

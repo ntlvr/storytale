@@ -76,8 +76,7 @@ class Friends:
         super().life_month()
         for i,h in list(self.habits30.items()):
             x=self.p[i]
-            if (not h.people or not self.local(x,x.home) or i in self.stone
-                or (self.guarding(x) and self.stage<32) or not self.service_ready(i)
+            if (not h.people or not self.local(x,x.home) or i in self.stone or not self.service_ready(i)
                 or self.friend_pause31.get(i,0)>self.day or x.beast=='skeleton'
                 or x.beast=='frost' and self.t%4!=3
                 or x.beast in ('dryad','devil') and x.wake>self.day
@@ -88,7 +87,7 @@ class Friends:
                 continue
             y=self.p[j]
             memory=h.personal[j]
-            if self.stage>=32 and self.guarding(x) and not y.prisoner:
+            if self.guarding(x) and not y.prisoner:
                 continue
             if not self.present(j) or y.home!=x.home:
                 if self.guarding(x):
@@ -96,7 +95,7 @@ class Friends:
                 self.follow31(x,y,memory)
                 continue
             self.trails31.pop(i,None)
-            if (self.stage<32 and j in self.stone) or self.transformed(y):
+            if self.transformed(y):
                 continue
             if self.care31(x,y,memory):
                 self.leases[i]=self.day+SEASON

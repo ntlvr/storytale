@@ -92,8 +92,7 @@ def replay(w):
     for i,p in w.provinces.items():
         assert (p.people,p.graves)==(people[i],graves[i]),(i,p,people[i],graves[i])
     assert dust==w.cleared and max(emerged.values(),default=0)<=5
-    if w.stage>=26:
-        assert seen['released_host']==w.inventory()['free_dead']
+    assert seen['released_host']==w.inventory()['free_dead']
     assert all(u.size==armies[i] for i,u in w.armies.items())
     alive={i for s in w.s.values() for i in s.people}
     assert alive=={x.id for x in w.p.values() if x.alive and not x.beast}
@@ -102,12 +101,11 @@ def replay(w):
     newborn=sum((not x.beast or x.id in transformed) and x.id>w.initial_named
                 and x.id not in w.promotions for x in w.p.values())
     assert len(alive)==w.initial_humans+newborn+len(w.promotions)-deaths-len(transformed)
-    if w.stage>=37:
-        revived={e.b:e.c for e in w.log[1:] if e.kind=='second_life'}
-        assert revived==w.returned37 and len(set(revived.values()))==len(revived)
-        assert all(w.p[j].former==i and w.p[i].death in w.spent_graves
-                   and not w.p[i].alive for i,j in revived.items())
-        newborn-=len(revived)
+    revived={e.b:e.c for e in w.log[1:] if e.kind=='second_life'}
+    assert revived==w.returned37 and len(set(revived.values()))==len(revived)
+    assert all(w.p[j].former==i and w.p[i].death in w.spent_graves
+               and not w.p[i].alive for i,j in revived.items())
+    newborn-=len(revived)
     return dict(expected=round(expected,4),newborn=newborn,deaths=deaths,
                 max_emerged=max(emerged.values(),default=0),**seen)
 

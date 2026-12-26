@@ -23,7 +23,6 @@ def stories(w, names):
     for arc in w.arcs:
         book = index.read(arc)
         yield Story("fates", arc.owner, arc.status, book.cards)
-    if w.stage >= 13:
-        from .wonders import cases
-        for row in cases(w, names):
-            yield Story("wonders", row["hero"], "recorded", row["cards"])
+    from .wonders import cases
+    for row in cases(w, names):
+        yield Story("wonders", row["hero"], "recorded", row["cards"])

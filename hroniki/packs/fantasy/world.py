@@ -160,7 +160,7 @@ class World(Choices,Conflict,Simulation):
     def captive(self,x,y,n):
         y.prisoner,y.capture=x.id,n
         self.captives[y.id]=n
-        if getattr(self,'stage',0)<38 or y.id not in self.stone:
+        if y.id not in self.stone:
             self.aim(y,'escape',x.id,0,n,85)
         self.notify_capture(x,y,n)
         self.active.pop(y.id,None)
@@ -215,8 +215,7 @@ class World(Choices,Conflict,Simulation):
                 self.release(z,m)
         kin=self.kin(y)
         heirs=[i for i in y.children if self.p[i].alive]
-        if getattr(self,'stage',0)>=37:
-            heirs,kin=self.heirs37(heirs),self.heirs37(kin)
+        heirs,kin=self.heirs37(heirs),self.heirs37(kin)
         heir=next(iter(heirs or kin),0)
         self.leave_plots(y,heir,n)
         if heir and y.money>0:
@@ -359,11 +358,11 @@ class World(Choices,Conflict,Simulation):
                     # Мягкая обратная связь численности, без подмены вымерших людей.
                     pop=sum(len(p.people) for p in self.s.values())
                     if (r.random()<min(.33,.10*(self.d.POP/max(1,pop))**3)
-                            and not (getattr(self,'stage',0)>=37 and self.barren37(x,self.p[x.spouse]))):
+                            and not (self.barren37(x,self.p[x.spouse]))):
                         child=self.add(s.id,0,r.random()<.5,(x.id,x.spouse))
                         self.births+=1
                         self.record('born',i,x.spouse,child.id,why='family',child=child.id)
-                if (not x.spouse and 17<=age<44 and (getattr(self,'stage',0)<38 or i not in self.stone)
+                if (not x.spouse and 17<=age<44 and (i not in self.stone)
                         and r.random()<.19 and not any(g.key=='family' and not (g.end or g.cancelled)
                                                       for g in x.goals)):
                     m=self.record('wish',i,why='family',goal='family')

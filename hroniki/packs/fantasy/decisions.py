@@ -196,28 +196,22 @@ class Choices:
         self.offer(x)
         # В пределах одного перехода доступны люди из дома и соседних селений.
         near=[]
-        if getattr(self,'stage',0)>=40:
-            # Не строим весь список соседей ради пустого набора целей.
-            opts=[]
-            ready=False
-            for g in x.goals:
-                if not self.valid(x,g):
-                    continue
-                if not ready and g.key in ('family','learn','borrow','rich','repay','glory'):
-                    people,old,me=self.p,self.t-56,x.id
-                    for site in [x.home,*self.s[x.home].links]:
-                        near.extend([z for i in self.s[site].people if i!=me and
-                                     (z:=people[i]).born<=old and not z.prisoner])
-                    ready=True
-                opts.extend(self.options(x,g,near))
-        else:
-            for site in [x.home,*self.s[x.home].links]:
-                near.extend(self.p[i] for i in self.s[site].people if i!=x.id and self.t-self.p[i].born>=56
-                            and not self.p[i].prisoner)
-            opts=[o for g in x.goals if self.valid(x,g) for o in self.options(x,g,near)]
+        # Не строим весь список соседей ради пустого набора целей.
+        opts=[]
+        ready=False
+        for g in x.goals:
+            if not self.valid(x,g):
+                continue
+            if not ready and g.key in ('family','learn','borrow','rich','repay','glory'):
+                people,old,me=self.p,self.t-56,x.id
+                for site in [x.home,*self.s[x.home].links]:
+                    near.extend([z for i in self.s[site].people if i!=me and
+                                 (z:=people[i]).born<=old and not z.prisoner])
+                ready=True
+            opts.extend(self.options(x,g,near))
         if not opts:
             return
-        score,act,b,g=(self.preferred34(x,opts) if self.stage>=34 else max(opts,key=lambda z:z[0]))
+        score,act,b,g=(self.preferred34(x,opts))
         if score<24:
             return
         self.hits['choice_'+act]+=1

@@ -56,7 +56,7 @@ class Requests:
         refused=(trust<cost or not self.service_ready(x.id)
                  or what=='punish' and (self.peace(x) or target in h.people or self.guarding(x)))
         detail={}
-        if self.stage>=34 and what=='punish':
+        if what=='punish':
             # Угроза пойманному вору и нападение на вооружённого противника
             # требуют разного риска. Договор и более близкая дружба сохраняют силу.
             evidence=self.log[need]
@@ -174,7 +174,7 @@ class Requests:
         links=because((m,'answer'),(arrival,'arrival'))
         warning=self.log[m].delta.get('warning')
         if (not self.together(x,z) or self.peace(x) and not warning or (arrival and self.transformed(z))
-            or (z.id in h.people if self.stage<34 else h.people.get(z.id,0)>=h.people.get(y.id,0))
+            or (h.people.get(z.id,0)>=h.people.get(y.id,0))
             or y.id in self.wronged[x.id]):
             self.record('friend_miss',x.id,z.id,why='changed',refs=links)
             return

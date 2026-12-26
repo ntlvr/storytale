@@ -38,16 +38,15 @@ class TradeReader(Reader):
             item=w.goods[j].kind
             return w.d.MATERIALS.get(item) or w.d.PRODUCTS[item]
         site=w.d.PLACES[e.loc]
-        if getattr(w,'stage',0)>=4:
-            from .chapters import extensions
-            events,lines,_=extensions(w.stage)
-            if k in events:
-                view=SimpleNamespace(name=name,v=verb,w=w,hero=hero,h=self.names.get(hero,''),r=self)
-                for render in lines:
-                    pair=render(view,e)
-                    if pair:
-                        line=pair[1]
-                        return line[:1].upper()+line[1:]+'.'
+        from .chapters import extensions
+        events,lines,_=extensions(w.stage)
+        if k in events:
+            view=SimpleNamespace(name=name,v=verb,w=w,hero=hero,h=self.names.get(hero,''),r=self)
+            for render in lines:
+                pair=render(view,e)
+                if pair:
+                    line=pair[1]
+                    return line[:1].upper()+line[1:]+'.'
         if k=='resolve':
             s=f"{name(a)} {verb('удвоил' if v['change']>0 else 'ослабил')} усилия"
         elif k=='plan':

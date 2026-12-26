@@ -156,28 +156,5 @@ def compose(j,d,graph):
 
 
 def search(w,enabled=None,weights=None):
-    if getattr(w,'stage',0)>=19:
-        raise ValueError('compress16 рассчитан на этапы до 19. Для этапа 19 используйте round20.collect, для 21 и 22 — round21.collect.')
-    start=perf_counter()
-    enabled=set(FINDERS if enabled is None else enabled)
-    if enabled-set(FINDERS):
-        raise ValueError(enabled-set(FINDERS))
-    j=journal(w)
-    reasons=Counter()
-    rows=[]
-    for key,detector in FINDERS.items():
-        if key not in enabled:
-            continue
-        for d in detector.detect(j):
-            graph=evidence(w.log,d,CAUSES,modifiers={'injury'})
-            measurement=assess(j,d,graph) if isinstance(graph,dict) else graph
-            row=compose(j,d,graph) if isinstance(measurement,dict) else measurement
-            if isinstance(row,str):
-                reasons[key+'/'+row]+=1
-            else:
-                row.update(finder=key,measurements=measurement)
-                rows.append(row)
-    rows=rank(rows,weights)
-    return rows,dict(total=perf_counter()-start,eligible=len(rows),rejected=reasons,
-                     motifs=len({r['motif'] for r in rows}),counts=Counter(r['finder'] for r in rows))
+    raise ValueError('compress16 рассчитан на этапы до 19. Для этапа 19 используйте round20.collect, для 21 и 22 — round21.collect.')
 

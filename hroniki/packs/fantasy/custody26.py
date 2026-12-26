@@ -108,8 +108,7 @@ class Custody:
         e=self.log[n]
         if e.kind!='sealed_inside':
             family=(*y.children,*self.kin(y))
-            if getattr(self,'stage',0)>=37:
-                family=self.heirs37(family)
+            family=self.heirs37(family)
             return next((i for i in family if self.local(self.p[i],e.loc)),0)
         return 0
 

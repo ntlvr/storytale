@@ -143,13 +143,7 @@ class ArcanaMixin:
         if ('magic' in self.scars.get(i,()) or self.budget(x)<self.d.JOB_PAY
                 or i in self.hexes or i in self.tin):
             return
-        if self.stage>=26:
-            yield from self.spell_offers(x,gift)
-        elif (x.career.trade=='magic' and x.career.rank>=45) or self.hero_path(x)=='mage':
-            # Школа стабильна для персонажа. Освоение второй и третьей через практику.
-            for j in range(1+int(x.career.rank>=75)+int(x.career.rank>=95)):
-                kind=SPELLS[(x.id+self.seed+j*5)%len(SPELLS)]
-                yield gift(kind,x.career.last,self.d.JOB_PAY)
+        yield from self.spell_offers(x,gift)
 
     def offers(self,loc,people,needs):
         if not needs:
@@ -271,7 +265,7 @@ class ArcanaMixin:
             return
         base={'forge':{'heat':2}} if loc in self.d.STATIONS['forging'] else {}
         # На малых торгах прежний короткий перебор быстрее.
-        if self.stage>=28 and len(sources)>=24:
+        if len(sources)>=24:
             from .bids28 import market
             bids=market(self,needs,sources,base)
         else:
@@ -304,13 +298,12 @@ class ArcanaMixin:
                     score+=int(o.kind=='dead')*6
                 score+=min(12,p.get(dict(farm='food',forge='forging',mine='mining',
                                           guard='guard',mend='medicine').get(need.job,'force'),0)//8)
-                if self.stage>=12:
-                    score+=self.memory_score(need,group)
+                score+=self.memory_score(need,group)
                 bids.append((score,need,group,p))
         # Общая очередь. Один исполнитель, один сезон, одно назначение.
         filled=set()
         index=None
-        if self.stage>=28 and len(bids)>32:
+        if len(bids)>32:
             # Каждому человеку нужен только лучший вариант на каждую
             # работу. Запоминаем также позицию первой ставки ради ничьих.
             index={}

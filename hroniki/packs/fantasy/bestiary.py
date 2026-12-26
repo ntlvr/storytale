@@ -216,18 +216,7 @@ class Bestiary:
             self.tribute(x)
 
     def tribute(self,x):
-        if getattr(self,'stage',0)>=32:
-            return self.tribute32(x)
-        ids=self.targets(x.home)
-        if not ids:
-            return
-        y=max((self.p[i] for i in ids),key=lambda p:p.money)
-        doubled=y.odd=='fame'
-        price=min(y.money,self.d.JOB_PAY*(8+4*self.dangers[x.id].level)*(1+doubled))
-        if price:
-            n=self.danger(x,'tribute',y.id,amount=price,doubled=doubled)
-            y.spend(price)
-            x.receive(price,n)
+        return self.tribute32(x)
 
     def act_frost(self,x,d):
         if self.t%4!=3:
@@ -278,7 +267,7 @@ class Bestiary:
             self.reflect(mirror,x,d.last)
             return
         singer=next((y for y in residents if y.career.trade=='song' and y.career.rank>=50
-                     and (getattr(self,'stage',0)<32 or ('voice' not in self.scars.get(y.id,{})
+                     and (('voice' not in self.scars.get(y.id,{})
                           and not self.ban(y.id,'song') and not self.transformed(y)))),None)
         if singer and not self.guarding(x):
             n=self.record('repel',singer.id,x.id,why='noise',refs={d.last:'peril'},rank=singer.career.rank)
@@ -290,10 +279,9 @@ class Bestiary:
             self.petrify(x,self.fauna.choice(victims),d.last)
 
     def petrify(self,x,y,source):
-        if getattr(self,'stage',0)>=38:
-            # danger сразу созывает охотников. Пострадавший уже не может
-            # увидеть случившееся со стороны и вызваться убить василиска.
-            y.prisoner=x.id
+        # danger сразу созывает охотников. Пострадавший уже не может
+        # увидеть случившееся со стороны и вызваться убить василиска.
+        y.prisoner=x.id
         n=self.danger(x,'stone',y.id,source=source,prisoner=y.id)
         self.stone[y.id]=n
         self.captive(x,y,n)
@@ -313,7 +301,7 @@ class Bestiary:
         super().fight(x,y,g,act,refs)
 
     def release(self,y,n):
-        later=getattr(self,'stage',0)>=38 and y.id in self.stone
+        later=y.id in self.stone
         if not later:
             stone=self.stone.pop(y.id,None)
         super().release(y,n)
@@ -409,14 +397,13 @@ class Bestiary:
             z=self.p[i]
             if not z.alive or z.beast not in ('herd','guardian') or not self.present(i):
                 continue
-            if getattr(self,'stage',0)>=32 and (not self.service_ready(i) or z.prisoner):
+            if (not self.service_ready(i) or z.prisoner):
                 continue
             victim=next((self.p[j] for j in self.stone if self.p[j].home==z.home),None)
             if victim and self.fauna.random()<.22:
                 n=self.record('dispel',i,victim.id,why=z.beast,refs={victim.capture:'cell'},free=victim.id)
                 self.release(victim,n)
-                if getattr(self,'stage',0)>=32:
-                    self.leases[i]=self.day+SEASON
+                self.leases[i]=self.day+SEASON
                 if not self.stone:
                     break
 
@@ -440,17 +427,7 @@ class Bestiary:
         if x.beast=='troll' and y:
             if y.service==self.g[y.clan].ruler and y.service:
                 return 0
-            if getattr(self,'stage',0)>=32:
-                return self.toll32(x,y,b)
-            toll=d.level
-            if y.money>=toll:
-                n=self.danger(x,'toll',y.id,amount=toll)
-                y.spend(toll)
-                x.receive(toll,n)
-                return 0
-            delay=5+toll
-            self.danger(x,'detour',y.id,days=delay)
-            return delay
+            return self.toll32(x,y,b)
         if x.beast=='spider' and not self.lit(a):
             if previous.kind=='awaken':
                 return 0

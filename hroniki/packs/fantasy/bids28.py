@@ -22,7 +22,7 @@ def market(w,needs,sources,base):
     # Порядок исходных предложений и все проверки конкретных людей остаются.
     lots={}
     guards={}
-    fast=getattr(w,'stage',0)>=31 and len(sources)>=80
+    fast=len(sources)>=80
     for need in needs:
         job=need.job
         site=base.get(job,{})
@@ -80,7 +80,7 @@ def market(w,needs,sources,base):
         # В охране заказчик влияет на оценку, но не на допуск.
         # При равной награде один раз проверяем физическую пригодность
         # и цену. Для каждого клиента заново считаем отношение к нему.
-        reuse=fast and job=='guard' and w.stage>=32
+        reuse=fast and job=='guard'
         if reuse and need.reward in guards:
             ready,partial=guards[need.reward]
             singles=partial.copy()

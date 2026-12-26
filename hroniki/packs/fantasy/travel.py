@@ -316,7 +316,7 @@ class Travel:
         elif g:
             trip.refs[n]='arrival'
             super().undertake(x,y,g,act,b,trip.refs)
-        elif act=='refuge39' and getattr(self,'stage',0)>=39:
+        elif act=='refuge39':
             self.settle39(x,trip,n)
             return
         elif act=='shift':

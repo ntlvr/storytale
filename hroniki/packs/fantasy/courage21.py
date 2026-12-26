@@ -110,11 +110,9 @@ class Courage:
             limit+=.1
         if 'fear' in self.scars.get(x.id,{}):
             limit=.08
-        if self.stage>=27:
-            # Подтверждённая услуга может перевесить осторожность.
-            if self.stage>=31:
-                noticed['alone31']=not team
-            limit=self.resolve_limit(x,y,act,ward,limit,noticed)
+        # Подтверждённая услуга может перевесить осторожность.
+        noticed['alone31']=not team
+        limit=self.resolve_limit(x,y,act,ward,limit,noticed)
         afraid=estimate<limit
         resolve=(brave+x.traits[3 if strong=='revenge' else 1])/18
         take=not afraid or bool(strong and estimate>=max(.025,limit-.19-.36*resolve))
@@ -124,17 +122,16 @@ class Courage:
         if not take:
             why='survival'
         links=dict(refs or {})
-        if self.stage>=31:
-            self.check_condition(noticed,estimate,strong,resolve,take)
+        self.check_condition(noticed,estimate,strong,resolve,take)
         if 'quirk_limit' in noticed:
             # Сравниваем тот же замысел и ту же оценку сил до округления.
             self.check_quirk(noticed,estimate,strong,resolve,take)
-        if self.stage>=29 and 'obligation' in noticed:
+        if 'obligation' in noticed:
             prior=noticed['prior_limit']
             without=estimate>=prior or bool(strong and estimate>=max(.025,prior-.19-.36*resolve))
             noticed['changed_by_past']=take!=without
             noticed['helped_by_debt']=take and not without and noticed['influence']=='obligation'
-        if self.stage>=27 and x.id in self.turns:
+        if x.id in self.turns:
             # Контроль с прежней чертой при той же оценке сил. Не делаем
             # второй бросок. Выделяем только влияние порога и решимости.
             n=self.turns[x.id]
@@ -148,8 +145,7 @@ class Courage:
             before=estimate>=old_limit or bool(strong and estimate>=max(.025,old_limit-.19-.36*old_resolve))
             if strong=='despair' and act=='escape' and x.prisoner and old_brave>=7:
                 before=True
-            if self.stage>=34:
-                before=self.former_choice(x,y,act,ward,team,estimate,strong,data)
+            before=self.former_choice(x,y,act,ward,team,estimate,strong,data)
             if before!=take:
                 noticed.update(character_source=n,would_accept=before)
                 links.setdefault(n,'character')
@@ -207,16 +203,14 @@ class Courage:
                 for z in sorted(hunters,key=self.strength,reverse=True)[:3]:
                     if any(not t.end and not t.cancelled and t.b==y.id and t.key=='hunt' for t in z.goals):
                         continue
-                    if self.stage>=34:
-                        if (not self.together(x,z) or z.id in self.current or y.id in z.friends
-                                or x.id in z.enemies or self.ban(z.id,'attack') or z.blocked>self.t):
-                            continue
-                        consent=self.weigh(z,y,'hunt',g.start)
-                        if not self.log[consent].delta['accept']:
-                            continue
+                    if (not self.together(x,z) or z.id in self.current or y.id in z.friends
+                            or x.id in z.enemies or self.ban(z.id,'attack') or z.blocked>self.t):
+                        continue
+                    consent=self.weigh(z,y,'hunt',g.start)
+                    if not self.log[consent].delta['accept']:
+                        continue
                     m=mark('hire',z.id,paid=4*fee)
-                    if self.stage>=34:
-                        self.log[m].refs[consent]='consent'
+                    self.log[m].refs[consent]='consent'
                     self._move_cash(x,z,m,4*fee)
                     self.aim(z,'hunt',y.id,0,m,78)
                     g.cancelled=True
@@ -311,7 +305,7 @@ class Courage:
             return super()._attempt_epic(x,a,t)
         party=self.companions(x)
         power=self.strength(x)+sum(self.strength(z)*.5 for z in party)
-        power+=self.professional_help(x,t.kind) if self.stage>=26 else max(x.career.rank//12,x.values['knowledge']//14)
+        power+=self.professional_help(x,t.kind)
         base=min(.94,max(.15,.65+.03*(power-DIFFICULTY[t.kind])))
         n=self.weigh(x,None,t.kind,a.vow,t.target if t.kind=='underworld' else 0,
                      party,DIFFICULTY[t.kind],base)

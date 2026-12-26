@@ -48,7 +48,7 @@ class Tidings:
                 and self.t-x.born>=36 and not self.ban(x.id,'letter'))
 
     def send(self,msg,delay=0,reason='notice'):
-        if (getattr(self,'stage',0)>=38 and msg.channel=='letter'
+        if (msg.channel=='letter'
                 and not self.can_write38(self.p.get(msg.speaker),msg.node)):
             self.record('undelivered_news',0,msg.recipient,why='no_writer',loc=msg.node,
                         refs={msg.fact:'report'},fact=msg.fact,writer=msg.speaker)
@@ -152,7 +152,7 @@ class Tidings:
                 self.direct(z,n,killer.id)
                 continue
             nearby=[j for j in witnesses if j!=i]
-            if self.stage>=27 and not nearby:
+            if not nearby:
                 # Без очевидцев нет и вести с именем настоящего убийцы.
                 continue
             claim=killer.id
@@ -183,7 +183,7 @@ class Tidings:
 
     def release(self,y,n):
         super().release(y,n)
-        if getattr(self,'stage',0)>=38 and y.id in self.stone:
+        if y.id in self.stone:
             return  # Сначала Bestiary.release вернёт человека к жизни.
         self.family_notice(y,n,0)
 
@@ -191,7 +191,7 @@ class Tidings:
         loc=y.home
         family=self.kin(y)
         writer=y.id
-        modern=getattr(self,'stage',0)>=38
+        modern=True
         if modern and not self.can_write38(y,loc):
             # Нет письма от статуи. Сообщить может близкий или спутник,
             # который узнал пострадавшего и сам видел происшествие.
@@ -253,7 +253,7 @@ class Tidings:
             refs.update(because((x.goods['truth'],'check')))
         if m.channel=='rumor' and not checked:
             level+=10*(m.speaker in x.friends)-35*(m.speaker in x.enemies)
-            if getattr(self,'stage',0)>=37 and (loss:=self.scars.get(x.id,{}).get('gullible')):
+            if (loss:=self.scars.get(x.id,{}).get('gullible')):
                 refs[loss]='price'
                 level=95
         rank=(m.fact,level)

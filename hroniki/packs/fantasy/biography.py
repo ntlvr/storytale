@@ -103,11 +103,10 @@ class Book:
             return f'{cause} {h} {v("мечтал")} сыграть свадьбу с {N(self.foe,"i")}'
         if c.kind=='birthright':
             return f'Веря в своё право на трон, {h} {v("мечтал")} свергнуть {N(self.foe,"a")}'
-        if self.w.stage>=4:
-            from .bonds import social_intro
-            social=social_intro(self)
-            if social:
-                return social
+        from .bonds import social_intro
+        social=social_intro(self)
+        if social:
+            return social
         if k=='explore':
             from .ruins import adventure_intro
             return adventure_intro(self)
@@ -259,9 +258,9 @@ class Book:
             special=epic_outcome(self)
             if special:
                 return special
-        if self.w.stage>=9 and status=='open':
+        if status=='open':
             return f'К концу века {h} ещё не {v("осуществил")} мечту'
-        if self.w.stage>=9 and self.k=='save' and e.kind in ('kill','natural') and e.id<self.a.vow:
+        if self.k=='save' and e.kind in ('kill','natural') and e.id<self.a.vow:
             return f'Весть опоздала. {N(self.z)} {v("умер",self.z)} ещё до клятвы'
         if e.kind=='verdict':
             return self.middle(e)[1]
@@ -272,11 +271,10 @@ class Book:
             special=family_end(self)
             if special:
                 return special
-        if self.w.stage>=4:
-            from .bonds import social_outcome
-            special=social_outcome(self)
-            if special:
-                return special
+        from .bonds import social_outcome
+        special=social_outcome(self)
+        if special:
+            return special
         if self.k=='explore':
             from .ruins import adventure_outcome
             special=adventure_outcome(self)
@@ -330,13 +328,12 @@ class Book:
             family=family_after(self)
             if family:
                 return family
-        if self.w.stage>=4:
-            from .bonds import social_after
-            special=social_after(self)
-            # В длинной версии исполнение обещания уже могло попасть
-            # в рассказ. Тогда показываем состояние мира спустя год.
-            if special and all(t.casefold()!=special.casefold()+'.' for _,t in self.cards):
-                return special
+        from .bonds import social_after
+        special=social_after(self)
+        # В длинной версии исполнение обещания уже могло попасть
+        # в рассказ. Тогда показываем состояние мира спустя год.
+        if special and all(t.casefold()!=special.casefold()+'.' for _,t in self.cards):
+            return special
         if self.k=='explore':
             from .ruins import adventure_after
             special=adventure_after(self)
@@ -401,20 +398,18 @@ class Book:
         first_job=next((e.id for e in events if e.kind in ('hire','work')),0)
         totals={e.kind:e.id for e in events if e.kind in ('granary','tuition')}
         for e in events:
-            if self.w.stage>=10:
-                if e.kind in ('legend_origin','ash_trial') or e.kind=='hero_promotion' and e.delta['rank']==1:
-                    continue
-                if self.k=='epic' and e.kind in ('hire','work') and e.id!=first_job:
-                    continue
-            if self.w.stage>=9:
-                if e.kind in ('dark','night_guard','stay_home','birthright','turnip','wish_crown',
-                              'tin_crown','drink','spellbound','confess','sacred') and e.a!=self.hero:
-                    continue
-                if e.kind in ('verdict','petition') and self.hero not in (e.a,e.b):
-                    continue
-                if e.kind in ('parent_veto','obey','defy','runaway','calculated','rival','jilted',
-                              'marriage_offer','courtship') and self.k!='family':
-                    continue
+            if e.kind in ('legend_origin','ash_trial') or e.kind=='hero_promotion' and e.delta['rank']==1:
+                continue
+            if self.k=='epic' and e.kind in ('hire','work') and e.id!=first_job:
+                continue
+            if e.kind in ('dark','night_guard','stay_home','birthright','turnip','wish_crown',
+                          'tin_crown','drink','spellbound','confess','sacred') and e.a!=self.hero:
+                continue
+            if e.kind in ('verdict','petition') and self.hero not in (e.a,e.b):
+                continue
+            if e.kind in ('parent_veto','obey','defy','runaway','calculated','rival','jilted',
+                          'marriage_offer','courtship') and self.k!='family':
+                continue
             if e.kind in totals and e.id!=totals[e.kind]:
                 continue
             if e.id==self.proof.id and e.kind!='granary':
@@ -467,10 +462,9 @@ class Book:
             elif self.c.delta.get('age'):
                 add(self.a.vow,f'Весть о пленении шла {duration(self.c.delta["age"])}')
         outcome=self.outcome()
-        if self.w.stage>=10:
-            # Сохраняем сам исход. Предыдущий такой же отказ уже виден в решении родителя.
-            final=outcome[0].upper()+outcome[1:]+'.'
-            self.cards[1:]=[(i,t) for i,t in self.cards[1:] if t!=final]
+        # Сохраняем сам исход. Предыдущий такой же отказ уже виден в решении родителя.
+        final=outcome[0].upper()+outcome[1:]+'.'
+        self.cards[1:]=[(i,t) for i,t in self.cards[1:] if t!=final]
         add(self.a.end,outcome)
         add(self.tail.id,self.afterwards())
         return self

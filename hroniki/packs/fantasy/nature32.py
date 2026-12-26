@@ -162,9 +162,9 @@ class Natures:
         if can_talk:
             relative=next((self.p[i] for i in self.kin(z) if self.p[i].prisoner==x.id
                 and self.p[i].home==x.home and self.present(i) and self.p[i].capture),None)
-            if relative and (self.stage<40 or x.beast in ('devil','guardian','lich')):
+            if relative and (x.beast in ('devil','guardian','lich')):
                 options['exchange']=64+nature.empathy+z.traits[1]
-            if 'coin' in skills and fee>0 and x.money>=fee and (self.stage<40 or x.beast in ('devil','guardian','lich')):
+            if 'coin' in skills and fee>0 and x.money>=fee and (x.beast in ('devil','guardian','lich')):
                 # Цена в долях кошелька, цена гордости и опасность
                 # для друга. Золото не тратится при одном расчёте.
                 options['ransom']=danger+3*nature.empathy-2*nature.pride-3*nature.greed-25*fee//x.money

@@ -44,8 +44,6 @@ class HarvestMixin:
             x.impressions['grain']=x.desires['grain']=0
 
     def die(self,y,n,killer=None):
-        if not y.beast and self.stage==10:
-            self.field_graves[self.log[n].loc]=(y.id,n)
         super().die(y,n,killer)
 
     def settle_harvest(self,s,ids):
@@ -54,13 +52,12 @@ class HarvestMixin:
         need=[i for i in ids if 'bread' not in self.p[i].goods]
         fresh=s.crop
         stock=self.stores[s.id]
-        chilled=self.chilled.pop(s.id,0) if self.stage>=11 else 0
+        chilled=self.chilled.pop(s.id,0)
         spoil=stock//(10 if chilled else 5)
         links={}
-        if self.stage>=11:
-            links={m:'cultivation' for m in self.crop_causes.pop(s.id,[])}
-            if chilled:
-                links[chilled]='storage'
+        links={m:'cultivation' for m in self.crop_causes.pop(s.id,[])}
+        if chilled:
+            links[chilled]='storage'
         magic=self.fertility.pop(s.id,0)
         available=fresh+stock-spoil+magic
         # Посевной запас отделён от продовольственного и переживает неурожай.
@@ -85,7 +82,7 @@ class HarvestMixin:
         for i in hungry:
             z=self.p[i]
             z.food=s.famine
-            if getattr(self,'stage',0)>=38 and self.eat_turnip38(z):
+            if self.eat_turnip38(z):
                 continue
             self.wakeup(z)
         # Есть сезон на покупку, помощь родных, просьбу к правителю и переезд.
@@ -159,7 +156,7 @@ class HarvestMixin:
                 if buyer.treasury<fee:
                     continue
                 links={self.last_harvest[src]:'origin'}
-                if self.stage>=11 and emergency and src in self.couriers:
+                if emergency and src in self.couriers:
                     dispatch=self.couriers.pop(src)
                     if self.log[dispatch].day+90>self.day:
                         links[dispatch]='haul'
@@ -205,14 +202,7 @@ class HarvestMixin:
                 continue
             path=self.hero_path(x)
             trade=x.career.trade
-            if self.stage==10 and path=='necromancer' and 'dead_plough' not in done:
-                dead,grave=self.field_graves.get(s.id,(0,0))
-                if grave and grave not in self.spent_graves and dead not in self.legion and dead not in self.saved_souls:
-                    self.spent_graves.add(grave)
-                    self.fertility[s.id]+=3
-                    self.tale('dead_plough',x.id,dead,source=e.id,refs={grave:'dead'},yield_gain=3)
-                    done.add('dead_plough')
-            elif path=='paladin' and not x.simple and 'pilgrim' not in done:
+            if path=='paladin' and not x.simple and 'pilgrim' not in done:
                 temple=next((r for r in self.ruins.values() if r.kind=='храм' and not r.opened and
                              not r.buried and (x.id,r.place,0) not in self.routes_known),None)
                 if temple:
@@ -223,12 +213,6 @@ class HarvestMixin:
             elif trade in ('guard','hunting') and not x.simple and 'hero' not in done:
                 if self.seek_epic(x,e.id):
                     done.add('hero')
-            elif self.stage==10 and trade=='magic' and x.career.rank>=45 and 'sow_spell' not in done:
-                if 'magic' not in self.scars.get(x.id,()) and self.budget(x)>=self.d.JOB_PAY:
-                    x.spend(self.d.JOB_PAY)
-                    self.fertility[s.id]+=4
-                    self.tale('sow_spell',x.id,source=e.id,cost=self.d.JOB_PAY,yield_gain=4)
-                    done.add('sow_spell')
             elif trade=='scout' and x.food==e.id and self.stores[s.id] and x.traits[2]>=5:
                 self.stores[s.id]-=1
                 x.food=0
@@ -281,11 +265,8 @@ def harvest_line(book,e):
 def audit_harvest(w):
     grain=[a.owner for a in w.arcs if a.key=='grain']
     assert len(grain)==len(set(grain))
-    if w.stage>=26:
-        assert all(w.d.TRADES[w.job_at(w.p[a.owner],a.vow)]=='food'
-                   for a in w.arcs if a.key=='grain')
-    else:
-        assert all(w.p[i].career.trade=='food' for i in grain)
+    assert all(w.d.TRADES[w.job_at(w.p[a.owner],a.vow)]=='food'
+               for a in w.arcs if a.key=='grain')
     stock=Counter()
     arrived=set()
     for e in w.log[1:]:

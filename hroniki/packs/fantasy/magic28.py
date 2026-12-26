@@ -49,8 +49,7 @@ class Magic:
         choices=list(rates[a.key])
         if close and a.key in ('save','avenge') and (x.id,ward) not in self.excluded:
             choices.insert(0,'memory')
-        price=(self.price34(x,a,close) if self.stage>=34 else
-               next((k for k in choices if k not in self.scars.get(x.id,{})),None))
+        price=(self.price34(x,a,close))
         if not price:
             return
         self.offered.add(x.id)
@@ -63,8 +62,7 @@ class Magic:
         resistance=79+x.values['freedom']//5+cost
         accept=urgency>resistance
         choice={}
-        if self.stage>=31:
-            accept,choice=self.pact_choice31(x,a,price,urgency,resistance)
+        accept,choice=self.pact_choice31(x,a,price,urgency,resistance)
         n=self.step_of(a,'pact' if accept else 'refuse_pact',self.devil.id,
             refs={terms:'terms'},due=self.day+YEAR,bonus=8 if accept else 0,
             price=price,price_name=name,person=ward if price=='memory' else 0,
@@ -174,7 +172,7 @@ class Magic:
         return True
 
     def hear(self,x,m):
-        if getattr(self,'stage',0)>=38 and x.id in self.stone:
+        if x.id in self.stone:
             if m.channel!='witness':
                 self.record('undelivered_news',m.speaker,x.id,why='stone',loc=x.home,
                             refs={m.last:'chain'},fact=m.fact)
@@ -242,62 +240,7 @@ class Magic:
                 n=self.bind(x,i,m)
                 if not n:
                     continue
-                if self.stage>=34:
-                    self.cost34(requester,x,y,past,m,n)
-                    break
-                killer=past['killer']
-                # Проситель получает ответ, хотя распоряжаться мертвецом
-                # продолжает поднявший. Цена оплачивается действием.
-                creditor=next((k for k in y.debts if k!=j and k in self.p
-                               and self.together(requester,self.p[k])),0)
-                if killer and killer!=j and self.p[killer].alive and requester.known.get(i,(0,))[0]==killer:
-                    why='revenge'
-                    other=killer
-                elif creditor and self.budget(requester)>0:
-                    why='arrears'
-                    other=creditor
-                elif j in past['grudges'] or (i,j) in self.forgotten:
-                    why='stranger'
-                    other=i
-                elif past['vow'] and self.log[past['vow']].b not in (0,j):
-                    why='unfinished'
-                    other=self.log[past['vow']].b
-                elif j in past['children'] and self.budget(requester)>=self.d.JOB_PAY:
-                    # Поднятый родитель требует оплатить своё содержание.
-                    why='upkeep'
-                    other=x.id
-                elif j in past['friends'] and j not in past['family']:
-                    why='estranged'
-                    other=i
-                else:
-                    why='service'
-                    other=x.id
-                price=self.record('return_cost',j,i,other,why=why,refs=because(
-                    (m,'request'),(n,'binding'),(past['vow'],'past'),(past['death'],'death')))
-                if why=='revenge':
-                    self.aim(requester,'avenge',killer,i,price,78)
-                    self.feel(j,killer,'hatred',55,price)
-                elif why in ('arrears','upkeep'):
-                    amount=self.d.JOB_PAY
-                    if why=='arrears':
-                        amount,proof=y.debts[other]
-                        self.log[price].refs[proof]='debt'
-                    paid=min(self.budget(requester),amount)
-                    self.log[price].delta['paid']=paid
-                    self._move_cash(requester,self.p[other],price,paid)
-                elif why=='estranged':
-                    requester.friends.pop(i,None)
-                    self.feel(j,i,'friendship',-75,price)
-                    self.release_body(i,price,'rest')
-                elif why=='stranger':
-                    self.feel(j,x.id,'hatred',70,price)
-                    self.release_body(i,price,'rest')
-                elif why=='unfinished':
-                    # Проситель отдаёт время разбору оставленного дела.
-                    requester.blocked=max(self.t+2,requester.blocked)
-                    self.log[price].delta['until']=requester.blocked
-                else:
-                    self.feel(j,x.id,'hatred',50,price)
+                self.cost34(requester,x,y,past,m,n)
                 break
 
     def life_month(self):
@@ -398,8 +341,7 @@ class Magic:
         benefit=x.values['adventure']+4*x.traits[0]+25*bool(a)
         accept=benefit>=risk+x.values['family']//3
         choice={}
-        if self.stage>=31:
-            accept,choice=self.graft_choice31(x,healer,benefit,risk)
+        accept,choice=self.graft_choice31(x,healer,benefit,risk)
         self.consents[pair]=self.record('graft_choice',x.id,healer.id,why=o.kind,
             refs=because((o.last,'organ'),(a.vow if a else 0,'wish')),risk=risk,accept=accept,**choice)
         return accept

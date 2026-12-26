@@ -9,7 +9,7 @@ class Conflict:
     def strength(self,x):
         # Преимущество лучшего боевого навыка, небольшой вклад второго.
         a,b,c,d=x.skills
-        if getattr(self,'stage',0)>=26 and not x.beast and self.profession(x) not in ('mage','necromancer'):
+        if not x.beast and self.profession(x) not in ('mage','necromancer'):
             b=0
         total=max(a,b)+min(a,b)*.35+.35*d+.15*c
         total+=6*('power' in x.goods)-2*('curse' in x.goods)
@@ -41,11 +41,10 @@ class Conflict:
         # кого связывает личное обязательство. Нельзя помочь из заточения.
         candidates=[]
         helpers=[*x.friends,*self.kin(x),*x.debts]
-        if getattr(self,'stage',0)>=34:
-            # Обратиться можно к присутствующему должнику. Он оценивает
-            # опасность наравне с остальными и может отказать.
-            helpers.extend(i for i in self.targets(x.home) if self.debt34(i,x.id)
-                           and self.together(self.p[i],x) and self.adult(self.p[i]))
+        # Обратиться можно к присутствующему должнику. Он оценивает
+        # опасность наравне с остальными и может отказать.
+        helpers.extend(i for i in self.targets(x.home) if self.debt34(i,x.id)
+                       and self.together(self.p[i],x) and self.adult(self.p[i]))
         for i in dict.fromkeys(helpers):
             z=self.p[i]
             if (i in (x.id,y.id,excluded) or z.prisoner or not z.alive or i==x.id
@@ -54,8 +53,7 @@ class Conflict:
             if hasattr(self,'allow_support') and not self.allow_support(z,x,y,attack):
                 continue
             link=x.friends.get(i) or z.friends.get(x.id) or x.debts.get(i,(0,0))[1]
-            if getattr(self,'stage',0)>=34:
-                link=link or self.debt34(i,x.id)
+            link=link or self.debt34(i,x.id)
             preference=20*bool(link)+z.traits[1]+self.strength(z)+self.r.randrange(14)
             candidates.append((preference,i,link))
         if not candidates or self.r.random()<.22:
