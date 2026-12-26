@@ -1,10 +1,11 @@
 """Проверки механики и каждой опубликованной полки. Запускаются и из run.py.
 Тесты проверяют логику мира и рёбра доказательств. Они не оценивают прозу.
 """
-from model import chance,Person
+from engine.model import chance
+from packs.fantasy.entities import Person
 from sieve import via
-from world import World
-import fantasy
+from packs.fantasy.world import World
+from packs.fantasy import fantasy
 
 
 def mechanics():

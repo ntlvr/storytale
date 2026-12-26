@@ -21,7 +21,6 @@ def capacity(x):
 
 
 class Expedition(LifeWorld):
-    stage=2
 
     def __init__(self,*args,**kwargs):
         self.teams=defaultdict(dict)

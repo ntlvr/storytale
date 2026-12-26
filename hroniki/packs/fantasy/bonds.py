@@ -36,7 +36,6 @@ class Promise:
 
 
 class SocialWorld(Fellowship):
-    stage=4
 
     def __init__(self,*args,**kwargs):
         self.sentiments={}

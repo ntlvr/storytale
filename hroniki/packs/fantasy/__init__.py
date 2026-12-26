@@ -1,4 +1,4 @@
-"""Полная симуляция фэнтези. Номер круга нужен только этому пакету."""
+"""Полная симуляция фэнтези. Из чего собран мир, см. chapters.PARTS."""
 from engine.packages import Story
 
 
@@ -9,7 +9,7 @@ def build(seed, data):
     pack = SimpleNamespace(**{k:v for k,v in vars(craft_data).items() if k.isupper()})
     pack.WILD_COUNTS = {k:v for k,v in pack.WILD_COUNTS.items() if k not in data["without"]}
     pack.SUMMONS = {k:v for k,v in pack.SUMMONS.items() if k not in data["without"]}
-    return world_type(data["stage"], data["without"])(seed, pack=pack)
+    return world_type()(seed, pack=pack)
 
 
 def names(w):

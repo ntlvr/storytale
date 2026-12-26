@@ -29,7 +29,7 @@ class Witness:
             return f"{self.name(e.a)} {self.v('убил',e.a)} {self.name(e.b,'a')}"
         if e.kind == "dead_rise":
             return f"{self.name(e.a)} {self.v('поднял',e.a)} из могил уже {e.delta['army']} бойцов"
-        for render in extensions(self.w.stage)[1]:
+        for render in extensions()[1]:
             pair = render(self, e)
             if pair:
                 return pair[1]

@@ -9,11 +9,11 @@ from time import perf_counter
 import json
 import sys
 
-from world import World
-from russian import Reader,FIG,GOALS,REASONS
+from packs.fantasy.world import World
+from packs.fantasy.russian import Reader,FIG,GOALS,REASONS
 from sieve import search,via,FIGURES
 from checks import audit,mechanics
-import fantasy as pack
+from packs.fantasy import fantasy as pack
 
 OUT=Path(__file__).resolve().parent/'out'
 

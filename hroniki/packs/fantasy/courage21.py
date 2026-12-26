@@ -9,9 +9,9 @@ from .parties import capacity
 from .epics import DIFFICULTY
 
 
-def world(seed,years=100,stage=21):
+def world(seed,years=100):
     from . import build
-    w=build(seed,manifest('fantasy')|dict(stage=stage,without=()))
+    w=build(seed,manifest('fantasy')|dict(without=()))
     w.d.YEARS=years
     return w
 

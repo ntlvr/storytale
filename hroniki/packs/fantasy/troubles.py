@@ -1,20 +1,12 @@
-"""Opt-in fantasy rules. Old journals use stage 13, including rounds 17 and 18."""
+"""Проклятия, потери и раны: что они меняют в жизни и чем кончаются."""
 from collections import Counter,defaultdict
 from random import Random
 from engine.model import because
-from engine.packages import manifest
 from .troubles_data import CURSES,LOSSES,INJURIES
 
 # ALL описывает каталог старых миров. Только именованные сделки добавляют потери.
 ALL=CURSES|{k:LOSSES[k] for k in INJURIES}
 HARMS=CURSES|LOSSES
-
-
-def world(seed,years=100):
-    from . import build
-    w=build(seed,manifest('fantasy')|dict(stage=19,without=()))
-    w.d.YEARS=years
-    return w
 
 
 def draw(keys,seed,n):

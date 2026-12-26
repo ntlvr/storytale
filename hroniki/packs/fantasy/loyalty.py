@@ -4,7 +4,6 @@ from engine.model import because
 
 
 class Fellowship(Expedition):
-    stage=3
 
     def __init__(self,*args,**kwargs):
         self.bonds={}

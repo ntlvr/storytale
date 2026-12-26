@@ -39,7 +39,7 @@ class TradeReader(Reader):
             return w.d.MATERIALS.get(item) or w.d.PRODUCTS[item]
         site=w.d.PLACES[e.loc]
         from .chapters import extensions
-        events,lines,_=extensions(w.stage)
+        events,lines,_=extensions()
         if k in events:
             view=SimpleNamespace(name=name,v=verb,w=w,hero=hero,h=self.names.get(hero,''),r=self)
             for render in lines:

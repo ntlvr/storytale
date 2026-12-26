@@ -20,7 +20,6 @@ def level(n):
 
 
 class LifeWorld(GuildWorld):
-    stage=1
 
     def __init__(self,seed,**kw):
         self.minds=Random(182891+seed)

@@ -18,7 +18,7 @@ FOLLOW={'attack','aid','turn','win','kill','prize','thaw','survive','capture','r
 
 def trace(r,a):
     w=r.w
-    extra=extensions(w.stage)[0]
+    extra=extensions()[0]
     ids=set([a.vow,a.cause,*a.history])
     g=a.goal
     if g:
@@ -148,7 +148,7 @@ class Book:
         return f'{cause} {lead} {v("мечтал")} {want}'
 
     def middle(self,e):
-        for line in extensions(self.w.stage)[1]:
+        for line in extensions()[1]:
             pair=line(self,e)
             if pair:
                 return pair
