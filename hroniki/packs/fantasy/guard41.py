@@ -42,7 +42,7 @@ class Guard41:
         Считаются действующее состояние и вещь, которая у z при себе и не
         спрятана. Знать о её силе не обязательно: зеркало на шее отразит
         взгляд и у того, кто носил его для красоты. Так люди и узнают новое.
-        Щит вещи восстанавливается сезон (Thing.ready). Выход: событие или 0."""
+        Оберег после удара восстанавливается сезон (Thing.ready). Выход: событие или 0."""
         if z.beast or z.id in self.stone:
             return 0
         for k in GUARDS[nature]:
@@ -52,7 +52,7 @@ class Guard41:
             proof=self.active40(z.id,k)
             if not proof:
                 thing=next((t for t in self.held40.get(z.id,{}).values() if k in t.props and not t.hidden
-                            and t.kind not in ('hex','body','purse') and t.ready<=self.day and self.usable40(t)),None)
+                            and t.kind not in ('hex','body','purse') and (k!='ward' or t.ready<=self.day) and self.usable40(t)),None)
                 if not thing:
                     continue
                 proof=thing.last
@@ -61,7 +61,10 @@ class Guard41:
                           refs=because((proof,'defence'),(source,'trigger'),(hope,'hope')),nature=nature,
                           carrier=thing.origin if thing else self.log[proof].delta.get('carrier',0))
             if thing:
-                thing.ready=self.day+SEASON
+                if k=='ward':
+                    # Выдыхаются только чары. Меч, зеркало и огонь годятся
+                    # каждый раз: «перезарядка» меча читалась бы нелепо.
+                    thing.ready=self.day+SEASON
             else:
                 self.status40.pop((z.id,k),None)
             if k=='mirror' and foe:

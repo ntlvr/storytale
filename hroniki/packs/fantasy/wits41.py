@@ -46,6 +46,9 @@ CRAFT = dict(
     hunting=('sleep','poison','blood','light','noise','sharp','fear','sticky','lure'),
     trade=('gold','lure'), song=('noise','lure'), guard=('sharp','force','ward'),
     scout=('veil','flight','light'), food=('cold','rot','warm'), letters=('truth','forget','mirror'))
+# Плата дьяволу, которую вернуть нельзя (тот же список в purpose40.return40):
+# красть её ради близкого бессмысленно.
+FOREVER = ('child_years','lineage','craft','estrangement')
 # Что исправляет какое несчастье близкого или своё.
 MENDS = dict(wound=('heal',), sleep=('noise','warm','heal'), cold=('warm',),
              bound=('sharp','force','ward'), forgotten=('truth',))
@@ -184,7 +187,7 @@ class Wits41:
         stolen=e.kind=='item_change' and e.delta['carrier']==t.origin
         if t.kind=='price':
             victim=self.log[t.origin].a
-            if goal=='love' and z and victim in (x.id,z.id):
+            if goal=='love' and z and victim in (x.id,z.id) and t.key not in FOREVER:
                 yield 'return',t.props[0],'loss',True,12
             if own or goal!='greed':
                 return
