@@ -134,7 +134,7 @@ class Things43:
             x,y=self.p.get(e.a),self.p.get(e.b)
             if not x or not y or x.beast or not x.alive or x is y:
                 return
-            if y.beast and self.guess41(x.id,'trophy',e.id)<.18 and NATIVE.get(y.beast):
+            if y.beast and self.guess41(x.id,'trophy',e.id)<.12 and NATIVE.get(y.beast):
                 # Что было силой чудовища, осталось в его клыке или чешуе.
                 own=NATIVE[y.beast]
                 self.fresh43.append((x.id,(own[int(self.guess41(0,'part',e.id)*len(own))],),'trophy',e.id,y.id))
@@ -289,6 +289,8 @@ class Things43:
                 if not self.active40(y.id,state):
                     self.status40[y.id,state]=self.day+SEASON,n
                     self.affected40.add(y.id)
+        # Кто ещё не оправился, дома сидит: одного и того же не ранят подряд.
+        whole=[y for y in pick if not y.hurt or self.day-self.log[y.hurt].day>3*YEAR]
         def harm(y,why,b=0):
             y.hurt=self.record('place_harm',y.id,b,why=why,loc=loc,refs={n:'state'},injured=y.id)
         luck=self.guess41(loc,'deed/'+k,self.day//SEASON)
@@ -310,12 +312,12 @@ class Things43:
                 self.work_stops40.add(y.id)
             if who and m>2:
                 self.record('place_sleep',who[0].id,why='sleep',loc=loc,refs={n:'state'},many=[y.id for y in who])
-        elif k=='poison' and m>1 and pick and luck<.3*m:
-            harm(pick[0],'poison')
-        elif k=='sharp' and m>1 and pick and luck<.2*m:
-            harm(pick[0],'sharp')
+        elif k=='poison' and m>1 and whole and luck<.3*m:
+            harm(whole[0],'poison')
+        elif k=='sharp' and m>1 and whole and luck<.2*m:
+            harm(whole[0],'sharp')
         elif k=='force' and m>1:
-            pair=next(((a,self.p[j]) for a in pick for j in a.enemies if j in self.p and self.p[j] in folk),None)
+            pair=next(((a,self.p[j]) for a in whole for j in a.enemies if j in self.p and self.p[j] in whole),None)
             if pair and luck<.4*m:
                 a,b=sorted(pair,key=lambda y:-self.strength(y))
                 harm(b,'force',a.id)
@@ -448,16 +450,16 @@ class Things43:
         if goal!='fear' or e.kind!='observe_property':
             for row in super().plans41(x,goal,z,e,t):
                 yield row
-                if row[0]=='take':
+                if row[0]=='take' and goal=='envy':
                     # Зависть не обязана кончаться кражей: можно заказать себе
                     # такую же у мастера или проглотить обиду.
                     chance=lambda what:6*self.guess41(x.id,'envy/'+what,t.origin)
-                    # Копию с копии не снимают, и с одной вещи их не больше двух:
-                    # на третью уже никто не завидует.
-                    if (t.kind in LOOSE and self.log[t.origin].why!='order' and self.copied43[t.origin]<2
+                    # Копию с копии не снимают, и с одной вещи — не больше
+                    # одной: иначе за век мастера наплодят их тысячи (проверено).
+                    if (t.kind in LOOSE and self.log[t.origin].why!='order' and self.copied43[t.origin]<1
                             and self.maker43(x,row[1])):
-                        yield 'copy',row[1],'thing',True,3+x.intellect/3+chance('copy')
-                    yield 'bear',row[1],'thing',True,3+x.traits[1]/3+chance('bear')
+                        yield 'copy',row[1],'thing',True,1+x.intellect/3+chance('copy')
+                    yield 'bear',row[1],'thing',True,1.5+x.traits[1]/3+chance('bear')
             return
         if t.origin!=e.delta['carrier'] or t.owner==x.id:
             return
@@ -471,8 +473,8 @@ class Things43:
             yield 'warn',k,'thing',True,1+loyal/3+chance('warn')
         if self.climate42(k,x.home)[1]<0 and self.travel41(x) and x.odd!='home' and not x.plots and x.id not in self.current:
             yield 'leave',k,'thing',True,1+(9-brave)/3+chance('leave')
-        yield 'evict',k,'thing',True,1+(brave+cruel)/6+chance('evict')
-        yield 'bear',k,'thing',True,1+(9-brave)/6+loyal/6+chance('bear')
+        yield 'evict',k,'thing',True,.3+(brave+cruel)/6+chance('evict')
+        yield 'bear',k,'thing',True,(9-brave)/6+loyal/6+chance('bear')
 
     def reach41(self,x,t,goal,z,e):
         """Предупредить о проклятом или уехать от него можно, хотя самих чар в
@@ -499,6 +501,8 @@ class Things43:
             if road:
                 dest=max(road,key=lambda b:(self.living42(b),-b))
                 self.left42[loc].append((self.day,dest,self.relocate43(x,dest,'dread',m)))
+        elif c['plan']=='bear':
+            self.cool41[x.id,t.origin]=self.day+15*YEAR   # смирился, больше об этой вещи не думает
         elif c['plan']=='copy':
             y=self.maker43(x,c['k'])
             pay=2*self.d.JOB_PAY
@@ -564,6 +568,21 @@ class Things43:
             self.change40(t,x,dear,'give',n)
         elif what!='wear':
             self.act43(x,t,what,n)
+
+    def dispose42(self,lead,h,t,n):
+        """Что делает с отнятым вожак схода или правитель. В Мире 42 вещь
+        всегда ломали, и любая сильная беда кончалась за год. Теперь решает
+        характер того, кому она попала в руки: сломать, закопать, продать на
+        стороне, отнести чародею или во дворец, подкинуть врагу. Беда уходит из
+        села, но не всегда из мира."""
+        if t.kind in LOOSE and lead is not h:
+            got=self.change40(t,h,lead,'seize',n) if self.together(lead,h) else 0
+            if got:
+                way=max(self.ways_out43(lead,t),key=lambda v:v[1],default=('',0))[0]
+                if not way or not self.act43(lead,t,way,got):
+                    self.consume40(lead,t,'destroy',got)
+                return
+        super().dispose42(lead,h,t,n)
 
     def act43(self,x,t,way,n):
         """Исполнить ответ way. n — событие, давшее вещь или понимание.
