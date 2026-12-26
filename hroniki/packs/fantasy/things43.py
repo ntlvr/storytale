@@ -296,6 +296,8 @@ class Things43:
                 if not self.active40(y.id,state):
                     self.status40[y.id,state]=self.day+SEASON,n
                     self.affected40.add(y.id)
+        # Кто ещё не оправился, дома сидит: одного и того же не ранят подряд.
+        whole=[y for y in pick if not y.hurt or self.day-self.log[y.hurt].day>3*YEAR]
         def harm(y,why,b=0):
             y.hurt=self.record('place_harm',y.id,b,why=why,loc=loc,refs={n:'state'},injured=y.id)
         luck=self.guess41(loc,'deed/'+k,self.day//SEASON)
@@ -317,12 +319,12 @@ class Things43:
                 self.work_stops40.add(y.id)
             if who and m>2:
                 self.record('place_sleep',who[0].id,why='sleep',loc=loc,refs={n:'state'},many=[y.id for y in who])
-        elif k=='poison' and m>1 and pick and luck<.3*m:
-            harm(pick[0],'poison')
-        elif k=='sharp' and m>1 and pick and luck<.2*m:
-            harm(pick[0],'sharp')
+        elif k=='poison' and m>1 and whole and luck<.3*m:
+            harm(whole[0],'poison')
+        elif k=='sharp' and m>1 and whole and luck<.2*m:
+            harm(whole[0],'sharp')
         elif k=='force' and m>1:
-            pair=next(((a,self.p[j]) for a in pick for j in a.enemies if j in self.p and self.p[j] in folk),None)
+            pair=next(((a,self.p[j]) for a in whole for j in a.enemies if j in self.p and self.p[j] in whole),None)
             if pair and luck<.4*m:
                 a,b=sorted(pair,key=lambda y:-self.strength(y))
                 harm(b,'force',a.id)
@@ -573,6 +575,21 @@ class Things43:
             self.change40(t,x,dear,'give',n)
         elif what!='wear':
             self.act43(x,t,what,n)
+
+    def dispose42(self,lead,h,t,n):
+        """Что делает с отнятым вожак схода или правитель. В Мире 42 вещь
+        всегда ломали, и любая сильная беда кончалась за год. Теперь решает
+        характер того, кому она попала в руки: сломать, закопать, продать на
+        стороне, отнести чародею или во дворец, подкинуть врагу. Беда уходит из
+        села, но не всегда из мира."""
+        if t.kind in LOOSE and lead is not h:
+            got=self.change40(t,h,lead,'seize',n) if self.together(lead,h) else 0
+            if got:
+                way=max(self.ways_out43(lead,t),key=lambda v:v[1],default=('',0))[0]
+                if not way or not self.act43(lead,t,way,got):
+                    self.consume40(lead,t,'destroy',got)
+                return
+        super().dispose42(lead,h,t,n)
 
     def act43(self,x,t,way,n):
         """Исполнить ответ way. n — событие, давшее вещь или понимание.
