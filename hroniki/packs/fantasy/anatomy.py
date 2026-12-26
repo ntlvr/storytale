@@ -352,6 +352,12 @@ def audit(w):
                 assert d['paid']==min(d['limit'],max(d['ask'],d['second']+1))
                 assert d['payer']==j and d['payee']==i and min(d['after'])>=0
                 assert d['before'][0]-d['after'][0]==d['paid']==d['after'][1]-d['before'][1]
+            elif e.why=='custody':
+                assert w.stage>=40
+                change=w.log[next(n for n,r in e.refs.items() if r=='custody')]
+                assert change.kind=='item_change' and change.delta['carrier']==o.origin
+                assert change.delta['previous']==i and change.delta['owner']==j
+                assert change.delta['paid']==d['paid']
             elif e.why in ('kin','debt'):
                 assert w.stage>=37 and d['paid']==0
                 request=w.log[next(n for n,role in e.refs.items() if role=='purpose')]

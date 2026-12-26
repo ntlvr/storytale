@@ -145,6 +145,12 @@ def world_type(stage, disabled=()):
         from .motives39 import Motives39
         from .court39 import Court
         return type("ChoiceWorld",(Burdens,Motives39,Court,world_type(38,disabled)),{"stage":39})
+    if stage==40:
+        from .balance40 import Balance40
+        from .effects40 import Effects40
+        from .matter40 import Matter
+        from .purpose40 import Purpose
+        return type("PropertyWorld",(Purpose,Matter,Effects40,Balance40,world_type(39,disabled)),{"stage":40})
     raise ValueError(stage)
 
 

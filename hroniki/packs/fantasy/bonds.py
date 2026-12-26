@@ -259,6 +259,9 @@ class SocialWorld(Fellowship):
             outcome='lapsed_word'
         else:
             can=x.money>=amount and not x.prisoner and self.present(x.id)
+            if self.stage>=40 and (x.id,y.id) in self.forgotten:
+                can=False
+                word_choice['forgot']=self.forgotten[x.id,y.id]
             if e.why=='relief':
                 can=can and self.present(y.id) and x.home==y.home
             intentional=can and x.traits[2]>=7 and x.traits[2]>x.traits[1] and (

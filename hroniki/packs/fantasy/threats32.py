@@ -71,7 +71,8 @@ class Threats:
         elif (not road and not cash and can_speak and pressure+15 >= resolve
                 and (help_id := self.contributor32(z,price-z.money))):
             answer = 'help'
-        elif (can_speak and price >= 2 and z.money >= (price+1)//2
+        elif ((self.stage<40 or x.beast in ('devil','guardian','lich'))
+                and can_speak and price >= 2 and z.money >= (price+1)//2
                 and (z.intellect >= 6 or z.career.trade == 'trade')
                 and pressure+25 >= resolve):
             answer,offer = 'counter',(price+1)//2
@@ -111,6 +112,8 @@ class Threats:
         method = 'fire' if fire else 'force'
         # Сильного противника опаснее трогать даже злому вымогателю.
         bluff = resolve + pressure//5 < (27 if kind == 'tribute' else 22) or method not in nature.methods
+        if self.stage>=40 and x.beast not in ('devil','guardian','lich'):
+            bluff=False
         trip = self.trips.get(z.id)
         n = self.record('threat_demand',x.id,z.id,why=kind,
             refs=because((old,'history'),(trip.last if trip else 0,'road'),(exempt,'exemption'),

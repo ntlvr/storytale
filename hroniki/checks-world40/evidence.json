@@ -1,0 +1,3159 @@
+[
+ {
+  "number": 1,
+  "seed": 40182617,
+  "digest": "65324210635aa14ae29b8cea191845576c57d26d5aa4d5c6cb89715e0e25b6ca",
+  "persons": {
+   "640": {
+    "name": "Инна",
+    "final_species": "",
+    "parents": [
+     28,
+     231
+    ],
+    "occupations": [
+     [
+      0,
+      "ученица"
+     ],
+     [
+      67501,
+      "швея"
+     ],
+     [
+      79446,
+      "воительница"
+     ],
+     [
+      103150,
+      "пекарка"
+     ],
+     [
+      117426,
+      "конюшая"
+     ]
+    ],
+    "death": 144930
+   },
+   "231": {
+    "name": "Барус",
+    "final_species": "",
+    "parents": [
+     229,
+     230
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      10813,
+      "портной"
+     ]
+    ],
+    "death": 108180
+   },
+   "524": {
+    "name": "Астар",
+    "final_species": "devil",
+    "parents": [],
+    "occupations": [],
+    "death": 0
+   },
+   "229": {
+    "name": "Зарас",
+    "final_species": "",
+    "parents": [],
+    "occupations": [
+     [
+      0,
+      "портной"
+     ]
+    ],
+    "death": 64754
+   }
+  },
+  "events": [
+   {
+    "id": 64754,
+    "t": 120,
+    "loc": 7,
+    "kind": "natural",
+    "a": 229,
+    "b": 0,
+    "c": 0,
+    "why": "age",
+    "refs": {},
+    "delta": {
+     "dead": 229
+    },
+    "affected": [],
+    "day": 10800
+   },
+   {
+    "id": 79446,
+    "t": 160,
+    "loc": 7,
+    "kind": "profession",
+    "a": 640,
+    "b": 16,
+    "c": 0,
+    "why": "better",
+    "refs": {
+     "67501": "former",
+     "79445": "cause"
+    },
+    "delta": {
+     "old": "tailor",
+     "new": "warrior",
+     "job": 26,
+     "trade": "guard",
+     "rank": 5,
+     "old_rank": 49,
+     "teacher": 16,
+     "effective": 79446
+    },
+    "affected": [],
+    "day": 14400
+   },
+   {
+    "id": 98042,
+    "t": 204,
+    "loc": 0,
+    "kind": "deny",
+    "a": 640,
+    "b": 589,
+    "c": 0,
+    "why": "serve",
+    "refs": {
+     "92896": "motive",
+     "93005": "heard",
+     "98041": "arrival"
+    },
+    "delta": {
+     "request": "serve",
+     "refused": 640
+    },
+    "affected": [],
+    "day": 18416
+   },
+   {
+    "id": 98255,
+    "t": 205,
+    "loc": 7,
+    "kind": "plea",
+    "a": 640,
+    "b": 0,
+    "c": 0,
+    "why": "glory",
+    "refs": {
+     "98042": "cause",
+     "96816": "obstacle"
+    },
+    "delta": {
+     "obstacle": "prove"
+    },
+    "affected": [],
+    "day": 18450
+   },
+   {
+    "id": 98257,
+    "t": 205,
+    "loc": 0,
+    "kind": "offer_price",
+    "a": 524,
+    "b": 640,
+    "c": 0,
+    "why": "voice",
+    "refs": {
+     "98256": "wish"
+    },
+    "delta": {
+     "price_name": "голос",
+     "person": 0,
+     "due": 18810
+    },
+    "affected": [],
+    "day": 18450
+   },
+   {
+    "id": 98258,
+    "t": 205,
+    "loc": 7,
+    "kind": "pact",
+    "a": 640,
+    "b": 524,
+    "c": 0,
+    "why": "glory",
+    "refs": {
+     "98257": "terms",
+     "98255": "vow",
+     "96816": "obstacle"
+    },
+    "delta": {
+     "price": "voice",
+     "price_name": "голос",
+     "person": 0,
+     "target": 0,
+     "ward": 0,
+     "due": 18810,
+     "urgency": 110,
+     "resistance": 95,
+     "obstacle": "prove",
+     "bonus": 0
+    },
+    "affected": [],
+    "day": 18450
+   },
+   {
+    "id": 98259,
+    "t": 205,
+    "loc": 7,
+    "kind": "borrowed_fame",
+    "a": 640,
+    "b": 524,
+    "c": 0,
+    "why": "prove",
+    "refs": {
+     "98258": "pact"
+    },
+    "delta": {
+     "until": 18810
+    },
+    "affected": [
+     95,
+     96,
+     183,
+     408,
+     460,
+     248,
+     231,
+     699,
+     435,
+     216,
+     737,
+     575,
+     626,
+     67,
+     108,
+     541,
+     676,
+     582,
+     655,
+     706,
+     691,
+     403,
+     332,
+     667,
+     639,
+     731,
+     40,
+     641,
+     132
+    ],
+    "day": 18450
+   },
+   {
+    "id": 99728,
+    "t": 209,
+    "loc": 7,
+    "kind": "pact_due",
+    "a": 640,
+    "b": 524,
+    "c": 0,
+    "why": "pact",
+    "refs": {
+     "98258": "cause",
+     "98255": "vow"
+    },
+    "delta": {
+     "loss": "voice"
+    },
+    "affected": [],
+    "day": 18810
+   },
+   {
+    "id": 99729,
+    "t": 209,
+    "loc": 7,
+    "kind": "maim",
+    "a": 640,
+    "b": 0,
+    "c": 0,
+    "why": "pact_due",
+    "refs": {
+     "99728": "cause",
+     "98255": "vow"
+    },
+    "delta": {
+     "loss": "voice",
+     "trouble": "voice",
+     "origin_type": "pact",
+     "person": 0,
+     "deal": 98258
+    },
+    "affected": [],
+    "day": 18810
+   },
+   {
+    "id": 99753,
+    "t": 209,
+    "loc": 0,
+    "kind": "property_effect",
+    "a": 524,
+    "b": 524,
+    "c": 0,
+    "why": "noise",
+    "refs": {
+     "99729": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 18900,
+     "trouble": "noise",
+     "carrier": 99729,
+     "material": "price"
+    },
+    "affected": [],
+    "day": 18810
+   },
+   {
+    "id": 99754,
+    "t": 209,
+    "loc": 0,
+    "kind": "property_effect",
+    "a": 524,
+    "b": 728,
+    "c": 0,
+    "why": "lure",
+    "refs": {
+     "99729": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 18900,
+     "trouble": "lure",
+     "destination": 0,
+     "carrier": 99729,
+     "material": "price"
+    },
+    "affected": [],
+    "day": 18810
+   },
+   {
+    "id": 103150,
+    "t": 220,
+    "loc": 7,
+    "kind": "profession",
+    "a": 640,
+    "b": 95,
+    "c": 0,
+    "why": "study",
+    "refs": {
+     "79446": "former",
+     "103149": "cause"
+    },
+    "delta": {
+     "old": "warrior",
+     "new": "baker",
+     "job": 3,
+     "trade": "food",
+     "rank": 5,
+     "old_rank": 67,
+     "teacher": 95,
+     "effective": 103150
+    },
+    "affected": [],
+    "day": 19800
+   },
+   {
+    "id": 105471,
+    "t": 226,
+    "loc": 7,
+    "kind": "plea",
+    "a": 231,
+    "b": 231,
+    "c": 0,
+    "why": "youth",
+    "refs": {
+     "64754": "cause"
+    },
+    "delta": {
+     "obstacle": "aging"
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105472,
+    "t": 226,
+    "loc": 7,
+    "kind": "ask_desire",
+    "a": 231,
+    "b": 231,
+    "c": 0,
+    "why": "youth",
+    "refs": {
+     "105471": "vow"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105473,
+    "t": 226,
+    "loc": 0,
+    "kind": "offer_price",
+    "a": 524,
+    "b": 231,
+    "c": 0,
+    "why": "sleep",
+    "refs": {
+     "105472": "wish"
+    },
+    "delta": {
+     "price_name": "сон",
+     "person": 0,
+     "due": 20700
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105474,
+    "t": 226,
+    "loc": 7,
+    "kind": "refuse_pact",
+    "a": 231,
+    "b": 524,
+    "c": 0,
+    "why": "youth",
+    "refs": {
+     "105473": "terms",
+     "105471": "vow"
+    },
+    "delta": {
+     "price": "sleep",
+     "price_name": "сон",
+     "person": 0,
+     "target": 231,
+     "ward": 0,
+     "due": 20700,
+     "urgency": 108,
+     "resistance": 112,
+     "obstacle": "aging",
+     "bonus": 0
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105475,
+    "t": 226,
+    "loc": 7,
+    "kind": "seek_property",
+    "a": 231,
+    "b": 524,
+    "c": 640,
+    "why": "love",
+    "refs": {
+     "105474": "evidence",
+     "99729": "custody"
+    },
+    "delta": {
+     "property": "noise",
+     "carrier": 99729,
+     "witness": 105474,
+     "reason": 105474,
+     "drive": 30,
+     "kind40": "price"
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105476,
+    "t": 226,
+    "loc": 7,
+    "kind": "item_change",
+    "a": 231,
+    "b": 524,
+    "c": 0,
+    "why": "steal",
+    "refs": {
+     "99729": "custody",
+     "105475": "motive"
+    },
+    "delta": {
+     "carrier": 99729,
+     "kind40": "price",
+     "key": "voice",
+     "previous": 524,
+     "owner": 231,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105477,
+    "t": 226,
+    "loc": 7,
+    "kind": "item_change",
+    "a": 231,
+    "b": 640,
+    "c": 0,
+    "why": "give",
+    "refs": {
+     "105476": "motive"
+    },
+    "delta": {
+     "carrier": 99729,
+     "kind40": "price",
+     "key": "voice",
+     "previous": 231,
+     "owner": 640,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 105478,
+    "t": 226,
+    "loc": 7,
+    "kind": "reclaim",
+    "a": 640,
+    "b": 231,
+    "c": 0,
+    "why": "voice",
+    "refs": {
+     "105477": "access",
+     "99729": "loss"
+    },
+    "delta": {
+     "carrier": 99729
+    },
+    "affected": [],
+    "day": 20340
+   },
+   {
+    "id": 108180,
+    "t": 236,
+    "loc": 7,
+    "kind": "natural",
+    "a": 231,
+    "b": 0,
+    "c": 0,
+    "why": "age",
+    "refs": {},
+    "delta": {
+     "dead": 231
+    },
+    "affected": [],
+    "day": 21240
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "seed": 40182615,
+  "digest": "7146d325f2c55f3c7fcef9bdddc552e72b8680b0df2ab76399a680288b17f567",
+  "persons": {
+   "207": {
+    "name": "Элор",
+    "final_species": "",
+    "parents": [
+     205,
+     206
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      24691,
+      "маг"
+     ],
+     [
+      87294,
+      "варвар"
+     ],
+     [
+      119690,
+      "рыцарь"
+     ]
+    ],
+    "death": 134336
+   },
+   "552": {
+    "name": "Ярона",
+    "final_species": "",
+    "parents": [
+     268,
+     467
+    ],
+    "occupations": [
+     [
+      0,
+      "ученица"
+     ],
+     [
+      46313,
+      "свинопаска"
+     ],
+     [
+      57751,
+      "мельничиха"
+     ]
+    ],
+    "death": 134343
+   },
+   "682": {
+    "name": "Тарус",
+    "final_species": "",
+    "parents": [
+     80,
+     379
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      82778,
+      "каменщик"
+     ]
+    ],
+    "death": 169528
+   },
+   "1016": {
+    "name": "Равина",
+    "final_species": "",
+    "parents": [
+     821,
+     682
+    ],
+    "occupations": [
+     [
+      0,
+      "ученица"
+     ],
+     [
+      166696,
+      "каменщица"
+     ]
+    ],
+    "death": 0
+   },
+   "814": {
+    "name": "Моток",
+    "final_species": "spider",
+    "parents": [],
+    "occupations": [],
+    "death": 0
+   }
+  },
+  "events": [
+   {
+    "id": 45,
+    "t": 0,
+    "loc": 15,
+    "kind": "held",
+    "a": 63,
+    "b": 0,
+    "c": 0,
+    "why": "gold",
+    "refs": {},
+    "delta": {
+     "item": "gold"
+    },
+    "affected": [],
+    "day": 0
+   },
+   {
+    "id": 62474,
+    "t": 112,
+    "loc": 24,
+    "kind": "marry",
+    "a": 552,
+    "b": 207,
+    "c": 0,
+    "why": "family",
+    "refs": {
+     "61848": "motive",
+     "62471": "origin",
+     "62472": "cause",
+     "62473": "cause"
+    },
+    "delta": {
+     "union": [
+      552,
+      207
+     ]
+    },
+    "affected": [],
+    "day": 10080
+   },
+   {
+    "id": 91757,
+    "t": 168,
+    "loc": 15,
+    "kind": "token_found",
+    "a": 207,
+    "b": 0,
+    "c": 0,
+    "why": "find",
+    "refs": {
+     "91260": "lost"
+    },
+    "delta": {
+     "item": "gold"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 91821,
+    "t": 168,
+    "loc": 15,
+    "kind": "property_effect",
+    "a": 207,
+    "b": 351,
+    "c": 0,
+    "why": "gold",
+    "refs": {
+     "91757": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 15210,
+     "trouble": "gold",
+     "destination": 15,
+     "carrier": 45,
+     "material": "item"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 91828,
+    "t": 168,
+    "loc": 15,
+    "kind": "seek_property",
+    "a": 682,
+    "b": 207,
+    "c": 605,
+    "why": "envy",
+    "refs": {
+     "90052": "motive",
+     "91821": "evidence",
+     "91757": "custody"
+    },
+    "delta": {
+     "property": "lure",
+     "carrier": 45,
+     "witness": 91821,
+     "reason": 90052,
+     "drive": 50,
+     "kind40": "item"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 91829,
+    "t": 168,
+    "loc": 15,
+    "kind": "item_change",
+    "a": 682,
+    "b": 207,
+    "c": 0,
+    "why": "steal",
+    "refs": {
+     "91757": "custody",
+     "91828": "motive"
+    },
+    "delta": {
+     "carrier": 45,
+     "kind40": "item",
+     "key": "gold",
+     "previous": 207,
+     "owner": 682,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 91830,
+    "t": 168,
+    "loc": 15,
+    "kind": "item_use",
+    "a": 682,
+    "b": 0,
+    "c": 0,
+    "why": "hide",
+    "refs": {
+     "91829": "motive"
+    },
+    "delta": {
+     "carrier": 45,
+     "kind40": "item",
+     "key": "gold"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 91980,
+    "t": 168,
+    "loc": 15,
+    "kind": "property_effect",
+    "a": 682,
+    "b": 68,
+    "c": 0,
+    "why": "gold",
+    "refs": {
+     "91830": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 15210,
+     "trouble": "gold",
+     "destination": 15,
+     "carrier": 45,
+     "material": "item"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 91982,
+    "t": 168,
+    "loc": 15,
+    "kind": "property_effect",
+    "a": 682,
+    "b": 695,
+    "c": 0,
+    "why": "lure",
+    "refs": {
+     "91830": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 15210,
+     "trouble": "lure",
+     "destination": 15,
+     "carrier": 45,
+     "material": "item"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 92024,
+    "t": 168,
+    "loc": 15,
+    "kind": "kill",
+    "a": 207,
+    "b": 777,
+    "c": 0,
+    "why": "hunt",
+    "refs": {
+     "92023": "blow"
+    },
+    "delta": {
+     "dead": 777,
+     "liability": "murder"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 92029,
+    "t": 168,
+    "loc": 15,
+    "kind": "organ_taken",
+    "a": 207,
+    "b": 777,
+    "c": 0,
+    "why": "harvest",
+    "refs": {
+     "92024": "dead"
+    },
+    "delta": {
+     "organ": 11,
+     "species": "spider"
+    },
+    "affected": [],
+    "day": 15120
+   },
+   {
+    "id": 92259,
+    "t": 168,
+    "loc": 15,
+    "kind": "seek_property",
+    "a": 207,
+    "b": 207,
+    "c": 682,
+    "why": "revenge",
+    "refs": {
+     "91829": "motive",
+     "92029": "custody"
+    },
+    "delta": {
+     "property": "sleep",
+     "carrier": 92029,
+     "witness": 92029,
+     "reason": 91829,
+     "drive": 79,
+     "kind40": "organ"
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92260,
+    "t": 168,
+    "loc": 15,
+    "kind": "item_use",
+    "a": 207,
+    "b": 0,
+    "c": 0,
+    "why": "split",
+    "refs": {
+     "92029": "custody",
+     "92259": "motive"
+    },
+    "delta": {
+     "carrier": 92029,
+     "kind40": "organ",
+     "key": "spider"
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92261,
+    "t": 168,
+    "loc": 15,
+    "kind": "organ_lost",
+    "a": 207,
+    "b": 0,
+    "c": 0,
+    "why": "use",
+    "refs": {
+     "92029": "origin",
+     "92260": "use"
+    },
+    "delta": {
+     "organ": 11,
+     "species": "spider",
+     "lost": true
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92262,
+    "t": 168,
+    "loc": 15,
+    "kind": "portion",
+    "a": 207,
+    "b": 0,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "92260": "division"
+    },
+    "delta": {
+     "parent": 92029,
+     "part": 1
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92263,
+    "t": 168,
+    "loc": 15,
+    "kind": "portion",
+    "a": 207,
+    "b": 0,
+    "c": 0,
+    "why": "spider",
+    "refs": {
+     "92260": "division"
+    },
+    "delta": {
+     "parent": 92029,
+     "part": 2
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92264,
+    "t": 168,
+    "loc": 15,
+    "kind": "item_change",
+    "a": 207,
+    "b": 552,
+    "c": 0,
+    "why": "give",
+    "refs": {
+     "92262": "motive"
+    },
+    "delta": {
+     "carrier": 92262,
+     "kind40": "portion",
+     "key": "spider",
+     "previous": 207,
+     "owner": 552,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92265,
+    "t": 168,
+    "loc": 15,
+    "kind": "property_use",
+    "a": 207,
+    "b": 682,
+    "c": 0,
+    "why": "direct",
+    "refs": {
+     "92259": "purpose",
+     "92263": "access"
+    },
+    "delta": {
+     "carrier": 92263,
+     "property": "sleep",
+     "kind40": "portion",
+     "until": 15240,
+     "blocked": 169
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92266,
+    "t": 168,
+    "loc": 15,
+    "kind": "property_effect",
+    "a": 207,
+    "b": 682,
+    "c": 0,
+    "why": "sleep",
+    "refs": {
+     "92265": "source"
+    },
+    "delta": {
+     "action": "direct",
+     "until": 15240,
+     "trouble": "sleep",
+     "carrier": 92263,
+     "material": "portion"
+    },
+    "affected": [],
+    "day": 15150
+   },
+   {
+    "id": 92684,
+    "t": 169,
+    "loc": 15,
+    "kind": "seek_property",
+    "a": 682,
+    "b": 552,
+    "c": 207,
+    "why": "revenge",
+    "refs": {
+     "92266": "motive",
+     "92264": "custody"
+    },
+    "delta": {
+     "property": "sleep",
+     "carrier": 92262,
+     "witness": 92264,
+     "reason": 92266,
+     "drive": 83,
+     "kind40": "portion"
+    },
+    "affected": [],
+    "day": 15240
+   },
+   {
+    "id": 92685,
+    "t": 169,
+    "loc": 15,
+    "kind": "item_change",
+    "a": 682,
+    "b": 552,
+    "c": 0,
+    "why": "steal",
+    "refs": {
+     "92264": "custody",
+     "92684": "motive"
+    },
+    "delta": {
+     "carrier": 92262,
+     "kind40": "portion",
+     "key": "spider",
+     "previous": 552,
+     "owner": 682,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 15240
+   },
+   {
+    "id": 92686,
+    "t": 169,
+    "loc": 15,
+    "kind": "property_use",
+    "a": 682,
+    "b": 207,
+    "c": 0,
+    "why": "direct",
+    "refs": {
+     "92684": "purpose",
+     "92685": "access"
+    },
+    "delta": {
+     "carrier": 92262,
+     "property": "sleep",
+     "kind40": "portion",
+     "until": 15330,
+     "blocked": 170
+    },
+    "affected": [],
+    "day": 15240
+   },
+   {
+    "id": 92687,
+    "t": 169,
+    "loc": 15,
+    "kind": "property_effect",
+    "a": 682,
+    "b": 207,
+    "c": 0,
+    "why": "sleep",
+    "refs": {
+     "92686": "source"
+    },
+    "delta": {
+     "action": "direct",
+     "until": 15330,
+     "trouble": "sleep",
+     "carrier": 92262,
+     "material": "portion"
+    },
+    "affected": [],
+    "day": 15240
+   },
+   {
+    "id": 169528,
+    "t": 368,
+    "loc": 15,
+    "kind": "natural",
+    "a": 682,
+    "b": 0,
+    "c": 0,
+    "why": "age",
+    "refs": {},
+    "delta": {
+     "dead": 682
+    },
+    "affected": [],
+    "day": 33120
+   },
+   {
+    "id": 169531,
+    "t": 368,
+    "loc": 15,
+    "kind": "pass",
+    "a": 1016,
+    "b": 682,
+    "c": 0,
+    "why": "estate",
+    "refs": {
+     "169528": "dead",
+     "91829": "held"
+    },
+    "delta": {
+     "item": "gold"
+    },
+    "affected": [],
+    "day": 33120
+   },
+   {
+    "id": 171942,
+    "t": 372,
+    "loc": 15,
+    "kind": "peril",
+    "a": 814,
+    "b": 0,
+    "c": 0,
+    "why": "web",
+    "refs": {
+     "171077": "history"
+    },
+    "delta": {
+     "level": 5,
+     "previous": 5
+    },
+    "affected": [],
+    "day": 33480
+   },
+   {
+    "id": 172454,
+    "t": 374,
+    "loc": 15,
+    "kind": "seek_property",
+    "a": 1016,
+    "b": 1016,
+    "c": 814,
+    "why": "fear",
+    "refs": {
+     "171942": "motive",
+     "169531": "custody"
+    },
+    "delta": {
+     "witness": 169531,
+     "reason": 171942,
+     "property": "lure",
+     "carrier": 45,
+     "kind40": "item",
+     "drive": 47
+    },
+    "affected": [],
+    "day": 33660
+   },
+   {
+    "id": 172455,
+    "t": 374,
+    "loc": 15,
+    "kind": "property_use",
+    "a": 1016,
+    "b": 814,
+    "c": 0,
+    "why": "defend",
+    "refs": {
+     "172454": "purpose"
+    },
+    "delta": {
+     "carrier": 45,
+     "property": "lure",
+     "kind40": "item",
+     "until": 33750,
+     "blocked": 375
+    },
+    "affected": [],
+    "day": 33660
+   },
+   {
+    "id": 172456,
+    "t": 374,
+    "loc": 15,
+    "kind": "property_effect",
+    "a": 1016,
+    "b": 814,
+    "c": 0,
+    "why": "lure",
+    "refs": {
+     "172455": "source"
+    },
+    "delta": {
+     "action": "defend",
+     "until": 33750,
+     "trouble": "lure",
+     "destination": 15,
+     "carrier": 45,
+     "material": "item"
+    },
+    "affected": [],
+    "day": 33660
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "seed": 40182608,
+  "digest": "c01864f672aa50afacc5d779954c6b7f68ab172accd9bb5e8c2544ec7f41afb1",
+  "persons": {
+   "377": {
+    "name": "Торанд",
+    "final_species": "",
+    "parents": [],
+    "occupations": [
+     [
+      0,
+      "маг"
+     ]
+    ],
+    "death": 24310
+   },
+   "378": {
+    "name": "Келиса",
+    "final_species": "",
+    "parents": [],
+    "occupations": [
+     [
+      0,
+      "пекарка"
+     ]
+    ],
+    "death": 58614
+   },
+   "180": {
+    "name": "Вереда",
+    "final_species": "",
+    "parents": [
+     177,
+     178
+    ],
+    "occupations": [
+     [
+      0,
+      "ученица"
+     ],
+     [
+      2059,
+      "воровка"
+     ]
+    ],
+    "death": 86757
+   },
+   "519": {
+    "name": "Брук",
+    "final_species": "troll",
+    "parents": [],
+    "occupations": [],
+    "death": 36191
+   },
+   "379": {
+    "name": "Элил",
+    "final_species": "",
+    "parents": [
+     377,
+     378
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      2195,
+      "пекарь"
+     ]
+    ],
+    "death": 25602
+   }
+  },
+  "events": [
+   {
+    "id": 4090,
+    "t": 6,
+    "loc": 17,
+    "kind": "peril",
+    "a": 519,
+    "b": 377,
+    "c": 0,
+    "why": "toll",
+    "refs": {
+     "4064": "history",
+     "4089": "trigger",
+     "4088": "demand"
+    },
+    "delta": {
+     "level": 3,
+     "previous": 3,
+     "amount": 3,
+     "doubled": false,
+     "payer": 377,
+     "payee": 519,
+     "before": [
+      137,
+      21
+     ],
+     "after": [
+      134,
+      24
+     ]
+    },
+    "affected": [],
+    "day": 610
+   },
+   {
+    "id": 4133,
+    "t": 7,
+    "loc": 19,
+    "kind": "magic_work",
+    "a": 377,
+    "b": 377,
+    "c": 0,
+    "why": "preserve",
+    "refs": {
+     "2307": "need"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 377,
+       "owner": 377,
+       "kind": "rime",
+       "name": "холод",
+       "powers": {
+        "cold": 4,
+        "ward": 1
+       },
+       "source": 0,
+       "spent": 10,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "cold": 4,
+      "ward": 1
+     },
+     "score": 33,
+     "urgency": 38,
+     "alternatives": {
+      "preserve": 33
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4142,
+    "t": 7,
+    "loc": 19,
+    "kind": "property_effect",
+    "a": 377,
+    "b": 377,
+    "c": 0,
+    "why": "cold",
+    "refs": {
+     "4133": "source"
+    },
+    "delta": {
+     "action": "storage",
+     "until": 720,
+     "trouble": "cold",
+     "crop_lost": 4,
+     "grain": 10,
+     "carrier": 4133,
+     "material": "place"
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4143,
+    "t": 7,
+    "loc": 19,
+    "kind": "portion",
+    "a": 377,
+    "b": 0,
+    "c": 0,
+    "why": "grain",
+    "refs": {
+     "4133": "storage"
+    },
+    "delta": {
+     "taken": 1
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4146,
+    "t": 7,
+    "loc": 19,
+    "kind": "seek_property",
+    "a": 377,
+    "b": 377,
+    "c": 519,
+    "why": "fear",
+    "refs": {
+     "4090": "motive",
+     "4143": "custody"
+    },
+    "delta": {
+     "property": "cold",
+     "carrier": 4143,
+     "witness": 4143,
+     "reason": 4090,
+     "drive": 71,
+     "kind40": "grain"
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4147,
+    "t": 7,
+    "loc": 19,
+    "kind": "item_use",
+    "a": 377,
+    "b": 0,
+    "c": 0,
+    "why": "split",
+    "refs": {
+     "4143": "custody",
+     "4146": "motive"
+    },
+    "delta": {
+     "carrier": 4143,
+     "kind40": "grain",
+     "key": "grain"
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4148,
+    "t": 7,
+    "loc": 19,
+    "kind": "portion",
+    "a": 377,
+    "b": 0,
+    "c": 0,
+    "why": "grain",
+    "refs": {
+     "4147": "division"
+    },
+    "delta": {
+     "parent": 4143,
+     "part": 1
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4149,
+    "t": 7,
+    "loc": 19,
+    "kind": "portion",
+    "a": 377,
+    "b": 0,
+    "c": 0,
+    "why": "grain",
+    "refs": {
+     "4147": "division"
+    },
+    "delta": {
+     "parent": 4143,
+     "part": 2
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4150,
+    "t": 7,
+    "loc": 19,
+    "kind": "item_change",
+    "a": 377,
+    "b": 378,
+    "c": 0,
+    "why": "give",
+    "refs": {
+     "4148": "motive"
+    },
+    "delta": {
+     "carrier": 4148,
+     "kind40": "portion",
+     "key": "grain",
+     "previous": 377,
+     "owner": 378,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4151,
+    "t": 7,
+    "loc": 19,
+    "kind": "property_use",
+    "a": 377,
+    "b": 377,
+    "c": 0,
+    "why": "use",
+    "refs": {
+     "4146": "purpose",
+     "4149": "access"
+    },
+    "delta": {
+     "carrier": 4149,
+     "property": "cold",
+     "kind40": "portion",
+     "until": 720,
+     "blocked": 8
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4152,
+    "t": 7,
+    "loc": 19,
+    "kind": "property_effect",
+    "a": 377,
+    "b": 377,
+    "c": 0,
+    "why": "cold",
+    "refs": {
+     "4151": "source"
+    },
+    "delta": {
+     "action": "use",
+     "until": 720,
+     "trouble": "cold",
+     "crop_lost": 4,
+     "grain": 9,
+     "carrier": 4149,
+     "material": "portion"
+    },
+    "affected": [],
+    "day": 630
+   },
+   {
+    "id": 4172,
+    "t": 7,
+    "loc": 19,
+    "kind": "property_effect",
+    "a": 378,
+    "b": 378,
+    "c": 0,
+    "why": "cold",
+    "refs": {
+     "4150": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 750,
+     "trouble": "cold",
+     "crop_lost": 3,
+     "grain": 9,
+     "carrier": 4148,
+     "material": "portion"
+    },
+    "affected": [],
+    "day": 660
+   },
+   {
+    "id": 4173,
+    "t": 7,
+    "loc": 19,
+    "kind": "observe_property",
+    "a": 180,
+    "b": 378,
+    "c": 0,
+    "why": "fear",
+    "refs": {
+     "4172": "evidence"
+    },
+    "delta": {
+     "carrier": 4148,
+     "observed": "cold",
+     "drive": 111
+    },
+    "affected": [],
+    "day": 660
+   },
+   {
+    "id": 4174,
+    "t": 7,
+    "loc": 19,
+    "kind": "seek_property",
+    "a": 180,
+    "b": 378,
+    "c": 378,
+    "why": "fear",
+    "refs": {
+     "4173": "evidence",
+     "4150": "custody"
+    },
+    "delta": {
+     "property": "cold",
+     "carrier": 4148,
+     "witness": 4173,
+     "reason": 4173,
+     "drive": 111,
+     "kind40": "portion"
+    },
+    "affected": [],
+    "day": 660
+   },
+   {
+    "id": 4175,
+    "t": 7,
+    "loc": 19,
+    "kind": "item_change",
+    "a": 378,
+    "b": 180,
+    "c": 0,
+    "why": "sell",
+    "refs": {
+     "4150": "custody",
+     "4174": "motive"
+    },
+    "delta": {
+     "carrier": 4148,
+     "kind40": "portion",
+     "key": "grain",
+     "previous": 378,
+     "owner": 180,
+     "paid": 20,
+     "payer": 180,
+     "payee": 378,
+     "before": [
+      104,
+      202
+     ],
+     "after": [
+      84,
+      222
+     ]
+    },
+    "affected": [],
+    "day": 660
+   },
+   {
+    "id": 4176,
+    "t": 7,
+    "loc": 19,
+    "kind": "item_use",
+    "a": 180,
+    "b": 0,
+    "c": 0,
+    "why": "destroy",
+    "refs": {
+     "4175": "motive"
+    },
+    "delta": {
+     "carrier": 4148,
+     "kind40": "portion",
+     "key": "grain"
+    },
+    "affected": [],
+    "day": 660
+   }
+  ],
+  "relationship": {
+   "event": 4133,
+   "actor": 377,
+   "other": 378,
+   "spouse": 378,
+   "friend": false,
+   "friend_event": null,
+   "kin": [
+    378,
+    379,
+    380
+   ],
+   "children": [
+    379,
+    380
+   ]
+  }
+ },
+ {
+  "number": 4,
+  "seed": 40182618,
+  "digest": "9a27b69f91880bc9dd9c6a7de6d530f304abbe67c226d1ac701d68e352362606",
+  "persons": {
+   "628": {
+    "name": "Люба",
+    "final_species": "",
+    "parents": [
+     244,
+     343
+    ],
+    "occupations": [
+     [
+      0,
+      "ученица"
+     ],
+     [
+      71433,
+      "лекарка"
+     ],
+     [
+      140420,
+      "паладинка"
+     ]
+    ],
+    "death": 152092
+   },
+   "541": {
+    "name": "Моток",
+    "final_species": "spider",
+    "parents": [],
+    "occupations": [],
+    "death": 0
+   },
+   "211": {
+    "name": "Малдан",
+    "final_species": "",
+    "parents": [
+     209,
+     210
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      27026,
+      "кузнец"
+     ]
+    ],
+    "death": 126625
+   },
+   "127": {
+    "name": "Харест",
+    "final_species": "",
+    "parents": [
+     125,
+     126
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      11499,
+      "охотник"
+     ],
+     [
+      94245,
+      "ткач"
+     ]
+    ],
+    "death": 140480
+   },
+   "595": {
+    "name": "Снег",
+    "final_species": "herd",
+    "parents": [],
+    "occupations": [],
+    "death": 0
+   }
+  },
+  "events": [
+   {
+    "id": 125315,
+    "t": 244,
+    "loc": 24,
+    "kind": "peril",
+    "a": 541,
+    "b": 628,
+    "c": 0,
+    "why": "sleep",
+    "refs": {
+     "125313": "history"
+    },
+    "delta": {
+     "level": 5,
+     "previous": 5,
+     "days": 12,
+     "mode": "foot"
+    },
+    "affected": [],
+    "day": 21973
+   },
+   {
+    "id": 125616,
+    "t": 245,
+    "loc": 23,
+    "kind": "war",
+    "a": 681,
+    "b": 627,
+    "c": 0,
+    "why": "land",
+    "refs": {
+     "113551": "title",
+     "96197": "title"
+    },
+    "delta": {
+     "term": 19,
+     "realm": 1,
+     "levies": [
+      0,
+      544
+     ]
+    },
+    "affected": [],
+    "day": 22050
+   },
+   {
+    "id": 126204,
+    "t": 246,
+    "loc": 21,
+    "kind": "magic_forge",
+    "a": 211,
+    "b": 211,
+    "c": 127,
+    "why": "forge",
+    "refs": {
+     "125616": "need",
+     "115781": "source"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 211,
+       "owner": 211,
+       "kind": "hand",
+       "name": "",
+       "powers": {
+        "force": 5,
+        "forging": 100
+       },
+       "source": 115781,
+       "spent": 0,
+       "wage": 10,
+       "old": "",
+       "paid": 22,
+       "profession": "smith"
+      },
+      {
+       "worker": 636,
+       "owner": 636,
+       "kind": "flame",
+       "name": "посох",
+       "powers": {
+        "heat": 4,
+        "ward": 1
+       },
+       "source": 0,
+       "spent": 0,
+       "wage": 0,
+       "old": "",
+       "paid": 13,
+       "profession": "mage"
+      }
+     ],
+     "powers": {
+      "heat": 4,
+      "ward": 1,
+      "force": 5,
+      "forging": 100
+     },
+     "score": 62,
+     "urgency": 60,
+     "alternatives": {
+      "forge": 62
+     },
+     "price": 60,
+     "quality": 4,
+     "old": "лук",
+     "purpose": "goal",
+     "client": "weaver",
+     "supplies": 25,
+     "memory_score": 0
+    },
+    "affected": [
+     636
+    ],
+    "day": 22140
+   },
+   {
+    "id": 126207,
+    "t": 246,
+    "loc": 21,
+    "kind": "property_effect",
+    "a": 127,
+    "b": 127,
+    "c": 0,
+    "why": "mirror",
+    "refs": {
+     "126204": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 22230,
+     "trouble": "mirror",
+     "carrier": 126204,
+     "material": "gear"
+    },
+    "affected": [],
+    "day": 22140
+   },
+   {
+    "id": 126209,
+    "t": 246,
+    "loc": 21,
+    "kind": "seek_property",
+    "a": 628,
+    "b": 127,
+    "c": 541,
+    "why": "fear",
+    "refs": {
+     "125315": "motive",
+     "126207": "evidence",
+     "126204": "custody"
+    },
+    "delta": {
+     "property": "mirror",
+     "carrier": 126204,
+     "witness": 126207,
+     "reason": 125315,
+     "drive": 30,
+     "kind40": "gear"
+    },
+    "affected": [],
+    "day": 22140
+   },
+   {
+    "id": 126210,
+    "t": 246,
+    "loc": 21,
+    "kind": "item_change",
+    "a": 628,
+    "b": 127,
+    "c": 0,
+    "why": "steal",
+    "refs": {
+     "126204": "custody",
+     "126209": "motive"
+    },
+    "delta": {
+     "carrier": 126204,
+     "kind40": "gear",
+     "key": "sword",
+     "previous": 127,
+     "owner": 628,
+     "paid": 0
+    },
+    "affected": [],
+    "day": 22140
+   },
+   {
+    "id": 126211,
+    "t": 246,
+    "loc": 21,
+    "kind": "property_use",
+    "a": 628,
+    "b": 628,
+    "c": 0,
+    "why": "use",
+    "refs": {
+     "126209": "purpose",
+     "126210": "access"
+    },
+    "delta": {
+     "carrier": 126204,
+     "property": "mirror",
+     "kind40": "gear",
+     "until": 22230,
+     "blocked": 247
+    },
+    "affected": [],
+    "day": 22140
+   },
+   {
+    "id": 126212,
+    "t": 246,
+    "loc": 21,
+    "kind": "property_effect",
+    "a": 628,
+    "b": 628,
+    "c": 0,
+    "why": "mirror",
+    "refs": {
+     "126211": "source"
+    },
+    "delta": {
+     "action": "use",
+     "until": 22230,
+     "trouble": "mirror",
+     "carrier": 126204,
+     "material": "gear"
+    },
+    "affected": [],
+    "day": 22140
+   },
+   {
+    "id": 126381,
+    "t": 247,
+    "loc": 21,
+    "kind": "seek_property",
+    "a": 127,
+    "b": 628,
+    "c": 628,
+    "why": "revenge",
+    "refs": {
+     "126210": "custody",
+     "126212": "evidence"
+    },
+    "delta": {
+     "property": "sharp",
+     "carrier": 126204,
+     "witness": 126212,
+     "reason": 126210,
+     "drive": 86,
+     "kind40": "gear"
+    },
+    "affected": [],
+    "day": 22230
+   },
+   {
+    "id": 126382,
+    "t": 247,
+    "loc": 21,
+    "kind": "item_change",
+    "a": 628,
+    "b": 127,
+    "c": 0,
+    "why": "sell",
+    "refs": {
+     "126210": "custody",
+     "126381": "motive"
+    },
+    "delta": {
+     "carrier": 126204,
+     "kind40": "gear",
+     "key": "sword",
+     "previous": 628,
+     "owner": 127,
+     "paid": 30,
+     "payer": 127,
+     "payee": 628,
+     "before": [
+      3242,
+      1179
+     ],
+     "after": [
+      3212,
+      1209
+     ]
+    },
+    "affected": [],
+    "day": 22230
+   },
+   {
+    "id": 126383,
+    "t": 247,
+    "loc": 21,
+    "kind": "property_use",
+    "a": 127,
+    "b": 628,
+    "c": 0,
+    "why": "direct",
+    "refs": {
+     "126381": "purpose",
+     "126382": "access"
+    },
+    "delta": {
+     "carrier": 126204,
+     "property": "sharp",
+     "kind40": "gear",
+     "until": 22320,
+     "blocked": 248
+    },
+    "affected": [],
+    "day": 22230
+   },
+   {
+    "id": 126384,
+    "t": 247,
+    "loc": 21,
+    "kind": "property_effect",
+    "a": 127,
+    "b": 628,
+    "c": 0,
+    "why": "sharp",
+    "refs": {
+     "126383": "source"
+    },
+    "delta": {
+     "action": "direct",
+     "until": 22320,
+     "trouble": "sharp",
+     "carrier": 126204,
+     "material": "gear"
+    },
+    "affected": [],
+    "day": 22230
+   },
+   {
+    "id": 126457,
+    "t": 247,
+    "loc": 21,
+    "kind": "magic_work",
+    "a": 595,
+    "b": 595,
+    "c": 628,
+    "why": "mend",
+    "refs": {
+     "126384": "need",
+     "120731": "experience"
+    },
+    "delta": {
+     "team": [
+      {
+       "worker": 595,
+       "owner": 595,
+       "kind": "herd",
+       "name": "единорог",
+       "powers": {
+        "life": 4,
+        "ward": 2
+       },
+       "source": 0,
+       "spent": 0,
+       "wage": 0,
+       "old": ""
+      }
+     ],
+     "powers": {
+      "life": 4,
+      "ward": 2
+     },
+     "score": 70,
+     "urgency": 70,
+     "alternatives": {
+      "mend": 70
+     },
+     "price": 0,
+     "memory_score": 0
+    },
+    "affected": [],
+    "day": 22230
+   }
+  ]
+ },
+ {
+  "number": 5,
+  "seed": 40182615,
+  "digest": "7146d325f2c55f3c7fcef9bdddc552e72b8680b0df2ab76399a680288b17f567",
+  "persons": {
+   "170": {
+    "name": "Марона",
+    "final_species": "",
+    "parents": [],
+    "occupations": [
+     [
+      0,
+      "торговка"
+     ]
+    ],
+    "death": 59949
+   },
+   "169": {
+    "name": "Ярвит",
+    "final_species": "",
+    "parents": [],
+    "occupations": [
+     [
+      0,
+      "воин"
+     ]
+    ],
+    "death": 28905
+   },
+   "171": {
+    "name": "Лисик",
+    "final_species": "",
+    "parents": [
+     169,
+     170
+    ],
+    "occupations": [
+     [
+      0,
+      "ученик"
+     ],
+     [
+      7319,
+      "лавочник"
+     ]
+    ],
+    "death": 112406
+   },
+   "524": {
+    "name": "Астар",
+    "final_species": "devil",
+    "parents": [],
+    "occupations": [],
+    "death": 0
+   },
+   "97": {
+    "name": "Роман",
+    "final_species": "",
+    "parents": [],
+    "occupations": [
+     [
+      0,
+      "травник"
+     ]
+    ],
+    "death": 39853
+   }
+  },
+  "events": [
+   {
+    "id": 1597,
+    "t": 0,
+    "loc": 17,
+    "kind": "vault_open",
+    "a": 169,
+    "b": 0,
+    "c": 0,
+    "why": "explore",
+    "refs": {
+     "1596": "origin",
+     "671": "vow"
+    },
+    "delta": {
+     "ruin": 17,
+     "artifact": "Огненный венец",
+     "amount": 470
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1599,
+    "t": 0,
+    "loc": 17,
+    "kind": "divide_gold",
+    "a": 169,
+    "b": 172,
+    "c": 0,
+    "why": "explore",
+    "refs": {
+     "1597": "split",
+     "671": "vow"
+    },
+    "delta": {
+     "vault": 1597,
+     "paid": 156
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1600,
+    "t": 0,
+    "loc": 17,
+    "kind": "divide_gold",
+    "a": 169,
+    "b": 269,
+    "c": 0,
+    "why": "explore",
+    "refs": {
+     "1597": "split",
+     "671": "vow",
+     "1599": "previous"
+    },
+    "delta": {
+     "vault": 1597,
+     "paid": 156
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1606,
+    "t": 0,
+    "loc": 17,
+    "kind": "property_effect",
+    "a": 169,
+    "b": 501,
+    "c": 0,
+    "why": "gold",
+    "refs": {
+     "1599": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 150,
+     "trouble": "gold",
+     "destination": 17,
+     "carrier": 1599,
+     "material": "purse"
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1608,
+    "t": 0,
+    "loc": 17,
+    "kind": "observe_property",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "envy",
+    "refs": {
+     "1606": "evidence"
+    },
+    "delta": {
+     "carrier": 1599,
+     "observed": "gold",
+     "drive": 101
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1609,
+    "t": 0,
+    "loc": 17,
+    "kind": "property_effect",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "gold",
+    "refs": {
+     "1600": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 150,
+     "trouble": "gold",
+     "destination": 17,
+     "carrier": 1600,
+     "material": "purse"
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1610,
+    "t": 0,
+    "loc": 17,
+    "kind": "observe_property",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "envy",
+    "refs": {
+     "1609": "evidence"
+    },
+    "delta": {
+     "carrier": 1600,
+     "observed": "gold",
+     "drive": 101
+    },
+    "affected": [],
+    "day": 60
+   },
+   {
+    "id": 1752,
+    "t": 1,
+    "loc": 17,
+    "kind": "gate_open",
+    "a": 169,
+    "b": 0,
+    "c": 0,
+    "why": "seal",
+    "refs": {
+     "1597": "origin"
+    },
+    "delta": {
+     "ruin": 17,
+     "artifact": "Огненный венец"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1753,
+    "t": 1,
+    "loc": 17,
+    "kind": "fiend",
+    "a": 524,
+    "b": 170,
+    "c": 0,
+    "why": "seal",
+    "refs": {
+     "1752": "origin"
+    },
+    "delta": {
+     "count": 1
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1755,
+    "t": 1,
+    "loc": 17,
+    "kind": "hex",
+    "a": 170,
+    "b": 524,
+    "c": 0,
+    "why": "fiend",
+    "refs": {
+     "1753": "cause"
+    },
+    "delta": {
+     "trouble": "door",
+     "curse": "seal",
+     "past": {
+      "person": 170,
+      "trade": "trade",
+      "rank": 56,
+      "family": [
+       171,
+       172,
+       169
+      ],
+      "spouse": 169,
+      "children": [
+       171,
+       172
+      ],
+      "friends": [
+       171
+      ],
+      "grudges": {},
+      "killer": 0,
+      "vow": 0,
+      "benefactors": {},
+      "death": 0
+     },
+     "form": "hex"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1775,
+    "t": 1,
+    "loc": 17,
+    "kind": "harm_choice",
+    "a": 170,
+    "b": 0,
+    "c": 0,
+    "why": "buy",
+    "refs": {
+     "1774": "response",
+     "1755": "burden"
+    },
+    "delta": {
+     "trouble": "door",
+     "source": 1755,
+     "item": "portrait",
+     "paid": 10
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1810,
+    "t": 1,
+    "loc": 17,
+    "kind": "property_effect",
+    "a": 170,
+    "b": 170,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "1755": "source"
+    },
+    "delta": {
+     "action": "contact",
+     "until": 180,
+     "trouble": "memory",
+     "other": 171,
+     "carrier": 1755,
+     "material": "hex"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1811,
+    "t": 1,
+    "loc": 17,
+    "kind": "harm_trigger",
+    "a": 170,
+    "b": 171,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "1810": "burden"
+    },
+    "delta": {
+     "trouble": "memory"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1812,
+    "t": 1,
+    "loc": 17,
+    "kind": "harm_choice",
+    "a": 170,
+    "b": 171,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "1811": "response",
+     "1810": "burden"
+    },
+    "delta": {
+     "trouble": "memory",
+     "source": 1810
+    },
+    "affected": [
+     171
+    ],
+    "day": 90
+   },
+   {
+    "id": 1814,
+    "t": 1,
+    "loc": 17,
+    "kind": "seek_property",
+    "a": 170,
+    "b": 170,
+    "c": 169,
+    "why": "envy",
+    "refs": {
+     "1610": "motive",
+     "1755": "custody"
+    },
+    "delta": {
+     "property": "forget",
+     "carrier": 1755,
+     "witness": 1755,
+     "reason": 1610,
+     "drive": 81,
+     "kind40": "hex"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1815,
+    "t": 1,
+    "loc": 17,
+    "kind": "property_use",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "direct",
+    "refs": {
+     "1814": "access"
+    },
+    "delta": {
+     "carrier": 1755,
+     "property": "forget",
+     "kind40": "hex",
+     "until": 180,
+     "blocked": 2
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1816,
+    "t": 1,
+    "loc": 17,
+    "kind": "property_effect",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "1815": "source"
+    },
+    "delta": {
+     "action": "direct",
+     "until": 180,
+     "trouble": "memory",
+     "other": 170,
+     "carrier": 1755,
+     "material": "hex"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1817,
+    "t": 1,
+    "loc": 17,
+    "kind": "harm_trigger",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "1816": "burden"
+    },
+    "delta": {
+     "trouble": "memory"
+    },
+    "affected": [],
+    "day": 90
+   },
+   {
+    "id": 1818,
+    "t": 1,
+    "loc": 17,
+    "kind": "harm_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "1817": "response",
+     "1816": "burden"
+    },
+    "delta": {
+     "trouble": "memory",
+     "source": 1816
+    },
+    "affected": [
+     170
+    ],
+    "day": 90
+   },
+   {
+    "id": 2222,
+    "t": 2,
+    "loc": 17,
+    "kind": "harm_choice",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "2221": "response",
+     "1755": "burden",
+     "1775": "consequence"
+    },
+    "delta": {
+     "trouble": "door",
+     "source": 1755
+    },
+    "affected": [
+     169,
+     172
+    ],
+    "day": 210
+   },
+   {
+    "id": 3593,
+    "t": 4,
+    "loc": 17,
+    "kind": "post_leg",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "letter",
+    "refs": {
+     "3328": "chain"
+    },
+    "delta": {
+     "fact": 3327,
+     "origin": 16,
+     "claim": 170
+    },
+    "affected": [],
+    "day": 367
+   },
+   {
+    "id": 3594,
+    "t": 4,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "impostor",
+    "refs": {
+     "1818": "forgot",
+     "3593": "contact"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 1
+    },
+    "affected": [],
+    "day": 367
+   },
+   {
+    "id": 3595,
+    "t": 4,
+    "loc": 16,
+    "kind": "post_leg",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "letter",
+    "refs": {
+     "3330": "chain"
+    },
+    "delta": {
+     "fact": 3329,
+     "origin": 17,
+     "claim": 169
+    },
+    "affected": [],
+    "day": 367
+   },
+   {
+    "id": 3596,
+    "t": 4,
+    "loc": 16,
+    "kind": "recognition_choice",
+    "a": 170,
+    "b": 169,
+    "c": 171,
+    "why": "believe",
+    "refs": {
+     "2222": "forgot",
+     "3595": "contact"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 1
+    },
+    "affected": [],
+    "day": 367
+   },
+   {
+    "id": 5916,
+    "t": 8,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "ask",
+    "refs": {
+     "1818": "forgot",
+     "5915": "contact",
+     "3594": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 2
+    },
+    "affected": [],
+    "day": 727
+   },
+   {
+    "id": 7874,
+    "t": 12,
+    "loc": 16,
+    "kind": "recognition_choice",
+    "a": 170,
+    "b": 171,
+    "c": 172,
+    "why": "believe",
+    "refs": {
+     "1812": "contact"
+    },
+    "delta": {
+     "mode": "meeting",
+     "visits": 1
+    },
+    "affected": [],
+    "day": 1080
+   },
+   {
+    "id": 8123,
+    "t": 12,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "ask",
+    "refs": {
+     "1818": "forgot",
+     "8122": "contact",
+     "5916": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 3
+    },
+    "affected": [],
+    "day": 1087
+   },
+   {
+    "id": 10305,
+    "t": 16,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "ask",
+    "refs": {
+     "1818": "forgot",
+     "10304": "contact",
+     "8123": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 4
+    },
+    "affected": [],
+    "day": 1447
+   },
+   {
+    "id": 12438,
+    "t": 20,
+    "loc": 16,
+    "kind": "harm_choice",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "forget",
+    "refs": {
+     "12437": "response",
+     "1755": "burden",
+     "2222": "consequence"
+    },
+    "delta": {
+     "trouble": "door",
+     "source": 1755
+    },
+    "affected": [
+     169,
+     171,
+     172
+    ],
+    "day": 1800
+   },
+   {
+    "id": 12704,
+    "t": 20,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "ask",
+    "refs": {
+     "1818": "forgot",
+     "12703": "contact",
+     "10305": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 5
+    },
+    "affected": [],
+    "day": 1807
+   },
+   {
+    "id": 12814,
+    "t": 20,
+    "loc": 24,
+    "kind": "cleanse",
+    "a": 170,
+    "b": 97,
+    "c": 0,
+    "why": "hex",
+    "refs": {
+     "1755": "cause",
+     "2347": "choice",
+     "12813": "evidence",
+     "12343": "practice",
+     "6859": "notes"
+    },
+    "delta": {
+     "paid": 80,
+     "rank": 76,
+     "price": 80,
+     "sponsor": 170,
+     "payer": 170,
+     "payee": 97,
+     "before": [
+      230,
+      567
+     ],
+     "after": [
+      150,
+      647
+     ]
+    },
+    "affected": [],
+    "day": 1817
+   },
+   {
+    "id": 14745,
+    "t": 24,
+    "loc": 16,
+    "kind": "recognition_choice",
+    "a": 170,
+    "b": 171,
+    "c": 0,
+    "why": "new",
+    "refs": {
+     "12438": "contact"
+    },
+    "delta": {
+     "mode": "meeting",
+     "visits": 1
+    },
+    "affected": [],
+    "day": 2160
+   },
+   {
+    "id": 14969,
+    "t": 24,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "ask",
+    "refs": {
+     "1818": "forgot",
+     "14968": "contact",
+     "12704": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 6
+    },
+    "affected": [],
+    "day": 2167
+   },
+   {
+    "id": 14971,
+    "t": 24,
+    "loc": 16,
+    "kind": "recognition_choice",
+    "a": 170,
+    "b": 169,
+    "c": 171,
+    "why": "believe",
+    "refs": {
+     "12438": "forgot",
+     "14970": "contact"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 1
+    },
+    "affected": [],
+    "day": 2167
+   },
+   {
+    "id": 17649,
+    "t": 28,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "ask",
+    "refs": {
+     "1818": "forgot",
+     "17648": "contact",
+     "14969": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 7
+    },
+    "affected": [],
+    "day": 2527
+   },
+   {
+    "id": 20018,
+    "t": 32,
+    "loc": 16,
+    "kind": "seek_contact",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "letter",
+    "refs": {
+     "1818": "lost"
+    },
+    "delta": {},
+    "affected": [],
+    "day": 2880
+   },
+   {
+    "id": 20306,
+    "t": 32,
+    "loc": 17,
+    "kind": "post_leg",
+    "a": 170,
+    "b": 169,
+    "c": 0,
+    "why": "letter",
+    "refs": {
+     "20019": "chain"
+    },
+    "delta": {
+     "fact": 20018,
+     "origin": 16,
+     "claim": 170
+    },
+    "affected": [],
+    "day": 2887
+   },
+   {
+    "id": 20307,
+    "t": 32,
+    "loc": 17,
+    "kind": "recognition_choice",
+    "a": 169,
+    "b": 170,
+    "c": 0,
+    "why": "believe",
+    "refs": {
+     "1818": "forgot",
+     "20306": "contact",
+     "17649": "prior"
+    },
+    "delta": {
+     "mode": "letter",
+     "visits": 8
+    },
+    "affected": [],
+    "day": 2887
+   }
+  ],
+  "relationship": {
+   "event": 1609,
+   "actor": 170,
+   "other": 169,
+   "spouse": 169,
+   "friend": false,
+   "friend_event": null,
+   "kin": [
+    169,
+    171,
+    172
+   ],
+   "children": [
+    171,
+    172
+   ]
+  }
+ }
+]

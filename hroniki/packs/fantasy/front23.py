@@ -619,6 +619,9 @@ class Front:
         u=self.undead.get(y.id) or (d.army if d else None)
         if not u and self.ruler(y.id):
             u=next((v for v in self.field_hosts.values() if v.owner==y.id and v.size),None)
+        if u and self.stage>=40 and (cover:=self.active40(x.id,'veil')) and not self.lit(y.home):
+            refs[cover]='cover'
+            u=None
         if u and u.size and not x.beast and not y.prisoner and act!='escape':
             # Only the retinue is present inside a commander's quarters.
             bid=min(15,x.money)
