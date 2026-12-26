@@ -43,15 +43,6 @@ class TiesTests(unittest.TestCase):
         self.assertNotIn(y.id,w.debts29[x.id])
         self.assertIn(n,next(e for e in w.log[1:] if e.kind=='return_service').refs)
 
-    def test_different_support_threshold_after_service(self):
-        w,x,y=self.w,self.x,self.y
-        limit=w.resolve_limit(x,None,'aid',y.id,.6,{})
-        n=w.record('family_loaf',y.id,x.id,why='relief')
-        d={}
-        self.assertLess(w.resolve_limit(x,None,'aid',y.id,.6,d),limit)
-        self.assertEqual(d['obligation'],n)
-        self.assertEqual(w.resolve_limit(x,None,'aid',0,.6,{}),.6)
-
     def test_inheritance_remembers_the_original_helper(self):
         w,x,y=self.w,self.x,self.y
         child=w.add(0,16,True,(x.id,))

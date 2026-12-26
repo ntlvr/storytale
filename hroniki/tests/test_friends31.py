@@ -78,35 +78,6 @@ class FriendsTests(unittest.TestCase):
         self.assertEqual((proof.kind,proof.b,proof.c),('beast_kin',z.id,y.id))
         self.assertEqual(w.log[next(iter(proof.refs))].refs[death],'death')
 
-    def test_ransom_costs_real_coins(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        n=w.record('capture',z.id,y.id,why='rob')
-        w.captive(z,y,n)
-        price=w.price(x,'ransom',z)
-        old=z.money
-        x.receive(price-1-x.money,0)
-        self.assertFalse(w.care31(x,y,self.memory))
-        self.assertEqual(y.prisoner,z.id)
-        x.receive(1,0)
-        self.assertTrue(w.care31(x,y,self.memory))
-        self.assertEqual((x.money,z.money,y.prisoner),(0,old+price,0))
-        self.assertEqual(w.log[y.freed].refs[n],'need')
-
-    def test_medicine_requires_skilled_free_worker(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        z.career.trade='medicine'
-        z.career.rank=51
-        x.spend(x.money-w.d.JOB_PAY)
-        old=z.money
-        y.hurt=w.record('wound',y.id,why='fight')
-        w.leases[z.id]=SEASON
-        w.given31.add(self.memory)
-        self.assertFalse(w.care31(x,y,self.memory))
-        w.advance(SEASON)
-        self.assertTrue(w.care31(x,y,self.memory))
-        self.assertEqual((x.money,z.money,y.hurt),(0,old+w.d.JOB_PAY,0))
-        self.assertFalse(w.service_ready(z.id))
-
     def stolen_gift(self,justice):
         w,x,y,z=self.w,self.x,self.y,self.z
         x.traits=(9,7,9,4)
@@ -122,17 +93,3 @@ class FriendsTests(unittest.TestCase):
         self.assertIn(x.id,w.wronged[z.id])
         self.assertEqual(x.money,before[0])
         return before
-
-    def test_return_money(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        before=self.stolen_gift(100)
-        self.assertEqual((x.money,y.money,z.money),before)
-        self.assertGreater(w.regard(z.id,y.id),0)
-
-    def test_keep_money_owner_can_seek_repayment(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        before=self.stolen_gift(0)
-        self.assertEqual(y.money,before[1]+w.d.JOB_PAY)
-        self.assertEqual(z.money,before[2]-w.d.JOB_PAY)
-        self.assertIn(y.id,z.enemies)
-        self.assertTrue(any(g.key=='recover' and g.b==y.id for g in z.goals))

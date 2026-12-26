@@ -81,6 +81,7 @@ class Shadow:
             self.provinces[s.id]=p
             p.last=self.record('census',0,loc=s.id,why='city' if city else 'village',
                        living=pop,graves=p.graves,realm=s.group,grain=p.grain,money=p.money)
+        self.emerged=0                  # именных из безымянных за год, см. year и officer
         self.initial=self.inventory()
         self.rolls.append(self.initial)
         self.initial_named=len(self.p)

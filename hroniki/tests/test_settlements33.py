@@ -1,7 +1,7 @@
 """Мир 33. Решение, дорога и последствия остаются разными событиями."""
 from unittest import TestCase
 from unittest.mock import patch
-from tests.bench import world
+from tests.bench import be,world
 from packs.fantasy.people27 import link
 
 
@@ -182,10 +182,11 @@ class World33(TestCase):
         for y in w.p.values():
             if not y.beast and y.career.trade in ('stone','timber') and y.clan==self.g.id:
                 y.blocked=100
-        x=w.p[285]
-        x.blocked=0
+        x=be(w,w.add(self.g.seat,35,False),'mason')
+        x.simple=False
         x.receive(1000)
-        w.move(x,22,0)
+        away=next(s for s,v in w.s.items() if v.group==self.g.id and s!=self.loc and s!=x.home)
+        w.move(x,away,0)
         w.advance(450)
         self.assertFalse(self.events('rebuilt'))
         w.advance(540)
@@ -195,4 +196,4 @@ class World33(TestCase):
         self.assertLess(journey.day,repair.day)
         self.assertEqual(repair.a,x.id)
         self.assertEqual(repair.delta['paid'],journey.delta['paid']+3*w.d.JOB_PAY)
-        self.assertEqual(x.home,22)
+        self.assertEqual(x.home,away)

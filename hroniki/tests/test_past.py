@@ -159,14 +159,15 @@ class PastTests(TestCase):
         w,x,y=self.w,self.other,self.healer
         # Снять чары может только мастер ранга 75 и выше, за восемь смен
         # или четверть кошелька (burdens39.treat39).
-        be(w,w.add(11,50,True),'healer',90)
+        master=be(w,w.add(11,50,True),'healer',90)
         w.record('treat',y.id,x.id,why='medicine',healed=x.id)
         cause=w.record('wish',self.owner.id,why='hunt')
         source=w.hex_person(y,cause)
         self.assertTrue(source)
         self.assertEqual(w.imprints[source]['rank'],86)
+        w.observations[source]=(12,0)       # чары изучили, иначе их никто не снимет
         before=x.money
-        with patch.object(w,'targets',return_value=[x.id,self.owner.id,y.id]):
+        with patch.object(w,'targets',return_value=[x.id,self.owner.id,y.id,master.id]):
             w.visit_changed(y.id,source)
         self.assertNotIn(y.id,w.hexes)
         self.assertEqual(before-x.money,max(8*w.d.JOB_PAY,before//4))

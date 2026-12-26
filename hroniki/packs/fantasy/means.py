@@ -84,7 +84,8 @@ class Means:
         """Злая реликвия: в ней нет ни одного полезного свойства. Такая
         переходит к убийце и клеймит владельца (custody26, past)."""
         from .things43 import PLACE43
-        return all(PLACE43[k][1][1]<0 for k in ITEMS[item][2])
+        t=self.goods40.get(item)
+        return all(PLACE43[k][1][1]<0 for k in (t.props if t else ITEMS[item][2]))
 
     record_kinds={'peril'}
 

@@ -10,10 +10,14 @@ from packs.fantasy.ruins import audit_adventures
 
 class Excavations(unittest.TestCase):
     def setUp(self):
-        self.w=world(31,1)
+        self.w=world(31,3)
 
     def site(self,kind):
-        return next(s for s in self.w.ruins.values() if s.kind==kind)
+        # Какие руины достались миру, решает зерно, поэтому нужный вид назначаем сами.
+        found=[s for s in self.w.ruins.values() if s.kind==kind]
+        site=found[0] if found else next(s for s in self.w.ruins.values() if not s.opened)
+        site.kind=kind
+        return site
 
     def explorer(self,site,rescue=0):
         w=self.w

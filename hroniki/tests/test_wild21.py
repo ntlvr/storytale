@@ -95,7 +95,8 @@ class WildTests(unittest.TestCase):
         x = self.worker('baker',troll.home)
         x.receive(500)
         dest = w.s[x.home].links[0]
-        self.assertTrue(w.depart(x,dest,'return'))
+        with bench.chooses(w,'pay'):        # на мосту заплатил, беда ждёт дальше
+            self.assertTrue(w.depart(x,dest,'return'))
         trip = w.trips[x.id]
         w.day = trip.pending
         with patch.object(w.woods,'random',return_value=0.):

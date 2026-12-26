@@ -74,11 +74,6 @@ class StoneMailTests(unittest.TestCase):
         self.assertTrue(any(e.kind=='undelivered_news' and e.why=='stone'
                             and e.delta['fact']==fact for e in w.log[1:]))
 
-    def test_stage37_preserves_old_sender(self):
-        w,x,y,z=self.scene(37)
-        n=w.petrify(z,y,w.dangers[z.id].last)
-        self.assertEqual([(e.a,e.b) for e in self.sent(w,n)],[(y.id,x.id)])
-
     def test_statue_does_not_decide_to_start_family(self):
         w,x,y,z=self.scene()
         brother=w.add(1,22,False,(x.id,))

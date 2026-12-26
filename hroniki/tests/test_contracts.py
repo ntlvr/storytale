@@ -1,6 +1,6 @@
 """Сценарии с одним кандидатом, без зависимости от удачи на ярмарке."""
 import unittest
-from tests.bench import world
+from tests.bench import be,world
 from unittest.mock import patch
 from packs.fantasy.lives import Life
 from engine.model import Goal
@@ -14,6 +14,7 @@ class Contracts(unittest.TestCase):
         z=self.candidate=w.add(0,30,True)
         target=w.add(1,40,True)
         z.odd=z.fear=''
+        be(w,z,'guard')         # за плату в поход идёт только тот, кто умеет драться
         z.traits=(9,9,9,9)
         z.values['adventure']=100
         z.simple=x.simple=False

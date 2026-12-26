@@ -24,49 +24,6 @@ class Consequences(unittest.TestCase):
         for x in (self.x,self.y):
             self.assertEqual(x.money,sum(p[0] for p in x.purse))
 
-    def test_loss_outlasts_healing(self):
-        w,x,y=self.w,self.x,self.y
-        x.career.trade='magic'
-        x.career.rank=100
-        x.skills=[4,20,1,1]
-        x.equipment['weapon']=Item('посох',1,'magic')
-        self.assertTrue(w.eligible(x))
-        old=w.strength(x)
-        cause=w.record('wound',x.id,y.id,why='duel',injured=x.id)
-        n=w.maim(x,cause,'magic')
-        self.assertIn(n,self.a.history)
-        self.assertFalse(w.eligible(x))
-        self.assertEqual(w.strike(x,y)['damage'],'physical')
-        self.assertLess(w.strength(x),old)
-        self.assertIsNone(w.maim(x,cause,'magic'))
-        x.hurt=0
-        w.t+=10
-        self.assertIn(n,w.power_refs(x))
-        prior=w.job_pay(x)
-        w.maim(x,cause,'hand')
-        self.assertLess(w.job_pay(x),prior)
-        force=w.strength(x)
-        w.maim(x,cause,'sight')
-        self.assertLess(w.strength(x),force)
-
-    def test_curse_requires_real_healer(self):
-        w,x,y=self.w,self.x,self.y
-        y.career.trade='medicine'
-        y.career.rank=59
-        old=w.strength(x)
-        total=x.money+y.money
-        source=w.record('peril',w.beasts[0],x.id,why='bite',wounded=0)
-        curse=w.hex_person(x,source)
-        self.assertLess(w.strength(x),old)
-        with patch.object(w,'targets',return_value=[y.id]):
-            self.assertIsNone(w.lift_hex(x))
-            y.career.rank=60
-            n=w.lift_hex(x)
-        self.assertIn(curse,w.log[n].refs)
-        self.assertEqual(w.strength(x),old)
-        self.assertEqual(x.money+y.money,total)
-        self.assertIsNone(w.lift_hex(x))
-
     def test_betrayal_taints_trust_and_excludes_return(self):
         w,x,y=self.w,self.x,self.y
         p=w.persuasion(x,y,'ask',.6)

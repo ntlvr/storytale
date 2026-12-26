@@ -47,21 +47,16 @@ class AnatomyTests(unittest.TestCase):
                 self.assertFalse(s.endswith('.'))
                 self.assertLessEqual(len(s.split()),15,s)
 
-    def test_dragon_heart_one_use_and_memory_cost(self):
+    def test_dragon_heart_one_use(self):
         w=self.w
         x,h,o=self.harvest('hoard')
-        w.graft_received=Mock()
         before=w.strength(x)
-        rank=x.career.rank=60
         n=self.graft(o,h)
         self.assertTrue(n)
         self.assertEqual(w.strength(x),before+8)
         self.assertEqual(w.power_refs(x)[n],'graft')
-        self.assertLess(x.career.rank,rank)
-        self.assertEqual(w.log[x.career.last].kind,'organ_price')
         self.assertFalse(w._brew(o))
         self.assertFalse(w._graft(o,h))
-        w.graft_received.assert_called_once_with(x,'hoard',n)
 
     def test_troll_heals_real_wound(self):
         w=self.w

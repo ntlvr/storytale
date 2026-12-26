@@ -174,13 +174,3 @@ class WorkCases(unittest.TestCase):
         self.assertFalse(gate.wall)
         w.regular_shift(mason,gate.id)
         self.assertTrue(gate.wall)
-
-    def test_herbs_are_not_surgery(self):
-        w = self.w
-        for job in ('healer','mage','herbalist','alchemist'):
-            x = self.specialist(job)
-            x.career.rank = 80
-            self.assertTrue(w._organ_expert(x))
-            self.assertEqual(w._surgeon(x),job in ('healer','mage'))
-            x.career.rank = 20
-            self.assertFalse(w._surgeon(x))

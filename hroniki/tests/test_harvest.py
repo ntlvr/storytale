@@ -1,6 +1,6 @@
 """Проверки запасов и последствий нехватки пищи в десятом круге."""
 from unittest import TestCase
-from tests.bench import world
+from tests.bench import be,world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
 from packs.fantasy.harvest import audit_harvest
@@ -23,10 +23,11 @@ class HarvestTests(TestCase):
         x.simple=True
         w.consider(x,'grain',n,100)
         x.simple=False
-        x.career.trade='guard'
+        be(w,x,'guard')
         w.consider(x,'grain',n,100)
         self.assertNotIn(x.id,w.current)
-        x.career.trade='food'
+        be(w,x,'miller')
+        x.occupations=[(0,x.job)]
         w.consider(x,'grain',n,100)
         self.assertEqual(w.current[x.id].key,'grain')
         w.close(w.current[x.id],'changed',n)

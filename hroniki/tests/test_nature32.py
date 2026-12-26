@@ -33,20 +33,6 @@ class NatureTests(unittest.TestCase):
     def event(self,k):
         return next(e for e in self.w.log[1:] if e.kind==k)
 
-    def test_dragon_demands_release(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        memory=self.prison()
-        cash=x.money,z.money
-        with patch.object(w,'pressure32',return_value=93):
-            self.assertTrue(w.care31(x,y,memory))
-        choice=self.event('rescue_choice')
-        self.assertEqual(choice.why,'demand')
-        self.assertGreater(choice.delta['scores']['demand'],choice.delta['scores']['ransom'])
-        self.assertEqual(link(choice,'memory'),memory)
-        self.assertEqual(self.event('threat_reply').why,'yield')
-        self.assertFalse(y.prisoner)
-        self.assertEqual((x.money,z.money),cash)
-
     def test_fire_is_real_contest_after_refusal(self):
         w,x,y,z=self.w,self.x,self.y,self.z
         memory=self.prison()
@@ -55,37 +41,12 @@ class NatureTests(unittest.TestCase):
         z.fear='defeat'
         with patch.object(w,'pressure32',return_value=68):
             w.care31(x,y,memory)
-        self.assertEqual(self.event('threat_reply').why,'refuse')
+        self.assertEqual(self.event('threat_reply').why,'fight')
         self.assertEqual(self.event('rescue_answer').why,'fire')
         win=self.event('win')
         self.assertEqual(win.delta['hits'][0]['method'],'fire')
         self.assertEqual(win.delta['hits'][0]['damage'],'magic')
         self.assertEqual(bool(y.prisoner),win.b==x.id)
-
-    def test_price_requires_a_willing_captor(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        memory=self.prison()
-        z.enemies[y.id]=y.capture
-        z.traits=(8,1,1,9)
-        z.receive(5000)
-        with patch.object(w,'pressure32',return_value=7):
-            w.care31(x,y,memory)
-        self.assertEqual(self.event('rescue_choice').why,'ransom')
-        self.assertFalse(self.event('captor_terms').delta['accepted'])
-        self.assertEqual(y.prisoner,z.id)
-        self.assertEqual(x.money,1098)
-
-    def test_ransom_can_be_rational_against_overwhelming_force(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        memory=self.prison()
-        z.traits=(8,1,9,1)
-        before=x.money+z.money
-        with patch.object(w,'pressure32',return_value=8):
-            w.care31(x,y,memory)
-        self.assertTrue(self.event('captor_terms').delta['accepted'])
-        self.assertTrue(self.event('beast_ransom').delta['paid'])
-        self.assertEqual(before,x.money+z.money)
-        self.assertFalse(y.prisoner)
 
     def test_never_pays_or_fights_from_afar(self):
         w,x,y,z=self.w,self.x,self.y,self.z

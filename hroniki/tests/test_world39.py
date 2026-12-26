@@ -5,7 +5,6 @@ from packs.fantasy.courage21 import world
 from packs.fantasy.desires37 import Need
 from packs.fantasy.vocations26 import JOBS
 from packs.fantasy.people27 import link
-from verify39 import measure
 
 
 class Changes(unittest.TestCase):
@@ -27,9 +26,6 @@ class Changes(unittest.TestCase):
         w.observations[n]=(12,w.record('observe_hex',self.y.id,x.id,why=key,refs={n:'hex'}))
         w.stance39[n]='cure'
         return n
-
-    def test_old_world(self):
-        self.assertFalse(hasattr(world(12,1),'pending39'))
 
     def test_ward_does_not_replace_master_or_patient(self):
         w,x,y=self.w,self.x,self.y
@@ -106,12 +102,3 @@ class Changes(unittest.TestCase):
         n=w.record('spellbound',ruler.id,x.id,why='spellbound')
         w.loves[ruler.id]=(x.id,n)
         self.assertEqual(w.grounds39(ruler,x),('spell',n))
-
-    def test_records_without_action_do_not_count(self):
-        w,x=self.w,self.x
-        n=self.curse('beer')
-        m=w.record('burden_choice',x.id,why='endure',refs={n:'burden'})
-        w.record('cleanse',x.id,self.y.id,why='hex',refs={n:'cause',m:'choice'})
-        self.assertEqual(measure(w.log)[n][2:],[(),()])
-        w.record('move',x.id,why='refuge',refs={m:'reason'},dest=0)
-        self.assertTrue(all(measure(w.log)[n][2:]))

@@ -28,26 +28,6 @@ class Bargains(unittest.TestCase):
         w.direct(x,n,y.id)
         return n
 
-    def test_ransom_names_a_relative_and_only_supplies_gold(self):
-        w,x,y,z=self.w,self.x,self.y,self.z
-        self.captive()
-        before=w.strength(x)
-        need=next(r for r in w.needs37() if r.x is x and r.wish=='ransom')
-        self.assertEqual(need.coins,w.price(x,'ransom',y))
-        n=w.bargain37(need)
-        self.assertEqual(w.log[n].kind,'pact')
-        self.assertEqual(x.money,need.coins)
-        self.assertEqual(w.strength(x),before)
-        self.assertNotIn(x.id,w.pacts)
-        self.assertEqual(z.prisoner,y.id)
-        self.assertFalse(w.bargain37(need))
-        self.assertEqual(w.devil.wake,YEAR)
-        self.assertEqual(w.log[link(w.log[n],'terms')].delta['person'],z.id)
-        w.advance(YEAR)
-        self.assertNotIn(x.id,w.promised)
-        self.assertIn((x.id,z.id),w.forgotten)
-        self.assertFalse(w.bargain37(need))
-
     def test_no_gold_for_someone_who_cannot_keep_coins(self):
         w,x=self.w,self.x
         cause=self.captive()

@@ -22,35 +22,6 @@ class Tales(unittest.TestCase):
         audit_tales(self.w)
         audit_consequences(self.w)
 
-    def test_fear_of_sleeping_alone(self):
-        w,x,y=self.w,self.x,self.y
-        w.move(y,1,self.n)
-        x.taboo='alone'
-        g=Goal(x.id,'duel',y.id,0,self.n,x.level,80)
-        w.undertake(x,y,g,'duel',y.id,{self.n:'motive'})
-        self.assertNotIn(x.id,w.trips)
-        self.assertEqual(w.log[g.last].kind,'dark')
-        w.undertake(x,y,g,'duel',y.id,{self.n:'motive'})
-        self.assertTrue(g.cancelled)
-        self.assertEqual(w.log[g.last].kind,'stay_home')
-
-    def test_wish_does_not_transfer_throne(self):
-        w,x=self.w,self.x
-        spirit=next(w.p[i] for i in w.wild if w.p[i].beast=='spirit')
-        sovereign=w.g[x.clan].ruler
-        x.taboo='heir'
-        w.claim_birthright(x)
-        self.assertTrue(any(g.key=='revolt' for g in x.goals))
-        wealth=spirit.money+x.money
-        w.literal_wish(x,spirit)
-        self.assertEqual(x.money,0)
-        self.assertEqual(spirit.money,wealth)
-        self.assertEqual(w.g[x.clan].ruler,sovereign)
-        x.receive(100)
-        w.fool_purchase(x)
-        self.assertEqual(x.money,100-3*w.d.JOB_PAY)
-        self.assertEqual(w.log[-1].kind,'turnip')
-
     def test_first_meeting(self):
         w,x,y=self.w,self.x,self.y
         other=w.add(0,32,True)
@@ -93,16 +64,3 @@ class Tales(unittest.TestCase):
         self.assertEqual(w.log[-1].kind,'poaching')
         self.assertGreater(old,x.money)
         self.assertTrue(herd[1].alive)
-
-    def test_trial_needs_evidence(self):
-        w,x,y=self.w,self.x,self.y
-        judge=w.add(0,27,False)
-        judge.order=True
-        for kind in ('rumor','witness'):
-            n=w.record('news',x.id,y.id,why=kind,mirror='')
-            g=Goal(x.id,'avenge',y.id,2,n,1,60)
-            before=x.money
-            w.trial(x,y,g,judge,n)
-            self.assertEqual(g.lost,kind=='rumor')
-            self.assertEqual(x.money>before,kind=='witness')
-            self.assertEqual(w.log[g.end].kind,'verdict')

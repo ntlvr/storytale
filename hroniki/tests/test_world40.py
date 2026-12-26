@@ -1,6 +1,6 @@
 """Two equal situations. Only the tested action is disabled in the first."""
 from unittest import TestCase
-from tests.bench import world
+from packs.fantasy.courage21 import world
 from packs.fantasy.properties40 import P, WANTS, AURA, FLESH, ENDOW, PRICE, NATIVE, DRAW, OTHER
 from engine.runtime import SEASON
 
@@ -166,6 +166,9 @@ class Effects(TestCase):
         t=w.register40(y,n,'portion','food',('heal',))
         x.hurt=n
         w.want40(x,'fear',y.id,n)
+        for u in w.things40.values():       # другие вещи мира в эту историю не вмешиваются
+            u.hidden=u is not t
+        w.knows40[x.id].clear()
         w.resolve40(x.id)
         self.assertEqual(t.owner,y.id)
         w.knows40[x.id][n]=n

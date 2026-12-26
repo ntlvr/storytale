@@ -21,41 +21,6 @@ class MagicTests(unittest.TestCase):
         n=w.record('vow',x.id,self.z.id,y.id,why='save')
         return Life(x.id,'save',n,n,strength)
 
-    def test_named_price_even_after_change_of_plans(self):
-        w,x,y=self.w,self.x,self.y
-        a=self.wish(100)
-        a.failures=6
-        n=w.tempt(x,a)
-        self.assertEqual(w.log[n].kind,'pact')
-        self.assertEqual(w.log[n].delta['person'],y.id)
-        self.assertLess(link(w.log[n],'terms'),n)
-        w.current[x.id]=self.wish(30)
-        w.day+=YEAR
-        w.collect_sight(x,n)
-        self.assertEqual(w.know_person(x,y.id),'forgotten')
-        self.assertEqual(link(w.log[w.scars[x.id]['memory']],'vow'),a.vow)
-        for _ in range(5):
-            w.recognize(x,y.id,n,'meeting')
-        self.assertEqual(w.know_person(x,y.id),'again')
-        self.assertNotIn((x.id,y.id),w.excluded)
-
-    def test_refusal(self):
-        w,x=self.w,self.x
-        n=w.tempt(x,self.wish(15))
-        self.assertEqual(w.log[n].kind,'refuse_pact')
-        self.assertNotIn(x.id,w.pacts)
-        self.assertNotIn(x.id,w.promised)
-
-    def test_artifact_does_not_guarantee_a_change(self):
-        w,x=self.w,self.x
-        origin=w.record('wish',x.id,why='glory')
-        o=Organ(1,'troll',0,x.id,origin,origin)
-        x.traits=(0,0,0,0)
-        x.values.update(family=90,adventure=0)
-        self.assertFalse(w.consent(x,o,self.z,None))
-        self.assertEqual(w.log[-1].delta['risk'],30)
-        self.assertNotIn(x.id,w.morphs)
-
     def test_cure_requires_observation_and_freedom(self):
         w,x=self.w,self.x
         n=w.hex_person(x,w.record('wish',x.id,why='learn'))

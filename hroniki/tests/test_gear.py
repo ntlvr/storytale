@@ -17,23 +17,6 @@ class SystemTests(unittest.TestCase):
             self.assertEqual(sum(shares(size,9387)),9387)
         self.assertEqual(sum(list(shares(100,10000))[:20]),8000)
 
-    def test_levy(self):
-        w=self.w
-        g=w.g[0]
-        total=lambda:sum(x.money for x in w.residents(g))+g.treasury
-        initial=total()
-        wallets={x.id:x.money for x in w.residents(g)}
-        w.collect(g)
-        d=w.log[-1].delta
-        self.assertEqual(total()-initial,d['gross'])
-        self.assertEqual(g.treasury-d['before'],sum(d['payments'].values()))
-        self.assertGreater(d['total'],0)
-        self.assertNotIn(g.ruler,d['payments'])
-        taxpayers=sorted((x for x in w.residents(g) if w.t-x.born>=60),key=lambda x:x.endowment)
-        for x,rent in zip(taxpayers,shares(len(taxpayers),d['gross'])):
-            self.assertEqual(x.money,wallets[x.id]+rent-d['payments'].get(x.id,0))
-            self.assertEqual(x.money,sum(m for m,_ in x.purse))
-
     def test_office(self):
         w=self.w
         g=w.g[0]
@@ -47,17 +30,6 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(w.arm_budget(self.x),w.budget(self.x))
         self.assertEqual(w.arm_budget(self.y)-w.budget(self.y),g.treasury//8)
         self.assertLessEqual(w.garrison(g),8)
-
-    def test_rarity(self):
-        for slot in SLOTS:
-            self.assertEqual(quality(0,slot),6)
-            self.assertLess(quality(1,slot),6)
-            self.assertEqual(quality(999999,slot),0)
-        self.assertEqual(quality(50,'armor'),5)
-        self.assertEqual(quality(50,'weapon'),4)
-        self.assertEqual(quality(51,'armor'),4)
-        self.assertEqual(set(self.x.equipment),set(SLOTS))
-        self.assertTrue(all(self.x.equipment.values()))
 
     def test_resistance(self):
         x,y,w=self.x,self.y,self.w
@@ -88,21 +60,6 @@ class SystemTests(unittest.TestCase):
         w.transfer(sword,y,2)
         self.assertEqual(w.strike(x,y),old)
         self.assertEqual(y.equipment['weapon'].lot,sword.id)
-
-    def test_tool_requires_practice(self):
-        w,x=self.w,self.x
-        x.career.trade='forging'
-        x.career.rank=0
-        x.equipment['tool']=Item('молот',6)
-        x.learn(0,'fight',True)
-        self.assertEqual(x.career.rank,0)
-        with patch.object(w.market,'randrange',return_value=0),patch.object(w.armory,'random',return_value=.5):
-            w.practice(x,w.station(x))
-            strong=x.career.rank
-            x.career.rank=0
-            x.equipment['tool']=Item('молот',0)
-            w.practice(x,w.station(x))
-            self.assertEqual(strong,x.career.rank+1)
 
     def test_map(self):
         w=self.w

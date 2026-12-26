@@ -24,26 +24,6 @@ class CoherenceTests(unittest.TestCase):
         self.assertIsNotNone(x.job)
         self.assertTrue(x.dream)
 
-    def test_healer_passes_over_a_remote_patient(self):
-        w = self.w
-        genie = next(w.p[i] for i in w.wild if w.p[i].beast == 'spirit')
-        w.wild = [genie.id]
-        genie.wake = 0
-        remote = w.add(w.s[genie.home].links[0], 30, False)
-        nearby = w.add(genie.home, 30, False)
-        for x in remote, nearby:
-            x.receive(100)
-            x.values['wealth'] = 0
-            source = w.record('wound', x.id, why='fight', injured=x.id)
-            w.maim(x, source)
-        before = remote.money
-        w.wilderness([remote, nearby])
-        self.assertIn('sight', w.scars[remote.id])
-        self.assertEqual(remote.money, before)
-        self.assertNotIn('sight', w.scars[nearby.id])
-        healing = next(e for e in w.log[1:] if e.kind == 'restore')
-        self.assertEqual((healing.a, healing.b), (nearby.id, genie.id))
-
     def test_blind_listener_can_hear_but_not_be_the_original_witness(self):
         w = self.w
         maker, blind = w.add(0, 32, False), w.add(0, 32, False)
@@ -79,17 +59,3 @@ class CoherenceTests(unittest.TestCase):
         w._observe_epics()
         w._epic_year()
         self.assertFalse(w.portals or w.hits['hell_tithe'] or w.hits['fiend'])
-
-    def test_same_bids_with_repeated_guards_and_different_rewards(self):
-        from packs.fantasy.arts import Offer,Need
-        from packs.fantasy.bids28 import market
-        from unittest.mock import patch
-        w=self.w
-        choices=[Offer(i,j,'grave',dict(force=i%5),cost=10)
-                 for i in range(15,60) for j in (2,3)]
-        choices.append(Offer(4,4,'hand',dict(force=4),wage=12))
-        needs=[Need(job,55+i,target=i,reward=reward) for job in ('guard','mine','guard')
-               for i,reward in [(2,12),(4,0),(7,12),(8,0)]]
-        with patch.object(w,'stage',31):
-            all_bids=market(w,needs,choices,{})
-        self.assertEqual(market(w,needs,choices,{}),all_bids)

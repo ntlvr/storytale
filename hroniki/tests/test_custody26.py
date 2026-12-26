@@ -171,7 +171,7 @@ class CustodyTests(TestCase):
         province=w.provinces[d.base]
         d.wealth=17
         before=province.money
-        n=w.record('graduation',x.id,why='study')
+        n=w.record('graduation',x.id,w.add(x.home,50,False).id,why='study',key='potter')
         changed=w._change(x,'potter','study',n)
         self.assertEqual(w.log[d.end].why,'career')
         self.assertEqual((province.money,d.wealth),(before+17,0))
@@ -183,7 +183,7 @@ class CustodyTests(TestCase):
     def test_relapse_does_not_rebind_the_freed(self):
         w=self.w
         x,worker,soldier=self.raise_all()
-        w._change(x,'potter','study',w.record('graduation',x.id,why='study'))
+        w._change(x,'potter','study',w.record('graduation',x.id,w.add(x.home,50,False).id,why='study',key='potter'))
         new=w.add(x.home,29,True)
         self.death(new)
         n=w.bind(x,new.id)
@@ -205,7 +205,7 @@ class CustodyTests(TestCase):
         def assign(team):
             return w.execute_work(w.s[x.home],Need('guard',60),team,{},70,{})
         self.assertIs(assign((dead,spell)),False)
-        w._change(x,'potter','study',w.record('graduation',x.id,why='study'))
+        w._change(x,'potter','study',w.record('graduation',x.id,w.add(x.home,50,False).id,why='study',key='potter'))
         self.assertIs(assign((dead,)),False)
 
     def test_rust_is_permanent_and_keeps_the_record(self):

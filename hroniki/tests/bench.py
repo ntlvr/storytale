@@ -91,3 +91,13 @@ def hexed(w,x,key,cause):
     Правила выбора чар (magic28.curse_for) проверяются отдельно."""
     with patch.object(w,'curse_for',return_value=key):
         return w.hex_person(x,cause)
+
+
+def chooses(w,*wanted):
+    """На время блока люди выбирают первый доступный ответ из wanted, иначе
+    решают сами. Нужен там, где проверяется не выбор, а его последствия."""
+    own=w.answer
+
+    def answer(x,deed,reasons):
+        return next((k for k in wanted if reasons.get(k) is not None),None) or own(x,deed,reasons)
+    return patch.object(w,'answer',answer)

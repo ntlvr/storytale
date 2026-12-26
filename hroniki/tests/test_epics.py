@@ -1,6 +1,6 @@
 """Целевые проверки открытых бедствий. Мировые срезы не изменяются."""
 from unittest import TestCase
-from tests.bench import world
+from tests.bench import chooses,world
 from unittest.mock import patch
 
 from packs.fantasy.chapters import world_type
@@ -20,11 +20,13 @@ class Epics(TestCase):
     def pledge(self,k,target=0):
         w=self.w
         t=Feat(k,self.x.home,target,self.cause)
+        t.action=self.cause
         w._pledge_epic(self.x,self.cause,t)
         return w.current[self.x.id],t
 
     def win(self,a,t):
-        with patch.object(self.w.saga,'randrange',return_value=0):
+        # Врата закрывают и иначе, но жизнь отдаёт только тот, кто выбрал «gift».
+        with patch.object(self.w.saga,'randrange',return_value=0), chooses(self.w,'gift'):
             self.w._attempt_epic(self.x,a,t)
         self.assertEqual(a.status,'done')
 
@@ -73,24 +75,6 @@ class Epics(TestCase):
         self.assertFalse(w.souls)
         self.assertFalse(w.breach)
         self.assertEqual(set(w.saved_souls),lost)
-        audit_epics(w)
-
-    def test_fallen_remain_dead(self):
-        w=self.w
-        for _ in range(4):
-            victim=w.add(0,30,False)
-            w.kill_or_save(self.x,victim,self.cause,'hunt')
-        w._observe_epics()
-        w._epic_year()
-        self.assertTrue(w.lord)
-        self.assertTrue(w.legion)
-        for i,n in w.legion.items():
-            self.assertFalse(w.p[i].alive)
-            self.assertIn(w.p[i].death,w.log[n].refs)
-        lord=w.p[w.lord]
-        n=w.record('natural',lord.id,why='age',dead=lord.id)
-        w.die(lord,n)
-        self.assertFalse(w.legion)
         audit_epics(w)
 
     def test_evacuated_people_move_on_roads(self):

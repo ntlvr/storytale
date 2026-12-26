@@ -20,7 +20,7 @@ class Trophies(unittest.TestCase):
     def prepare(self,kin=False,local=False):
         self.harvest('basilisk')
         w,s,o=self.w,self.x,self.o
-        x=self.buyer=w.add(s.home if local else 16,22,False,(s.id,) if kin else ())
+        x=self.buyer=w.add(s.home if local else w.s[s.home].links[0],22,False,(s.id,) if kin else ())
         self.give_job(x,'knight',70)
         x.receive(100 if kin else 1000)
         x.values.update(immortality=100,adventure=100,knowledge=0,family=0)
@@ -82,7 +82,7 @@ class Trophies(unittest.TestCase):
         self.assertEqual(s.money,before)
         w._use_organ(o)
         self.assertEqual(o.owner,s.id)
-        w.advance(80)
+        w.advance(110)               # туда, к мастеру и домой: все дороги настоящие
         self.assertEqual(x.home,origin)
         graft=w.log[o.used]
         self.assertEqual(graft.loc,self.h.home)

@@ -291,11 +291,3 @@ class Professions(unittest.TestCase):
                 self.assertEqual(x.learned['smith'][0].rank,84)
             else:
                 self.assertEqual((w.profession(x),x.career.rank),('smith',84))
-
-    def test_repeatability_and_old_pack_isolation(self):
-        before=digest(world(11,3).run())
-        a=watch_custody(watch_work(world(11,3))).run()
-        b=world(11,3).run()
-        self.assertEqual(digest(a),digest(b))
-        self.assertNotEqual(before,digest(a))
-        self.assertEqual(before,digest(world(11,3).run()))

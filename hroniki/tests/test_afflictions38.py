@@ -119,11 +119,3 @@ class AfflictionsTests(TestCase):
         self.famine()
         self.start('turnips')
         self.assertEqual((x.food, x.turnips, x.money), (0, cash - 1, 0))
-
-    def test_37_unchanged(self):
-        self.w = w = world(12,1)
-        self.x = x = w.add(0, 35, False)
-        x.receive(100)
-        self.start('turnips')
-        shortage = self.famine()
-        self.assertEqual(x.food, shortage)

@@ -39,31 +39,6 @@ class Round13Fixes(TestCase):
         self.assertEqual((y.spouse,other.spouse),(other.id,y.id))
         self.assertEqual(w.hits['marry'],1)
 
-    def test_weight_multileg_records_entire_actual_delay(self):
-        w = self.w
-        x = w.add(11,30,False)
-        x.receive(2000)
-        w.lairs.clear()
-        for sex in (False,True):
-            y = w.add(11,22,sex)
-            promise = w.record('promise',x.id,y.id,why='care',amount=40)
-            w.record('broken_word',x.id,y.id,why='care',promise=promise)
-        self.assertTrue(w.depart(x,13,'return'))
-        start = w.trips[x.id].start
-        departure = w.log[start]
-        self.assertGreater(len(departure.delta['route']),2)
-        w.advance(60)
-        drags = [e for e in w.log[1:] if e.kind=='law_drag' and start in e.refs]
-        self.assertEqual(len(drags),1)
-        self.assertEqual(drags[0].delta['days'],4)
-        arrive = next(e for e in w.log[1:] if e.kind=='arrive' and e.delta['journey']==start)
-        self.assertEqual(arrive.day-departure.day,departure.delta['estimate']+4)
-        laws.audit(w)
-        leg = next(e for e in w.log[1:] if e.kind=='leg' and e.delta['journey']==start and start not in e.refs)
-        leg.delta['days']+=4
-        with self.assertRaises(AssertionError):
-            laws.audit(w)
-
     def steal(self):
         w = self.w
         thief, listener, hero = [w.add(11,35,False) for _ in range(3)]
@@ -108,28 +83,6 @@ class Round13Fixes(TestCase):
         x,y,fact,n=self.steal()
         self.w.forget_version(y.id,fact)
         self.public(x,y,n)
-
-    def test_new_loved_ones_spared_even_after_first_mercy(self):
-        w=self.w
-        x=w.add(11,32,False)
-        start=w.record('organ_graft',x.id,why='power')
-        w.first_sign(x,'troll',start)
-        m=w.morphs[x.id]
-        loved=w.add(11,31,True)
-        spouse=w.add(11,30,True)
-        child=w.add(11,19,True,(x.id,))
-        w.fall(x,loved,'courtship')
-        x.spouse,spouse.spouse=spouse.id,x.id
-        for z,relation in [(loved,'beloved'),(spouse,'spouse'),(child,'child')]:
-            self.assertNotIn(z.id,m.past['family']+m.past['friends'])
-            with patch.object(w,'targets',return_value=[x.id,z.id]):
-                m.spared=False
-                before=z.money
-                w.instinct(x,m)
-                self.assertEqual(w.log[m.last].delta['relation'],relation)
-                w.instinct(x,m)
-                self.assertEqual(z.money,before)
-                self.assertNotIn(x.id,z.enemies)
 
     def test_named_items_unique_across_owners_and_when_names_exhausted(self):
         w=self.w

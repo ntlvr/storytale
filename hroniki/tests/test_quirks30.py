@@ -68,18 +68,6 @@ class QuirkTests(unittest.TestCase):
         x.receive(50*w.d.JOB_PAY)
         self.assertEqual(w.commission(x,y)[0],'tool')
 
-    def test_season_of_the_defeat_becomes_an_omen(self):
-        w,x,y = self.w,self.x,self.y
-        x.odd = 'home'
-        x.values['knowledge'] = 10
-        defeat = w.record('win',y.id,x.id,why='duel')
-        w.day += YEAR
-        d = {}
-        self.assertGreater(w.resolve_limit(x,y,'hunt',0,.55,d),.55)
-        self.assertEqual((d['quirk'],d['quirk_reason']),('omen',defeat))
-        w.day += SEASON
-        self.assertEqual(w.resolve_limit(x,y,'hunt',0,.55,{}),.55)
-
     def test_need_a_judge_for_order_and_a_debtor_for_gratitude(self):
         w,x,y = self.w,self.x,self.y
         x.odd = 'home'

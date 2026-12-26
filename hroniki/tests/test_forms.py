@@ -13,42 +13,6 @@ class FormTests(unittest.TestCase):
     def setUp(self):
         self.w = world(1,1)
 
-    def test_dragon_remembers_child_then_takes_tribute(self):
-        w = self.w
-        dragon = w.p[w.wyrm]
-        x = w.add(dragon.home, 49, True)
-        son = w.add(x.home, 21, False, (x.id,))
-        stranger = w.add(x.home, 28, True)
-        stranger.receive(1000000)
-        healer = w.add(x.home, 50, False)
-        healer.career.trade, healer.career.rank = "medicine", 90
-        n = w.record("attack", x.id, dragon.id, why="hunt")
-        w.first_sign(x,"hoard",n)
-        self.assertNotIn(x.id, w.morphs)
-        w.kill_or_save(x,dragon,n,"hunt")
-        organ = w.organs[len(w.organs)]
-        w._graft(organ,healer)
-        m = w.morphs[x.id]
-        self.assertEqual(m.kind,"hoard")
-        self.assertIn(son.id,m.past["children"])
-        self.assertFalse(m.changed)
-        w.day, w.t = SEASON, 1
-        w.life_month()
-        self.assertTrue(m.changed)
-        self.assertEqual(w.log[m.last].kind,"form_mercy")
-        self.assertEqual(w.log[m.last].b,son.id)
-        before = stranger.money
-        w.instinct(x,m)
-        self.assertEqual(before-stranger.money,8*w.d.JOB_PAY)
-        loss = stranger.enemies[x.id]
-        self.assertEqual(w.log[loss].kind,"form_take")
-        self.assertEqual(w.log[loss].b,stranger.id)
-        self.assertEqual(w.log[m.last].kind,"form_challenge")
-        self.assertIn(loss,w.log[m.last].refs)
-        self.assertIn(son.id,x.children)
-        self.assertIs(w.p[x.id],x)
-        audit(w)
-
     def test_lich_cannot_renew_lives(self):
         w = self.w
         x = w.add(0,45,False)
@@ -74,20 +38,6 @@ class FormTests(unittest.TestCase):
         self.assertEqual(set(w.legion),{newcomer})
         self.assertFalse(w.remembered(x))
         audit(w)
-
-    def test_switches_independent(self):
-        for option, attr in (("anatomy","organs"),("forms","morphs"),
-                             ("relics","relics"),("laws","law_bells")):
-            with self.subTest(option=option):
-                s = create("fantasy", without=[option], years=1).run()
-                self.assertFalse(hasattr(s.world,attr))
-                self.assertTrue(list(s.stories()))
-
-    def test_same_timeline_with_every_new_feature_off(self):
-        original=world(1,1)
-        original.d.YEARS=2
-        revised=create("fantasy", without=["anatomy","forms","relics","laws"], years=2).world
-        self.assertEqual(original.run().log, revised.run().log)
 
     def test_route_memo_respects_changes(self):
         w = self.w

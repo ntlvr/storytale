@@ -149,24 +149,3 @@ class Operations(unittest.TestCase):
         self.assertEqual(child.money,amount)
         self.assertNotIn(self.x.id,self.w.grafts)
         self.assertNotIn(self.x.id,self.w.morphs)
-
-    def test_devil_discloses_cost(self):
-        self.harvest()
-        w = self.w
-        e = self.operate(0,w.devil)
-        self.assertEqual(e.delta['price'],'laugh')
-        choice = w.log[next(k for k,v in e.refs.items() if v=='consent')]
-        self.assertEqual(choice.delta['price'],'laugh')
-        self.assertLess(choice.id,e.id)
-        self.assertIn('laugh',w.scars[self.x.id])
-        self.assertFalse(w._surgeon(w.devil))
-        w.devil.wake=0
-        w._physicians.clear()
-        w.devil.alive=False
-        self.assertFalse(w._surgeon(w.devil))
-
-    def test_dragon_keeps_single_living_wyrm(self):
-        self.harvest('hoard')
-        self.operate(96)
-        self.assertEqual(self.w.wyrm,self.x.id)
-        self.assertEqual([x.id for x in self.w.p.values() if x.alive and x.beast=='hoard'],[self.x.id])

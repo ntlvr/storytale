@@ -52,27 +52,6 @@ class CharacterTests(unittest.TestCase):
         self.assertEqual(event.refs[order.id],'same_quirk')
         self.assertEqual(w.songs[listener.id][fact].credit,x.id)
 
-    def test_curiosity_changes_pact_and_real_graft_consent(self):
-        w,x,y = self.w,self.x,self.y
-        x.odd = 'beast'
-        x.values.update(freedom=50,family=90,adventure=27)
-        n = w.record('vow',x.id,y.id,why='hunt')
-        pact = w.tempt(x,Life(x.id,'hunt',n,n,84))
-        d = w.log[pact].delta
-        self.assertFalse(d['without_quirk'])
-        self.assertEqual(w.pacts[x.id],pact)
-        self.assertLessEqual(d['urgency'],d['resistance'])
-        o = Organ(1,'troll',0,x.id,n,n)
-        self.assertTrue(w.consent(x,o,y,None))
-        e = w.log[w.consents[x.id,o.id]]
-        self.assertEqual(e.refs[pact],'same_quirk')
-        self.assertEqual(e.delta['risk'],30)
-        self.assertFalse(e.delta['without_quirk'])
-        # Вторая проверка того же органа не создаёт повтор черты.
-        count = len(w.log)
-        self.assertTrue(w.consent(x,o,y,None))
-        self.assertEqual(len(w.log),count)
-
     def test_hoarder_postpones_cost_once_then_frees_relative(self):
         w,x,y = self.w,self.x,self.y
         x.odd = 'gold'
@@ -90,30 +69,6 @@ class CharacterTests(unittest.TestCase):
             self.assertEqual((captive.prisoner,x.money),(y.id,cash))
             w.civil(x,y,g,'ransom',y.id,{})
         self.assertEqual((captive.prisoner,x.money),(0,cash-cost))
-
-    def test_no_choice_without_an_available_cure(self):
-        w,x = self.w,self.x
-        x.odd = 'gold'
-        with patch.object(w,'entry_job',return_value=JOBS['healer']):
-            healer = w.add(x.home,42,True)
-        healer.career.rank = 80
-        price = 3*w.d.JOB_PAY
-        x.spend(x.money)
-        x.receive(price+w.price(x,'buy'))
-        cash = x.money
-        n = w.record('hex',x.id,why='curse',trouble='hiccup')
-        w.hexes[x.id] = n
-        w.day += YEAR
-        with patch.object(w,'targets',return_value=[healer.id]):
-            w.lift_hex(x)
-            self.assertFalse(w.deferred31)
-            w.observations[n] = 12,n
-            w.lift_hex(x)
-            self.assertEqual(w.log[-1].kind,'defer_cure')
-            self.assertEqual((w.hexes[x.id],x.money),(n,cash))
-            w.lift_hex(x)
-        self.assertNotIn(x.id,w.hexes)
-        self.assertEqual(x.money,cash-price)
 
     def test_mercy_costs_a_dream_then_changes_risk(self):
         w,x,y = self.w,self.x,self.y

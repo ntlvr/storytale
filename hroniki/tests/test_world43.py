@@ -56,7 +56,7 @@ class Things(unittest.TestCase):
             w=world(seed,1)
             old=[e for e in w.log[1:] if e.kind=='wonder43']
             self.assertEqual(len(old),7)
-            sets.add((w.goods40['curse'].props,tuple(tuple(e.delta['props']) for e in old)))
+            sets.add((tuple(sorted(w.items)),tuple(tuple(e.delta['props']) for e in old)))
         self.assertEqual(len(sets),6)
 
     def test_strength_of_thing_decides_good_or_bad(self):

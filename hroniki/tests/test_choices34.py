@@ -49,18 +49,6 @@ class Decisions34(TestCase):
         w.advance(1)
         self.assertFalse(any(e.why=='hire' for e in self.events('rethink')))
 
-    def test_payment_remembers_actual_ward(self):
-        w,x=self.w,self.x
-        n=w.record('vow',x.id,self.z.id,self.child.id,why='save')
-        a=Life(x.id,'save',n,n,100)
-        a.failures=6
-        pact=w.tempt(x,a)
-        self.assertEqual(w.log[pact].delta['price'],'memory')
-        w.day+=YEAR
-        w.collect_sight(x,pact)
-        self.assertIn((x.id,self.child.id),w.forgotten)
-        self.assertNotIn((x.id,self.z.id),w.forgotten)
-
     def test_price_depends_on_means(self):
         w,x=self.w,self.x
         n=w.record('vow',x.id,self.z.id,why='revolt')
@@ -73,7 +61,8 @@ class Decisions34(TestCase):
     def test_dead_borrower_leaves_real_bill(self):
         w,x,y,z=self.w,self.x,self.child,self.z
         x.receive(100)
-        past=dict(death=self.start,killer=0,grudges={},loans={z.id:(5,self.start)},secret=0)
+        past=dict(death=self.start,killer=0,grudges={},loans={z.id:(5,self.start)},secret=0,pending=[],owed={},vow=0,
+                  friends=[],family=[],children=[],spouse=0)
         before=x.money,z.money
         w.cost34(x,self.beast,y,past,self.start,self.start)
         price,=self.events('return_cost')

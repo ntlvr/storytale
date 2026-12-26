@@ -23,10 +23,14 @@ def village(n=12):
 
 
 def hold(w,x,*props,hidden=False):
+    for u in w.things40.values():       # дары, с которыми мир начался, здесь не нужны
+        u.spent=u.spent or not u.key.startswith('sample')
     m=w.record('held',x.id,why='sample')
     key=f'sample{m}'
     w.items[key]=x.id
-    t=w.register40(x,m,'item',key,props)
+    x.goods[key]=m
+    t=w.goods40[key]=w.register40(x,m,'item',key,props)
+    w.might43[t.origin]=2       # средняя сила, см. things43.power43
     t.hidden=hidden
     w.contacts40.clear()
     return t

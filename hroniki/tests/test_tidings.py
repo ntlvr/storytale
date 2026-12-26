@@ -55,7 +55,8 @@ class PostTests(unittest.TestCase):
 
     def test_mirror(self):
         w,x=self.w,self.reader
-        x.goods['truth']=0
+        for _ in range(3):              # вещь, при которой ложь слышна
+            w.wonder43(x,('truth',),'find',0)
         w.send(self.message(self.report(),'rumor',self.innocent,self.killer))
         w.advance(6)
         self.assertEqual(x.goals[-1].b,self.killer.id)
