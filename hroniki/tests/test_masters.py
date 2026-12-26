@@ -5,13 +5,13 @@ from engine.model import Life
 from engine.runtime import YEAR, SEASON
 from tests.bench import world
 from packs.fantasy.people.reasons import link
-from tests import test_grafts35
+from tests import test_grafts
 
 
 class Masters(unittest.TestCase):
-    harvest = test_grafts35.Operations.harvest
-    give_job = test_grafts35.Operations.give_job
-    operate = test_grafts35.Operations.operate
+    harvest = test_grafts.Operations.harvest
+    give_job = test_grafts.Operations.give_job
+    operate = test_grafts.Operations.operate
 
     def setUp(self):
         self.w = world(12,1)

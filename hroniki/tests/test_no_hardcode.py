@@ -172,5 +172,18 @@ class Toll(unittest.TestCase):
             self.assertEqual((y.money<cash,days>0),(way=='pay',way=='detour'))
 
 
+class Reading(unittest.TestCase):
+    """Читатель понимает всё, что мир умеет сделать."""
+    def test_every_loss_has_words(self):
+        """Утрату называет таблица LOSSES. Раньше чтение знало только руку, зрение и магию."""
+        from packs.fantasy.data.troubles_data import LOSSES
+        from packs.fantasy.deeds.consequences import consequence_line
+        from types import SimpleNamespace as S
+        book=S(name=lambda i,c='n':'Ада',v=lambda word,i:word)
+        for key,loss in LOSSES.items():
+            e=S(kind='maim',delta=dict(loss=key),a=1,b=0,why='')
+            self.assertIn(loss.price,consequence_line(book,e)[1])
+
+
 if __name__=='__main__':
     unittest.main()

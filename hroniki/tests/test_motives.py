@@ -3,12 +3,12 @@ import unittest
 
 from engine.model import Goal, Life
 from packs.fantasy.base.courage import world
-from tests import test_grafts35
+from tests import test_grafts
 
 
 class MotivesTests(unittest.TestCase):
-    harvest = test_grafts35.Operations.harvest
-    give_job = test_grafts35.Operations.give_job
+    harvest = test_grafts.Operations.harvest
+    give_job = test_grafts.Operations.give_job
 
     def setUp(self):
         self.w = world(12,1)

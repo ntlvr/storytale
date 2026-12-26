@@ -6,13 +6,13 @@ from engine.runtime import YEAR
 from packs.fantasy.things import anatomy
 from tests.bench import world
 from packs.fantasy.people.reasons import link
-from tests import test_grafts35
-from tests import test_civic26
+from tests import test_grafts
+from tests import test_civic
 
 
 class Trophies(unittest.TestCase):
-    harvest=test_grafts35.Operations.harvest
-    give_job=test_grafts35.Operations.give_job
+    harvest=test_grafts.Operations.harvest
+    give_job=test_grafts.Operations.give_job
 
     def setUp(self):
         self.w=world(12,1)
@@ -34,7 +34,7 @@ class Trophies(unittest.TestCase):
         w,x=self.w,self.x
         w.outfit(x)
         self.assertTrue(x.equipment['weapon'])
-        e=test_grafts35.Operations.operate(self,85)
+        e=test_grafts.Operations.operate(self,85)
         self.assertEqual(e.delta['outcome'],'full')
         self.assertFalse(any(x.equipment.values()))
         self.assertEqual(w.strike(x,self.h)['weapon'],'без оружия')
@@ -45,8 +45,8 @@ class Trophies(unittest.TestCase):
         w,x=self.w,self.x
         child=w.add(x.home,19,True,(x.id,))
         x.receive(8*w.price(x,'land'))
-        plot=test_civic26.CivicCases.purchase(self,x)
-        test_grafts35.Operations.operate(self,85)
+        plot=test_civic.CivicCases.purchase(self,x)
+        test_grafts.Operations.operate(self,85)
         self.assertIn(x.id,child.parents)
         self.assertFalse(x.plots)
         self.assertIn(plot,child.plots)

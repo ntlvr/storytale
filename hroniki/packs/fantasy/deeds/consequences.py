@@ -7,6 +7,7 @@ from copy import copy
 from dataclasses import dataclass
 from random import Random
 from ..base.gear import protection
+from ..data.troubles_data import LOSSES as LOSS_TABLE
 from ..telling.guild_reader import coins
 from engine.model import because
 
@@ -339,7 +340,7 @@ def consequence_line(book,e):
     N,v=book.name,book.v
     x=N(i)
     if k=='maim':
-        loss={'hand':'кисть руки','sight':'зрение','magic':'способность колдовать'}[d['loss']]
+        loss=LOSS_TABLE[d['loss']].price          # слова утраты: data/troubles_data
         return 15,f'{x} {v("потерял",i)} {loss}'
     if k=='hex':
         return 11,f'Проклятие {N(j,"g")} ослабило {N(i,"a")}'

@@ -2,7 +2,7 @@
 
 Зачем: одно зерно обязано давать один и тот же мир. Чтобы это проверить, не нужно
 хранить журнал целиком, достаточно сравнить отпечатки.
-Кто зовёт: rounds/round233, rounds/round241, rounds/publish233, tests/test_vocations26.
+Кто зовёт: rounds/round233, rounds/round241, rounds/publish233, tests/test_vocations.
 """
 from hashlib import sha256
 import json

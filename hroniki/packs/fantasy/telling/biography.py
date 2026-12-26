@@ -137,7 +137,7 @@ class Book:
             cause={'plague':'После мора','treat':'После исцеления'}.get(c.kind,'Пережив неурожай,')
             want='запасти зерно на голодный год'
         else:
-            cause=f'Достигнув {c.delta["rank"]}-го уровня,'
+            cause=f'Достигнув {c.delta["rank"]}-го уровня,' if 'rank' in c.delta else 'Со временем'
             want='довести мастерство до сотни'
         if cause.startswith('Когда'):
             cause+=','

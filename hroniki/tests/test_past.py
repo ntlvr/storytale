@@ -76,7 +76,7 @@ class PastTests(TestCase):
         self.raise_worker(client)
         order=Need('forge',60,client.id,reward=40)
         balance=client.money
-        # Отказ без платы живой родни невозможен: см. test_binding21.
+        # Отказ без платы живой родни невозможен: см. test_binding.
         self.owner.traits=(4,4,9,9)
         self.assertTrue(self.job(order))
         self.assertEqual(w.hits['forced_service'],1)
