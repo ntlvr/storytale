@@ -26,7 +26,7 @@ PARTS = (
     # Что люди знают о вещах и как их применяют
     ('lasting41','Lasting41'), ('wits41','Wits41'), ('guard41','Guard41'),
     ('purpose40','Purpose'), ('matter40','Matter'), ('effects40','Effects40'), ('balance40','Balance40'),
-    ('means','Means'),
+    ('means','Means'), ('answers','Answers'),
     # Проклятия, потери, суд
     ('burdens39','Burdens'), ('motives39','Motives39'), ('court39','Court'),
     ('motives38','Motives'), ('afflictions38','Afflictions'),

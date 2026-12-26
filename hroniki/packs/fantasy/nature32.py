@@ -80,16 +80,20 @@ class Natures:
                        net=max(.25,hit['attack']*(1-resist)-block))
         return hit
 
-    def assault32(self,x,z,n,method='force'):
+    def assault32(self,x,z,n,method='force',road=False,band=()):
         """Ответ на сопротивление. Та же схватка, помощники, броня, риск
-        ранения и спасение от смерти, что при нападении на дороге."""
-        if (not self.together(x,z) or self.peace(x) or method not in self.nature32(x).methods
+        ранения и спасение от смерти, что при нападении на дороге.
+        road — встреча в пути (together там всегда ложно), band — кто встал
+        рядом с z сам (threats32.allies32)."""
+        if (not (road or self.together(x,z)) or self.peace(x) or method not in self.nature32(x).methods
                 or x.id==z.id or x.id in self.stone or not n):
             return 0
         attack=self.record('attack',x.id,z.id,why='enforce',refs={n:'motive'},
             route=0,goal='enforce',treason=False,item=None,species=x.beast,method=method)
-        left,right=[x],[z]
+        left,right=[x],[z,*band]
         links={attack:'contest',**self.power_refs(x),**self.power_refs(z)}
+        for h in band:
+            links[self.record('aid',h.id,z.id,x.id,why='band',refs={attack:'contest'},side=z.id)]='support'
         self.reinforce(left,right,attack,links)
         self.breath32[x.id]=method
         try:
@@ -133,7 +137,7 @@ class Natures:
             or not self.service_ready(x.id) or self.transformed(y)):
             return False
         z=self.p[y.prisoner]
-        if (not self.together(x,z) or self.transformed(z) or not z.beast and not self.adult(z)):
+        if (not (road or self.together(x,z)) or self.transformed(z) or not z.beast and not self.adult(z)):
             return False
         if not memory or self.habits30[x.id].personal.get(y.id)!=memory:
             return False
@@ -223,7 +227,7 @@ class Natures:
             return self.free32(x,y,z,reply,action,fee if action=='ransom' else 0)
         if action=='demand':
             reply=self.reply32(x,z,n,power,ward=y.id)
-            if self.log[reply].why=='yield':
+            if self.log[reply].why=='pay':
                 return self.free32(x,y,z,reply,action)
             # Отказ меняет выбор. Нельзя требовать повторно в той же
             # встрече или покупать пленника без его хозяина.
