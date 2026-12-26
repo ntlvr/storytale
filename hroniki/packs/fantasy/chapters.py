@@ -93,6 +93,9 @@ def world_type(stage, disabled=()):
     if stage==28:
         from .magic28 import Magic
         return type("MagicWorld",(Magic,world_type(27,disabled)),{"stage":28})
+    if stage==29:
+        from .ties29 import Ties
+        return type("TiedWorld",(Ties,world_type(28,disabled)),{"stage":29})
     raise ValueError(stage)
 
 

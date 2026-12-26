@@ -12,7 +12,6 @@ class MagicTests(unittest.TestCase):
         self.w=w=world(7,3,28)
         self.x=w.add(0,35,True)
         self.y=w.add(0,16,False,(self.x.id,))
-        self.x.children.append(self.y.id)
         self.z=w.add(0,38,True)
 
     def wish(self,strength):

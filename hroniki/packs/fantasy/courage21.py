@@ -122,6 +122,11 @@ class Courage:
         if not take:
             why='survival'
         links=dict(refs or {})
+        if self.stage>=29 and 'obligation' in noticed:
+            prior=noticed['prior_limit']
+            without=estimate>=prior or bool(strong and estimate>=max(.025,prior-.19-.36*resolve))
+            noticed['changed_by_past']=take!=without
+            noticed['helped_by_debt']=take and not without and noticed['influence']=='obligation'
         if self.stage>=27 and x.id in self.turns:
             # Контроль с прежней чертой при той же оценке сил. Не делаем
             # второй бросок. Выделяем только влияние порога и решимости.

@@ -102,6 +102,8 @@ class Bestiary:
             if not x.alive or self.t<x.wake or not self.present(i):
                 continue
             x.wake=self.t+SPECIES[x.beast]['period']
+            if hasattr(self,'honour') and self.honour(x):
+                continue
             getattr(self,'act_'+x.beast)(x,self.dangers[i])
         self.healing_visit()
 
@@ -413,6 +415,9 @@ class Bestiary:
         x=self.p[self.lairs[a]]
         d=self.dangers[x.id]
         previous=self.log[d.last]
+        # Договор меняет только препятствие. Заставы и законы остаются.
+        if y and hasattr(self,'safe_route') and self.safe_route(x,y,b,d,previous):
+            return 0
         if x.beast=='troll' and y:
             if y.service==self.g[y.clan].ruler and y.service:
                 return 0
