@@ -1,5 +1,8 @@
 """Короткие карточки читаются только из подтверждённых фактов."""
 from .guild_reader import coins
+from .feats import WAYS
+
+PLAN=dict(force='силой',slay='бой с виновником',cures='верное средство',guile='хитрость',gift='отдать своё',labour='долгий труд')
 
 
 def epic_intro(book):
@@ -54,14 +57,9 @@ def epic_line(book,e):
     if k=='gate_open':
         return 9,f'Вскрыв сокровищницу, {N(i)} {v("открыл",i)} врата в мир мёртвых'
     if k=='epic_oath':
-        action=dict(seal='шагнул за порог',souls='разорвал договоры',frost='разжёг священный огонь',
-                    tribute='отстоял право края на свободу',underworld='отдал зрение за душу',
-                    undying='отдал магический дар за вечную молодость',cleanse='собрал проклятия края',
-                    convoy='донёс святыню',bridge='закрепил последнюю сваю',egg='услышал стук изнутри')
-        verb,_,rest=action.get(d['feat'],'принял обет').partition(' ')
-        female={'разжёг':'разожгла','донёс':'донесла'}
-        word=female.get(verb,v(verb,i)) if book.w.p[i].female else verb
-        return 8,f'{N(i)} {word} {rest}'
+        return 8,f'{N(i)} {WAYS[d["way"]][book.w.p[i].female]}'
+    if k=='epic_way':
+        return 3,f'{N(i)} {v("выбрал",i)} путь: '+PLAN[d['way']]
     if k=='egg_found':
         return 8,'Драконье яйцо осталось без хозяина' if d.get('lost') else f'{N(i)} {v("забрал",i)} яйцо из гнезда'
     if k=='egg_feed' and d['month']==8:
@@ -83,7 +81,7 @@ def epic_line(book,e):
             return 10,'Мёртвые вышли из повиновения'
         return 10,'Войско мёртвых рассыпалось в прах'
     if k=='bridge_open':
-        return 9,'Строители закончили мост в обход логова тролля'
+        return 9,'Строители закончили мост в обход логова тролля' if d.get('way')=='labour' else 'Тролль больше не держал переправу'
     if k=='cursed_land':
         return 7,'Порча добралась до соседних домов'
     if k=='epic_call':
@@ -114,14 +112,14 @@ def epic_outcome(book):
                     ).get(d['reason'],'Попытка окончилась неудачей')
     if book.proof.kind!='epic_win':
         return None
-    return dict(necromancer='Некромант пал. Войско мёртвых рассыпалось в прах',
+    return dict(necromancer=('Некромант пал. ' if d.get('way')=='slay' else '')+'Войско мёртвых рассыпалось в прах',
                 frost='На замёрзших полях сошёл лёд',tribute='Дракон больше не мог брать дань в этих землях',
                 seal='Врата захлопнулись. Из мира мёртвых больше никто не вышел',
                 souls=f'Дьявол потерял власть над пленниками. Освобождено душ — {d["count"]}',
                 undying=f'{h} {v("перестал")} стареть',underworld=f'Освобождённая душа стала оберегать {N(book.hero,"a")}',
                 egg='Молодой дракон стал защищать своего воспитателя',
                 cleanse='С земли и соседних селений сняли порчу',
-                bridge='Мост открыл дорогу в обход тролля',
+                bridge='Переправа стала свободной',
                 evacuate=f'Из опасной долины удалось вывести людей. Спасено — {d["count"]}',
                 convoy='Святыня защитила край от новых проклятий')[d['feat']]
 

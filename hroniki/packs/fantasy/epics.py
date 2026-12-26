@@ -438,9 +438,11 @@ class EpicMixin:
             out['guile']=.5+.05*(wits-trouble.guile),4+2*x.intellect
         if trouble.gift and x.fear!='death':
             # Собой платят преданные; жизнь отдают труднее всего прочего.
-            out['gift']=.92,2*loyal+x.values[trouble.duty]//5-(25 if trouble.gift=='life' else 0)
+            out['gift']=.8,2*loyal+x.values[trouble.duty]//8-(25 if trouble.gift=='life' else 8)
         if trouble.labour:
-            best=max((z.career.rank for z in (x,*team) if z.career.trade in trouble.labour),default=0)
+            # Своих умельцев нет — за работу возьмутся местные мастера.
+            best=max((z.career.rank for z in (x,*team,*map(self.p.get,self.targets(x.home)))
+                      if z.career.trade in trouble.labour),default=0)
             if best>=30:
                 out['labour']=.3+.006*best,10+(9-anger)
         return {k:(max(.1,min(.94,p)),why) for k,(p,why) in out.items() if k not in t.failed}
@@ -624,7 +626,7 @@ class EpicMixin:
     def _epic_result(self,a,won,reason,count=0,proof=0):
         t=self.epic_tasks[a.vow]
         b=t.target if t.kind!='convoy' else 0
-        n=self.step_of(a,'epic_win' if won else 'epic_fail',b,feat=t.kind,place=t.site,count=count,
+        n=self.step_of(a,'epic_win' if won else 'epic_fail',b,feat=t.kind,way=t.way,place=t.site,count=count,
                        cost=a.spent,reason=reason,refs=because((proof,'result'),(t.source,'origin')))
         if won:
             self.epic_done[t.kind]=n

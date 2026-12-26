@@ -174,7 +174,7 @@ class Teller(Cards):
             undying=lambda: f'{H} {v(h, "узнал")}, что можно добыть вечную молодость, и {v(h, "загорелся")} этим',
             egg=lambda: f'{H} {v(h, "решил")} добыть драконье яйцо и вырастить дракона',
             cleanse=lambda: f'на соседние деревни легла порча, и {H} {v(h, "взялся")} её снять',
-            bridge=lambda: f'тролль грабил всех на переправе, и {H} {v(h, "решил")} построить мост в обход',
+            bridge=lambda: f'тролль грабил всех на переправе, и {H} {v(h, "решил")} освободить её',
             underworld=lambda: self.lament(d))[feat]
         yield vow, goal
         trial = next((x for x in self.L[vow.id:(z or scar or vow).id+1] if x.kind == 'ash_trial' and x.a == h
@@ -196,18 +196,15 @@ class Teller(Cards):
                     self.role(lord, '')
                     return f'{H} {v(h, "победил")} {self.n(lord, "a")}. Войско мертвецов рассыпалось в прах'
                 if feat == 'undying':
-                    return f'{H} {v(h, "перестал")} стареть, но {v(h, "заплатил")} за это: {pro(h)} {v(h, "потерял")} '+(lost() if scar else 'покой')
+                    return f'{H} {v(h, "перестал")} стареть'+(f', но {v(h, "заплатил")} за это: {pro(h)} {v(h, "потерял")} '+lost() if scar else '')
                 if feat == 'underworld':
                     i = vow.b
                     return (f'{H} {v(h, "спустился")} в царство мёртвых и {v(h, "вернул")} душу {self.n(i, "g")}'
                             + (f'. За это {pro(h)} {v(h, "отдал")} {lost()}' if scar else ''))
-                return dict(
-                    frost=f'{H} {v(h, "разжёг") if not self.p[h].female else "разожгла"} священный огонь, и лёд сошёл с полей',
-                    tribute=f'{H} {v(h, "выстоял")} перед драконом. Больше тот дани здесь не брал',
-                    seal=f'{H} {v(h, "вошёл")} во врата и {v(h, "запечатал")} их. Погибнуть там не дало проклятие: умереть с долгами {pro(h)} не {v(h, "мог")}',
-                    egg=f'из яйца вылупился дракон. Он вырос и стал защищать {self.n(h, "a")}',
-                    cleanse=f'{H} {v(h, "снял")} порчу со всей округи',
-                    bridge=f'мост построили, и тролль остался без добычи')[feat]
+                if feat == 'seal' and z.delta.get('reason') == 'debt':
+                    return f'{H} {v(h, "вошёл")} во врата и {v(h, "запечатал")} их. Погибнуть там не дало проклятие: умереть с долгами {pro(h)} не {v(h, "мог")}'
+                from .feats import victory
+                return f'{H} '+victory(feat, z.delta.get('way'), self.p[h].female)
             def lucky():
                 text = done()
                 # Как обычный человек справился с дьяволом: журнал знает шанс.
@@ -234,7 +231,7 @@ class Teller(Cards):
             place = dict(souls='в ад', underworld='в царство мёртвых', seal='во врата ада').get(feat)
             yield scar, lambda: ((f'{H} {v(h, "спустился")} {place}' if place != 'во врата ада' else f'{H} {v(h, "вошёл")} {place}')
                                  + f', но не {v(h, "справился")} и {v(h, "потерял")} {lost()}' if place else
-                                 ('ничего не вышло' if self.prev is vow else dict(cleanse='снять порчу не вышло', bridge='мост построить не вышло',
+                                 ('ничего не вышло' if self.prev is vow else dict(cleanse='снять порчу не вышло', bridge='переправу освободить не вышло',
                                   tribute='от дракона избавиться не вышло', frost='растопить лёд не вышло', undying='вечную молодость найти не вышло',
                                   egg='яйцо добыть не вышло', necromancer='победить не вышло')[feat])+f', а {H} {v(h, "потерял")} {lost()}')
         elif z and feat == 'necromancer':

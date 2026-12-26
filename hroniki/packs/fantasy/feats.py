@@ -44,19 +44,19 @@ class Trouble:
 
 TROUBLES = dict(
     necromancer=Trouble('остановить некроманта','Когда павшие восстали,','justice',23,('magic','necromancy'),
-        pull=50,feeds=True,slay=True,guile=13,cures=({'ward':5,'insight':3},{'life':6})),
+        pull=50,feeds=True,slay=True,guile=13,cures=({'ward':4,'insight':3},{'life':5})),
     frost=Trouble('растопить вечный лёд','Увидев замёрзшие поля,','justice',23,('magic','forging'),
-        feeds=True,force=True,slay=True,cures=({'heat':5},),guile=12,labour=('forging','timber','mining')),
+        feeds=True,force=True,slay=True,cures=({'heat':4},),guile=12,labour=('forging','timber','mining')),
     tribute=Trouble('избавить край от дани дракону','После драконьих поборов','freedom',23,('guard','hunting','magic'),
-        feeds=True,force=True,slay=True,cures=({'ward':5},),guile=12),
+        feeds=True,force=True,slay=True,cures=({'ward':4},),guile=12),
     seal=Trouble('запечатать врата ада','Когда в руинах открылись врата,','justice',22,('magic','necromancy','stone'),
-        months=3,needs=(('brave',5),),force=True,cures=({'ward':5,'insight':2},),gift='life',labour=('stone','mining')),
+        months=3,needs=(('brave',5),),force=True,cures=({'ward':4,'insight':2},),gift='life',labour=('stone','mining')),
     souls=Trouble('забрать у дьявола души','Узнав о пленённых душах,','justice',21,('magic','necromancy'),
-        pull=50,force=True,slay=True,cures=({'insight':5,'ward':3},),guile=15,gift='hex'),
+        pull=50,force=True,slay=True,cures=({'insight':4,'ward':2},),guile=15,gift='hex'),
     undying=Trouble('открыть секрет вечной молодости','Найдя след вечной жизни,','immortality',18,('magic','medicine','letters'),
-        months=8,price=3,needs=(('immortality',60),),team=False,cures=({'life':6},),gift='loss',labour=('magic','medicine','letters')),
+        months=8,price=3,needs=(('immortality',60),),team=False,cures=({'life':5},),gift='loss',labour=('magic','medicine','letters')),
     underworld=Trouble('вернуть душу из мира мёртвых','Узнав о гибели близкого,','family',19,('necromancy','magic'),
-        months=4,pull=50,team=False,force=True,cures=({'path':4,'insight':3},),guile=13,gift='loss'),
+        months=4,pull=50,team=False,force=True,cures=({'path':3,'insight':2},),guile=13,gift='loss'),
     egg=Trouble('вырастить дракона','Обнаружив драконье гнездо,','adventure',17,('hunting','magic'),
         months=10,team=False,force=True,cures=({'heat':3},{'life':4}),labour=('hunting','horses','food')),
     cleanse=Trouble('снять проклятие со всего края','Увидев порчу в селениях,','family',18,('magic','medicine'),
@@ -77,3 +77,15 @@ WAYS = dict(
     guile=('взял хитростью','взяла хитростью'),
     gift=('заплатил собой','заплатила собой'),
     labour=('взял терпением и трудом','взяла терпением и трудом'))
+# Чем кончилось для края, если герой победил: (беда, путь) или беда -> слова.
+WON = {'frost':'лёд сошёл с полей','tribute':'дракон больше не брал здесь дани','seal':'врата ада закрылись навсегда',
+       'egg':'из яйца вылупился дракон','cleanse':'порча ушла со всей округи','bridge':'тролль остался без добычи',
+       ('bridge','labour'):'в обход тролля встал мост',('tribute','slay'):'дракона больше нет',
+       ('frost','slay'):'великана больше нет, и лёд сошёл с полей',('bridge','slay'):'тролля больше нет',
+       ('convoy'):'святыня защитила край'}
+
+
+def victory(feat,way,female):
+    """«взял хитростью: лёд сошёл с полей» — конец фразы после имени героя."""
+    end=WON.get((feat,way)) or WON[feat]
+    return f'{WAYS[way][female]}: {end}' if way in WAYS else end

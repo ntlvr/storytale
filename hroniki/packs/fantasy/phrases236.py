@@ -373,7 +373,7 @@ class Voice:
                 if feat=='undying':say('В '+str(age)+' лет '+self.who(a)+' '+v(a,'решил')+' победить старость')
                 elif feat=='egg':say(self.who(a)+' '+v(a,'решил')+' вырастить собственного дракона')
                 elif feat=='evacuate':say(self.who(a)+' '+v(a,'поклялся')+' вывести людей из проклятой долины')
-                elif feat=='seal':say(n(a)+' '+v(a,'поклялся')+' запечатать врата изнутри')
+                elif feat=='seal':say(n(a)+' '+v(a,'поклялся')+' запечатать врата')
             if y=='save':
                 source=self.link(e,'cause')
                 say(n(a)+' '+(v(a,'видел')+' всё '+self.sex(a,'сам','сама')+' и ' if source and source.why=='witness' else '')+v(a,'поклялся')+' спасти '+self.person(c,a,'a'),source)
@@ -414,7 +414,7 @@ class Voice:
             if risk and feat!='egg':
                 say('Перед испытанием '+n(a)+' '+v(a,'оценил')+' свои шансы на успех в '+str(round(risk.delta['expected']*100))+'%',risk,weight=4,at=risk)
             if feat=='undying':say(n(a)+' '+v(a,'выдержал')+' испытание и '+v(a,'открыл')+' тайну вечной молодости',oath)
-            if feat=='seal':say(n(a)+' '+v(a,'выдержал')+' испытание и '+self.sex(a,'прошёл','прошла')+' за врата',oath)
+            if feat=='seal' and d.get('way')=='gift':say(n(a)+' '+v(a,'выдержал')+' испытание и '+self.sex(a,'прошёл','прошла')+' за врата',oath)
         if k=='epic_win' and feat=='undying':
             loss=self.link(e,'previous')
             if loss and loss.kind=='maim':say('В обмен на вечную молодость '+n(a)+' '+v(a,'отдал')+' '+LOSSES[loss.delta['loss']].price,loss)
