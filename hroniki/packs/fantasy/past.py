@@ -488,6 +488,11 @@ class PastMixin:
                 continue
             if self.stage>=28 and form=='hex' and not self.can_lift(i,source):
                 continue
+            if self.stage>=39 and form=='hex':
+                if self.treat39(x,source,visitor,n):
+                    self.mourners.add(key)
+                    return
+                continue
             healer=next((self.p[a] for a in self.targets(x.home) if a not in (i,j)
                 and self.p[a].career.trade in ('medicine','magic') and self.p[a].career.rank>=60
                 and a not in self.hexes and 'magic' not in self.scars.get(a,()) and self.can_work(self.p[a])),None)

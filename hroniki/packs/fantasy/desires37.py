@@ -263,6 +263,8 @@ class Desires:
             elif wish=='influence':
                 effect=self.record('devil_voice',x.id,t,why=wish,refs={n:'pact'},authority=18,until=due)
                 self.influence37[x.id]=effect
+            elif self.stage>=39:
+                effect=self.grant39(r,n)
             else:
                 raise ValueError(wish)
             assert effect, (wish,n)

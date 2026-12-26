@@ -1,0 +1,676 @@
+﻿sample;kind;key;name;38_count;38_action;38_serious;39_count;39_action;39_serious
+old;bind_body;;Поднятое тело;13;10;9;267;149;224
+old;bind_body;service;Поднятое тело;13;10;9;267;149;224
+old;borrowed_fame;;Временная слава;0;0;0;21;0;0
+old;borrowed_fame;glory;Временная слава;0;0;0;6;0;0
+old;borrowed_fame;prove;Временная слава;0;0;0;11;0;0
+old;borrowed_fame;shame;Временная слава;0;0;0;4;0;0
+old;cleanse;;Снятие чар;163;0;0;60;0;0
+old;cleanse;dispel;Снятие чар;8;0;0;0;0;0
+old;cleanse;epic;Снятие чар;1;0;0;1;0;0
+old;cleanse;escape;Снятие чар;0;0;0;0;0;0
+old;cleanse;explore;Снятие чар;0;0;0;0;0;0
+old;cleanse;family;Снятие чар;0;0;0;0;0;0
+old;cleanse;grain;Снятие чар;1;0;0;0;0;0
+old;cleanse;hex;Снятие чар;85;0;0;59;0;0
+old;cleanse;hunt;Снятие чар;0;0;0;0;0;0
+old;cleanse;learn;Снятие чар;0;0;0;0;0;0
+old;cleanse;master;Снятие чар;1;0;0;0;0;0
+old;cleanse;memory;Снятие чар;66;0;0;0;0;0
+old;cleanse;rich;Снятие чар;1;0;0;0;0;0
+old;curse_pass;;Передача проклятия убийце;2;0;0;5;0;0
+old;curse_pass;curse_pass;Передача проклятия убийце;2;0;0;5;0;0
+old;cursed_land;;Проклятие земли;714;70;15;648;87;25
+old;cursed_land;cleanse;Проклятие земли;714;70;15;648;87;25
+old;dead_rise;;Мёртвый в войске;5;3;0;38;18;9
+old;dead_rise;necromancer;Мёртвый в войске;5;3;0;38;18;9
+old;devil_gold;;Золото от дьявола;1;0;0;1;0;0
+old;devil_gold;ransom;Золото от дьявола;1;0;0;0;0;0
+old;devil_gold;wealth;Золото от дьявола;0;0;0;1;0;0
+old;devil_heal;;Лечение у дьявола;1;0;0;0;0;0
+old;devil_heal;heal;Лечение у дьявола;1;0;0;0;0;0
+old;devil_lesson;;Урок дьявола;4;4;4;25;25;25
+old;devil_lesson;pact;Урок дьявола;4;4;4;25;25;25
+old;devil_restore;;Возмещение утраты дьяволом;9;0;0;5;0;0
+old;devil_restore;restore;Возмещение утраты дьяволом;9;0;0;5;0;0
+old;devil_voice;;Влияние от дьявола;6;1;0;10;0;0
+old;devil_voice;influence;Влияние от дьявола;6;1;0;10;0;0
+old;devil_youth;;Возвращённая молодость;10;0;0;16;0;0
+old;devil_youth;youth;Возвращённая молодость;10;0;0;16;0;0
+old;disfigured;;Частичное превращение;3;0;0;3;1;0
+old;disfigured;basilisk;Частичное превращение;0;0;0;1;1;0
+old;disfigured;firebird;Частичное превращение;1;0;0;0;0;0
+old;disfigured;hoard;Частичное превращение;0;0;0;0;0;0
+old;disfigured;spider;Частичное превращение;1;0;0;1;0;0
+old;disfigured;troll;Частичное превращение;1;0;0;1;0;0
+old;dispel;;Работа по развеиванию чар;37;0;0;13;0;0
+old;dispel;guardian;Работа по развеиванию чар;8;0;0;3;0;0
+old;dispel;herd;Работа по развеиванию чар;29;0;0;10;0;0
+old;egg_hatch;;Вылупление из яйца;3;0;0;3;0;0
+old;egg_hatch;epic;Вылупление из яйца;3;0;0;3;0;0
+old;epic_win;;Подвиг;173;0;2;216;0;2
+old;epic_win;bridge;Подвиг;12;0;0;13;0;1
+old;epic_win;cleanse;Подвиг;36;0;1;39;0;0
+old;epic_win;convoy;Подвиг;5;0;0;6;0;0
+old;epic_win;egg;Подвиг;3;0;0;3;0;0
+old;epic_win;evacuate;Подвиг;42;0;0;65;0;0
+old;epic_win;frost;Подвиг;4;0;0;1;0;0
+old;epic_win;necromancer;Подвиг;0;0;0;1;0;0
+old;epic_win;seal;Подвиг;6;0;0;18;0;0
+old;epic_win;souls;Подвиг;14;0;0;29;0;0
+old;epic_win;tribute;Подвиг;5;0;1;3;0;0
+old;epic_win;underworld;Подвиг;34;0;0;27;0;1
+old;epic_win;undying;Подвиг;12;0;0;11;0;0
+old;exchange;;Добровольный перенос;0;0;0;1;0;0
+old;exchange;sleepwalk;Добровольный перенос;0;0;0;1;0;0
+old;form_change;;Полное превращение;2;0;0;3;1;0
+old;form_change;basilisk;Полное превращение;0;0;0;0;0;0
+old;form_change;firebird;Полное превращение;1;0;0;0;0;0
+old;form_change;lich;Полное превращение;0;0;0;1;1;0
+old;form_change;spider;Полное превращение;1;0;0;1;0;0
+old;form_change;troll;Полное превращение;0;0;0;1;0;0
+old;hell_break;;Прорыв из ада;16;10;5;22;17;7
+old;hell_break;souls;Прорыв из ада;16;10;5;22;17;7
+old;hex;;Проклятие;243;19;9;225;71;26
+old;hex;ashes;Пепел в кошеле;6;0;0;7;4;1
+old;hex;bare;Босая дорога;5;1;0;5;0;0
+old;hex;beer;Пивная жажда;6;0;0;6;1;0
+old;hex;bell;Колокол труса;6;1;0;7;1;0
+old;hex;chain;Межевой камень;10;0;0;8;0;0
+old;hex;cold;Холодный очаг;1;1;0;2;2;1
+old;hex;debt;Долгая расписка;0;0;0;0;0;0
+old;hex;door;За порогом;7;2;2;5;5;5
+old;hex;dread;Страшная любовь;6;0;0;7;2;1
+old;hex;dust;Годовая гарантия;4;0;0;2;0;0
+old;hex;echo;Эхо измены;7;0;0;6;1;1
+old;hex;grudge;Злая память;5;0;0;5;2;2
+old;hex;guest;Ненасытный гость;6;0;0;6;0;0
+old;hex;herd;Звериная свита;6;0;0;5;3;1
+old;hex;hiccup;Вечная икота;4;1;0;5;3;0
+old;hex;honest;Горькая правда;6;0;0;5;3;0
+old;hex;ink;Немые буквы;6;0;0;6;0;0
+old;hex;liar;Кривой язык;6;0;0;6;2;0
+old;hex;mirror;Чужая кровь;12;0;0;12;4;1
+old;hex;moon;Лунный зверь;7;3;1;8;6;2
+old;hex;oath;Рыцарь поневоле;6;0;1;6;0;0
+old;hex;pilgrim;Пыль дорог;6;0;0;6;2;0
+old;hex;rust;Ржавые пальцы;5;0;0;5;2;0
+old;hex;silk;Шёлковая кожа;24;1;1;12;3;2
+old;hex;silver;Серебряная десятина;6;0;0;8;1;0
+old;hex;sleepwalk;Ночной храбрец;31;4;2;25;12;4
+old;hex;third;Третья просьба;6;0;0;8;1;2
+old;hex;threshold;Чужой порог;13;0;0;12;0;0
+old;hex;tithe;Старая клятва;6;0;0;6;2;0
+old;hex;turnips;Репа вместо золота;7;2;0;5;2;0
+old;hex;wax;Восковое лицо;8;2;1;7;4;3
+old;hex;widow;Венец одиночества;4;0;0;6;1;0
+old;hex;years;Годы лжи;5;1;1;6;2;0
+old;legend_lives;;Защита песней;8;0;6;13;0;9
+old;legend_lives;epic_win;Защита песней;4;0;2;5;0;2
+old;legend_lives;kill;Защита песней;3;0;3;4;0;4
+old;legend_lives;make;Защита песней;0;0;0;0;0;0
+old;legend_lives;pulled_out;Защита песней;0;0;0;1;0;1
+old;legend_lives;release;Защита песней;0;0;0;1;0;1
+old;legend_lives;vault_open;Защита песней;1;0;1;2;0;1
+old;legend_rescue;;Спасение песней;28;0;0;54;0;0
+old;legend_rescue;epic_win;Спасение песней;9;0;0;10;0;0
+old;legend_rescue;kill;Спасение песней;9;0;0;27;0;0
+old;legend_rescue;make;Спасение песней;0;0;0;0;0;0
+old;legend_rescue;pulled_out;Спасение песней;0;0;0;8;0;0
+old;legend_rescue;release;Спасение песней;0;0;0;4;0;0
+old;legend_rescue;vault_open;Спасение песней;10;0;0;5;0;0
+old;magic_forge;;Волшебная ковка;137;11;10;220;23;16
+old;magic_forge;forge;Волшебная ковка;137;11;10;220;23;16
+old;magic_rescue;;Спасение чарами;3;0;0;3;0;0
+old;magic_rescue;rescue;Спасение чарами;3;0;0;3;0;0
+old;magic_shift;;Смена волшебной работы;5;2;0;140;35;0
+old;magic_shift;farm;Смена волшебной работы;0;0;0;48;0;0
+old;magic_shift;guard;Смена волшебной работы;2;2;0;43;35;0
+old;magic_shift;mend;Смена волшебной работы;0;0;0;3;0;0
+old;magic_shift;mine;Смена волшебной работы;0;0;0;24;0;0
+old;magic_shift;supply;Смена волшебной работы;3;0;0;22;0;0
+old;magic_work;;Волшебный труд;4291;402;80;4763;518;71
+old;magic_work;dispel;Волшебный труд;8;0;0;0;0;0
+old;magic_work;farm;Волшебный труд;580;43;43;611;31;31
+old;magic_work;feed;Волшебный труд;335;14;1;362;4;4
+old;magic_work;guard;Волшебный труд;1588;341;32;1590;466;20
+old;magic_work;mend;Волшебный труд;84;0;0;96;2;1
+old;magic_work;mine;Волшебный труд;59;2;2;252;14;14
+old;magic_work;preserve;Волшебный труд;1023;0;0;1062;0;0
+old;magic_work;repair;Волшебный труд;4;2;2;1;1;1
+old;magic_work;supply;Волшебный труд;587;0;0;780;0;0
+old;magic_work;thaw;Волшебный труд;23;0;0;9;0;0
+old;maim;;Потеря;544;330;164;611;354;174
+old;maim;child_years;Чужая старость;9;0;9;1;0;1
+old;maim;craft;Память о ремесле;54;53;53;59;59;59
+old;maim;estrangement;Забвение;0;0;0;3;3;3
+old;maim;eye;Глаз;57;56;0;59;48;3
+old;maim;face;Лицо;55;52;55;57;53;57
+old;maim;fear;Страх;24;14;9;38;23;13
+old;maim;gullible;Доверчивость;5;0;0;13;0;0
+old;maim;hand;Рука;26;22;0;27;23;1
+old;maim;hearing;Слух;62;1;0;68;0;0
+old;maim;laugh;Смех;33;0;0;35;0;0
+old;maim;leg;Нога;30;26;1;32;25;0
+old;maim;lineage;Бесплодие;3;0;2;1;0;1
+old;maim;magic;Дар колдовать;29;0;0;33;3;1
+old;maim;memory;Память о человеке;33;29;33;31;25;31
+old;maim;shadow;Тень;1;0;0;19;8;1
+old;maim;sight;Оба глаза;30;24;0;33;29;0
+old;maim;sleep;Сон;31;27;0;35;26;0
+old;maim;smell;Обоняние;32;26;2;32;29;3
+old;maim;voice;Голос;30;0;0;35;0;0
+old;organ_brew;;Зелье из органа;24;0;0;19;0;0
+old;organ_brew;remedy;Зелье из органа;24;0;0;19;0;0
+old;organ_graft;;Пересадка;18;0;7;17;2;7
+old;organ_graft;death;Пересадка;2;0;2;1;0;1
+old;organ_graft;full;Пересадка;2;0;2;2;0;2
+old;organ_graft;gift;Пересадка;11;0;0;11;1;1
+old;organ_graft;partial;Пересадка;3;0;3;3;1;3
+old;organ_heal;;Исцеление органом;11;0;0;4;0;0
+old;organ_heal;brew;Исцеление органом;4;0;0;2;0;0
+old;organ_heal;plague;Исцеление органом;0;0;0;0;0;0
+old;organ_heal;regen;Исцеление органом;2;0;0;2;0;0
+old;organ_heal;shield;Исцеление органом;5;0;0;0;0;0
+old;pact;;Сделка;50;22;27;83;53;48
+old;pact;affection;Сделка;0;0;0;3;2;2
+old;pact;avenge;Сделка;1;1;1;1;1;1
+old;pact;cleanse;Сделка;11;3;1;7;6;6
+old;pact;glory;Сделка;0;0;0;21;11;7
+old;pact;heal;Сделка;1;1;1;0;0;0
+old;pact;hunt;Сделка;1;1;1;3;3;2
+old;pact;influence;Сделка;6;1;0;10;1;1
+old;pact;ransom;Сделка;1;1;1;0;0;0
+old;pact;redeem;Сделка;0;0;0;6;4;6
+old;pact;restore;Сделка;9;3;3;5;5;5
+old;pact;return_dead;Сделка;7;7;7;9;8;9
+old;pact;revelation;Сделка;1;1;1;1;0;1
+old;pact;revolt;Сделка;1;1;1;0;0;0
+old;pact;save;Сделка;1;1;1;0;0;0
+old;pact;wealth;Сделка;0;0;0;1;0;0
+old;pact;youth;Сделка;10;1;9;16;12;8
+old;peril;;Нападение с чарами;2422;89;121;1522;120;161
+old;peril;bite;Нападение с чарами;151;35;117;192;67;151
+old;peril;sleep;Нападение с чарами;2184;31;2;1266;31;6
+old;peril;stone;Нападение с чарами;87;23;2;64;22;4
+old;plague_ward;;Защита от чумы;37;0;0;31;0;0
+old;plague_ward;plague_ward;Защита от чумы;37;0;0;31;0;0
+old;rebirth;;Возрождение из пепла;48;0;0;42;0;0
+old;rebirth;renew;Возрождение из пепла;48;0;0;42;0;0
+old;relic_awake;;Пробуждение реликвии;31;0;0;25;0;0
+old;relic_awake;guard;Пробуждение реликвии;4;0;0;2;0;0
+old;relic_awake;parry;Пробуждение реликвии;27;0;0;23;0;0
+old;restore;;Восстановление потери;49;4;1;49;5;1
+old;restore;epic;Восстановление потери;1;0;0;1;0;0
+old;restore;family;Восстановление потери;0;0;0;0;0;0
+old;restore;grain;Восстановление потери;1;0;0;0;0;0
+old;restore;hunt;Восстановление потери;0;0;0;0;0;0
+old;restore;learn;Восстановление потери;0;0;0;0;0;0
+old;restore;maim;Восстановление потери;47;4;1;47;5;1
+old;restore;master;Восстановление потери;0;0;0;1;0;0
+old;restore;revolt;Восстановление потери;0;0;0;0;0;0
+old;restore;rich;Восстановление потери;0;0;0;0;0;0
+old;revelation;;Откровение;1;0;0;1;0;0
+old;revelation;revelation;Откровение;1;0;0;1;0;0
+old;revive;;Оживление окаменевшего;79;0;0;47;0;0
+old;revive;stone;Оживление окаменевшего;79;0;0;47;0;0
+old;second_life;;Вторая жизнь;7;0;0;9;0;0
+old;second_life;return_dead;Вторая жизнь;7;0;0;9;0;0
+old;soul_return;;Возвращение души;242;30;0;225;24;0
+old;soul_return;redeem;Возвращение души;0;0;0;6;0;0
+old;soul_return;souls;Возвращение души;208;0;0;192;0;0
+old;soul_return;underworld;Возвращение души;34;30;0;27;24;0
+old;soul_taken;;Похищение души;280;38;211;231;93;199
+old;soul_taken;souls;Похищение души;280;38;211;231;93;199
+old;spellbound;;Приворот;195;74;25;156;58;24
+old;spellbound;spellbound;Приворот;195;74;25;156;58;24
+new;bind_body;;Поднятое тело;265;159;198;1364;877;1129
+new;bind_body;service;Поднятое тело;265;159;198;1364;877;1129
+new;borrowed_fame;;Временная слава;0;0;0;124;0;0
+new;borrowed_fame;glory;Временная слава;0;0;0;12;0;0
+new;borrowed_fame;prove;Временная слава;0;0;0;96;0;0
+new;borrowed_fame;shame;Временная слава;0;0;0;16;0;0
+new;cleanse;;Снятие чар;1127;0;0;318;0;0
+new;cleanse;dispel;Снятие чар;107;0;0;0;0;0
+new;cleanse;epic;Снятие чар;19;0;0;3;0;0
+new;cleanse;escape;Снятие чар;0;0;0;1;0;0
+new;cleanse;explore;Снятие чар;2;0;0;0;0;0
+new;cleanse;family;Снятие чар;1;0;0;1;0;0
+new;cleanse;grain;Снятие чар;1;0;0;2;0;0
+new;cleanse;hex;Снятие чар;631;0;0;307;0;0
+new;cleanse;hunt;Снятие чар;2;0;0;1;0;0
+new;cleanse;learn;Снятие чар;3;0;0;0;0;0
+new;cleanse;master;Снятие чар;4;0;0;2;0;0
+new;cleanse;memory;Снятие чар;356;0;0;0;0;0
+new;cleanse;rich;Снятие чар;1;0;0;1;0;0
+new;curse_pass;;Передача проклятия убийце;21;0;0;23;0;0
+new;curse_pass;curse_pass;Передача проклятия убийце;21;0;0;23;0;0
+new;cursed_land;;Проклятие земли;4766;517;75;3897;481;88
+new;cursed_land;cleanse;Проклятие земли;4766;517;75;3897;481;88
+new;dead_rise;;Мёртвый в войске;55;25;12;230;88;51
+new;dead_rise;necromancer;Мёртвый в войске;55;25;12;230;88;51
+new;devil_gold;;Золото от дьявола;13;0;0;28;0;0
+new;devil_gold;ransom;Золото от дьявола;11;0;0;8;0;0
+new;devil_gold;wealth;Золото от дьявола;2;0;0;20;0;0
+new;devil_heal;;Лечение у дьявола;2;0;0;3;0;0
+new;devil_heal;heal;Лечение у дьявола;2;0;0;3;0;0
+new;devil_lesson;;Урок дьявола;26;26;26;173;173;173
+new;devil_lesson;pact;Урок дьявола;26;26;26;173;173;173
+new;devil_restore;;Возмещение утраты дьяволом;78;0;0;46;0;0
+new;devil_restore;restore;Возмещение утраты дьяволом;78;0;0;46;0;0
+new;devil_voice;;Влияние от дьявола;53;1;0;39;2;0
+new;devil_voice;influence;Влияние от дьявола;53;1;0;39;2;0
+new;devil_youth;;Возвращённая молодость;83;0;0;66;0;0
+new;devil_youth;youth;Возвращённая молодость;83;0;0;66;0;0
+new;disfigured;;Частичное превращение;13;0;0;26;9;1
+new;disfigured;basilisk;Частичное превращение;1;0;0;4;0;0
+new;disfigured;firebird;Частичное превращение;0;0;0;1;1;0
+new;disfigured;hoard;Частичное превращение;0;0;0;2;0;0
+new;disfigured;spider;Частичное превращение;2;0;0;14;6;1
+new;disfigured;troll;Частичное превращение;10;0;0;5;2;0
+new;dispel;;Работа по развеиванию чар;313;0;0;297;0;0
+new;dispel;guardian;Работа по развеиванию чар;73;0;0;72;0;0
+new;dispel;herd;Работа по развеиванию чар;240;0;0;225;0;0
+new;egg_hatch;;Вылупление из яйца;20;0;0;20;1;0
+new;egg_hatch;epic;Вылупление из яйца;20;0;0;20;1;0
+new;epic_win;;Подвиг;1288;0;13;1306;0;13
+new;epic_win;bridge;Подвиг;84;0;0;81;0;0
+new;epic_win;cleanse;Подвиг;267;0;2;236;0;3
+new;epic_win;convoy;Подвиг;54;0;2;50;0;1
+new;epic_win;egg;Подвиг;20;0;0;20;0;1
+new;epic_win;evacuate;Подвиг;383;0;3;364;0;4
+new;epic_win;frost;Подвиг;38;0;0;38;0;1
+new;epic_win;necromancer;Подвиг;5;0;0;18;0;2
+new;epic_win;seal;Подвиг;66;0;0;90;0;0
+new;epic_win;souls;Подвиг;128;0;2;154;0;0
+new;epic_win;tribute;Подвиг;39;0;0;28;0;0
+new;epic_win;underworld;Подвиг;155;0;4;185;0;1
+new;epic_win;undying;Подвиг;49;0;0;42;0;0
+new;exchange;;Добровольный перенос;0;0;0;5;0;0
+new;exchange;sleepwalk;Добровольный перенос;0;0;0;5;0;0
+new;form_change;;Полное превращение;8;0;0;24;3;1
+new;form_change;basilisk;Полное превращение;1;0;0;1;0;0
+new;form_change;firebird;Полное превращение;1;0;0;0;0;0
+new;form_change;lich;Полное превращение;1;0;0;12;3;0
+new;form_change;spider;Полное превращение;1;0;0;7;0;1
+new;form_change;troll;Полное превращение;4;0;0;4;0;0
+new;hell_break;;Прорыв из ада;118;78;24;130;77;21
+new;hell_break;souls;Прорыв из ада;118;78;24;130;77;21
+new;hex;;Проклятие;1659;163;91;1287;425;124
+new;hex;ashes;Пепел в кошеле;47;3;1;37;22;2
+new;hex;bare;Босая дорога;35;1;0;18;3;0
+new;hex;beer;Пивная жажда;48;0;0;31;4;0
+new;hex;bell;Колокол труса;43;3;1;29;4;1
+new;hex;chain;Межевой камень;67;1;0;52;2;0
+new;hex;cold;Холодный очаг;14;13;0;14;14;0
+new;hex;debt;Долгая расписка;4;0;0;7;1;1
+new;hex;door;За порогом;46;18;18;33;21;22
+new;hex;dread;Страшная любовь;49;3;2;29;12;2
+new;hex;dust;Годовая гарантия;17;0;0;10;1;0
+new;hex;echo;Эхо измены;45;3;2;30;4;1
+new;hex;grudge;Злая память;40;3;0;31;14;7
+new;hex;guest;Ненасытный гость;46;1;0;33;10;1
+new;hex;herd;Звериная свита;44;3;2;34;16;5
+new;hex;hiccup;Вечная икота;21;0;1;10;4;0
+new;hex;honest;Горькая правда;42;0;1;26;10;0
+new;hex;ink;Немые буквы;46;1;0;32;4;1
+new;hex;liar;Кривой язык;46;3;0;35;10;1
+new;hex;mirror;Чужая кровь;73;0;1;67;27;5
+new;hex;moon;Лунный зверь;50;19;15;37;30;14
+new;hex;oath;Рыцарь поневоле;49;2;1;33;1;0
+new;hex;pilgrim;Пыль дорог;44;1;0;36;6;3
+new;hex;rust;Ржавые пальцы;38;1;0;27;2;0
+new;hex;silk;Шёлковая кожа;92;4;1;83;35;9
+new;hex;silver;Серебряная десятина;49;1;2;36;12;0
+new;hex;sleepwalk;Ночной храбрец;202;31;17;198;89;24
+new;hex;third;Третья просьба;46;5;2;34;3;0
+new;hex;threshold;Чужой порог;73;2;0;63;7;1
+new;hex;tithe;Старая клятва;45;3;0;37;11;0
+new;hex;turnips;Репа вместо золота;47;16;1;36;13;1
+new;hex;wax;Восковое лицо;69;17;19;49;21;22
+new;hex;widow;Венец одиночества;39;4;2;29;3;0
+new;hex;years;Годы лжи;43;1;2;31;9;1
+new;legend_lives;;Защита песней;47;0;30;48;1;30
+new;legend_lives;epic_win;Защита песней;24;0;13;22;0;13
+new;legend_lives;kill;Защита песней;12;0;9;17;0;13
+new;legend_lives;make;Защита песней;1;0;1;1;0;1
+new;legend_lives;pulled_out;Защита песней;2;0;1;3;0;0
+new;legend_lives;release;Защита песней;4;0;3;1;0;0
+new;legend_lives;vault_open;Защита песней;4;0;3;4;1;3
+new;legend_rescue;;Спасение песней;138;0;0;128;1;1
+new;legend_rescue;epic_win;Спасение песней;30;0;0;45;0;0
+new;legend_rescue;kill;Спасение песней;47;0;0;58;0;0
+new;legend_rescue;make;Спасение песней;11;0;0;16;0;0
+new;legend_rescue;pulled_out;Спасение песней;2;0;0;0;0;0
+new;legend_rescue;release;Спасение песней;31;0;0;0;0;0
+new;legend_rescue;vault_open;Спасение песней;17;0;0;9;1;1
+new;magic_forge;;Волшебная ковка;501;34;20;956;78;24
+new;magic_forge;forge;Волшебная ковка;501;34;20;956;78;24
+new;magic_rescue;;Спасение чарами;17;0;0;19;0;0
+new;magic_rescue;rescue;Спасение чарами;17;0;0;19;0;0
+new;magic_shift;;Смена волшебной работы;184;71;0;808;301;0
+new;magic_shift;farm;Смена волшебной работы;67;0;0;293;0;0
+new;magic_shift;guard;Смена волшебной работы;78;71;0;333;298;0
+new;magic_shift;mend;Смена волшебной работы;3;0;0;11;3;0
+new;magic_shift;mine;Смена волшебной работы;0;0;0;95;0;0
+new;magic_shift;supply;Смена волшебной работы;36;0;0;76;0;0
+new;magic_work;;Волшебный труд;29033;1996;299;29917;3746;264
+new;magic_work;dispel;Волшебный труд;107;5;2;0;0;0
+new;magic_work;farm;Волшебный труд;3494;159;159;3124;111;111
+new;magic_work;feed;Волшебный труд;2156;16;15;2114;27;15
+new;magic_work;guard;Волшебный труд;10212;1787;96;11363;3566;110
+new;magic_work;mend;Волшебный труд;500;4;2;559;17;3
+new;magic_work;mine;Волшебный труд;1026;24;24;1536;25;25
+new;magic_work;preserve;Волшебный труд;7342;0;0;6878;0;0
+new;magic_work;repair;Волшебный труд;7;1;1;10;0;0
+new;magic_work;supply;Волшебный труд;3794;0;0;4058;0;0
+new;magic_work;thaw;Волшебный труд;395;0;0;275;0;0
+new;maim;;Потеря;3640;1906;895;3782;2181;978
+new;maim;child_years;Чужая старость;62;0;62;11;0;11
+new;maim;craft;Память о ремесле;254;254;254;264;264;264
+new;maim;estrangement;Забвение;7;7;7;9;9;9
+new;maim;eye;Глаз;247;218;0;252;240;12
+new;maim;face;Лицо;232;216;232;244;233;243
+new;maim;fear;Страх;177;70;52;224;128;84
+new;maim;gullible;Доверчивость;61;0;0;88;0;0
+new;maim;hand;Рука;224;184;6;258;210;33
+new;maim;hearing;Слух;285;5;0;299;3;2
+new;maim;laugh;Смех;265;0;0;251;0;0
+new;maim;leg;Нога;168;134;0;160;141;2
+new;maim;lineage;Бесплодие;32;0;9;12;0;6
+new;maim;magic;Дар колдовать;198;11;2;192;10;1
+new;maim;memory;Память о человеке;265;210;263;268;228;268
+new;maim;shadow;Тень;235;0;0;267;78;12
+new;maim;sight;Оба глаза;265;212;2;294;231;16
+new;maim;sleep;Сон;186;164;0;207;172;0
+new;maim;smell;Обоняние;276;221;6;266;226;15
+new;maim;voice;Голос;201;0;0;216;8;0
+new;organ_brew;;Зелье из органа;97;0;0;109;0;0
+new;organ_brew;remedy;Зелье из органа;97;0;0;109;0;0
+new;organ_graft;;Пересадка;95;2;29;121;11;42
+new;organ_graft;death;Пересадка;5;0;5;2;0;2
+new;organ_graft;full;Пересадка;7;0;7;12;0;12
+new;organ_graft;gift;Пересадка;70;2;4;81;2;2
+new;organ_graft;partial;Пересадка;13;0;13;26;9;26
+new;organ_heal;;Исцеление органом;56;0;0;74;0;0
+new;organ_heal;brew;Исцеление органом;12;0;0;18;0;0
+new;organ_heal;plague;Исцеление органом;4;0;0;3;0;0
+new;organ_heal;regen;Исцеление органом;10;0;0;6;0;0
+new;organ_heal;shield;Исцеление органом;30;0;0;47;0;0
+new;pact;;Сделка;450;161;228;475;310;284
+new;pact;affection;Сделка;0;0;0;17;13;14
+new;pact;avenge;Сделка;1;1;1;1;1;1
+new;pact;cleanse;Сделка;85;31;14;27;13;8
+new;pact;glory;Сделка;0;0;0;124;69;54
+new;pact;heal;Сделка;2;2;2;3;3;3
+new;pact;hunt;Сделка;14;10;11;9;6;4
+new;pact;influence;Сделка;53;1;0;39;12;11
+new;pact;ransom;Сделка;11;11;11;8;7;7
+new;pact;redeem;Сделка;0;0;0;35;28;35
+new;pact;restore;Сделка;78;21;16;46;40;36
+new;pact;return_dead;Сделка;56;48;56;45;41;45
+new;pact;revelation;Сделка;44;9;36;21;14;13
+new;pact;revolt;Сделка;19;15;16;8;7;4
+new;pact;save;Сделка;2;2;2;6;6;3
+new;pact;wealth;Сделка;2;0;0;20;6;6
+new;pact;youth;Сделка;83;10;63;66;44;40
+new;peril;;Нападение с чарами;13323;750;698;16114;1185;966
+new;peril;bite;Нападение с чарами;929;266;617;1272;429;897
+new;peril;sleep;Нападение с чарами;11709;288;20;14171;562;36
+new;peril;stone;Нападение с чарами;685;196;61;671;194;33
+new;plague_ward;;Защита от чумы;218;0;0;234;0;0
+new;plague_ward;plague_ward;Защита от чумы;218;0;0;234;0;0
+new;rebirth;;Возрождение из пепла;304;0;0;275;0;0
+new;rebirth;renew;Возрождение из пепла;304;0;0;275;0;0
+new;relic_awake;;Пробуждение реликвии;160;0;0;164;0;0
+new;relic_awake;guard;Пробуждение реликвии;22;0;0;17;0;0
+new;relic_awake;parry;Пробуждение реликвии;138;0;0;147;0;0
+new;restore;;Восстановление потери;275;29;3;255;19;2
+new;restore;epic;Восстановление потери;2;0;0;3;0;0
+new;restore;family;Восстановление потери;1;0;0;0;0;0
+new;restore;grain;Восстановление потери;2;1;0;2;0;0
+new;restore;hunt;Восстановление потери;2;0;0;2;0;0
+new;restore;learn;Восстановление потери;1;0;0;2;0;0
+new;restore;maim;Восстановление потери;257;28;3;238;18;2
+new;restore;master;Восстановление потери;8;0;0;4;1;0
+new;restore;revolt;Восстановление потери;2;0;0;3;0;0
+new;restore;rich;Восстановление потери;0;0;0;1;0;0
+new;revelation;;Откровение;44;0;0;21;0;0
+new;revelation;revelation;Откровение;44;0;0;21;0;0
+new;revive;;Оживление окаменевшего;525;0;0;478;0;0
+new;revive;stone;Оживление окаменевшего;525;0;0;478;0;0
+new;second_life;;Вторая жизнь;56;1;1;45;0;0
+new;second_life;return_dead;Вторая жизнь;56;1;1;45;0;0
+new;soul_return;;Возвращение души;1921;124;2;1686;144;6
+new;soul_return;redeem;Возвращение души;0;0;0;35;0;0
+new;soul_return;souls;Возвращение души;1766;0;0;1466;0;0
+new;soul_return;underworld;Возвращение души;155;124;2;185;144;6
+new;soul_taken;;Похищение души;2166;282;1773;1612;535;1504
+new;soul_taken;souls;Похищение души;2166;282;1773;1612;535;1504
+new;spellbound;;Приворот;1521;583;202;1374;515;167
+new;spellbound;spellbound;Приворот;1521;583;202;1374;515;167
+all;bind_body;;Поднятое тело;278;169;207;1631;1026;1353
+all;bind_body;service;Поднятое тело;278;169;207;1631;1026;1353
+all;borrowed_fame;;Временная слава;0;0;0;145;0;0
+all;borrowed_fame;glory;Временная слава;0;0;0;18;0;0
+all;borrowed_fame;prove;Временная слава;0;0;0;107;0;0
+all;borrowed_fame;shame;Временная слава;0;0;0;20;0;0
+all;cleanse;;Снятие чар;1290;0;0;378;0;0
+all;cleanse;dispel;Снятие чар;115;0;0;0;0;0
+all;cleanse;epic;Снятие чар;20;0;0;4;0;0
+all;cleanse;escape;Снятие чар;0;0;0;1;0;0
+all;cleanse;explore;Снятие чар;2;0;0;0;0;0
+all;cleanse;family;Снятие чар;1;0;0;1;0;0
+all;cleanse;grain;Снятие чар;2;0;0;2;0;0
+all;cleanse;hex;Снятие чар;716;0;0;366;0;0
+all;cleanse;hunt;Снятие чар;2;0;0;1;0;0
+all;cleanse;learn;Снятие чар;3;0;0;0;0;0
+all;cleanse;master;Снятие чар;5;0;0;2;0;0
+all;cleanse;memory;Снятие чар;422;0;0;0;0;0
+all;cleanse;rich;Снятие чар;2;0;0;1;0;0
+all;curse_pass;;Передача проклятия убийце;23;0;0;28;0;0
+all;curse_pass;curse_pass;Передача проклятия убийце;23;0;0;28;0;0
+all;cursed_land;;Проклятие земли;5480;587;90;4545;568;113
+all;cursed_land;cleanse;Проклятие земли;5480;587;90;4545;568;113
+all;dead_rise;;Мёртвый в войске;60;28;12;268;106;60
+all;dead_rise;necromancer;Мёртвый в войске;60;28;12;268;106;60
+all;devil_gold;;Золото от дьявола;14;0;0;29;0;0
+all;devil_gold;ransom;Золото от дьявола;12;0;0;8;0;0
+all;devil_gold;wealth;Золото от дьявола;2;0;0;21;0;0
+all;devil_heal;;Лечение у дьявола;3;0;0;3;0;0
+all;devil_heal;heal;Лечение у дьявола;3;0;0;3;0;0
+all;devil_lesson;;Урок дьявола;30;30;30;198;198;198
+all;devil_lesson;pact;Урок дьявола;30;30;30;198;198;198
+all;devil_restore;;Возмещение утраты дьяволом;87;0;0;51;0;0
+all;devil_restore;restore;Возмещение утраты дьяволом;87;0;0;51;0;0
+all;devil_voice;;Влияние от дьявола;59;2;0;49;2;0
+all;devil_voice;influence;Влияние от дьявола;59;2;0;49;2;0
+all;devil_youth;;Возвращённая молодость;93;0;0;82;0;0
+all;devil_youth;youth;Возвращённая молодость;93;0;0;82;0;0
+all;disfigured;;Частичное превращение;16;0;0;29;10;1
+all;disfigured;basilisk;Частичное превращение;1;0;0;5;1;0
+all;disfigured;firebird;Частичное превращение;1;0;0;1;1;0
+all;disfigured;hoard;Частичное превращение;0;0;0;2;0;0
+all;disfigured;spider;Частичное превращение;3;0;0;15;6;1
+all;disfigured;troll;Частичное превращение;11;0;0;6;2;0
+all;dispel;;Работа по развеиванию чар;350;0;0;310;0;0
+all;dispel;guardian;Работа по развеиванию чар;81;0;0;75;0;0
+all;dispel;herd;Работа по развеиванию чар;269;0;0;235;0;0
+all;egg_hatch;;Вылупление из яйца;23;0;0;23;1;0
+all;egg_hatch;epic;Вылупление из яйца;23;0;0;23;1;0
+all;epic_win;;Подвиг;1461;0;15;1522;0;15
+all;epic_win;bridge;Подвиг;96;0;0;94;0;1
+all;epic_win;cleanse;Подвиг;303;0;3;275;0;3
+all;epic_win;convoy;Подвиг;59;0;2;56;0;1
+all;epic_win;egg;Подвиг;23;0;0;23;0;1
+all;epic_win;evacuate;Подвиг;425;0;3;429;0;4
+all;epic_win;frost;Подвиг;42;0;0;39;0;1
+all;epic_win;necromancer;Подвиг;5;0;0;19;0;2
+all;epic_win;seal;Подвиг;72;0;0;108;0;0
+all;epic_win;souls;Подвиг;142;0;2;183;0;0
+all;epic_win;tribute;Подвиг;44;0;1;31;0;0
+all;epic_win;underworld;Подвиг;189;0;4;212;0;2
+all;epic_win;undying;Подвиг;61;0;0;53;0;0
+all;exchange;;Добровольный перенос;0;0;0;6;0;0
+all;exchange;sleepwalk;Добровольный перенос;0;0;0;6;0;0
+all;form_change;;Полное превращение;10;0;0;27;4;1
+all;form_change;basilisk;Полное превращение;1;0;0;1;0;0
+all;form_change;firebird;Полное превращение;2;0;0;0;0;0
+all;form_change;lich;Полное превращение;1;0;0;13;4;0
+all;form_change;spider;Полное превращение;2;0;0;8;0;1
+all;form_change;troll;Полное превращение;4;0;0;5;0;0
+all;hell_break;;Прорыв из ада;134;88;29;152;94;28
+all;hell_break;souls;Прорыв из ада;134;88;29;152;94;28
+all;hex;;Проклятие;1902;182;100;1512;496;150
+all;hex;ashes;Пепел в кошеле;53;3;1;44;26;3
+all;hex;bare;Босая дорога;40;2;0;23;3;0
+all;hex;beer;Пивная жажда;54;0;0;37;5;0
+all;hex;bell;Колокол труса;49;4;1;36;5;1
+all;hex;chain;Межевой камень;77;1;0;60;2;0
+all;hex;cold;Холодный очаг;15;14;0;16;16;1
+all;hex;debt;Долгая расписка;4;0;0;7;1;1
+all;hex;door;За порогом;53;20;20;38;26;27
+all;hex;dread;Страшная любовь;55;3;2;36;14;3
+all;hex;dust;Годовая гарантия;21;0;0;12;1;0
+all;hex;echo;Эхо измены;52;3;2;36;5;2
+all;hex;grudge;Злая память;45;3;0;36;16;9
+all;hex;guest;Ненасытный гость;52;1;0;39;10;1
+all;hex;herd;Звериная свита;50;3;2;39;19;6
+all;hex;hiccup;Вечная икота;25;1;1;15;7;0
+all;hex;honest;Горькая правда;48;0;1;31;13;0
+all;hex;ink;Немые буквы;52;1;0;38;4;1
+all;hex;liar;Кривой язык;52;3;0;41;12;1
+all;hex;mirror;Чужая кровь;85;0;1;79;31;6
+all;hex;moon;Лунный зверь;57;22;16;45;36;16
+all;hex;oath;Рыцарь поневоле;55;2;2;39;1;0
+all;hex;pilgrim;Пыль дорог;50;1;0;42;8;3
+all;hex;rust;Ржавые пальцы;43;1;0;32;4;0
+all;hex;silk;Шёлковая кожа;116;5;2;95;38;11
+all;hex;silver;Серебряная десятина;55;1;2;44;13;0
+all;hex;sleepwalk;Ночной храбрец;233;35;19;223;101;28
+all;hex;third;Третья просьба;52;5;2;42;4;2
+all;hex;threshold;Чужой порог;86;2;0;75;7;1
+all;hex;tithe;Старая клятва;51;3;0;43;13;0
+all;hex;turnips;Репа вместо золота;54;18;1;41;15;1
+all;hex;wax;Восковое лицо;77;19;20;56;25;25
+all;hex;widow;Венец одиночества;43;4;2;35;4;0
+all;hex;years;Годы лжи;48;2;3;37;11;1
+all;legend_lives;;Защита песней;55;0;36;61;1;39
+all;legend_lives;epic_win;Защита песней;28;0;15;27;0;15
+all;legend_lives;kill;Защита песней;15;0;12;21;0;17
+all;legend_lives;make;Защита песней;1;0;1;1;0;1
+all;legend_lives;pulled_out;Защита песней;2;0;1;4;0;1
+all;legend_lives;release;Защита песней;4;0;3;2;0;1
+all;legend_lives;vault_open;Защита песней;5;0;4;6;1;4
+all;legend_rescue;;Спасение песней;166;0;0;182;1;1
+all;legend_rescue;epic_win;Спасение песней;39;0;0;55;0;0
+all;legend_rescue;kill;Спасение песней;56;0;0;85;0;0
+all;legend_rescue;make;Спасение песней;11;0;0;16;0;0
+all;legend_rescue;pulled_out;Спасение песней;2;0;0;8;0;0
+all;legend_rescue;release;Спасение песней;31;0;0;4;0;0
+all;legend_rescue;vault_open;Спасение песней;27;0;0;14;1;1
+all;magic_forge;;Волшебная ковка;638;45;30;1176;101;40
+all;magic_forge;forge;Волшебная ковка;638;45;30;1176;101;40
+all;magic_rescue;;Спасение чарами;20;0;0;22;0;0
+all;magic_rescue;rescue;Спасение чарами;20;0;0;22;0;0
+all;magic_shift;;Смена волшебной работы;189;73;0;948;336;0
+all;magic_shift;farm;Смена волшебной работы;67;0;0;341;0;0
+all;magic_shift;guard;Смена волшебной работы;80;73;0;376;333;0
+all;magic_shift;mend;Смена волшебной работы;3;0;0;14;3;0
+all;magic_shift;mine;Смена волшебной работы;0;0;0;119;0;0
+all;magic_shift;supply;Смена волшебной работы;39;0;0;98;0;0
+all;magic_work;;Волшебный труд;33324;2398;379;34680;4264;335
+all;magic_work;dispel;Волшебный труд;115;5;2;0;0;0
+all;magic_work;farm;Волшебный труд;4074;202;202;3735;142;142
+all;magic_work;feed;Волшебный труд;2491;30;16;2476;31;19
+all;magic_work;guard;Волшебный труд;11800;2128;128;12953;4032;130
+all;magic_work;mend;Волшебный труд;584;4;2;655;19;4
+all;magic_work;mine;Волшебный труд;1085;26;26;1788;39;39
+all;magic_work;preserve;Волшебный труд;8365;0;0;7940;0;0
+all;magic_work;repair;Волшебный труд;11;3;3;11;1;1
+all;magic_work;supply;Волшебный труд;4381;0;0;4838;0;0
+all;magic_work;thaw;Волшебный труд;418;0;0;284;0;0
+all;maim;;Потеря;4184;2236;1059;4393;2535;1152
+all;maim;child_years;Чужая старость;71;0;71;12;0;12
+all;maim;craft;Память о ремесле;308;307;307;323;323;323
+all;maim;estrangement;Забвение;7;7;7;12;12;12
+all;maim;eye;Глаз;304;274;0;311;288;15
+all;maim;face;Лицо;287;268;287;301;286;300
+all;maim;fear;Страх;201;84;61;262;151;97
+all;maim;gullible;Доверчивость;66;0;0;101;0;0
+all;maim;hand;Рука;250;206;6;285;233;34
+all;maim;hearing;Слух;347;6;0;367;3;2
+all;maim;laugh;Смех;298;0;0;286;0;0
+all;maim;leg;Нога;198;160;1;192;166;2
+all;maim;lineage;Бесплодие;35;0;11;13;0;7
+all;maim;magic;Дар колдовать;227;11;2;225;13;2
+all;maim;memory;Память о человеке;298;239;296;299;253;299
+all;maim;shadow;Тень;236;0;0;286;86;13
+all;maim;sight;Оба глаза;295;236;2;327;260;16
+all;maim;sleep;Сон;217;191;0;242;198;0
+all;maim;smell;Обоняние;308;247;8;298;255;18
+all;maim;voice;Голос;231;0;0;251;8;0
+all;organ_brew;;Зелье из органа;121;0;0;128;0;0
+all;organ_brew;remedy;Зелье из органа;121;0;0;128;0;0
+all;organ_graft;;Пересадка;113;2;36;138;13;49
+all;organ_graft;death;Пересадка;7;0;7;3;0;3
+all;organ_graft;full;Пересадка;9;0;9;14;0;14
+all;organ_graft;gift;Пересадка;81;2;4;92;3;3
+all;organ_graft;partial;Пересадка;16;0;16;29;10;29
+all;organ_heal;;Исцеление органом;67;0;0;78;0;0
+all;organ_heal;brew;Исцеление органом;16;0;0;20;0;0
+all;organ_heal;plague;Исцеление органом;4;0;0;3;0;0
+all;organ_heal;regen;Исцеление органом;12;0;0;8;0;0
+all;organ_heal;shield;Исцеление органом;35;0;0;47;0;0
+all;pact;;Сделка;500;183;255;558;363;332
+all;pact;affection;Сделка;0;0;0;20;15;16
+all;pact;avenge;Сделка;2;2;2;2;2;2
+all;pact;cleanse;Сделка;96;34;15;34;19;14
+all;pact;glory;Сделка;0;0;0;145;80;61
+all;pact;heal;Сделка;3;3;3;3;3;3
+all;pact;hunt;Сделка;15;11;12;12;9;6
+all;pact;influence;Сделка;59;2;0;49;13;12
+all;pact;ransom;Сделка;12;12;12;8;7;7
+all;pact;redeem;Сделка;0;0;0;41;32;41
+all;pact;restore;Сделка;87;24;19;51;45;41
+all;pact;return_dead;Сделка;63;55;63;54;49;54
+all;pact;revelation;Сделка;45;10;37;22;14;14
+all;pact;revolt;Сделка;20;16;17;8;7;4
+all;pact;save;Сделка;3;3;3;6;6;3
+all;pact;wealth;Сделка;2;0;0;21;6;6
+all;pact;youth;Сделка;93;11;72;82;56;48
+all;peril;;Нападение с чарами;15745;839;819;17636;1305;1127
+all;peril;bite;Нападение с чарами;1080;301;734;1464;496;1048
+all;peril;sleep;Нападение с чарами;13893;319;22;15437;593;42
+all;peril;stone;Нападение с чарами;772;219;63;735;216;37
+all;plague_ward;;Защита от чумы;255;0;0;265;0;0
+all;plague_ward;plague_ward;Защита от чумы;255;0;0;265;0;0
+all;rebirth;;Возрождение из пепла;352;0;0;317;0;0
+all;rebirth;renew;Возрождение из пепла;352;0;0;317;0;0
+all;relic_awake;;Пробуждение реликвии;191;0;0;189;0;0
+all;relic_awake;guard;Пробуждение реликвии;26;0;0;19;0;0
+all;relic_awake;parry;Пробуждение реликвии;165;0;0;170;0;0
+all;restore;;Восстановление потери;324;33;4;304;24;3
+all;restore;epic;Восстановление потери;3;0;0;4;0;0
+all;restore;family;Восстановление потери;1;0;0;0;0;0
+all;restore;grain;Восстановление потери;3;1;0;2;0;0
+all;restore;hunt;Восстановление потери;2;0;0;2;0;0
+all;restore;learn;Восстановление потери;1;0;0;2;0;0
+all;restore;maim;Восстановление потери;304;32;4;285;23;3
+all;restore;master;Восстановление потери;8;0;0;5;1;0
+all;restore;revolt;Восстановление потери;2;0;0;3;0;0
+all;restore;rich;Восстановление потери;0;0;0;1;0;0
+all;revelation;;Откровение;45;0;0;22;0;0
+all;revelation;revelation;Откровение;45;0;0;22;0;0
+all;revive;;Оживление окаменевшего;604;0;0;525;0;0
+all;revive;stone;Оживление окаменевшего;604;0;0;525;0;0
+all;second_life;;Вторая жизнь;63;1;1;54;0;0
+all;second_life;return_dead;Вторая жизнь;63;1;1;54;0;0
+all;soul_return;;Возвращение души;2163;154;2;1911;168;6
+all;soul_return;redeem;Возвращение души;0;0;0;41;0;0
+all;soul_return;souls;Возвращение души;1974;0;0;1658;0;0
+all;soul_return;underworld;Возвращение души;189;154;2;212;168;6
+all;soul_taken;;Похищение души;2446;320;1984;1843;628;1703
+all;soul_taken;souls;Похищение души;2446;320;1984;1843;628;1703
+all;spellbound;;Приворот;1716;657;227;1530;573;191
+all;spellbound;spellbound;Приворот;1716;657;227;1530;573;191
