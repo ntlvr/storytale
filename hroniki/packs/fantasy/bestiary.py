@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from random import Random
 from engine.model import because
+from engine.runtime import SEASON
 
 SPECIES=json.loads(Path(__file__).with_name('bestiary.json').read_text(encoding='utf8'))
 DENS=('troll','wood_spirit','spider','basilisk')
@@ -215,6 +216,8 @@ class Bestiary:
             self.tribute(x)
 
     def tribute(self,x):
+        if getattr(self,'stage',0)>=32:
+            return self.tribute32(x)
         ids=self.targets(x.home)
         if not ids:
             return
@@ -274,7 +277,9 @@ class Bestiary:
         if mirror:
             self.reflect(mirror,x,d.last)
             return
-        singer=next((y for y in residents if y.career.trade=='song' and y.career.rank>=50),None)
+        singer=next((y for y in residents if y.career.trade=='song' and y.career.rank>=50
+                     and (getattr(self,'stage',0)<32 or ('voice' not in self.scars.get(y.id,{})
+                          and not self.ban(y.id,'song') and not self.transformed(y)))),None)
         if singer and not self.guarding(x):
             n=self.record('repel',singer.id,x.id,why='noise',refs={d.last:'peril'},rank=singer.career.rank)
             self.depart(x,self.fauna.choice(self.s[x.home].links),'roam',refs={n:'noise'})
@@ -394,10 +399,14 @@ class Bestiary:
             z=self.p[i]
             if not z.alive or z.beast not in ('herd','guardian') or not self.present(i):
                 continue
+            if getattr(self,'stage',0)>=32 and (not self.service_ready(i) or z.prisoner):
+                continue
             victim=next((self.p[j] for j in self.stone if self.p[j].home==z.home),None)
             if victim and self.fauna.random()<.22:
                 n=self.record('dispel',i,victim.id,why=z.beast,refs={victim.capture:'cell'},free=victim.id)
                 self.release(victim,n)
+                if getattr(self,'stage',0)>=32:
+                    self.leases[i]=self.day+SEASON
                 if not self.stone:
                     break
 
@@ -421,6 +430,8 @@ class Bestiary:
         if x.beast=='troll' and y:
             if y.service==self.g[y.clan].ruler and y.service:
                 return 0
+            if getattr(self,'stage',0)>=32:
+                return self.toll32(x,y,b)
             toll=d.level
             if y.money>=toll:
                 n=self.danger(x,'toll',y.id,amount=toll)

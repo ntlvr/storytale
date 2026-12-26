@@ -17,7 +17,7 @@ from run import digest
 CONTROL = range(861601, 861621)
 # Разные отложенные выборки, заранее фиксированы до настройки.
 FRESH = {27: range(872001,872021), 28: range(883001,883021), 29: range(894001,894021),
-         30: range(905001,905021), 31: range(916001,916021)}
+         30: range(905001,905021), 31: range(916001,916021), 32: range(927001,927021)}
 CACHE = Path('__pycache__') / 'measures'
 
 
@@ -25,7 +25,11 @@ def measure(task):
     stage, seed = task
     gc.collect()
     start = time.perf_counter()
-    w = world(seed, 100, stage).run()
+    w = world(seed, 100, stage)
+    if stage>=32:
+        from witness32 import observe
+        observe(w)
+    w.run()
     elapsed = time.perf_counter() - start
     last = w.rolls[-1]
     row = dict(seed=seed, stage=stage, seconds=round(elapsed, 4), named=last['named'],

@@ -328,7 +328,9 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             if x.beast=='spirit':
                 # Плата за свободу родственника — все сбережения. Отказ
                 # зависит от приоритета родни перед богатством у самого плательщика.
-                clients=[z for z in workers if z.id not in self.trips and z.money>=2 and self.distance(z,x.home)<=2]
+                clients=[z for z in workers if z.id not in self.trips and z.money>=2
+                         and (self.genie_client32(z,x) if hasattr(self,'genie_client32')
+                              else self.distance(z,x.home)<=2)]
                 r.shuffle(clients)
                 for z in clients:
                     captive=next((self.p[i] for i in self.kin(z) if self.knows_capture(z,self.p[i])),None)

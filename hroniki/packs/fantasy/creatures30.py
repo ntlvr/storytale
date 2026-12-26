@@ -185,14 +185,14 @@ class Creatures:
                 continue
             if friend==victim.id:
                 why,proof='favourite',h.personal[friend]
-            elif h.places[here]>=2:
+            elif self.stage<32 and h.places[here]>=2:
                 why,proof='place',h.local[here]
             else:
                 continue
             # Один сильный мотив либо два средних по шкале от 0 до 9.
             # Долгая привязанность к месту может перевесить страх.
             resolve=x.traits[0]+x.traits[1]+min(h.places[here],4)+3*(why=='favourite')
-            if resolve<13:
+            if (self.stage>=32 and not self.guard_motive32(x,victim,foe,h)) or (self.stage<32 and resolve<13):
                 continue
             n=self.record('beast_guard',i,victim.id,foe.id,why=why,loc=here,
                 refs={attack:'contest',proof:'memory'},species=x.beast,resolve=resolve)

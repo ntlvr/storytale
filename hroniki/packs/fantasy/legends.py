@@ -80,7 +80,8 @@ class LegendMixin:
         if e.kind=='sacrifice':
             i=j
         choices=[self.p[h] for h in self.targets(e.loc) if h not in (i,j,e.a)
-                 and self.t-self.p[h].born>=40 and not self.p[h].beast]
+                 and self.t-self.p[h].born>=40 and not self.p[h].beast
+                 and (not hasattr(self,'saw_deed32') or self.saw_deed32(self.p[h],e,i))]
         if not choices:
             return
         witness=self.voices.choice([x for x in choices if x.career.trade=='song'] or choices)

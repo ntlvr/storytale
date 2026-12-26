@@ -78,7 +78,11 @@ def report(stage):
             lines+=section
         if stage>=31:
             from witness31 import overview31
-            lines+=overview31(after)
+            section=overview31(after)
+            if stage>=32:
+                section=[s.split(' Подарков ')[0] if ' Подарков ' in s else s for s in section]
+                section.append('- Поступки существ по новым правилам, включая лечение, см. в [проверке поступков](audit.md).')
+            lines+=section
         print(title, times, threats, methods)
     (out/'numbers.md').write_text('\n'.join(lines),encoding='utf8')
 

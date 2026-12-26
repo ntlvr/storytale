@@ -21,6 +21,7 @@ def market(w,needs,sources,base):
     # десяткам клиентов. Для каждой работы полезные свойства одинаковы.
     # Порядок исходных предложений и все проверки конкретных людей остаются.
     lots={}
+    guards={}
     fast=getattr(w,'stage',0)>=31 and len(sources)>=80
     for need in needs:
         job=need.job
@@ -76,6 +77,19 @@ def market(w,needs,sources,base):
         else:
             score_for=value
             source=offers
+        # В охране заказчик влияет на оценку, но не на допуск.
+        # При равной награде один раз проверяем физическую пригодность
+        # и цену. Для каждого клиента заново считаем отношение к нему.
+        reuse=fast and job=='guard' and w.stage>=32
+        if reuse and need.reward in guards:
+            ready,partial=guards[need.reward]
+            singles=partial.copy()
+            for group,p,extra in ready:
+                bids.append((need.urgency+extra+score_for(group[0]),need,group,p))
+            source=()
+        elif reuse:
+            ready=[]
+            guards[need.reward]=ready,singles
         for o,k in source:
             if (o.wage>need.reward or (not fast and not useful.intersection(o.powers))
                     or job=='forge' and o.owner==need.target
@@ -89,8 +103,11 @@ def market(w,needs,sources,base):
             if p is None:
                 singles.append((o,k))
             elif o.kind!='hand':
-                score=need.urgency-(o.cost+o.wage)//2+score_for(o)+min(12,p.get(prop,0)//8)
-                bids.append((score,need,(o,),p))
+                group=(o,)
+                extra=min(12,p.get(prop,0)//8)-(o.cost+o.wage)//2
+                if reuse:
+                    ready.append((group,p,extra))
+                bids.append((need.urgency+extra+score_for(o),need,group,p))
 
         # Отказываемся от перебора только когда даже сумма свойств
         # всех одиночных кандидатов не даёт нужного результата.

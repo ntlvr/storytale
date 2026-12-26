@@ -109,6 +109,12 @@ def world_type(stage, disabled=()):
         from .friends31 import Friends
         from .rumours31 import Rumours
         return type("LivingWorld",(Condition,Legacy,Character,Friends,Rumours,world_type(30,disabled)),{"stage":31})
+    if stage==32:
+        from .nature32 import Natures
+        from .affection32 import Affection
+        from .threats32 import Threats
+        from .coherence32 import Coherence
+        return type("WildWorld",(Natures,Affection,Threats,Coherence,world_type(31,disabled)),{"stage":32})
     raise ValueError(stage)
 
 

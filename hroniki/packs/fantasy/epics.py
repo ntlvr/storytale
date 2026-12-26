@@ -115,6 +115,8 @@ class EpicMixin:
             return
         before=len(self.log)
         super().tribute(x)
+        if getattr(self,'stage',0)>=32:
+            return
         tribute=next((e for e in self.log[before:] if e.kind=='peril' and e.why=='tribute'),None)
         if tribute and not self.guarding(x):
             ids=[i for i in self.targets(x.home) if self.t-self.p[i].born>=64 and not self.ruler(i)
@@ -141,7 +143,9 @@ class EpicMixin:
                     if e.kind=='kill':
                         if j not in getattr(self,'spent_graves',()):
                             self.fallen[i]=j
-            elif e.kind=='vault_open' and self.devil and self.saga.randrange(3)!=0 and e.loc not in self.protected:
+            elif (e.kind=='vault_open' and self.devil
+                  and (getattr(self,'stage',0)<32 or self.devil.alive)
+                  and self.saga.randrange(3)!=0 and e.loc not in self.protected):
                 self.portals[e.loc]=self.record('gate_open',e.a,why='seal',loc=e.loc,
                     refs={j:'origin'},ruin=e.loc,artifact=e.delta['artifact'])
             elif e.kind=='peril' and e.why=='tribute':

@@ -293,7 +293,7 @@ class HeroMixin:
 
     def tribute(self,x):
         super().tribute(x)
-        if x.hero.quirk!='lavish' or not x.money:
+        if getattr(self,'stage',0)>=32 or x.hero.quirk!='lavish' or not x.money:
             return
         candidates=[self.p[i] for i in self.targets(x.home)]
         if len(candidates)<2:

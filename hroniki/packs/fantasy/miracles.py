@@ -96,7 +96,8 @@ class MiracleMixin:
                 continue
             clients=[x for x in workers if self.scars.get(x.id) and x.id not in self.wished
                      and x.money>=self.d.JOB_PAY and self.present(x.id)
-                     and self.distance(x,spirit.home)<=2]
+                     and (self.genie_client32(x,spirit) if hasattr(self,'genie_client32')
+                          else self.distance(x,spirit.home)<=2)]
             if clients:
                 self.restore(spirit,max(clients,key=lambda x:len(self.scars[x.id])))
                 spirit.wake=self.t+12

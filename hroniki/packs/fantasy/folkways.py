@@ -98,7 +98,8 @@ class Folkways(Kinship):
                 continue
             client=next((x for x in workers if x.id in self.pretenders and self.present(x.id)
                          and x.id not in self.tin and not self.ruler(x.id) and x.money>=self.d.JOB_PAY
-                         and self.distance(x,genie.home)<=2),None)
+                         and (self.genie_client32(x,genie) if hasattr(self,'genie_client32')
+                              else self.distance(x,genie.home)<=2)),None)
             if client and self.fables.random()<.42:
                 self.literal_wish(client,genie)
                 genie.wake=self.t+12
