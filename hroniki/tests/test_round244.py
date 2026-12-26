@@ -1,13 +1,13 @@
 """Проверки круга 24.3. Кэш миров не нужен: выпуск `checks244` и выдуманные главы.
 
-Правила см. `packs/fantasy/weave244.py`, справки о причинах — `chapters244.py`."""
+Правила см. `packs/fantasy/weave244.py`, справки о причинах — `search/chapters244.py`."""
 import unittest
 from types import SimpleNamespace as N
 
-from packs.fantasy.chapters243 import Chapter
-from packs.fantasy.weave243 import SHORT, shelf
-from packs.fantasy.weave244 import HEART, MAGIC, WILL, direct, fits, prune
-from round244 import OUT, read
+from packs.fantasy.search.chapters243 import Chapter
+from packs.fantasy.search.weave243 import SHORT, shelf
+from packs.fantasy.search.weave244 import HEART, MAGIC, WILL, direct, fits, prune
+from rounds.round244 import OUT, read
 
 
 def ch(key, n, end='', epic=False, **d):

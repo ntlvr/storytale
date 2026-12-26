@@ -3,8 +3,8 @@ import unittest
 from tests.bench import world
 from unittest.mock import patch
 from tests import bench
-from packs.fantasy.guilds import GuildWorld
-from packs.fantasy.bestiary import SPECIES
+from packs.fantasy.base.guilds import GuildWorld
+from packs.fantasy.creatures.bestiary import SPECIES
 from reports.beasts import audit_beasts
 
 

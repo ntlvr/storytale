@@ -3,10 +3,10 @@ import unittest
 from tests.bench import world
 from unittest.mock import patch
 
-from packs.fantasy.consequences import ConsequenceMixin,audit_consequences
-from packs.fantasy.gear import Item
-from packs.fantasy.lives import Life
-from packs.fantasy.loyalty import Fellowship
+from packs.fantasy.deeds.consequences import ConsequenceMixin,audit_consequences
+from packs.fantasy.base.gear import Item
+from packs.fantasy.base.lives import Life
+from packs.fantasy.base.loyalty import Fellowship
 
 
 class Consequences(unittest.TestCase):

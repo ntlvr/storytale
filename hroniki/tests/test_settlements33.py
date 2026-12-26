@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 from tests.bench import be,world
-from packs.fantasy.people27 import link
+from packs.fantasy.people.reasons import link
 
 
 class World33(TestCase):
@@ -154,7 +154,7 @@ class World33(TestCase):
         self.assertFalse(self.events('devastation'))
 
     def test_invader_needs_an_army_and_relieved_village_stays_in_ruins(self):
-        from packs.fantasy.front23 import Power
+        from packs.fantasy.places.front import Power
         w=self.w
         g=w.g[0]
         a=w.p[g.ruler]

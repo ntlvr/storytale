@@ -1,8 +1,8 @@
 """У одного и того же поступка в двух селениях могут быть разные последствия."""
 import unittest
 from engine.runtime import SEASON
-from packs.fantasy.courage21 import world
-from packs.fantasy.people27 import link
+from packs.fantasy.base.courage import world
+from packs.fantasy.people.reasons import link
 
 
 class CustomsTests(unittest.TestCase):

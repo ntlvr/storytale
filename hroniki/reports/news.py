@@ -1,8 +1,8 @@
 """Проверка передачи сведений и подборка по прямым ссылкам журнала."""
 from collections import Counter
 from statistics import median
-from packs.fantasy.travel import date
-from packs.fantasy.russian import form
+from packs.fantasy.base.travel import date
+from packs.fantasy.telling.russian import form
 
 CHANNEL=dict(letter='письмо',witness='лично',rumor='слух',decree='глашатай',legacy='завещание')
 REASON=dict(notice='сообщение',slander='оговор',mistake='ошибка',repeat='пересказ',echo='нимфа эха')

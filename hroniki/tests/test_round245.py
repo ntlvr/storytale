@@ -5,10 +5,10 @@ import re
 import unittest
 from types import SimpleNamespace as N
 
-from packs.fantasy.tell244 import Teller
-from packs.fantasy.chapters243 import Chapter
-from packs.fantasy.weave244 import FULL, ONCE, shelf, unfinished
-from round245 import OUT, read
+from packs.fantasy.search.tell244 import Teller
+from packs.fantasy.search.chapters243 import Chapter
+from packs.fantasy.search.weave244 import FULL, ONCE, shelf, unfinished
+from rounds.round245 import OUT, read
 
 
 def teller(job, ups):

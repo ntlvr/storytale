@@ -4,9 +4,9 @@ from tests.bench import world
 
 from engine.packages import create
 from packs.fantasy.chapters import world_type
-from packs.fantasy.forms import audit
-from packs.fantasy.travel import SEASON
-from packs.fantasy.routes import RouteMemo
+from packs.fantasy.things.forms import audit
+from packs.fantasy.base.travel import SEASON
+from packs.fantasy.base.routes import RouteMemo
 
 
 class FormTests(unittest.TestCase):

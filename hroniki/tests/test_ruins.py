@@ -2,10 +2,10 @@ import unittest
 from tests.bench import world
 
 from packs.fantasy.chapters import world_type
-from packs.fantasy.guild_reader import TradeReader
-from packs.fantasy.biography import Book
+from packs.fantasy.telling.guild_reader import TradeReader
+from packs.fantasy.telling.biography import Book
 from reports.roads import inspect_roads
-from packs.fantasy.ruins import audit_adventures
+from packs.fantasy.deeds.ruins import audit_adventures
 
 
 class Excavations(unittest.TestCase):

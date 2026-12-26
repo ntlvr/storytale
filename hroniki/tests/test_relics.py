@@ -4,8 +4,8 @@ from tests.bench import world
 from types import SimpleNamespace
 
 from packs.fantasy.chapters import world_type
-from packs.fantasy.gear import Item
-from packs.fantasy.relics import RelicMixin, audit, line
+from packs.fantasy.base.gear import Item
+from packs.fantasy.things.relics import RelicMixin, audit, line
 
 
 class Relics(unittest.TestCase):

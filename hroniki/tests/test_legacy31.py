@@ -1,7 +1,7 @@
 """Сведения об обычае могут потеряться, восстановиться или оспариваться."""
 import unittest
 from engine.runtime import YEAR
-from packs.fantasy.courage21 import world
+from packs.fantasy.base.courage import world
 
 
 class LegacyTests(unittest.TestCase):

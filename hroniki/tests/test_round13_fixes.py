@@ -4,9 +4,9 @@ from tests.bench import world
 from unittest.mock import patch
 
 from packs.fantasy.chapters import world_type
-from packs.fantasy import laws, relics
-from packs.fantasy.travel import SEASON
-from packs.fantasy.gear import Item
+from packs.fantasy.magic import laws; from packs.fantasy.things import relics
+from packs.fantasy.base.travel import SEASON
+from packs.fantasy.base.gear import Item
 
 
 class Round13Fixes(TestCase):

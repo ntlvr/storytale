@@ -2,8 +2,8 @@ import json
 import unittest
 from collections import Counter
 from types import SimpleNamespace
-from packs.fantasy.arcs241 import choice,scene,select,ranked,profile
-from round241 import OUT,read
+from packs.fantasy.search.arcs241 import choice,scene,select,ranked,profile
+from rounds.round241 import OUT,read
 
 
 class Round241(unittest.TestCase):

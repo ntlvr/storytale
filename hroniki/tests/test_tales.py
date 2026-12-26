@@ -2,8 +2,8 @@
 import unittest
 from tests.bench import world
 from packs.fantasy.chapters import world_type
-from packs.fantasy.tales import audit_tales
-from packs.fantasy.consequences import audit_consequences
+from packs.fantasy.telling.tales import audit_tales
+from packs.fantasy.deeds.consequences import audit_consequences
 from engine.model import Goal
 
 

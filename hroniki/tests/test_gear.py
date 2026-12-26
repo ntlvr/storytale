@@ -2,9 +2,9 @@
 import unittest
 from tests.bench import world
 from unittest.mock import patch
-from packs.fantasy.guilds import GuildWorld
-from packs.fantasy.revenue import shares
-from packs.fantasy.gear import Item,quality,SLOTS
+from packs.fantasy.base.guilds import GuildWorld
+from packs.fantasy.base.revenue import shares
+from packs.fantasy.base.gear import Item,quality,SLOTS
 
 
 class SystemTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 """Статистика по видам и цепочки по ID конкретных чудовищ."""
 from collections import Counter,defaultdict
 from types import SimpleNamespace
-from packs.fantasy.bestiary import SPECIES
-from packs.fantasy.travel import date
+from packs.fantasy.creatures.bestiary import SPECIES
+from packs.fantasy.base.travel import date
 
 
 def stats(w):

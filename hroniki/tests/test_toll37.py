@@ -1,8 +1,8 @@
 import unittest
 
-from packs.fantasy.courage21 import world
-from packs.fantasy.tidings import Message
-from packs.fantasy.troubles_data import CURSES, INJURIES, LOSSES
+from packs.fantasy.base.courage import world
+from packs.fantasy.telling.tidings import Message
+from packs.fantasy.data.troubles_data import CURSES, INJURIES, LOSSES
 
 
 class Prices37(unittest.TestCase):

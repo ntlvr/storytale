@@ -1,11 +1,11 @@
-"""Мир 42: чудо меняет место, место меняет людей. Правила — place42.py.
+"""Мир 42: чудо меняет место, место меняет людей. Правила — places/place.py.
 
 Каждая проверка ставит пару «есть причина / нет причины» на маленьком мире и
 вызывает настоящие методы. Готовых сюжетов здесь нет, проверяются рычаги.
 """
 from unittest import TestCase
 from tests.bench import world
-from packs.fantasy.place42 import BREAD
+from packs.fantasy.places.place import BREAD
 from engine.runtime import YEAR, SEASON
 
 SEED=270405

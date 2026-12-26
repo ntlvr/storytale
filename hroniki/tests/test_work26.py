@@ -5,10 +5,10 @@ from unittest.mock import patch
 
 from engine.model import Goal, Life
 from engine.runtime import YEAR
-from packs.fantasy.arts import Need, Offer
+from packs.fantasy.data.arts import Need, Offer
 from tests.bench import world
-from packs.fantasy.vocations26 import JOBS
-from packs.fantasy.work26 import PRODUCT, watch_work, work_metrics
+from packs.fantasy.people.vocations import JOBS
+from packs.fantasy.people.work import PRODUCT, watch_work, work_metrics
 
 
 class WorkCases(unittest.TestCase):

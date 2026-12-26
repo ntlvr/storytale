@@ -4,13 +4,13 @@ from unittest.mock import patch
 
 from engine.model import Goal
 from engine.runtime import YEAR
-from packs.fantasy.arts import Need, Offer, SPELLS
+from packs.fantasy.data.arts import Need, Offer, SPELLS
 from tests.bench import world
-from packs.fantasy.russian import Reader
-from packs.fantasy.vocations26 import JOBS
-from packs.fantasy.work26 import watch_work
-from packs.fantasy.custody26 import watch_custody
-from run import digest
+from packs.fantasy.telling.russian import Reader
+from packs.fantasy.people.vocations import JOBS
+from packs.fantasy.people.work import watch_work
+from packs.fantasy.things.custody import watch_custody
+from engine.journal import digest
 
 
 class Professions(unittest.TestCase):

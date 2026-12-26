@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 from engine.model import Goal
 from tests.bench import world
-from packs.fantasy.lives import Life
-from packs.fantasy.civic26 import civic_metrics
+from packs.fantasy.base.lives import Life
+from packs.fantasy.places.civic import civic_metrics
 
 
 class CivicCases(unittest.TestCase):

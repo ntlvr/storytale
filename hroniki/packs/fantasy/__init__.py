@@ -5,7 +5,7 @@ from engine.packages import Story
 def build(seed, data):
     from .chapters import world_type
     from types import SimpleNamespace
-    from . import craft_data
+    from .data import craft_data
     pack = SimpleNamespace(**{k:v for k,v in vars(craft_data).items() if k.isupper()})
     pack.WILD_COUNTS = {k:v for k,v in pack.WILD_COUNTS.items() if k not in data["without"]}
     pack.SUMMONS = {k:v for k,v in pack.SUMMONS.items() if k not in data["without"]}
@@ -13,16 +13,16 @@ def build(seed, data):
 
 
 def names(w):
-    from .guild_reader import TradeReader
+    from .telling.guild_reader import TradeReader
     return TradeReader(w)
 
 
 def stories(w, names):
-    from .fates import FateIndex
+    from .telling.fates import FateIndex
     index = FateIndex(names)
     for arc in w.arcs:
         book = index.read(arc)
         yield Story("fates", arc.owner, arc.status, book.cards)
-    from .wonders import cases
+    from .telling.wonders import cases
     for row in cases(w, names):
         yield Story("wonders", row["hero"], "recorded", row["cards"])

@@ -2,9 +2,9 @@
 import unittest
 from tests.bench import be,world
 from unittest.mock import patch
-from packs.fantasy.lives import Life
+from packs.fantasy.base.lives import Life
 from engine.model import Goal
-from packs.fantasy.parties import Expedition
+from packs.fantasy.base.parties import Expedition
 
 
 class Contracts(unittest.TestCase):

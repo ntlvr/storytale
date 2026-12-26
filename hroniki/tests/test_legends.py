@@ -1,9 +1,9 @@
 """Проверяем происхождение версии, физическую встречу и пределы бессмертия."""
 import unittest
-from packs.fantasy.courage21 import world
+from packs.fantasy.base.courage import world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
-from packs.fantasy.legends import audit_legends,legend_profile
+from packs.fantasy.deeds.legends import audit_legends,legend_profile
 
 
 class LegendTests(unittest.TestCase):

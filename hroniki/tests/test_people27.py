@@ -2,8 +2,8 @@
 import unittest
 from unittest.mock import patch
 from engine.runtime import YEAR
-from packs.fantasy.courage21 import world
-from packs.fantasy.vocations26 import JOBS
+from packs.fantasy.base.courage import world
+from packs.fantasy.people.vocations import JOBS
 
 
 class PeopleTests(unittest.TestCase):

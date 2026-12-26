@@ -4,7 +4,7 @@ from unittest.mock import patch
 from engine.model import Life
 from engine.runtime import YEAR, SEASON
 from tests.bench import world
-from packs.fantasy.people27 import link
+from packs.fantasy.people.reasons import link
 from tests import test_grafts35
 
 

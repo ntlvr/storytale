@@ -4,12 +4,12 @@ from unittest import TestCase
 from tests.bench import world
 from unittest.mock import patch
 
-from packs.fantasy.arts import Need,Offer,potential
-from packs.fantasy.binding21 import audit_binding
+from packs.fantasy.data.arts import Need,Offer,potential
+from packs.fantasy.base.binding import audit_binding
 from packs.fantasy.chapters import world_type
-from packs.fantasy.gear import Item
-from packs.fantasy.past_words import audit_past
-from packs.fantasy.relics import audit as audit_relics
+from packs.fantasy.base.gear import Item
+from packs.fantasy.telling.past_words import audit_past
+from packs.fantasy.things.relics import audit as audit_relics
 
 
 class BindingTests(TestCase):

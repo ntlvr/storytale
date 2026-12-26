@@ -2,7 +2,7 @@
 from types import SimpleNamespace as Row
 import unittest
 
-from milestones26 import milestones, oath_text
+from rounds.milestones26 import milestones, oath_text
 
 
 class Milestones(unittest.TestCase):

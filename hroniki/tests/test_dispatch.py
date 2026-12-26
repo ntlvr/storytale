@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from packs.fantasy.chapters import world_type
-from packs.fantasy.courage21 import world
+from packs.fantasy.base.courage import world
 
 
 class DispatchTests(unittest.TestCase):

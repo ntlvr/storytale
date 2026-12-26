@@ -3,10 +3,10 @@ from collections import Counter
 from unittest.mock import patch
 
 from tests.bench import world
-from packs.fantasy.vocations26 import JOBS
-from packs.fantasy import forms, anatomy
-from packs.fantasy.grafts35 import OUTCOMES, chances, resolve, DISFIGUREMENT
-from packs.fantasy.russian import Reader
+from packs.fantasy.people.vocations import JOBS
+from packs.fantasy.things import forms; from packs.fantasy.things import anatomy
+from packs.fantasy.things.grafts import OUTCOMES, chances, resolve, DISFIGUREMENT
+from packs.fantasy.telling.russian import Reader
 
 
 class Operations(unittest.TestCase):

@@ -3,8 +3,8 @@ import unittest
 from engine.model import Life
 from engine.runtime import YEAR
 from tests.bench import world
-from packs.fantasy.people27 import link
-from packs.fantasy.anatomy import Organ
+from packs.fantasy.people.reasons import link
+from packs.fantasy.things.anatomy import Organ
 
 
 class MagicTests(unittest.TestCase):
@@ -32,8 +32,8 @@ class MagicTests(unittest.TestCase):
         self.assertFalse(w.can_lift(x.id,n))
 
     def test_busy_market_preserves_all_bids(self):
-        from packs.fantasy.arts import Offer,Need,options
-        from packs.fantasy.bids28 import market
+        from packs.fantasy.data.arts import Offer,Need,options
+        from packs.fantasy.base.bids import market
         w=self.w
         sources=[]
         for i in range(24):

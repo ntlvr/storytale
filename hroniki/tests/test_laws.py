@@ -3,12 +3,12 @@ from tests.bench import be
 from unittest import TestCase
 from tests.bench import world
 from unittest.mock import patch
-from packs.fantasy.arcane_words import audit_arts
-from packs.fantasy.arts import Need,Offer,potential
+from packs.fantasy.telling.arcane_words import audit_arts
+from packs.fantasy.data.arts import Need,Offer,potential
 from packs.fantasy.chapters import world_type
-from packs.fantasy.laws import LawMixin,audit
-from packs.fantasy.legends import audit_legends
-from packs.fantasy.travel import SEASON
+from packs.fantasy.magic.laws import LawMixin,audit
+from packs.fantasy.deeds.legends import audit_legends
+from packs.fantasy.base.travel import SEASON
 
 
 class LawTests(TestCase):

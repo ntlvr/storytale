@@ -9,9 +9,9 @@ from collections import Counter
 
 from unittest.mock import patch
 
-from packs.fantasy import guilds,land
-from packs.fantasy.courage21 import world as living_world
-from packs.fantasy.vocations26 import JOBS,Craft
+from packs.fantasy.base import guilds; from packs.fantasy.base import land
+from packs.fantasy.base.courage import world as living_world
+from packs.fantasy.people.vocations import JOBS,Craft
 
 # Учебная карта: пять держав по пять соседних мест. В игре такой нет, там карту
 # каждый раз чертит land.chart. Здесь она постоянна, чтобы проверка могла

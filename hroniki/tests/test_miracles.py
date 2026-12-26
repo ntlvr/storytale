@@ -3,10 +3,10 @@ import unittest
 from tests.bench import world
 import json
 from packs.fantasy.chapters import world_type
-from packs.fantasy.consequences import audit_consequences
-from packs.fantasy.lives import Life
-from packs.fantasy.miracles import audit_magic
-from packs.fantasy.travel import YEAR
+from packs.fantasy.deeds.consequences import audit_consequences
+from packs.fantasy.base.lives import Life
+from packs.fantasy.magic.miracles import audit_magic
+from packs.fantasy.base.travel import YEAR
 
 
 class Miracles(unittest.TestCase):

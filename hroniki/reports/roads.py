@@ -1,8 +1,8 @@
 """Время из журнала. Одна строка на дорогу, один идентификатор на заказ."""
 from collections import Counter
 from statistics import median
-from packs.fantasy.travel import date,SEASON, YEAR
-from packs.fantasy.russian import form
+from packs.fantasy.base.travel import date,SEASON, YEAR
+from packs.fantasy.telling.russian import form
 
 MODES=dict(foot='пешком',horse='верхом',wagon='обоз',march='поход',flight='полёт')
 REASONS=dict(recalled='получена новая весть',freed='пленник свободен',death='гибель в пути',dead='смерть цели',

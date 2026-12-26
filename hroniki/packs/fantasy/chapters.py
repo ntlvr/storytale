@@ -21,37 +21,37 @@ from importlib import import_module
 # GuildWorld -> … -> engine.runtime.Simulation.
 PARTS = (
     # Вещи, село и держава
-    ('things43','Things43'), ('ways43','Ways43'), ('council43','Council43'), ('palace43','Palace43'),
-    ('place42','Place42'),
+    ('things.things','Things43'), ('creatures.wrath','Ways43'), ('places.council','Council43'), ('places.palace','Palace43'),
+    ('places.place','Place42'),
     # Что люди знают о вещах и как их применяют
-    ('lasting41','Lasting41'), ('wits41','Wits41'), ('guard41','Guard41'),
-    ('purpose40','Purpose'), ('matter40','Matter'), ('effects40','Effects40'), ('balance40','Balance40'),
-    ('means','Means'), ('answers','Answers'),
+    ('things.lasting','Lasting41'), ('things.wits','Wits41'), ('things.shields','Guard41'),
+    ('things.purpose','Purpose'), ('things.holding','Matter'), ('things.effects','Effects40'), ('base.costs','Balance40'),
+    ('things.means','Means'), ('people.answers','Answers'),
     # Проклятия, потери, суд
-    ('burdens39','Burdens'), ('motives39','Motives39'), ('court39','Court'),
-    ('motives38','Motives'), ('afflictions38','Afflictions'),
+    ('magic.burdens','Burdens'), ('people.motives','Motives39'), ('places.court','Court'),
+    ('people.ambition','Motives'), ('magic.afflictions','Afflictions'),
     # Желания, сделки с дьяволом, трофеи и мастера
-    ('desires37','Desires'), ('toll37','Toll'), ('trophies37','Trophies'), ('wonders37','Wonders'),
-    ('masters36','Masters'), ('grafts35','Grafts'), ('choices34','Choices'), ('prices34','Prices'),
+    ('people.desires','Desires'), ('magic.toll','Toll'), ('things.trophies','Trophies'), ('magic.pleas','Wonders'),
+    ('people.masters','Masters'), ('things.grafts','Grafts'), ('people.choices','Choices'), ('magic.prices','Prices'),
     # Просьбы, разорение, природа зверей, угрозы
-    ('requests33','Requests'), ('settlements33','Settlements'), ('ruin33','Devastation'),
-    ('nature32','Natures'), ('affection32','Affection'), ('threats32','Threats'), ('coherence32','Coherence'),
+    ('people.requests','Requests'), ('places.settlements','Settlements'), ('places.ruin','Devastation'),
+    ('creatures.nature','Natures'), ('people.affection','Affection'), ('creatures.threats','Threats'), ('base.coherence','Coherence'),
     # Характер, дружба, слухи, обычаи
-    ('condition31','Condition'), ('legacy31','Legacy'), ('character31','Character'), ('friends31','Friends'),
-    ('rumours31','Rumours'), ('customs30','Customs'), ('beliefs30','Beliefs'), ('quirks30','Quirks'),
-    ('creatures30','Creatures'), ('ties29','Ties'), ('magic28','Magic'), ('people27','People'),
+    ('people.condition','Condition'), ('people.legacy','Legacy'), ('people.character','Character'), ('people.friends','Friends'),
+    ('people.rumours','Rumours'), ('people.customs','Customs'), ('people.beliefs','Beliefs'), ('people.quirks','Quirks'),
+    ('creatures.tastes','Creatures'), ('people.ties','Ties'), ('magic.bargains','Magic'), ('people.reasons','People'),
     # Ремёсла, правители, войны
-    ('vocations26','Vocations'), ('civic26','Civic'), ('custody26','Custody'), ('work26','Work'),
-    ('front23','Front'), ('shadow23','Shadow'),
+    ('people.vocations','Vocations'), ('places.civic','Civic'), ('things.custody','Custody'), ('people.work','Work'),
+    ('places.front','Front'), ('creatures.shadow','Shadow'),
     # Как человек оценивает риск
-    ('mind22','Reason'), ('courage21','Courage'), ('wild21','Wild'), ('binding21','Binding'),
+    ('base.mind','Reason'), ('base.courage','Courage'), ('creatures.wild','Wild'), ('base.binding','Binding'),
     # Чудеса и подвиги
-    ('troubles','TroubleMixin'), ('routes','RouteMemo'), ('forms','FormMixin'), ('anatomy','AnatomyMixin'),
-    ('relics','RelicMixin'), ('laws','LawMixin'), ('past','PastMixin'), ('arcana','ArcanaMixin'),
-    ('harvest','HarvestMixin'), ('legends','LegendMixin'), ('heroes','HeroMixin'), ('epics','EpicMixin'),
-    ('folkways','Folkways'), ('miracles','MiracleMixin'), ('ruins','ExplorationMixin'),
-    ('consequences','ConsequenceMixin'),
-    ('bonds','SocialWorld'))
+    ('magic.troubles','TroubleMixin'), ('base.routes','RouteMemo'), ('things.forms','FormMixin'), ('things.anatomy','AnatomyMixin'),
+    ('things.relics','RelicMixin'), ('magic.laws','LawMixin'), ('magic.past','PastMixin'), ('magic.arcana','ArcanaMixin'),
+    ('places.harvest','HarvestMixin'), ('deeds.legends','LegendMixin'), ('deeds.heroes','HeroMixin'), ('deeds.epics','EpicMixin'),
+    ('deeds.folkways','Folkways'), ('magic.miracles','MiracleMixin'), ('deeds.ruins','ExplorationMixin'),
+    ('deeds.consequences','ConsequenceMixin'),
+    ('base.bonds','SocialWorld'))
 
 
 @lru_cache(None)
@@ -62,7 +62,7 @@ def world_type():
 
 @lru_cache(None)
 def additions():
-    from . import forms, anatomy, relics, laws
+    from .things import forms; from .things import anatomy; from .things import relics; from .magic import laws
     return (("forms",forms,forms.FormMixin), ("anatomy",anatomy,anatomy.AnatomyMixin),
             ("relics",relics,relics.RelicMixin), ("laws",laws,laws.LawMixin))
 
@@ -73,38 +73,38 @@ def extensions():
     events=set()
     lines=[]
     checks=[]
-    from .bonds import SOCIAL,social_line,audit_social
+    from .base.bonds import SOCIAL,social_line,audit_social
     events.update(SOCIAL)
     lines.append(social_line)
     checks.append(audit_social)
-    from .consequences import CONSEQUENCES,consequence_line,audit_consequences
+    from .deeds.consequences import CONSEQUENCES,consequence_line,audit_consequences
     events.update(CONSEQUENCES)
     lines.append(consequence_line)
     checks.append(audit_consequences)
-    from .ruins import ADVENTURES,adventure_line,audit_adventures
+    from .deeds.ruins import ADVENTURES,adventure_line,audit_adventures
     events.update(ADVENTURES)
     lines.append(adventure_line)
     checks.append(audit_adventures)
-    from .miracles import MAGIC,magic_line,audit_magic
+    from .magic.miracles import MAGIC,magic_line,audit_magic
     events.update(MAGIC)
     lines.append(magic_line)
     checks.append(audit_magic)
-    from .tales import TALES,tale_line,audit_tales
+    from .telling.tales import TALES,tale_line,audit_tales
     events.update(TALES)
     lines.append(tale_line)
     checks.append(audit_tales)
-    from .harvest import HARVEST,harvest_line,audit_harvest
-    from .heroes import HEROES,hero_line,audit_heroes
-    from .legends import LEGENDS,legend_line,audit_legends
-    from .epics import EPICS,epic_line,audit_epics
+    from .places.harvest import HARVEST,harvest_line,audit_harvest
+    from .deeds.heroes import HEROES,hero_line,audit_heroes
+    from .deeds.legends import LEGENDS,legend_line,audit_legends
+    from .deeds.epics import EPICS,epic_line,audit_epics
     events.update(HARVEST,HEROES,LEGENDS,EPICS)
     lines.extend([harvest_line,hero_line,legend_line,epic_line])
     checks.extend([audit_harvest,audit_heroes,audit_legends,audit_epics])
-    from .arcane_words import EVENTS,arcane_line,audit_arts
+    from .telling.arcane_words import EVENTS,arcane_line,audit_arts
     events.update(EVENTS)
     lines.append(arcane_line)
     checks.append(audit_arts)
-    from .past_words import EVENTS,memory_line,audit_past
+    from .telling.past_words import EVENTS,memory_line,audit_past
     events.update(EVENTS)
     lines.append(memory_line)
     checks.append(audit_past)

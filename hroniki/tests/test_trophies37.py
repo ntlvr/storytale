@@ -3,9 +3,9 @@ import unittest
 
 from engine.model import Life
 from engine.runtime import YEAR
-from packs.fantasy import anatomy
+from packs.fantasy.things import anatomy
 from tests.bench import world
-from packs.fantasy.people27 import link
+from packs.fantasy.people.reasons import link
 from tests import test_grafts35
 from tests import test_civic26
 

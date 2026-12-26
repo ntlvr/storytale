@@ -2,8 +2,8 @@
 import unittest
 from unittest.mock import patch
 from tests.bench import world
-from packs.fantasy.people27 import link
-from packs.fantasy.nature32 import KINDS
+from packs.fantasy.people.reasons import link
+from packs.fantasy.creatures.nature import KINDS
 
 
 class NatureTests(unittest.TestCase):

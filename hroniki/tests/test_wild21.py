@@ -5,7 +5,7 @@ from unittest.mock import patch
 from engine.model import chance
 from tests import bench
 from tests.bench import world
-from packs.fantasy.wild21 import HABITATS
+from packs.fantasy.creatures.wild import HABITATS
 
 
 class WildTests(unittest.TestCase):

@@ -1,11 +1,11 @@
 import json
-from packs.fantasy.courage21 import world
+from packs.fantasy.base.courage import world
 import unittest
 from collections import Counter
 from types import SimpleNamespace
-from packs.fantasy.lives import LifeWorld,Life,level
-from packs.fantasy.parties import Expedition,capacity,Member
-from packs.fantasy.loyalty import Fellowship
+from packs.fantasy.base.lives import LifeWorld,Life,level
+from packs.fantasy.base.parties import Expedition,capacity,Member
+from packs.fantasy.base.loyalty import Fellowship
 from engine.model import Goal
 
 

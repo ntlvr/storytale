@@ -1,12 +1,12 @@
 """Stage 26, physical possession, access to remains and the limits of an oath."""
 from unittest import TestCase
 
-from packs.fantasy.audit23 import replay
-from packs.fantasy.arts import Offer,Need
+from packs.fantasy.base.audit import replay
+from packs.fantasy.data.arts import Offer,Need
 from tests.bench import world
-from packs.fantasy.custody26 import custody_metrics,watch_custody
-from packs.fantasy.gear import Item
-from packs.fantasy.relics import audit as audit_relics
+from packs.fantasy.things.custody import custody_metrics,watch_custody
+from packs.fantasy.base.gear import Item
+from packs.fantasy.things.relics import audit as audit_relics
 
 
 class CustodyTests(TestCase):

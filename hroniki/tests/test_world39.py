@@ -1,10 +1,10 @@
 """Проверяем возможности, а не частоты удачных исходов."""
 import unittest
 from unittest.mock import patch
-from packs.fantasy.courage21 import world
-from packs.fantasy.desires37 import Need
-from packs.fantasy.vocations26 import JOBS
-from packs.fantasy.people27 import link
+from packs.fantasy.base.courage import world
+from packs.fantasy.people.desires import Need
+from packs.fantasy.people.vocations import JOBS
+from packs.fantasy.people.reasons import link
 
 
 class Changes(unittest.TestCase):

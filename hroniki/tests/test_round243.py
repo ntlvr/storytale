@@ -3,11 +3,11 @@
 import unittest
 from types import SimpleNamespace
 
-from packs.fantasy.chapters243 import Chapter
-from packs.fantasy.tell243 import HEX
-from packs.fantasy.troubles_data import CURSES
-from packs.fantasy.weave243 import FINAL, SHORT, alike, clash, links, shelf
-from round243 import OUT, read
+from packs.fantasy.search.chapters243 import Chapter
+from packs.fantasy.search.tell243 import HEX
+from packs.fantasy.data.troubles_data import CURSES
+from packs.fantasy.search.weave243 import FINAL, SHORT, alike, clash, links, shelf
+from rounds.round243 import OUT, read
 
 
 def life(log=(), unions=()):

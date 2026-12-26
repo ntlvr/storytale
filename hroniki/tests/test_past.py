@@ -3,11 +3,11 @@ from tests.bench import be
 from unittest import TestCase
 from tests.bench import world
 from unittest.mock import patch
-from packs.fantasy.arts import Need,Offer,GIFTS,potential
+from packs.fantasy.data.arts import Need,Offer,GIFTS,potential
 from packs.fantasy.chapters import world_type
-from packs.fantasy.gear import Item
-from packs.fantasy.past_words import audit_past
-from packs.fantasy.arcane_words import audit_arts
+from packs.fantasy.base.gear import Item
+from packs.fantasy.telling.past_words import audit_past
+from packs.fantasy.telling.arcane_words import audit_arts
 
 
 class PastTests(TestCase):

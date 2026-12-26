@@ -4,8 +4,8 @@ from types import SimpleNamespace
 from engine.model import Life
 from engine.runtime import YEAR
 from tests.bench import world
-from packs.fantasy.people27 import link
-from lives26 import revenge_text
+from packs.fantasy.people.reasons import link
+from rounds.lives26 import revenge_text
 
 
 class Decisions34(TestCase):
@@ -152,7 +152,7 @@ class Decisions34(TestCase):
         self.assertNotIn(z.id,w.debts29[x.id])
 
     def test_no_work_no_service_credit(self):
-        from packs.fantasy.arcana import Risen
+        from packs.fantasy.magic.arcana import Risen
         w,x,y,z=self.w,self.x,self.child,self.z
         body=Risen(y.id,z.id,z.home,self.start,'food',35,3)
         w.risen[y.id]=body
@@ -177,7 +177,7 @@ class Decisions34(TestCase):
         self.assertTrue(x.hero.oath)
 
     def test_false_suspect_is_preserved_in_blocked_case(self):
-        from packs.fantasy.tidings import Message
+        from packs.fantasy.telling.tidings import Message
         w,x,z,b=self.w,self.x,self.z,self.child
         wrong=w.add(x.home,24,False)
         attack=w.record('attack',z.id,b.id,why='avenge')

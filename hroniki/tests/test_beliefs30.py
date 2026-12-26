@@ -1,8 +1,8 @@
 """Журнал знает исход, но человек принимает решение только по своим данным."""
 import unittest
 
-from packs.fantasy.courage21 import world
-from packs.fantasy.people27 import link
+from packs.fantasy.base.courage import world
+from packs.fantasy.people.reasons import link
 
 
 class BeliefTests(unittest.TestCase):

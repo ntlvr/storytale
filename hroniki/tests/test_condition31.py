@@ -1,8 +1,8 @@
 """Долгие последствия. Проверяем реальные затраты и прекращение эффекта."""
 import unittest
 from engine.runtime import YEAR,SEASON
-from packs.fantasy.courage21 import world
-from packs.fantasy.arts import Offer
+from packs.fantasy.base.courage import world
+from packs.fantasy.data.arts import Offer
 
 
 class ConditionTests(unittest.TestCase):
@@ -97,8 +97,8 @@ class ConditionTests(unittest.TestCase):
     def test_large_market_preserves_every_bid_and_tie(self):
         # Одни и те же тела и умения, но разные хозяева и заказчики.
         # Сравнение с полным перебором на тех же объектах, включая порядок.
-        from packs.fantasy.bids28 import market
-        from packs.fantasy.arts import Need
+        from packs.fantasy.base.bids import market
+        from packs.fantasy.data.arts import Need
         w=self.w
         offers=[Offer(i,j,'grave',dict(force=i%5,medicine=i%60+5),cost=10)
                 for i in range(15,60) for j in (2,3)]

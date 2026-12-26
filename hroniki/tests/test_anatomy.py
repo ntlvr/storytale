@@ -3,10 +3,10 @@ import unittest
 from tests.bench import world
 from unittest.mock import Mock,patch
 from tests import bench
-from packs.fantasy.anatomy import AnatomyMixin, audit, EVENTS, line
+from packs.fantasy.things.anatomy import AnatomyMixin, audit, EVENTS, line
 from packs.fantasy.chapters import world_type
-from packs.fantasy.gear import Item
-from packs.fantasy.travel import YEAR
+from packs.fantasy.base.gear import Item
+from packs.fantasy.base.travel import YEAR
 
 
 class AnatomyTests(unittest.TestCase):

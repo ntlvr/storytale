@@ -4,7 +4,7 @@ from tests.bench import chooses,world
 from unittest.mock import patch
 
 from packs.fantasy.chapters import world_type
-from packs.fantasy.epics import Feat,audit_epics
+from packs.fantasy.deeds.epics import Feat,audit_epics
 from reports.roads import inspect_roads
 
 

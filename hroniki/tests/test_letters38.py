@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from reports.news import audit_post
 from tests.bench import world
-from packs.fantasy.tidings import Message
+from packs.fantasy.telling.tidings import Message
 
 
 class StoneMailTests(unittest.TestCase):

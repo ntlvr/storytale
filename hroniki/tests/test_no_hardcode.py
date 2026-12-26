@@ -2,7 +2,7 @@
 
 Каждая проверка здесь отвечает на вопрос «а если появится новое?»: новая вещь,
 новое чудовище, новое ремесло должны жить по общим правилам без правок в коде.
-Связано: means.py, answers.py, kinds.py, skills.py, feats.py, land.py.
+Связано: things/means.py, people/answers.py, creatures/kinds.py, people/skills.py, deeds/feats.py, base/land.py.
 """
 import re
 import unittest
@@ -10,8 +10,8 @@ from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
-from packs.fantasy import feats,kinds,skills
-from packs.fantasy.courage21 import world as living_world
+from packs.fantasy.deeds import feats; from packs.fantasy.creatures import kinds; from packs.fantasy.people import skills
+from packs.fantasy.base.courage import world as living_world
 from tests.bench import be,beast,chooses,world
 
 PACK=Path(__file__).parent.parent/'packs'/'fantasy'
@@ -107,7 +107,7 @@ class Kinds(unittest.TestCase):
 
 
 # Рассказчики подбирают слова под вид («дракон улетел»), им его знать положено.
-TELLERS={'tell244.py','guild_reader.py'}
+TELLERS={"tell244.py","guild_reader.py"}
 
 
 class Skills(unittest.TestCase):

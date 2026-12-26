@@ -1,8 +1,8 @@
 """Детерминированные примеры решений. В проверке нет генерации текста по именам."""
 import unittest
 from tests.bench import world
-from packs.fantasy.bonds import SocialWorld, audit_social
-from packs.fantasy.parties import Member
+from packs.fantasy.base.bonds import SocialWorld, audit_social
+from packs.fantasy.base.parties import Member
 
 
 class SocialTests(unittest.TestCase):

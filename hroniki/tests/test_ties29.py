@@ -2,9 +2,9 @@
 import unittest
 from unittest.mock import patch
 from tests.bench import world
-from packs.fantasy.ties29 import WANTS
-from packs.fantasy.bestiary import SPECIES
-from packs.fantasy.vocations26 import JOBS
+from packs.fantasy.people.ties import WANTS
+from packs.fantasy.creatures.bestiary import SPECIES
+from packs.fantasy.people.vocations import JOBS
 
 
 class TiesTests(unittest.TestCase):

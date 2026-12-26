@@ -2,11 +2,11 @@
 
 Мир берётся маленький, чудовище ставится рядом с человеком руками, удар
 наносит НАСТОЯЩИЙ старый метод (petrify, ambush, feed), а не копия.
-Правила — в wits41.py, guard41.py, lasting41.py.
+Правила — в things/wits.py, things/shields.py, things/lasting.py.
 """
 from unittest import TestCase
-from packs.fantasy.courage21 import world
-from packs.fantasy.wits41 import CRAFT_RANK
+from packs.fantasy.base.courage import world
+from packs.fantasy.things.wits import CRAFT_RANK
 from engine.runtime import YEAR, SEASON
 
 SEED=270405

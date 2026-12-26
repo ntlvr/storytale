@@ -4,9 +4,9 @@ import unittest
 from collections import Counter
 from types import SimpleNamespace
 
-from packs.fantasy.arcs241 import ranked
-from packs.fantasy.arcs242 import ADMITTED, LIMIT, forced, healed, select, themes, weakness
-from round242 import OUT, read
+from packs.fantasy.search.arcs241 import ranked
+from packs.fantasy.search.arcs242 import ADMITTED, LIMIT, forced, healed, select, themes, weakness
+from rounds.round242 import OUT, read
 
 
 def event(id, kind, a=0, b=0, c=0, refs=None, **delta):

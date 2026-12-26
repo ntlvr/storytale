@@ -3,8 +3,8 @@ import unittest
 from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
-from packs.fantasy.heroes import HeroMixin,hero_profile,audit_heroes
-from packs.fantasy.gear import Item
+from packs.fantasy.deeds.heroes import HeroMixin,hero_profile,audit_heroes
+from packs.fantasy.base.gear import Item
 
 
 class Heroes(unittest.TestCase):

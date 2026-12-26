@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from engine.runtime import YEAR, SEASON
 from tests.bench import world
-from packs.fantasy.vocations26 import JOBS
+from packs.fantasy.people.vocations import JOBS
 
 
 class QuirkTests(unittest.TestCase):

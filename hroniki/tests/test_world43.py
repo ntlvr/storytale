@@ -5,11 +5,11 @@ import unittest
 from copy import deepcopy
 from types import SimpleNamespace
 from engine.runtime import YEAR, SEASON
-from packs.fantasy.courage21 import world
-from packs.fantasy.properties40 import P
-from packs.fantasy.palace43 import audit43
-from packs.fantasy.repeats43 import repeats
-from packs.fantasy.things43 import PLACE43, FORMS, MAKES
+from packs.fantasy.base.courage import world
+from packs.fantasy.things.properties import P
+from packs.fantasy.places.palace import audit43
+from packs.fantasy.base.repeats import repeats
+from packs.fantasy.things.things import PLACE43, FORMS, MAKES
 
 BASE=None
 

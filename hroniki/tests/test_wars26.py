@@ -2,8 +2,8 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from packs.fantasy.courage21 import world
-from packs.fantasy.audit23 import replay
+from packs.fantasy.base.courage import world
+from packs.fantasy.base.audit import replay
 
 
 class WarCouncil(TestCase):

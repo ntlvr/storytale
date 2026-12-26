@@ -4,8 +4,8 @@ from engine.model import Life
 from engine.runtime import YEAR
 
 from tests.bench import world
-from packs.fantasy.desires37 import Need
-from packs.fantasy.people27 import link
+from packs.fantasy.people.desires import Need
+from packs.fantasy.people.reasons import link
 
 
 class Bargains(unittest.TestCase):

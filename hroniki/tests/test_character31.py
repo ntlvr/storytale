@@ -4,9 +4,9 @@ from unittest.mock import patch
 
 from engine.model import Goal,Life
 from engine.runtime import YEAR
-from packs.fantasy.anatomy import Organ
+from packs.fantasy.things.anatomy import Organ
 from tests.bench import world
-from packs.fantasy.vocations26 import JOBS
+from packs.fantasy.people.vocations import JOBS
 
 
 class CharacterTests(unittest.TestCase):

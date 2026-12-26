@@ -1,8 +1,8 @@
 """Проверки механики отделены от наблюдений за ценами на конкретном зерне."""
 import unittest
-from packs.fantasy.courage21 import world
-from packs.fantasy.economy import auction
-from packs.fantasy.guilds import GuildWorld
+from packs.fantasy.base.courage import world
+from packs.fantasy.base.economy import auction
+from packs.fantasy.base.guilds import GuildWorld
 
 
 class Tests(unittest.TestCase):

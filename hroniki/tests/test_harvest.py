@@ -3,7 +3,7 @@ from unittest import TestCase
 from tests.bench import be,world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
-from packs.fantasy.harvest import audit_harvest
+from packs.fantasy.places.harvest import audit_harvest
 
 
 class HarvestTests(TestCase):

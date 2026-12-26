@@ -1,8 +1,8 @@
 """Граничные случаи календаря, передвижения и доставки."""
 import unittest
 from tests.bench import world
-from packs.fantasy.guilds import GuildWorld
-from packs.fantasy.travel import date
+from packs.fantasy.base.guilds import GuildWorld
+from packs.fantasy.base.travel import date
 from reports.roads import inspect_roads
 
 

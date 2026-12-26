@@ -2,7 +2,7 @@
 import unittest
 
 from engine.model import Goal, Life
-from packs.fantasy.courage21 import world
+from packs.fantasy.base.courage import world
 from tests import test_grafts35
 
 

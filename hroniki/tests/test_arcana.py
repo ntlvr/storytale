@@ -4,9 +4,9 @@ from unittest import TestCase
 from tests.bench import world
 from unittest.mock import patch
 from packs.fantasy.chapters import world_type
-from packs.fantasy.arts import Offer,Need,options,GIFTS
-from packs.fantasy.arcane_words import audit_arts
-from packs.fantasy.gear import Item
+from packs.fantasy.data.arts import Offer,Need,options,GIFTS
+from packs.fantasy.telling.arcane_words import audit_arts
+from packs.fantasy.base.gear import Item
 
 
 class Composition(TestCase):

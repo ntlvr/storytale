@@ -1,10 +1,10 @@
 import unittest
 
 from engine.runtime import SEASON, YEAR
-from packs.fantasy.audit23 import replay
-from packs.fantasy.consequences import audit_consequences
-from packs.fantasy.courage21 import world
-from packs.fantasy.russian import Reader
+from packs.fantasy.base.audit import replay
+from packs.fantasy.deeds.consequences import audit_consequences
+from packs.fantasy.base.courage import world
+from packs.fantasy.telling.russian import Reader
 
 
 class WondersTest(unittest.TestCase):
