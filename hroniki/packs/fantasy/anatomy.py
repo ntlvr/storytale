@@ -160,7 +160,8 @@ class AnatomyMixin:
                 and i not in seller.enemies and seller.id not in self.p[i].enemies]
         experts=sorted((x for x in people if self._organ_expert(x)),
                        key=lambda x:-x.career.rank)
-        if not experts:
+        surgeons=experts if self.stage<35 else self.surgeons35(experts)
+        if not experts and not surgeons:
             return
         reserve=GIFTS[o.kind].reserve*self.d.JOB_PAY
         unprotected=self.wards.get(loc,(0,))[0]<=self.t
@@ -168,12 +169,13 @@ class AnatomyMixin:
         uses=[]
         for x in people:
             # Лекарь может приготовить зелье сам. Пересадку делает другой мастер.
-            healer=next((h for h in experts if h!=x and self._surgeon(h) and h.id not in x.enemies
+            healer=next((h for h in surgeons if h!=x and self._surgeon(h) and h.id not in x.enemies
                          and x.id not in h.enemies),None)
             brew=(60+x.values['justice']//2+len(people)+50*wounded
                   if unprotected and x in experts else 0)
             graft=0
-            if healer and x.career.rank>=10 and x.id not in self.grafts:
+            if (healer and x.career.rank>=10 and x.id not in self.grafts
+                    and (self.stage<35 or self.candidate35(x,o,healer))):
                 graft=(20+x.values['immortality']//2+x.values['adventure']//2
                        +30*bool(x.hero.rank)+45*bool(self._organ_intent(x,o.kind))
                        +35*bool(o.kind=='troll' and self._recent_wound(x))
@@ -193,6 +195,8 @@ class AnatomyMixin:
         uses.sort(key=lambda p:-p[0])
         limit,buyer,brew,healer=uses[0]
         x=self.p[buyer]
+        if self.stage>=35 and not brew and not self.consent(x,o,healer,self._organ_intent(x,o.kind)):
+            return
         if buyer!=seller.id:
             second=uses[1][0] if len(uses)>1 else 0
             price=min(limit,max(reserve,second+1))
@@ -348,7 +352,16 @@ def audit(w):
             else:
                 assert k=='organ_lost'
             spent[key]=e.id
-    assert recipients==w.grafts and set(recipients.values())==prices
+    if w.stage>=35:
+        assert not prices
+        for i,key in list(recipients.items()):
+            event=w.log[spent[key]]
+            if event.delta['outcome']=='death':
+                assert w.log[w.p[i].death].refs[event.id]=='graft'
+                del recipients[i]
+        assert recipients==w.grafts
+    else:
+        assert recipients==w.grafts and set(recipients.values())==prices
     assert set(owners)==set(w.organs) and set(w._fresh)==set(owners)-set(spent)
     for key,o in w.organs.items():
         assert (o.owner,o.last,o.used)==(owners[key],last[key],spent.get(key,0))

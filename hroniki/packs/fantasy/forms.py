@@ -234,12 +234,16 @@ def line(book, e):
 def audit(w):
     used = set()
     for i,m in getattr(w, "morphs", {}).items():
-        assert m.past["person"] == i and not w.p[i].beast
+        assert m.past["person"] == i
+        if i in getattr(w,"turned35",{}):
+            assert w.p[i].beast==m.kind and m.changed==w.turned35[i]
+        else:
+            assert not w.p[i].beast
         assert w.p[i].alive == (i in w.living_forms)
         if m.changed:
             assert m.sign < m.changed <= m.last
             if m.kind == "hoard":
-                assert 0 < w.p[w.wyrm].death < m.sign
+                assert 0 < w.p[getattr(w,"original_dragon35",w.wyrm)].death < m.sign
     for e in w.log[1:]:
         if e.kind == "form_life":
             assert e.b not in used and any(w.log[j].kind=="dead_rise" and w.log[j].b==e.b for j in e.refs)

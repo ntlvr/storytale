@@ -98,8 +98,10 @@ def replay(w):
     alive={i for s in w.s.values() for i in s.people}
     assert alive=={x.id for x in w.p.values() if x.alive and not x.beast}
     deaths=sum(not x.beast and not x.alive for x in w.p.values())
-    newborn=sum(not x.beast and x.id>w.initial_named and x.id not in w.promotions for x in w.p.values())
-    assert len(alive)==w.initial_humans+newborn+len(w.promotions)-deaths
+    transformed={e.a for e in w.log[1:] if e.kind=='form_change' and e.delta.get('wild')}
+    newborn=sum((not x.beast or x.id in transformed) and x.id>w.initial_named
+                and x.id not in w.promotions for x in w.p.values())
+    assert len(alive)==w.initial_humans+newborn+len(w.promotions)-deaths-len(transformed)
     return dict(expected=round(expected,4),newborn=newborn,deaths=deaths,
                 max_emerged=max(emerged.values(),default=0),**seen)
 

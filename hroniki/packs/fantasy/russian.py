@@ -75,13 +75,16 @@ class Reader:
             ordinary=list(dict.fromkeys(NAMES[sex]+usable[:80]))
             pools.append(iter(ordinary*32))
         for i,x in w.p.items():
+            if i in getattr(w,'turned35',{}):
+                self.names[i]=next(pools[x.female])
+                continue
             self.names[i]=w.d.BEASTS[x.beast][1] if x.beast else next(pools[x.female])
             if hasattr(x,'epithet'):
                 self.names[i]=self.names[x.former] if hasattr(x,'former') else x.epithet
 
     def role(self,i,hero,at=None):
         z=self.w.p[i]
-        if z.beast:
+        if z.beast and (at is None or at>=getattr(self.w,'turned35',{}).get(i,0)):
             return self.w.d.BEASTS[z.beast][0]
         if hero and i!=hero:
             h=self.w.p[hero]

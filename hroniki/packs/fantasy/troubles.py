@@ -84,7 +84,7 @@ class TroubleMixin:
         if x.beast or not x.alive:
             return
         origin=self.source(x,source)
-        key=loss if origin=='pact' else self.choose_loss(x,origin)
+        key=loss if origin=='pact' or (origin=='graft' and loss) else self.choose_loss(x,origin)
         if not key or key in self.scars.get(x.id,{}):
             return
         n=self._mark(x,'maim',0,source,loss=key,trouble=key,origin_type=origin)

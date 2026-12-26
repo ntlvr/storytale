@@ -124,6 +124,9 @@ def world_type(stage, disabled=()):
         from .choices34 import Choices
         from .prices34 import Prices
         return type("FinalWorld",(Choices,Prices,world_type(33,disabled)),{"stage":34})
+    if stage==35:
+        from .grafts35 import Grafts
+        return type("GraftWorld",(Grafts,world_type(34,disabled)),{"stage":35})
     raise ValueError(stage)
 
 

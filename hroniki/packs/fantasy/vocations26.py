@@ -57,7 +57,7 @@ class Craft:
 
     @property
     def key(self):
-        return KEYS[self.job]
+        return KEYS[self.job] if self.job is not None else ''
 
 
 class Citizen(Person):

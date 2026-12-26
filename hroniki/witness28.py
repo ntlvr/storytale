@@ -7,7 +7,9 @@ from packs.fantasy.troubles_data import CURSES,LOSSES
 
 
 def magic(w,k,row,data):
-    assert sum(x.beast=='hoard' for x in w.p.values())==1
+    dragons=[x for x in w.p.values() if x.beast=='hoard']
+    assert sum(x.id not in getattr(w,'turned35',{}) for x in dragons)==1
+    assert sum(x.alive for x in dragons)<=1
     paid={e.delta['deal']:e for e in k['maim'] if e.delta.get('deal')}
     reactions=defaultdict(list)
     for e in sorted(k['harm_choice']+k['harm_effect']+k['risk'],key=lambda t:t.id):

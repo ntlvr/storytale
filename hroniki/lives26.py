@@ -63,7 +63,7 @@ def life(r, birth, number):
 
     def person(j, event, case='n'):
         role = r.role(j, 0, event.id)
-        if w.p[j].beast:
+        if w.p[j].beast and j not in getattr(w, 'turned35', {}):
             return form(role, case)
         if role in ('ученик','ученица'):
             last = next((v for v in reversed(school[j]) if v.id <= event.id),None)
@@ -198,7 +198,7 @@ def life(r, birth, number):
         elif e.kind == 'sealed_inside':
             add(e, verb('Запечатал')+' врата изнутри и '+verb('погиб','погибла'))
         else:
-            reason = {'age':'от старости', 'plague':'от чумы', 'hunger':'от голода'}.get(e.why)
+            reason = {'age':'от старости', 'plague':'от чумы', 'hunger':'от голода','graft':'при пересадке органа'}.get(e.why)
             add(e, verb('Умер', 'Умерла')+' '+(reason or 'по неизвестной причине'))
 
     add(birth, f"{verb('Родился','Родилась')} ({w.d.PLACES[birth.loc]}). "
@@ -309,6 +309,19 @@ def life(r, birth, number):
             if verdict:
                 text += '. Мертвеца отпустили' if verdict.kind == 'rest_granted' else '. Мертвеца оставили на службе'
             add(e, text, petition, verdict)
+        elif k == 'organ_graft' and a == i and 'outcome' in d:
+            from packs.fantasy.anatomy import GIFTS
+            gift = GIFTS[d['species']]
+            doctor = 'Дьявол' if d['surgeon']=='devil' else person(b,e)
+            text = f"{doctor} {'пересадила' if w.p[b].female else 'пересадил'} {gift.name}"
+            if d['outcome'] in ('gift','partial'):
+                text += '. '+verb('Получил')+' '+gift.effect
+            add(e, text, source(w,e,'consent'))
+        elif k == 'disfigured' and a == i:
+            add(e, 'После пересадки '+d['sign']+'. Люди стали сторониться', source(w,e,'graft'))
+        elif k == 'form_change' and a == i and d.get('wild'):
+            from packs.fantasy.forms import SHAPES
+            add(e, verb('Стал')+' '+SHAPES[e.why].title, source(w,e,'change'))
         elif k == 'hex' and a == i:
             curse = CURSES.get(d.get('trouble'))
             add(e, f'Проклятие «{curse.title}». {curse.effect[0].upper()+curse.effect[1:]}' if curse

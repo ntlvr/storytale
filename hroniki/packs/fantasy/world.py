@@ -248,7 +248,7 @@ class World(Choices,Conflict,Simulation):
         self.aim(child,a.key,a.b,a.c,m,45+child.traits[1]*4)
 
     def succeed(self,group,y,n,heirs):
-        ids=[i for i in heirs if not self.p[i].prisoner]
+        ids=[i for i in heirs if not self.p[i].prisoner and not self.p[i].beast]
         if not ids:
             ids=[i for i,x in self.p.items() if x.alive and x.clan==group.id and not x.beast
                  and not x.prisoner and self.t-x.born>=64]
