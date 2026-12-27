@@ -192,18 +192,25 @@ class Magic:
                     and self.p[k].values['family']+3*self.p[k].traits[1]>=70),0)
                 if not j:
                     continue
-                self.requests_dead.add((j,i))
-                requester=self.p[j]
-                m=self.record('ask_raise',j,x.id,i,why='family' if j in past['family'] else 'friend',
-                              refs={past['death']:'dead'})
-                if j in x.enemies or x.values['knowledge']+x.traits[1]*4<45:
-                    self.record('deny_raise',x.id,j,i,why='refusal',refs={m:'plea'})
-                    continue
-                n=self.bind(x,i,m)
-                if not n:
-                    continue
-                self.cost34(requester,x,y,past,m,n)
-                break
+                if self.raise_for(x,self.p[j],y,past):
+                    break
+
+    def raise_for(self,x,requester,y,past,decision=0):
+        """Общий исход просьбы у могилы из ask_dead и people.grief.
+        Решение родственника не даёт власти над согласием мастера."""
+        i,j=y.id,requester.id
+        self.requests_dead.add((j,i))
+        refs={past['death']:'dead'}
+        if decision:
+            refs[decision]='decision'
+        m=self.record('ask_raise',j,x.id,i,why='family' if j in past['family'] else 'friend',refs=refs)
+        if j in x.enemies or x.values['knowledge']+x.traits[1]*4<45:
+            self.record('deny_raise',x.id,j,i,why='refusal',refs={m:'plea'})
+            return
+        n=self.bind(x,i,m)
+        if n:
+            self.cost34(requester,x,y,past,m,n)
+            return n
 
     def life_month(self):
         if self.day%SEASON==0:

@@ -46,7 +46,7 @@ CRAFT = dict(
     forging=('sharp','force','warm','cold','mirror'),
     hunting=('sleep','poison','blood','light','noise','sharp','fear','sticky','lure'),
     trade=('gold','lure'), song=('noise','lure'), guard=('sharp','force','ward'),
-    scout=('veil','flight','light'), food=('cold','rot','warm'), letters=('truth','forget','mirror'))
+    scout=('veil','flight','light'), food=('cold','rot','warm','nourish'), letters=('truth','forget','mirror'))
 # Плата дьяволу, которую вернуть нельзя (тот же список в purpose40.return40):
 # красть её ради близкого бессмысленно.
 FOREVER = ('child_years','lineage','craft','estrangement')
@@ -191,7 +191,7 @@ class Wits:
             need={'hunger':'food','plague':'plague'}.get(e.kind,'wound')
             if t.kind not in ('wonder','item','organ') or (z and not self.together(x,z)):
                 return
-            for k,minimum in USES.get(need,(('heal',1),)):
+            for k,minimum in USES[need]:
                 if k in t.props and self.power43(t)>=minimum:
                     yield 'mend',k,need,True,8
             return
@@ -332,7 +332,9 @@ class Wits:
         if t.kind not in ('wonder','item') or h.beast or h.id in x.enemies or x.id in h.enemies:
             return
         wants=set()
-        if h.food or h.hurt:
+        if h.food:
+            wants.add('nourish')
+        if h.hurt:
             wants.add('heal')
         if h.traits[2]>=h.traits[1]:
             wants.add('gold')
@@ -345,8 +347,8 @@ class Wits:
         for u in self.held.get(x.id,{}).values():
             if (u.kind in ('wonder','item') and not u.hidden and u.ready<=self.day and self.usable(u)
                     and wants.intersection(u.props).difference(t.props)
-                    and (worth(u)>=worth(t) or h.food and 'heal' in u.props)
-                    and not (x.food and 'heal' in u.props)):
+                    and (worth(u)>=worth(t) or h.food and 'nourish' in u.props)
+                    and not (x.food and 'nourish' in u.props)):
                 return u
 
     def deal(self,x,h,t,plan,way):
@@ -362,7 +364,7 @@ class Wits:
             # Вора застали с чужой вещью: совестливый отдаёт, у слабого отнимают.
             return 'return' if soft else 'seize'
         if not h.beast and plan!='regain':
-            if (plan=='mend' and h.food and 'heal' in t.props) or h.id in self.stone:
+            if (plan=='mend' and h.food and 'nourish' in t.props) or h.id in self.stone:
                 return ''
             if (plan!='take' and x.id not in h.enemies and h.id not in x.enemies
                     and ((x.id in h.friends or x.id in self.kin(h)) and h.values['family']>h.values['wealth']
@@ -517,7 +519,11 @@ class Wits:
                 refs=because((m,'purpose'),(n,'access'),(source,'need')),carrier=t.origin,
                 property=k,kind40=t.kind,until=t.ready,blocked=x.blocked,plan=plan)
             if topic=='food' and y.food==source:
-                y.food=0
+                # Как и при раздаче соседям, испорченная еда не помогает.
+                # В этом случае нельзя погасить долг за помощь.
+                self.apply(x,y,k,use,'direct',t)
+                if y.food:
+                    return
             elif topic=='plague':
                 self.record('cure',y.id,why='plague',refs={use:'remedy',source:'affliction'},saved=y.id)
             elif topic=='wound':

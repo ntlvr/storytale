@@ -103,20 +103,37 @@ class HarvestMixin:
                        and not self.means(self.p[i],'food')),
                       key=lambda x:(self.t-x.born>=60,x.money,x.id))
 
+    def buy_for(self,payer,y,source,price,decision=0):
+        """Одна буханка оплачивается один раз. Источник — тот недород,
+        на который откликнулись родственник, сосед или сам голодающий."""
+        if y.food!=source or payer.money<price:
+            return 0
+        payer.spend(price)
+        refs={source:'cause'}
+        if decision:
+            refs[decision]='decision'
+        m=self.record('family_loaf',payer.id,y.id,why='relief',refs=refs,spent=price)
+        y.food=0
+        return m
+
     def hunger_check(self,source):
         for i in self.log[source].affected:
             x=self.p[i]
-            if not x.alive or x.food!=source or self.means(x,'food') or self.means(x,'death'):
+            if not x.alive or x.food!=source:
                 continue
+            # Вещь могли получить уже после жатвы. Невосприимчивость
+            # к смертельной ране сама по себе не заменяет продовольствие.
+            if t:=self.thing_for(x,'food'):
+                self.apply(x,x,'nourish',t.last,'direct',t)
+                if not x.food:
+                    continue
             price=self.price(x,'buy')
             if self.present(i) and not x.prisoner:
                 payer=x if x.money>=price else next((self.p[j] for j in sorted(self.kin(x)) if
                     self.p[j].alive and self.p[j].home==x.home and self.present(j)
                     and not self.p[j].prisoner and not self.p[j].food and self.budget(self.p[j])>=price),None)
                 if payer:
-                    payer.spend(price)
-                    self.record('family_loaf',payer.id,i,why='relief',refs={source:'cause'},spent=price)
-                    x.food=0
+                    self.buy_for(payer,x,source,price)
                     continue
             if self.fields.random()>=.04:
                 continue

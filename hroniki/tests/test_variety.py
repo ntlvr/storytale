@@ -45,7 +45,8 @@ class Variety(TestCase):
         w.make(y,lot,use)
         self.assertTrue(lot.used)
         self.assertEqual(w.log[lot.used].refs[use[3]],'need')
-        self.assertTrue(w.means(x,'food'))
+        self.assertTrue(w.means(x,'wound'))
+        self.assertFalse(w.means(x,'food'))
         self.assertFalse(x.hurt)
 
     def test_debt_requires_help_and_memory(self):

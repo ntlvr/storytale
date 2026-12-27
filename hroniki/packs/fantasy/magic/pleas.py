@@ -151,6 +151,9 @@ class Wonders:
         for attr in ('traits','odd','dream','fear','intellect','taboo','faith',
                      'charm','leadership','ambition','simple','innate_quirk'):
             setattr(z,attr,getattr(y,attr))
+        # Новое тело сохраняет прежнюю решимость и её причину.
+        if y.id in self.awakened_by:
+            self.awakened_by[z.id]=self.awakened_by[y.id]
         z.values=y.values.copy()
         z.skills=y.skills.copy()
         z.spend(z.money)

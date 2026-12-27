@@ -43,8 +43,10 @@ class Contracts(unittest.TestCase):
         z.career.rank=100
         self.assertGreater(sum(w.contract(z,15,0).values()),local)
         self.assertEqual(w.contract(z,15,10)['food'],20*w.price(z,'loaf'))
-        for _ in range(9):          # вещь, при которой голод не страшен
+        for _ in range(9):          # Даже девять бинтов не заменят провиант.
             w.wonder43(z,('heal',),'find',0)
+        self.assertEqual(w.contract(z,15,10)['food'],20*w.price(z,'loaf'))
+        w.wonder43(z,('nourish',),'find',0)
         self.assertEqual(w.contract(z,15,10)['food'],0)
 
     def test_poverty_does_not_discount_hire(self):

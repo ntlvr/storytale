@@ -220,6 +220,12 @@ class Tidings:
 
     def hear(self,x,m):
         fact=self.log[m.fact]
+        if fact.kind=='fall_notice':
+            case=next(iter(fact.refs))
+            n=self.record('bereaved',x.id,fact.b,why=m.channel,
+                          refs={case:'loss',m.last:'chain'},speaker=m.speaker)
+            self.loss_notice(x.id,case,n)
+            return
         if m.task:
             task=m.task
             if not self.p[task.b].alive or task.cancelled or task.end:
@@ -293,7 +299,7 @@ class Tidings:
         else:
             x.learn(2,'loss',loss=True)
         x.enemies.setdefault(claim,n)
-        if x.traits[3]+x.traits[0]+3*(x.odd=='feud')>=13 and x.odd!='mercy':
+        if not self.weighing_loss(x,n) and x.traits[3]+x.traits[0]+3*(x.odd=='feud')>=13 and x.odd!='mercy':
             self.aim(x,'avenge',claim,victim,n,37+5*x.traits[3])
 
     def knows_capture(self,x,y):

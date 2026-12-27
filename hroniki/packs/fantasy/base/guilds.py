@@ -430,7 +430,11 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         # Срок памяти — прежний срок хранения лекарства, 12 лет.
         if (arts.OUTPUT['distill'] in products and epidemic and self.day-self.log[epidemic].day<12*YEAR
                 and self.wards.get(loc,(0,))[0]<=self.t):
-            yield (6+x.traits[1]+min(9,len(self.s[loc].people)//4))*15,arts.OUTPUT['distill'],0,epidemic
+            # Страх слабеет с каждым годом. Через шесть лет запас от чумы
+            # вдвое менее важен, и мастер охотнее берёт заказ живого соседа.
+            left=12*YEAR-(self.day-self.log[epidemic].day)
+            yield ((6+x.traits[1]+min(9,len(self.s[loc].people)//4))*15*left//(12*YEAR),
+                   arts.OUTPUT['distill'],0,epidemic)
         # Заказчик платит обычную цену материала и две смены (как за
         # копию в things). Близкому мастер может помочь за свой счёт.
         for who,k,cause in self.craft_requests.get(loc,()):

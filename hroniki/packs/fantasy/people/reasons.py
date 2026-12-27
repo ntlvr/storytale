@@ -200,14 +200,13 @@ class People:
     def murder_news(self,y,killer,n):
         event=self.log[n]
         if event.delta.get('liability') in ('defence','war'):
+            self.report_fall(y,killer,n)
             return
         # Запоминаем присутствовавших при убийстве, не будущих соседей.
         self.clues[n]=tuple(i for i in self.targets(event.loc) if i!=killer.id and self.adult(self.p[i]))
         super().murder_news(y,killer,n)
-        for i in self.kin(y):
-            x=self.p[i]
-            if i!=killer.id and self.adult(x) and ('murder',y.id) not in x.reports:
-                self.inquiries.add((i,n))
+        # Пока нет известия, родственник не знает даже о смерти.
+        # Поиски запускаются в grief после вести или наследства.
 
     def believe_murder(self,x,victim,claim,n,previous):
         report=self.log[n]
@@ -218,7 +217,7 @@ class People:
             self.personal[previous.b].pop(x.id,None)
             self.grievances[x.id].pop(previous.b,None)
         super().believe_murder(x,victim,claim,n,previous)
-        if not claim or not self.adult(x):
+        if not claim or not self.adult(x) or self.weighing_loss(x,n):
             return
         conjecture=report.why=='rumor' and not report.delta.get('mirror')
         if conjecture:
@@ -237,18 +236,25 @@ class People:
                 continue
             if not self.local(x,x.home):
                 continue
-            report=x.reports.get(('murder',e.b))
-            if report and self.log[report].why!='rumor':
-                self.inquiries.discard((i,case))
-                continue
-            witnesses=[j for j in self.clues[case] if j!=i and self.together(x,self.p[j])]
-            witness=max(witnesses,key=lambda j:self.regard(i,j),default=0)
-            n=self.record('inquiry',i,witness,e.b,why='witness' if witness else 'unknown',
-                refs=because((case,'fact'),(report,'belief')),suspect=self.log[report].b if report else 0,
-                actual=e.a)
-            if witness:
-                self.hear(x,Message(case,'letter',x.home,i,x.clan,e.a,witness,n))
+            self.question_witness(i,case)
             self.inquiries.discard((i,case))
+
+    def question_witness(self,i,case,road=0):
+        """Один опрос дома или после поездки к месту гибели. Кто-то
+        мог умереть или уехать, а верное письмо — обогнать путника."""
+        x,e=self.p[i],self.log[case]
+        report=x.reports.get(('murder',e.b))
+        if report and self.log[report].why!='rumor':
+            self.grief_search.pop((i,case),None)
+            return
+        witnesses=[j for j in self.clues.get(case,()) if j!=i and self.together(x,self.p[j])
+                   and not self.ban(j,'speech') and not self.ban(j,'truth')]
+        witness=max(witnesses,key=lambda j:self.regard(i,j),default=0)
+        n=self.record('inquiry',i,witness,e.b,why='witness' if witness else 'unknown',
+            refs=because((case,'fact'),(report,'belief'),(road,'arrival')),
+            suspect=self.log[report].b if report else 0,actual=e.a)
+        if witness:
+            self.hear(x,Message(case,'letter',x.home,i,x.clan,e.a,witness,n))
 
     def life_month(self):
         if self.day%90==0:

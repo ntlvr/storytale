@@ -1,0 +1,1119 @@
+{
+  "total": {
+    "counts": {
+      "hunger": 3380,
+      "hungry": 39998,
+      "starved": 21,
+      "cases": 460,
+      "unheard": 11,
+      "silent_unheard": 7,
+      "outward": 282,
+      "simple_vowed": 49,
+      "simple": 6439,
+      "population": 3359,
+      "events": 1902757
+    },
+    "make": {
+      "warm": 16,
+      "remedy": 79,
+      "cold": 5,
+      "nourish": 28,
+      "ward": 3,
+      "heal": 14,
+      "light": 4,
+      "key": 2,
+      "blade": 10
+    },
+    "love": {
+      "hunger": 448,
+      "pact": 14,
+      "pact_due": 9,
+      "wound": 6,
+      "refuse_pact": 24,
+      "plague": 5,
+      "spellbound": 2,
+      "place_harm": 3,
+      "vow": 3
+    },
+    "response": {
+      "accept": 112,
+      "break_down": 39,
+      "restore": 36,
+      "none": 20,
+      "train": 24,
+      "ask": 109,
+      "leave": 36,
+      "seek": 61,
+      "care": 14,
+      "avenge": 9
+    },
+    "turns": {
+      "accept": 429,
+      "break_down": 155,
+      "train": 55,
+      "seek": 49,
+      "blame": 257,
+      "leave": 84,
+      "care": 10,
+      "ask": 117,
+      "avenge": 41,
+      "restore": 9
+    },
+    "trained": {
+      "accept": 33,
+      "break_down": 14,
+      "avenge": 7,
+      "ask": 50,
+      "leave": 30,
+      "care": 1,
+      "restore": 1,
+      "seek": 10
+    },
+    "origins": {
+      "killed": 111,
+      "hunger": 12,
+      "home": 6
+    },
+    "vows_from": {
+      "killed": 46,
+      "home": 1,
+      "hunger": 2
+    },
+    "physical": {
+      "grave_visit restore": 276,
+      "grave_failure no_offer": 222,
+      "family_loaf relief": 464,
+      "food via nourish": 450,
+      "fed direct": 451,
+      "grief_lesson train": 210,
+      "fed place": 519,
+      "grief_help agreed": 174,
+      "grief_help refused": 482,
+      "food_spoiled nourish": 2276,
+      "grave_failure unavailable": 26,
+      "grave_failure refused": 11
+    },
+    "acceptance": {
+      "murder": 44,
+      "defence": 68
+    },
+    "first_vow": {
+      "explore": 9,
+      "family": 10,
+      "grain": 3,
+      "avenge": 7,
+      "hunt": 1,
+      "master": 13,
+      "revolt": 2,
+      "epic": 4
+    },
+    "vow_cause": {
+      "killed": 65,
+      "home": 2,
+      "hunger": 3
+    },
+    "seconds": 16.125,
+    "answers": {
+      "home": {
+        "ask": 50,
+        "accept": 36,
+        "care": 5,
+        "leave": 41,
+        "avenge": 7,
+        "break_down": 11,
+        "train": 10
+      },
+      "hunger": {
+        "leave": 59,
+        "ask": 103,
+        "care": 154,
+        "break_down": 40,
+        "accept": 98
+      },
+      "killed": {
+        "care": 77,
+        "restore": 269,
+        "accept": 937,
+        "break_down": 274,
+        "seek": 288,
+        "train": 145,
+        "leave": 201,
+        "ask": 420,
+        "avenge": 67
+      }
+    }
+  },
+  "worlds": [
+    {
+      "seed": 44730001,
+      "seconds": 16.12,
+      "counts": {
+        "hunger": 392,
+        "hungry": 4326,
+        "starved": 1,
+        "cases": 62,
+        "unheard": 3,
+        "silent_unheard": 2,
+        "outward": 33,
+        "simple_vowed": 5,
+        "simple": 822,
+        "population": 464,
+        "events": 229801
+      },
+      "make": {
+        "warm": 5,
+        "remedy": 12,
+        "cold": 1,
+        "nourish": 6,
+        "ward": 1,
+        "heal": 1
+      },
+      "love": {
+        "hunger": 56,
+        "pact": 3,
+        "pact_due": 3,
+        "wound": 1,
+        "refuse_pact": 2
+      },
+      "response": {
+        "accept": 20,
+        "break_down": 6,
+        "restore": 4,
+        "none": 3,
+        "train": 4,
+        "ask": 13,
+        "leave": 2,
+        "seek": 9,
+        "care": 1
+      },
+      "answers": {
+        "killed": {
+          "care": 8,
+          "restore": 22,
+          "accept": 106,
+          "break_down": 29,
+          "seek": 36,
+          "train": 13,
+          "leave": 13,
+          "ask": 40,
+          "avenge": 4
+        },
+        "hunger": {
+          "leave": 6,
+          "ask": 10,
+          "care": 13,
+          "break_down": 4,
+          "accept": 4
+        },
+        "home": {}
+      },
+      "turns": {
+        "accept": 31,
+        "break_down": 17,
+        "train": 6,
+        "seek": 4,
+        "blame": 22,
+        "leave": 3,
+        "care": 1,
+        "ask": 8,
+        "avenge": 4
+      },
+      "trained": {
+        "accept": 2,
+        "break_down": 2,
+        "avenge": 1,
+        "ask": 2
+      },
+      "origins": {
+        "killed": 11,
+        "hunger": 2
+      },
+      "vows_from": {
+        "killed": 5
+      },
+      "physical": {
+        "grave_visit restore": 22,
+        "grave_failure no_offer": 17,
+        "family_loaf relief": 39,
+        "food via nourish": 56,
+        "fed direct": 56,
+        "grief_lesson train": 19,
+        "fed place": 85,
+        "grief_help agreed": 20,
+        "grief_help refused": 35,
+        "food_spoiled nourish": 275,
+        "grave_failure unavailable": 2
+      },
+      "acceptance": {
+        "murder": 8,
+        "defence": 12
+      },
+      "first_vow": {
+        "explore": 1,
+        "family": 3,
+        "grain": 1
+      },
+      "vow_cause": {
+        "killed": 9
+      }
+    },
+    {
+      "seed": 44730002,
+      "seconds": 16.883,
+      "counts": {
+        "hunger": 390,
+        "hungry": 6382,
+        "starved": 2,
+        "cases": 59,
+        "unheard": 2,
+        "silent_unheard": 2,
+        "outward": 31,
+        "simple_vowed": 10,
+        "simple": 838,
+        "population": 459,
+        "events": 208329
+      },
+      "make": {
+        "remedy": 11,
+        "ward": 1,
+        "nourish": 12,
+        "cold": 1,
+        "warm": 1,
+        "light": 1,
+        "key": 1
+      },
+      "love": {
+        "hunger": 245,
+        "plague": 1,
+        "refuse_pact": 3,
+        "pact": 3,
+        "pact_due": 1,
+        "wound": 1
+      },
+      "response": {
+        "accept": 17,
+        "ask": 15,
+        "break_down": 7,
+        "train": 3,
+        "leave": 3,
+        "none": 3,
+        "care": 2,
+        "restore": 3,
+        "seek": 5,
+        "avenge": 1
+      },
+      "answers": {
+        "killed": {
+          "ask": 73,
+          "accept": 130,
+          "break_down": 36,
+          "leave": 24,
+          "avenge": 10,
+          "seek": 38,
+          "train": 22,
+          "restore": 35,
+          "care": 12
+        },
+        "home": {
+          "ask": 7,
+          "accept": 5,
+          "care": 3,
+          "leave": 2,
+          "avenge": 1,
+          "break_down": 1,
+          "train": 1
+        },
+        "hunger": {
+          "ask": 24,
+          "accept": 27,
+          "leave": 1,
+          "care": 34,
+          "break_down": 4
+        }
+      },
+      "turns": {
+        "blame": 55,
+        "accept": 55,
+        "care": 2,
+        "break_down": 20,
+        "ask": 22,
+        "train": 12,
+        "leave": 10,
+        "avenge": 8,
+        "seek": 9,
+        "restore": 2
+      },
+      "trained": {
+        "accept": 7,
+        "leave": 4,
+        "ask": 10,
+        "avenge": 2,
+        "care": 1,
+        "restore": 1,
+        "seek": 1,
+        "break_down": 1
+      },
+      "origins": {
+        "killed": 18,
+        "home": 1,
+        "hunger": 2
+      },
+      "vows_from": {
+        "killed": 8,
+        "home": 1,
+        "hunger": 1
+      },
+      "physical": {
+        "grief_help refused": 88,
+        "food_spoiled nourish": 627,
+        "grief_lesson train": 35,
+        "grief_help agreed": 31,
+        "family_loaf relief": 82,
+        "grave_visit restore": 37,
+        "grave_failure no_offer": 28,
+        "grave_failure unavailable": 3,
+        "fed place": 116,
+        "food via nourish": 245,
+        "fed direct": 246,
+        "grave_failure refused": 2
+      },
+      "acceptance": {
+        "murder": 7,
+        "defence": 10
+      },
+      "first_vow": {
+        "avenge": 3,
+        "hunt": 1,
+        "master": 4,
+        "family": 2
+      },
+      "vow_cause": {
+        "killed": 10,
+        "home": 2,
+        "hunger": 1
+      }
+    },
+    {
+      "seed": 44730003,
+      "seconds": 15.683,
+      "counts": {
+        "hunger": 528,
+        "hungry": 4940,
+        "starved": 7,
+        "cases": 76,
+        "unheard": 0,
+        "silent_unheard": 0,
+        "outward": 49,
+        "simple_vowed": 5,
+        "simple": 806,
+        "population": 430,
+        "events": 256469
+      },
+      "make": {
+        "warm": 2,
+        "remedy": 13,
+        "nourish": 3,
+        "blade": 1,
+        "cold": 1,
+        "heal": 1
+      },
+      "love": {
+        "hunger": 36,
+        "spellbound": 1,
+        "refuse_pact": 3,
+        "pact": 2,
+        "pact_due": 1
+      },
+      "response": {
+        "break_down": 5,
+        "train": 4,
+        "ask": 15,
+        "avenge": 2,
+        "accept": 13,
+        "restore": 9,
+        "none": 7,
+        "seek": 12,
+        "care": 3,
+        "leave": 6
+      },
+      "answers": {
+        "killed": {
+          "ask": 45,
+          "break_down": 22,
+          "train": 21,
+          "care": 5,
+          "avenge": 6,
+          "accept": 95,
+          "leave": 31,
+          "seek": 39,
+          "restore": 22
+        },
+        "hunger": {
+          "ask": 13,
+          "care": 9,
+          "accept": 21,
+          "leave": 8,
+          "break_down": 5
+        },
+        "home": {
+          "ask": 14,
+          "leave": 5,
+          "accept": 6,
+          "train": 4,
+          "care": 1
+        }
+      },
+      "turns": {
+        "blame": 37,
+        "leave": 16,
+        "ask": 12,
+        "accept": 47,
+        "break_down": 10,
+        "seek": 6,
+        "train": 4,
+        "avenge": 7,
+        "care": 1
+      },
+      "trained": {
+        "leave": 9,
+        "ask": 5,
+        "accept": 1,
+        "seek": 1,
+        "avenge": 1
+      },
+      "origins": {
+        "killed": 11,
+        "hunger": 1
+      },
+      "vows_from": {
+        "killed": 5
+      },
+      "physical": {
+        "grief_help refused": 62,
+        "grief_lesson train": 29,
+        "grief_help agreed": 21,
+        "food via nourish": 36,
+        "fed direct": 36,
+        "family_loaf relief": 75,
+        "grave_visit restore": 22,
+        "grave_failure no_offer": 19,
+        "fed place": 48,
+        "food_spoiled nourish": 190,
+        "grave_failure unavailable": 1
+      },
+      "acceptance": {
+        "defence": 6,
+        "murder": 7
+      },
+      "first_vow": {
+        "revolt": 1,
+        "family": 1,
+        "explore": 2,
+        "epic": 1
+      },
+      "vow_cause": {
+        "killed": 7
+      }
+    },
+    {
+      "seed": 44730004,
+      "seconds": 16.308,
+      "counts": {
+        "hunger": 423,
+        "hungry": 5860,
+        "starved": 3,
+        "cases": 45,
+        "unheard": 1,
+        "silent_unheard": 0,
+        "outward": 37,
+        "simple_vowed": 5,
+        "simple": 790,
+        "population": 375,
+        "events": 259622
+      },
+      "make": {
+        "light": 1,
+        "nourish": 1,
+        "remedy": 9,
+        "blade": 2,
+        "heal": 1,
+        "ward": 1
+      },
+      "love": {
+        "hunger": 34,
+        "refuse_pact": 3,
+        "pact": 2,
+        "wound": 1,
+        "place_harm": 1,
+        "pact_due": 1,
+        "plague": 1
+      },
+      "response": {
+        "accept": 6,
+        "care": 1,
+        "ask": 21,
+        "seek": 7,
+        "leave": 4,
+        "train": 2,
+        "avenge": 2,
+        "break_down": 1,
+        "restore": 1
+      },
+      "answers": {
+        "killed": {
+          "care": 7,
+          "accept": 97,
+          "seek": 42,
+          "ask": 61,
+          "leave": 25,
+          "break_down": 21,
+          "train": 14,
+          "restore": 16,
+          "avenge": 10
+        },
+        "home": {
+          "accept": 2
+        },
+        "hunger": {
+          "leave": 21,
+          "care": 36,
+          "break_down": 1,
+          "ask": 5,
+          "accept": 16
+        }
+      },
+      "turns": {
+        "accept": 51,
+        "blame": 29,
+        "leave": 13,
+        "train": 9,
+        "ask": 18,
+        "break_down": 17,
+        "seek": 6,
+        "restore": 3,
+        "avenge": 6
+      },
+      "trained": {
+        "leave": 3,
+        "break_down": 5,
+        "ask": 7,
+        "accept": 4,
+        "seek": 2
+      },
+      "origins": {
+        "killed": 13,
+        "hunger": 3
+      },
+      "vows_from": {
+        "killed": 5
+      },
+      "physical": {
+        "fed place": 76,
+        "family_loaf relief": 76,
+        "grief_help refused": 69,
+        "grief_help agreed": 14,
+        "food via nourish": 36,
+        "fed direct": 36,
+        "grief_lesson train": 23,
+        "grave_visit restore": 19,
+        "grave_failure no_offer": 9,
+        "food_spoiled nourish": 115,
+        "grave_failure unavailable": 9
+      },
+      "acceptance": {
+        "murder": 4,
+        "defence": 2
+      },
+      "first_vow": {
+        "master": 2,
+        "epic": 1,
+        "grain": 1,
+        "avenge": 1
+      },
+      "vow_cause": {
+        "killed": 7
+      }
+    },
+    {
+      "seed": 44730005,
+      "seconds": 16.689,
+      "counts": {
+        "hunger": 420,
+        "hungry": 4339,
+        "starved": 3,
+        "cases": 49,
+        "unheard": 1,
+        "silent_unheard": 1,
+        "outward": 26,
+        "simple_vowed": 3,
+        "simple": 804,
+        "population": 425,
+        "events": 245666
+      },
+      "make": {
+        "heal": 5,
+        "remedy": 6,
+        "blade": 2,
+        "nourish": 1,
+        "warm": 2
+      },
+      "love": {
+        "pact": 1,
+        "pact_due": 2,
+        "plague": 2,
+        "vow": 1,
+        "hunger": 16,
+        "wound": 1,
+        "refuse_pact": 4,
+        "place_harm": 1
+      },
+      "response": {
+        "break_down": 7,
+        "accept": 14,
+        "avenge": 3,
+        "seek": 6,
+        "train": 3,
+        "leave": 4,
+        "restore": 5,
+        "ask": 5,
+        "none": 1,
+        "care": 1
+      },
+      "answers": {
+        "killed": {
+          "care": 9,
+          "break_down": 51,
+          "accept": 106,
+          "ask": 61,
+          "seek": 37,
+          "avenge": 15,
+          "leave": 31,
+          "restore": 35,
+          "train": 17
+        },
+        "home": {
+          "leave": 30,
+          "accept": 22,
+          "ask": 22,
+          "break_down": 10,
+          "avenge": 6,
+          "train": 5,
+          "care": 1
+        },
+        "hunger": {
+          "leave": 4,
+          "ask": 10,
+          "break_down": 5,
+          "accept": 12,
+          "care": 6
+        }
+      },
+      "turns": {
+        "accept": 62,
+        "break_down": 26,
+        "blame": 36,
+        "leave": 13,
+        "train": 6,
+        "ask": 9,
+        "seek": 3,
+        "avenge": 2,
+        "care": 2,
+        "restore": 1
+      },
+      "trained": {
+        "ask": 5,
+        "leave": 5,
+        "seek": 1,
+        "accept": 7
+      },
+      "origins": {
+        "home": 4,
+        "killed": 10,
+        "hunger": 1
+      },
+      "vows_from": {
+        "killed": 3
+      },
+      "physical": {
+        "food_spoiled nourish": 511,
+        "family_loaf relief": 40,
+        "grief_help agreed": 22,
+        "grief_help refused": 66,
+        "grave_visit restore": 36,
+        "grave_failure no_offer": 33,
+        "grief_lesson train": 28,
+        "fed place": 47,
+        "food via nourish": 16,
+        "fed direct": 16,
+        "grave_failure refused": 2
+      },
+      "acceptance": {
+        "defence": 11,
+        "murder": 3
+      },
+      "first_vow": {
+        "avenge": 1,
+        "family": 1,
+        "epic": 1
+      },
+      "vow_cause": {
+        "killed": 6
+      }
+    },
+    {
+      "seed": 44730006,
+      "seconds": 15.599,
+      "counts": {
+        "hunger": 488,
+        "hungry": 3944,
+        "starved": 1,
+        "cases": 44,
+        "unheard": 1,
+        "silent_unheard": 1,
+        "outward": 27,
+        "simple_vowed": 3,
+        "simple": 780,
+        "population": 389,
+        "events": 241454
+      },
+      "make": {
+        "remedy": 10,
+        "blade": 3,
+        "nourish": 4,
+        "light": 1,
+        "warm": 4,
+        "cold": 1,
+        "heal": 2
+      },
+      "love": {
+        "pact": 1,
+        "pact_due": 1,
+        "refuse_pact": 7,
+        "hunger": 50
+      },
+      "response": {
+        "accept": 14,
+        "care": 2,
+        "leave": 4,
+        "seek": 7,
+        "break_down": 1,
+        "restore": 4,
+        "train": 3,
+        "none": 1,
+        "ask": 8
+      },
+      "answers": {
+        "killed": {
+          "break_down": 34,
+          "accept": 116,
+          "restore": 47,
+          "leave": 19,
+          "seek": 16,
+          "avenge": 4,
+          "ask": 26,
+          "train": 9,
+          "care": 6
+        },
+        "hunger": {
+          "break_down": 13,
+          "care": 19,
+          "accept": 5,
+          "leave": 8,
+          "ask": 18
+        },
+        "home": {
+          "ask": 1
+        }
+      },
+      "turns": {
+        "break_down": 18,
+        "blame": 15,
+        "ask": 8,
+        "avenge": 5,
+        "accept": 38,
+        "seek": 6,
+        "leave": 4,
+        "train": 2,
+        "care": 1
+      },
+      "trained": {
+        "seek": 1,
+        "ask": 3,
+        "accept": 3,
+        "avenge": 1
+      },
+      "origins": {
+        "killed": 11
+      },
+      "vows_from": {
+        "killed": 3
+      },
+      "physical": {
+        "family_loaf relief": 56,
+        "grave_visit restore": 46,
+        "grave_failure refused": 1,
+        "grief_help refused": 29,
+        "grave_failure no_offer": 38,
+        "grief_help agreed": 21,
+        "grief_lesson train": 11,
+        "grave_failure unavailable": 6,
+        "food via nourish": 51,
+        "fed direct": 51,
+        "food_spoiled nourish": 308,
+        "fed place": 107
+      },
+      "acceptance": {
+        "defence": 11,
+        "murder": 3
+      },
+      "first_vow": {
+        "avenge": 1,
+        "family": 2
+      },
+      "vow_cause": {
+        "killed": 4
+      }
+    },
+    {
+      "seed": 44730007,
+      "seconds": 17.145,
+      "counts": {
+        "hunger": 336,
+        "hungry": 6358,
+        "starved": 2,
+        "cases": 85,
+        "unheard": 1,
+        "silent_unheard": 0,
+        "outward": 58,
+        "simple_vowed": 10,
+        "simple": 803,
+        "population": 409,
+        "events": 248248
+      },
+      "make": {
+        "remedy": 6,
+        "blade": 2,
+        "heal": 3
+      },
+      "love": {
+        "refuse_pact": 2,
+        "wound": 2,
+        "hunger": 7,
+        "place_harm": 1,
+        "pact": 1
+      },
+      "response": {
+        "ask": 26,
+        "break_down": 10,
+        "accept": 14,
+        "seek": 9,
+        "leave": 8,
+        "train": 4,
+        "none": 4,
+        "restore": 7,
+        "care": 3
+      },
+      "answers": {
+        "killed": {
+          "care": 18,
+          "ask": 82,
+          "accept": 146,
+          "leave": 43,
+          "avenge": 13,
+          "seek": 60,
+          "train": 34,
+          "break_down": 45,
+          "restore": 43
+        },
+        "hunger": {
+          "accept": 12,
+          "leave": 6,
+          "care": 35,
+          "break_down": 6,
+          "ask": 22
+        },
+        "home": {
+          "ask": 1
+        }
+      },
+      "turns": {
+        "blame": 45,
+        "accept": 92,
+        "break_down": 29,
+        "train": 13,
+        "ask": 28,
+        "avenge": 6,
+        "leave": 15,
+        "seek": 11,
+        "restore": 1,
+        "care": 2
+      },
+      "trained": {
+        "accept": 7,
+        "ask": 12,
+        "leave": 5,
+        "break_down": 6,
+        "seek": 4,
+        "avenge": 1
+      },
+      "origins": {
+        "killed": 23,
+        "hunger": 1
+      },
+      "vows_from": {
+        "killed": 10
+      },
+      "physical": {
+        "grief_help refused": 94,
+        "food_spoiled nourish": 234,
+        "family_loaf relief": 63,
+        "grief_lesson train": 47,
+        "grave_visit restore": 44,
+        "grave_failure no_offer": 41,
+        "grief_help agreed": 37,
+        "fed place": 25,
+        "food via nourish": 6,
+        "fed direct": 6
+      },
+      "acceptance": {
+        "murder": 7,
+        "defence": 7
+      },
+      "first_vow": {
+        "avenge": 1,
+        "epic": 1,
+        "master": 5,
+        "grain": 1,
+        "revolt": 1,
+        "explore": 1
+      },
+      "vow_cause": {
+        "killed": 11
+      }
+    },
+    {
+      "seed": 44730008,
+      "seconds": 14.57,
+      "counts": {
+        "hunger": 403,
+        "hungry": 3849,
+        "starved": 2,
+        "cases": 40,
+        "unheard": 2,
+        "silent_unheard": 1,
+        "outward": 21,
+        "simple_vowed": 8,
+        "simple": 796,
+        "population": 408,
+        "events": 213168
+      },
+      "make": {
+        "heal": 1,
+        "remedy": 12,
+        "key": 1,
+        "cold": 1,
+        "light": 1,
+        "nourish": 1,
+        "warm": 2
+      },
+      "love": {
+        "vow": 2,
+        "pact": 1,
+        "hunger": 4,
+        "plague": 1,
+        "spellbound": 1
+      },
+      "response": {
+        "break_down": 2,
+        "ask": 6,
+        "accept": 14,
+        "restore": 3,
+        "seek": 6,
+        "avenge": 1,
+        "leave": 5,
+        "train": 1,
+        "care": 1,
+        "none": 1
+      },
+      "answers": {
+        "killed": {
+          "leave": 15,
+          "break_down": 36,
+          "ask": 32,
+          "accept": 141,
+          "care": 12,
+          "restore": 49,
+          "seek": 20,
+          "train": 15,
+          "avenge": 5
+        },
+        "home": {
+          "accept": 1,
+          "ask": 5,
+          "leave": 4
+        },
+        "hunger": {
+          "accept": 1,
+          "care": 2,
+          "leave": 5,
+          "break_down": 2,
+          "ask": 1
+        }
+      },
+      "turns": {
+        "restore": 2,
+        "accept": 53,
+        "blame": 18,
+        "train": 3,
+        "care": 1,
+        "break_down": 18,
+        "leave": 10,
+        "ask": 12,
+        "seek": 4,
+        "avenge": 3
+      },
+      "trained": {
+        "accept": 2,
+        "leave": 4,
+        "ask": 6,
+        "avenge": 1
+      },
+      "origins": {
+        "killed": 14,
+        "hunger": 2,
+        "home": 1
+      },
+      "vows_from": {
+        "killed": 7,
+        "hunger": 1
+      },
+      "physical": {
+        "family_loaf relief": 33,
+        "grief_help refused": 39,
+        "grave_visit restore": 50,
+        "grave_failure no_offer": 37,
+        "grief_lesson train": 18,
+        "grief_help agreed": 8,
+        "grave_failure unavailable": 5,
+        "grave_failure refused": 6,
+        "food via nourish": 4,
+        "fed direct": 4,
+        "fed place": 15,
+        "food_spoiled nourish": 16
+      },
+      "acceptance": {
+        "murder": 5,
+        "defence": 9
+      },
+      "first_vow": {
+        "explore": 5,
+        "master": 2,
+        "family": 1
+      },
+      "vow_cause": {
+        "killed": 11,
+        "hunger": 2
+      }
+    }
+  ]
+}

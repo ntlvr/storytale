@@ -21,7 +21,7 @@ from importlib import import_module
 # GuildWorld -> … -> engine.runtime.Simulation.
 PARTS = (
     # Вещи, село и держава
-    ('things.things','Things43'), ('creatures.wrath','Ways'), ('places.council','Council'), ('places.palace','Palace'),
+    ('people.grief','Grief'), ('things.things','Things43'), ('creatures.wrath','Ways'), ('places.council','Council'), ('places.palace','Palace'),
     ('places.place','Place'),
     # Что люди знают о вещах и как их применяют
     ('things.lasting','Lasting41'), ('things.wits','Wits'), ('things.shields','Guard'),

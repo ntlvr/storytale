@@ -119,7 +119,11 @@ class LifeWorld(GuildWorld):
         x.impressions[k]+=1
         score=min(100,impact+val//3+10*x.ambition+min(16,4*x.impressions[k])
                   +x.desires[k]//9)
-        score=min(score,(74,89,94,100)[x.ambition])
+        # Сильная личная утрата открывает первую ступень решимости.
+        # Врождённое честолюбие и его вклад в сумму не меняются. До
+        # потрясения у тихого человека остаётся прежний предел 74.
+        tier=max(x.ambition,int(x.id in self.awakened_by))
+        score=min(score,(74,89,94,100)[tier])
         x.desires[k]=max(x.desires[k],score)
         if score<80:
             return

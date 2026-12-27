@@ -644,7 +644,9 @@ class TroubleMixin:
         return super().send(msg,delay,reason)
 
     def murder_news(self,y,killer,n):
-        if not self.ban(killer.id,'lie'):
+        # У зверя нет человеческого обета правдивости (taboo). Даже если
+        # чары запрещают ему врать, folkways уже исключает его из оговора.
+        if killer.beast or not self.ban(killer.id,'lie'):
             return super().murder_news(y,killer,n)
         old=killer.taboo
         killer.taboo='truth'
