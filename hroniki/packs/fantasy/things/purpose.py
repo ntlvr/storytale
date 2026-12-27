@@ -9,6 +9,7 @@ from .properties import WANTS, SELF, DRAW, HARM, P
 class Purpose:
     def __init__(self,*a,**kw):
         self.wanted={}
+        self.distress=[]    # номер беды, пока вызывающий код ещё назначает food/hurt
         self.asked40=set()
         self.watched=set()
         self.defended=set()
@@ -21,7 +22,12 @@ class Purpose:
         if thing:
             self.knows[x.id][thing.origin]=origin
         weight=x.values[dict(revenge='justice',love='family',glory='fame',
-                         greed='wealth',envy='wealth',fear='freedom')[goal]]
+                         greed='wealth',envy='wealth',fear='freedom',need='freedom',debt='justice')[goal]]
+        if goal=='need':
+            # Собственное здоровье и хлеб важнее прихоти (ценности 0..100).
+            weight+=100
+        elif goal in ('debt','love'):
+            weight+=4*x.traits[1]  # как вклад храбрости ниже, шкала нрава 0..9
         if goal=='fear':
             weight+=4*(9-x.traits[0])
         if goal=='revenge':
@@ -29,6 +35,83 @@ class Purpose:
         old=self.wanted.get(x.id)
         if not old or weight>=old[0] or thing and thing.kind=='price':
             self.wanted[x.id]=weight,goal,target,origin,thing.origin if thing else 0
+
+    def help_at_hand(self,y,n,need):
+        """Свидетели одной конкретной беды. Зовут flush и prevent_plague.
+        Не раздаём повод всему селу и не ждём год у пустого прилавка:
+        нужна вещь на виду. Желающие помогают только при личной встрече.
+        Услуга в долг имеет отдельное доказательство в decide41."""
+        if not y.alive or y.beast or not self.local(y,y.home) or y.id in self.stone:
+            return
+        from .means import USES
+        keys={k for k,_ in USES[need]} if need in USES else {'heal'}
+        holders=[self.p[i] for i in self.targets(y.home) if self.held.get(i)
+                 and any(keys.intersection(t.props) and self.shown(t) and t.ready<=self.day
+                         and self.usable(t) for t in self.held[i].values())]
+        if not holders:
+            return
+        close=set(self.kin(y)) | set(y.friends)
+        candidates=[]
+        for i in self.targets(y.home):
+            x=self.p[i]
+            if (not self.adult(x) or i in self.stone or i in y.enemies or y.id in x.enemies
+                    or (i,y.id) in self.forgotten or self.active40(i,'sleep') or x.blocked>self.t):
+                continue
+            if x is y:
+                goal,drive='need',x.values['freedom']
+            elif self.debt34(i,y.id):
+                goal,drive='debt',x.values['justice']+4*x.traits[1]
+            elif i in close and x.values['family']+4*x.traits[1]>x.values['wealth']:
+                goal,drive='love',x.values['family']+4*x.traits[1]
+            else:
+                continue
+            candidates.append((drive,i,goal))
+        # Каждый имеет одну попытку при встрече, а при успехе нужда исчезает.
+        for drive,i,goal in sorted(candidates,reverse=True):
+            x=self.p[i]
+            target=0 if i==y.id else y.id
+            choice=self.choose41(x,goal,target,n,0)
+            if choice and choice['plan']=='mend':
+                if self.follow_plan(x,goal,target,n,drive,choice):
+                    return True
+
+    def distress_calls(self):
+        """Симуляция сначала пишет запись, а потом назначает голод и раны.
+        Поэтому в конце шага повторно проверяем, кого ещё надо спасать."""
+        calls,self.distress=self.distress,[]
+        for n in calls:
+            e=self.log[n]
+            if e.kind=='hunger':
+                for i in e.affected:
+                    y=self.p[i]
+                    # У кого остаются деньги на хлеб после долгов, тому
+                    # незачем платить за чудо. Обычную покупку и помощь
+                    # родных уже исполняет harvest.hunger_check.
+                    if y.food==n and not self.budget(y) and not self.means(y,'food'):
+                        self.help_at_hand(y,n,'food')
+            elif e.kind in ('wound','place_harm'):
+                y=self.p[e.a]
+                if y.hurt==n:
+                    self.help_at_hand(y,n,'wound')
+            elif e.kind=='peril':
+                # Для славы нужна публичная опасность и охота рискнуть.
+                # Зритель ищет уязвимость самого нападающего, а не соседа.
+                foe=self.p[e.a]
+                if not foe.alive or not foe.beast or not self.local(foe,e.loc):
+                    continue
+                for x in self.adults42(e.loc):
+                    if x.id==e.b or x.id in self.wanted or not self.saw_deed(x,e,foe.id):
+                        continue
+                    if foe.id in x.enemies and x.traits[3]>x.traits[1]:
+                        self.want40(x,'revenge',foe.id,n)
+                    elif (x.values['fame']>=75 and x.traits[0]>=6 and x.values['fame']>x.values['freedom']
+                          and (self.held.get(x.id) or self.knows.get(x.id))):
+                        self.want40(x,'glory',foe.id,n)
+
+    def prevent_plague(self,x,plague):
+        # Болезнь в base.world решается сразу, ещё до следующего месяца.
+        # Сначала штатная защита, затем видимая вещь, пока не наступила смерть.
+        return super().prevent_plague(x,plague) or self.help_at_hand(x,plague,'plague')
 
     def notice(self,x,t,n):
         e=self.log[n]
@@ -51,9 +134,29 @@ class Purpose:
             if e.kind!='property_effect':
                 continue
             if e.why in HARM or e.delta.get('crop_lost',0):
-                reason='fear'
-                drive=y.values['freedom']+4*(9-y.traits[0])
-            elif y.money<x.money and x.id not in y.friends:
+                # При чужом приступе виден пострадавший. Если вещь пока
+                # навредила только своему хозяину, это не нападение на
+                # свидетеля. Последствия для всего села разбирает uneasy43.
+                shared=e.why=='rot' or e.delta.get('crop_lost',0)
+                if not shared and e.b not in (j,*self.kin(y),*y.friends):
+                    continue
+                if e.b!=x.id and y.traits[3]>y.traits[0] and (e.b==j or x.id in y.enemies):
+                    reason='revenge'
+                    drive=y.values['justice']+4*y.traits[3]
+                else:
+                    reason='fear'
+                    drive=y.values['freedom']+4*(9-y.traits[0])
+            elif ('gold' in t.props and self.weak(y,'gold') and not self.means(y,'income')
+                    and t.kind in ('item','wonder')):
+                # Известный источник заработка нужен и тому, кто уже
+                # богаче хозяина. Жадность здесь та же, что в effects.weak.
+                reason='greed'
+                drive=y.values['wealth']+4*y.traits[2]
+            elif (x.money-y.money>=self.d.JOB_PAY and x.id not in y.friends
+                    and x.id not in self.kin(y) and y.traits[2]>y.traits[1]
+                    and t.kind in ('item','wonder','gear')):
+                # Одной монеты разницы недостаточно. Видна хотя бы
+                # смена заработка, чужое добро ценнее верности.
                 reason='envy'
                 drive=y.values['wealth']+4*y.traits[2]
             else:

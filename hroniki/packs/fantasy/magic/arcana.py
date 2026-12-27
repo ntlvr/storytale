@@ -501,12 +501,9 @@ class ArcanaMixin:
         maker=super().artisan_for(x,product)
         if maker or not self.local(x,x.home) or 'magic' in self.scars.get(x.id,()):
             return maker
-        trade,rank,_,_=self.d.RECIPES[product]
-        stations=self.d.STATIONS.get(trade)
-        if stations and x.home not in stations:
-            return
         for z in self.risen.values():
-            if (z.owner==x.id and z.site==x.home and z.rank>=rank and z.trade==trade
+            if (z.owner==x.id and z.site==x.home and self.trained(z,product)
+                    and x.home in self.d.STATIONS.get(z.trade,(x.home,))
                     and self.service_ready(z.body) and z.body not in self.saved_souls):
                 return self.p[z.body]
 

@@ -1,0 +1,1908 @@
+{
+  "before": {
+    "worlds": [
+      {
+        "seed": 44710001,
+        "start": 500,
+        "end": 385,
+        "hunger": 304,
+        "starved": 4,
+        "events": 233207,
+        "seconds": 16.598,
+        "uprising": {
+          "lost": 1
+        }
+      },
+      {
+        "seed": 44710002,
+        "start": 500,
+        "end": 345,
+        "hunger": 532,
+        "starved": 3,
+        "events": 301387,
+        "seconds": 16.578,
+        "uprising": {
+          "lost": 4,
+          "won": 2
+        }
+      },
+      {
+        "seed": 44710003,
+        "start": 500,
+        "end": 389,
+        "hunger": 410,
+        "starved": 1,
+        "events": 253383,
+        "seconds": 13.078,
+        "uprising": {
+          "lost": 1
+        }
+      },
+      {
+        "seed": 44710004,
+        "start": 500,
+        "end": 422,
+        "hunger": 423,
+        "starved": 2,
+        "events": 243411,
+        "seconds": 11.357,
+        "uprising": {
+          "lost": 3,
+          "won": 1
+        }
+      },
+      {
+        "seed": 44710005,
+        "start": 500,
+        "end": 407,
+        "hunger": 407,
+        "starved": 1,
+        "events": 238209,
+        "seconds": 11.456,
+        "uprising": {
+          "lost": 3
+        }
+      },
+      {
+        "seed": 44710006,
+        "start": 500,
+        "end": 419,
+        "hunger": 415,
+        "starved": 1,
+        "events": 247418,
+        "seconds": 13.037,
+        "uprising": {
+          "lost": 4
+        }
+      },
+      {
+        "seed": 44710007,
+        "start": 500,
+        "end": 427,
+        "hunger": 566,
+        "starved": 2,
+        "events": 276280,
+        "seconds": 14.184,
+        "uprising": {
+          "lost": 1
+        }
+      },
+      {
+        "seed": 44710008,
+        "start": 500,
+        "end": 351,
+        "hunger": 448,
+        "starved": 3,
+        "events": 283999,
+        "seconds": 15.803,
+        "uprising": {
+          "lost": 5
+        }
+      }
+    ],
+    "make": {
+      "remedy": 150,
+      "blade": 7,
+      "key": 2
+    },
+    "tribute": {
+      "pay": 14,
+      "flee": 4,
+      "band": 3,
+      "lie": 8,
+      "fight": 1,
+      "betray": 4
+    },
+    "toll": {
+      "lie": 173,
+      "detour": 160,
+      "pay": 1085,
+      "sneak": 529,
+      "fight": 24,
+      "use": 5
+    },
+    "seek_property": {
+      "fear": 2695,
+      "envy": 2396,
+      "revenge": 209,
+      "glory": 127,
+      "greed": 76,
+      "love": 73
+    },
+    "foreign": {
+      "fear": 2349,
+      "envy": 2390,
+      "revenge": 167,
+      "glory": 64,
+      "greed": 70,
+      "love": 73
+    },
+    "item_change": {
+      "sell": 1599,
+      "steal": 478,
+      "give": 309,
+      "seize": 435,
+      "inherit": 412,
+      "plant": 71,
+      "return": 4
+    },
+    "uprisings": [
+      {
+        "seed": 44710001,
+        "id": 182714,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "fear",
+        "crowd": 10,
+        "guard": 16,
+        "force": 38.1,
+        "hold": 179.0,
+        "places": [
+          13,
+          20
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 15665,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "rot",
+        "crowd": 9,
+        "guard": 13,
+        "force": 54.3,
+        "hold": 112.3,
+        "places": [
+          12
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 79741,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "empty",
+        "crowd": 15,
+        "guard": 16,
+        "force": 110.9,
+        "hold": 204.4,
+        "places": [
+          22
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 105485,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "fear",
+        "crowd": 9,
+        "guard": 6,
+        "force": 42.5,
+        "hold": 82.0,
+        "places": [
+          9
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 134427,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "sleep",
+        "crowd": 7,
+        "guard": 4,
+        "force": 44.6,
+        "hold": 79.2,
+        "places": [
+          20
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 145842,
+        "result": "won",
+        "realm": 4,
+        "grievance": "forget",
+        "crowd": 10,
+        "guard": 5,
+        "force": 69.4,
+        "hold": 50.4,
+        "places": [
+          13
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 289384,
+        "result": "won",
+        "realm": 3,
+        "grievance": "fear",
+        "crowd": 18,
+        "guard": 5,
+        "force": 89.1,
+        "hold": 71.0,
+        "places": [
+          20
+        ]
+      },
+      {
+        "seed": 44710003,
+        "id": 169222,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "empty",
+        "crowd": 27,
+        "guard": 25,
+        "force": 179.7,
+        "hold": 218.3,
+        "places": [
+          0,
+          11,
+          16
+        ]
+      },
+      {
+        "seed": 44710004,
+        "id": 77242,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "mirror",
+        "crowd": 14,
+        "guard": 44,
+        "force": 74.2,
+        "hold": 518.9,
+        "places": [
+          0,
+          24
+        ]
+      },
+      {
+        "seed": 44710004,
+        "id": 107451,
+        "result": "lost",
+        "realm": 4,
+        "grievance": "rot",
+        "crowd": 6,
+        "guard": 8,
+        "force": 31.9,
+        "hold": 99.9,
+        "places": [
+          14
+        ]
+      },
+      {
+        "seed": 44710004,
+        "id": 220135,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "empty",
+        "crowd": 14,
+        "guard": 7,
+        "force": 59.5,
+        "hold": 75.8,
+        "places": [
+          9
+        ]
+      },
+      {
+        "seed": 44710004,
+        "id": 229579,
+        "result": "won",
+        "realm": 2,
+        "grievance": "cold",
+        "crowd": 10,
+        "guard": 2,
+        "force": 49.1,
+        "hold": 40.2,
+        "places": [
+          5
+        ]
+      },
+      {
+        "seed": 44710005,
+        "id": 13877,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "empty",
+        "crowd": 28,
+        "guard": 41,
+        "force": 91.9,
+        "hold": 323.6,
+        "places": [
+          19,
+          20
+        ]
+      },
+      {
+        "seed": 44710005,
+        "id": 47888,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "empty",
+        "crowd": 28,
+        "guard": 9,
+        "force": 113.4,
+        "hold": 116.3,
+        "places": [
+          19,
+          20
+        ]
+      },
+      {
+        "seed": 44710005,
+        "id": 147547,
+        "result": "lost",
+        "realm": 4,
+        "grievance": "noise",
+        "crowd": 7,
+        "guard": 5,
+        "force": 41.3,
+        "hold": 122.0,
+        "places": [
+          1
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 80556,
+        "result": "lost",
+        "realm": 4,
+        "grievance": "empty",
+        "crowd": 11,
+        "guard": 48,
+        "force": 42.1,
+        "hold": 491.4,
+        "places": [
+          13,
+          20
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 137733,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "truth",
+        "crowd": 6,
+        "guard": 1,
+        "force": 29.7,
+        "hold": 30.1,
+        "places": [
+          7
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 202184,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "veil",
+        "crowd": 12,
+        "guard": 23,
+        "force": 82.4,
+        "hold": 258.9,
+        "places": [
+          4
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 232833,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "veil",
+        "crowd": 6,
+        "guard": 22,
+        "force": 26.9,
+        "hold": 233.0,
+        "places": [
+          4
+        ]
+      },
+      {
+        "seed": 44710007,
+        "id": 19401,
+        "result": "lost",
+        "realm": 4,
+        "grievance": "empty",
+        "crowd": 12,
+        "guard": 10,
+        "force": 37.4,
+        "hold": 88.3,
+        "places": [
+          15,
+          16,
+          21
+        ]
+      },
+      {
+        "seed": 44710008,
+        "id": 35199,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "veil",
+        "crowd": 10,
+        "guard": 19,
+        "force": 37.0,
+        "hold": 219.5,
+        "places": [
+          12
+        ]
+      },
+      {
+        "seed": 44710008,
+        "id": 70426,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "empty",
+        "crowd": 17,
+        "guard": 13,
+        "force": 113.7,
+        "hold": 176.3,
+        "places": [
+          13
+        ]
+      },
+      {
+        "seed": 44710008,
+        "id": 90612,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "fear",
+        "crowd": 10,
+        "guard": 41,
+        "force": 73.9,
+        "hold": 513.8,
+        "places": [
+          13
+        ]
+      },
+      {
+        "seed": 44710008,
+        "id": 149410,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "truth",
+        "crowd": 18,
+        "guard": 19,
+        "force": 73.8,
+        "hold": 257.7,
+        "places": [
+          2,
+          23
+        ]
+      },
+      {
+        "seed": 44710008,
+        "id": 198839,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "sleep",
+        "crowd": 7,
+        "guard": 4,
+        "force": 46.4,
+        "hold": 57.0,
+        "places": [
+          3
+        ]
+      }
+    ]
+  },
+  "after": {
+    "worlds": [
+      {
+        "seed": 44710001,
+        "start": 500,
+        "end": 417,
+        "hunger": 341,
+        "starved": 3,
+        "events": 204561,
+        "seconds": 14.957,
+        "uprising": {
+          "won": 1,
+          "lost": 1
+        }
+      },
+      {
+        "seed": 44710002,
+        "start": 500,
+        "end": 429,
+        "hunger": 413,
+        "starved": 1,
+        "events": 229527,
+        "seconds": 17.28,
+        "uprising": {
+          "won": 2,
+          "lost": 3
+        }
+      },
+      {
+        "seed": 44710003,
+        "start": 500,
+        "end": 435,
+        "hunger": 363,
+        "starved": 6,
+        "events": 249938,
+        "seconds": 14.336,
+        "uprising": {
+          "lost": 4,
+          "won": 1
+        }
+      },
+      {
+        "seed": 44710004,
+        "start": 500,
+        "end": 435,
+        "hunger": 389,
+        "starved": 0,
+        "events": 245340,
+        "seconds": 14.101,
+        "uprising": {
+          "won": 1,
+          "lost": 1
+        }
+      },
+      {
+        "seed": 44710005,
+        "start": 500,
+        "end": 414,
+        "hunger": 421,
+        "starved": 9,
+        "events": 239669,
+        "seconds": 13.513,
+        "uprising": {
+          "lost": 1,
+          "won": 1
+        }
+      },
+      {
+        "seed": 44710006,
+        "start": 500,
+        "end": 419,
+        "hunger": 438,
+        "starved": 0,
+        "events": 238254,
+        "seconds": 12.826,
+        "uprising": {
+          "lost": 6,
+          "won": 1
+        }
+      },
+      {
+        "seed": 44710007,
+        "start": 500,
+        "end": 413,
+        "hunger": 456,
+        "starved": 0,
+        "events": 225775,
+        "seconds": 13.739,
+        "uprising": {
+          "lost": 3,
+          "won": 2
+        }
+      },
+      {
+        "seed": 44710008,
+        "start": 500,
+        "end": 470,
+        "hunger": 378,
+        "starved": 3,
+        "events": 215975,
+        "seconds": 13.808,
+        "uprising": {
+          "lost": 3
+        }
+      }
+    ],
+    "make": {
+      "heal": 68,
+      "remedy": 56,
+      "blade": 5,
+      "warm": 5,
+      "sharp": 1,
+      "cold": 7,
+      "ward": 5,
+      "light": 2
+    },
+    "tribute": {
+      "hide": 18,
+      "betray": 4,
+      "flee": 8,
+      "lie": 2,
+      "band": 3,
+      "pay": 9
+    },
+    "toll": {
+      "hide": 424,
+      "lie": 161,
+      "detour": 266,
+      "sneak": 444,
+      "pay": 299,
+      "fight": 33,
+      "use": 6,
+      "guide": 4
+    },
+    "seek_property": {
+      "fear": 2477,
+      "envy": 1359,
+      "greed": 280,
+      "revenge": 304,
+      "need": 109,
+      "glory": 207,
+      "love": 902,
+      "debt": 23
+    },
+    "foreign": {
+      "fear": 2262,
+      "envy": 1352,
+      "greed": 279,
+      "revenge": 254,
+      "need": 94,
+      "glory": 118,
+      "love": 584,
+      "debt": 22
+    },
+    "item_change": {
+      "sell": 1644,
+      "steal": 515,
+      "give": 685,
+      "seize": 507,
+      "plant": 88,
+      "inherit": 399,
+      "swap": 70,
+      "return": 6
+    },
+    "uprisings": [
+      {
+        "seed": 44710001,
+        "id": 31155,
+        "result": "won",
+        "realm": 0,
+        "grievance": "heal",
+        "crowd": 10,
+        "guard": 6,
+        "leader": 59,
+        "command": 40,
+        "defence": 31,
+        "hungry": 0,
+        "sworn": 7,
+        "loyal": 4,
+        "joined": [
+          3
+        ],
+        "stood_aside": [
+          256,
+          398
+        ],
+        "posts": 15.0,
+        "claimant": 481,
+        "force": 59.3,
+        "hold": 56.2,
+        "places": [
+          14,
+          20
+        ]
+      },
+      {
+        "seed": 44710001,
+        "id": 35844,
+        "result": "lost",
+        "realm": 4,
+        "grievance": "empty",
+        "crowd": 8,
+        "guard": 15,
+        "leader": 345,
+        "command": 37,
+        "defence": 38,
+        "hungry": 0,
+        "sworn": 21,
+        "loyal": 14,
+        "joined": [],
+        "stood_aside": [
+          3,
+          172,
+          246,
+          317,
+          405,
+          414,
+          478
+        ],
+        "posts": 16.4,
+        "claimant": 345,
+        "force": 51.0,
+        "hold": 125.6,
+        "places": [
+          12
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 92222,
+        "result": "won",
+        "realm": 2,
+        "grievance": "noise",
+        "crowd": 43,
+        "guard": 3,
+        "leader": 637,
+        "command": 39,
+        "defence": 38,
+        "hungry": 0,
+        "sworn": 46,
+        "loyal": 2,
+        "joined": [
+          43,
+          47,
+          79,
+          103,
+          132,
+          139,
+          140,
+          143,
+          192,
+          207,
+          248,
+          310,
+          344,
+          348,
+          403,
+          415,
+          439,
+          444,
+          451,
+          452,
+          467,
+          480,
+          536,
+          538,
+          544,
+          551,
+          607,
+          610,
+          620,
+          621,
+          627,
+          636
+        ],
+        "stood_aside": [
+          24,
+          31,
+          111,
+          152,
+          168,
+          244,
+          352,
+          431,
+          583,
+          595,
+          614,
+          639
+        ],
+        "posts": 1.5,
+        "claimant": 637,
+        "force": 451.4,
+        "hold": 35.6,
+        "places": [
+          18
+        ],
+        "relief": {
+          "24": 91777,
+          "31": 91777,
+          "47": 91777,
+          "140": 91777,
+          "148": 91777,
+          "168": 91777,
+          "348": 91777,
+          "352": 91777,
+          "415": 91777,
+          "431": 91777,
+          "444": 91777,
+          "538": 91777,
+          "551": 91777,
+          "595": 91777,
+          "614": 91777
+        }
+      },
+      {
+        "seed": 44710002,
+        "id": 133506,
+        "result": "won",
+        "realm": 3,
+        "grievance": "fear",
+        "crowd": 11,
+        "guard": 1,
+        "leader": 720,
+        "command": 36,
+        "defence": 10,
+        "hungry": 0,
+        "sworn": 0,
+        "loyal": 0,
+        "joined": [],
+        "stood_aside": [],
+        "posts": 24.0,
+        "claimant": 720,
+        "force": 91.2,
+        "hold": 30.1,
+        "places": [
+          8,
+          13,
+          23
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 143350,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "empty",
+        "crowd": 18,
+        "guard": 14,
+        "leader": 781,
+        "command": 39,
+        "defence": 36,
+        "hungry": 0,
+        "sworn": 15,
+        "loyal": 12,
+        "joined": [],
+        "stood_aside": [
+          180,
+          535,
+          742
+        ],
+        "posts": 18.4,
+        "claimant": 781,
+        "force": 137.0,
+        "hold": 142.7,
+        "places": [
+          4,
+          13,
+          23
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 163410,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "empty",
+        "crowd": 14,
+        "guard": 51,
+        "leader": 915,
+        "command": 31,
+        "defence": 27,
+        "hungry": 0,
+        "sworn": 58,
+        "loyal": 50,
+        "joined": [
+          665,
+          691
+        ],
+        "stood_aside": [
+          622,
+          672,
+          709,
+          757,
+          797,
+          871
+        ],
+        "posts": 20.7,
+        "claimant": 643,
+        "force": 87.1,
+        "hold": 438.1,
+        "places": [
+          3,
+          12,
+          20
+        ]
+      },
+      {
+        "seed": 44710002,
+        "id": 215465,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "veil",
+        "crowd": 10,
+        "guard": 37,
+        "leader": 656,
+        "command": 40,
+        "defence": 27,
+        "hungry": 0,
+        "sworn": 59,
+        "loyal": 36,
+        "joined": [
+          858,
+          906,
+          910,
+          934
+        ],
+        "stood_aside": [
+          646,
+          655,
+          736,
+          757,
+          788,
+          791,
+          797,
+          800,
+          814,
+          850,
+          854,
+          871,
+          880,
+          884,
+          885,
+          888,
+          895,
+          928,
+          1006
+        ],
+        "posts": 14.8,
+        "claimant": 656,
+        "force": 76.2,
+        "hold": 291.9,
+        "places": [
+          3,
+          20
+        ]
+      },
+      {
+        "seed": 44710003,
+        "id": 35470,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "empty",
+        "crowd": 10,
+        "guard": 6,
+        "leader": 345,
+        "command": 37,
+        "defence": 2,
+        "hungry": 0,
+        "sworn": 6,
+        "loyal": 5,
+        "joined": [],
+        "stood_aside": [
+          264
+        ],
+        "posts": 20.6,
+        "claimant": 87,
+        "force": 52.9,
+        "hold": 55.6,
+        "places": [
+          4
+        ]
+      },
+      {
+        "seed": 44710003,
+        "id": 52108,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "fear",
+        "crowd": 8,
+        "guard": 44,
+        "leader": 154,
+        "command": 38,
+        "defence": 28,
+        "hungry": 0,
+        "sworn": 47,
+        "loyal": 42,
+        "joined": [],
+        "stood_aside": [
+          150,
+          252,
+          384,
+          456,
+          474
+        ],
+        "posts": 21.5,
+        "claimant": 387,
+        "force": 40.5,
+        "hold": 380.5,
+        "places": [
+          6,
+          13,
+          18
+        ],
+        "relief": {
+          "23": 51785,
+          "28": 51785,
+          "52": 51785,
+          "75": 51785,
+          "84": 51785,
+          "124": 51785,
+          "183": 51785,
+          "224": 51785,
+          "247": 51785,
+          "275": 51785,
+          "352": 51785,
+          "384": 51785
+        }
+      },
+      {
+        "seed": 44710003,
+        "id": 152901,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "fear",
+        "crowd": 7,
+        "guard": 5,
+        "leader": 203,
+        "command": 34,
+        "defence": 5,
+        "hungry": 0,
+        "sworn": 10,
+        "loyal": 4,
+        "joined": [
+          562
+        ],
+        "stood_aside": [
+          104,
+          132,
+          598,
+          608,
+          684
+        ],
+        "posts": 10.9,
+        "claimant": 203,
+        "force": 40.2,
+        "hold": 90.3,
+        "places": [
+          11
+        ]
+      },
+      {
+        "seed": 44710003,
+        "id": 169075,
+        "result": "won",
+        "realm": 4,
+        "grievance": "heal",
+        "crowd": 16,
+        "guard": 1,
+        "leader": 196,
+        "command": 40,
+        "defence": 16,
+        "hungry": 0,
+        "sworn": 1,
+        "loyal": 0,
+        "joined": [
+          698
+        ],
+        "stood_aside": [],
+        "posts": 12.0,
+        "claimant": 395,
+        "force": 128.6,
+        "hold": 21.3,
+        "places": [
+          22
+        ]
+      },
+      {
+        "seed": 44710003,
+        "id": 223394,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "blood",
+        "crowd": 24,
+        "guard": 36,
+        "leader": 863,
+        "command": 40,
+        "defence": 21,
+        "hungry": 0,
+        "sworn": 52,
+        "loyal": 35,
+        "joined": [
+          585,
+          651,
+          708,
+          856,
+          957
+        ],
+        "stood_aside": [
+          678,
+          684,
+          781,
+          788,
+          809,
+          816,
+          844,
+          865,
+          883,
+          926,
+          952,
+          978
+        ],
+        "posts": 16.3,
+        "claimant": 971,
+        "force": 214.2,
+        "hold": 286.8,
+        "places": [
+          1,
+          4,
+          11
+        ]
+      },
+      {
+        "seed": 44710004,
+        "id": 106451,
+        "result": "won",
+        "realm": 0,
+        "grievance": "foul",
+        "crowd": 16,
+        "guard": 9,
+        "leader": 396,
+        "command": 35,
+        "defence": 15,
+        "hungry": 0,
+        "sworn": 13,
+        "loyal": 7,
+        "joined": [
+          288,
+          552
+        ],
+        "stood_aside": [
+          51,
+          248,
+          375,
+          651
+        ],
+        "posts": 13.7,
+        "claimant": 642,
+        "force": 121.5,
+        "hold": 79.1,
+        "places": [
+          1,
+          11,
+          21,
+          24
+        ]
+      },
+      {
+        "seed": 44710004,
+        "id": 206385,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "gold",
+        "crowd": 22,
+        "guard": 25,
+        "leader": 726,
+        "command": 36,
+        "defence": 0,
+        "hungry": 0,
+        "sworn": 42,
+        "loyal": 24,
+        "joined": [
+          730,
+          770,
+          899
+        ],
+        "stood_aside": [
+          725,
+          744,
+          752,
+          765,
+          783,
+          809,
+          810,
+          826,
+          842,
+          868,
+          918,
+          923,
+          928,
+          956,
+          957
+        ],
+        "posts": 14.0,
+        "claimant": 937,
+        "force": 137.8,
+        "hold": 194.9,
+        "places": [
+          11,
+          17
+        ],
+        "relief": {
+          "602": 206007,
+          "765": 206007
+        }
+      },
+      {
+        "seed": 44710005,
+        "id": 64106,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "foul",
+        "crowd": 16,
+        "guard": 22,
+        "leader": 84,
+        "command": 38,
+        "defence": 12,
+        "hungry": 0,
+        "sworn": 27,
+        "loyal": 21,
+        "joined": [
+          196,
+          320
+        ],
+        "stood_aside": [
+          55,
+          91,
+          144,
+          344
+        ],
+        "posts": 18.9,
+        "claimant": 84,
+        "force": 136.3,
+        "hold": 186.3,
+        "places": [
+          11,
+          20
+        ],
+        "relief": {
+          "55": 63703,
+          "119": 63703
+        }
+      },
+      {
+        "seed": 44710005,
+        "id": 105193,
+        "result": "won",
+        "realm": 3,
+        "grievance": "rot",
+        "crowd": 11,
+        "guard": 6,
+        "leader": 659,
+        "command": 37,
+        "defence": 12,
+        "hungry": 0,
+        "sworn": 7,
+        "loyal": 5,
+        "joined": [],
+        "stood_aside": [
+          104,
+          621
+        ],
+        "posts": 18.0,
+        "claimant": 164,
+        "force": 88.9,
+        "hold": 73.0,
+        "places": [
+          11
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 31290,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "empty",
+        "crowd": 11,
+        "guard": 51,
+        "leader": 198,
+        "command": 37,
+        "defence": 26,
+        "hungry": 0,
+        "sworn": 57,
+        "loyal": 49,
+        "joined": [
+          298
+        ],
+        "stood_aside": [
+          197,
+          267,
+          317,
+          332,
+          367,
+          397,
+          398
+        ],
+        "posts": 20.7,
+        "claimant": 198,
+        "force": 71.6,
+        "hold": 348.6,
+        "places": [
+          3,
+          23,
+          24
+        ],
+        "relief": {
+          "95": 30946,
+          "114": 30946,
+          "115": 30946,
+          "116": 30946,
+          "197": 30946,
+          "468": 30946
+        }
+      },
+      {
+        "seed": 44710006,
+        "id": 59359,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "forget",
+        "crowd": 9,
+        "guard": 26,
+        "leader": 408,
+        "command": 36,
+        "defence": 19,
+        "hungry": 0,
+        "sworn": 31,
+        "loyal": 24,
+        "joined": [],
+        "stood_aside": [
+          216,
+          233,
+          242,
+          243,
+          272,
+          371,
+          406
+        ],
+        "posts": 18.8,
+        "claimant": 336,
+        "force": 59.4,
+        "hold": 268.7,
+        "places": [
+          10
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 89783,
+        "result": "lost",
+        "realm": 3,
+        "grievance": "forget",
+        "crowd": 10,
+        "guard": 19,
+        "leader": 336,
+        "command": 36,
+        "defence": 19,
+        "hungry": 0,
+        "sworn": 23,
+        "loyal": 18,
+        "joined": [],
+        "stood_aside": [
+          36,
+          244,
+          308,
+          371,
+          460
+        ],
+        "posts": 19.0,
+        "claimant": 589,
+        "force": 59.6,
+        "hold": 192.4,
+        "places": [
+          8,
+          10,
+          17
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 118991,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "light",
+        "crowd": 8,
+        "guard": 5,
+        "leader": 612,
+        "command": 25,
+        "defence": 9,
+        "hungry": 0,
+        "sworn": 5,
+        "loyal": 4,
+        "joined": [],
+        "stood_aside": [
+          260
+        ],
+        "posts": 20.0,
+        "claimant": 612,
+        "force": 42.5,
+        "hold": 72.2,
+        "places": [
+          5,
+          22
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 135881,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "light",
+        "crowd": 10,
+        "guard": 7,
+        "leader": 699,
+        "command": 40,
+        "defence": 9,
+        "hungry": 0,
+        "sworn": 10,
+        "loyal": 6,
+        "joined": [
+          737
+        ],
+        "stood_aside": [
+          260,
+          554,
+          594
+        ],
+        "posts": 15.3,
+        "claimant": 723,
+        "force": 57.6,
+        "hold": 67.3,
+        "places": [
+          5,
+          19
+        ]
+      },
+      {
+        "seed": 44710006,
+        "id": 145272,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "heal",
+        "crowd": 18,
+        "guard": 23,
+        "leader": 712,
+        "command": 39,
+        "defence": 6,
+        "hungry": 0,
+        "sworn": 36,
+        "loyal": 22,
+        "joined": [
+          524,
+          636,
+          736,
+          739
+        ],
+        "stood_aside": [
+          132,
+          384,
+          407,
+          550,
+          567,
+          587,
+          645,
+          668,
+          701,
+          852
+        ],
+        "posts": 14.9,
+        "claimant": 712,
+        "force": 148.2,
+        "hold": 185.8,
+        "places": [
+          3,
+          12,
+          23
+        ],
+        "relief": {
+          "648": 145054,
+          "673": 145054,
+          "754": 145054
+        }
+      },
+      {
+        "seed": 44710006,
+        "id": 227533,
+        "result": "won",
+        "realm": 0,
+        "grievance": "empty",
+        "crowd": 33,
+        "guard": 16,
+        "leader": 968,
+        "command": 34,
+        "defence": 34,
+        "hungry": 0,
+        "sworn": 22,
+        "loyal": 13,
+        "joined": [
+          734,
+          834,
+          897
+        ],
+        "stood_aside": [
+          737,
+          743,
+          816,
+          868,
+          909,
+          944
+        ],
+        "posts": 14.6,
+        "claimant": 968,
+        "force": 218.5,
+        "hold": 148.8,
+        "places": [
+          5,
+          7,
+          19
+        ]
+      },
+      {
+        "seed": 44710007,
+        "id": 35806,
+        "result": "lost",
+        "realm": 2,
+        "grievance": "poison",
+        "crowd": 12,
+        "guard": 10,
+        "leader": 355,
+        "command": 38,
+        "defence": 32,
+        "hungry": 0,
+        "sworn": 17,
+        "loyal": 9,
+        "joined": [
+          54,
+          119,
+          131
+        ],
+        "stood_aside": [
+          82,
+          120,
+          256,
+          353,
+          354
+        ],
+        "posts": 13.3,
+        "claimant": 132,
+        "force": 71.2,
+        "hold": 101.0,
+        "places": [
+          7
+        ]
+      },
+      {
+        "seed": 44710007,
+        "id": 108328,
+        "result": "won",
+        "realm": 1,
+        "grievance": "empty",
+        "crowd": 31,
+        "guard": 11,
+        "leader": 594,
+        "command": 39,
+        "defence": 24,
+        "hungry": 0,
+        "sworn": 9,
+        "loyal": 6,
+        "joined": [],
+        "stood_aside": [
+          151,
+          583,
+          610
+        ],
+        "posts": 16.8,
+        "claimant": 120,
+        "force": 196.3,
+        "hold": 89.7,
+        "places": [
+          3,
+          18
+        ],
+        "relief": {
+          "610": 107935
+        }
+      },
+      {
+        "seed": 44710007,
+        "id": 126316,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "noise",
+        "crowd": 6,
+        "guard": 17,
+        "leader": 633,
+        "command": 35,
+        "defence": 32,
+        "hungry": 0,
+        "sworn": 19,
+        "loyal": 16,
+        "joined": [],
+        "stood_aside": [
+          204,
+          443,
+          662
+        ],
+        "posts": 20.4,
+        "claimant": 633,
+        "force": 26.3,
+        "hold": 192.7,
+        "places": [
+          10
+        ],
+        "relief": {
+          "47": 126065,
+          "551": 126065,
+          "603": 126065,
+          "606": 126065
+        }
+      },
+      {
+        "seed": 44710007,
+        "id": 185428,
+        "result": "lost",
+        "realm": 0,
+        "grievance": "noise",
+        "crowd": 6,
+        "guard": 9,
+        "leader": 758,
+        "command": 33,
+        "defence": 39,
+        "hungry": 0,
+        "sworn": 10,
+        "loyal": 8,
+        "joined": [],
+        "stood_aside": [
+          624,
+          848
+        ],
+        "posts": 19.6,
+        "claimant": 758,
+        "force": 34.8,
+        "hold": 75.9,
+        "places": [
+          22
+        ]
+      },
+      {
+        "seed": 44710007,
+        "id": 187107,
+        "result": "won",
+        "realm": 3,
+        "grievance": "empty",
+        "crowd": 44,
+        "guard": 3,
+        "leader": 810,
+        "command": 40,
+        "defence": 8,
+        "hungry": 0,
+        "sworn": 5,
+        "loyal": 2,
+        "joined": [
+          859
+        ],
+        "stood_aside": [
+          547,
+          744
+        ],
+        "posts": 12.0,
+        "claimant": 884,
+        "force": 289.5,
+        "hold": 50.3,
+        "places": [
+          0,
+          10,
+          12
+        ]
+      },
+      {
+        "seed": 44710008,
+        "id": 100935,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "rot",
+        "crowd": 34,
+        "guard": 39,
+        "leader": 416,
+        "command": 38,
+        "defence": 17,
+        "hungry": 0,
+        "sworn": 57,
+        "loyal": 38,
+        "joined": [
+          215,
+          229,
+          351,
+          560,
+          600
+        ],
+        "stood_aside": [
+          28,
+          91,
+          98,
+          127,
+          144,
+          300,
+          379,
+          414,
+          415,
+          432,
+          604,
+          605,
+          626,
+          634
+        ],
+        "posts": 16.1,
+        "claimant": 642,
+        "force": 239.4,
+        "hold": 345.0,
+        "places": [
+          12
+        ],
+        "relief": {
+          "191": 100542,
+          "419": 100542,
+          "420": 100542,
+          "561": 100542,
+          "566": 100542,
+          "576": 100542,
+          "583": 100542,
+          "601": 100542
+        }
+      },
+      {
+        "seed": 44710008,
+        "id": 161788,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "force",
+        "crowd": 30,
+        "guard": 39,
+        "leader": 636,
+        "command": 35,
+        "defence": 22,
+        "hungry": 0,
+        "sworn": 43,
+        "loyal": 37,
+        "joined": [],
+        "stood_aside": [
+          483,
+          599,
+          727,
+          765,
+          843,
+          859
+        ],
+        "posts": 20.7,
+        "claimant": 806,
+        "force": 163.1,
+        "hold": 345.9,
+        "places": [
+          4,
+          6,
+          12
+        ],
+        "relief": {
+          "599": 161616,
+          "731": 161616,
+          "756": 161616,
+          "785": 161616,
+          "822": 161616
+        }
+      },
+      {
+        "seed": 44710008,
+        "id": 184430,
+        "result": "lost",
+        "realm": 1,
+        "grievance": "heal",
+        "crowd": 19,
+        "guard": 56,
+        "leader": 966,
+        "command": 40,
+        "defence": 22,
+        "hungry": 0,
+        "sworn": 76,
+        "loyal": 55,
+        "joined": [
+          718,
+          719,
+          738,
+          764
+        ],
+        "stood_aside": [
+          629,
+          665,
+          713,
+          765,
+          770,
+          773,
+          774,
+          860,
+          876,
+          882,
+          887,
+          888,
+          889,
+          906,
+          913,
+          915,
+          917
+        ],
+        "posts": 17.5,
+        "claimant": 966,
+        "force": 140.3,
+        "hold": 466.0,
+        "places": [
+          6,
+          12,
+          20,
+          22
+        ],
+        "relief": {
+          "727": 184167,
+          "777": 184167,
+          "840": 184167,
+          "947": 184167
+        }
+      }
+    ],
+    "access": {
+      "warn": 288,
+      "sell": 1411,
+      "steal": 1334,
+      "bear": 909,
+      "give": 356,
+      "own": 696,
+      "leave": 186,
+      "seize": 20,
+      "evict": 419,
+      "swap": 35,
+      "return": 6,
+      "copy": 1
+    },
+    "reasons": {
+      "fear observe_property": 2150,
+      "envy observe_property": 1272,
+      "greed observe_property": 214,
+      "revenge item_change": 218,
+      "need place_harm": 61,
+      "fear peril": 157,
+      "glory peril": 116,
+      "fear depart": 53,
+      "need wound": 37,
+      "love hunger": 755,
+      "love place_harm": 44,
+      "need hunger": 5,
+      "greed refuse_pact": 23,
+      "love wound": 27,
+      "glory vow": 91,
+      "fear leg": 93,
+      "greed pact": 23,
+      "greed pact_due": 18,
+      "revenge peril": 33,
+      "fear fieldwork": 1,
+      "envy rival": 87,
+      "fear kill": 1,
+      "fear wound": 13,
+      "love plague": 16,
+      "love refuse_pact": 23,
+      "debt place_harm": 16,
+      "revenge vow": 12,
+      "need plague": 6,
+      "love spellbound": 4,
+      "revenge property_effect": 37,
+      "love pact": 22,
+      "debt wound": 6,
+      "fear property_effect": 5,
+      "fear win": 3,
+      "revenge revealed": 4,
+      "love pact_due": 9,
+      "fear vow": 1,
+      "love vow": 2,
+      "greed vow": 2,
+      "debt plague": 1
+    }
+  }
+}

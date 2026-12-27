@@ -166,8 +166,12 @@ class Bestiary:
         d=self.dangers.pop(y.id,None)
         if not d:
             return
-        if self.lairs.get(y.home)==y.id:
-            del self.lairs[y.home]
+        # Логово стоит на дороге, а хозяин может погибнуть в другом селе.
+        # При смерти снимаем все его засады, иначе crossing ищет уже
+        # удалённую угрозу. Перебираем только логова и только при гибели зверя.
+        for place,owner in list(self.lairs.items()):
+            if owner==y.id:
+                del self.lairs[place]
         self.ready[y.beast]=self.t+SPECIES[y.beast]['rest']
         if not killer or killer.beast:
             return

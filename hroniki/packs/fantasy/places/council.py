@@ -21,6 +21,7 @@ waived (десятина прощена), banned (откуда человека 
 from collections import Counter, defaultdict
 from engine.model import because
 from engine.runtime import YEAR
+from ..people.skills import skilled
 
 PATIENCE = 6*YEAR    # столько помнят просьбу и столько молчат после разгрома
 LEARN = .15          # прибавка к догадке за каждое средство, которое не помогло
@@ -112,7 +113,10 @@ class Council:
             return
         self.assembled[loc]=self.day
         side=[x for x in pleased if x is not target]
-        lead=max(angry,key=lambda x:(x.leadership,x.id))
+        # При штурме ведёт тот, кто сам пойдёт. Слуга ещё должен решить,
+        # кому он верен, и не может заочно возглавить обе стороны.
+        speakers=[x for x in angry if not x.service] if step=='uprising' else angry
+        lead=max(speakers,key=lambda x:(x.leadership,x.id))
         m=self.record('assembly',lead.id,target.id,why=k,loc=loc,
             refs=because((n,'grievance'),(t.last if t else 0,'custody'),(self.pleas43.get((loc,target.id),(0,))[0],'refused')),
             blamed=kind,carrier=who if t else 0,step=step,angry=len(angry),pleased=len(side),adults=len(folk),
@@ -217,29 +221,122 @@ class Council:
                         ('thing',c) for c,t in self.held.get(king.id,{}).items()):
                     yield x
 
+    def bread_witness(self,x,king):
+        """Какой именно обоз правителя накормил стражника или его семью.
+        Продовольствие приезжает до схода. До следующей жатвы помнят
+        полученный хлеб, но не обещание, пустую телегу или чужую заслугу."""
+        n=self.news42[x.home].get('fed')
+        if not n:
+            return 0
+        e=self.log[n]
+        if (e.kind!='crown_bread' or e.a!=king.id or self.day-e.day>=YEAR
+                or (x.id,king.id) in self.forgotten or self.lost42(x,x.home)):
+            return 0
+        family=set(self.kin(x)) | {x.id}
+        return n if any(i in family and (x.id,i) not in self.forgotten for i in e.affected) else 0
+
+    def guard_choice(self,x,king,lead,crowd,bread=0):
+        """У дворца слуга выбирает, за кого стоять. Обе стороны в одной
+        шкале нрава 0..9. Голод весит как в grief (4), за своего рискуют
+        наравне с половиной шкалы верности. Явная вражда перевешивает
+        один такой довод. При равенстве или слабом перевесе остаются дома."""
+        close=set(self.kin(x)) | set(x.friends)
+        # Присяга сама даёт небольшой перевес (одна ступень у порога
+        # решения). Без неё простое знакомство с одним из десятков людей
+        # в толпе разворачивало почти весь караул против дворца.
+        duty=3*bool(x.oath)+x.traits[1]+5*(king.id in close)+x.traits[3]*(lead.id in x.enemies)
+        # Слуга из пострадавшего села тоже помнит отклонённую просьбу.
+        # Считаем реальную беду по той же шкале, что и сход. Не даём
+        # второй раз четыре очка за голод, уже учтённый в grief.
+        pain,kind,_=self.grief(x,x.home)
+        blamed=pain>0 and self.charge43(x,x.home,kind)==('ruler',king.id)
+        grievance=max(4*bool(x.food),pain if blamed else 0)
+        grievance+=5*bool(close.intersection(crowd))+x.traits[3]*(king.id in x.enemies)
+        # Каждая ступень командования (20, как в base.parties) даёт один
+        # довод. Без личного повода на сторону мятежников не переходят.
+        # Помощь компенсирует один довод голода (те же 4 из grief).
+        # Стражник всё ещё может перейти к своим или отомстить королю.
+        balance=duty+4*bool(bread)-grievance+king.leadership//20-lead.leadership//20
+        if balance>=3:
+            return 'guard'
+        if grievance and balance<=-3:
+            return 'rebel'
+        return 'stay'
+
     def uprising43(self,loc,lead,angry,king,k,m):
-        """Народ против правителя. Сила стороны — сумма обычной силы людей
-        (conflict.strength). Обученный слуга стоит полутора, казна
-        нанимает гарнизон (garrison 0..8, каждый как три крестьянина),
-        верные из довольных жителей столицы встают за правителя, прочие сидят дома. Удача дня ±25%."""
+        """После неудачной просьбы assembly42 зовёт недовольных со всей
+        страны. Одна голова учитывается один раз. Сначала решают люди,
+        потом считаем силу тех, кто действительно выступил."""
         g=self.g[self.s[loc].group]
-        crowd={x.id:x for x in [*angry,*self.rebels(g,king)] if x is not king and not self.p[x.id].service}
-        guard={x.id:x for x in self.p.values() if x.alive and not x.beast and x.service==king.id and self.local(x,x.home)}
-        for x in self.adults42(g.seat):
-            if x.id not in crowd and x is not king and x.traits[1]>=7 and self.grief(x,g.seat)[0]<0:
+        crowd={x.id:x for x in [*angry,*self.rebels(g,king)] if x is not king and not x.service}
+        guard,deserted,joined={},[],[]
+        # Как и мятежники, слуги собираются со всей своей земли.
+        # Уехавший с поручением или стоящий под чужими стенами не поспеет.
+        capital=self.adults42(g.seat)
+        sworn=[x for x in self.p.values() if x.service==king.id and x is not king
+               and self.adult(x) and self.s[x.home].group==g.id and self.local(x,x.home)
+               and x.id not in self.stone and not self.guarding(x)]
+        relief={}
+        for x in sworn:
+            bread=self.bread_witness(x,king)
+            if bread:
+                relief[x.id]=bread
+            side=self.guard_choice(x,king,lead,crowd,bread)
+            if side=='guard':
                 guard[x.id]=x
-        if self.local(king,king.home):
+            elif side=='rebel':
+                joined.append(x.id)
+            else:
+                deserted.append(x.id)
+        loyal=len(guard)
+        crowd.update((i,self.p[i]) for i in joined)
+        for x in capital:
+            if x is king or x.id in crowd or x.service or not self.free43(x):
+                continue
+            # Голоден сам либо кормит голодающего близкого. Под чужим
+            # знаменем идёт, только если доверяет вождю больше, чем боится.
+            hungry=x.food or any(self.p[i].alive and self.p[i].food for i in self.kin(x))
+            if hungry and lead.id not in x.enemies and x.traits[0]+lead.leadership//20>=x.traits[1]:
+                crowd[x.id]=x
+            elif not hungry and king.id not in x.enemies and x.traits[1]>=7 and self.grief(x,g.seat)[0]<0:
+                guard[x.id]=x
+        if self.local(king,king.home) and self.s[king.home].group==g.id and king.id not in self.stone:
             guard[king.id]=king
-        luck=.75+.5*self.roll(king.id,'uprising')
-        force=sum(self.strength(x) for x in crowd.values())*luck
-        hold=sum(self.strength(x)*(1.5 if x.service==king.id else 1) for x in guard.values())+3*self.garrison(g)
-        won=force>hold
-        chiefs=[x for x in crowd.values() if x.clan==g.id and not self.ruler(x.id) and self.free43(x)]
+        # Жалованье даёт прежний предел (три силы на место). Уход
+        # стражи и нехватка еды оставляют часть постов без защиты.
+        # Один начальник остаётся от казны и при пустой именной страже.
+        fed=sum(not x.food for x in capital)
+        posts=3*self.garrison(g)*(loyal+1)/(len(sworn)+1)*(fed+1)/(len(capital)+1)
+        # Присяга сама по себе не учит бою. Прежние полторы силы стража
+        # оставляем только тем, кто владеет оружием, даже если сменили
+        # сторону. Такой же предел у командования на полном навыке 100.
+        def strength(side,command):
+            trained=sum(self.strength(x)*(1.5 if x.service==king.id and skilled(x,'arms') else 1)
+                        for x in side.values())
+            return trained*(1+command/200)
+        command=king.leadership if king.id in guard else 0
+        hold=strength(guard,command)+posts
+        force=strength(crowd,lead.leadership)
+        chiefs=[x for x in crowd.values() if x.clan==g.id and not x.service and not self.ruler(x.id) and self.free43(x)]
         heir=max(chiefs,key=lambda x:(x.leadership+x.values['authority']//4,x.id),default=None)
-        won=won and heir is not None
+        won=force>hold and heir is not None
         n=self.record('uprising43',(heir if won else lead).id,king.id,why='won' if won else 'lost',loc=g.seat,
             refs=because((m,'verdict'),(g.office,'title')),realm=g.id,grievance=k,crowd=len(crowd),guard=len(guard),
+            leader=lead.id,command=lead.leadership,defence=command,hungry=sum(bool(x.food) for x in crowd.values()),
+            sworn=len(sworn),loyal=loyal,joined=joined,stood_aside=deserted,posts=round(posts,1),claimant=heir.id if heir else 0,
             force=round(force,1),hold=round(hold,1),places=sorted({x.home for x in crowd.values()}),many=list(crowd))
+        if relief:
+            self.log[n].delta['relief']=relief
+            for bread in relief.values():
+                self.log[n].refs.setdefault(bread,'bread')
+        # Перебежчик разрывает присягу и при поражении (как при
+        # личном нападении на сюзерена в base.conflict).
+        for i in joined:
+            h=self.p[i]
+            if h.oath:
+                self.log[n].refs.setdefault(h.oath,'oath')
+            h.oath=h.service=0
+            king.enemies.setdefault(i,n)
         for b in {x.home for x in crowd.values()}:
             self.assembled[b]=self.day
             self.failed43[b,k]+=1

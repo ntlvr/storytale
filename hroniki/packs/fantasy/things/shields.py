@@ -179,7 +179,9 @@ class Guard:
                     try:
                         return super().crossing(a,b,mode,y)
                     finally:
-                        self.lairs[a]=lair
+                        # Вложенное событие в пути могло убить хозяина.
+                        if lair in self.dangers:
+                            self.lairs.setdefault(a,lair)
         return super().crossing(a,b,mode,y)
 
     def toll32(self,x,z,dest):

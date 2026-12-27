@@ -1,6 +1,8 @@
 """Планирование работ по свойствам. Здесь нет имён, ролей героев и сценариев."""
 from dataclasses import dataclass
 from itertools import combinations
+from ..people.skills import SKILLS
+
 
 
 @dataclass(frozen=True)
@@ -41,11 +43,26 @@ RECIPES={
     'rescue':({'force':5},{'force':2,'insight':2},{'flight':3}),
     'supply':({'flight':3},{'force':3,'path':1}),
     'feed':({'food_magic':2},{'life':1,'growth':3}),
+    # Заказы ярмарки. Мастерство 100/75/80 и обязательная сталь у
+    # закалки взяты из старых трёх рецептов. Сила от 3 — нижняя ступень
+    # work_powers. Работа требует И умения, И подходящего материала.
+    'temper':({'smith':100,'metal':1,'force':3},{'smith':100,'metal':1,'ward':3}),
+    'distill':({'heal':75,'life':3},),
+    'release':({'sorcery':80,'force':3},{'sorcery':80,'heat':3}),
+    # Личная вещь переносит одно доступное мастеру свойство. Порог 60
+    # такой же, как у прежнего заказа в things.maker.
+    'shape':({'craft':60,'material':1},),
 }
 ADDITIVE={'force','heat','flight','ward','life','cold','growth'}
 JOBS=dict(farm='пашня',mine='рудник',forge='кузница',guard='охрана',mend='лечение',
           dispel='снятие порчи',thaw='оттепель',preserve='хранение зерна',repair='ремонт стен',
           rescue='разбор завала',supply='доставка припасов',feed='помощь голодающим')
+
+# Код результата нужен для старого журнала и склада. Для обычной
+# вещи результатом становится само выбранное свойство.
+OUTPUT={'temper':'blade','distill':'remedy','release':'key'}
+PROCESS={v:k for k,v in OUTPUT.items()}
+JOBS.update(temper='закалка',distill='зелье',release='отмычка',shape='изделие')
 
 # Справочник источников задаёт только свойства, никогда не занятие.
 GIFTS={
@@ -66,6 +83,45 @@ GIFTS={
 WORK=dict(cold=('cold',),warm=('heat',),light=('insight',),heal=('life','growth','food_magic'),
     flight=('flight','path'),truth=('insight',),ward=('ward',),force=('force',),sharp=('force',),
     veil=('path',),mirror=('ward',),sleep=('life',))
+
+
+# Что умеет сделать мастер. Чародей может всё, прочие — своё.
+MAKES = dict(forging='sharp force warm mirror ward',cloth='veil flight sticky warm sleep',song='noise lure sleep fear',
+    stone='ward cold mirror',timber='force sticky light',medicine='heal poison sleep',letters='truth forget mirror',
+    trade='gold lure',mining='gold light cold',hunting='blood fear poison veil',horses='flight force',
+    scout='veil light flight',guard='fear ward sharp',food='heal warm rot sleep',magic='*')
+
+
+def designs(trade):
+    # Звёздочка в каталоге — знаком со всеми свойствами словаря P.
+    known=MAKES.get(trade,'')
+    if known=='*':
+        from ..things.properties import P
+        return tuple(P)
+    return known.split()
+
+
+def capable(trade,rank,job):
+    # Одинаково для живого мастера и сохранённого умения мёртвого.
+    if job=='shape':
+        return bool(designs(trade)) and rank>=RECIPES[job][0]['craft']
+    return any(trade in SKILLS[skill] and rank>=level
+               for rule in RECIPES[job] for skill,level in rule.items() if skill in SKILLS and skill not in ADDITIVE)
+
+
+def craftable(trade,rank,props,metal):
+    """Умение не меняет природу материала. Изученный приём не даёт
+    свойства, если его нет в сырье. Партию тратит только make."""
+    powers=work_powers(props,1)
+    powers.update(metal=int(metal),craft=rank,material=int(bool(props)))
+    for job in OUTPUT:
+        if capable(trade,rank,job):
+            trained={k:rank for k in SKILLS if trade in SKILLS[k] and k not in ADDITIVE}
+            if fits(job,{**powers,**trained}):
+                yield OUTPUT[job]
+    if fits('shape',powers):
+        known=designs(trade)
+        yield from (k for k in props if k in known)
 
 
 def work_powers(props,might):

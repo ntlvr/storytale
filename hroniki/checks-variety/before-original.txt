@@ -1,0 +1,67 @@
+concurrent.futures.process._RemoteTraceback:
+"""
+Traceback (most recent call last):
+  File "<python>\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\concurrent\futures\process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "hroniki\packs\fantasy\base\repeats.py", line 69, in one
+    w.run()
+  File "hroniki\packs\fantasy\base\costs.py", line 17, in run
+    return super().run()
+           ^^^^^^^^^^^^^
+  File "hroniki\packs\fantasy\creatures\shadow.py", line 131, in run
+    result=super().run()
+           ^^^^^^^^^^^^^
+  File "hroniki\packs\fantasy\base\lives.py", line 289, in run
+    super().run()
+  File "hroniki\packs\fantasy\base\travel.py", line 47, in run
+    return Simulation.run(self)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "hroniki\engine\runtime.py", line 56, in run
+    self.advance(first + MONTH - 1)
+  File "hroniki\packs\fantasy\magic\troubles.py", line 492, in advance
+    super().advance(until)
+  File "hroniki\packs\fantasy\deeds\consequences.py", line 91, in advance
+    super().advance(until)
+  File "hroniki\engine\runtime.py", line 105, in advance
+    callback(*params)
+  File "hroniki\packs\fantasy\creatures\wild.py", line 273, in step
+    return super().step(trip)
+           ^^^^^^^^^^^^^^^^^^
+  File "hroniki\packs\fantasy\base\travel.py", line 279, in step
+    self.next_leg(trip)
+  File "hroniki\packs\fantasy\base\travel.py", line 258, in next_leg
+    duration=self.days(a,b,trip.mode,self.day)+self.crossing(a,b,trip.mode,x)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "hroniki\packs\fantasy\things\shields.py", line 169, in crossing
+    d=self.dangers[i]
+      ~~~~~~~~~~~~^^^
+KeyError: 71
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "hroniki\packs\fantasy\base\repeats.py", line 90, in <module>
+    for c in pool.map(one,seeds):
+             ^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\concurrent\futures\process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "<python>\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+KeyError: 71

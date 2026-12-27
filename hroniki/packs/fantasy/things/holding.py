@@ -226,12 +226,14 @@ class Matter:
                 and x.id in (e.a,e.b) and old.id in (e.a,e.b)
                 and self.day==e.day)
 
-    record_kinds={'hex','maim','bind_body','organ_taken','organ_sale','organ_pass','organ_graft',
+    record_kinds={'hunger','place_harm','wound','hex','maim','bind_body','organ_taken','organ_sale','organ_pass','organ_graft',
                   'awaken','magic_work','magic_shift','magic_forge','magic_rescue','pact','refuse_pact',
                   'pact_due','divide_gold','devil_gold','peril','vow','rival','courtship','spellbound','form_change'}
 
     def after_record(self,e):
         k,n,i=e.kind,e.id,e.a
+        if k in ('hunger','place_harm','wound','peril'):
+            self.distress.append(n)
         x=self.p.get(i)
         if not x:
             return
@@ -364,5 +366,6 @@ class Matter:
                     self.stores[loc]-=1
                     m=self.record('portion',i,why='grain',refs={n:'storage'},taken=1)
                     self.register(x,m,'grain','grain',OTHER['grain'],expires=self.day+SEASON)
+        self.distress_calls()
         for i in list(self.wanted):
             self.resolve40(i)

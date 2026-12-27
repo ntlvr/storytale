@@ -18,7 +18,16 @@ from .freight import Freight
 from .gear import Equipment
 from .revenue import Revenue
 from engine.model import because, chance
-from ..data import craft_data as data
+from ..data import craft_data as data, arts
+from functools import lru_cache
+from engine.runtime import YEAR
+
+
+@lru_cache(maxsize=2048)
+def feasible(trade,rank,props,metal):
+    # На ярмарке сотни покупателей оценивают одинаковое сырьё. Кэшируем
+    # только физическую возможность, никогда не нужду, цену или владение.
+    return tuple(arts.craftable(trade,rank,props,metal))
 
 
 from engine.model import Asset, Career
@@ -34,6 +43,9 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         self.mining=Random(81211+seed)
         self.wild=[]
         self.wards={}
+        self.outbreaks={}
+        self.craft_requests={}
+        self.keys_sent={}      # узник -> его пленение, к которому ключ уже везут
         self.iron=[]
         self.meals=Counter()
         self.busy={}
@@ -267,6 +279,12 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             refs[x.career.last]='practice'
         return refs
 
+    record_kinds={'plague'}
+
+    def after_record(self,e):
+        # Эпидемию помнят, даже если в этот раз все выжили.
+        self.outbreaks[e.loc]=e.id
+
     def prevent_plague(self,x,plague):
         ward=self.wards.get(x.home)
         if not ward or ward[0]<=self.t:
@@ -380,74 +398,224 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             g=max(targets,key=lambda a:a.value)
             return 9+x.traits[0]+g.value//10,'arm',g.b,g.start
 
+    def trained(self,c,product):
+        job=arts.PROCESS.get(product,'shape')
+        return (arts.capable(c.trade,c.rank,job)
+                and (job!='shape' or product in arts.designs(c.trade)))
+
     def artisan_for(self,x,product):
-        job,minimum,_,_=self.d.RECIPES[product]
-        if x.career.trade==job and x.career.rank>=minimum:
+        if self.trained(x.career,product):
             return x
 
     def production_site(self,x,product):
         maker=self.artisan_for(x,product)
         return self.station(x) if maker is x else x.home if maker else None
 
-    def use_for(self,x,lot):
-        """Ценность, назначение, адресат и основание потребности."""
-        if lot.kind=='blade':
-            return self.weapon_need(x)
-        if x.id in self.trips or self.busy.get(x.id,0)>self.t:
-            return
-        for product,(job,minimum,metal,ingredients) in self.d.RECIPES.items():
-            if lot.kind not in ingredients or not self.artisan_for(x,product):
+    def orders_for(self,x,lot,products):
+        """Ярмарка и доставка спрашивают заново, кому нужна работа.
+        Первые три особых результата исполняет старый склад. Личная вещь
+        переходит заказчику и действует через обычные means и apply."""
+        loc=x.home
+        if arts.OUTPUT['temper'] in products:
+            # Это предложение кузнеца. До ковки market.deliver проверяет
+            # заказ и деньги, а в make передаёт победителя торгов.
+            yield 7+x.traits[2]+5*bool(self.known_war(x)),arts.OUTPUT['temper'],0,self.known_war(x)
+        if arts.OUTPUT['release'] in products:
+            for i in self.kin(x):
+                y=self.p[i]
+                # Пока ключ в дороге, второй для той же темницы не нужен.
+                if self.knows_capture(x,y) and self.keys_sent.get(i)!=y.capture:
+                    yield (13+2*x.traits[1])*16,arts.OUTPUT['release'],i,y.capture
+        epidemic=self.outbreaks.get(loc)
+        # Срок памяти — прежний срок хранения лекарства, 12 лет.
+        if (arts.OUTPUT['distill'] in products and epidemic and self.day-self.log[epidemic].day<12*YEAR
+                and self.wards.get(loc,(0,))[0]<=self.t):
+            yield (6+x.traits[1]+min(9,len(self.s[loc].people)//4))*15,arts.OUTPUT['distill'],0,epidemic
+        # Заказчик платит обычную цену материала и две смены (как за
+        # копию в things). Близкому мастер может помочь за свой счёт.
+        for who,k,cause in self.craft_requests.get(loc,()):
+            if k not in products:
                 continue
-            if (metal and not self.iron) or self.production_site(x,product) is None:
+            y=self.p[who]
+            if not self.local(y,loc) or x.id in y.enemies or y.id in x.enemies:
                 continue
-            if product=='blade':
-                return 7+x.traits[2]+5*bool(self.known_war(x)),product,0,self.known_war(x)
-            if product=='remedy' and self.wards.get(x.home,(0,))[0]<=self.t:
-                return (6+x.traits[1]+min(9,len(self.s[x.home].people)//4))*15,product,0,0
-            if product=='key':
-                for i in self.kin(x):
-                    y=self.p[i]
-                    if self.knows_capture(x,y):
-                        return (13+2*x.traits[1])*16,product,i,y.capture
+            if not self.request_live(y,k,cause) or self.means_for_order(y,k):
+                continue
+            fee=self.order_fee(x,y,lot)
+            if fee and (self.budget(y)<fee or self.ban(y.id,'money') or self.ban(x.id,'money')):
+                continue
+            yield fee or self.d.RARE_BASE[lot.kind]+x.traits[1]*self.d.JOB_PAY,k,who,cause
 
-    def make(self,x,lot,use):
-        value,product,target,need=use
-        if lot.used or lot.id in self.freight or lot.owner!=x.id or product not in self.d.RECIPES:
+    def means_for_order(self,y,k):
+        return any(k in t.props and not t.hidden and self.usable(t) for t in self.held.get(y.id,{}).values())
+
+    def order_fee(self,x,y,lot):
+        if x is y or (y.id in self.kin(x) and x.traits[1]>x.traits[2]):
+            return 0
+        return self.d.RARE_BASE[lot.kind]+2*self.d.JOB_PAY
+
+    def request_live(self,y,k,cause):
+        """После пути проверяем исходное событие, а не похожую новую беду."""
+        e=self.log[cause]
+        if e.kind=='hunger':
+            return y.food==cause
+        if e.kind=='vow':
+            a=self.current.get(y.id)
+            return a and a.vow==cause and not a.end and a.goal and not a.goal.end and not a.goal.cancelled
+        if e.kind=='harvest_balance':
+            return self.last_harvest.get(y.home)==cause and self.stores[y.home]>0 and y.home not in self.chilled
+        if e.kind=='peril':
+            return self.day-e.day<YEAR and self.p[e.a].alive
+        return y.hurt==cause and self.t-e.t<8
+
+    def gather_orders(self,workers):
+        """Местные заказы на этой ярмарке. Восемь сезонов — срок раны
+        (wits.need41). От чего защищаться, решает уже известная природа
+        удара, а не вид существа. Клятва задаёт цель, не готовую вещь."""
+        from ..things.shields import GUARDS
+        from ..things.means import USES
+        self.craft_requests={}
+        for y in workers:
+            rows=self.craft_requests.setdefault(y.home,[])
+            harvest=self.last_harvest.get(y.home)
+            if (harvest and self.log[harvest].delta['spoil'] and self.stores[y.home]
+                    and y.values['wealth']>=75 and y.traits[2]>y.traits[1]):
+                # Хозяин видел потерю запасов и хочет сохранить остаток.
+                # Подходит любое свойство, которое позволяет выполнить
+                # работу preserve из arts. Одно хранилище на поселение.
+                rows.extend((y.id,k,harvest) for k in self.d.MATERIAL_CAPABILITIES
+                            if arts.fits('preserve',arts.work_powers((k,),1)))
+            if y.food and (not self.budget(y) or self.short_years[y.home]>1):
+                rows.extend((y.id,k,y.food) for k,_ in USES['food'])
+            if y.hurt and self.t-self.log[y.hurt].t<8:
+                rows.append((y.id,'heal',y.hurt))
+            n=self.news42[y.home].get('peril')
+            if n and self.log[n].b==y.id:
+                e=self.log[n]
+                rows.extend((y.id,k,n) for k in GUARDS[self.blow41(e,self.p.get(e.a))])
+            a=self.current.get(y.id)
+            if a and a.goal and a.key in ('avenge','save','hunt') and a.goal.b in self.p:
+                e=self.log[a.vow]
+                foe=self.p[a.goal.b]
+                rows.extend((y.id,k,a.vow) for k in GUARDS[self.blow41(e,foe)])
+                rows.extend((y.id,k,a.vow) for k in self.d.MATERIAL_CAPABILITIES if self.works41(foe,k))
+
+    def use_for(self,x,lot):
+        """Ценность, результат, заказчик и причина. Материал не расходуется."""
+        props=self.d.MATERIAL_PROPS.get(lot.kind)
+        if not props:
+            return self.weapon_need(x) if lot.parent else None
+        if x.id in self.trips or self.busy.get(x.id,0)>self.t or not self.can_work(x):
             return
-        if self.use_for(x,lot)!=use:
+        c=x.career
+        products=feasible(c.trade,c.rank,props,bool(self.iron))
+        if self.risen and 'magic' not in self.scars.get(x.id,()):
+            for z in self.risen.values():
+                if z.owner==x.id and z.site==x.home and self.service_ready(z.body) and z.body not in self.saved_souls:
+                    products+=feasible(z.trade,z.rank,props,bool(self.iron))
+        if not products:
+            return
+        return max((u for u in self.orders_for(x,lot,products) if self.production_site(x,u[1]) is not None),
+                   key=lambda u:u[0],default=None)
+
+    def make(self,x,lot,use,customer=None):
+        value,product,target,need=use
+        if lot.used or lot.id in self.freight or lot.owner!=x.id:
+            return
+        if not need and arts.PROCESS.get(product)=='shape':
+            return
+        if need and self.log[need].kind=='seek_property':
+            # Прямой заказ при встрече. За ценой и умением заново обращаемся
+            # к тому же мастеру: одних слов о чужой вещи недостаточно.
+            if (self.log[need].a!=target or self.log[need].delta.get('plan')!='copy'
+                    or self.log[need].delta.get('property')!=product or self.maker(self.p[target],product)!=(x,lot)):
+                return
+        elif self.use_for(x,lot)!=use:
             return
         maker=self.artisan_for(x,product)
         c=maker.career
         place=self.production_site(x,product)
-        ore=self.iron.pop(0) if self.d.RECIPES[product][2] else 0
+        job=arts.PROCESS.get(product,'shape')
+        if customer:
+            target,need=customer[2].id,customer[3][3]
+        ore=self.iron.pop(0) if job=='temper' else 0
         refs=because((lot.last,'material'),(c.last,'practice'),(ore,'metal'),(need,'need'))
         if lot.receipt:
             refs[lot.receipt]='delivery'
         if maker is not x:
             refs[self.risen[maker.id].source]='binding'
         m=self.record('make',x.id,target,0 if maker is x else maker.id,why=product,loc=place,refs=refs,rank=c.rank,
-                      lot=lot.id,product=product,metal=ore,
-                      result=len(self.goods)+1 if product=='blade' else 0)
+                      lot=lot.id,product=product,metal=ore,process=job,
+                      props=list(self.d.MATERIAL_PROPS[lot.kind]),property=product if job=='shape' else '',client=target,
+                      result=len(self.goods)+1 if job=='temper' else 0)
         lot.used=m
         # Легендарный заказ занимает редкую оснастку надолго.
         # Мастер может продолжать обычную работу и продавать готовое.
-        self.busy[x.id]=self.t+(4*self.d.FORGE_YEARS if product=='blade' else 4)
+        self.busy[x.id]=self.t+(4*self.d.FORGE_YEARS if job=='temper' else 4)
         if maker is not x:
             self.lease_crafter(maker,product,m)
-        if product=='blade':
+        if job=='temper':
             sword=self.issue(product,x,m,lot.id)
-        elif product=='remedy':
+        elif job=='distill':
             # Лекарство хранится 12 лет и защищает весь посёлок.
             self.wards[x.home]=(self.t+48,m)
             self.record('protect',x.id,why=product,refs={m:'remedy'},until=self.t+48,site=x.home)
-        elif product=='key':
+        elif job=='release':
             y=self.p[target]
-            release=self.record('unlock',x.id,target,y.prisoner,why='save',
-                                refs={m:'key',y.capture:'cell'},free=target)
-            self.release(y,release)
+            self.keys_sent[y.id]=y.capture
+            self.carry_key(x,y,m,y.capture,place,m)
+        elif job=='shape':
+            y=self.p[target]
+            fee=self.order_fee(x,y,lot)
+            if fee:
+                self._move_cash(y,x,m,fee)
+            source='order' if self.log[need].kind=='seek_property' else 'craft'
+            t=self.wonder43(y,(product,),source,m,maker.id)
+            # Сила личной вещи зависит от труда, а не от новой жеребьёвки.
+            # От порога 60 до предела 100 — две ступени по 20.
+            self.might43[t.origin]=self.log[t.origin].delta['might']=min(3,1+(c.rank-60)//20)
+            self.log[m].delta.update(paid=fee,carrier=t.origin)
+            if self.log[need].kind=='harvest_balance':
+                self.chilled[y.home]=m
+            elif y.food==need and self.means(y,'food'):
+                self.record('item_relief',y.id,why='craft',refs={m:'food',y.food:'hunger'},fed=y.id)
+                y.food=0
+            elif need and y.hurt==need:
+                self.apply(x,y,product,m,'direct',t)
         self.counts['made_'+product]+=1
-        if product=='blade':
+        if job=='temper':
             return sword
+
+    def carry_key(self,x,y,made,cell,node,last):
+        """Ключ едет от мастерской до темницы с гонцом, как письмо
+        (tidings.post_step): по тем же дорогам, заставам и срокам.
+        x — мастер, y — узник, made — событие make, cell — пленение, ради
+        которого ключ делали, node — где ключ сейчас, last — прошлый шаг.
+        Зовут make и сама себя через schedule. Итог: unlock на месте
+        темницы либо key_late, если узник уже свободен, мёртв или схвачен
+        заново. Раньше замок открывался в день изготовления за любое
+        число дней пути (Нора и Роберт, зерно 44720002)."""
+        if not y.alive or y.capture!=cell:
+            self.record('key_late',x.id,y.id,why='freed' if y.alive else 'dead',loc=node,
+                        refs={made:'key',**({last:'road'} if last!=made else {})})
+            return
+        if node==y.home:
+            n=self.record('unlock',x.id,y.id,y.prisoner,why='save',loc=node,
+                          refs={**({last:'road'} if last!=made else {}),made:'key',cell:'cell'},free=y.id)
+            self.release(y,n)
+            return
+        _,route=self.itinerary(x,node,y.home,'horse')
+        if not route:
+            # Дороги закрыты. Гонец пробует снова через 15 дней, как почта.
+            self.schedule(15,self.carry_key,x,y,made,cell,node,last)
+            return
+        days=self.days(node,route[1],'horse',self.day)+self.crossing(node,route[1],'horse')
+        self.schedule(days,self.key_step,x,y,made,cell,node,route[1],last,days)
+
+    def key_step(self,x,y,made,cell,origin,node,last,days):
+        """Один перегон гонца с ключом. Зовёт календарь из carry_key."""
+        n=self.record('key_leg',x.id,y.id,why='save',loc=node,refs={last:'road'},origin=origin,days=days)
+        self.carry_key(x,y,made,cell,node,n)
 
     def duel_effects(self):
         """Повторяем только расчёт уже сыгранного боя. Состав и жребий те
@@ -505,6 +673,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         self.wilderness(workers)
         workers=[x for x in workers if x.id not in self.trips]
         self.recover_blades(workers)
+        self.gather_orders(workers)
         self.fair(workers)
         self.census()
 
