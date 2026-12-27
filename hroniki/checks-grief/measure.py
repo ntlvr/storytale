@@ -154,8 +154,8 @@ def run(seed):
 
 
 if __name__=='__main__':
-    if sys.argv[1:] not in (['before'],['after']):
-        raise SystemExit('python checks-grief/measure.py before | after')
+    if sys.argv[1:] not in (['before'],['after'],['review']):
+        raise SystemExit('python checks-grief/measure.py before | after | review')
     tag=sys.argv[1]
     with ProcessPoolExecutor(4) as pool:
         rows=list(pool.map(run,SEEDS))

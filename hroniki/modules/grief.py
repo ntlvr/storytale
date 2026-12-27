@@ -17,6 +17,7 @@ class Loss:
     confidence: int = 0
     impact: int = 0
     previous: int = 0
+    lessons: int = 0            # сколько раз учился ради этого дела
     tried: set = field(default_factory=set)
 
     def learn(self, evidence, suspect, confidence):
@@ -54,23 +55,27 @@ def impact(base, loyalty, importance, hardship, attachment):
                + max(-10, min(10, attachment//10)))
 
 
-def motives(x, loss, *, danger, dependent, alone, poor):
+def motives(x, loss, *, danger, dependent, alone, poor, excused=False):
     """Сила желания на общей шкале выбора. Наличие денег, свидетеля и
     помощника проверяет вызывающий код, здесь нет всеведущего наблюдателя.
     Обычный довод весит около 40. Черта 0..9 даёт до 27, ценность до 25,
-    обстоятельство — примерно треть размаха личного опыта (12)."""
+    обстоятельство — примерно треть размаха личного опыта (12).
+    Кто уже учился ради мести, того опасность не останавливает так, как
+    новичка: подготовка — такое же обстоятельство, 12. Второй и третий урок
+    прибавляют не решимость, а умение, его учтёт оценка сил перед боем.
+    excused — помощник отказал из-за явной опасности, винить его труднее."""
     brave, loyal, greedy, angry = x.traits
     v = x.values
     fear = 9-brave
     doubt = (100-loss.confidence)//4
     return dict(
-        avenge=12+3*angry+2*brave+v['justice']//5-doubt-12*danger,
+        avenge=12+3*angry+2*brave+v['justice']//5-doubt-12*danger+12*bool(loss.lessons),
         train=9+2*angry+brave+v['knowledge']//5+12*danger-2*greedy,
         ask=10+2*loyal+v['justice']//5+fear+12*danger,
         seek=10+v['knowledge']//5+v['justice']//6+doubt,
         leave=9+2*fear+v['freedom']//5+12*danger+12*poor-24*(x.odd=='home'),
         care=10+2*loyal+v['family']//4+12*dependent-greedy,
-        blame=16+3*angry+v['justice']//5,
+        blame=16+3*angry+v['justice']//5-12*excused,
         restore=7+2*loyal+v['family']//4+loss.impact//6-2*greedy,
         break_down=loss.impact//4+2*fear+12*alone+12*poor,
         accept=20+2*(9-angry)+v['freedom']//6+12*(x.odd=='mercy')-loss.impact//8)

@@ -229,8 +229,19 @@ class Grief:
                 (loss.kind=='home' and self.displaced.get(z.id)==loss.source))]
         ward=y if loss.kind=='hunger' else max(young,key=lambda z:z.born,default=None)
         poor=money<self.price(x,'buy')
+        # Отказ «не справлюсь» виден по пустому доводу help: помощник
+        # взвесил бой и счёл его безнадёжным (см. ask_after).
+        answer_to=self.log[proof]
+        excused=(answer_to.kind=='grief_help' and answer_to.why=='refused'
+                 and answer_to.delta['reasons']['help'] is None)
+        if previous and answer_to.kind=='grief_lesson':
+            # Урок пройден, следующая ступень — уже другой урок. Без этого
+            # ученик после одного года оставался слабее врага навсегда.
+            # Предел в четыре урока на жизнь общий (training21).
+            loss.lessons+=1
+            loss.tried.discard('train')
         scores=motives(x,loss,danger=danger,dependent=bool(ward),
-                       alone=not kin and not x.friends,poor=poor)
+                       alone=not kin and not x.friends,poor=poor,excused=excused)
         # Когда некого обвинить и некуда ехать, «смирился» не должно
         # получаться автоматически. Даже тихий человек может не справиться.
         # За каждый недостающий до перелома балл убираем один довод
@@ -336,7 +347,7 @@ class Grief:
         if not answer:
             return
         refs=because((loss.source,'loss'),(loss.evidence,'notice'),(turning,'turning_point'),
-                     (previous,'previous'),(proof,'change' if previous else 'notice'),
+                     (proof,'change' if previous else 'notice'),(previous,'previous'),
                      (blame if answer=='blame' else 0,'refusal'))
         n=self.record('grief_turn' if previous else 'grief',i,loss.suspect,loss.person,
                       why=answer,refs=refs,loss=loss.kind,source=loss.source,impact=loss.impact,
@@ -363,6 +374,9 @@ class Grief:
             self.grief_rest[i]=self.day+SEASON
             x.blocked=max(x.blocked,self.t+1)
             self.log[n].delta['until']=self.grief_rest[i]
+            # Придя в себя, человек решает заново: смириться, мстить,
+            # уехать. Сломаться второй раз от той же беды нельзя (tried).
+            self.schedule(SEASON+1,self.grieve,i,loss,n,n)
         elif answer=='leave':
             self.relocate(x,dest.id,'loss',n)
         elif answer=='blame':

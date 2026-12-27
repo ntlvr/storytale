@@ -88,6 +88,7 @@ class Things43:
         self.might43={}               # вещь -> сила 1..3
         self.buried43={}              # вещь -> место, где закопана
         self.copied=Counter()       # вещь -> сколько копий с неё заказали
+        self.surplus_day={}         # село -> когда в нём последний раз пропал излишек
         self.nosy={}                # (житель, вещь) -> уже решал, что с ней делать
         super().__init__(*a,**kw)
         folk=[x for x in self.p.values() if x.alive and not x.beast and self.adult(x)]
@@ -347,7 +348,12 @@ class Things43:
             # Одна лишняя порция ещё помещается на столе. За каждую
             # следующую теряется не более одной меры, холод сберегает её.
             excess=m-len(queue)-1
-            if excess>0 and loc not in self.chilled and self.stores[loc]:
+            # Портится раз в год. Когда терялось каждый сезон, восемь миров
+            # лишились 2737 мер, а роздано с общего стола было 519 порций:
+            # вещь, которая кормит, забирала у села впятеро больше.
+            if (excess>0 and loc not in self.chilled and self.stores[loc]
+                    and self.day-self.surplus_day.get(loc,-YEAR)>=YEAR):
+                self.surplus_day[loc]=self.day
                 loss=min(excess,self.stores[loc])
                 self.stores[loc]-=loss
                 self.record('food_spoiled',x.id,why=k,loc=loc,refs={n:'state'},lost=loss)

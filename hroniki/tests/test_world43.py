@@ -199,10 +199,18 @@ class Old(unittest.TestCase):
         self.assertFalse(w.unrelated(y,x))
 
 
+def start():
+    """Мир в первый день. Дьявол там жив наверняка: к двадцатому году его
+    в чьей-то истории могли и убить, и опыт над ним терял смысл."""
+    return world(43000001,1)
+
+
 class Devil(unittest.TestCase):
     def thief(self,w,money,wits,charm,voice=True):
         x,=free(w)
-        x.money,x.intellect,x.charm=money,wits,charm
+        x.spend(x.money)
+        x.receive(money)
+        x.intellect,x.charm=wits,charm
         if not voice:
             w.scars.setdefault(x.id,{})['voice']=1
         n=w.record('wound',w.devil.id,x.id,why='test')
@@ -211,16 +219,16 @@ class Devil(unittest.TestCase):
         return x,[e for e in w.log[n+1:] if e.kind in ('devil_wrath','devil_answer')][0]
 
     def test_talker_pays_half(self):
-        x,e=self.thief(lived(),400,9,90)
+        x,e=self.thief(start(),400,9,90)
         self.assertEqual((e.kind,e.why,x.money),('devil_answer','talked',200))
 
     def test_silent_or_foolish_is_punished(self):
         for args in ((400,2,20),(400,9,90,False)):
-            _,e=self.thief(lived(),*args)
+            _,e=self.thief(start(),*args)
             self.assertEqual(e.kind,'devil_wrath')
 
     def test_second_offence_is_death(self):
-        w=lived()
+        w=start()
         x,=free(w)
         w.crimes[x.id]=1
         n=w.record('wound',w.devil.id,x.id,why='test')

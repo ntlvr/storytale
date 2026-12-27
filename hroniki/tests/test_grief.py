@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from engine.runtime import SEASON, YEAR
-from modules.grief import Loss, threshold
+from modules.grief import Loss, motives, threshold
 from packs.fantasy.data.arts import craftable, fits, work_powers
 from packs.fantasy.data.craft_data import MATERIAL_PROPS
 from tests.bench import be, beast, chooses, world
@@ -67,6 +67,10 @@ class Food(unittest.TestCase):
         w.radiate()
         self.assertEqual(w.stores[0],3)
         self.assertTrue(any(e.kind=='food_spoiled' for e in w.log[1:]))
+        # Второй раз за тот же год излишек уже не портит запасы.
+        w.day+=SEASON
+        w.radiate()
+        self.assertEqual(w.stores[0],3)
 
     def test_meal_can_be_spoiled(self):
         w,x,y=self.w,self.x,self.y
@@ -178,11 +182,53 @@ class Responses(unittest.TestCase):
             self.assertEqual(x.skills[skill],before+1)
             self.assertEqual(x.money,money-w.d.JOB_PAY)
             self.assertNotIn(x.id,w.current)
+        with chooses(w,'avenge'):      # мог бы учиться и дальше, решил не ждать
             w.advance(YEAR+2)
         after=w.log[w.personal_losses[x.id,case].previous]
         self.assertEqual((after.kind,after.why),('grief_turn','avenge'))
         self.assertIn(x.school,after.refs)
         self.assertEqual(w.current[x.id].key,'avenge')
+
+    def test_several_lessons_then_revenge(self):
+        # Один урок редко уравнивает силы. Ученик вправе учиться дальше,
+        # но не больше четырёх раз за жизнь, и потом всё равно может выйти.
+        w,x=self.w,self.x
+        tutor=be(w,w.add(0,40,False),'guard',95)
+        tutor.skills[:2]=[25,25]
+        x.receive(1000)
+        with chooses(w,'train','avenge'):
+            case=self.death()
+            loss=None
+            with patch.object(w,'strength',side_effect=lambda z:99 if z is self.foe else 1):
+                w.advance(2)
+                self.assertEqual(w.training21[x.id],1)
+                for year in range(1,6):
+                    w.advance(year*(YEAR+2))
+                loss=w.personal_losses[x.id,case]
+        lessons=[e for e in w.log[1:] if e.kind=='grief_lesson' and e.a==x.id]
+        self.assertGreater(len(lessons),1)
+        self.assertLessEqual(len(lessons),4)
+        self.assertEqual(loss.lessons,len(lessons))
+        self.assertEqual(w.log[loss.previous].why,'avenge')
+
+    def test_preparation_and_excuse_change_motives(self):
+        x=self.x
+        loss=Loss(3,'killed',2,4,6,100)
+        case=dict(danger=True,dependent=False,alone=False,poor=False)
+        raw=motives(x,loss,**case)
+        self.assertLess(motives(x,loss,**case,excused=True)['blame'],raw['blame'])
+        loss.lessons=1
+        self.assertGreater(motives(x,loss,**case)['avenge'],raw['avenge'])
+
+    def test_broken_person_decides_again(self):
+        w,x=self.w,self.x
+        with chooses(w,'break_down','accept'):
+            case=self.death()
+            w.advance(SEASON+5)
+        last=w.log[w.personal_losses[x.id,case].previous]
+        self.assertEqual((last.kind,last.why),('grief_turn','accept'))
+        before=next(n for n,role in last.refs.items() if role=='previous')
+        self.assertEqual(w.log[before].why,'break_down')
 
     def test_care_changes_guardianship(self):
         w,x,y=self.w,self.x,self.y
@@ -268,3 +314,19 @@ class Responses(unittest.TestCase):
         with patch.object(w,'ban',side_effect=lambda i,k:1 if i==self.foe.id and k=='lie' else old(i,k)):
             self.death()
         self.assertNotIn('taboo',vars(self.foe))
+
+
+class Medicine(unittest.TestCase):
+    def test_old_epidemic_is_less_urgent(self):
+        """Мастер помнит мор двенадцать лет, но ценит запас всё меньше."""
+        w=world(5,1)
+        x=be(w,w.add(0,40,False),'healer',90)
+        w.outbreaks[x.home]=w.record('plague',0,loc=x.home,many=[x.id],why='illness',sick=1)
+        w.wards.pop(x.home,None)
+        lot=w.issue('horn',x,w.record('drop',x.id,why='harvest',material='horn',lot=1))
+        value=lambda:max((r[0] for r in w.orders_for(x,lot,('remedy',))),default=0)
+        fresh=value()
+        w.day+=6*YEAR
+        self.assertAlmostEqual(value(),fresh/2,delta=1)
+        w.day+=6*YEAR
+        self.assertEqual(value(),0)
