@@ -1,0 +1,6 @@
+tools/local/
+preview/tmp/
+preview/*.rgba
+preview/*.mp4
+preview/*.png
+*.love
