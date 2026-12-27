@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кэмпбелл · Чернила</title>
+<style>/* Экран ui.js. Графитовые чернила, красная метка текущей точки и тёплая
+   бумага. Текст книги остаётся обычным выделяемым текстом при любом масштабе. */
+:root{--paper:#f6f2e8;--ink:#182f39;--muted:#5e6a67;--rule:#cfcbbd;--red:#a63e28;--white:#fffcf4;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1120px,92%);background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button,input[type=number]{border:1px solid var(--rule);border-radius:6px;background:transparent;padding:9px 15px;font-weight:600}
+button{cursor:pointer;transition:background .15s}
+button:disabled{color:#746f65;cursor:default}
+button:hover:enabled,button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+button.on small,button:hover:enabled small{color:#e1e1d5}
+button:focus-visible,input:focus-visible{outline:3px solid #ce7648;outline-offset:3px}
+button.primary{background:var(--red);color:white;border:0;min-height:50px;padding-inline:24px}
+header,.bar,#tools,.logo,.actions,.row,.stat,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:2px solid var(--ink)}
+.logo{justify-content:start;font:bold 31px var(--serif);letter-spacing:-1px;gap:10px}
+.logo svg,.accent{color:var(--red)}
+small,.sub{font:normal 14px/1.45 "Segoe UI",Arial,sans-serif;display:block;color:var(--muted);letter-spacing:0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase;color:var(--red)}
+main{margin:28px auto 65px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.14}
+h1{font-size:clamp(32px,4vw,50px);letter-spacing:-1.2px}
+h2{font-size:28px}h3{font-size:21px}
+.top{margin-bottom:24px}
+.seed{display:flex;gap:12px;align-items:center;font-weight:600}
+input[type=number]{background:var(--white);width:148px}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:28px}
+.sheet,.panel,.stage{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--white)}
+.sheet{padding:26px 30px;display:flex;flex-direction:column;gap:14px}
+.sheet .primary{margin-top:auto}
+.stat{font-weight:600}
+output{color:var(--red);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--red);cursor:pointer;display:block;width:100%;margin:7px 0 1px}
+.scene{position:relative;isolation:isolate;color:var(--white);background:var(--ink);overflow:hidden}
+.land,.scene:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.cover:after,.battle:after{content:"";background:linear-gradient(90deg,#122832ed,#122832ab 37%,transparent 71%);z-index:-1}
+.cover{min-height:256px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px;gap:10px}
+.cover p{font:19px/1.42 var(--serif);max-width:55%;text-wrap:pretty}
+.cover h2{font-size:44px}
+.cover .kicker,.battle .kicker{color:#ffda94}
+.heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px}
+.heroes button{padding:12px 2px;font-size:14px}
+.heroes small{font-size:12px;margin-top:5px}
+.icon{display:block;width:33px;height:33px;margin:auto auto 6px}
+.info{margin:0 21px;padding:16px 0 18px;border-top:1px solid var(--rule)}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.moves div{font-size:15px;font-weight:600}
+.road{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:25px 0 30px}
+.step{position:relative;font-size:13px;text-align:center;color:var(--muted)}
+.step:before{content:"";position:absolute;top:16px;left:-50%;width:100%;border-top:1px dashed #a09d90;z-index:-1}
+.step:first-child:before{display:none}
+.step b{display:block;margin:0 auto 6px;border-radius:100%;line-height:32px;width:34px;background:var(--paper);border:1px solid #aaa99e}
+.done b{background:var(--ink);color:white}
+.current{color:var(--red);font-weight:bold}
+.current b{color:white;background:var(--red);box-shadow:0 0 0 4px #a63e2826;border-color:transparent}
+.battle{display:grid;grid-template-columns:1fr 1fr;gap:18%;padding:36px 6%;text-align:center;min-height:310px}
+.battle:after{background:linear-gradient(0deg,#102731 4%,#122832a1 65%,#12283224)}
+.battle .icon{width:68px;height:68px;padding:10px;border-radius:50%;background:var(--ink);color:#ffe3ac;border:2px solid #e6c893;margin-bottom:12px}
+.battle .rival .icon{background:#732f25}
+.battle small,.battle .sub{color:#faf1db}
+.hp{height:10px;background:#101c24;border-radius:3px;margin:12px 0 4px;overflow:hidden}
+.hp div{background:#92ceaf;height:100%;transition:width .18s}
+.rival .hp div{background:#ed9072}
+.hit{font-size:18px;font-weight:600;margin-top:10px;color:#ffdf9d}
+@media(prefers-reduced-motion:no-preference){.impact{animation:pop .25s}@keyframes pop{50%{transform:translateY(-4px);opacity:.65}}}
+#notes{padding:14px 20px;font-size:15px;text-align:center}
+.actions{margin:18px 0;justify-content:center;flex-wrap:wrap}
+#decide{text-align:center;margin:24px auto;max-width:800px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.options button{padding:16px 20px;background:var(--white);text-align:left}
+.options button:hover{background:var(--ink)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start}
+article{padding:40px clamp(22px,5vw,65px)}
+article h1{margin:10px 0 30px}
+.chapter{padding:22px 0;border-top:1px solid var(--rule)}
+.chapter p{margin-top:12px;font:20px/1.52 var(--serif)}
+.chapter button{border:0;padding:0;background:transparent!important;text-align:left;font:700 22px/1.22 var(--serif)}
+.chapter button:hover:enabled{color:var(--red)}
+aside{position:sticky;top:18px}
+.score{font:58px var(--serif)}
+.score span{font-size:24px;color:var(--muted)}
+aside p{padding-top:12px;border-top:1px solid var(--rule)}
+dialog{margin:auto;width:min(1280px,96%);max-height:90vh;border:0;padding:18px;color:var(--ink);background:var(--white);border-radius:10px}
+dialog::backdrop{background:#10232ccc}
+#ledger{overflow:auto;max-height:70vh;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+td,th{padding:7px 9px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{position:sticky;top:0;background:var(--ink);color:white}
+tr.mark{background:#ffe2b5}
+td a{color:var(--red)}
+@media(max-width:860px){
+ .grid,.book{grid-template-columns:1fr;gap:16px}
+ aside{position:static;grid-row:1}
+ .sheet{padding:20px}.step span{display:none}
+ .logo{font-size:25px}.logo small,#tools .kicker{display:none}
+ .battle{padding:24px 4%;gap:6%}.battle h2{font-size:22px}
+ .top{flex-wrap:wrap}.sheet{gap:11px}
+}
+@media(max-width:540px){
+ body{font-size:15px;width:94%}header{padding:12px 0}.logo svg{width:26px}
+ main{margin-top:16px}.cover{min-height:220px;padding:20px}.cover p{max-width:76%;font-size:17px}
+ .heroes{padding:6px;grid-template-columns:1fr 1fr}.heroes button{padding:6px}
+ .heroes .icon{width:22px;height:22px;float:left;margin:6px}
+ .options{grid-template-columns:1fr}.step b{width:26px;line-height:24px}.step:before{top:13px}
+ .road{margin:18px 0}.actions button,header button{padding:8px 10px}
+ .battle h2{font-size:18px}.hit{font-size:16px}
+ .actions,#tools{gap:6px}.sub,small{font-size:13px}
+ .bar{flex-wrap:wrap}#tools .sub{display:none}
+}
+/* На небольшом ноутбуке вся развилка и управление помещаются по высоте. */
+@media(min-width:861px) and (max-height:880px){
+ header{padding:10px 0}main{margin-top:16px}.road{margin:14px 0 16px}
+ .battle{min-height:235px;padding:18px 6%}.battle .icon{width:54px;height:54px}
+ #notes{padding:8px 12px}#decide,.actions{margin:12px auto}.options{margin-top:10px}
+ .options button{padding:10px 14px}.sheet{gap:10px}
+}
+</style>
+<body>
+<header><div class="logo"><svg viewBox="0 0 40 38" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 8q10-1 18 5 8-6 18-5v22q-9-1-18 4-9-5-18-4zM20 13v21M7 3q8 0 13 5 5-5 13-5"/></svg>Кэмпбелл <small>0.1</small></div><div id="tools"></div></header>
+<main id="main"></main>
+<dialog id="journal"><div class="bar"><h2>Журнал пути</h2><button id="close">Закрыть ×</button></div><div id="ledger"></div></dialog>
+<!-- Общий пейзаж сцены. Только векторные силуэты, без внешних файлов. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#fff" stroke-width=".55" opacity=".32"/></pattern>
+  <g id="fir"><path d="M0 0l-7 17 3-1-7 13 5-2-9 15 13-3v9h4v-9l13 3-9-15 5 2-7-13 3 1z"/></g>
+  <symbol id="land" viewBox="0 0 800 320">
+    <rect width="800" height="320" fill="#b1c6ba"/><circle cx="560" cy="128" r="86" fill="#ffdd97"/>
+    <path fill="#f8ebce" opacity=".7" d="M260 105l58-4 28-9 42 2 37 6 76 6zm288-43 50-5 28-9 49 7 51 7zm-97 84 73-7 61 7z"/>
+    <path fill="#93ada5" d="M0 162L174 78l95 62 62-28 35 22 56-23 141 62 118-85 119 61v171H0z"/>
+    <path fill="#688b86" d="M0 125l125-26 232 96 95-31 57 12 156-59 135 42v161H0z"/>
+    <path fill="#375c60" d="M0 183L111 96l104 63 173 66 108-31 54 3 85-48 36 4 129-65v232H0z"/>
+    <g fill="#233f48"><path d="M619 170v-36h15V95l-3-3 11-30 11 30-3 3v25h10V84l-3-3 13-40 12 40-3 3v33h12V98l8-19 9 19v58zM670 47V23l28 6-26 6v12z"/><path d="M800 131l-60-13-56 14-50 19-62 56-143 46 371 25z"/></g>
+    <path fill="#ffdd97" d="M641 99h3v8h-3zm29-10h3v8h-3zm0 16h3v8h-3zm30-2h2v6h-2z"/>
+    <path fill="#182f39" d="M0 122l138 63 174 29 139 62 185-62 164-56v162H0z"/>
+    <g fill="#182f39" id="trees"></g>
+    <path fill="#122832" d="M0 235l201 34 156-7 121 24 153-37 169-13v84H0z"/>
+    <path stroke="#243c43" stroke-width="2" fill="none" d="M466 76q8 0 11 5 3-7 11-9m3 17q6 0 8 3 2-5 7-6m4-30q6 0 8 4 1-5 9-7"/>
+    <rect width="800" height="320" fill="url(#hatch)" opacity=".24"/>
+  </symbol>
+</defs></svg>
+<script>/* Фэнтези. Числа и словарь для core.js, book.js и экрана. Ссылки между
+ * объектами — строковые ключи, в журнал ничего из прозы не копируем.
+ * Порядок массивов значим для повторов по зерну. Все герои здесь мужского рода.
+ * У героя attacks = обычный приём, два умения и суперудар. Коэффициент power
+ * прибавляется к базовому урону. guard поглощает ответ, leech лечит за попадание. */
+const fantasy = {
+  // Веса жанра. Вероятности — доли единицы, навыки на входе 1..100.
+  tuning: {
+    rare:.47, strange:.32, longer:[35,72], echo:.92,
+    recruit:.76, depth:40, teamHP:7, teamPower:.45,
+    peaceBase:.13, peace:.76, speech:.95, rough:25, vivid:70
+  },
+  skills:{creative:'Креативность',plot:'Сюжет',cast:'Персонажи',talk:'Диалоги',style:'Стиль'},
+  labels:{fork:'Развилка',meet:'Встреча',fight:'Бой',find:'Находка',duel:'Спор',event:'Событие',camp:'Привал',boss:'Финал'},
+  choices:{
+    fork:['Каким путём идти?','Через башню','Первый враг бьёт сильнее. Зато сверху виден тайный вход к боссу.','Через брод','Первый враг бьёт слабее. На привале придётся сушить одежду вместо долгого сна.'],
+    meet:['Взять с собой?','Вместе','Спутники помогают в бою. Против группы враги зовут подкрепление.','В одиночку','Враги слабее, но прикрыть спину будет некому.'],
+    duel:['Как пройти дальше?','Договориться','Если не выйдет, враг ударит первым.','Вступить в бой','Перехватить инициативу и нанести усиленный удар.']
+  },
+  heroes:{
+    knight:{name:'Эдвин',role:'Рыцарь',unlock:1,hp:118,boss:'salt',title:'Соль на ладонях',
+      goal:'вернуть сестре человеческий облик',hook:'Соляной князь превратил его сестру в статую.',
+      lead:'За столом для неё по привычке ставили тарелку.',
+      win:'Дома сестра уже сметала с колен белые крупинки.',fail:'Сестра так и осталась соляной статуей.',
+      tactic:'Держит удар за щитом',peace:'Клятва',offer:'Эдвин поклялся убрать меч',quote:'Даю слово, я первым уберу оружие.',
+      moves:[['Меч','мечом',0],['Щит','краем щита',-1,5],['Выпад','остриём меча',3],['Рассвет','мечом со всего размаха',10,4]]},
+    mage:{name:'Мирон',role:'Некромант',unlock:30,hp:101,boss:'bell',title:'Голос под землёй',
+      goal:'вернуть мёртвым право говорить',hook:'Звонарь зашил покойникам рты.',
+      lead:'Всю жизнь Мирон засыпал под шёпот кладбища, а тут вдруг стало тихо.',
+      win:'Под землёй заговорили, и первым делом кто-то потребовал тишины.',fail:'Могилы остались немы.',
+      tactic:'Крадёт силы у противника',peace:'Гадание на костях',offer:'Мирон предложил погадать на костях',quote:'Хочешь узнать, как долго тебе жить?',
+      moves:[['Посох','посохом',0],['Голод','заклятием голода',0,0,4],['Озноб','могильным холодом',2,2],['Жатва','чёрной косой',9,0,7]]},
+    wyrm:{name:'Искр',role:'Дракон',unlock:60,hp:126,boss:'hunter',title:'Последняя скорлупа',
+      goal:'забрать из замка своё яйцо',hook:'Ловчий украл его прямо из гнезда.',
+      lead:'Искр обшарил гнездо до последней соломинки.',
+      win:'Искр унёс яйцо домой, и в полёте изнутри постучали.',fail:'Яйцо осталось у Ловчего.',
+      tactic:'Выжигает защиту огнём',peace:'Сделка',offer:'Искр предложил развести костёр без огнива',quote:'Тебе огонь, мне дорогу.',
+      moves:[['Когти','когтями',0],['Хвост','хвостом',2,1],['Пламя','струёй огня',3,0,0,1],['Пожар','огненным вихрем',14,0,0,1]]},
+    lord:{name:'Северин',role:'Тёмный лорд',unlock:85,hp:111,boss:'saint',title:'Час без солнца',
+      goal:'вернуть ночь в своё королевство',hook:'Святой Арден приковал солнце к небу.',
+      lead:'Северин уже забыл, как выглядит его королевство при луне.',
+      win:'Впервые за долгие годы в окнах зажглись свечи.',fail:'Ночь в королевство так и не пришла.',
+      tactic:'Бьёт сильнее на краю гибели',peace:'Помилование',offer:'Северин пообещал помилование',quote:'Пропусти меня, и я забуду об этой встрече.',
+      moves:[['Клинок','клинком',0],['Тень','живой тенью',0,4],['Расплата','проклятием',2,0,0,0,6],['Затмение','волной тьмы',9,3,0,0,13]]}
+  },
+  // Имя, родительный, винительный, название удара, поведение, поправки к здоровью и силе.
+  // Три последовательных группы редкости. В ядре нет индексов отдельных существ.
+  foes:[
+    [['гоблин','гоблина','гоблина','Рогатка','burst',-6,0],
+     ['разбойник','разбойника','разбойника','Кистень','rob',0,0],
+     ['волк','волка','волка','Клыки','rush',-3,0],
+     ['копейщик','копейщика','копейщика','Копьё','guard',1,0],
+     ['болотный тролль','болотного тролля','болотного тролля','Дубина','regen',4,-1],
+     ['скелет','скелета','скелета','Сабля','rise',-7,0]],
+    [['оборотень','оборотня','оборотня','Укус','drain',0,0],
+     ['ведьмак','ведьмака','ведьмака','Сглаз','curse',2,0],
+     ['каменный бык','каменного быка','каменного быка','Разбег','charge',4,0],
+     ['лесной великан','лесного великана','лесного великана','Валун','slow',8,0],
+     ['стеклянный страж','стеклянного стража','стеклянного стража','Осколки','mirror',-4,1],
+     ['костяной паук','костяного паука','костяного паука','Яд','poison',-3,0]],
+    [['пожиратель имён','пожирателя имён','пожирателя имён','Забвение','silence',3,0],
+     ['ходячий колокол','ходячего колокола','ходячий колокол','Набат','ring',7,0],
+     ['двойник из лужи','двойника из лужи','двойника из лужи','Отражение','copy',0,0],
+     ['король мотыльков','короля мотыльков','короля мотыльков','Пыльца','swarm',-2,1]]
+  ],
+  bosses:{salt:['Соляной князь','Соляного князя','Соляного князя','Соляной град','guard',4,0],
+    bell:['Звонарь','Звонаря','Звонаря','Гул','silence',0,0],
+    hunter:['Ловчий','Ловчего','Ловчего','Гарпун','charge',1,0],
+    saint:['Святой Арден','Святого Ардена','Святого Ардена','Луч','drain',-3,0]},
+  // У помощника есть собственное действие, причина присоединиться и реплика.
+  // Все фразы построены так, чтобы работали и с отказом, и со вторым попутчиком.
+  friends:{
+    doc:['Рада','heal','дала путнику целебный отвар','Рада искала пропавшего лекаря','Дай посмотреть, где болит.'],
+    thief:['Ян','steal','отвлёк врага свистом','Ян бежал от сборщиков долгов','Эй, я здесь!'],
+    guard:['Вера','cover','прикрыла его щитом','Вера хотела снова попасть в стражу','Держись за мной!'],
+    monk:['Тихон','save','вернул его к жизни','Тихон дал обет спасти хоть одну жизнь','Рано тебе на тот свет.'],
+    scout:['Лис','aim','показал, куда бить','Лис искал дорогу в родную деревню','Чуть левее!'],
+    bard:['Нея','chant','затянула боевую песню','Нея собирала песни для слепого отца','В такт, давай в такт!']
+  },
+  // Название, эффект, величина, короткая фраза об использовании.
+  items:[
+    [['Кожаный пояс','block',2,'смягчил удар'],['Медная игла','heal',10,'помогла восстановить силы'],['Точильный камень','power',3,'прибавил удару силы'],['Заячья лапка','dodge',2,'отвела удар'],['Мятный настой','heal',13,'вернул силы'],['Шип','thorn',4,'впился во врага']],
+    [['Кольцо льда','block',4,'погасило удар'],['Серебряная нить','heal',18,'вернула силы'],['Живая стрела','thorn',7,'нашла цель'],['Печать бури','power',5,'усилила удар'],['Плащ из тумана','dodge',1,'скрыл его от удара']],
+    [['Вчерашний снег','heal',24,'вернул силы'],['Зуб луны','power',8,'добавил удару силы'],['Чужая тень','dodge',0,'приняла удар'],['Сердце горы','block',5,'смягчило удар']]
+  ],
+  // Случайные встречи выбираются без возвращения. Текст описывает только
+  // сам факт, изменение HP, заряда или силы следующего боя видно в журнале.
+  events:[
+    ['Родник','находит родник','Из-под камня била холодная вода. {h} напился и умылся.','heal',11],
+    ['Капкан','попадает в капкан','Под листьями щёлкнул капкан. {h} с трудом разжал зубцы.','hurt',9],
+    ['Пекарня','получает хлеб','Вдова пекаря вынесла на крыльцо горячий хлеб. {h} съел всё до крошки.','heal',15],
+    ['Сон','видит вещий сон','Во сне {h} увидел, откуда ждать следующего удара.','armor',4],
+    ['Мельница','помогает мельнику','{h} до темноты вытаскивал мельника из-под колеса. Сил почти не осталось.','weaken',2],
+    ['Буря','попадает под град','Град пробил крышу сарая, где прятался {h}. От каждой градины остался синяк.','hurt',7],
+    ['Кузница','учится у кузнеца','{h} заглянул в кузницу. Кузнец показал, как вложить в удар весь вес.','power',2],
+    ['Пчёлы','тревожит улей','{h} задел дикий улей. От пчёл удалось отбиться только в реке.','hurt',6],
+    ['Слепой учитель','берёт урок','Слепой старик научил путника слышать замах.','armor',3],
+    ['Яблоня','собирает яблоки','За оградой нашлись спелые яблоки. {h} ел их прямо с веток.','heal',9],
+    ['Переправа','тащит паром','Паром застрял на мели. {h} дотянул его до берега и выбился из сил.','weaken',1],
+    ['Пари','выигрывает пари','{h} расколол валун на спор. Теперь он знал, с какой силой может бить.','power',3]
+  ],
+  wounds:[['рана в боку','бок снова заболел'],['ушиб плеча','плечо снова заныло'],['глубокий порез','порез снова открылся']],
+  results:{easy:'Легко',normal:'Обычная победа',close:'Еле выжил',saved:'Спас спутник',peace:'Решили миром',fled:'Сбежал',dead:'Погиб'},
+  actions:{start:'Цель',choose:'Решение',join:'В отряде',pass:'Отказ',find:'Находка',enter:'Противник',strike:'Атака',hurt:'Ранение',help:'Помощь',use:'Вещь',lost:'Потеря',return:'Возвращение',rest:'Привал',event:'Событие',effect:'Последствие',deal:'Переговоры',end:'Итог',finish:'Финал'}
+};
+// Делаем справочник один раз. Порядок внутри группы определяет ключ, например f1_2.
+fantasy.enemies={...fantasy.bosses};
+fantasy.gear={};
+for (const [groups,dict,prefix] of [[fantasy.foes,fantasy.enemies,'f'],[fantasy.items,fantasy.gear,'i']])
+  groups.forEach((group,tier)=>group.forEach((row,i)=>dict[prefix+tier+'_'+i]=row));
+if(typeof module!=='undefined') module.exports=fantasy;
+
+/* Подписи механик для ui.js и детали находок для prose.js.
+ * Ключи совпадают со словарём пакета. Описание не обещает срабатывания:
+ * например, снадобье пригодится лишь при нехватке здоровья. */
+(()=>{
+const p=typeof module==='undefined'?fantasy:require('./pack');
+p.effects={road:'Дорога',shortcut:'Тайный вход',ache:'Старая рана',rise:'Снова на ногах',armor:'Защита',power:'Сила',weaken:'Усталость',heal:'Лечение',hurt:'Урон'};
+p.traits={burst:'Сильный удар через три обычных',rob:'Крадёт находку',rush:'Набрасывается с ходу',guard:'Блокирует часть ударов',regen:'Затягивает раны',rise:'Встаёт после смертельного удара',drain:'Вытягивает силы',curse:'Ослабляет затяжным боем',charge:'Копит силу для удара',slow:'Бьёт редко и сильно',mirror:'Отвечает на умения',poison:'Яд крепнет со временем',silence:'Глушит второе умение',ring:'Удар нарастает волнами',copy:'Копирует силу удара',swarm:'Зовёт стаю в конце боя'};
+p.finds={
+ i0_0:'На ветке висел кожаный пояс с толстой пряжкой.',
+ i0_1:'В подушечке для булавок торчала медная игла.',
+ i0_2:'У старого горна уцелел точильный камень.',
+ i0_3:'На развилке кто-то обронил заячью лапку.',
+ i0_4:'От фляги пахло мятой, на дне ещё плескался настой.',
+ i0_5:'В пыли блеснул железный шип с зазубриной.',
+ i1_0:'Из лужи удалось выудить кольцо льда.',
+ i1_1:'В пустой шкатулке за подкладку зацепилась серебряная нить.',
+ i1_2:'В колчане дрожала живая стрела.',
+ i1_3:'На клочке пергамента сохранилась печать бури.',
+ i1_4:'На плечи лёг невесомый плащ из тумана.',
+ i2_0:'В жестяной банке чудом сохранился вчерашний снег.',
+ i2_1:'На тропинку с неба упал зуб луны.',
+ i2_2:'От стены отделилась чужая тень и увязалась следом.',
+ i2_3:'Среди щебня билось сердце горы.'
+};
+p.findUse={block:'Смягчает нечётные удары',heal:'Возвращает силы один раз',dodge:'Иногда отводит удар',power:'Усиливает каждый четвёртый удар',thorn:'Усиливает второй удар'};
+if(typeof module!=='undefined')module.exports=p;
+})();
+
+/* Голос фэнтези. book.make передаёт журнал, свёртки и функцию выбора
+ * неиспользованного варианта. Словарь хранит готовые падежи вместо попытки
+ * угадать окончание. h — имя, n — враг, g — родительный, a — винительный,
+ * w — творительный последнего удара, f — имя спасителя.
+ * Для другого жанра заменяются обе части пакета, движок не меняется. */
+(()=>{
+const p=typeof module==='undefined'?fantasy:require('./details');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+p.lines={
+  easy:['{h} без труда сразил {a} {w}.','{n} мало чем помешал путнику.','{h} легко одолел {a}.','{n} почти не задержал путника.','{h} расправился с врагом играючи.','Сил на эту победу ушло совсем немного.'],
+  normal:['{h} сразил {a} {w}.','{n} держался до последнего и всё же пал.','Всё решилось, когда {h} ударил {w}.','{h} одолел {a}, хотя тот изрядно потрепал его.','{h} добил {a} {w}.','За победу пришлось попотеть.'],
+  close:['Последним усилием {h} сразил {a}.','{h} победил, но сам едва уцелел.','{n} пал, а у победителя едва хватало сил дышать.','До гибели оставался шаг, когда {h} добил врага {w}.','Ещё чуть-чуть, и эта победа стоила бы ему жизни.','{h} еле выжил, но всё-таки одолел {a}.'],
+  saved:['Вернувшись к жизни, {h} сразил {a}.','Без помощи спутника {h} погиб бы в этой схватке.','{h} вернулся с того света и добил врага {w}.','{n} уже нанёс смертельный удар, но победа досталась путнику.','{h} выжил только благодаря спутнику и победил.','Враг пал от удара {w}, а могло быть наоборот.'],
+  peace:['{n} принял предложение и посторонился.','На том и договорились, обошлось без драки.','{n} пропустил путника без боя.','Слова подействовали, и дорога была свободна.','{h} прошёл дальше, так и не вступив в бой.','{n} согласился на мир.'],
+  fled:['{h} спасся бегством.','Уцелеть удалось только благодаря бегству.','{h} бросился наутёк.','{h} отступил, пока ещё были силы бежать.','В этот раз пришлось бежать.','{h} оставил поле боя врагу.'],
+  dead:['{n} нанёс смертельный удар.','{h} погиб в этой схватке.','{h} не пережил последнего удара.','Последнее слово осталось за врагом, и {h} пал.','{n} оборвал его жизнь.','Здесь {h} встретил свою смерть.']
+};
+// Рецензия не участвует в расчёте. Показываем две причины и одну самую
+// заметную связь или повтор, даже когда автор пишет нарочно безграмотно.
+p.review=x=>[
+  !x.boss?'Путь оборвался до встречи с главным врагом.':
+    !x.win?'Герой погиб у самой цели.':x.final>.77?'В финале пришлось отдать почти все силы.':'После финальной схватки у героя остались силы.',
+  x.peak<.55?'За героя почти не пришлось волноваться.':
+    x.swing>.34?'После передышки опасность чувствуется острее.':'Бои шли в похожем темпе, напряжению некуда было расти.',
+  x.repeated?'Знакомые противники повторялись.':x.echo?'Мирная сделка принесла помощь в финале.':
+    x.rescue?'Спутник спас герою жизнь.':x.loss?'В бою герой лишился находки.':x.pain?'Старая рана напомнила о себе в бою.':'На пути встречались разные противники.'
+];
+// У каждой фразы есть роль и номера её свидетельств. Эти номера использует
+// журнал на экране и независимая проверка в check.js. Числа в текст не выводим.
+p.compose=(log,battles,variant)=>{
+  const first=log[0], last=log.at(-1), h=p.heroes[first.actor], name=h.name;
+  const low=first.skills.style<=p.tuning.rough, high=first.skills.style>=p.tuning.vivid;
+  const chapters=[], seen=new Map(), shown=new Set();
+  const one=action=>log.find(e=>e.action===action);
+  const line=(kind,text,...events)=>({kind,text,refs:events.map(e=>e.id)});
+  const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+  function add(topic,title,source,...lines){
+    const number=roman[chapters.length];
+    chapters.push({topic,title:'Глава '+number+', в которой '+title,source:source.id,lines});
+  }
+  const role=h.role.toLowerCase();
+  add('Цель',name+' отправляется в путь',first,
+    line('goal',(low?'НУ КАРОЧ, жил был '+role+' '+name+', он хотел ':h.role+' '+name+' хотел ')+h.goal+'.',first),
+    ...high?[line('lead',h.lead,first)]:[],
+    line('boss',h.hook,first));
+  const road=one('choose'), join=log.filter(e=>e.action==='join'), pass=one('pass');
+  const routeLine=line('road',road.value?
+    (high?'Вода за спиной смыла следы, зато одежда промокла насквозь.':name+' перешёл реку вброд, чтобы скрыть следы.'):
+    (high?'С башни весь замок был как на ладони, даже потайная дверь.':name+' поднялся на башню и заметил потайной вход в замок.'),road);
+  const meet=pass?[line('pass',p.friends[pass.actor][0]+' просит взять себя в дорогу, но '+name+' решает идти один.',pass)]:
+    join.map((e,i)=>{
+      const [who,,,motive]=p.friends[e.actor];
+      const intro=i?'К ним присоединяется ':'С ним в путь отправляется ';
+      return line('join',e.deep?motive+(i?' и тоже вызвал':' и вызвал')+(['doc','guard','bard'].includes(e.actor)?'ась':'ся')+' идти вместе.':intro+who+'.',e);
+    });
+  // Если путь оборвался во втором бою, не склеиваем знакомство и дорогу.
+  // Иначе после сжатия останется всего пять глав.
+  const short=last.node<=6;
+  if(short)add('Дорога',name+(road.value?' переходит реку':' поднимается на башню'),road,routeLine);
+  add('Выбор',name+(pass?' отказывается от компании':' находит компанию'),pass||join[0],...short?[]:[routeLine],...meet);
+  // Держим порядок точек. Короткую победу без потерь присоединяем к соседней
+  // сцене. Факт находки всегда появляется до первой фразы об использовании.
+  let compact=null;
+  for(const e of log){
+    if(e.action==='find'){
+      add('Находка',name+' замечает кое-что полезное',e,...compact?[compact]:[],
+        line('find',p.finds[e.tool],e));
+      compact=null;
+    }
+    if(e.action==='event'){
+      const [,title,body]=p.events[e.index];
+      add(p.events[e.index][0],name+' '+title,e,line('event',body.replaceAll('{h}',name),e));
+    }
+    if(e.action==='rest'){
+      add('Привал',name+' делает привал',e,...compact?[compact]:[],
+        line('rest',e.short?'После брода пришлось сушить одежду, на сон осталось совсем мало времени.':
+          high?'До замка оставалось совсем немного, и '+name+' позволил себе выспаться.':name+' выспался перед последним боем.',e,road));
+      compact=null;
+    }
+    if(e.action!=='end')continue;
+    const b=battles.find(x=>x.end===e), {result,enemy,rows}=b;
+    const [n,g,a]=p.enemies[enemy];
+    const prior=seen.get(enemy)||0;
+    seen.set(enemy,prior+1);
+    const lookup=action=>rows.find(x=>x.action===action);
+    const deal=lookup('deal'), back=lookup('return'), help=lookup('help'), use=lookup('use');
+    const ache=rows.find(x=>x.type==='ache'), shortcut=rows.find(x=>x.type==='shortcut');
+    const save=rows.find(x=>x.special==='save');
+    const final=e.id===last.id-1;
+    const values={n,g,a,h:name,w:b.finisher?.actor===first.actor?h.moves[b.finisher.tool][1]:'',
+      f:save?p.friends[save.actor][0]:''};
+    const index=variant(result);
+    let text=cap(p.lines[result][index].replace(/\{(.)\}/g,(_,key)=>values[key]));
+    if(high){
+      // Для рассказчика точка опоры — реальный участник или последний приём.
+      // Меняем один из шести вариантов. Мешок остаётся без повторов.
+      const voice={easy:'Для победы над таким врагом и стараться особо не пришлось.',
+        normal:name+' ударил '+values.w+', и на этом спор о том, кто сильнее, закончился.',
+        saved:'Смерть уже тянулась за добычей, а '+name+' взял да и победил.',
+        peace:'Судите сами, стоило ли браться за оружие, если хватило нескольких слов.',
+        close:'Победил '+name+', хотя по нему этого сразу и не скажешь.',
+        fled:'Бежал, да ещё как, лишь бы спастись.',
+        dead:'Вот и всё, здесь '+name+' погиб.'};
+      if(index===0)text=voice[result];
+    }
+    if(low)text=({easy:'Изи ваще, ',normal:'Вопщем, ',dead:'И тут капец, ',peace:'Ну кароч, ',close:'Еле еле, ',saved:'Вот ето да, ',fled:'И значет, '})[result]+text;
+    const outcome=line('result',text,e,...b.finisher?[b.finisher]:[],...save?[save]:[]);
+    outcome.variant=index;
+    let title={easy:name+' легко побеждает '+a,normal:name+' встречает '+a,
+      close:name+' едва не погибает в бою против '+g,peace:n+' уступает дорогу',
+      saved:name+' выживает в бою против '+g,fled:name+' спасается бегством от '+g,
+      dead:n+' наносит последний удар'}[result];
+    if(prior)title=(prior===1?'снова появляется ':'уже в который раз встречается ')+n;
+    // В короткой свёртке нужен сам противник, даже если выбранная строка
+    // исхода упоминает лишь победу. Повторы считаем по уже прочитанным боям.
+    if(result==='easy'&&!short&&!final&&!deal&&!b.wound&&!b.loss&&!ache&&!lookup('choose')){
+      compact=line('brief',(prior>1?'И опять '+n+' — лёгкая победа.':prior?
+        'Ещё один лёгкий бой против '+g+'.':name+' без труда одолел '+a+' и пошёл дальше.'),e);
+      continue;
+    }
+    const before=[], after=[];
+    if(deal){
+      const offer=deal.quote?'«'+h.quote.replace(/\.$/,'')+'»':h.offer;
+      before.push(line('deal',deal.ok?offer+(deal.quote&&h.quote.endsWith('?')?'':'.'):offer+' — в ответ последовал удар.',deal));
+    }
+    if(save)before.push(line('save',values.f+(result==='dead'?' сумел вернуть путника к жизни, но ненадолго.':' вернул путника к жизни.'),save,log[save.cause-1]));
+    if(back)before.push(line('return',cap(p.enemies[back.actor][0])+', с которым '+name+' договорился в пути, вернулся и ударил первым.',back,log[back.cause-1]));
+    // Напоминаем о сделанном выборе, когда за отказ от переговоров
+    // действительно начислен усиленный первый удар.
+    const challenge=lookup('choose');
+    if(challenge?.value===1)before.push(line('challenge',name+' не стал торговаться и ударил первым.',challenge,lookup('strike')));
+    if(b.wound)after.push(line('wound',['В боку осталась рана.','Плечо распухло от ушиба.','После боя остался глубокий порез.'][b.wound.kind],b.wound));
+    if(ache&&!shown.has('ache')){
+      before.push(line('ache',cap(p.wounds[ache.wound][1])+', и удар вышел слабее.',ache,log[ache.cause-1]));
+    }
+    if(b.loss){
+      const origin=log[b.loss.cause-1], item=p.gear[b.loss.tool];
+      before.push(line('lost',origin.action==='use'?item[0]+' '+item[3]+', но на этом волшебство кончилось.':
+        'В суматохе пропала находка — «'+item[0]+'».',b.loss,origin));
+    }
+    if(help&&!save&&!shown.has(help.actor)){
+      const [who,,action,,quote]=p.friends[help.actor];
+      before.push(line('help',help.quote?
+        '«'+quote.replace(/\.$/,'')+'» — '+who+' '+action+'.':who+' '+action+'.',help,log[help.cause-1]));
+    }
+    if(use&&!b.loss&&!shown.has('use')){
+      const gear=p.gear[use.tool];
+      before.push(line('use',gear[0]+' '+gear[3]+'.',use,log[use.cause-1]));
+    }
+    if(shortcut)before.push(line('shortcut','Потайная дверь, замеченная с башни, позволила ударить из засады.',shortcut,road));
+    // Сохраняем место для развязки, важную рану называем до будущей боли.
+    // В обычной сцене помещаются исход и две детали. Смерть всегда последняя.
+    const ending=final?[line('finish',last.won?h.win:h.fail,last)]:[];
+    const tail=final?[]:after;
+    // При нескольких деталях спасение важнее неудавшихся переговоров.
+    if(save)before.unshift(before.splice(before.findIndex(x=>x.kind==='save'),1)[0]);
+    const selected=before.slice(0,2-ending.length-tail.length);
+    for(const d of selected)shown.add(d.kind==='help'?log[d.refs[0]-1].actor:d.kind);
+    add(p.results[result],title,e,...selected,outcome,...tail,...ending);
+  }
+  // Крайний случай — смерть в самой первой схватке. В обычной книге
+  // вызов и первый удар входят в свёртку, здесь раскрываем их отдельно.
+  if(chapters.length<6){
+    const end=chapters.pop(), b=battles[0], blow=b.rows.find(x=>x.action==='strike');
+    add('Встреча',name+' встречает '+p.enemies[b.enemy][2],b.start,
+      line('encounter',cap(p.enemies[b.enemy][0])+' преградил дорогу.',b.start));
+    add('Первый удар',name+' начинает бой',blow,
+      line('opening',name+' ударил '+h.moves[blow.tool][1]+'.',blow));
+    end.title=end.title.replace(/^Глава [IVX]+/,'Глава '+roman[chapters.length]);
+    chapters.push(end);
+  }
+  return chapters;
+};
+if(typeof module!=='undefined')module.exports=p;
+})();
+
+/* Ядро без DOM, часов и текста. ui.js и check.js передают пакет p, паспорт
+ * {seed,hero,skills} и уже принятые решения (0 или 1). run возвращает новый
+ * журнал до следующего вопроса либо до конца. Пересчёт короткого префикса
+ * дешевле хранения снимков и даёт один путь исполнения для браузера и тестов.
+ * В Lua достаточно целых по модулю 2^32 и сдвигов без знака. */
+const engine=(()=>{
+  // Mulberry32. Разные потоки для дороги, боя, речи и книги. Дополнительная
+  // реплика не должна сдвинуть следующий бросок урона.
+  function random(seed,stream=0){
+    let state=(seed+Math.imul(stream,0x9e3779b9))>>>0;
+    return ()=>{
+      let x=state=(state+0x6D2B79F5)>>>0;
+      x=Math.imul(x^(x>>>15),x|1);
+      x^=x+Math.imul(x^(x>>>7),x|61);
+      return ((x^(x>>>14))>>>0)/4294967296;
+    };
+  }
+  const pick=(array,rng)=>array[Math.floor(rng()*array.length)];
+  const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+  function run(p,{seed,hero,skills:s},answers=[]){
+    const h=p.heroes[hero], t=p.tuning;
+    if(!Number.isInteger(seed)||seed<0||seed>4294967295||!h||
+       Object.keys(p.skills).some(k=>!Number.isInteger(s[k])||s[k]<1||s[k]>100)||
+       h.unlock>s.creative) throw Error('input');
+    const route=['fork','meet','fight','find','duel','event','camp','boss'];
+    if(s.plot>=t.longer[0])route.splice(6,0,'fight');
+    if(s.plot>=t.longer[1])route.splice(4,0,'event');
+    const road=random(seed,1), speech=random(seed,2), social=random(seed,3);
+    const log=[], party=[], events=p.events.map((_,i)=>i);
+    let hp=h.hp, enemyHp=null, node=0, tick=0, answered=0, pending=null;
+    let path, item, wound, truce, buff, rescued=false, fled=false, won=false;
+    // Каждая запись — состояние ПОСЛЕ действия. hp всегда здоровье героя,
+    // after — здоровье цели, если она участвует в бою. Причина указывает назад,
+    // для отложенных эффектов прямо на решение, получение вещи или старую рану.
+    function emit(action,extra={}){
+      const e={id:log.length+1,node,tick,actor:hero,action,target:null,tool:null,
+        damage:0,heal:0,wound:wound?.kind??null,helper:null,cause:log.length||null,...extra,
+        hp,enemyHp};
+      e.after=e.target===hero?hp:e.target&&p.enemies[e.target]?enemyHp:null;
+      log.push(e);
+      return e;
+    }
+    // Остановиться до выбора. Экран видит кандидата и шанс мира до нажатия.
+    function ask(type,data={}){
+      const value=answers[answered];
+      if(value===undefined){pending={type,node,...data};return null}
+      if(value!==0&&value!==1)throw Error('answer');
+      answered++;
+      return emit('choose',{type,value,...data});
+    }
+    // Отдельный бросок редкости и равномерный выбор внутри ступени.
+    function draw(groups,prefix){
+      const roll=road(), k=s.creative/100;
+      const tier=roll<t.strange*k*k?2:roll<t.strange*k*k+t.rare*k?1:0;
+      return prefix+tier+'_'+Math.floor(road()*groups[tier].length);
+    }
+    function recover(n){
+      const old=hp;
+      hp=Math.min(h.hp,hp+n);
+      return hp-old;
+    }
+    function lose(cause){
+      if(!item)return;
+      emit('lost',{tool:item.tool,cause,origin:item.id});
+      item=null;
+    }
+    // Один бой. 61..88 здоровья на ~7 урона, финал длиннее. Обмен за
+    // такт, каждый удар отдельно. До 20 тактов, затем решающий удар героя.
+    function fight(id,kind){
+      const boss=kind==='boss', first=node===3, rng=random(seed,10+node);
+      const [,,,,mode,life,power]=p.enemies[id];
+      const roll=n=>Math.floor(rng()*n);
+      const max=(boss?89:68)+roll(13)+life+t.teamHP*party.length;
+      enemyHp=max;
+      // Четверть обычных противников слабее, четверть сильнее. Босс получает 0..2.
+      const strength=boss?roll(3):pick([-1,0,0,1],rng);
+      const enter=emit('enter',{actor:id,target:hero,max,strength,team:party.length});
+      let open=0, threat=0, shield=0, bonus=0, ambush=false;
+      if(kind==='duel'){
+        const chance=Math.round(100*t.peaceBase+s.talk*t.peace);
+        const choice=ask('duel',{enemy:id,chance});
+        if(!choice)return;
+        if(choice.value===0){
+          const ok=road()*100<chance;
+          const deal=emit('deal',{target:id,ok,quote:speech()<s.talk*t.speech/100,cause:choice.id});
+          if(ok){
+            truce=deal;
+            emit('end',{target:id,result:'peace',cause:deal.id});
+            return;
+          }
+          ambush=true;
+        }else open=6;
+      }
+      // Башня добавляет опасность в начале, зато даёт удар из засады в финале.
+      // Брод экономит здоровье в начале и сокращает отдых перед финалом.
+      if(first){
+        threat=path.value===0?1:-1;
+        emit('effect',{type:'road',amount:threat,cause:path.id});
+      }
+      if(boss&&path.value===0){
+        open+=14;
+        emit('effect',{type:'shortcut',amount:14,cause:path.id});
+      }
+      if(boss&&truce&&road()<s.plot*t.echo/100){
+        // Тот же участник переговоров, даже если дальше встречался такой же тип.
+        enemyHp-=16;
+        emit('return',{actor:truce.target,helper:truce.target,target:id,damage:16,cause:truce.id});
+      }
+      if(buff){
+        if(buff.effect==='armor')shield=buff.amount;
+        else bonus=buff.effect==='power'?buff.amount:-buff.amount;
+        emit('effect',{type:buff.effect,amount:buff.amount,cause:buff.id});
+        buff=null;
+      }
+      const old=wound;
+      let saved=null, lastHit=null, risen=false, drain=0;
+      const used=new Set();
+      // Помощь и речь фиксируются в момент действия. Спасение отличается от
+      // обычной помощи: оно возможно только при смертельном входящем уроне.
+      function help(member,special,amount){
+        used.add(member.actor);
+        return emit('help',{actor:member.actor,target:hero,helper:member.actor,cause:member.id,
+          heal:['heal','save','chant'].includes(special)?amount:0,
+          special,amount,quote:speech()<s.talk*t.speech/100});
+      }
+      function use(effect,amount){
+        return emit('use',{tool:item.tool,cause:item.id,effect,amount,target:hero,heal:effect==='heal'?amount:0});
+      }
+      for(tick=1;tick<=20&&hp&&enemyHp;){
+        // У первой способности период 3, у второй 4, суперудар на 9 и 18.
+        let slot=tick%9===0?3:tick%4===0?2:tick%3===0?1:0;
+        if(mode==='silence'&&slot===2)slot=0;
+        const [, ,extra,guard=0,leech=0,pierce=0,rage=0]=h.moves[slot];
+        let hit=4+roll(5)+extra+(hp<h.hp*.4?rage:0)+(tick===1?open:0);
+        if(tick<=4)hit+=bonus;
+        if(old&&tick===2){
+          hit-=3;
+          emit('effect',{type:'ache',amount:3,cause:old.id});
+        }
+        if(mode==='guard'&&!pierce&&tick%3===1)hit-=3;
+        if(mode==='curse'&&tick>5)hit-=2;
+        // Разные точки вмешательства. Два спутника не вытесняют друг друга.
+        let cover=0;
+        for(const m of party){
+          if(used.has(m.actor))continue;
+          const role=p.friends[m.actor][1];
+          if(role==='heal'&&hp<h.hp*.78)help(m,role,recover(10));
+          if(role==='cover'&&tick===2){cover=8;help(m,role,8)}
+          if(role==='steal'&&tick===3){hit+=8;help(m,role,8)}
+          if(role==='aim'&&tick===4){hit+=10;help(m,role,10)}
+          if(role==='chant'&&tick===5){hit+=6;help(m,role,recover(5))}
+        }
+        // Вещи срабатывают по условию. Лечение одноразовое, остальное
+        // перезаряжается в начале боя. Потеря исключает дальнейшее применение.
+        const [,effect,n]=item?p.gear[item.tool]:[];
+        if(effect==='heal'&&hp<h.hp*.62){
+          const e=use(effect,recover(n));
+          lose(e.id);
+        }
+        if(effect==='power'&&tick%4===0){hit+=n;use(effect,n)}
+        if(effect==='thorn'&&tick===2){hit+=n;use(effect,n)}
+        const attack=()=>{
+          const damage=Math.min(enemyHp,tick===20?enemyHp:Math.max(1,hit));
+          enemyHp-=damage;
+          lastHit=emit('strike',{target:id,tool:slot,damage,heal:recover(leech),decisive:tick===20});
+          if(!enemyHp&&mode==='rise'&&!risen&&tick<20){
+            risen=true;
+            enemyHp=12;
+            emit('effect',{actor:id,type:'rise',target:id,heal:12});
+          }
+        };
+        if(!ambush||tick!==1)attack();
+        if(!enemyHp)break;
+        // Вилка входящей силы меняет опасность между встречами. Доплата за
+        // каждого спутника округляется стохастически без накопления ошибки.
+        // У рядового врага базовая сила 3, 4 по циклу, у финального 6.
+        let hurt=(boss?6:tick%2===0?4:3)+roll(5)-2+power+threat+strength+
+          Math.floor(party.length*t.teamPower+rng());
+        if(mode==='ring')hurt+=tick%5-2;
+        if(mode==='copy')hurt=Math.max(1,Math.round(hit*.72));
+        if(mode==='swarm'&&enemyHp<max/3)hurt+=4;
+        if(mode==='burst'&&tick%4===0)hurt+=4;
+        if(mode==='rush')hurt+=tick<4?3:-1;
+        if(mode==='poison')hurt+=Math.floor(tick/4);
+        if(mode==='charge')hurt+=tick%3===0?7:-3;
+        if(mode==='slow')hurt=tick%2===0?hurt*2+1:0;
+        if(mode==='mirror'&&slot>0)hurt+=2;
+        if(mode==='rob'&&tick===4&&item)lose(enter.id);
+        if(mode==='regen'&&tick%3===0)drain=4;
+        if(mode==='drain'&&tick%2===0)drain=3;
+        hurt=Math.max(0,hurt-cover-(ambush&&tick===1?0:guard)-(tick<=4?shield:0));
+        if(effect==='block'&&item&&tick%2===1&&hurt){
+          use(effect,Math.min(n,hurt));hurt=Math.max(0,hurt-n);
+        }
+        if(effect==='dodge'&&item&&tick%(3+n)===0&&hurt){
+          use(effect,hurt);hurt=0;
+        }
+        // Один шанс на спасение за путь. Бегство возможно лишь до финала,
+        // если следующий удар почти наверняка станет последним.
+        const savior=party.find(m=>p.friends[m.actor][1]==='save');
+        const rescue=hurt>=hp&&!rescued&&savior;
+        const damage=Math.min(hp,hurt);
+        hp-=damage;
+        const heal=Math.min(max-enemyHp,drain);
+        enemyHp+=heal;drain=0;
+        const reply=emit('strike',{actor:id,target:hero,tool:'attack',damage,heal});
+        if(rescue){
+          rescued=true;
+          saved=help(savior,'save',recover(25));
+        }
+        if(!hp)break;
+        if(!wound&&damage>=5&&hp<h.hp*.67&&rng()<.38){
+          const kind=roll(p.wounds.length);
+          wound=emit('hurt',{target:hero,wound:kind,kind,cause:reply.id});
+        }
+        if(ambush&&tick===1)attack();
+        if(!boss&&enemyHp&&!fled&&hp<=12&&rng()<.62){
+          fled=true;
+          lose(reply.id);
+          emit('end',{target:id,result:'fled',cause:reply.id});
+          return;
+        }
+        if(!enemyHp)break;
+        tick++;
+      }
+      const min=Math.min(...log.slice(enter.id-1).map(e=>e.hp));
+      const result=!hp?'dead':saved?'saved':min<=h.hp*.22?'close':
+        min>h.hp*.35&&enter.hp-min<=h.hp*.22?'easy':'normal';
+      emit('end',{target:id,result,helper:hp&&saved?saved.helper:null,
+        cause:hp?lastHit.id:log.length});
+      won=boss&&hp>0;
+    }
+    emit('start',{target:h.boss,seed,skills:{...s}});
+    for(const type of route){
+      node++;tick=0;enemyHp=null;
+      if(type==='fork')path=ask(type);
+      if(type==='meet'){
+        const pool=Object.keys(p.friends), guest=pick(pool,social);
+        const invite=ask(type,{guest});
+        if(!invite)break;
+        if(invite.value)emit('pass',{actor:guest,cause:invite.id});
+        else{
+          const extra=social()<t.recruit*(s.cast/100)**2;
+          for(const actor of extra?[guest,pick(pool.filter(x=>x!==guest),social)]:[guest]){
+            party.push(emit('join',{actor,cause:invite.id,deep:s.cast>=t.depth}));
+          }
+        }
+      }
+      if(type==='find')item=emit('find',{tool:draw(p.items,'i')});
+      if(type==='event'){
+        const index=pick(events,road);
+        events.splice(events.indexOf(index),1);
+        const [,,,effect,amount]=p.events[index];
+        const damage=effect==='hurt'?Math.min(amount,hp-1):0;
+        hp-=damage;
+        const e=emit('event',{index,effect,amount,target:hero,damage,heal:effect==='heal'?recover(amount):0});
+        if(!damage&&effect!=='heal')buff=e;
+      }
+      if(type==='camp')emit('rest',{target:hero,cause:path.id,short:!!path.value,heal:recover(path.value?26:41)});
+      if(type==='fight'||type==='duel'||type==='boss')fight(type==='boss'?h.boss:draw(p.foes,'f'),type);
+      if(pending||!hp)break;
+    }
+    if(!pending)emit('finish',{won,target:h.boss});
+    return {log,route,pending,won};
+  }
+  return {run,random,pick,clamp};
+})();
+if(typeof module!=='undefined') module.exports=engine;
+
+/* Журнал → итоги → оценка и главы. Единственный вход помимо пакета —
+ * законченный log из core.run. Нет доступа к живому герою и будущим броскам.
+ * Номера всех источников оставляем у фраз, чтобы сверять книгу с журналом. */
+const binding=(()=>{
+  const E=typeof module==='undefined'?engine:require('./core');
+  // Встреча ограничена парой enter/end. У мирной нет добивающего удара,
+  // у бегства нет победителя. При воскрешении берём последний смертельный удар.
+  function summarize(p,log){
+    const battles=[];
+    let start;
+    for(const e of log){
+      if(e.action==='enter')start=e;
+      if(e.action!=='end')continue;
+      const rows=log.slice(start.id-1,e.id);
+      const all=a=>rows.filter(x=>x.action===a);
+      const kill=all('strike').filter(x=>x.after===0).at(-1);
+      const finisher=['peace','fled'].includes(e.result)?null:kill;
+      const min=Math.min(...rows.map(x=>x.hp));
+      battles.push({start,end:e,enemy:start.actor,boss:log[0].target===start.actor,
+        result:e.result,min,finisher,helpers:rows.filter(x=>x.helper&&x!==e),
+        wound:all('hurt')[0],loss:all('lost')[0],rows});
+    }
+    return battles;
+  }
+  // Напряжение сцены: максимум из близости к гибели и доли сил, отнятых
+  // в текущей встрече. Одинаковые тяжёлые бои не дают премии за контраст.
+  function rate(p,log,battles){
+    const max=p.heroes[log[0].actor].hp;
+    const curve=battles.map(b=>b.result==='peace'?0:
+      Math.max(1-b.min/max,Math.min(1,1.25*(b.start.hp-b.min)/max)));
+    const peak=Math.max(...curve);
+    const swing=curve.slice(1).reduce((sum,v,i)=>sum+Math.abs(v-curve[i]),0)/Math.max(1,curve.length-1);
+    const last=battles.at(-1);
+    const final=last.boss?curve.at(-1):0;
+    const repeated=battles.length-new Set(battles.map(x=>x.enemy)).size;
+    const echo=log.some(e=>e.action==='return');
+    const rescue=battles.some(b=>b.result==='saved');
+    const pain=log.some(e=>e.type==='ache');
+    const loss=battles.some(b=>b.loss&&log[b.loss.cause-1].action!=='use');
+    // 32 за опасность, 20 за смену ритма, 26 за финал, до 17 за связи,
+    // 5 за сам путь. Недописанный путь ограничивает максимум пропорционально
+    // числу сцен. Победа сама по себе ничего не прибавляет.
+    const links=Math.min(17,(echo?8:0)+(rescue?6:0)+(pain?4:0)+(loss?5:0)+
+      (log.some(x=>x.type==='shortcut'||x.action==='rest'&&x.short)?3:0));
+    const raw=5+32*peak+20*Math.min(1,swing*1.8)+26*final+links-7*repeated;
+    const score=Math.round(E.clamp(raw,1,last.boss?100:Math.min(65,18*battles.length)));
+    const facts={peak,swing,final,repeated,echo,rescue,pain,loss,links,boss:last.boss,win:log.at(-1).won};
+    return {score,facts,reasons:p.review(facts)};
+  }
+  function make(p,log){
+    if(log.at(-1).action!=='finish')throw Error('unfinished');
+    const battles=summarize(p,log);
+    const rng=E.random(log[0].seed,100);
+    // У каждого итога свой мешок фраз без возврата. Максимум четыре встречи,
+    // так что шести вариантов хватит даже при полностью одинаковом исходе.
+    const bags={};
+    const variant=outcome=>{
+      const bag=bags[outcome]??=p.lines[outcome].map((_,i)=>i);
+      return bag.splice(Math.floor(rng()*bag.length),1)[0];
+    };
+    const chapters=p.compose(log,battles,variant);
+    return {title:p.heroes[log[0].actor].title,battles,chapters,...rate(p,log,battles)};
+  }
+  return {make,summarize,rate};
+})();
+if(typeof module!=='undefined') module.exports=binding;
+
+/* Экран — проигрыватель готовых записей. core.js выдаёт префикс до
+ * вопроса, следующий ответ удлиняет его. Ни таймер, ни открытие журнала
+ * не меняют симуляцию. book.js вызываем только после показа финала. */
+(()=>{
+const p=fantasy, $=id=>document.getElementById(id);
+const skills=Object.fromEntries(Object.keys(p.skills).map(k=>[k,1]));
+let seed=1, hero='knight', run, answers, cursor, speed, timer, pendingBook;
+const landscape='<svg class="land" aria-hidden="true" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice"><use href="#land"/></svg>';
+// Дальние ели стоят по линии холмов. Это фиксированная геометрия без бросков.
+$('trees').innerHTML=Array.from({length:45},(_,i)=>{
+  const x=i*19, y=254-Math.abs(400-x)*.22-((i*37)%47);
+  return '<use href="#fir" transform="translate('+x+' '+y+') scale('+(1+i%4*.39)+')"/>';
+}).join('');
+const paths={
+ knight:'M5 5l11-3 11 3v10q0 10-11 15Q5 25 5 15z M16 7v16M11 13h10',
+ mage:'M5 14a11 11 0 1 1 22 0q0 6-5 8v6H10v-6q-5-2-5-8zM10 14l3 2m9-2-3 2m-5 9v3m4-3v3',
+ wyrm:'M4 29l6-10 10-2 5-4-8-2-4 3-5-1 4-5-4-6 9 4 9-3-3 6 6 6-5 7-7 2-2 5zM18 10h1',
+ lord:'M3 8l7 7 6-11 6 11 7-7-4 15H7zM7 27h18M16 15v4',
+ fight:'M5 3l4 1 17 19-3 3L5 7zM27 3l-4 1-5 6m-6 6-7 7 3 3 7-7M4 20l7 7m10 0 7-7M20 13l7-6V3',
+ road:'M16 29V3M5 6h18l5 4-5 4H5zM26 17H9l-5 4 5 4h17z'
+};
+const icon=k=>'<svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const name=id=>p.heroes[id]?.name||p.enemies[id]?.[0]||p.friends[id]?.[0]||'—';
+const hp=(v,max)=>'<div class="hp"><div style="width:'+100*v/max+'%"></div></div><small>'+v+' / '+max+'</small>';
+const tools=()=>{$('tools').innerHTML='<span class="sub">Зерно '+seed+'</span><button id="log">Журнал</button>';$('log').onclick=()=>journal([])};
+const hints={creative:'Герои и редкость встреч',plot:'Длина пути и последствия',cast:'Число спутников и их истории',talk:'Шанс на мир и реплики',style:'Голос рассказчика'};
+// Настройка не сбрасывается при возврате из книги. Новое зерно предлагаем
+// по порядку. Его можно вручную вернуть для повтора.
+function setup(){
+  $('tools').innerHTML='<span class="kicker">Фэнтези</span>';
+  $('main').innerHTML=`<div class="top"><h1>Новая книга</h1><label class="seed">Зерно <input type="number" min="0" max="4294967295" required value="${seed}" id="seed"></label></div>
+  <div class="grid"><section class="panel" id="roster"></section>
+  <section class="sheet"><h2>Навыки автора</h2>${Object.entries(p.skills).map(([k,v])=>
+    `<label><span class="stat">${v}<output id="n${k}">${skills[k]}</output></span>
+    <input type="range" min="1" max="100" id="${k}" value="${skills[k]}"><small>${hints[k]}</small></label>`).join('')}
+  <button class="primary" id="start">Начать путь　→</button></section></div>`;
+  for(const k in skills)$(k).oninput=()=>{
+    skills[k]=Number($(k).value);
+    $('n'+k).textContent=skills[k];
+    if(k==='creative')cast();
+  };
+  cast();
+  $('start').onclick=()=>{
+    if(!$('seed').reportValidity())return;
+    seed=Number($('seed').value);
+    answers=[];cursor=0;speed=1;pendingBook=false;
+    $('main').innerHTML=`<div class="bar"><h2>${p.heroes[hero].title}</h2><div id="location" class="kicker"></div></div>
+      <div id="road" class="road"></div><section class="stage"><div id="stage" class="scene battle"></div><div id="notes"></div></section>
+      <div id="decide"></div><div class="actions"><button data-speed="1" class="on">×1</button><button data-speed="4">×4</button><button data-speed="0">Сразу к концу</button></div>`;
+    tools();
+    for(const btn of document.querySelectorAll('[data-speed]'))btn.onclick=()=>{
+      speed=Number(btn.dataset.speed);
+      for(const b of document.querySelectorAll('[data-speed]'))b.classList.toggle('on',btn===b);
+      if(cursor<run.log.length){clearTimeout(timer);advance()}
+    };
+    window.scrollTo(0,0);
+    simulate();
+  };
+}
+function cast(){
+  if(skills.creative<p.heroes[hero].unlock)hero='knight';
+  const h=p.heroes[hero];
+  $('roster').innerHTML=`<div class="scene cover">${landscape}<div class="kicker">${h.role}</div><h2>${h.name}</h2>
+    <p>${h.hook} ${h.name} хочет ${h.goal}.</p></div>
+    <div class="heroes">${Object.entries(p.heroes).map(([id,x])=>{
+      const locked=x.unlock>skills.creative;
+      return `<button data-hero="${id}" ${locked?'disabled':''} class="${id===hero?'on':''}">${icon(id)}${x.role}<small>${locked?'Креативность '+x.unlock:x.name}</small></button>`;
+    }).join('')}</div>
+    <div class="info"><div class="bar"><h3>${h.tactic}</h3><b class="accent">♥ ${h.hp}</b></div>
+    <div class="moves">${['Умение','Умение','Суператака','Без боя'].map((label,i)=>'<div><small>'+label+'</small>'+(i<3?h.moves[i+1][0]:h.peace)+'</div>').join('')}</div></div>`;
+  for(const btn of document.querySelectorAll('[data-hero]'))btn.onclick=()=>{hero=btn.dataset.hero;cast()};
+}
+// До очередного решения симуляцию запускаем ровно один раз.
+function simulate(){
+  run=engine.run(p,{seed,skills,hero},answers);
+  $('decide').innerHTML='';
+  advance();
+}
+// В один кадр входят оба удара такта и все их последствия. При ускорении
+// до конца останавливаемся на каждой неотвеченной развилке.
+function advance(){
+  const log=run.log;
+  if(!speed)cursor=log.length;
+  else if(cursor<log.length){
+    const a=log[cursor++];
+    while(cursor<log.length&&log[cursor].node===a.node&&log[cursor].tick===a.tick)cursor++;
+  }
+  const waiting=cursor===log.length&&run.pending;
+  if(cursor===log.length&&!waiting){
+    if(!speed||pendingBook){read();return}
+    pendingBook=true;
+    timer=setTimeout(read,1150/speed);
+  }
+  const now=log[cursor-1], node=waiting?waiting.node:Math.max(1,now.node);
+  const here=log.slice(0,cursor).filter(e=>e.node===node);
+  const frame=here.filter(e=>e.tick===now.tick);
+  const foe=here.find(e=>e.action==='enter'), h=p.heroes[hero];
+  const type=run.route[node-1];
+  $('location').textContent=p.labels[type]+' · '+node+' / '+run.route.length;
+  $('road').innerHTML=run.route.map((r,i)=>'<div class="step '+(i+1===node?'current':i<node?'done':'')+'"><b>'+(i+1)+'</b><span>'+p.labels[r]+'</span></div>').join('');
+  const caption=id=>{
+    const e=frame.find(x=>x.action==='strike'&&x.actor===id);
+    return e?'<div class="hit impact">'+tool(e)+' · '+(e.damage?'−'+e.damage:'блок')+'</div>':'';
+  };
+  const guest=waiting?.guest||here.find(e=>e.action==='join'||e.action==='pass')?.actor;
+  const find=here.find(e=>e.action==='find'), event=here.find(e=>e.action==='event');
+  const title=guest?name(guest):find?p.gear[find.tool][0]:event?p.events[event.index][0]:p.labels[type];
+  const subtitle=guest?p.friends[guest][3]:find?p.findUse[p.gear[find.tool][1]]:event?
+    p.events[event.index][2].replaceAll('{h}',h.name):type==='camp'?'Впереди '+name(h.boss):h.hook;
+  $('stage').innerHTML=landscape+`<div>${icon(hero)}<h2>${h.name}</h2><small>${h.role}</small>${hp(now.hp,h.hp)}${caption(hero)}</div>
+    <div class="rival">${icon(foe?'fight':'road')}<h2>${foe?name(foe.actor):title}</h2><small>${foe?p.traits[p.enemies[foe.actor][4]]:subtitle}</small>
+    ${foe?hp(now.enemyHp,foe.max)+caption(foe.actor):''}</div>`;
+  const status=frame.filter(e=>!['strike','start','choose','finish'].includes(e.action)).map(describe);
+  const party=log.slice(0,cursor).filter(e=>e.action==='join').map(e=>name(e.actor));
+  const latest=log.slice(0,cursor).findLast(e=>e.action==='find'||e.action==='lost');
+  $('notes').innerHTML=(status.join(' · ')||(waiting?'Решение автора':now.tick?'Такт '+now.tick:'Цель — '+h.goal))+
+    '<small>'+[...party,latest?.action==='find'?tool(latest):'',now.wound!==null?p.wounds[now.wound][0]:''].filter(Boolean).join(' · ')+'</small>';
+  if(waiting)decide(waiting);
+  else if(cursor<log.length)timer=setTimeout(advance,(now.tick?690:1500)/speed);
+}
+function decide(q){
+  const [title,a,aa,b,bb]=p.choices[q.type];
+  const extra=q.type==='duel'?' · '+p.heroes[hero].peace+' · '+q.chance+'%':'';
+  $('decide').innerHTML=`<h2>${title}</h2><div class="options"><button>${a}${extra}<small>${aa}</small></button><button>${b}<small>${bb}</small></button></div>`;
+  $('decide').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{answers.push(i);simulate()});
+}
+// Перевод кодов журнала только для экрана. Номер удара расшифровывает пакет.
+function tool(e){
+  if(e.action==='strike')return e.actor===hero?p.heroes[hero].moves[e.tool][0]:p.enemies[e.actor][3];
+  return p.gear[e.tool]?.[0]||'—';
+}
+function describe(e){
+  switch(e.action){
+    case 'choose':return p.choices[e.type][1+2*e.value];
+    case 'start':return p.heroes[hero].goal;
+    case 'enter':return e.team?'Враг готов к бою с отрядом':'Встреча';
+    case 'join':return e.deep?p.friends[e.actor][3]:name(e.actor)+' в отряде';
+    case 'end':return p.results[e.result];
+    case 'finish':return e.won?'Цель достигнута':'Трагический конец';
+    case 'help':return name(e.actor)+' '+p.friends[e.actor][2];
+    case 'return':return name(e.actor)+' приходит на помощь';
+    case 'deal':return p.heroes[hero].peace+' · '+(e.ok?'Удалось договориться':'Переговоры сорвались');
+    case 'lost':return 'Потеря · '+tool(e);
+    case 'use':return tool(e)+' '+p.gear[e.tool][3];
+    case 'rest':return (e.short?'Короткий отдых':'Крепкий сон')+' +'+e.heal;
+    case 'event':return p.events[e.index][0]+' · '+p.effects[e.effect];
+    case 'effect':return e.type==='road'?(e.amount>0?'Часовой башни бьёт сильнее':'Брод помог застать врага врасплох'):p.effects[e.type]+(e.amount?' · '+e.amount:'');
+    default:return p.actions[e.action];
+  }
+}
+function read(){
+  clearTimeout(timer);
+  const book=binding.make(p,run.log);
+  $('main').innerHTML=`<div class="book"><article class="panel"><div class="kicker">Фэнтези · Зерно ${seed}</div><h1>${book.title}</h1>
+    ${book.chapters.map((c,i)=>`<div class="chapter"><button title="События главы в журнале" data-chapter="${i}">${c.title}</button><p>${c.lines.map(l=>l.text).join(' ')}</p></div>`).join('')}</article>
+    <aside class="sheet"><div class="kicker">${run.won?'Цель достигнута':'Трагический конец'}</div><div class="score">${book.score}<span> / 100</span></div>
+    ${book.reasons.map(r=>'<p>'+r+'</p>').join('')}<button id="again" class="primary">Ещё раз　→</button><small>Нажми на заголовок главы, чтобы увидеть события в журнале.</small></aside></div>`;
+  for(const btn of document.querySelectorAll('[data-chapter]'))btn.onclick=()=>{
+    const c=book.chapters[btn.dataset.chapter];journal([c.source,...c.lines.flatMap(l=>l.refs)]);
+  };
+  $('again').onclick=()=>{seed=(seed+1)>>>0;setup();window.scrollTo(0,0)};
+  window.scrollTo(0,0);
+}
+// Пауза на время чтения. В журнале нет событий, до которых показ ещё не дошёл.
+function journal(refs){
+  clearTimeout(timer);
+  // Рядом с переводом доступна сама запись, включая код приёма,
+  // реплику (флаг quote) и причину. Данные вводятся только движком.
+  const raw=e=>'<details><summary>Данные</summary><pre>'+JSON.stringify(e,null,2)+'</pre></details>';
+  const table=run.log.slice(0,cursor).map(e=>'<tr class="'+(refs.includes(e.id)?'mark':'')+'" id="row'+e.id+'">'+
+    [e.id,e.node,e.tick,name(e.actor),describe(e),name(e.target),tool(e),e.damage||'—',e.heal||'—',e.hp,e.enemyHp??'—',
+      e.wound===null?'—':p.wounds[e.wound][0],name(e.helper),e.cause?'<a href="#row'+e.cause+'">'+e.cause+'</a>':'—',raw(e)]
+      .map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+  $('ledger').innerHTML='<table><thead><tr>'+['№','Путь','Такт','Кто','Действие','Кому','Чем','Урон','Лечение','Герой','Враг','Рана','Помог','Причина','Запись'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+table+'</tbody></table>';
+  $('journal').showModal();
+  const jump=id=>$(id)?.scrollIntoView({block:'center'});
+  jump('row'+(refs.length?refs[0]:cursor));
+  for(const link of $('ledger').querySelectorAll('a'))link.onclick=e=>{e.preventDefault();jump(link.hash.slice(1))};
+}
+$('close').onclick=()=>$('journal').close();
+$('journal').onclose=()=>{
+  if(!$('stage'))return;
+  if(cursor<run.log.length||pendingBook)timer=setTimeout(advance,350);
+};
+setup();
+})();
+</script></body></html>

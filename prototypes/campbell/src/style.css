@@ -1,0 +1,117 @@
+/* Экран ui.js. Графитовые чернила, красная метка текущей точки и тёплая
+   бумага. Текст книги остаётся обычным выделяемым текстом при любом масштабе. */
+:root{--paper:#f6f2e8;--ink:#182f39;--muted:#5e6a67;--rule:#cfcbbd;--red:#a63e28;--white:#fffcf4;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1120px,92%);background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button,input[type=number]{border:1px solid var(--rule);border-radius:6px;background:transparent;padding:9px 15px;font-weight:600}
+button{cursor:pointer;transition:background .15s}
+button:disabled{color:#746f65;cursor:default}
+button:hover:enabled,button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+button.on small,button:hover:enabled small{color:#e1e1d5}
+button:focus-visible,input:focus-visible{outline:3px solid #ce7648;outline-offset:3px}
+button.primary{background:var(--red);color:white;border:0;min-height:50px;padding-inline:24px}
+header,.bar,#tools,.logo,.actions,.row,.stat,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:2px solid var(--ink)}
+.logo{justify-content:start;font:bold 31px var(--serif);letter-spacing:-1px;gap:10px}
+.logo svg,.accent{color:var(--red)}
+small,.sub{font:normal 14px/1.45 "Segoe UI",Arial,sans-serif;display:block;color:var(--muted);letter-spacing:0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase;color:var(--red)}
+main{margin:28px auto 65px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.14}
+h1{font-size:clamp(32px,4vw,50px);letter-spacing:-1.2px}
+h2{font-size:28px}h3{font-size:21px}
+.top{margin-bottom:24px}
+.seed{display:flex;gap:12px;align-items:center;font-weight:600}
+input[type=number]{background:var(--white);width:148px}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:28px}
+.sheet,.panel,.stage{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--white)}
+.sheet{padding:26px 30px;display:flex;flex-direction:column;gap:14px}
+.sheet .primary{margin-top:auto}
+.stat{font-weight:600}
+output{color:var(--red);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--red);cursor:pointer;display:block;width:100%;margin:7px 0 1px}
+.scene{position:relative;isolation:isolate;color:var(--white);background:var(--ink);overflow:hidden}
+.land,.scene:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.cover:after,.battle:after{content:"";background:linear-gradient(90deg,#122832ed,#122832ab 37%,transparent 71%);z-index:-1}
+.cover{min-height:256px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px;gap:10px}
+.cover p{font:19px/1.42 var(--serif);max-width:55%;text-wrap:pretty}
+.cover h2{font-size:44px}
+.cover .kicker,.battle .kicker{color:#ffda94}
+.heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px}
+.heroes button{padding:12px 2px;font-size:14px}
+.heroes small{font-size:12px;margin-top:5px}
+.icon{display:block;width:33px;height:33px;margin:auto auto 6px}
+.info{margin:0 21px;padding:16px 0 18px;border-top:1px solid var(--rule)}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.moves div{font-size:15px;font-weight:600}
+.road{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:25px 0 30px}
+.step{position:relative;font-size:13px;text-align:center;color:var(--muted)}
+.step:before{content:"";position:absolute;top:16px;left:-50%;width:100%;border-top:1px dashed #a09d90;z-index:-1}
+.step:first-child:before{display:none}
+.step b{display:block;margin:0 auto 6px;border-radius:100%;line-height:32px;width:34px;background:var(--paper);border:1px solid #aaa99e}
+.done b{background:var(--ink);color:white}
+.current{color:var(--red);font-weight:bold}
+.current b{color:white;background:var(--red);box-shadow:0 0 0 4px #a63e2826;border-color:transparent}
+.battle{display:grid;grid-template-columns:1fr 1fr;gap:18%;padding:36px 6%;text-align:center;min-height:310px}
+.battle:after{background:linear-gradient(0deg,#102731 4%,#122832a1 65%,#12283224)}
+.battle .icon{width:68px;height:68px;padding:10px;border-radius:50%;background:var(--ink);color:#ffe3ac;border:2px solid #e6c893;margin-bottom:12px}
+.battle .rival .icon{background:#732f25}
+.battle small,.battle .sub{color:#faf1db}
+.hp{height:10px;background:#101c24;border-radius:3px;margin:12px 0 4px;overflow:hidden}
+.hp div{background:#92ceaf;height:100%;transition:width .18s}
+.rival .hp div{background:#ed9072}
+.hit{font-size:18px;font-weight:600;margin-top:10px;color:#ffdf9d}
+@media(prefers-reduced-motion:no-preference){.impact{animation:pop .25s}@keyframes pop{50%{transform:translateY(-4px);opacity:.65}}}
+#notes{padding:14px 20px;font-size:15px;text-align:center}
+.actions{margin:18px 0;justify-content:center;flex-wrap:wrap}
+#decide{text-align:center;margin:24px auto;max-width:800px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.options button{padding:16px 20px;background:var(--white);text-align:left}
+.options button:hover{background:var(--ink)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start}
+article{padding:40px clamp(22px,5vw,65px)}
+article h1{margin:10px 0 30px}
+.chapter{padding:22px 0;border-top:1px solid var(--rule)}
+.chapter p{margin-top:12px;font:20px/1.52 var(--serif)}
+.chapter button{border:0;padding:0;background:transparent!important;text-align:left;font:700 22px/1.22 var(--serif)}
+.chapter button:hover:enabled{color:var(--red)}
+aside{position:sticky;top:18px}
+.score{font:58px var(--serif)}
+.score span{font-size:24px;color:var(--muted)}
+aside p{padding-top:12px;border-top:1px solid var(--rule)}
+dialog{margin:auto;width:min(1280px,96%);max-height:90vh;border:0;padding:18px;color:var(--ink);background:var(--white);border-radius:10px}
+dialog::backdrop{background:#10232ccc}
+#ledger{overflow:auto;max-height:70vh;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+td,th{padding:7px 9px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{position:sticky;top:0;background:var(--ink);color:white}
+tr.mark{background:#ffe2b5}
+td a{color:var(--red)}
+@media(max-width:860px){
+ .grid,.book{grid-template-columns:1fr;gap:16px}
+ aside{position:static;grid-row:1}
+ .sheet{padding:20px}.step span{display:none}
+ .logo{font-size:25px}.logo small,#tools .kicker{display:none}
+ .battle{padding:24px 4%;gap:6%}.battle h2{font-size:22px}
+ .top{flex-wrap:wrap}.sheet{gap:11px}
+}
+@media(max-width:540px){
+ body{font-size:15px;width:94%}header{padding:12px 0}.logo svg{width:26px}
+ main{margin-top:16px}.cover{min-height:220px;padding:20px}.cover p{max-width:76%;font-size:17px}
+ .heroes{padding:6px;grid-template-columns:1fr 1fr}.heroes button{padding:6px}
+ .heroes .icon{width:22px;height:22px;float:left;margin:6px}
+ .options{grid-template-columns:1fr}.step b{width:26px;line-height:24px}.step:before{top:13px}
+ .road{margin:18px 0}.actions button,header button{padding:8px 10px}
+ .battle h2{font-size:18px}.hit{font-size:16px}
+ .actions,#tools{gap:6px}.sub,small{font-size:13px}
+ .bar{flex-wrap:wrap}#tools .sub{display:none}
+}
+/* На небольшом ноутбуке вся развилка и управление помещаются по высоте. */
+@media(min-width:861px) and (max-height:880px){
+ header{padding:10px 0}main{margin-top:16px}.road{margin:14px 0 16px}
+ .battle{min-height:235px;padding:18px 6%}.battle .icon{width:54px;height:54px}
+ #notes{padding:8px 12px}#decide,.actions{margin:12px auto}.options{margin-top:10px}
+ .options button{padding:10px 14px}.sheet{gap:10px}
+}
