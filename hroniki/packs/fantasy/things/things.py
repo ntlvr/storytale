@@ -58,7 +58,8 @@ PLACE = dict(
     truth=((1,1),(1,-2),(1,-4)),          # воров видно, но видно и всё остальное
     forget=((.98,-1),(.91,-2),(.84,-4)),
     ward=((1,2),(1,1),(.95,-3)),          # никто не войдёт и не ударит → заперты
-    heal=((1.02,2),(1.03,3),(.95,-1)),    # сильное растит и сорняк
+    heal=((1,2),(1,3),(1,3)),             # лечит людей, урожай не умножает
+    nourish=((1,1),(1,2),(1,2)),          # еда сразу на столе, не в поле
     rot=((1.02,-1),(.9,-3),(.8,-5)),      # слабая гниль — навоз
     sharp=((1.03,1),(1.01,-2),(.97,-4)),
     sticky=((1,0),(.96,-2),(.9,-4)))
@@ -70,7 +71,7 @@ FORMS = dict(cold='ведро гребень подкова',warm='уголёк 
     noise='колокол трещотка барабан',sleep='подушка колыбель гребень',poison='кубок шпилька склянка',
     force='пояс молот перчатка',flight='сапоги перо зонт',blood='клык нож платок',gold='монета петух напёрсток',
     mirror='зеркало блюдо пряжка',lure='дудка кукла ожерелье',fear='маска пугало рог',veil='плащ шапка туман в бутылке',
-    truth='весы книга очки',forget='чаша песочные часы ластик',ward='замок оберег порог',heal='ложка чайник бинт',
+    truth='весы книга очки',forget='чаша песочные часы ластик',ward='замок оберег порог',heal='мазь пластырь бинт',nourish='скатерть котелок хлебница',
     rot='сундучок яблоко веник',sharp='серп игла ножницы',sticky='клубок смола паутинка')
 FORMS['veil']='плащ шапка вуаль'
 FORMS['forget']='чаша часы флейта'
@@ -119,7 +120,8 @@ class Things43:
         """Создать диковину у x. why: old, trophy, craft, grudge, pact, find, order.
         source — событие, из-за которого она появилась. Выход: Thing."""
         props=tuple(dict.fromkeys(props))
-        forms=FORMS[props[0]].split()
+        # Съедобная диковина узнаваема и при втором свойстве.
+        forms=FORMS['nourish' if 'nourish' in props else props[0]].split()
         form=forms[int(self.guess41(x.id,'form',len(self.log))*len(forms))]
         n=self.record('wonder43',x.id,b,why=why,loc=x.home,refs=because((source,'origin')),form=form,props=list(props))
         t=self.register(x,n,'wonder',form,props)
@@ -329,6 +331,28 @@ class Things43:
             lay('veil',folk if m>1 else some)        # суд не увидит виновного
         elif k=='sticky':
             lay('sticky',some)
+        elif k=='nourish':
+            # Радиус раздачи — одна порция на ступень силы (как единица
+            # годовой потребности в harvest). Сперва кормим беднейших,
+            # в том числе детей. Порча на получателе останавливает еду.
+            t=self.things40[self.log[n].delta['carrier']]
+            if t.ready>self.day:
+                return
+            queue=sorted((self.p[i] for i in self.targets(loc) if self.p[i].food
+                          and self.local(self.p[i],loc) and i not in self.stone),
+                         key=lambda z:(z.money,z.id))
+            for y in queue[:m]:
+                self.apply(x,y,k,n,'place',t)
+            # Недоеденные припасы портятся рядом с запасом села.
+            # Одна лишняя порция ещё помещается на столе. За каждую
+            # следующую теряется не более одной меры, холод сберегает её.
+            excess=m-len(queue)-1
+            if excess>0 and loc not in self.chilled and self.stores[loc]:
+                loss=min(excess,self.stores[loc])
+                self.stores[loc]-=loss
+                self.record('food_spoiled',x.id,why=k,loc=loc,refs={n:'state'},lost=loss)
+            if queue:
+                t.ready=self.day+SEASON
         elif k=='heal':
             for y in folk:
                 y.hurt=0

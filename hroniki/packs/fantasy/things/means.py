@@ -22,7 +22,8 @@ from ..data.dictionary import ITEMS
 # Нужда -> варианты (свойство, наименьшая сила 1..3) по порядку предпочтения.
 USES = dict(
     death=(('heal',3),),                  # вернуть с того света может только сильное лечение
-    food=(('heal',1),),                   # такая вещь держит силы и без хлеба
+    food=(('nourish',1),),                # хлеб, в том числе в дорогу
+    wound=(('heal',1),),                  # никакой подмены хлеба лечением
     plague=(('ward',1),('heal',2)),
     curse=(('ward',1),),
     lie=(('truth',1),),                   # проверить слух
@@ -52,6 +53,7 @@ class Means:
         uses=USES.get(need) or tuple((k,1) for k in GUARDS[need])
         for key,least in uses:
             best=max((t for t in held.values() if key in t.props and t.kind in BY_HAND and not t.hidden
+                      and key not in self.without40 and not (need=='food' and self.active40(x.id,'rot'))
                       and self.power43(t)>=least and self.usable(t)),
                      key=lambda t:(self.power43(t),-t.origin),default=None)
             if best:

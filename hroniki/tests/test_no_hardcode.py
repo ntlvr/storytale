@@ -41,7 +41,11 @@ class Things(unittest.TestCase):
         self.assertIs(self.w.thing_for(self.x,'death'),t)
         self.w.might43[t.origin]=2
         self.assertIsNone(self.w.thing_for(self.x,'death'))
-        self.assertIs(self.w.thing_for(self.x,'food'),t)
+        self.assertIs(self.w.thing_for(self.x,'wound'),t)
+        self.assertIsNone(self.w.thing_for(self.x,'food'))
+        food=self.strong('nourish')
+        self.assertIs(self.w.thing_for(self.x,'food'),food)
+        self.assertIsNone(self.w.thing_for(self.x,'death'))
 
     def test_buried_thing_does_not_help(self):
         t=self.w.wonder43(self.x,('truth',),'find',0)

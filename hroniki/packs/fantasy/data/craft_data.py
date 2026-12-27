@@ -50,8 +50,10 @@ MATERIALS={'horn':'рог единорога','scale':'чешую дракона
            'heart':'сердце великана','ash':'пепел феникса'}
 # Сырьё несёт те же свойства, что органы и вещи. Название партии нужно
 # только каталогу. Новое сырьё с теми же свойствами взаимозаменяемо.
-MATERIAL_PROPS=dict(horn=('heal','ward','sharp'),ash=('warm','heal','light'),
-                    heart=('cold','force'),scale=('ward','mirror','warm'))
+# Мастер может обратить рог в рог изобилия, сердце — в источник пищи.
+# Пепел годится для заживления, но сам никого не питает.
+MATERIAL_PROPS=dict(horn=('heal','ward','sharp','nourish'),ash=('warm','heal','light'),
+                    heart=('cold','force','nourish'),scale=('ward','mirror','warm'))
 MATERIAL_CAPABILITIES=tuple(dict.fromkeys(k for props in MATERIAL_PROPS.values() for k in props))
 PRODUCTS={'blade':'легендарный меч','remedy':'лекарство от чумы','key':'ключ от любых оков'}
 
@@ -75,6 +77,6 @@ FINE_STEEL_RATE=.006
 RARE_BASE={'ash':65,'horn':145,'heart':300,'scale':450}
 # Цена реликвии = сумма по свойствам: полезное стоит WORTH, вредное ничего,
 # и всё умножается на силу в квадрате (сильная вещь — редкость).
-WORTH=dict(heal=110,flight=120,gold=80,ward=75,truth=60,mirror=50,force=60,sharp=50,
+WORTH=dict(nourish=110,heal=110,flight=120,gold=80,ward=75,truth=60,mirror=50,force=60,sharp=50,
            warm=45,veil=55,light=35,lure=30,noise=15,sleep=20)
 RELIC_PRICE={k:max(1,v[3]**2*sum(WORTH.get(p,0) for p in v[2])) for k,v in ITEMS.items()}

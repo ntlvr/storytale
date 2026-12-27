@@ -37,6 +37,7 @@ P = {
  'truth':prop('Правда','love revenge glory','ward','Выдаёт скрытого, снимает ложное опознание, запрещает лгать','сезон, узнавание остаётся','опознание, разоблачение'),
  'forget':prop('Забвение','revenge fear envy','truth ward','Рвёт узнавание, лишает мотива мести, мешает отдать долг и исполнить обещание','до узнавания','забытый человек'),
  'ward':prop('Защита','love fear glory','sharp','Обрывает вредное действие или снимает путы, исчерпывается при защите','один удар или сезон','разрушенная защита'),
+ 'nourish':prop('Кормит','love greed glory','rot','Даёт еду голодному, в селе кормит несколько человек. Излишек портит запасы','одна раздача за сезон','сытость или порча запасов'),
  'heal':prop('Лечение','love fear glory','rot','Закрывает рану и будит больного, при отсутствии раны защищает от яда','сразу либо одна доза за сезон','исцеление'),
  'rot':prop('Порча','revenge envy','cold ward','Уничтожает часть запаса еды или портит посев','до нового урожая','недостача зерна'),
  'sharp':prop('Острое','love revenge fear','mirror','Режет путы и защиту, ранит незащищённого врага','сразу','освобождение либо рана'),
@@ -65,7 +66,7 @@ WEAK={k:canonical(w[3:] for w in v.get('weakness',())) for k,v in SPECIES.items(
 NATIVE={k:canonical(v['props']) for k,v in SPECIES.items()}
 NATIVE['spider']+=('sticky',)
 NATIVE.update(frost=('cold','force'),wolf=('fear','blood'),lich=('fear','forget'),
-              devil=('fear','forget'),ogre=('force','fear'),dryad=('heal','lure'),
+              devil=('fear','forget'),ogre=('force','fear'),dryad=('heal','lure','nourish'),
               spirit=('flight','veil'),ember=('warm','flight','heal'))
 # Реликвии: свойства записаны в каталоге fantasy.ITEMS.
 AURA={k:v[2] for k,v in ITEMS.items()}
@@ -86,7 +87,7 @@ ENDOW={k:tuple(v.split()) for k,v in HEX.items()}
 PRICE={k:tuple(v.split()) for k,v in PAY.items()}
 FLESH={k:tuple(v.split()) for k,v in ORGAN.items()}
 OTHER={'divide_gold':('gold',),'devil_gold':('gold',),'sword':('sharp','mirror'),
-       'ice':('cold',),'grain':('cold',),'dead':('force','fear')}
+       'ice':('cold',),'grain':('cold','nourish'),'dead':('force','fear')}
 HARM=set('poison sleep sticky rot fear forget'.split())
 DRAW={'lure','gold','blood'}
-SELF={'ward','mirror','flight','veil','heal','warm','truth'}
+SELF={'ward','mirror','flight','veil','heal','nourish','warm','truth'}

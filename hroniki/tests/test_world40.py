@@ -33,6 +33,8 @@ def probe(k,enabled):
     if k in ('noise','warm'):
         w.affected40.add(y.id)
         w.status40[y.id,'sleep']=SEASON,n
+    if k=='nourish':
+        y.food=n
     if k=='heal':
         y.hurt=n
     if k=='truth':
@@ -76,6 +78,8 @@ def probe(k,enabled):
         return int(n in w.unseen)
     if k=='fear':
         return int(bool(w.ban(y.id,'attack')))
+    if k=='nourish':
+        return int(bool(y.food))
     if k in ('heal','poison'):
         return int(bool(y.hurt))
     if k=='truth':

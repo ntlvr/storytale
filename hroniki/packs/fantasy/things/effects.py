@@ -148,6 +148,8 @@ class Effects40:
                                           if (j,u) not in self.forgotten and self.p[u].alive),0)
             if not other or (j,other) in self.forgotten:
                 return 0
+        if k=='nourish' and (y.beast or not y.food):
+            return 0
         if k=='rot' and (self.frozen.get(loc,0)>self.day or
                           not (self.stores[loc] or self.s[loc].crop)):
             return 0
@@ -265,6 +267,12 @@ class Effects40:
             for g in y.goals:
                 if g.key=='avenge' and g.b==other and not (g.end or g.cancelled):
                     g.cancelled=True
+        elif k=='nourish':
+            # Общий путь для съеденной порции, помощи близкому и села.
+            # Сохраняем номер недорода даже при передаче через несколько рук.
+            self.log[n].refs.setdefault(y.food,'hunger')
+            d['fed']=y.id
+            y.food=0
         elif k=='heal':
             d['wound']=y.hurt
             y.hurt=0

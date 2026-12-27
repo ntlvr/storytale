@@ -1,0 +1,454 @@
+{
+  "total": {
+    "counts": {
+      "hunger": 3138,
+      "hungry": 37476,
+      "starved": 23,
+      "cases": 489,
+      "unheard": 153,
+      "silent_unheard": 142,
+      "outward": 203,
+      "simple": 6480,
+      "population": 3332,
+      "events": 1879751
+    },
+    "make": {
+      "heal": 69,
+      "light": 3,
+      "remedy": 67,
+      "cold": 6,
+      "ward": 3,
+      "warm": 6,
+      "sharp": 1,
+      "mirror": 1,
+      "key": 2,
+      "blade": 6
+    },
+    "love": {
+      "wound": 26,
+      "hunger": 812,
+      "refuse_pact": 39,
+      "place_harm": 23,
+      "plague": 11,
+      "pact": 9,
+      "spellbound": 2,
+      "vow": 2,
+      "pact_due": 4
+    },
+    "response": {
+      "none": 249,
+      "avenge": 47,
+      "ask": 7,
+      "seek": 181,
+      "restore": 2,
+      "care": 3
+    },
+    "turns": {},
+    "trained": {},
+    "origins": {},
+    "vows_from": {},
+    "physical": {
+      "family_loaf relief": 173,
+      "food via heal": 776
+    },
+    "acceptance": {},
+    "first_vow": {},
+    "vow_cause": {},
+    "seconds": 15.276,
+    "answers": {}
+  },
+  "worlds": [
+    {
+      "seed": 44730001,
+      "seconds": 16.682,
+      "counts": {
+        "hunger": 333,
+        "hungry": 5945,
+        "starved": 3,
+        "cases": 40,
+        "unheard": 20,
+        "silent_unheard": 20,
+        "outward": 10,
+        "simple_vowed": 0,
+        "simple": 805,
+        "population": 417,
+        "events": 238405
+      },
+      "make": {
+        "heal": 20,
+        "light": 2,
+        "remedy": 8,
+        "cold": 1,
+        "ward": 1
+      },
+      "love": {
+        "wound": 9,
+        "hunger": 262,
+        "refuse_pact": 8,
+        "place_harm": 3,
+        "plague": 2
+      },
+      "response": {
+        "none": 25,
+        "avenge": 5,
+        "ask": 2,
+        "seek": 8
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 22,
+        "food via heal": 257
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730002,
+      "seconds": 15.537,
+      "counts": {
+        "hunger": 378,
+        "hungry": 4018,
+        "cases": 112,
+        "unheard": 40,
+        "silent_unheard": 39,
+        "outward": 43,
+        "simple_vowed": 0,
+        "simple": 820,
+        "population": 418,
+        "events": 238968
+      },
+      "make": {
+        "heal": 8,
+        "remedy": 7,
+        "cold": 1,
+        "warm": 2,
+        "light": 1
+      },
+      "love": {
+        "hunger": 40,
+        "pact": 2,
+        "refuse_pact": 6,
+        "spellbound": 1,
+        "place_harm": 4,
+        "wound": 1
+      },
+      "response": {
+        "none": 63,
+        "seek": 37,
+        "avenge": 10,
+        "restore": 2
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 12,
+        "food via heal": 41
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730003,
+      "seconds": 15.981,
+      "counts": {
+        "hunger": 487,
+        "hungry": 6098,
+        "starved": 4,
+        "cases": 65,
+        "unheard": 23,
+        "silent_unheard": 19,
+        "outward": 23,
+        "simple_vowed": 0,
+        "simple": 805,
+        "population": 403,
+        "events": 241203
+      },
+      "make": {
+        "remedy": 9,
+        "heal": 4,
+        "sharp": 1,
+        "mirror": 1,
+        "key": 1
+      },
+      "love": {
+        "vow": 1,
+        "wound": 1,
+        "pact": 3,
+        "hunger": 71,
+        "refuse_pact": 5,
+        "pact_due": 3,
+        "place_harm": 1
+      },
+      "response": {
+        "avenge": 9,
+        "none": 34,
+        "seek": 22
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 22,
+        "food via heal": 64
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730004,
+      "seconds": 14.509,
+      "counts": {
+        "hunger": 368,
+        "hungry": 3660,
+        "cases": 70,
+        "unheard": 14,
+        "silent_unheard": 14,
+        "outward": 36,
+        "simple_vowed": 0,
+        "simple": 816,
+        "population": 410,
+        "events": 243228
+      },
+      "make": {
+        "remedy": 7,
+        "heal": 7,
+        "warm": 2,
+        "cold": 1
+      },
+      "love": {
+        "hunger": 94,
+        "refuse_pact": 7,
+        "wound": 4,
+        "plague": 3,
+        "place_harm": 2
+      },
+      "response": {
+        "seek": 34,
+        "none": 31,
+        "ask": 2,
+        "avenge": 3
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 13,
+        "food via heal": 91
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730005,
+      "seconds": 15.337,
+      "counts": {
+        "hunger": 446,
+        "hungry": 6124,
+        "starved": 6,
+        "cases": 58,
+        "unheard": 26,
+        "silent_unheard": 23,
+        "outward": 24,
+        "simple_vowed": 0,
+        "simple": 826,
+        "population": 460,
+        "events": 230473
+      },
+      "make": {
+        "remedy": 8,
+        "ward": 1,
+        "heal": 4,
+        "blade": 2,
+        "key": 1
+      },
+      "love": {
+        "spellbound": 1,
+        "hunger": 86,
+        "refuse_pact": 2,
+        "pact": 2,
+        "plague": 3,
+        "wound": 2,
+        "place_harm": 2
+      },
+      "response": {
+        "none": 32,
+        "seek": 21,
+        "avenge": 4,
+        "care": 1
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 54,
+        "food via heal": 85
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730006,
+      "seconds": 14.15,
+      "counts": {
+        "hunger": 444,
+        "hungry": 4210,
+        "starved": 2,
+        "cases": 46,
+        "unheard": 8,
+        "silent_unheard": 6,
+        "outward": 24,
+        "simple_vowed": 0,
+        "simple": 786,
+        "population": 397,
+        "events": 212640
+      },
+      "make": {
+        "heal": 12,
+        "remedy": 11,
+        "cold": 1,
+        "blade": 4,
+        "ward": 1
+      },
+      "love": {
+        "place_harm": 3,
+        "hunger": 87,
+        "pact": 1,
+        "pact_due": 1,
+        "refuse_pact": 8,
+        "wound": 1
+      },
+      "response": {
+        "none": 18,
+        "seek": 22,
+        "care": 1,
+        "avenge": 4,
+        "ask": 1
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 20,
+        "food via heal": 76
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730007,
+      "seconds": 14.88,
+      "counts": {
+        "hunger": 326,
+        "hungry": 4625,
+        "starved": 1,
+        "cases": 67,
+        "unheard": 11,
+        "silent_unheard": 10,
+        "outward": 30,
+        "simple_vowed": 0,
+        "simple": 832,
+        "population": 452,
+        "events": 216694
+      },
+      "make": {
+        "heal": 4,
+        "remedy": 8,
+        "cold": 1,
+        "warm": 1
+      },
+      "love": {
+        "hunger": 80,
+        "wound": 2,
+        "vow": 1
+      },
+      "response": {
+        "avenge": 8,
+        "seek": 27,
+        "none": 29,
+        "care": 1,
+        "ask": 2
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "family_loaf relief": 16,
+        "food via heal": 79
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    },
+    {
+      "seed": 44730008,
+      "seconds": 15.131,
+      "counts": {
+        "hunger": 356,
+        "hungry": 2796,
+        "starved": 7,
+        "cases": 31,
+        "unheard": 11,
+        "silent_unheard": 11,
+        "outward": 13,
+        "simple_vowed": 0,
+        "simple": 790,
+        "population": 375,
+        "events": 258140
+      },
+      "make": {
+        "heal": 10,
+        "remedy": 9,
+        "cold": 1,
+        "warm": 1
+      },
+      "love": {
+        "hunger": 92,
+        "place_harm": 8,
+        "plague": 3,
+        "wound": 6,
+        "refuse_pact": 3,
+        "pact": 1
+      },
+      "response": {
+        "none": 17,
+        "seek": 10,
+        "avenge": 4
+      },
+      "answers": {},
+      "turns": {},
+      "trained": {},
+      "origins": {},
+      "vows_from": {},
+      "physical": {
+        "food via heal": 83,
+        "family_loaf relief": 14
+      },
+      "acceptance": {},
+      "first_vow": {},
+      "vow_cause": {}
+    }
+  ]
+}

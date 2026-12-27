@@ -606,7 +606,9 @@ class EpicMixin:
             return self._epic_result(a,False,'blocked')
         for i in list(self.targets(x.home)):
             z=self.p[i]
-            if ((z.beast) or not z.simple or i in self.captain or i in self.current or self.ruler(i)
+            # Потрясение открыло человеку путь к клятве, но пока у него
+            # нет своего дела, ему по-прежнему может понадобиться эвакуация.
+            if ((z.beast) or not (z.simple or i in self.awakened_by) or i in self.captain or i in self.current or self.ruler(i)
                    or self.t-z.born<60 or self.guarding(z)):
                 continue
             if self.depart(z,dest,'return',refs={t.action:'rescue'}):

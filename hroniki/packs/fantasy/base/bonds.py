@@ -310,6 +310,8 @@ class SocialWorld(Fellowship):
         if previous and previous.b!=claim:
             self.feel(x.id,previous.b,'hatred',-65,n)
         self.feel(x.id,claim,'hatred',65,n)
+        if self.weighing_loss(x,n):
+            return  # личный ответ выберет grief после получения известия
         if victim not in x.parents and victim not in self.guards_of.get(x.id,()):
             return
         if x.values['justice']+5*x.traits[3]+self.regard(x.id,victim)<78:

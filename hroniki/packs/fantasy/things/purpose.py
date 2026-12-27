@@ -44,7 +44,7 @@ class Purpose:
         if not y.alive or y.beast or not self.local(y,y.home) or y.id in self.stone:
             return
         from .means import USES
-        keys={k for k,_ in USES[need]} if need in USES else {'heal'}
+        keys={k for k,_ in USES[need]}-self.without40
         holders=[self.p[i] for i in self.targets(y.home) if self.held.get(i)
                  and any(keys.intersection(t.props) and self.shown(t) and t.ready<=self.day
                          and self.usable(t) for t in self.held[i].values())]
@@ -72,6 +72,17 @@ class Purpose:
             target=0 if i==y.id else y.id
             choice=self.choose41(x,goal,target,n,0)
             if choice and choice['plan']=='mend':
+                if need=='food' and goal=='love' and not x.food and not self.ban(i,'money'):
+                    # Не платить за реликвию дороже сезонного запаса и
+                    # не рисковать кражей, когда хватает на обычную еду.
+                    # Собственной скатертью и подарком можно помочь сразу.
+                    t=choice['t']
+                    access=self.deal(x,self.p[t.owner],t,choice['plan'],choice['way'])
+                    price=self.price(y,'buy')
+                    if (self.budget(x)>=price and (access=='steal' or
+                            access=='sell' and price<self.d.JOB_PAY*(1+len(t.props)))):
+                        self.buy_for(x,y,n,price)
+                        return True
                 if self.follow_plan(x,goal,target,n,drive,choice):
                     return True
 
@@ -84,10 +95,9 @@ class Purpose:
             if e.kind=='hunger':
                 for i in e.affected:
                     y=self.p[i]
-                    # У кого остаются деньги на хлеб после долгов, тому
-                    # незачем платить за чудо. Обычную покупку и помощь
-                    # родных уже исполняет harvest.hunger_check.
-                    if y.food==n and not self.budget(y) and not self.means(y,'food'):
+                    # budget уже ВЫЧЕЛ хлеб на себя. Для покупки себе
+                    # сравниваем кошелёк с ценой, как в hunger_check.
+                    if y.food==n and y.money<self.price(y,'buy') and not self.means(y,'food'):
                         self.help_at_hand(y,n,'food')
             elif e.kind in ('wound','place_harm'):
                 y=self.p[e.a]
@@ -321,7 +331,7 @@ class Purpose:
             self.consume(x,t,'eat',n)
             return
         target_person=x
-        if k in HARM or k in ('force','sharp') or goal=='love' and k in ('heal','warm','ward','truth'):
+        if k in HARM or k in ('force','sharp') or goal=='love' and k in ('heal','nourish','warm','ward','truth'):
             if z and self.together(x,z):
                 target_person=z
             elif k in HARM:

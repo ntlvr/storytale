@@ -160,6 +160,14 @@ class Courage:
                      proud=pride,experience=self.fought[x.id],uncertainty=round(error,4),
                      team=[z.id for z in team],trade=x.career.trade,**noticed)
 
+    def pay_lesson(self,x,tutor,skill,m):
+        """Один оплаченный урок и одно повышение навыка. Тем же путём
+        учится тот, кто ещё не решился на месть (people.grief)."""
+        self._move_cash(x,tutor,m,self.d.JOB_PAY)
+        x.skills[skill]+=1
+        x.school=m
+        self.training21[x.id]+=1
+
     def reconsider(self,x,y,g,act,n,prefer='',plan=0):
         """Take a real step or abandon this goal. No free re-roll of the same attack."""
         key=x.id,g.start
@@ -226,10 +234,7 @@ class Courage:
                       key=lambda z:z.skills[skill],default=None)
             if prefer in ('','train') and tutor and free>=fee and self.training21[x.id]<4:
                 m=mark('train',tutor.id,paid=fee,skill=skill,level=x.skills[skill]+1)
-                self._move_cash(x,tutor,m,fee)
-                x.skills[skill]+=1
-                x.school=m
-                self.training21[x.id]+=1
+                self.pay_lesson(x,tutor,skill,m)
                 return wait()
         lord=self.g[x.clan].ruler
         if y.beast and act in ('hunt','avenge','save') and lord and lord!=x.id and y.id in self.dangers:
