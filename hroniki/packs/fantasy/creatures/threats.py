@@ -219,7 +219,7 @@ class Threats:
         method = 'fire' if kind=='tribute' and 'fire' in nature.methods and nature.cruelty>nature.possess else 'force'
         trip = self.trips.get(z.id)
         n = self.record('threat_demand',x.id,z.id,why=kind,
-            refs=because((old,'history'),(trip.last if trip else 0,'road'),(exempt,'exemption'),(named,'pointed'),
+            refs=because((old,'history'),(trip.last if trip else 0,'road'),(exempt,'exemption'),(named,'pointed' if named and self.log[named].kind=='betrayal32' else 'passed_by'),
                          *((i,'paid') for i in past)),
             pressure=pressure,price=price,method=method,dest=dest,cash=z.money)
         return n,self.log[self.reply32(x,z,n,pressure,price,past=past)]
@@ -235,6 +235,19 @@ class Threats:
         elif kind=='toll':
             self.bridge_dues[x.id,z.id]=self.recent_bridge(x,z)+[m]
         return m
+
+    def accuse_betrayer(self,h,z,m):
+        """h узнал, что z навёл на него зверя (событие m). Обида 75 — та же,
+        что за грабёж и обман (bonds.remember), она делает z врагом. Раньше
+        стояло 60, ниже порога вражды 70, и донос ничего доносчику не стоил.
+        Гневный и смелый идёт дальше: цель мстить, условие как у жертвы
+        оборотня (binding._wolf_answers), сила желания 37+5*гнев как за
+        убийство близкого (tidings). Дальше общие правила: поединок,
+        жалоба правителю или отказ от мести. Зовёт levy."""
+        self.feel(h.id,z.id,'hatred',75,m)
+        if (h.traits[3]+h.traits[0]>=11 and h.odd!='mercy'
+                and not any(g.key=='avenge' and g.b==z.id and not (g.end or g.cancelled) for g in h.goals)):
+            self.aim(h,'avenge',z.id,h.id,m,37+5*h.traits[3])
 
     def recent_bridge(self,x,z):
         # За год одной и той же дорогой ездят на работу и обратно.
@@ -351,14 +364,30 @@ class Threats:
         nature = self.nature32(x)
         # Просит больше по мере роста собственной силы и жадности.
         price = self.d.JOB_PAY*(4+4*self.dangers[x.id].level+nature.greed)
-        named = 0
+        named,asked = 0,set()
         while z:
-            z,named = self.levy(x,z,price,exempt,named)
+            asked.add(z.id)
+            z,named = self.levy(x,z,price,exempt,named,asked)
             exempt = 0
 
-    def levy(self,x,z,price,exempt,named):
-        """Одно требование к одному двору. Выход: (следующий двор, событие),
-        если на него показали, иначе (None, 0)."""
+    def next_yard(self,x,price,asked):
+        """Двор пуст или хозяин провёл зверя: тот идёт к следующему богатому
+        двору, а не улетает ни с чем. Поэтому прятаться, бежать и врать
+        можно, но расплачивается за это сосед. Берём только тех, кому дань
+        по карману (богатый двор зверь чует, см. SCENT), и каждого
+        один раз за приход. Зовёт levy. Выход: житель или None."""
+        if not self.local(x,x.home) or x.id not in self.dangers or self.peace(x):
+            return None
+        rows=[self.p[i] for i in self.targets(x.home) if i not in asked and self.p[i].money>=price
+              and self.adult(self.p[i]) and self.together(x,self.p[i]) and not self.transformed(self.p[i])
+              and not self.spare_friend(x,self.p[i])]
+        return max(rows,key=lambda h:(h.money,h.id),default=None)
+
+    def levy(self,x,z,price,exempt,named,asked):
+        """Одно требование к одному двору. named — почему пришли именно сюда:
+        донос (betrayal32) или сосед, который ушёл от дани. Выход: (следующий
+        двор, событие) или (None, 0), если зверь получил своё либо дрался."""
+        base = price
         past = self.recent_dues(x,z)
         # Раз уже отдавали без боя, можно потребовать больше.
         price += len(past)*price//2
@@ -381,12 +410,12 @@ class Threats:
             loc,dest = z.home,self.refuge32(z)
             self.left[loc].append((self.day,dest,self.relocate(z,dest,'dread',r.id)))
             self.lesson(z,'tribute','flee',True)
-            return None,0
+            return self.next_yard(x,base,asked),r.id
         if r.why=='hide':
             ok,cause,_=self.hide32(x,z,r)
             if ok:
                 z.blocked=max(z.blocked,self.t+1)
-                return None,0
+                return self.next_yard(x,base,asked),cause
         elif r.why=='use':
             ok,cause = self.wield(x,z,r)
             self.lesson(z,'tribute','use',ok)
@@ -401,13 +430,13 @@ class Threats:
                                 refs={r.id:'reply'},skill=skill,doubt=doubt)
             self.lesson(z,'tribute','lie',passed)
             if passed:
-                return None,0
+                return self.next_yard(x,base,asked),cause
             self.wronged[x.id][z.id] = cause
         elif r.why=='betray':
             h = self.scapegoat(x,z)
             m = self.record('betrayal32',z.id,h.id,x.id,why='tribute',refs={r.id:'reply'})
-            self.feel(h.id,z.id,'hatred',60,m)
-            if named:
+            self.accuse_betrayer(h,z,m)
+            if named and self.log[named].kind=='betrayal32':
                 # Второй подряд донос зверь слушать не станет.
                 cause = m
             else:

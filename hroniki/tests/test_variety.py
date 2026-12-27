@@ -132,3 +132,62 @@ class Variety(TestCase):
         n=w.record('natural',b.id,why='age',dead=b.id)
         w.die(b,n)
         self.assertNotIn(b.id,w.lairs.values())
+
+    # ---------- Ревью Claude, 2026-12-27 ----------
+    def jail(self,site):
+        """x сидит в темнице места site, y — мастер в другом селе. Выход: (make, пленение)."""
+        w,x,y=self.w,self.x,self.y
+        w.move(x,site,0)
+        king=w.p[w.g[w.s[site].group].ruler]
+        cell=w.record('capture',king.id,x.id,why='uprising',loc=site,prisoner=x.id)
+        x.prisoner,x.capture=king.id,cell
+        w.captives[x.id]=cell
+        return w.record('make',y.id,x.id,why='key'),cell
+
+    def test_key_travels_to_the_cell(self):
+        # Замок открывается у темницы и не раньше, чем туда доехал гонец.
+        w,x,y=self.w,self.x,self.y
+        site=w.s[0].links[0]
+        made,cell=self.jail(site)
+        w.carry_key(y,x,made,cell,0,made)
+        self.assertTrue(x.prisoner)
+        steps=[]
+        with patch.object(w,'schedule',side_effect=lambda d,f,*a:steps.append((d,f,a))):
+            w.carry_key(y,x,made,cell,0,made)
+            while steps:
+                days,call,args=steps.pop(0)
+                self.assertGreater(days,0)
+                call(*args)
+        self.assertFalse(x.prisoner)
+        opened=[e for e in w.log[1:] if e.kind=='unlock'][-1]
+        self.assertEqual((opened.loc,opened.refs[made],opened.refs[cell]),(site,'key','cell'))
+
+    def test_late_key_opens_nothing(self):
+        # Узника уже отпустили и схватили снова: старый ключ не подходит.
+        w,x,y=self.w,self.x,self.y
+        made,cell=self.jail(0)
+        x.capture=cell+1
+        w.carry_key(y,x,made,cell,0,made)
+        self.assertTrue(x.prisoner)
+        self.assertEqual(w.log[-1].kind,'key_late')
+
+    def test_hidden_yard_sends_the_beast_next_door(self):
+        w=self.w
+        b=beast(w,'dragon') if 'dragon' in w.d.BEASTS else beast(w,'hoard')
+        a,c=(be(w,w.add(b.home,30,True),'miller') for _ in range(2))
+        a.receive(9000)
+        c.receive(8000)
+        a.intellect=c.intellect=99
+        with patch.object(w,'targets',return_value=[a.id,c.id]),chooses(w,'hide'):
+            w.tribute32(b)
+        rows=[e for e in w.log[1:] if e.kind=='threat_demand' and e.why=='tribute' and e.a==b.id][-2:]
+        self.assertEqual([e.b for e in rows],[a.id,c.id])
+        self.assertIn('passed_by',rows[1].refs.values())
+
+    def test_betrayed_neighbour_becomes_an_enemy(self):
+        w,x,y=self.w,self.x,self.y
+        m=w.record('betrayal32',y.id,x.id,why='tribute')
+        x.traits,x.odd=(7,3,3,7),''
+        w.accuse_betrayer(x,y,m)
+        self.assertEqual(x.enemies.get(y.id),m)
+        self.assertTrue(any(g.key=='avenge' and g.b==y.id for g in x.goals))

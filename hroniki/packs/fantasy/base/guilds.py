@@ -45,6 +45,7 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         self.wards={}
         self.outbreaks={}
         self.craft_requests={}
+        self.keys_sent={}      # узник -> его пленение, к которому ключ уже везут
         self.iron=[]
         self.meals=Counter()
         self.busy={}
@@ -422,7 +423,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         if arts.OUTPUT['release'] in products:
             for i in self.kin(x):
                 y=self.p[i]
-                if self.knows_capture(x,y):
+                # Пока ключ в дороге, второй для той же темницы не нужен.
+                if self.knows_capture(x,y) and self.keys_sent.get(i)!=y.capture:
                     yield (13+2*x.traits[1])*16,arts.OUTPUT['release'],i,y.capture
         epidemic=self.outbreaks.get(loc)
         # Срок памяти — прежний срок хранения лекарства, 12 лет.
@@ -560,9 +562,8 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
             self.record('protect',x.id,why=product,refs={m:'remedy'},until=self.t+48,site=x.home)
         elif job=='release':
             y=self.p[target]
-            release=self.record('unlock',x.id,target,y.prisoner,why='save',
-                                refs={m:'key',y.capture:'cell'},free=target)
-            self.release(y,release)
+            self.keys_sent[y.id]=y.capture
+            self.carry_key(x,y,m,y.capture,place,m)
         elif job=='shape':
             y=self.p[target]
             fee=self.order_fee(x,y,lot)
@@ -584,6 +585,37 @@ class GuildWorld(Bestiary,Tidings,Travel,Freight,Equipment,Revenue,Market,World)
         self.counts['made_'+product]+=1
         if job=='temper':
             return sword
+
+    def carry_key(self,x,y,made,cell,node,last):
+        """Ключ едет от мастерской до темницы с гонцом, как письмо
+        (tidings.post_step): по тем же дорогам, заставам и срокам.
+        x — мастер, y — узник, made — событие make, cell — пленение, ради
+        которого ключ делали, node — где ключ сейчас, last — прошлый шаг.
+        Зовут make и сама себя через schedule. Итог: unlock на месте
+        темницы либо key_late, если узник уже свободен, мёртв или схвачен
+        заново. Раньше замок открывался в день изготовления за любое
+        число дней пути (Нора и Роберт, зерно 44720002)."""
+        if not y.alive or y.capture!=cell:
+            self.record('key_late',x.id,y.id,why='freed' if y.alive else 'dead',loc=node,
+                        refs={made:'key',**({last:'road'} if last!=made else {})})
+            return
+        if node==y.home:
+            n=self.record('unlock',x.id,y.id,y.prisoner,why='save',loc=node,
+                          refs={**({last:'road'} if last!=made else {}),made:'key',cell:'cell'},free=y.id)
+            self.release(y,n)
+            return
+        _,route=self.itinerary(x,node,y.home,'horse')
+        if not route:
+            # Дороги закрыты. Гонец пробует снова через 15 дней, как почта.
+            self.schedule(15,self.carry_key,x,y,made,cell,node,last)
+            return
+        days=self.days(node,route[1],'horse',self.day)+self.crossing(node,route[1],'horse')
+        self.schedule(days,self.key_step,x,y,made,cell,node,route[1],last,days)
+
+    def key_step(self,x,y,made,cell,origin,node,last,days):
+        """Один перегон гонца с ключом. Зовёт календарь из carry_key."""
+        n=self.record('key_leg',x.id,y.id,why='save',loc=node,refs={last:'road'},origin=origin,days=days)
+        self.carry_key(x,y,made,cell,node,n)
 
     def duel_effects(self):
         """Повторяем только расчёт уже сыгранного боя. Состав и жребий те
